@@ -1,0 +1,75 @@
+{
+    "recognition": {
+        "filename_pattern": "S1._.{2,}_.{4,}_1.*SAFE",
+        "product_type_pattern": "S1_L1",
+        "version": "003.51"
+    },
+    "data_mapping": [
+        {
+            "short_name": "burst_first_valid_sample",
+            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst[text()]/firstValidSample",
+            "target_path": "/quality/swath_timing/burst_first_valid_sample",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "first valid sample in burst"
+                },
+                "dimensions": [ "image_idx", "burst_idx", "burst_sample_idx"]
+            }
+        },
+        {
+            "short_name": "point_azimuth_time",
+            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint[text()]/azimuthTime",
+            "target_path": "/coordinates/geolocation_grid/point_azimuth_time",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/datetime"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "geolocation grid point azimuth time"
+                },
+                "dimensions": [ "image_idx", "geolocation_grid_idx"]
+            }
+        },
+        {
+            "short_name": "grsr_coefficients",
+            "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion[text()]/grsrCoefficients",
+            "target_path": "/coordinates/coordinate_conversion/grsr_coefficients",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "ground range/slant range conversion coefficients"
+                },
+                "dimensions": [ "image_idx", "coordinate_conversion_idx", "coefficient_idx"]
+            }
+        }
+    ],
+    "xml_mapping": {
+        "source_order": ["hh", "hv", "vv", "vh"],
+        "types": {
+            "datetime": {
+                "name": "datetime64[us]",
+                "default_value": 0
+            },
+            "float": {
+                "name": "float32",
+                "default_value": 0.0
+            },
+            "int": {
+                "name": "int32",
+                "default_value": 0
+            }
+        }
+    }
+}
+

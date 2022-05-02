@@ -18,6 +18,7 @@ class EOStoreFactory:
             from eopf.product.store.xml_accessors import (
                 XMLAnglesAccessor,
                 XMLTPAccessor,
+                XMLMultiSourceAccessor,
             )
             from eopf.product.store.zarr import EOZarrStore
 
@@ -29,6 +30,8 @@ class EOStoreFactory:
             self.register_store(EORasterIOAccessor, "jp2")
             self.register_store(XMLAnglesAccessor, "xmlangles")
             self.register_store(XMLTPAccessor, "xmltp")
+            self.register_store(XMLMultiSourceAccessor, "xmlmultisource")
+
 
     def register_store(self, store_class: type[EOProductStore], *args: str) -> None:
         self.store_types.add(store_class)

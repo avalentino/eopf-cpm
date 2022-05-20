@@ -478,14 +478,16 @@ class XMLMultiSourceAccessor(EOProductStore):
     def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__(url)
         self._root = None
-        self._url = [p for p in glob.iglob(url)]
+        self.url = [p for p in glob.iglob(url)]
         self._source_order = None
         self._target_type = None
 
     def open(self, mode: str = "r", **kwargs: Any) -> None:
-        super().open()
         if mode != "r":
             raise NotImplementedError()
+
+        super().open()
+
         try:
             self._source_order = kwargs["source_order"]
             self._target_type = kwargs["target_type"]
@@ -493,13 +495,13 @@ class XMLMultiSourceAccessor(EOProductStore):
             raise TypeError(f"Missing configuration parameter: {e}")
 
         self._sort_source_urls()
-        self._root = [lxml.etree.parse(url) for url in self._url]
+        self._root = [lxml.etree.parse(url) for url in self.url]
 
     def _sort_source_urls(self):
         sorted_urls = []
         for src_id in self._source_order:
-            sorted_urls += [matching_url for matching_url in self._url if src_id in matching_url]
-        self._url = sorted_urls
+            sorted_urls += [matching_url for matching_url in self.url if src_id in matching_url]
+        self.url = sorted_urls
 
     @staticmethod
     def str_to_datetime64(str):

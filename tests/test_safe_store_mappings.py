@@ -21,29 +21,31 @@ from eopf.product.utils import conv
 @pytest.mark.parametrize(
     "store_type, get_key",
     [
+        (lazy_fixture("S1_L1"), "/coordinates/images/polarization"),
+        (lazy_fixture("S1_L1"), "/coordinates/images/swath"),
         (lazy_fixture("S1_L1"), "/coordinates/geolocation_grid/point_azimuth_time"),
         (lazy_fixture("S1_L1"), "/quality/swath_timing/burst_first_valid_sample"),
         (lazy_fixture("S1_L1"), "/coordinates/coordinate_conversion/grsr_coefficients"),
-        (lazy_fixture("S3_OLCI_L1_EFR"), "/coordinates/image_grid/longitude"),
-        (lazy_fixture("S1_IM_OCN"), "/coordinates/osw/sub_swath"),
-        (lazy_fixture("S1_IM_OCN"), "/coordinates/owi/owiLon"),
-        (lazy_fixture("S1_IM_OCN"), "/coordinates/owi/owiPolarisationName"),
-        (lazy_fixture("S1_IM_OCN"), "/conditions/state_vector/sv_x"),
-        (lazy_fixture("S2A_MSIL1C"), "/conditions/geometry/saa"),
-        (lazy_fixture("S2A_MSIL1C"), "/quality/msk_detfoo_b11"),
-        (lazy_fixture("S2A_MSIL1C"), "/quality/msk_qualit_b11"),
-        (lazy_fixture("S2A_MSIL1C"), "/measurements/reflectances_20m/b01"),
-        (lazy_fixture("S2A_MSIL1C"), "/coordinates/meteo/longitude_meteo"),
-        (lazy_fixture("S2A_MSIL1C"), "/coordinates/tiepoint_grid/x_tp"),
-        (lazy_fixture("S2A_MSIL1C"), "/coordinates/image_grid_20m/x_20m"),
-        (lazy_fixture("S2A_MSIL1C"), "/conditions/meteo/omaod550"),
+        # (lazy_fixture("S3_OLCI_L1_EFR"), "/coordinates/image_grid/longitude"),
+        # (lazy_fixture("S1_IM_OCN"), "/coordinates/osw/sub_swath"),
+        # (lazy_fixture("S1_IM_OCN"), "/coordinates/owi/owiLon"),
+        # (lazy_fixture("S1_IM_OCN"), "/coordinates/owi/owiPolarisationName"),
+        # (lazy_fixture("S1_IM_OCN"), "/conditions/state_vector/sv_x"),
+        # (lazy_fixture("S2A_MSIL1C"), "/conditions/geometry/saa"),
+        # (lazy_fixture("S2A_MSIL1C"), "/quality/msk_detfoo_b11"),
+        # (lazy_fixture("S2A_MSIL1C"), "/quality/msk_qualit_b11"),
+        # (lazy_fixture("S2A_MSIL1C"), "/measurements/reflectances_20m/b01"),
+        # (lazy_fixture("S2A_MSIL1C"), "/coordinates/meteo/longitude_meteo"),
+        # (lazy_fixture("S2A_MSIL1C"), "/coordinates/tiepoint_grid/x_tp"),
+        # (lazy_fixture("S2A_MSIL1C"), "/coordinates/image_grid_20m/x_20m"),
+        # (lazy_fixture("S2A_MSIL1C"), "/conditions/meteo/omaod550"),
     ],
 )
 def test_read_product(store_type, get_key):
     store = EOSafeStore(store_type)
     product = EOProduct("my_product", store_or_path_url=store)
     product.open()
-    product[get_key]
+    tmp =product[get_key]
     with patch.object(ManifestStore, "__getitem__", return_value=EOGroup()) as mock_method:
         product.attrs
     mock_method.call_count == 1

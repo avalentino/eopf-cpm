@@ -42,6 +42,16 @@ def EMBEDED_TEST_DATA_FOLDER():
 # ------------ MAPPING -------------#
 # ----------------------------------#
 @pytest.fixture
+def S1_L1_MAPPING(MAPPING_FOLDER: str):
+    """Path to a S1 LEVEL 1 mapping"""
+    return os.path.join(MAPPING_FOLDER, "S1_L1_mapping.json")
+
+@pytest.fixture
+def S3_OLCI_L1_MAPPING(MAPPING_FOLDER: str):
+    """Path to a S3 OLCI LEVEL 1 mapping"""
+    return os.path.join(MAPPING_FOLDER, "S3_OL_1_EFR_mapping.json")
+
+@pytest.fixture
 def S3_OLCI_L1_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 OLCI LEVEL 1 mapping"""
     return os.path.join(MAPPING_FOLDER, "S3_OL_1_EFR_mapping.json")

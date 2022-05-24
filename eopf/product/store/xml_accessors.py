@@ -384,7 +384,13 @@ class XMLManifestAccessor(EOProductStore):
 
 class NDimensionalXPath:
     def __init__(self, xml_etree_roots, xpath, namespaces=None):
-        self._list = [root.xpath(xpath, namespaces=namespaces) for root in xml_etree_roots]
+        self._list = []
+        for root in xml_etree_roots:
+            xpath_list = root.xpath(xpath, namespaces=namespaces)
+            if len(xpath_list) > 1:
+                self._list.append(xpath_list)
+            elif len(xpath_list) == 1:
+                self._list.append(xpath_list[0])
         self._expand_array_nodes()
         self._gen = None
 
@@ -503,25 +509,19 @@ class XMLMultiSourceAccessor(EOProductStore):
             sorted_urls += [matching_url for matching_url in self.url if src_id in matching_url]
         self.url = sorted_urls
 
-    @staticmethod
-    def str_to_datetime64(str):
-        return np.datetime64(datetime.fromisoformat(str))
+    def _decode_function_from_target_type(self):
+        if 'enumeration' in self._target_type:
+            return lambda x, dic=self._target_type['enumeration']: dic[x]
 
-    @staticmethod
-    def str_to_float32(str):
-        return np.float32(str)
+        elif self._target_type['name'] == 'datetime64[us]':
+            return lambda x: np.datetime64(datetime.fromisoformat(x))
 
-    @staticmethod
-    def str_to_int32(str):
-        return np.int32(str)
+        elif self._target_type['name'] == 'float32':
+            return lambda x: np.float32(x)
 
-    def _decode_function_from_type(self, type_str):
-        if type_str == 'datetime64[us]':
-            return self.str_to_datetime64
-        elif type_str == 'float32':
-            return self.str_to_float32
-        elif type_str == 'int32':
-            return self.str_to_int32
+        elif self._target_type['name'] == 'int32':
+            return lambda x: np.int32(x)
+
         else:
             raise NotImplementedError
 
@@ -545,7 +545,7 @@ class XMLMultiSourceAccessor(EOProductStore):
         from eopf.product.core import EOVariable
 
         nd_xml_elem = NDimensionalXPath(self._root, key)
-        decode_function = self._decode_function_from_type(self._target_type['name'])
+        decode_function = self._decode_function_from_target_type()
         ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type['name'], self._target_type['default_value'])
         if len(ndarray.shape) == 0:
             raise KeyError

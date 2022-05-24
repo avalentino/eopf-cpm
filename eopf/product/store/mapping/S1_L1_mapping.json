@@ -6,6 +6,54 @@
     },
     "data_mapping": [
         {
+            "short_name": "polarisation",
+            "source_path": "annotation/s1*.xml:adsHeader/polarisation",
+            "target_path": "/coordinates/images/polarisation",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/polarisation_enum"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "mapping between sub-image and polarisation"
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "swath",
+            "source_path": "annotation/s1*.xml:adsHeader/swath",
+            "target_path": "/coordinates/images/swath",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/swath_enum"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "mapping between sub-image and swath"
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "product_quality_index",
+            "source_path": "annotation/s1*.xml:qualityInformation/productQualityIndex",
+            "target_path": "/quality/general_quality_information/product_quality_index",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "first valid sample in burst"
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
             "short_name": "burst_first_valid_sample",
             "source_path": "annotation/s1*.xml:swathTiming/burstList/burst[text()]/firstValidSample",
             "target_path": "/quality/swath_timing/burst_first_valid_sample",
@@ -18,7 +66,7 @@
                 "attributes": {
                     "long_name": "first valid sample in burst"
                 },
-                "dimensions": [ "image_idx", "burst_idx", "burst_sample_idx"]
+                "dimensions": [ "sub-image", "burst_idx", "burst_sample_idx"]
             }
         },
         {
@@ -34,7 +82,7 @@
                 "attributes": {
                     "long_name": "geolocation grid point azimuth time"
                 },
-                "dimensions": [ "image_idx", "geolocation_grid_idx"]
+                "dimensions": [ "sub-image", "geolocation_grid_idx"]
             }
         },
         {
@@ -50,7 +98,7 @@
                 "attributes": {
                     "long_name": "ground range/slant range conversion coefficients"
                 },
-                "dimensions": [ "image_idx", "coordinate_conversion_idx", "coefficient_idx"]
+                "dimensions": [ "sub-image", "coordinate_conversion_idx", "coefficient_idx"]
             }
         }
     ],
@@ -68,6 +116,21 @@
             "int": {
                 "name": "int32",
                 "default_value": 0
+            },
+            "polarisation_enum": {
+                "name": "int32",
+                "enumeration": {"HH": 0, "HV": 1, "VV":  2, "VH":  3},
+                "default_value": -1
+            },
+            "swath_enum": {
+                "name": "int32",
+                "enumeration": {
+                    "IW": 0, "IW1": 1, "IW2": 2, "IW3": 3,
+                    "EW": 4, "EW1": 5, "EW2": 6, "EW3": 7, "EW4": 8, "EW5": 9,
+                    "WV1": 10, "WV2": 11,
+                    "S1":  12, "S2": 13, "S3": 14, "S4": 15, "S5": 16, "S6": 17
+                },
+                "default_value": -1
             }
         }
     }

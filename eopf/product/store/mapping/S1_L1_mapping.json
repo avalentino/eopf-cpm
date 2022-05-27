@@ -54,9 +54,25 @@
             }
         },
         {
+            "short_name": "lines_per_burst",
+            "source_path": "annotation/s1*.xml:swathTiming/linesPerBurst",
+            "target_path": "/coordinates/swath_timing/lines_per_burst",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "first valid sample in burst"
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
             "short_name": "burst_first_valid_sample",
             "source_path": "annotation/s1*.xml:swathTiming/burstList/burst[text()]/firstValidSample",
-            "target_path": "/quality/swath_timing/burst_first_valid_sample",
+            "target_path": "/coordinates/swath_timing/burst_first_valid_sample",
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
@@ -100,10 +116,55 @@
                 },
                 "dimensions": [ "sub-image", "coordinate_conversion_idx", "coefficient_idx"]
             }
+        },
+        {
+            "short_name": "grd_iw",
+            "source_path": "measurement/s1?-iw-*.tiff",
+            "target_path": "/measurements/s1_iw/grd_iw",
+            "item_format": "multi_source_raster",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "measurement data set for GRD IW"
+                },
+                "dimensions": [ "polarisation", "azimuth", "range"]
+            }
+        },
+        {
+            "short_name": "slc_iw1",
+            "source_path": "measurement/s1?-iw1-*.tiff",
+            "target_path": "/measurements/s1_iw/slc_iw1",
+            "item_format": "folded_multi_source_raster",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "dimension_to_fold": "xml_mapping/burst_config/burst_dimension_index",
+                "folded_dimension_size": "xml_mapping/burst_config/lines_per_burst/iw1"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "measurement data set for SLC IW 1 sub-swath"
+                },
+                "dimensions": [ "polarisation", "burst_1", "azimuth_1", "range_1"]
+            }
         }
     ],
     "xml_mapping": {
         "source_order": ["hh", "hv", "vv", "vh"],
+        "burst_config": {
+            "burst_dimension_index": 1,
+            "lines_per_burst": {
+                "iw1": 1488,
+                "iw2": 1498,
+                "iw3": 1502,
+                "ew1": 0,
+                "ew2": 0,
+                "ew3": 0,
+                "ew4": 0,
+                "ew5": 0
+            }
+        },
         "types": {
             "datetime": {
                 "name": "datetime64[us]",

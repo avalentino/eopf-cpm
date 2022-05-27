@@ -1,7 +1,10 @@
 import pathlib
+import glob
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Iterator, Optional, Union
 
+import numpy as np
+import rasterio
 import rioxarray
 import xarray
 
@@ -147,3 +150,119 @@ class EORasterIOAccessor(EOProductStore):
             if path in self._ref.coords:
                 return self._ref.coords[path].variable.to_base_variable()
         raise KeyError()
+
+
+class EOMultiSourceRasterIOAccessor(EOProductStore):
+    def __init__(self, url):
+        super().__init__(url)
+        self.url = [p for p in glob.iglob(url)]
+        self._source_order = None
+        self._source_files = None
+
+    def open(self, mode: str = "r", **kwargs):
+        if mode != "r":
+            raise NotImplementedError()
+
+        super().open()
+        try:
+            self._source_order = kwargs["source_order"]
+        except KeyError as e:
+            raise TypeError(f"Missing configuration parameter: {e}")
+
+        self._sort_source_urls()
+        self._source_files = [rasterio.open(url) for url in self.url]
+
+    def _get_ndarray_from_source_files(self):
+        if len(self._source_files) == 0:
+            raise KeyError
+        return np.stack([ref.read(1) for ref in self._source_files])
+
+    def __getitem__(self, key: str) -> "EOObject":
+        """
+        This method is used to return eo_variables if parameters value match
+
+        Parameters
+        ----------
+        key: str
+            xpath
+
+        Raise
+        ----------
+        AttributeError, it the given key doesn't match
+
+        Return
+        ----------
+        EOVariable
+        """
+        from eopf.product.core import EOVariable
+        ndarray = self._get_ndarray_from_source_files()
+        return EOVariable(data=ndarray)
+
+    def _sort_source_urls(self):
+        sorted_urls = []
+        for src_id in self._source_order:
+            sorted_urls += [matching_url for matching_url in self.url if src_id in matching_url]
+        self.url = sorted_urls
+
+    def __iter__(self) -> Iterator[str]:
+        """Has no functionality within this store"""
+        yield from ()
+
+    def __len__(self) -> int:
+        """Has no functionality within this accessor"""
+        return 0
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        """Has no functionality within this store"""
+        raise NotImplementedError()
+
+    # docstr-coverage: inherited
+    def is_group(self, path: str) -> bool:
+        return False
+
+    # docstr-coverage: inherited
+    def is_variable(self, path: str) -> bool:
+        return True
+
+    def iter(self, path: str) -> Iterator[str]:
+        """Has no functionality within this store"""
+        yield from ()
+
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+        raise NotImplementedError()
+
+
+class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
+    def open(self, mode: str = "r", **kwargs):
+        super().open(**kwargs)
+        try:
+            self._dimension_to_fold = kwargs["dimension_to_fold"]
+            self._folded_dimension_size = kwargs["folded_dimension_size"]
+        except KeyError as e:
+            raise TypeError(f"Missing configuration parameter: {e}")
+
+    def __getitem__(self, key: str) -> "EOObject":
+        """
+        This method is used to return eo_variables if parameters value match
+
+        Parameters
+        ----------
+        key: str
+            xpath
+
+        Raise
+        ----------
+        AttributeError, it the given key doesn't match
+
+        Return
+        ----------
+        EOVariable
+        """
+        from eopf.product.core import EOVariable
+        ndarray = super()._get_ndarray_from_source_files()
+        if self._dimension_to_fold != 1:
+            raise NotImplementedError
+        else:
+            folded_shape = [ndarray.shape[0], -1, self._folded_dimension_size, ndarray.shape[2]]
+        reshaped_ndarray = np.reshape(ndarray, folded_shape)
+        return EOVariable(data=reshaped_ndarray)

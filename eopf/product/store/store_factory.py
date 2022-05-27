@@ -1,7 +1,7 @@
 from typing import Any, Optional
 
 from eopf.product.store import EOProductStore
-from eopf.product.store.rasterio import EORasterIOAccessor
+from eopf.product.store.rasterio import EORasterIOAccessor, EOMultiSourceRasterIOAccessor, EOFoldedMultiSourceRasterIOAccessor
 
 
 class EOStoreFactory:
@@ -37,6 +37,8 @@ class EOStoreFactory:
             self.register_store(ManifestStore, "xmlmetadata")
             self.register_store(EOGribAccessor, "grib")
             self.register_store(EORasterIOAccessor, "jp2")
+            self.register_store(EOMultiSourceRasterIOAccessor, "multi_source_raster")
+            self.register_store(EOFoldedMultiSourceRasterIOAccessor, "folded_multi_source_raster")
             self.register_store(XMLAnglesAccessor, "xmlangles")
             self.register_store(XMLTPAccessor, "xmltp")
             self.register_store(XMLMultiSourceAccessor, "xmlmultisource")

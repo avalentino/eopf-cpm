@@ -175,7 +175,15 @@ class EOMultiSourceRasterIOAccessor(EOProductStore):
     def _get_ndarray_from_source_files(self):
         if len(self._source_files) == 0:
             raise KeyError
-        return np.stack([ref.read(1) for ref in self._source_files])
+        ndarray_list = [ref.read(1) for ref in self._source_files]
+        padded_shape = np.stack([arr.shape for arr in ndarray_list]).max(axis=0)
+        pad_width_list = []
+        for ndarray in ndarray_list:
+            pad_width = []
+            for nth_dim_pad, nth_dim_shape in zip(padded_shape, ndarray.shape):
+                pad_width.append([0, nth_dim_pad - nth_dim_shape])
+            pad_width_list.append(pad_width)
+        return np.stack([np.pad(arr, pad_width, constant_values=np.nan) for arr, pad_width in zip(ndarray_list, pad_width_list)])
 
     def __getitem__(self, key: str) -> "EOObject":
         """

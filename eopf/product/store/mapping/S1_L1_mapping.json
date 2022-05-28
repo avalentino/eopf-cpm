@@ -133,6 +133,22 @@
             }
         },
         {
+            "short_name": "polarisation_map",
+            "source_path": "annotation/s1?-iw1-*.xml:adsHeader/polarisation",
+            "target_path": "/measurements/s1_iw/polarization_map",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/polarisation_enum"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "mapping of the polarization dimension"
+                },
+                "dimensions": [ "polarisation"]
+            }
+        },
+        {
             "short_name": "slc_iw1",
             "source_path": "measurement/s1?-iw1-*.tiff",
             "target_path": "/measurements/s1_iw/slc_iw1",
@@ -147,6 +163,36 @@
                     "long_name": "measurement data set for SLC IW 1 sub-swath"
                 },
                 "dimensions": [ "polarisation", "burst_1", "azimuth_1", "range_1"]
+            }
+        },
+        {
+            "short_name": "slc_sm",
+            "source_path": "measurement/s1?-s?-*.tiff",
+            "target_path": "/measurements/s1_sm/slc",
+            "item_format": "multi_source_raster",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "measurement data set for SLC SM sub-swath"
+                },
+                "dimensions": [ "polarisation", "azimuth", "range"]
+            }
+        },
+        {
+            "short_name": "slc_wv_wv1",
+            "source_path": "measurement/s1?-wv1-*.tiff",
+            "target_path": "/measurements/s1_wv/slc_wv1",
+            "item_format": "multi_source_raster",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "measurement data set for SLC WV1 sub-swath"
+                },
+                "dimensions": [ "burst_1", "azimuth_1", "range_1"]
             }
         }
     ],

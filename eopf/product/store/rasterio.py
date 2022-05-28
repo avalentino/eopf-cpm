@@ -237,9 +237,21 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         super().open(**kwargs)
         try:
             self._dimension_to_fold = kwargs["dimension_to_fold"]
-            self._folded_dimension_size = kwargs["folded_dimension_size"]
+            self._folded_dimension_size_xpath = kwargs["folded_dimension_size"]
         except KeyError as e:
             raise TypeError(f"Missing configuration parameter: {e}")
+
+    def parse_xml_xpath(self, xml_xpath):
+        import lxml
+        xml_url, xpath = xml_xpath.split(':')
+        try:
+            curr_dir = pathlib.Path(self.url[0]).parent
+            xml_file = next(curr_dir.glob(xml_url))
+            xpath_list = lxml.etree.parse(str(xml_file)).xpath(xpath)
+            elem = xpath_list[0]
+        except (StopIteration, IndexError):
+            raise KeyError
+        return elem.text
 
     def __getitem__(self, key: str) -> "EOObject":
         """
@@ -259,10 +271,11 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         EOVariable
         """
         from eopf.product.core import EOVariable
+        folded_dimension_size = int(self.parse_xml_xpath(self._folded_dimension_size_xpath))
         ndarray = super()._get_ndarray_from_source_files()
         if self._dimension_to_fold != 1:
             raise NotImplementedError
         else:
-            folded_shape = [ndarray.shape[0], -1, self._folded_dimension_size, ndarray.shape[2]]
+            folded_shape = [ndarray.shape[0], -1, folded_dimension_size, ndarray.shape[2]]
         reshaped_ndarray = np.reshape(ndarray, folded_shape)
         return EOVariable(data=reshaped_ndarray)

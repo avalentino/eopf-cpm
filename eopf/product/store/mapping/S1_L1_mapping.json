@@ -155,14 +155,14 @@
         "burst_config": {
             "burst_dimension_index": 1,
             "lines_per_burst": {
-                "iw1": 1488,
-                "iw2": 1498,
-                "iw3": 1502,
-                "ew1": 0,
-                "ew2": 0,
-                "ew3": 0,
-                "ew4": 0,
-                "ew5": 0
+                "iw1": "../annotation/s1?-iw1-*.xml:swathTiming/linesPerBurst",
+                "iw2": "../annotation/s1?-iw2-*.xml:swathTiming/linesPerBurst",
+                "iw3": "../annotation/s1?-iw3-*.xml:swathTiming/linesPerBurst",
+                "ew1": "../annotation/s1?-ew1-*.xml:swathTiming/linesPerBurst",
+                "ew2": "../annotation/s1?-ew2-*.xml:swathTiming/linesPerBurst",
+                "ew3": "../annotation/s1?-ew3-*.xml:swathTiming/linesPerBurst",
+                "ew4": "../annotation/s1?-ew4-*.xml:swathTiming/linesPerBurst",
+                "ew5": "../annotation/s1?-ew5-*.xml:swathTiming/linesPerBurst"
             }
         },
         "types": {

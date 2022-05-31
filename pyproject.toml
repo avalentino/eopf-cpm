@@ -6,7 +6,7 @@ build-backend = "flit_core.buildapi"
 name = "eopf"
 authors = []
 dynamic = ["version", "description"]
-readme = "README.md"
+readme = "README.rst"
 classifiers = [
     "License :: OSI Approved :: Apache Software License",
     "Programming Language :: Python :: 3 :: Only",
@@ -20,6 +20,7 @@ classifiers = [
 requires-python = ">=3.9"
 dependencies = [
     "dask ==2021.11.2",
+    "distributed ==2021.11.2",
     "xarray ==0.20.1",
     "netcdf4 ==1.5.7",
     "numpy ==1.22.3",
@@ -29,7 +30,15 @@ dependencies = [
     "ecmwflibs ==0.4.6",
     "cfgrib ==0.9.10.1",
     "rioxarray ==0.10.2",
+    "kerchunk ==0.0.6",
+    "h5py ==3.6.0",
     "s3fs",
+    "bokeh ==2.4.3",
+    "click ==8.1.2",
+    "fastapi ==0.77.1",
+    "uvicorn[standard] ==0.17.6",
+    "requests ==2.27.1",
+    "aiokafka ==0.7.2",
 ]
 license = {file = "LICENSE"}
 
@@ -43,7 +52,8 @@ tests = [
 linter = ["flake8 >=4.0.1"]
 typing = [
     "mypy >=0.931", "types-python-dateutil >=2.8.10",
-    "types-pytz >=2021.3.6"
+    "types-pytz >=2021.3.6",
+    "types-setuptools >=57.4.14"
 ]
 formatter = ["black >=21.11b1", "isort >=5.10.1"]
 security = ["bandit >=1.7.1", "safety >=1.10.3"]
@@ -54,16 +64,27 @@ notebook = [
 doc = [
     "jupyter-sphinx >=0.3.2", "sphinx-book-theme >=0.2.0",
     "sphinx-multiversion >=0.2.4",
-    "eopf[notebook]"
+    "eopf[notebook]",
+    "sphinxcontrib-apidoc ==0.3.0",
 ]
 complexity = ["xenon >=0.8.0"]
 doc-cov = ["docstr-coverage >=2.1.1"]
+prefect = ["prefect"]
 dev = [
     "pre-commit >=2.16.0",
     "eopf[complexity,tests,doc-cov]",
     "eopf[linter,typing,formatter]",
     "eopf[security,doc,notebook]",
 ]
+
+
+[project.scripts]
+eopf = "eopf.cli:eopf_cli"
+
+[project.entry-points."eopf.cli"]
+trigger = "eopf.triggering.cli:EOCLITrigger"
+web-server = "eopf.triggering.web:EOWebTrigger"
+kafka-consumer = "eopf.triggering.event:EOEventTrigger"
 
 [tool.isort]
 profile = "black"

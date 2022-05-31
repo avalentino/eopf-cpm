@@ -1,8 +1,11 @@
 import pathlib
 from typing import TYPE_CHECKING, Any, Iterator, MutableMapping, Optional
 
+import dask
 import zarr
 from dask import array as da
+from dask.delayed import Delayed
+from numcodecs import Blosc
 from zarr.hierarchy import Group
 from zarr.storage import FSStore, contains_array, contains_group
 
@@ -32,8 +35,6 @@ class EOZarrStore(EOProductStore):
     ----------
     url: str
         url to the target store
-    sep: str
-        file separator
 
     Examples
     --------
@@ -48,9 +49,9 @@ class EOZarrStore(EOProductStore):
 
         * <path_to_my_file>
         * s3://<path_to_my_file>
-            >>> zarr.open(mode=mode, storage_options=storage_options)
+            ``zarr.open(mode=mode, storage_options=storage_options)``
         * zip::s3://<path_to_my_file>
-            >>> zarr.open(mode=mode, storage_options=storage_options)
+            ``zarr.open(mode=mode, storage_options=storage_options)``
 
     Storage options is used to identify s3 storage:
         >>> storage_options = dict(
@@ -80,22 +81,52 @@ class EOZarrStore(EOProductStore):
     _root: Optional[Group] = None
     _fs: Optional[FSStore] = None
     sep = "/"
+    DEFAULT_COMPRESSOR = Blosc(cname="zstd", clevel=3, shuffle=Blosc.BITSHUFFLE)
 
     # docstr-coverage: inherited
     def __init__(self, url: str) -> None:
         super().__init__(url)
+        self._delayed_list: list[Delayed] = []
+        self._zarr_kwargs: dict[str, Any] = dict()
 
     # docstr-coverage: inherited
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
+    def open(self, mode: str = "r", consolidated: bool = True, **kwargs: Any) -> None:
+        """Open the store in the given mode
+
+        library specifics parameters :
+            - compressor : numcodecs compressor. ex : Blosc(cname="zstd", clevel=3, shuffle=Blosc.BITSHUFFLE)
+
+        Parameters
+        ----------
+        mode: str, optional
+            mode to open the store
+        consolidated: bool
+            in reading mode, indicate if consolidate metadata file should be use or not
+        **kwargs: Any
+            extra kwargs of open on librairy used.
+        """
         super().open()
         self._mode = mode
-        self._root: Group = zarr.open(store=self.url, mode=mode, **kwargs)
+        if mode == "r" and consolidated:
+            self._root: Group = zarr.open_consolidated(store=self.url, mode=mode, **kwargs)
+        else:
+            self._root: Group = zarr.open(store=self.url, mode=mode, **kwargs)
         self._fs = self._root.store
+        kwargs.setdefault("storage_options", dict())
+        if not mode.startswith("r") or "+" in mode:
+            kwargs.setdefault("compressor", self.DEFAULT_COMPRESSOR)
+            kwargs.setdefault("compute", False)
+            kwargs.setdefault("overwrite", True)
+        self._zarr_kwargs = kwargs
 
     # docstr-coverage: inherited
     def close(self) -> None:
         if self._root is None:
             raise StoreNotOpenError("Store must be open before close it")
+
+        if len(self._delayed_list) > 0:
+            dask.compute(self._delayed_list)
+        self._delayed_list = []
 
         # only if we write
         if any(self._mode.startswith(mode) for mode in ("w", "a")) or "+" in self._mode:
@@ -138,7 +169,13 @@ class EOZarrStore(EOProductStore):
         obj = self._root[key]
         if self.is_group(key):
             return EOGroup(attrs=obj.attrs)
-        return EOVariable(data=obj, attrs=obj.attrs)
+        # Use dask instead of zarr to read the object data to :
+        # - avoid memory leak/let dask manage lazily close the data file
+        # - read in parallel
+        var_data = da.from_zarr(self.url, component=key, storage_options=self._zarr_kwargs["storage_options"])
+        if "scale_factor" in obj.attrs:
+            var_data *= obj.attrs["scale_factor"]
+        return EOVariable(data=var_data, attrs=obj.attrs)
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
         from eopf.product.core import EOGroup, EOVariable
@@ -148,15 +185,20 @@ class EOZarrStore(EOProductStore):
         if isinstance(value, EOGroup):
             self._root.create_group(key, overwrite=True)
         elif isinstance(value, EOVariable):
+            data = value.data
+            if "scale_factor" in value.attrs:
+                data /= value.attrs["scale_factor"]
             # masked array should be processed to be writted correctly
             if value.is_masked:
-                dask_array = da.ma.masked_array(value.data.compute(), fill_value=value.attrs.get("_FillValue"))
+                dask_array = da.ma.masked_array(data, fill_value=value.attrs.get("_FillValue"))
             else:
-                dask_array = da.asarray(value.data, dtype=value.data.dtype)  # .data is generally already a dask array.
+                dask_array = da.asarray(data, dtype=value.data.dtype)  # .data is generally already a dask array.
             if dask_array.size > 0:
                 # We must use to_zarr for writing on a distributed cluster,
                 # but to_zarr fail to write array with a 0 dim (divide by zero Exception)
-                dask_array.to_zarr(self.url, component=key)
+                delayed = dask_array.to_zarr(self.url, component=key, **self._zarr_kwargs)
+                if delayed is not None:
+                    self._delayed_list.append(delayed)
             else:
                 self._root.create(key, shape=dask_array.shape)
         else:

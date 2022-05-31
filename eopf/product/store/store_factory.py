@@ -9,6 +9,7 @@ class EOStoreFactory:
         self.item_formats: dict[str, type[EOProductStore]] = dict()
         self.store_types: set[type[EOProductStore]] = set()
         if default_stores:
+            from eopf.product.store.cog import EOCogStore
             from eopf.product.store.filename_to_variable import (
                 FilenameToVariableAccessor,
             )
@@ -18,6 +19,7 @@ class EOStoreFactory:
                 EONetCDFStore,
                 EONetcdfStringToTimeAccessor,
             )
+            from eopf.product.store.safe import EOSafeStore
             from eopf.product.store.wrappers import (
                 FromAttributesToFlagValueAccessor,
                 FromAttributesToVariableAccessor,
@@ -30,9 +32,11 @@ class EOStoreFactory:
             from eopf.product.store.zarr import EOZarrStore
 
             self.register_store(EOZarrStore)
+            self.register_store(EOZarrStore, "zarr")
+            self.register_store(EOSafeStore, "safe")
+            self.register_store(EOCogStore, "cogs")
             self.register_store(FilenameToVariableAccessor, "filename_to_subswath")
             self.register_store(EONetCDFStore, "netcdf")
-            self.register_store(EONetcdfStringToTimeAccessor, "netcdf_string_to_time")
             self.register_store(EONetcdfStringToTimeAccessor, "netcdf_string_to_time")
             self.register_store(ManifestStore, "xmlmetadata")
             self.register_store(EOGribAccessor, "grib")

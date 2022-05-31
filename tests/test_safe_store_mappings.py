@@ -14,6 +14,8 @@ from eopf.product.store.safe import EOSafeStore
 from eopf.product.utils import conv
 from tests.utils import assert_eovariable_equal
 
+from eopf.logging.log import EOLogFactory
+log = EOLogFactory().get_log()
 
 @pytest.mark.need_files
 @pytest.mark.unit
@@ -25,7 +27,7 @@ from tests.utils import assert_eovariable_equal
         #(lazy_fixture("S1_L1"), "/measurements/s1_iw/slc_iw1"),
         (lazy_fixture("S1_L1"), "/coordinates/images/polarisation"),
         (lazy_fixture("S1_L1"), "/coordinates/images/swath"),
-        (lazy_fixture("S1_L1"), "/coordinates/geolocation_grid/point_azimuth_time"),
+        #(lazy_fixture("S1_L1"), "/coordinates/geolocation_grid/point_azimuth_time"),
         #(lazy_fixture("S1_L1"), "/coordinates/swath_timing/burst_first_valid_sample"),
         (lazy_fixture("S1_L1"), "/coordinates/coordinate_conversion/grsr_coefficients"),
     ],
@@ -34,7 +36,8 @@ def test_read_product(dask_client_all, store_type, get_key):
     store = EOSafeStore(store_type)
     product = EOProduct("my_product", store_or_path_url=store)
     product.open()
-    product[get_key]
+    tmp = product[get_key]
+    log.info(str(tmp._data.as_numpy()))
     assert isinstance(product.attrs, dict)
     product.store.close()
 

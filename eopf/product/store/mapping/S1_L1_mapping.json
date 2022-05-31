@@ -38,9 +38,57 @@
             }
         },
         {
-            "short_name": "product_quality_index",
-            "source_path": "annotation/s1*.xml:qualityInformation/productQualityIndex",
-            "target_path": "/quality/general_quality_information/product_quality_index",
+            "short_name": "start_time",
+            "source_path": "annotation/s1*.xml:adsHeader/startTime",
+            "target_path": "/coordinates/images/start_time",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/datetime"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Zero Doppler start time of the output image [UTC]."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "stop_time",
+            "source_path": "annotation/s1*.xml:adsHeader/stopTime",
+            "target_path": "/coordinates/images/stop_time",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/datetime"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Zero Doppler stop time of the output image [UTC]."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "geolocation_grid_azimuth_time",
+            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint[text()]/azimuthTime",
+            "target_path": "/coordinates/geolocation_grid/azimuth_time",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/datetime"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Zero Doppler azimuth time to which grid point applies [UTC]."
+                },
+                "dimensions": [ "sub-image", "point"]
+            }
+        },
+        {
+            "short_name": "geolocation_grid_slant_range_time",
+            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint[text()]/slantRangeTime",
+            "target_path": "/coordinates/geolocation_grid/slant_range_time",
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
@@ -48,9 +96,249 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "first valid sample in burst"
+                    "long_name": "Two way slant range time to grid point [s]."
                 },
-                "dimensions": [ "sub-image"]
+                "dimensions": [ "sub-image", "point"]
+            }
+        },
+        {
+            "short_name": "geolocation_grid_line",
+            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint[text()]/line",
+            "target_path": "/coordinates/geolocation_grid/line",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Reference image MDS line to which this geolocation grid point applies."
+                },
+                "dimensions": [ "sub-image", "point"]
+            }
+        },
+        {
+            "short_name": "geolocation_grid_pixel",
+            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint[text()]/pixel",
+            "target_path": "/coordinates/geolocation_grid/pixel",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Reference image MDS sample to which this geolocation grid point applies."
+                },
+                "dimensions": [ "sub-image", "point"]
+            }
+        },
+        {
+            "short_name": "geolocation_grid_latitude",
+            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint[text()]/latitude",
+            "target_path": "/coordinates/geolocation_grid/latitude",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Geodetic latitude of grid point [degrees]."
+                },
+                "dimensions": [ "sub-image", "point"]
+            }
+        },
+        {
+            "short_name": "geolocation_grid_longitude",
+            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint[text()]/longitude",
+            "target_path": "/coordinates/geolocation_grid/longitude",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Geodetic longitude of grid point [degrees]."
+                },
+                "dimensions": [ "sub-image", "point"]
+            }
+        },
+        {
+            "short_name": "geolocation_grid_height",
+            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint[text()]/height",
+            "target_path": "/coordinates/geolocation_grid/height",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Height of the grid point above sea level [m]."
+                },
+                "dimensions": [ "sub-image", "point"]
+            }
+        },
+        {
+            "short_name": "geolocation_grid_incidence_angle",
+            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint[text()]/incidenceAngle",
+            "target_path": "/coordinates/geolocation_grid/incidence_angle",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Incidence angle to grid point [degrees]."
+                },
+                "dimensions": [ "sub-image", "point"]
+            }
+        },
+        {
+            "short_name": "geolocation_grid_elevation_angle",
+            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint[text()]/elevationAngle",
+            "target_path": "/coordinates/geolocation_grid/elevation_angle",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Elevation angle to grid point [degrees]."
+                },
+                "dimensions": [ "sub-image", "point"]
+            }
+        },
+        {
+            "short_name": "terrain_height_azimuth_time",
+            "source_path": "annotation/s1*.xml:generalAnnotation/terrainHeightList/terrainHeight[text()]/azimuthTime",
+            "target_path": "/coordinates/terrain_height/azimuth_time",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/datetime"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Zero Doppler azimuth time of terrain height measurement [UTC]."
+                },
+                "dimensions": [ "sub-image", "point"]
+            }
+        },
+        {
+            "short_name": "terrain_height_value",
+            "source_path": "annotation/s1*.xml:generalAnnotation/terrainHeightList/terrainHeight[text()]/value",
+            "target_path": "/coordinates/terrain_height/value",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Average terrain height above ocean surface [m]. The value is the average height in the range direction for the given zero Doppler azimuth time."
+                },
+                "dimensions": [ "sub-image", "point"]
+            }
+        },
+        {
+            "short_name": "coord_conversion_azimuth_time",
+            "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion[text()]/azimuthTime",
+            "target_path": "/coordinates/coordinate_conversion/azimuth_time",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/datetime"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Zero Doppler azimuth time at which parameters apply [UTC]."
+                },
+                "dimensions": [ "sub-image", "point"]
+            }
+        },
+        {
+            "short_name": "coord_conversion_slant_range_time",
+            "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion[text()]/slantRangeTime",
+            "target_path": "/coordinates/coordinate_conversion/slant_range_time",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Two way slant range time to first range sample [s]."
+                },
+                "dimensions": [ "sub-image", "point"]
+            }
+        },
+        {
+            "short_name": "coord_conversion_sr0",
+            "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion[text()]/sr0",
+            "target_path": "/coordinates/coordinate_conversion/sr0",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Slant range origin used for ground range calculation [m]."
+                },
+                "dimensions": [ "sub-image", "point"]
+            }
+        },
+        {
+            "short_name": "coord_conversion_srgr_coefficients",
+            "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion[text()]/srgrCoefficients",
+            "target_path": "/coordinates/coordinate_conversion/srgr_coefficients",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Coefficients, to convert from slant range to ground range. Ground range = g0 + g1(sr-sr0) + g2 (sr-sr0)^2 + g3(sr-sr0)^3 + g4(sr-sr0)^4...+ gN(sr-sr0)^N where sr is the slant range distance to the desired pixel and N is the number of coefficients in the array minus one."
+                },
+                "dimensions": [ "sub-image", "point", "coefficient"]
+            }
+        },
+        {
+            "short_name": "coord_conversion_gr0",
+            "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion[text()]/gr0",
+            "target_path": "/coordinates/coordinate_conversion/gr0",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Grounf range origin used for ground range calculation [m]."
+                },
+                "dimensions": [ "sub-image", "point"]
+            }
+        },
+        {
+            "short_name": "coord_conversion_grsr_coefficients",
+            "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion[text()]/grsrCoefficients",
+            "target_path": "/coordinates/coordinate_conversion/grsr_coefficients",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Coefficients to convert from ground range to slant range coefficients. Slant range = s0 + s1(gr-gr0) + s2 (gr-gr0)^2 + s3(gr-gr0)^3 + s4(gr-gr0)^4...+ sN(gr-gr0)^N where gr is the ground range distance to the desired pixel and N is the number of coefficients in the array minus one."
+                },
+                "dimensions": [ "sub-image", "point", "coefficient"]
             }
         },
         {
@@ -64,9 +352,73 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "first valid sample in burst"
+                    "long_name": "Number of range lines within each burst (constant for all bursts within the swath)."
                 },
                 "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "samples_per_burst",
+            "source_path": "annotation/s1*.xml:swathTiming/samplesPerBurst",
+            "target_path": "/coordinates/swath_timing/samples_per_burst",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of range samples within each burst (constant for all bursts within the swath)."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "burst_azimuth_time",
+            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst[text()]/azimuthTime",
+            "target_path": "/coordinates/swath_timing/burst_azimuth_time",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/datetime"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Zero Doppler azimuth time of the first line of this burst [UTC]."
+                },
+                "dimensions": [ "sub-image, burst"]
+            }
+        },
+        {
+            "short_name": "burst_azimuth_anx_time",
+            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst[text()]/azimuthAnxTime",
+            "target_path": "/coordinates/swath_timing/burst_azimuth_anx_time",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Zero Doppler azimuth time of the first line of this burst relative to the Ascending Node Crossing (ANX) time. [s]."
+                },
+                "dimensions": [ "sub-image, burst"]
+            }
+        },
+        {
+            "short_name": "burst_sensing_time",
+            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst[text()]/sensingTime",
+            "target_path": "/coordinates/swath_timing/burst_sensing_time",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/datetime"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Sensing time of the first input line of this burst [UTC]."
+                },
+                "dimensions": [ "sub-image, burst"]
             }
         },
         {
@@ -80,15 +432,64 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "first valid sample in burst"
+                    "long_name": "An array of integers indicating the offset of the first valid image sample within each range line. This array contains count attribute integers, equal to the numberOfLines field (i.e. one value per range line within the burst), separated by spaces. If a range line does not contain any valid image samples, the integer is set to -1."
                 },
-                "dimensions": [ "sub-image", "burst_idx", "burst_sample_idx"]
+                "dimensions": [ "sub-image", "burst", "sample"]
             }
         },
         {
-            "short_name": "point_azimuth_time",
-            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint[text()]/azimuthTime",
-            "target_path": "/coordinates/geolocation_grid/point_azimuth_time",
+            "short_name": "burst_last_valid_sample",
+            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst[text()]/lastValidSample",
+            "target_path": "/coordinates/swath_timing/burst_last_valid_sample",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "An array of integers indicating the offset of the last valid image sample within each range line. This array contains count attribute integers, equal to the numberOfLines field (i.e. one value per range line within the burst), separated by spaces. If a range line does not contain any valid image samples, the integer is set to -1."
+                },
+                "dimensions": [ "sub-image", "burst", "sample"]
+            }
+        },
+        {
+            "short_name": "burst_id",
+            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst[text()]/burstId",
+            "target_path": "/coordinates/swath_timing/burst_id",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Burst identification number relative to the current mission cycle."
+                },
+                "dimensions": [ "sub-image", "burst"]
+            }
+        },
+        {
+            "short_name": "swath_bounds_swath",
+            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge/swath",
+            "target_path": "/coordinates/swath_merge/swath",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/swath_enum"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Swath identifier for this data set. This element identifies the swath that applies to all data contained within this data set. The swath identifier EW is used for products in which the 5 EW swaths have been merged.  Likewise, IW is used for products in which the 3 IW swaths have been merged."
+
+                },
+                "dimensions": [ "sub-image", "swath" ]
+            }
+        },
+        {
+            "short_name": "swath_bounds_azimuth_time",
+            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds/azimuthTime",
+            "target_path": "/coordinates/swath_merge/azimuth_time",
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
@@ -96,25 +497,73 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "geolocation grid point azimuth time"
+                    "long_name": "Zero Doppler azimuth time of firstAzimuthLine [UTC]."
                 },
-                "dimensions": [ "sub-image", "geolocation_grid_idx"]
+                "dimensions": [ "sub-image", "swath", "bound"]
             }
         },
         {
-            "short_name": "grsr_coefficients",
-            "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion[text()]/grsrCoefficients",
-            "target_path": "/coordinates/coordinate_conversion/grsr_coefficients",
+            "short_name": "swath_bounds_first_azimuth_line",
+            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds/firstAzimuthLine",
+            "target_path": "/coordinates/swath_merge/first_azimuth_line",
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/float"
+                "target_type": "xml_mapping/types/int"
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "ground range/slant range conversion coefficients"
+                    "long_name": "First azimuth line of the swath boundary [lines]."
                 },
-                "dimensions": [ "sub-image", "coordinate_conversion_idx", "coefficient_idx"]
+                "dimensions": [ "sub-image", "swath", "bound"]
+            }
+        },
+        {
+            "short_name": "swath_bounds_first_range_sample",
+            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds/firstRangeSample",
+            "target_path": "/coordinates/swath_merge/first_range_sample",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "First range sample of the swath boundary [samples]."
+                },
+                "dimensions": [ "sub-image", "swath", "bound"]
+            }
+        },
+        {
+            "short_name": "swath_bounds_last_azimuth_line",
+            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds/lastAzimuthLine",
+            "target_path": "/coordinates/swath_merge/last_azimuth_line",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Last azimuth line of the swath boundary [lines]."
+                },
+                "dimensions": [ "sub-image", "swath", "bound"]
+            }
+        },
+        {
+            "short_name": "swath_bounds_last_range_sample",
+            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds/lastRangeSample",
+            "target_path": "/coordinates/swath_merge/last_range_sample",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Last range sample of the swath boundary [samples]."
+                },
+                "dimensions": [ "sub-image", "swath", "bound"]
             }
         },
         {
@@ -129,7 +578,7 @@
                 "attributes": {
                     "long_name": "measurement data set for GRD IW"
                 },
-                "dimensions": [ "polarisation", "azimuth", "range"]
+                "dimensions": [ "sub-image", "azimuth", "range"]
             }
         },
         {
@@ -211,7 +660,7 @@
                 "attributes": {
                     "long_name": "measurement data set for GRD EW"
                 },
-                "dimensions": [ "polarisation", "azimuth", "range"]
+                "dimensions": [ "sub-image", "azimuth", "range"]
             }
         },
         {
@@ -327,7 +776,7 @@
                 "attributes": {
                     "long_name": "measurement data set for SLC SM"
                 },
-                "dimensions": [ "polarisation", "azimuth", "range"]
+                "dimensions": [ "sub-image", "azimuth", "range"]
             }
         },
         {
@@ -342,7 +791,7 @@
                 "attributes": {
                     "long_name": "measurement data set for SLC SM"
                 },
-                "dimensions": [ "polarisation", "azimuth", "range"]
+                "dimensions": [ "sub-image", "azimuth", "range"]
             }
         },
         {
@@ -403,6 +852,22 @@
                     "long_name": "measurement data set for GRD WV2 beam"
                 },
                 "dimensions": [ "burst_2", "azimuth_2", "range_2"]
+            }
+        },
+        {
+            "short_name": "product_quality_index",
+            "source_path": "annotation/s1*.xml:qualityInformation/productQualityIndex",
+            "target_path": "/quality/general_quality_information/product_quality_index",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "first valid sample in burst"
+                },
+                "dimensions": [ "sub-image"]
             }
         }
     ],

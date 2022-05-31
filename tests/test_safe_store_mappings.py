@@ -22,14 +22,19 @@ log = EOLogFactory().get_log()
 @pytest.mark.parametrize(
     "store_type, get_key",
     [
-        #(lazy_fixture("S1_L1"), "/quality/general_quality_information/product_quality_index"),
-        #(lazy_fixture("S1_L1"), "/measurements/s1_iw/grd_iw"),
-        #(lazy_fixture("S1_L1"), "/measurements/s1_iw/slc_iw1"),
         (lazy_fixture("S1_L1"), "/coordinates/images/polarisation"),
         (lazy_fixture("S1_L1"), "/coordinates/images/swath"),
-        #(lazy_fixture("S1_L1"), "/coordinates/geolocation_grid/point_azimuth_time"),
-        #(lazy_fixture("S1_L1"), "/coordinates/swath_timing/burst_first_valid_sample"),
+        (lazy_fixture("S1_L1"), "/coordinates/geolocation_grid/azimuth_time"),
         (lazy_fixture("S1_L1"), "/coordinates/coordinate_conversion/grsr_coefficients"),
+        (lazy_fixture("S1_L1"), "/coordinates/swath_merge/swath"),
+        (lazy_fixture("S1_L1"), "/coordinates/swath_merge/azimuth_time"),
+        (lazy_fixture("S1_L1"), "/coordinates/swath_merge/first_azimuth_line"),
+        (lazy_fixture("S1_L1"), "/coordinates/swath_merge/last_azimuth_line"),
+        (lazy_fixture("S1_L1"), "/coordinates/swath_merge/first_range_sample"),
+        (lazy_fixture("S1_L1"), "/coordinates/swath_merge/last_range_sample"),
+        # (lazy_fixture("S1_L1"), "/measurements/s1_iw/grd_iw"),
+        # (lazy_fixture("S1_L1"), "/measurements/s1_iw/slc_iw1"),
+        # (lazy_fixture("S1_L1"), "/quality/general_quality_information/product_quality_index"),
     ],
 )
 def test_read_product(dask_client_all, store_type, get_key):
@@ -46,7 +51,7 @@ def test_read_product(dask_client_all, store_type, get_key):
 @pytest.mark.integration
 @pytest.mark.parametrize(
     "store_type",
-    [lazy_fixture("S1_L1"), lazy_fixture("S3_OLCI_L1_EFR"), lazy_fixture("S1_IM_OCN")],
+    [lazy_fixture("S1_L1")],
 )
 def test_load_product(dask_client_all, store_type):
     store = EOSafeStore(store_type)

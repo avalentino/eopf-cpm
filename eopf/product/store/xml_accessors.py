@@ -385,16 +385,16 @@ class XMLManifestAccessor(EOProductStore):
 
 
 class NDimensionalXPath:
-    def __init__(self, xml_etree_roots, xpath, namespaces=None):
-        self._list = []
-        for root in xml_etree_roots:
-            xpath_list = root.xpath(xpath, namespaces=namespaces)
-            if len(xpath_list) > 1:
-                self._list.append(xpath_list)
-            elif len(xpath_list) == 1:
-                self._list.append(xpath_list[0])
+    def __init__(self, xml_etree_roots, xpath_list, namespaces=None):
+        self._list = self._recursive_xpath(xml_etree_roots, xpath_list)
         self._expand_array_nodes()
         self._gen = None
+
+    def _recursive_xpath(self, elem_list, xpath_list):
+        if len(xpath_list) == 1:
+            return [elem.xpath(xpath_list[0]) for elem in elem_list]
+        else:
+            return [self._recursive_xpath(elem.xpath(xpath_list[0]), xpath_list[1:]) for elem in elem_list]
 
     def _expand_array_nodes(self):
         for idx, elem in self.enumerate():
@@ -546,12 +546,12 @@ class XMLMultiSourceAccessor(EOProductStore):
         """
         from eopf.product.core import EOVariable
 
-        nd_xml_elem = NDimensionalXPath(self._root, key)
+        nd_xml_elem = NDimensionalXPath(self._root, key.split('#'))
         decode_function = self._decode_function_from_target_type()
         ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type['name'], self._target_type['default_value'])
         if len(ndarray.shape) == 0:
             raise KeyError
-        return EOVariable(data=ndarray)
+        return EOVariable(data=ndarray.squeeze())
 
     def __iter__(self) -> Iterator[str]:
         """Has no functionality within this store"""

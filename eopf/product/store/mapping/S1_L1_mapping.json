@@ -866,7 +866,454 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "first valid sample in burst"
+                    "long_name": "Overall product quality index. This annotation is calculated based on specific quality parameters and gives an overall quality value to the product. This parameter is TBD."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "i_input_data_mean",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/iInputDataMean",
+            "target_path": "/quality/downlink_quality/i_input_data_mean",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Calculated mean of the input data for the I channel."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "q_input_data_mean",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/qInputDataMean",
+            "target_path": "/quality/downlink_quality/q_input_data_mean",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Calculated mean of the input data for the Q channel."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "input_data_mean_outside_nominal_range_flag",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/inputDataMeanOutsideNominalRangeFlag",
+            "target_path": "/quality/downlink_quality/input_data_mean_outside_nominal_range_flag",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Input data mean outside nominal range flag. False if the mean of I and Q input values are both within specified range from expected mean. For expected mean of x, the measured mean must fall between x-threshold to x+threshold. True otherwise."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "i_input_data_std_dev",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/iInputDataStdDev",
+            "target_path": "/quality/downlink_quality/i_input_data_std_dev",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Calculated standard deviation of the input data for the I channel."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "q_input_data_std_dev",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/qInputDataStdDev",
+            "target_path": "/quality/downlink_quality/q_input_data_std_dev",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Calculated standard deviation of the input data for the Q channel."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "input_data_st_dev_outside_nominal_range_flag",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/inputDataStDevOutsideNominalRangeFlag",
+            "target_path": "/quality/downlink_quality/input_data_st_dev_outside_nominal_range_flag",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Input data standard deviation outside nominal range flag. False if the standard deviation values of I and Q input values are both within specified range of expected standard deviation. For expected std. dev. x, the measured std. dev. must fall between x-threshold to x+threshold.  True otherwise"
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "num_downlink_input_data_gaps",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/numDownlinkInputDataGaps",
+            "target_path": "/quality/downlink_quality/num_downlink_input_data_gaps",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of downlink gaps detected in the input data."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "downlink_gaps_in_input_data_significant_flag",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/downlinkGapsInInputDataSignificantFlag",
+            "target_path": "/quality/downlink_quality/downlink_gaps_in_input_data_significant_flag",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Significant downlink gaps in the input data flag. A downlink input data gap is defined as a contiguous block of N downlink missing lines (the value of N is predefined for each product). False if the number of downlink input gaps is less than or equal to the threshold value, true if number of downlink input data gaps is greater than the threshold value."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "num_downlink_input_missing_lines",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/numDownlinkInputMissingLines",
+            "target_path": "/quality/downlink_quality/num_downlink_input_missing_lines",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of downlink missing lines detected in the input data, excluding data gaps. A downlink missing line is defined as any echo line physically absent from the input data file due to a downlink error."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "downlink_missing_lines_significant_flag",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/downlinkMissingLinesSignificantFlag",
+            "target_path": "/quality/downlink_quality/downlink_missing_lines_significant_flag",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Downlink missing lines significant flag. False if the percentage of downlink missing lines is less than or equal to the threshold value, true if the percentage of downlink missing lines is greater than the threshold value. The number of downlink missing lines is numInputDownlinkMissingLines."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "num_instrument_input_data_gaps",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/numInstrumentInputDataGaps",
+            "target_path": "/quality/downlink_quality/num_instrument_input_data_gaps",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of instrument gaps detected in the input data."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "instrument_gaps_in_input_data_significant_flag",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/instrumentGapsInInputDataSignificantFlag",
+            "target_path": "/quality/downlink_quality/instrument_gaps_in_input_data_significant_flag",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Significant instrument gaps in the input data flag. An instrument input data gap is defined as a contiguous block of N instrument missing lines (the value of N is predefined for each product). False if the number of instrument input gaps is less than or equal to the threshold value, true if number of instrument input data gaps is greater than the threshold value."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "num_instrument_input_missing_lines",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/numInstrumentInputMissingLines",
+            "target_path": "/quality/downlink_quality/num_instrument_input_missing_lines",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of instrument missing lines detected in the input data, excluding data gaps. An instrument missing line is defined as any echo line physically absent from the input data file due to a failure by the instrument to produce the expected echo line."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "instrument_missing_lines_significant_flag",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/instrumentMissingLinesSignificantFlag",
+            "target_path": "/quality/downlink_quality/instrument_missing_lines_significant_flag",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Instrument missing lines significant flag. False if the percentage of instrument missing lines is less than or equal to the threshold value, true if the percentage of instrument missing lines is greater than the threshold value. The number of instrument missing lines is numInstrumentInputMissingLines."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "num_ssb_error_input_data_gaps",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/numSsbErrorInputDataGaps",
+            "target_path": "/quality/downlink_quality/num_ssb_error_input_data_gaps",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of gaps detected in the input data due to the SSB Error flag being set."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "ssb_error_gaps_in_input_data_significant_flag",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/ssbErrorGapsInInputDataSignificantFlag",
+            "target_path": "/quality/downlink_quality/ssb_error_gaps_in_input_data_significant_flag",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Significant SSB Error gaps in the input data flag. An SSB Error input data gap is defined as a contiguous block of N lines in which the SSB Error Flag is set to true (the value of N is predefined for each product). False if the number of SSB Error input gaps is less than or equal to the threshold value, true if number of SSB Error input data gaps is greater than the threshold value."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "num_ssb_error_input_missing_lines",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/numSsbErrorInputMissingLines",
+            "target_path": "/quality/downlink_quality/num_ssb_error_input_missing_lines",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of SSB Error missing lines detected in the input data, excluding data gaps. An SSB Error missing line is defined as any echo line in which the SSB Error Flag is the ISP secondary header is set to true."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "ssb_error_missing_lines_significant_flag",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/ssbErrorMissingLinesSignificantFlag",
+            "target_path": "/quality/downlink_quality/ssb_error_missing_lines_significant_flag",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "SSB Error missing lines significant flag. False if the percentage of SSB Error missing lines is less than or equal to the threshold value, true if the percentage of SSB Error missing lines is greater than the threshold value. The number of SSB Error missing lines is numSsbErrorInputMissingLines."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "chirp_source_used",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/chirpSourceUsed",
+            "target_path": "/quality/downlink_quality/chirp_source_used",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/chirp_source_enum"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Chirp source used during processing (Nominal or Extracted). This value is a copy of the value from the processingInformation record."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "pg_source_used",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/pgSourceUsed",
+            "target_path": "/quality/downlink_quality/pg_source_used",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/pg_source_enum"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "PG source used during processing (Model or Extracted). This value is a copy of the value from the processingInformation record."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "rrf_spectrum_used",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/rrfSpectrumUsed",
+            "target_path": "/quality/downlink_quality/rrf_spectrum_used",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/rrf_spectrum_enum"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Type of range replica function used (Unextended, Extended Flat, Extended Tapered). This value is a copy of the value from the processingOptions record."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "replica_reconstruction_failed_flag",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/replicaReconstructionFailedFlag",
+            "target_path": "/quality/downlink_quality/replica_reconstruction_failed_flag",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Chirp replica reconstruction failed or is of low quality flag. False if able to reconstruct at leaset one valid extracted replica during processing. True if unable to reconstruct any valid extracted replicas during processing. A replica is valid if it was successfully reconstructed and all quality measures were acceptable. If this flag is true then the processor uses the nominal range pulse for processing and a nominal elevation beam scaling factor."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "mean_pg_product_amplitude",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/meanPgProductAmplitude",
+            "target_path": "/quality/downlink_quality/mean_pg_product_amplitude",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Mean of all PG product amplitude values."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "std_dev_pg_product_amplitude",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/stdDevPgProductAmplitude",
+            "target_path": "/quality/downlink_quality/std_dev_pg_product_amplitude",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Standard deviation of all PG product amplitude values."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "mean_pg_product_phase",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/meanPgProductPhase",
+            "target_path": "/quality/downlink_quality/mean_pg_product_phase",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Mean value of all PG product phase values [radians]."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },        {
+            "short_name": "std_dev_pg_product_phase",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/stdDevPgProductPhase",
+            "target_path": "/quality/downlink_quality/std_dev_pg_product_phase",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Standard deviation of all PG product phase values [radians]."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "pg_product_derivation_failed_flag",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/pgProductDerivationFailedFlag",
+            "target_path": "/quality/downlink_quality/pg_product_derivation_failed_flag",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "PG product derivation failed flag. False if the percentage of invalid relative and absolute PG products is below the configured threshold; or, true otherwise. If this flag is set to true then the values from the PG product model will be used in place of the derived PG product values."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "invalid_downlink_params_flag",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/invalidDownlinkParamsFlag",
+            "target_path": "/quality/downlink_quality/invalid_downlink_params_flag",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Invalid downlink parameters flag.  False if all parameters read from the downlinked data were valid, true if any downlink parameter is out of range and therefore a default value has been used during processing."
                 },
                 "dimensions": [ "sub-image"]
             }
@@ -900,6 +1347,10 @@
                 "name": "int32",
                 "default_value": 0
             },
+            "bool": {
+                "name": "bool",
+                "default_value": false
+            },
             "polarisation_enum": {
                 "name": "int32",
                 "enumeration": {"HH": 0, "HV": 1, "VV":  2, "VH":  3},
@@ -913,6 +1364,21 @@
                     "WV1": 10, "WV2": 11,
                     "S1":  12, "S2": 13, "S3": 14, "S4": 15, "S5": 16, "S6": 17
                 },
+                "default_value": -1
+            },
+            "chirp_source_enum": {
+                "name": "int32",
+                "enumeration": {"Nominal": 0, "Extracted": 1},
+                "default_value": -1
+            },
+            "pg_source_enum": {
+                "name": "int32",
+                "enumeration": {"Extracted": 0, "Model": 1},
+                "default_value": -1
+            },
+            "rrf_spectrum_enum": {
+                "name": "int32",
+                "enumeration": {"Unextended": 0, "Extended Flat": 1, "Extended Tapered": 2},
                 "default_value": -1
             }
         }

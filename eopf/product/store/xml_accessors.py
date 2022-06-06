@@ -385,9 +385,10 @@ class XMLManifestAccessor(EOProductStore):
 
 
 class NDimensionalXPath:
-    def __init__(self, xml_etree_roots, xpath_list, namespaces=None):
+    def __init__(self, xml_etree_roots, xpath_list, expand_array_nodes=True):
         self._list = self._recursive_xpath(xml_etree_roots, xpath_list)
-        self._expand_array_nodes()
+        if expand_array_nodes:
+            self._expand_array_nodes()
         self._gen = None
 
     def _recursive_xpath(self, elem_list, xpath_list):
@@ -511,6 +512,12 @@ class XMLMultiSourceAccessor(EOProductStore):
             sorted_urls += [matching_url for matching_url in self.url if src_id in matching_url]
         self.url = sorted_urls
 
+    def _expand_array_nodes_from_target_type(self):
+        if 'enumeration' in self._target_type:
+            return False
+        else:
+            return True
+
     def _decode_function_from_target_type(self):
         if 'enumeration' in self._target_type:
             return lambda x, dic=self._target_type['enumeration']: dic[x]
@@ -523,6 +530,9 @@ class XMLMultiSourceAccessor(EOProductStore):
 
         elif self._target_type['name'] == 'int32':
             return lambda x: np.int32(x)
+
+        elif self._target_type['name'] == 'bool':
+            return lambda x: x == 'true' or x == 'True'
 
         else:
             raise NotImplementedError
@@ -546,7 +556,9 @@ class XMLMultiSourceAccessor(EOProductStore):
         """
         from eopf.product.core import EOVariable
 
-        nd_xml_elem = NDimensionalXPath(self._root, key.split('#'))
+        nd_xml_elem = NDimensionalXPath(self._root,
+                                        key.split('#'),
+                                        expand_array_nodes=self._expand_array_nodes_from_target_type())
         decode_function = self._decode_function_from_target_type()
         ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type['name'], self._target_type['default_value'])
         if len(ndarray.shape) == 0:

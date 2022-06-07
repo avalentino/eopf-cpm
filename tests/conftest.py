@@ -164,7 +164,7 @@ def S2A_MSIL1C(INPUT_DIR: str):
 @pytest.fixture
 def S1_L1(INPUT_DIR: str):
     """Path to a S1 LEVEL 1 product"""
-    file_name = "S1?*_1S*.SAFE"
+    file_name = "S1?*_1*.SAFE"
     glob_path = os.path.join(INPUT_DIR, file_name)
     return f"file://{glob.glob(glob_path)[0]}"
 

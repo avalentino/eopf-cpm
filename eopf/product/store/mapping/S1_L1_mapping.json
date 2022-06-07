@@ -1317,6 +1317,262 @@
                 },
                 "dimensions": [ "sub-image"]
             }
+        },
+        {
+            "short_name": "i_bias",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/rawDataAnalysisQuality/iBias",
+            "target_path": "/quality/raw_data_analysis_quality/i_bias",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Calculated I bias. This value is a copy of the value from the rawDataAnalysis record."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "i_bias_significance_flag",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/rawDataAnalysisQuality/iBiasSignificanceFlag",
+            "target_path": "/quality/raw_data_analysis_quality/i_bias_significance_flag",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "I bias significance, true if I bias falls within acceptable range, false otherwise."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "q_bias",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/rawDataAnalysisQuality/qBias",
+            "target_path": "/quality/raw_data_analysis_quality/q_bias",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Calculated Q bias. This value is a copy of the value from the rawDataAnalysis record."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "q_bias_significance_flag",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/rawDataAnalysisQuality/qBiasSignificanceFlag",
+            "target_path": "/quality/raw_data_analysis_quality/q_bias_significance_flag",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Q bias significance, true if Q bias falls within acceptable range, false otherwise."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "iq_gain_imbalance",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/rawDataAnalysisQuality/iqGainImbalance",
+            "target_path": "/quality/raw_data_analysis_quality/iq_gain_imbalance",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Calculated I/Q gain imbalance. This value is a copy of the value from the rawDataAnalysis record."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "iq_gain_significance_flag",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/rawDataAnalysisQuality/iqGainSignificanceFlag",
+            "target_path": "/quality/raw_data_analysis_quality/iq_gain_significance_flag",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "I/Q Gain Significance, true if I/Q gain imbalance falls within acceptable range, false otherwise."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "iq_quadrature_departure",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/rawDataAnalysisQuality/iqQuadratureDeparture",
+            "target_path": "/quality/raw_data_analysis_quality/iq_quadrature_departure",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "I/Q Gain Significance, true if I/Q gain imbalance falls within acceptable range, false otherwise."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "iq_quadrature_departure_significance_flag",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/rawDataAnalysisQuality/iqQuadratureDepartureSignificanceFlag",
+            "target_path": "/quality/raw_data_analysis_quality/iq_quadrature_departure_significance_flag",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "I/Q Quadrature Departure Significance, true if quadrature departure falls within acceptable range, false otherwise."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "dc_method",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/dopplerCentroidQuality/dcMethod",
+            "target_path": "/quality/doppler_centroid_quality/dc_method",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/dc_method_enum"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Doppler centroid estimation method used during processing. Both the Doppler centroid (DC) calculated from orbit geometry and the DC estimated from the raw data are annotated within the Doppler data set; however, this parameter describes the actual DC method used during image processing. This value is a copy of the value from the processingOptions record."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "doppler_centroid_uncertain_flag",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/dopplerCentroidQuality/dopplerCentroidUncertainFlag9",
+            "target_path": "/quality/doppler_centroid_quality/doppler_centroid_uncertain_flag",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Doppler centroid uncertain flag. False if the root mean squared (RMS) error for the DCE method used for image processing is less than the specified thresholdvalue, true if the RMS error is greater than or equal to the specified thresholdvalue. Note: if more than one Doppler centroid estimation is performed, the flag is set if any RMS error is greater than or equal to the threshold."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "output_data_mean_re",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/imageQuality/imageStatistics/outputDataMean/re",
+            "target_path": "/quality/image_quality/output_data_mean_re",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Mean value of output data (real part)."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "output_data_mean_im",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/imageQuality/imageStatistics/outputDataMean/im",
+            "target_path": "/quality/image_quality/output_data_mean_im",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Mean value of output data (immaginary part)."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "output_data_std_dev_re",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/imageQuality/imageStatistics/outputDataStdDev/re",
+            "target_path": "/quality/image_quality/output_data_std_dev_re",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Standard deviation of output data (real part)."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "output_data_std_dev_im",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/imageQuality/imageStatistics/outputDataStdDev/im",
+            "target_path": "/quality/image_quality/output_data_std_dev_im",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Standard deviation of output data (immaginary part)."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "output_data_mean_outside_nominal_range_flag",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/imageQuality/imageStatistics/outputDataStdDev/outputDataMeanOutsideNominalRangeFlag",
+            "target_path": "/quality/image_quality/output_data_mean_outside_nominal_range_flag",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Output data mean outside nominal range flag. False if the mean of I and Q output values for SLC image or mean of detected pixels for a detected product, are both within specified range from expected mean. For expected mean of x, the measured mean must fall between x-threshold to x+threshold. True otherwise."
+                },
+                "dimensions": [ "sub-image"]
+            }
+        },
+        {
+            "short_name": "output_data_st_dev_outside_nominal_range_flag",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/imageQuality/imageStatistics/outputDataStdDev/outputDataStDevOutsideNominalRangeFlag",
+            "target_path": "/quality/image_quality/output_data_st_dev_outside_nominal_range_flag",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Output data standard deviation outside nominal range flag. False if the std. dev. of I and Q output values for SLC image or std. dev. of detected pixels for a detected product, are both within specified range from expected std. dev. For expected std. dev. of x, the measured std. dev. must fall between x-threshold to x+threshold.  True otherwise."
+                },
+                "dimensions": [ "sub-image"]
+            }
         }
     ],
     "xml_mapping": {
@@ -1379,6 +1635,11 @@
             "rrf_spectrum_enum": {
                 "name": "int32",
                 "enumeration": {"Unextended": 0, "Extended Flat": 1, "Extended Tapered": 2},
+                "default_value": -1
+            },
+            "dc_method_enum": {
+                "name": "int32",
+                "enumeration": {"Data Analysis": 0, "Orbit and Attitude": 1, "Pre-defined": 2},
                 "default_value": -1
             }
         }

@@ -538,6 +538,10 @@ class XMLMultiSourceAccessor(EOProductStore):
 
         elif self._target_type['name'] == 'complex64':
             return lambda x: float(x.find('re').text) + 1j * float(x.find('im').text)
+
+        elif self._target_type['name'] == '|S128':
+            return lambda x: x.text
+
         else:
             raise NotImplementedError
 

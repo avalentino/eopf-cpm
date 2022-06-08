@@ -1573,6 +1573,1046 @@
                 },
                 "dimensions": [ "sub-image"]
             }
+        },
+        {
+            "short_name": "downlink_info_swath",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#swath",
+            "target_path": "/quality/downlink_information/swath",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/swath_enum"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Swath from which this downlink information data was extracted."
+                },
+                "dimensions": [ "sub-image", "downlink_information"]
+            }
+        },
+        {
+            "short_name": "downlink_information_azimuth_time",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#azimuthTime",
+            "target_path": "/quality/downlink_information/azimuth_time",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/datetime"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Zero Doppler azimuth time at which this set of downlink information applies [UTC]."
+                },
+                "dimensions": [ "sub-image", "downlink_information"]
+            }
+        },
+        {
+            "short_name": "downlink_information_first_line_sensing_time",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#firstLineSensingTime",
+            "target_path": "/quality/downlink_information/first_line_sensing_time",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/datetime"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Sensing time of first line of input data [UTC]."
+                },
+                "dimensions": [ "sub-image", "downlink_information"]
+            }
+        },
+        {
+            "short_name": "downlink_information_last_line_sensing_time",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#lastLineSensingTime",
+            "target_path": "/quality/downlink_information/last_line_sensing_time",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/datetime"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Sensing time of last line of input data [UTC]."
+                },
+                "dimensions": [ "sub-image", "downlink_information"]
+            }
+        },
+        {
+            "short_name": "downlink_information_prf",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#prf",
+            "target_path": "/quality/downlink_information/prf",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Pulse repetition frequency (PRF) of the input raw data [Hz].  This is the inverse of the PRI extracted from the downlink for this swath."
+                },
+                "dimensions": [ "sub-image", "downlink_information"]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_sync_marker",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrSyncMarker",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_sync_marker",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the sync marker field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_data_take_id",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrDataTakeId",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_data_take_id",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the data take identifier field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_ecc_number",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrEccNumber",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_ecc_number",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the ECC number field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_test_mode",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrTestMode",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_test_mode",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the test mode field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_rx_channel_id",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrRxChannelId",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_rx_channel_id",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the Rx channel identifier field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_instrument_config_id",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrInstrumentConfigId",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_instrument_config_id",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the instrument configuration identifier field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_packet_count",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrPacketCount",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_packet_count",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the space packet count field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_pri_count",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrPriCount",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_pri_count",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the PRI count field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_ssb_error_flag",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrSsbErrorFlag",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_ssb_error_flag",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of packets in which the SSB Error Flag is set to true."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_baq_mode",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrBaqMode",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_baq_mode",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the BAQ mode field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_baq_block_length",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrBaqBlockLength",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_baq_block_length",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the BAQ block length field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_range_decimation",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrRangeDecimation",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_range_decimation",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the range decimation field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_rx_gain",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrRxGain",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_rx_gain",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the Rx gain field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_tx_ramp_rate",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrTxRampRate",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_tx_ramp_rate",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the Tx ramp rate field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_tx_pulse_start_frequency",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrTxPulseStartFrequency",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_tx_pulse_start_frequency",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the Tx pulse start frequency field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_rank",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrRank",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_rank",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the rank field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_pri",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrPri",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_pri",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the PRI code field"
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_swst",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrSwst",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_swst",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the sampling window start time field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_swl",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrSwl",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_swl",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the sampling window length (SWL) field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_polarisation",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrPolarisation",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_polarisation",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the polarisation field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_temp_comp",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrTempComp",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_temp_comp",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the temperature compensation field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_elevation_beam_address",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrElevationBeamAddress",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_elevation_beam_address",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the elevation beam address field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_azimuth_beam_address",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrAzimuthBeamAddress",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_azimuth_beam_address",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the azimuth beam address field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_sas_test_mode",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrSasTestMode",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_sas_test_mode",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the SAS test mode field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_cal_type",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrCalType",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_cal_type",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the calibration operation type field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_calibration_beam_address",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrCalibrationBeamAddress",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_calibration_beam_address",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the calibration beam address field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_cal_mode",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrCalMode",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_cal_mode",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the calibration mode field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_tx_pulse_number",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrTxPulseNumber",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_tx_pulse_number",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the Tx pulse number field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_signal_type",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrSignalType",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_signal_type",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the signal type field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_swap_flag",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrSwapFlag",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_swap_flag",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the swap flag field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_swath_number",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrSwathNumber",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_swath_number",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the swath number field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_err_number_of_quads",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrNumberOfQuads",
+            "target_path": "/quality/downlink_information/bit_error_count/num_err_number_of_quads",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of errors detected in the number of quads field."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "bit_error_count_num_isp_header_errors",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numIspHeaderErrors",
+            "target_path": "/quality/downlink_information/bit_error_count/num_isp_header_errors",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Total number of errors detected in ISP headers."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "downlink_values_pri",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/pri",
+            "target_path": "/quality/downlink_information/downlink_values/pri",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Pulse Repetition Interval [s]."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "downlink_values_rank",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/rank",
+            "target_path": "/quality/downlink_information/downlink_values/rank",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "The number of PRI between transmitted pulse and return echo."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "downlink_values_ecc_number",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/eccNumber",
+            "target_path": "/quality/downlink_information/downlink_values/ecc_number",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "The ECC number of the measurement or test mode."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "downlink_values_rx_channel_id",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/rxChannelId",
+            "target_path": "/quality/downlink_information/downlink_values/rx_channel_id",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Receive channel identifier."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "downlink_values_instrument_config_id",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/instrumentConfigId",
+            "target_path": "/quality/downlink_information/downlink_values/instrument_config_id",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Instrument configuration identifier."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "downlink_values_rx_gain",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/rxGain",
+            "target_path": "/quality/downlink_information/downlink_values/rx_gain",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Applied value of the commandable Rx attenuation in the receiver channel of the SES."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "downlink_values_tx_pulse_length",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/txPulseLength",
+            "target_path": "/quality/downlink_information/downlink_values/tx_pulse_length",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Transmit pulse length [s]. This field is set as follows:1- If the nominalTxPulseLength value in the AUX_INS data is greater than zero and less than the txPulseLength extracted from the ISP headers, then this field is set to the nominalTxPulseLength from the input AUX_INS data; otherwise,2- this field is set to the txPulseLength extracted from the ISP headers."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "downlink_values_tx_pulse_start_frequency",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/txPulseStartFrequency",
+            "target_path": "/quality/downlink_information/downlink_values/tx_pulse_start_frequency",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Starting frequency of the transmit pulse [Hz]."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "downlink_values_tx_pulse_ramp_rate",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/txPulseRampRate",
+            "target_path": "/quality/downlink_information/downlink_values/tx_pulse_ramp_rate",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "The linear FM rate at which the frequency changes over the pulse duration [Hz/s]."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "downlink_values_swath_number",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/swathNumber",
+            "target_path": "/quality/downlink_information/downlink_values/swath_number",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "SPPDU swath number identifier"
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "downlink_values_swst_azimuth_time",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/swstList/swst/azimuthTime",
+            "target_path": "/quality/downlink_information/downlink_values/swst_azimuth_time",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/datetime"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Zero Doppler azimuth time of sampling window start change [UTC]."
+                },
+                "dimensions": [ "sub-image", "downlink_information", "swst"]
+            }
+        },
+        {
+            "short_name": "downlink_values_swst_value",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/swstList/swst/value",
+            "target_path": "/quality/downlink_information/downlink_values/swst_value",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Sampling window start time [s]."
+                },
+                "dimensions": [ "sub-image", "downlink_information", "swst"]
+            }
+        },
+        {
+            "short_name": "downlink_values_swl_azimuth_time",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/swlList/swl/azimuthTime",
+            "target_path": "/quality/downlink_information/downlink_values/swl_azimuth_time",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/datetime"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Zero Doppler azimuth time of sampling window length change [UTC]."
+                },
+                "dimensions": [ "sub-image", "downlink_information", "swl"]
+            }
+        },
+        {
+            "short_name": "downlink_values_swl_value",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/swlList/swl/value",
+            "target_path": "/quality/downlink_information/downlink_values/swl_value",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Sampling window length [s]."
+                },
+                "dimensions": [ "sub-image", "downlink_information", "swl"]
+            }
+        },
+        {
+            "short_name": "data_format_baq_block_length",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/dataFormat/baqBlockLength",
+            "target_path": "/quality/downlink_information/downlink_values/data_format/baq_block_length",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "BAQ block length for all packets."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "data_format_echo_format",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/dataFormat/echoFormat",
+            "target_path": "/quality/downlink_information/downlink_values/data_format/echo_format",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/data_format_enum"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Data format of echo packets."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "data_format_noise_format",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/dataFormat/noiseFormat",
+            "target_path": "/quality/downlink_information/downlink_values/data_format/noise_format",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/data_format_enum"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Data format of noise packets."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "data_format_calibration_format",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/dataFormat/calibrationFormat",
+            "target_path": "/quality/downlink_information/downlink_values/data_format/calibration_format",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/data_format_enum"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Data format of calibration packets."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "data_format_mean_bit_rate",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/dataFormat/meanBitRate",
+            "target_path": "/quality/downlink_information/downlink_values/data_format/mean_bit_rate",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "The calculated mean bit rate of FDBAQ decompression for the entire segment [Mbps]."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "range_decimation_decimation_filter_bandwidth",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/range_decimation/decimationFilterBandwidth",
+            "target_path": "/quality/downlink_information/downlink_values/range_decimation/decimation_filter_bandwidth",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Filter bandwidth used to decimate the SAR signal data [Hz]."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "range_decimation_sampling_frequency_after_decimation",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/range_decimation/samplingFrequencyAfterDecimation",
+            "target_path": "/quality/downlink_information/downlink_values/range_decimation/sampling_frequency_after_decimation",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Sampling frequency of the SAR signal data after decimation [Hz].  This frequency is equivalent to the to the sampling frequency before decimation multiplied by the decimation ratio."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "range_decimation_filter_length",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/range_decimation/filterLength",
+            "target_path": "/quality/downlink_information/downlink_values/range_decimation/filter_length",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Length of the decimation filter [samples]."
+                },
+                "dimensions": [ "sub-image", "downlink_information" ]
+            }
+        },
+        {
+            "short_name": "pointing_status_azimuth_time",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/pointingStatusList/pointingStatus#azimuthTime",
+            "target_path": "/quality/downlink_information/downlink_values/pointing_status/azimuth_time",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/datetime"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Zero Doppler azimuth time at which antenna pattern applies [UTC]."
+                },
+                "dimensions": [ "sub-image", "downlink_information", "pointing_status" ]
+            }
+        },
+        {
+            "short_name": "pointing_status_aocs_op_mode",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/pointingStatusList/pointingStatus#aocsOpMode",
+            "target_path": "/quality/downlink_information/downlink_values/pointing_status/aocs_op_mode",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/aocs_op_mode_enum"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "AOCS operational mode."
+                },
+                "dimensions": [ "sub-image", "downlink_information", "pointing_status" ]
+            }
+        },
+        {
+            "short_name": "pointing_status_roll_error_flag",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/pointingStatusList/pointingStatus#rollErrorFlag",
+            "target_path": "/quality/downlink_information/downlink_values/pointing_status/roll_error_flag",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Roll error status. Set to false when the roll axis is fine pointed and set to true when the roll axis is degraded."
+                },
+                "dimensions": [ "sub-image", "downlink_information", "pointing_status" ]
+            }
+        },
+        {
+            "short_name": "pointing_status_pitch_error_flag",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/pointingStatusList/pointingStatus#pitchErrorFlag",
+            "target_path": "/quality/downlink_information/downlink_values/pointing_status/pitch_error_flag",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Pitch error status. Set to false when the pitch axis is fine pointed and set to true when the pitch axis is degraded."
+                },
+                "dimensions": [ "sub-image", "downlink_information", "pointing_status" ]
+            }
+        },
+        {
+            "short_name": "pointing_status_yaw_error_flag",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/pointingStatusList/pointingStatus#yawErrorFlag",
+            "target_path": "/quality/downlink_information/downlink_values/pointing_status/yaw_error_flag",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Yaw error status. Set to false when the yaw axis is fine pointed and set to true when the yaw axis is degraded."
+                },
+                "dimensions": [ "sub-image", "downlink_information", "pointing_status" ]
+            }
         }
     ],
     "xml_mapping": {
@@ -1640,6 +2680,18 @@
             "dc_method_enum": {
                 "name": "int32",
                 "enumeration": {"Data Analysis": 0, "Orbit and Attitude": 1, "Pre-defined": 2},
+                "default_value": -1
+            },
+            "data_format_enum": {
+                "name": "int32",
+                "enumeration": {"Full 8 Bit": 0, "SM": 1, "FBAQ 2 Bit": 2, "FBAQ 3 Bit": 3, "FBAQ 4 Bit": 4,
+                                "FBAQ 5 Bit": 5, "None": 6, "FDBAQ": 7, "BAQ 3 Bit": 8, "BAQ 4 Bit": 9,
+                                "BAQ 5 Bit": 10, "Decimation": 11, "Bypass": 12},
+                "default_value": -1
+            },
+            "aocs_op_mode_enum": {
+                "name": "int32",
+                "enumeration": {"No Mode": 0, "Normal Pointing Mode": 1, "Orbit Control Mode": 2},
                 "default_value": -1
             }
         }

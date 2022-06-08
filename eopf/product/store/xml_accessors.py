@@ -393,7 +393,7 @@ class NDimensionalXPath:
 
     def _recursive_xpath(self, elem_list, xpath_list):
         if len(xpath_list) == 1:
-            return [elem.xpath(xpath_list[0]) for elem in elem_list]
+            return [extracted[0] if len(extracted := elem.xpath(xpath_list[0])) == 1 else extracted for elem in elem_list]
         else:
             return [self._recursive_xpath(elem.xpath(xpath_list[0]), xpath_list[1:]) for elem in elem_list]
 
@@ -563,8 +563,6 @@ class XMLMultiSourceAccessor(EOProductStore):
         ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type['name'], self._target_type['default_value'])
         if len(ndarray.shape) == 0:
             raise KeyError
-        if ndarray.shape[-1] == 1:
-            ndarray = ndarray.squeeze(axis=-1)
         return EOVariable(data=ndarray)
 
     def __iter__(self) -> Iterator[str]:

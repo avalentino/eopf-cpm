@@ -387,7 +387,7 @@
                 "attributes": {
                     "long_name": "Zero Doppler azimuth time of the first line of this burst [UTC]."
                 },
-                "dimensions": [ "sub-image, burst"]
+                "dimensions": [ "sub-image", "burst"]
             }
         },
         {
@@ -403,7 +403,7 @@
                 "attributes": {
                     "long_name": "Zero Doppler azimuth time of the first line of this burst relative to the Ascending Node Crossing (ANX) time. [s]."
                 },
-                "dimensions": [ "sub-image, burst"]
+                "dimensions": [ "sub-image", "burst"]
             }
         },
         {
@@ -419,7 +419,7 @@
                 "attributes": {
                     "long_name": "Sensing time of the first input line of this burst [UTC]."
                 },
-                "dimensions": [ "sub-image, burst"]
+                "dimensions": [ "sub-image", "burst"]
             }
         },
         {
@@ -1464,7 +1464,7 @@
         },
         {
             "short_name": "doppler_centroid_uncertain_flag",
-            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/dopplerCentroidQuality/dopplerCentroidUncertainFlag9",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/dopplerCentroidQuality/dopplerCentroidUncertainFlag",
             "target_path": "/quality/doppler_centroid_quality/doppler_centroid_uncertain_flag",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -1544,7 +1544,7 @@
         },
         {
             "short_name": "output_data_mean_outside_nominal_range_flag",
-            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/imageQuality/imageStatistics/outputDataStdDev/outputDataMeanOutsideNominalRangeFlag",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/imageQuality/outputDataMeanOutsideNominalRangeFlag",
             "target_path": "/quality/image_quality/output_data_mean_outside_nominal_range_flag",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -1560,7 +1560,7 @@
         },
         {
             "short_name": "output_data_st_dev_outside_nominal_range_flag",
-            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/imageQuality/imageStatistics/outputDataStdDev/outputDataStDevOutsideNominalRangeFlag",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/imageQuality/outputDataStDevOutsideNominalRangeFlag",
             "target_path": "/quality/image_quality/output_data_st_dev_outside_nominal_range_flag",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -2488,7 +2488,7 @@
         },
         {
             "short_name": "range_decimation_decimation_filter_bandwidth",
-            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/range_decimation/decimationFilterBandwidth",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/rangeDecimation/decimationFilterBandwidth",
             "target_path": "/quality/downlink_information/downlink_values/range_decimation/decimation_filter_bandwidth",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -2504,7 +2504,7 @@
         },
         {
             "short_name": "range_decimation_sampling_frequency_after_decimation",
-            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/range_decimation/samplingFrequencyAfterDecimation",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/rangeDecimation/samplingFrequencyAfterDecimation",
             "target_path": "/quality/downlink_information/downlink_values/range_decimation/sampling_frequency_after_decimation",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -2520,7 +2520,7 @@
         },
         {
             "short_name": "range_decimation_filter_length",
-            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/range_decimation/filterLength",
+            "source_path": "annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/rangeDecimation/filterLength",
             "target_path": "/quality/downlink_information/downlink_values/range_decimation/filter_length",
             "item_format": "xmlmultisource",
             "accessor_config": {

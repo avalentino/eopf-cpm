@@ -4293,6 +4293,582 @@
                 },
                 "dimensions": [ "sub-image", "input_dimension" ]
             }
+        },
+        {
+            "short_name": "rfi_mitigation_applied",
+            "source_path": "annotation/rfi/rfi-s1*.xml:rfiMitigationApplied",
+            "target_path": "/quality/rfi/rfi_mitigation_applied",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/rfi_mitigation_applied_enum"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Type of RFI mitigation applied to the data set."
+                },
+                "dimensions": [ "sub-image" ]
+            }
+        },
+        {
+            "short_name": "rfi_detection_from_noise_report_noise_sensing_time",
+            "source_path": "annotation/rfi/rfi-s1*.xml:rfiDetectionFromNoiseReportList/rfiDetectionFromNoiseReport#noiseSensingTime",
+            "target_path": "/quality/rfi/rfi_detection_from_noise_report/noise_sensing_time",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/datetime"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Sensing time of the noise sequence [UTC]."
+                },
+                "dimensions": [ "sub-image", "rfi_detection_from_noise_report" ]
+            }
+        },
+        {
+            "short_name": "rfi_detection_from_noise_report_rfi_detected",
+            "source_path": "annotation/rfi/rfi-s1*.xml:rfiDetectionFromNoiseReportList/rfiDetectionFromNoiseReport#rfiDetected",
+            "target_path": "/quality/rfi/rfi_detection_from_noise_report/rfi_detected",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "True if RFI was detected in the noise sequence."
+                },
+                "dimensions": [ "sub-image", "rfi_detection_from_noise_report" ]
+            }
+        },
+        {
+            "short_name": "rfi_detection_from_noise_report_max_kl_divergence",
+            "source_path": "annotation/rfi/rfi-s1*.xml:rfiDetectionFromNoiseReportList/rfiDetectionFromNoiseReport#maxKlDivergence",
+            "target_path": "/quality/rfi/rfi_detection_from_noise_report/max_kl_divergence",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Maximum value of the KL divergence statisatic in the noise sequence."
+                },
+                "dimensions": [ "sub-image", "rfi_detection_from_noise_report" ]
+            }
+        },
+        {
+            "short_name": "rfi_detection_from_noise_report_max_fisher_z",
+            "source_path": "annotation/rfi/rfi-s1*.xml:rfiDetectionFromNoiseReportList/rfiDetectionFromNoiseReport#maxFisherZ",
+            "target_path": "/quality/rfi/rfi_detection_from_noise_report/max_fisher_z",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Maximum value of Fisher's Z statistic in the noise sequence."
+                },
+                "dimensions": [ "sub-image", "rfi_detection_from_noise_report" ]
+            }
+        },
+        {
+            "short_name": "rfi_detection_from_noise_report_max_rfi_psd",
+            "source_path": "annotation/rfi/rfi-s1*.xml:rfiDetectionFromNoiseReportList/rfiDetectionFromNoiseReport#maxRfiPsd",
+            "target_path": "/quality/rfi/rfi_detection_from_noise_report/max_rfi_psd",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Maximum power spectral density recorded in a frequency bin containing RFI. It is zero if no RFI was found."
+                },
+                "dimensions": [ "sub-image", "rfi_detection_from_noise_report" ]
+            }
+        },
+        {
+            "short_name": "rfi_burst_report_azimuth_time",
+            "source_path": "annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#azimuthTime",
+            "target_path": "/quality/rfi/rfi_burst_report/azimuth_time",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/datetime"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Zero Doppler azimuth time of the first line of the processing block [UTC]."
+                },
+                "dimensions": [ "sub-image", "rfi_burst_report" ]
+            }
+        },
+        {
+            "short_name": "rfi_burst_report_in_band_out_band_power_ratio",
+            "source_path": "annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#inBandOutBandPowerRatio",
+            "target_path": "/quality/rfi/rfi_burst_report/in_band_out_band_power_ratio",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Ratio between the in-band and out-of-band power of the burst."
+                },
+                "dimensions": [ "sub-image", "rfi_burst_report" ]
+            }
+        },
+        {
+            "short_name": "time_domain_rfi_report_percentage_affected_lines",
+            "source_path": "annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#timeDomainRfiReport/percentageAffectedLines",
+            "target_path": "/quality/rfi/rfi_burst_report/time_domain_rfi_report/percentage_affected_lines",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Percentage of level-0 lines affected by isolated RFI."
+                },
+                "dimensions": [ "sub-image", "rfi_burst_report" ]
+            }
+        },
+        {
+            "short_name": "time_domain_rfi_report_avg_percentage_affected_samples",
+            "source_path": "annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#timeDomainRfiReport/avgPercentageAffectedSamples",
+            "target_path": "/quality/rfi/rfi_burst_report/time_domain_rfi_report/avg_percentage_affected_samples",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Average percentage of affected level-0 samples in the lines containing RFI."
+                },
+                "dimensions": [ "sub-image", "rfi_burst_report" ]
+            }
+        },
+        {
+            "short_name": "time_domain_rfi_report_max_percentage_affected_samples",
+            "source_path": "annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#timeDomainRfiReport/maxPercentageAffectedSamples",
+            "target_path": "/quality/rfi/rfi_burst_report/time_domain_rfi_report/max_percentage_affected_samples",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Maximum percentage of level-0 samples affected by RFI in the same line."
+                },
+                "dimensions": [ "sub-image", "rfi_burst_report" ]
+            }
+        },
+        {
+            "short_name": "frequency_domain_rfi_burst_report_num_sub_blocks",
+            "source_path": "annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#frequencyDomainRfiBurstReport/numSubBlocks",
+            "target_path": "/quality/rfi/rfi_burst_report/frequency_domain_rfi_burst_report/num_sub_blocks",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of sub-blocks in the current burst."
+                },
+                "dimensions": [ "sub-image", "rfi_burst_report" ]
+            }
+        },
+        {
+            "short_name": "frequency_domain_rfi_burst_report_sub_block_size",
+            "source_path": "annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#frequencyDomainRfiBurstReport/subBlockSize",
+            "target_path": "/quality/rfi/rfi_burst_report/frequency_domain_rfi_burst_report/sub_block_size",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Number of lines in each sub-block."
+                },
+                "dimensions": [ "sub-image", "rfi_burst_report" ]
+            }
+        },
+        {
+            "short_name": "frequency_domain_rfi_burst_report_percentage_blocks_persistent_rfi",
+            "source_path": "annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#frequencyDomainRfiBurstReport/percentageBlocksPersistentRfi",
+            "target_path": "/quality/rfi/rfi_burst_report/frequency_domain_rfi_burst_report/percentage_blocks_persistent_rfi",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Percentage of processing blocks affected by persistent RFI."
+                },
+                "dimensions": [ "sub-image", "rfi_burst_report" ]
+            }
+        },
+        {
+            "short_name": "frequency_domain_rfi_burst_report_max_percentage_bw_affected_persistent_rfi",
+            "source_path": "annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#frequencyDomainRfiBurstReport/maxPercentageBWAffectedPersistentRfi",
+            "target_path": "/quality/rfi/rfi_burst_report/frequency_domain_rfi_burst_report/max_percentage_bw_affected_persistent_rfi",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Max percentage bandwidth affected by persistent RFI in a single processing block."
+                },
+                "dimensions": [ "sub-image", "rfi_burst_report" ]
+            }
+        },
+        {
+            "short_name": "isolated_rfi_report_percentage_affected_lines",
+            "source_path": "annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#frequencyDomainRfiBurstReport/isolatedRfiReport/percentageAffectedLines",
+            "target_path": "/quality/rfi/rfi_burst_report/frequency_domain_rfi_burst_report/isolated_rfi_report/percentage_affected_lines",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Percentage of level-0 lines affected by isolated RFI."
+                },
+                "dimensions": [ "sub-image", "rfi_burst_report" ]
+            }
+        },
+        {
+            "short_name": "isolated_rfi_report_max_percentage_affected_bw",
+            "source_path": "annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#frequencyDomainRfiBurstReport/isolatedRfiReport/maxPercentageAffectedBW",
+            "target_path": "/quality/rfi/rfi_burst_report/frequency_domain_rfi_burst_report/isolated_rfi_report/max_percentage_affected_bw",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Max percentage of bandwidth affected by isolated RFI in a single line."
+                },
+                "dimensions": [ "sub-image", "rfi_burst_report" ]
+            }
+        },
+        {
+            "short_name": "absolute_calibration_constant",
+            "source_path": "annotation/calibration/calibration-s1*.xml:calibrationInformation/absoluteCalibrationConstant",
+            "target_path": "/quality/calibration/absolute_calibration_constant",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Swath dependent absolute calibration constant."
+                },
+                "dimensions": [ "sub-image" ]
+            }
+        },
+        {
+            "short_name": "calibration_vectors_azimuth_time",
+            "source_path": "annotation/calibration/calibration-s1*.xml:calibrationVectorList/calibrationVector#azimuthTime",
+            "target_path": "/quality/calibration/calibration_vectors/azimuth_time",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/datetime"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Zero Doppler azimuth time at which calibration vector applies."
+                },
+                "dimensions": [ "sub-image", "calibration_vector" ]
+            }
+        },
+        {
+            "short_name": "calibration_vectors_line",
+            "source_path": "annotation/calibration/calibration-s1*.xml:calibrationVectorList/calibrationVector#line",
+            "target_path": "/quality/calibration/calibration_vectors/line",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Image line at which the calibration vector applies."
+                },
+                "dimensions": [ "sub-image", "calibration_vector" ]
+            }
+        },
+        {
+            "short_name": "calibration_vectors_pixel",
+            "source_path": "annotation/calibration/calibration-s1*.xml:calibrationVectorList/calibrationVector#pixel",
+            "target_path": "/quality/calibration/calibration_vectors/pixel",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Image pixel at which the calibration vector applies. This array contains the count attribute number of integer values (i.e. one value per point in the noise vectors), separated by spaces. The maximum length of this array will be one value for every pixel in an image line, however in general the vectors will be subsampled."
+                },
+                "dimensions": [ "sub-image", "calibration_vector", "sample" ]
+            }
+        },
+        {
+            "short_name": "calibration_vectors_sigma_nought",
+            "source_path": "annotation/calibration/calibration-s1*.xml:calibrationVectorList/calibrationVector#sigmaNought",
+            "target_path": "/quality/calibration/calibration_vectors/sigma_nought",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Sigma nought calibration vector. This array contains the count attribute number of floating point values separated by spaces. The values in this vector are aligned with the pixel vector. "
+                },
+                "dimensions": [ "sub-image", "calibration_vector", "sample" ]
+            }
+        },
+        {
+            "short_name": "calibration_vectors_beta_nought",
+            "source_path": "annotation/calibration/calibration-s1*.xml:calibrationVectorList/calibrationVector#betaNought",
+            "target_path": "/quality/calibration/calibration_vectors/beta_nought",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Beta nought calibration vector. This array contains the count attribute number of floating point values separated by spaces. The values in this vector are aligned with the pixel vector. "
+                },
+                "dimensions": [ "sub-image", "calibration_vector", "sample" ]
+            }
+        },
+        {
+            "short_name": "calibration_vectors_gamma",
+            "source_path": "annotation/calibration/calibration-s1*.xml:calibrationVectorList/calibrationVector#gamma",
+            "target_path": "/quality/calibration/calibration_vectors/gamma",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Gamma calibration vector. This array contains the count attribute number of floating point values separated by spaces. The values in this vector are aligned with the pixel vector. "
+                },
+                "dimensions": [ "sub-image", "calibration_vector", "sample" ]
+            }
+        },
+        {
+            "short_name": "calibration_vectors_dn",
+            "source_path": "annotation/calibration/calibration-s1*.xml:calibrationVectorList/calibrationVector#dn",
+            "target_path": "/quality/calibration/calibration_vectors/dn",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Digital number calibration vector. This array contains the count attribute number of floating point values separated by spaces. The values in this vector are aligned with the pixel vector. "
+                },
+                "dimensions": [ "sub-image", "calibration_vector", "sample" ]
+            }
+        },
+        {
+            "short_name": "noise_range_vectors_azimuth_time",
+            "source_path": "annotation/calibration/noise-s1*.xml:noiseRangeVectorList/noiseRangeVector#azimuthTime",
+            "target_path": "/quality/noise/range_vectors/azimuth_time",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/datetime"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Zero Doppler azimuth time at which noise vector applies [UTC]."
+                },
+                "dimensions": [ "sub-image", "noise_range_vector" ]
+            }
+        },
+        {
+            "short_name": "noise_range_vectors_line",
+            "source_path": "annotation/calibration/noise-s1*.xml:noiseRangeVectorList/noiseRangeVector#line",
+            "target_path": "/quality/noise/range_vectors/line",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Image line at which the noise vector applies. This array contains the count attribute number of integer values (i.e. one value per point in the noise vector), separated by spaces. The maximum length of this array will be one value for every line in an image pixel, however in general the vectors will be subsampled."
+                },
+                "dimensions": [ "sub-image", "noise_range_vector" ]
+            }
+        },
+        {
+            "short_name": "noise_range_vectors_pixel",
+            "source_path": "annotation/calibration/noise-s1*.xml:noiseRangeVectorList/noiseRangeVector#pixel",
+            "target_path": "/quality/noise/range_vectors/pixel",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Image pixel at which the noise vector applies. This array contains the count attribute number of integer values (i.e. one value per point in the noise vector), separated by spaces. The maximum length of this array will be one value for every pixel in an image line, however in general the vectors will be subsampled."
+                },
+                "dimensions": [ "sub-image", "noise_range_vector", "sample" ]
+            }
+        },
+        {
+            "short_name": "noise_range_vectors_noise_range_lut",
+            "source_path": "annotation/calibration/noise-s1*.xml:noiseRangeVectorList/noiseRangeVector#noiseRangeLut",
+            "target_path": "/quality/noise/range_vectors/noise_range_lut",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Range thermal noise correction vector power values. This array contains the count attribute number of floating point values separated by spaces. "
+                },
+                "dimensions": [ "sub-image", "noise_range_vector", "sample" ]
+            }
+        },
+        {
+            "short_name": "noise_azimuth_vectors_swath",
+            "source_path": "annotation/calibration/noise-s1*.xml:noiseAzimuthVectorList/noiseAzimuthVector#swath",
+            "target_path": "/quality/noise/azimuth_vectors/swath",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/swath_enum"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Swath to which the noise vector applies."
+                },
+                "dimensions": [ "sub-image", "noise_azimuth_vector" ]
+            }
+        },
+        {
+            "short_name": "noise_azimuth_vectors_first_azimuth_line",
+            "source_path": "annotation/calibration/noise-s1*.xml:noiseAzimuthVectorList/noiseAzimuthVector#firstAzimuthLine",
+            "target_path": "/quality/noise/azimuth_vectors/first_azimuth_line",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "The first line at which this annotation applies."
+                },
+                "dimensions": [ "sub-image", "noise_azimuth_vector" ]
+            }
+        },
+        {
+            "short_name": "noise_azimuth_vectors_last_azimuth_line",
+            "source_path": "annotation/calibration/noise-s1*.xml:noiseAzimuthVectorList/noiseAzimuthVector#lastAzimuthLine",
+            "target_path": "/quality/noise/azimuth_vectors/last_azimuth_line",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "The last line at which this annotation applies."
+                },
+                "dimensions": [ "sub-image", "noise_azimuth_vector" ]
+            }
+        },
+        {
+            "short_name": "noise_azimuth_vectors_first_range_sample",
+            "source_path": "annotation/calibration/noise-s1*.xml:noiseAzimuthVectorList/noiseAzimuthVector#firstRangeSample",
+            "target_path": "/quality/noise/azimuth_vectors/first_range_sample",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "The first sample at which this annotation applies."
+                },
+                "dimensions": [ "sub-image", "noise_azimuth_vector" ]
+            }
+        },
+        {
+            "short_name": "noise_azimuth_vectors_last_range_sample",
+            "source_path": "annotation/calibration/noise-s1*.xml:noiseAzimuthVectorList/noiseAzimuthVector#lastRangeSample",
+            "target_path": "/quality/noise/azimuth_vectors/last_range_sample",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "The last sample at which this annotation applies."
+                },
+                "dimensions": [ "sub-image", "noise_azimuth_vector" ]
+            }
+        },
+        {
+            "short_name": "noise_azimuth_vectors_line",
+            "source_path": "annotation/calibration/noise-s1*.xml:noiseAzimuthVectorList/noiseAzimuthVector#line",
+            "target_path": "/quality/noise/azimuth_vectors/line",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Image line at which the noise vector applies. This array contains the count attribute number of integer values (i.e. one value per point in the noise vector), separated by spaces. The maximum length of this array will be one value for every line in an image pixel, however in general the vectors will be subsampled."
+                },
+                "dimensions": [ "sub-image", "noise_azimuth_vector", "line" ]
+            }
+        },
+        {
+            "short_name": "noise_azimuth_vectors_noise_azimuth_lut",
+            "source_path": "annotation/calibration/noise-s1*.xml:noiseAzimuthVectorList/noiseAzimuthVector#noiseAzimuthLut",
+            "target_path": "/quality/noise/azimuth_vectors/noise_azimuth_lut",
+            "item_format": "xmlmultisource",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "Azimuth thermal noise correction vector power values. This array contains the count attribute number of floating point values separated by spaces. "
+                },
+                "dimensions": [ "sub-image", "noise_azimuth_vector", "line" ]
+            }
         }
     ],
     "xml_mapping": {
@@ -4425,6 +5001,11 @@
             "window_type_enum": {
                 "name": "int32",
                 "enumeration": {"Kaiser": 0, "Hamming": 1, "None": 2},
+                "default_value": -1
+            },
+            "rfi_mitigation_applied_enum": {
+                "name": "int32",
+                "enumeration": {"None": 0, "Time": 1, "Frequency": 2, "TimeFrequency": 2},
                 "default_value": -1
             }
         }

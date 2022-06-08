@@ -462,7 +462,7 @@ class NDimensionalXPath:
         is not ragged.
         Attention: the function assumes the tree representing the list-of-list is balanced, i.e. evey node has the same depth
         """
-        if not hasattr(lst, '__len__') or len(lst) == 0:
+        if isinstance(lst, lxml.etree._Element):
             return None
 
         max_sublist_shape = NDimensionalXPath._get_ndarray_shape(lst[0])
@@ -479,7 +479,7 @@ class NDimensionalXPath:
         array = np.full(shape, default_value, dtype=type_str)
         for index, value in self.enumerate():
             array_index = np.pad(index, (0, len(shape)-len(index)))
-            array[tuple(array_index)] = decode_function(value.text)
+            array[tuple(array_index)] = decode_function(value)
         return array
 
 
@@ -515,25 +515,29 @@ class XMLMultiSourceAccessor(EOProductStore):
     def _expand_array_nodes_from_target_type(self):
         if 'enumeration' in self._target_type:
             return False
+        elif self._target_type['name'] == 'complex64':
+            return False
         else:
             return True
 
     def _decode_function_from_target_type(self):
         if 'enumeration' in self._target_type:
-            return lambda x, dic=self._target_type['enumeration']: dic[x]
+            return lambda x, dic=self._target_type['enumeration']: dic[x.text]
 
         elif self._target_type['name'] == 'datetime64[us]':
-            return lambda x: np.datetime64(datetime.fromisoformat(x))
+            return lambda x: np.datetime64(datetime.fromisoformat(x.text))
 
         elif self._target_type['name'] == 'float32':
-            return lambda x: np.float32(x)
+            return lambda x: np.float32(x.text)
 
         elif self._target_type['name'] == 'int32':
-            return lambda x: np.int32(x)
+            return lambda x: np.int32(x.text)
 
         elif self._target_type['name'] == 'bool':
-            return lambda x: x == 'true' or x == 'True'
+            return lambda x: x.text == 'true' or x.text == 'True'
 
+        elif self._target_type['name'] == 'complex64':
+            return lambda x: float(x.find('re').text) + 1j * float(x.find('im').text)
         else:
             raise NotImplementedError
 

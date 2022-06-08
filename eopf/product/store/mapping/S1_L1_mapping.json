@@ -1479,65 +1479,33 @@
             }
         },
         {
-            "short_name": "output_data_mean_re",
-            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/imageQuality/imageStatistics/outputDataMean/re",
-            "target_path": "/quality/image_quality/output_data_mean_re",
+            "short_name": "output_data_mean",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/imageQuality/imageStatistics/outputDataMean",
+            "target_path": "/quality/image_quality/output_data_mean",
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/float"
+                "target_type": "xml_mapping/types/complex"
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Mean value of output data (real part)."
+                    "long_name": "Mean value of output data."
                 },
                 "dimensions": [ "sub-image"]
             }
         },
         {
-            "short_name": "output_data_mean_im",
-            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/imageQuality/imageStatistics/outputDataMean/im",
-            "target_path": "/quality/image_quality/output_data_mean_im",
+            "short_name": "output_data_std_dev",
+            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/imageQuality/imageStatistics/outputDataStdDev",
+            "target_path": "/quality/image_quality/output_data_std_dev",
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/float"
+                "target_type": "xml_mapping/types/complex"
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Mean value of output data (immaginary part)."
-                },
-                "dimensions": [ "sub-image"]
-            }
-        },
-        {
-            "short_name": "output_data_std_dev_re",
-            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/imageQuality/imageStatistics/outputDataStdDev/re",
-            "target_path": "/quality/image_quality/output_data_std_dev_re",
-            "item_format": "xmlmultisource",
-            "accessor_config": {
-                "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/float"
-            },
-            "parameters": {
-                "attributes": {
-                    "long_name": "Standard deviation of output data (real part)."
-                },
-                "dimensions": [ "sub-image"]
-            }
-        },
-        {
-            "short_name": "output_data_std_dev_im",
-            "source_path": "annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/imageQuality/imageStatistics/outputDataStdDev/im",
-            "target_path": "/quality/image_quality/output_data_std_dev_im",
-            "item_format": "xmlmultisource",
-            "accessor_config": {
-                "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/float"
-            },
-            "parameters": {
-                "attributes": {
-                    "long_name": "Standard deviation of output data (immaginary part)."
+                    "long_name": "Standard deviation of output data."
                 },
                 "dimensions": [ "sub-image"]
             }

@@ -5613,11 +5613,11 @@
             },
             "float": {
                 "name": "float32",
-                "default_value": 0.0
+                "default_value": "nan"
             },
             "int": {
                 "name": "int32",
-                "default_value": 0
+                "default_value": -1
             },
             "bool": {
                 "name": "bool",
@@ -5625,7 +5625,7 @@
             },
             "complex": {
                 "name": "complex64",
-                "default_value": 0.0
+                "default_value": "nan"
             },
             "string": {
                 "name": "|S128",

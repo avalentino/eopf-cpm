@@ -153,6 +153,18 @@ class EORasterIOAccessor(EOProductStore):
 
 
 class EOMultiSourceRasterIOAccessor(EOProductStore):
+    """Accessor representation to access rasters like jpg2000 or tiff from multiple files and stacking them together.
+
+    Parameters
+    ----------
+    url: str
+        path or url to access
+
+    Attributes
+    ----------
+    url: str
+        path or url to access
+    """
     def __init__(self, url):
         super().__init__(url)
         self.url = [p for p in glob.iglob(url)]
@@ -194,10 +206,6 @@ class EOMultiSourceRasterIOAccessor(EOProductStore):
         key: str
             xpath
 
-        Raise
-        ----------
-        AttributeError, it the given key doesn't match
-
         Return
         ----------
         EOVariable
@@ -207,6 +215,9 @@ class EOMultiSourceRasterIOAccessor(EOProductStore):
         return EOVariable(data=ndarray)
 
     def _sort_source_urls(self):
+        """
+        Sort the URLS contained in self.url according to the priority given in self._source_order
+        """
         sorted_urls = []
         for src_id in self._source_order:
             sorted_urls += [matching_url for matching_url in self.url if src_id in matching_url]
@@ -226,11 +237,11 @@ class EOMultiSourceRasterIOAccessor(EOProductStore):
 
     # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
-        return False
+        raise NotImplementedError()
 
     # docstr-coverage: inherited
     def is_variable(self, path: str) -> bool:
-        return True
+        raise NotImplementedError()
 
     def iter(self, path: str) -> Iterator[str]:
         """Has no functionality within this store"""
@@ -241,6 +252,19 @@ class EOMultiSourceRasterIOAccessor(EOProductStore):
 
 
 class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
+    """Accessor representation to access rasters like jpg2000 or tiff from multiple files and stacking them together.
+    Optionally, one of the dimensions of the N-dimensinal raster can be folded to generate a N+1-dimensional raster.
+
+    Parameters
+    ----------
+    url: str
+        path or url to access
+
+    Attributes
+    ----------
+    url: str
+        path or url to access
+    """
     def open(self, mode: str = "r", **kwargs):
         super().open(**kwargs)
         try:
@@ -249,7 +273,19 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         except KeyError as e:
             raise TypeError(f"Missing configuration parameter: {e}")
 
-    def parse_xml_xpath(self, xml_xpath):
+    def _parse_xml_xpath(self, xml_xpath):
+        """
+        Extracts the value of an xpath from a XML file.
+
+        Parameters
+        ----------
+        key: str
+            String in the form 'xml_file_path:xpath'
+
+        Return
+        ----------
+        str
+        """
         import lxml
         xml_url, xpath = xml_xpath.split(':')
         try:
@@ -279,7 +315,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         EOVariable
         """
         from eopf.product.core import EOVariable
-        folded_dimension_size = int(self.parse_xml_xpath(self._folded_dimension_size_xpath))
+        folded_dimension_size = int(self._parse_xml_xpath(self._folded_dimension_size_xpath))
         ndarray = super()._get_ndarray_from_source_files()
         if self._dimension_to_fold != 1:
             raise NotImplementedError

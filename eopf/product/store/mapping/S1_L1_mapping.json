@@ -72,7 +72,7 @@
         },
         {
             "short_name": "geolocation_grid_azimuth_time",
-            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint[text()]/azimuthTime",
+            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#azimuthTime",
             "target_path": "/coordinates/geolocation_grid/azimuth_time",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -88,7 +88,7 @@
         },
         {
             "short_name": "geolocation_grid_slant_range_time",
-            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint[text()]/slantRangeTime",
+            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#slantRangeTime",
             "target_path": "/coordinates/geolocation_grid/slant_range_time",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -104,7 +104,7 @@
         },
         {
             "short_name": "geolocation_grid_line",
-            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint[text()]/line",
+            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#line",
             "target_path": "/coordinates/geolocation_grid/line",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -120,7 +120,7 @@
         },
         {
             "short_name": "geolocation_grid_pixel",
-            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint[text()]/pixel",
+            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#pixel",
             "target_path": "/coordinates/geolocation_grid/pixel",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -136,7 +136,7 @@
         },
         {
             "short_name": "geolocation_grid_latitude",
-            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint[text()]/latitude",
+            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#latitude",
             "target_path": "/coordinates/geolocation_grid/latitude",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -152,7 +152,7 @@
         },
         {
             "short_name": "geolocation_grid_longitude",
-            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint[text()]/longitude",
+            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#longitude",
             "target_path": "/coordinates/geolocation_grid/longitude",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -168,7 +168,7 @@
         },
         {
             "short_name": "geolocation_grid_height",
-            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint[text()]/height",
+            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#height",
             "target_path": "/coordinates/geolocation_grid/height",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -184,7 +184,7 @@
         },
         {
             "short_name": "geolocation_grid_incidence_angle",
-            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint[text()]/incidenceAngle",
+            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#incidenceAngle",
             "target_path": "/coordinates/geolocation_grid/incidence_angle",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -200,7 +200,7 @@
         },
         {
             "short_name": "geolocation_grid_elevation_angle",
-            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint[text()]/elevationAngle",
+            "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#elevationAngle",
             "target_path": "/coordinates/geolocation_grid/elevation_angle",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -216,7 +216,7 @@
         },
         {
             "short_name": "terrain_height_azimuth_time",
-            "source_path": "annotation/s1*.xml:generalAnnotation/terrainHeightList/terrainHeight[text()]/azimuthTime",
+            "source_path": "annotation/s1*.xml:generalAnnotation/terrainHeightList/terrainHeight#azimuthTime",
             "target_path": "/coordinates/terrain_height/azimuth_time",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -232,7 +232,7 @@
         },
         {
             "short_name": "terrain_height_value",
-            "source_path": "annotation/s1*.xml:generalAnnotation/terrainHeightList/terrainHeight[text()]/value",
+            "source_path": "annotation/s1*.xml:generalAnnotation/terrainHeightList/terrainHeight#value",
             "target_path": "/coordinates/terrain_height/value",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -248,7 +248,7 @@
         },
         {
             "short_name": "coord_conversion_azimuth_time",
-            "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion[text()]/azimuthTime",
+            "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#azimuthTime",
             "target_path": "/coordinates/coordinate_conversion/azimuth_time",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -264,7 +264,7 @@
         },
         {
             "short_name": "coord_conversion_slant_range_time",
-            "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion[text()]/slantRangeTime",
+            "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#slantRangeTime",
             "target_path": "/coordinates/coordinate_conversion/slant_range_time",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -280,7 +280,7 @@
         },
         {
             "short_name": "coord_conversion_sr0",
-            "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion[text()]/sr0",
+            "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#sr0",
             "target_path": "/coordinates/coordinate_conversion/sr0",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -296,7 +296,7 @@
         },
         {
             "short_name": "coord_conversion_srgr_coefficients",
-            "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion[text()]/srgrCoefficients",
+            "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#srgrCoefficients",
             "target_path": "/coordinates/coordinate_conversion/srgr_coefficients",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -312,7 +312,7 @@
         },
         {
             "short_name": "coord_conversion_gr0",
-            "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion[text()]/gr0",
+            "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#gr0",
             "target_path": "/coordinates/coordinate_conversion/gr0",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -328,7 +328,7 @@
         },
         {
             "short_name": "coord_conversion_grsr_coefficients",
-            "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion[text()]/grsrCoefficients",
+            "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#grsrCoefficients",
             "target_path": "/coordinates/coordinate_conversion/grsr_coefficients",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -376,7 +376,7 @@
         },
         {
             "short_name": "burst_azimuth_time",
-            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst[text()]/azimuthTime",
+            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst#azimuthTime",
             "target_path": "/coordinates/swath_timing/burst_azimuth_time",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -392,7 +392,7 @@
         },
         {
             "short_name": "burst_azimuth_anx_time",
-            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst[text()]/azimuthAnxTime",
+            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst#azimuthAnxTime",
             "target_path": "/coordinates/swath_timing/burst_azimuth_anx_time",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -408,7 +408,7 @@
         },
         {
             "short_name": "burst_sensing_time",
-            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst[text()]/sensingTime",
+            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst#sensingTime",
             "target_path": "/coordinates/swath_timing/burst_sensing_time",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -424,7 +424,7 @@
         },
         {
             "short_name": "burst_first_valid_sample",
-            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst[text()]/firstValidSample",
+            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst#firstValidSample",
             "target_path": "/coordinates/swath_timing/burst_first_valid_sample",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -440,7 +440,7 @@
         },
         {
             "short_name": "burst_last_valid_sample",
-            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst[text()]/lastValidSample",
+            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst#lastValidSample",
             "target_path": "/coordinates/swath_timing/burst_last_valid_sample",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -456,7 +456,7 @@
         },
         {
             "short_name": "burst_id",
-            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst[text()]/burstId",
+            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst#burstId",
             "target_path": "/coordinates/swath_timing/burst_id",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -472,7 +472,7 @@
         },
         {
             "short_name": "swath_bounds_swath",
-            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge/swath",
+            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swath",
             "target_path": "/coordinates/swath_merge/swath",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -489,7 +489,7 @@
         },
         {
             "short_name": "swath_bounds_azimuth_time",
-            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds/azimuthTime",
+            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#azimuthTime",
             "target_path": "/coordinates/swath_merge/azimuth_time",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -505,7 +505,7 @@
         },
         {
             "short_name": "swath_bounds_first_azimuth_line",
-            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds/firstAzimuthLine",
+            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#firstAzimuthLine",
             "target_path": "/coordinates/swath_merge/first_azimuth_line",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -521,7 +521,7 @@
         },
         {
             "short_name": "swath_bounds_first_range_sample",
-            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds/firstRangeSample",
+            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#firstRangeSample",
             "target_path": "/coordinates/swath_merge/first_range_sample",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -537,7 +537,7 @@
         },
         {
             "short_name": "swath_bounds_last_azimuth_line",
-            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds/lastAzimuthLine",
+            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#lastAzimuthLine",
             "target_path": "/coordinates/swath_merge/last_azimuth_line",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -553,7 +553,7 @@
         },
         {
             "short_name": "swath_bounds_last_range_sample",
-            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds/lastRangeSample",
+            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#lastRangeSample",
             "target_path": "/coordinates/swath_merge/last_range_sample",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -4344,7 +4344,7 @@
         },
         {
             "short_name": "rfi_detection_from_noise_report_max_kl_divergence",
-            "source_path": "annotation/rfi/rfi-s1*.xml:rfiDetectionFromNoiseReportList/rfiDetectionFromNoiseReport#maxKlDivergence",
+            "source_path": "annotation/rfi/rfi-s1*.xml:rfiDetectionFromNoiseReportList/rfiDetectionFromNoiseReport#maxKLDivergence",
             "target_path": "/quality/rfi/rfi_detection_from_noise_report/max_kl_divergence",
             "item_format": "xmlmultisource",
             "accessor_config": {
@@ -4353,7 +4353,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Maximum value of the KL divergence statisatic in the noise sequence."
+                    "long_name": "Maximum value of the KL divergence statistic in the noise sequence."
                 },
                 "dimensions": [ "sub-image", "rfi_detection_from_noise_report" ]
             }

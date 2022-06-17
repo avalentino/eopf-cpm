@@ -695,11 +695,16 @@ class XMLMultiSourceAccessor(EOProductStore):
 
     # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
-        raise NotImplementedError()
+        return False
 
     # docstr-coverage: inherited
     def is_variable(self, path: str) -> bool:
-        raise NotImplementedError()
+        nd_xml_elem = NDimensionalXPath(self._root,
+                                        path.split('#'),
+                                        expand_array_nodes=False)
+        if not nd_xml_elem:
+            return False
+        return True
 
     def iter(self, path: str) -> Iterator[str]:
         """Has no functionality within this store"""

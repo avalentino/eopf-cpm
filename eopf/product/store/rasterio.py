@@ -180,7 +180,9 @@ class EOMultiSourceRasterIOAccessor(EOProductStore):
             self._source_order = kwargs["source_order"]
         except KeyError as e:
             raise TypeError(f"Missing configuration parameter: {e}")
-
+        
+        if not self.url:
+            raise FileNotFoundError
         self._sort_source_urls()
         self._source_files = [rasterio.open(url) for url in self.url]
 
@@ -237,11 +239,11 @@ class EOMultiSourceRasterIOAccessor(EOProductStore):
 
     # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
-        raise NotImplementedError()
+        return False
 
     # docstr-coverage: inherited
     def is_variable(self, path: str) -> bool:
-        raise NotImplementedError()
+        return len(self._source_files) != 0
 
     def iter(self, path: str) -> Iterator[str]:
         """Has no functionality within this store"""

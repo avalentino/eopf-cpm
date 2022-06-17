@@ -459,6 +459,7 @@
             "source_path": "annotation/s1*.xml:swathTiming/burstList/burst#azimuthTime",
             "target_path": "/coordinates/swath_timing/burst_azimuth_time",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/datetime"
@@ -479,6 +480,7 @@
             "source_path": "annotation/s1*.xml:swathTiming/burstList/burst#azimuthAnxTime",
             "target_path": "/coordinates/swath_timing/burst_azimuth_anx_time",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/float"
@@ -499,6 +501,7 @@
             "source_path": "annotation/s1*.xml:swathTiming/burstList/burst#sensingTime",
             "target_path": "/coordinates/swath_timing/burst_sensing_time",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/datetime"
@@ -519,6 +522,7 @@
             "source_path": "annotation/s1*.xml:swathTiming/burstList/burst#firstValidSample",
             "target_path": "/coordinates/swath_timing/burst_first_valid_sample",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/int"
@@ -539,6 +543,7 @@
             "source_path": "annotation/s1*.xml:swathTiming/burstList/burst#lastValidSample",
             "target_path": "/coordinates/swath_timing/burst_last_valid_sample",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/int"
@@ -559,6 +564,7 @@
             "source_path": "annotation/s1*.xml:swathTiming/burstList/burst#burstId",
             "target_path": "/coordinates/swath_timing/burst_id",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/int"
@@ -578,6 +584,7 @@
             "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swath",
             "target_path": "/coordinates/swath_merge/swath",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/swath_enum"
@@ -597,6 +604,7 @@
             "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#azimuthTime",
             "target_path": "/coordinates/swath_merge/azimuth_time",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/datetime"
@@ -618,6 +626,7 @@
             "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#firstAzimuthLine",
             "target_path": "/coordinates/swath_merge/first_azimuth_line",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/int"
@@ -639,6 +648,7 @@
             "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#firstRangeSample",
             "target_path": "/coordinates/swath_merge/first_range_sample",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/int"
@@ -660,6 +670,7 @@
             "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#lastAzimuthLine",
             "target_path": "/coordinates/swath_merge/last_azimuth_line",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/int"
@@ -681,6 +692,7 @@
             "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#lastRangeSample",
             "target_path": "/coordinates/swath_merge/last_range_sample",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/int"
@@ -702,6 +714,7 @@
             "source_path": "measurement/s1?-iw-grd*.tiff",
             "target_path": "/measurements/s1_iw/grd_iw",
             "item_format": "multi_source_raster",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order"
             },
@@ -721,6 +734,7 @@
             "source_path": "annotation/s1?-iw1-*.xml:adsHeader/polarisation",
             "target_path": "/measurements/s1_iw/polarisation_map",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/polarisation_enum"
@@ -739,6 +753,7 @@
             "source_path": "measurement/s1?-iw1-*.tiff",
             "target_path": "/measurements/s1_iw/slc_iw1",
             "item_format": "folded_multi_source_raster",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "dimension_to_fold": "xml_mapping/burst_config/burst_dimension_index",
@@ -761,6 +776,7 @@
             "source_path": "measurement/s1?-iw2-*.tiff",
             "target_path": "/measurements/s1_iw/slc_iw2",
             "item_format": "folded_multi_source_raster",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "dimension_to_fold": "xml_mapping/burst_config/burst_dimension_index",
@@ -783,6 +799,7 @@
             "source_path": "measurement/s1?-iw3-*.tiff",
             "target_path": "/measurements/s1_iw/slc_iw3",
             "item_format": "folded_multi_source_raster",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "dimension_to_fold": "xml_mapping/burst_config/burst_dimension_index",
@@ -805,6 +822,7 @@
             "source_path": "measurement/s1?-ew-grd*.tiff",
             "target_path": "/measurements/s1_ew/grd_ew",
             "item_format": "multi_source_raster",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order"
             },
@@ -824,6 +842,7 @@
             "source_path": "annotation/s1?-ew1-*.xml:adsHeader/polarisation",
             "target_path": "/measurements/s1_ew/polarisation_map",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/polarisation_enum"
@@ -842,6 +861,7 @@
             "source_path": "measurement/s1?-ew1-*.tiff",
             "target_path": "/measurements/s1_ew/slc_ew1",
             "item_format": "folded_multi_source_raster",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "dimension_to_fold": "xml_mapping/burst_config/burst_dimension_index",
@@ -864,6 +884,7 @@
             "source_path": "measurement/s1?-ew2-*.tiff",
             "target_path": "/measurements/s1_ew/slc_ew2",
             "item_format": "folded_multi_source_raster",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "dimension_to_fold": "xml_mapping/burst_config/burst_dimension_index",
@@ -886,6 +907,7 @@
             "source_path": "measurement/s1?-ew3-*.tiff",
             "target_path": "/measurements/s1_ew/slc_ew3",
             "item_format": "folded_multi_source_raster",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "dimension_to_fold": "xml_mapping/burst_config/burst_dimension_index",
@@ -908,6 +930,7 @@
             "source_path": "measurement/s1?-ew4-*.tiff",
             "target_path": "/measurements/s1_ew/slc_ew4",
             "item_format": "folded_multi_source_raster",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "dimension_to_fold": "xml_mapping/burst_config/burst_dimension_index",
@@ -930,6 +953,7 @@
             "source_path": "measurement/s1?-ew5-*.tiff",
             "target_path": "/measurements/s1_ew/slc_ew5",
             "item_format": "folded_multi_source_raster",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "dimension_to_fold": "xml_mapping/burst_config/burst_dimension_index",
@@ -952,6 +976,7 @@
             "source_path": "measurement/s1?-s?-slc*.tiff",
             "target_path": "/measurements/s1_sm/slc",
             "item_format": "multi_source_raster",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order"
             },
@@ -971,6 +996,7 @@
             "source_path": "measurement/s1?-s?-grd*.tiff",
             "target_path": "/measurements/s1_sm/grd",
             "item_format": "multi_source_raster",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order"
             },
@@ -990,6 +1016,7 @@
             "source_path": "measurement/s1?-wv1-slc*.tiff",
             "target_path": "/measurements/s1_wv/slc_wv1",
             "item_format": "multi_source_raster",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order"
             },
@@ -1009,6 +1036,7 @@
             "source_path": "measurement/s1?-wv2-slc*.tiff",
             "target_path": "/measurements/s1_wv/slc_wv2",
             "item_format": "multi_source_raster",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order"
             },
@@ -1028,6 +1056,7 @@
             "source_path": "measurement/s1?-wv1-grd*.tiff",
             "target_path": "/measurements/s1_wv/grd_wv1",
             "item_format": "multi_source_raster",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order"
             },
@@ -1047,6 +1076,7 @@
             "source_path": "measurement/s1?-wv2-grd*.tiff",
             "target_path": "/measurements/s1_wv/grd_wv2",
             "item_format": "multi_source_raster",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order"
             },
@@ -5158,6 +5188,7 @@
             "source_path": "annotation/rfi/rfi-s1*.xml:rfiDetectionFromNoiseReportList/rfiDetectionFromNoiseReport#noiseSensingTime",
             "target_path": "/quality/rfi/rfi_detection_from_noise_report/noise_sensing_time",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/datetime"
@@ -5178,6 +5209,7 @@
             "source_path": "annotation/rfi/rfi-s1*.xml:rfiDetectionFromNoiseReportList/rfiDetectionFromNoiseReport#rfiDetected",
             "target_path": "/quality/rfi/rfi_detection_from_noise_report/rfi_detected",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/bool"
@@ -5197,6 +5229,7 @@
             "source_path": "annotation/rfi/rfi-s1*.xml:rfiDetectionFromNoiseReportList/rfiDetectionFromNoiseReport#maxKLDivergence",
             "target_path": "/quality/rfi/rfi_detection_from_noise_report/max_kl_divergence",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/float"
@@ -5216,6 +5249,7 @@
             "source_path": "annotation/rfi/rfi-s1*.xml:rfiDetectionFromNoiseReportList/rfiDetectionFromNoiseReport#maxFisherZ",
             "target_path": "/quality/rfi/rfi_detection_from_noise_report/max_fisher_z",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/float"
@@ -5235,6 +5269,7 @@
             "source_path": "annotation/rfi/rfi-s1*.xml:rfiDetectionFromNoiseReportList/rfiDetectionFromNoiseReport#maxRfiPsd",
             "target_path": "/quality/rfi/rfi_detection_from_noise_report/max_rfi_psd",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/float"
@@ -5254,6 +5289,7 @@
             "source_path": "annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#azimuthTime",
             "target_path": "/quality/rfi/rfi_burst_report/azimuth_time",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/datetime"
@@ -5274,6 +5310,7 @@
             "source_path": "annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#inBandOutBandPowerRatio",
             "target_path": "/quality/rfi/rfi_burst_report/in_band_out_band_power_ratio",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/float"
@@ -5293,6 +5330,7 @@
             "source_path": "annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#timeDomainRfiReport/percentageAffectedLines",
             "target_path": "/quality/rfi/rfi_burst_report/time_domain_rfi_report/percentage_affected_lines",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/float"
@@ -5312,6 +5350,7 @@
             "source_path": "annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#timeDomainRfiReport/avgPercentageAffectedSamples",
             "target_path": "/quality/rfi/rfi_burst_report/time_domain_rfi_report/avg_percentage_affected_samples",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/float"
@@ -5331,6 +5370,7 @@
             "source_path": "annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#timeDomainRfiReport/maxPercentageAffectedSamples",
             "target_path": "/quality/rfi/rfi_burst_report/time_domain_rfi_report/max_percentage_affected_samples",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/float"
@@ -5350,6 +5390,7 @@
             "source_path": "annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#frequencyDomainRfiBurstReport/numSubBlocks",
             "target_path": "/quality/rfi/rfi_burst_report/frequency_domain_rfi_burst_report/num_sub_blocks",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/int"
@@ -5369,6 +5410,7 @@
             "source_path": "annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#frequencyDomainRfiBurstReport/subBlockSize",
             "target_path": "/quality/rfi/rfi_burst_report/frequency_domain_rfi_burst_report/sub_block_size",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/int"
@@ -5388,6 +5430,7 @@
             "source_path": "annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#frequencyDomainRfiBurstReport/percentageBlocksPersistentRfi",
             "target_path": "/quality/rfi/rfi_burst_report/frequency_domain_rfi_burst_report/percentage_blocks_persistent_rfi",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/float"
@@ -5407,6 +5450,7 @@
             "source_path": "annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#frequencyDomainRfiBurstReport/maxPercentageBWAffectedPersistentRfi",
             "target_path": "/quality/rfi/rfi_burst_report/frequency_domain_rfi_burst_report/max_percentage_bw_affected_persistent_rfi",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/float"
@@ -5426,6 +5470,7 @@
             "source_path": "annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#frequencyDomainRfiBurstReport/isolatedRfiReport/percentageAffectedLines",
             "target_path": "/quality/rfi/rfi_burst_report/frequency_domain_rfi_burst_report/isolated_rfi_report/percentage_affected_lines",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/float"
@@ -5445,6 +5490,7 @@
             "source_path": "annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#frequencyDomainRfiBurstReport/isolatedRfiReport/maxPercentageAffectedBW",
             "target_path": "/quality/rfi/rfi_burst_report/frequency_domain_rfi_burst_report/isolated_rfi_report/max_percentage_affected_bw",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/float"

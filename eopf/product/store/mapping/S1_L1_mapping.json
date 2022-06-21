@@ -17,7 +17,19 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "mapping between sub_image and polarisation"
+                    "long_name": "mapping between sub_image and polarisation",
+                    "flag_meanings": [
+                        "HH",
+                        "HV",
+                        "VV",
+                        "VH"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2,
+                        3
+                    ]
                 },
                 "dimensions": [
                     "sub_image"
@@ -35,7 +47,47 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "mapping between sub_image and swath"
+                    "long_name": "mapping between sub_image and swath",
+                    "flag_meanings": [
+                        "IW",
+                        "IW1",
+                        "IW2",
+                        "IW3",
+                        "EW",
+                        "EW1",
+                        "EW2",
+                        "EW3",
+                        "EW4",
+                        "EW5",
+                        "WV1",
+                        "WV2",
+                        "S1",
+                        "S2",
+                        "S3",
+                        "S4",
+                        "S5",
+                        "S6"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17
+                    ]
                 },
                 "dimensions": [
                     "sub_image"
@@ -591,7 +643,47 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Swath identifier for this data set. This element identifies the swath that applies to all data contained within this data set. The swath identifier EW is used for products in which the 5 EW swaths have been merged.  Likewise, IW is used for products in which the 3 IW swaths have been merged."
+                    "long_name": "Swath identifier for this data set. This element identifies the swath that applies to all data contained within this data set. The swath identifier EW is used for products in which the 5 EW swaths have been merged.  Likewise, IW is used for products in which the 3 IW swaths have been merged.",
+                    "flag_meanings": [
+                        "IW",
+                        "IW1",
+                        "IW2",
+                        "IW3",
+                        "EW",
+                        "EW1",
+                        "EW2",
+                        "EW3",
+                        "EW4",
+                        "EW5",
+                        "WV1",
+                        "WV2",
+                        "S1",
+                        "S2",
+                        "S3",
+                        "S4",
+                        "S5",
+                        "S6"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17
+                    ]
                 },
                 "dimensions": [
                     "sub_image",
@@ -741,7 +833,19 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "mapping of the polarisation dimension"
+                    "long_name": "mapping of the polarisation dimension",
+                    "flag_meanings": [
+                        "HH",
+                        "HV",
+                        "VV",
+                        "VH"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2,
+                        3
+                    ]
                 },
                 "dimensions": [
                     "polarisation"
@@ -849,7 +953,19 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "mapping of the polarisation dimension"
+                    "long_name": "mapping of the polarisation dimension",
+                    "flag_meanings": [
+                        "HH",
+                        "HV",
+                        "VV",
+                        "VH"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2,
+                        3
+                    ]
                 },
                 "dimensions": [
                     "polarisation"
@@ -1444,7 +1560,15 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Chirp source used during processing (Nominal or Extracted). This value is a copy of the value from the processingInformation record."
+                    "long_name": "Chirp source used during processing (Nominal or Extracted). This value is a copy of the value from the processingInformation record.",
+                    "flag_meanings": [
+                        "Nominal",
+                        "Extracted"
+                    ],
+                    "flag_values": [
+                        0,
+                        1
+                    ]
                 },
                 "dimensions": [
                     "sub_image"
@@ -1462,7 +1586,15 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "PG source used during processing (Model or Extracted). This value is a copy of the value from the processingInformation record."
+                    "long_name": "PG source used during processing (Model or Extracted). This value is a copy of the value from the processingInformation record.",
+                    "flag_meanings": [
+                        "Extracted",
+                        "Model"
+                    ],
+                    "flag_values": [
+                        0,
+                        1
+                    ]
                 },
                 "dimensions": [
                     "sub_image"
@@ -1480,7 +1612,17 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Type of range replica function used (Unextended, Extended Flat, Extended Tapered). This value is a copy of the value from the processingOptions record."
+                    "long_name": "Type of range replica function used (Unextended, Extended Flat, Extended Tapered). This value is a copy of the value from the processingOptions record.",
+                    "flag_meanings": [
+                        "Unextended",
+                        "Extended Flat",
+                        "Extended Tapered"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2
+                    ]
                 },
                 "dimensions": [
                     "sub_image"
@@ -1770,7 +1912,17 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Doppler centroid estimation method used during processing. Both the Doppler centroid (DC) calculated from orbit geometry and the DC estimated from the raw data are annotated within the Doppler data set; however, this parameter describes the actual DC method used during image processing. This value is a copy of the value from the processingOptions record."
+                    "long_name": "Doppler centroid estimation method used during processing. Both the Doppler centroid (DC) calculated from orbit geometry and the DC estimated from the raw data are annotated within the Doppler data set; however, this parameter describes the actual DC method used during image processing. This value is a copy of the value from the processingOptions record.",
+                    "flag_meanings": [
+                        "Data Analysis",
+                        "Orbit and Attitude",
+                        "Pre-defined"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2
+                    ]
                 },
                 "dimensions": [
                     "sub_image"
@@ -1878,7 +2030,47 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Swath from which this downlink information data was extracted."
+                    "long_name": "Swath from which this downlink information data was extracted.",
+                    "flag_meanings": [
+                        "IW",
+                        "IW1",
+                        "IW2",
+                        "IW3",
+                        "EW",
+                        "EW1",
+                        "EW2",
+                        "EW3",
+                        "EW4",
+                        "EW5",
+                        "WV1",
+                        "WV2",
+                        "S1",
+                        "S2",
+                        "S3",
+                        "S4",
+                        "S5",
+                        "S6"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17
+                    ]
                 },
                 "dimensions": [
                     "sub_image",
@@ -2901,7 +3093,37 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Data format of echo packets."
+                    "long_name": "Data format of echo packets.",
+                    "flag_meanings": [
+                        "Full 8 Bit",
+                        "SM",
+                        "FBAQ 2 Bit",
+                        "FBAQ 3 Bit",
+                        "FBAQ 4 Bit",
+                        "FBAQ 5 Bit",
+                        "None",
+                        "FDBAQ",
+                        "BAQ 3 Bit",
+                        "BAQ 4 Bit",
+                        "BAQ 5 Bit",
+                        "Decimation",
+                        "Bypass"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ]
                 },
                 "dimensions": [
                     "sub_image",
@@ -2920,7 +3142,37 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Data format of noise packets."
+                    "long_name": "Data format of noise packets.",
+                    "flag_meanings": [
+                        "Full 8 Bit",
+                        "SM",
+                        "FBAQ 2 Bit",
+                        "FBAQ 3 Bit",
+                        "FBAQ 4 Bit",
+                        "FBAQ 5 Bit",
+                        "None",
+                        "FDBAQ",
+                        "BAQ 3 Bit",
+                        "BAQ 4 Bit",
+                        "BAQ 5 Bit",
+                        "Decimation",
+                        "Bypass"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ]
                 },
                 "dimensions": [
                     "sub_image",
@@ -2939,7 +3191,37 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Data format of calibration packets."
+                    "long_name": "Data format of calibration packets.",
+                    "flag_meanings": [
+                        "Full 8 Bit",
+                        "SM",
+                        "FBAQ 2 Bit",
+                        "FBAQ 3 Bit",
+                        "FBAQ 4 Bit",
+                        "FBAQ 5 Bit",
+                        "None",
+                        "FDBAQ",
+                        "BAQ 3 Bit",
+                        "BAQ 4 Bit",
+                        "BAQ 5 Bit",
+                        "Decimation",
+                        "Bypass"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ]
                 },
                 "dimensions": [
                     "sub_image",
@@ -3059,7 +3341,17 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "AOCS operational mode."
+                    "long_name": "AOCS operational mode.",
+                    "flag_meanings": [
+                        "No Mode",
+                        "Normal Pointing Mode",
+                        "Orbit Control Mode"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2
+                    ]
                 },
                 "dimensions": [
                     "sub_image",
@@ -3463,7 +3755,47 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Swath to which this replica information applies."
+                    "long_name": "Swath to which this replica information applies.",
+                    "flag_meanings": [
+                        "IW",
+                        "IW1",
+                        "IW2",
+                        "IW3",
+                        "EW",
+                        "EW1",
+                        "EW2",
+                        "EW3",
+                        "EW4",
+                        "EW5",
+                        "WV1",
+                        "WV2",
+                        "S1",
+                        "S2",
+                        "S3",
+                        "S4",
+                        "S5",
+                        "S6"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17
+                    ]
                 },
                 "dimensions": [
                     "sub_image",
@@ -3769,7 +4101,15 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Chirp source used for range compression."
+                    "long_name": "Chirp source used for range compression.",
+                    "flag_meanings": [
+                        "Nominal",
+                        "Extracted"
+                    ],
+                    "flag_values": [
+                        0,
+                        1
+                    ]
                 },
                 "dimensions": [
                     "sub_image",
@@ -3788,7 +4128,15 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "PG source used during processing."
+                    "long_name": "PG source used during processing.",
+                    "flag_meanings": [
+                        "Extracted",
+                        "Model"
+                    ],
+                    "flag_values": [
+                        0,
+                        1
+                    ]
                 },
                 "dimensions": [
                     "sub_image",
@@ -3962,7 +4310,17 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Product composition indicator, where the valid values are: Individual, to indicate a full non-sliced product; Slice, to indicate that this is a single slice of a larger product; and Assembled, to indicate that this is a product that has been created by combining multiple slices."
+                    "long_name": "Product composition indicator, where the valid values are: Individual, to indicate a full non-sliced product; Slice, to indicate that this is a single slice of a larger product; and Assembled, to indicate that this is a product that has been created by combining multiple slices.",
+                    "flag_meanings": [
+                        "Individual",
+                        "Slice",
+                        "Assembled"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2
+                    ]
                 },
                 "dimensions": [
                     "sub_image"
@@ -4017,7 +4375,15 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Interpretation of the image pixels within the image MDS (Detected or Complex)."
+                    "long_name": "Interpretation of the image pixels within the image MDS (Detected or Complex).",
+                    "flag_meanings": [
+                        "Complex",
+                        "Detected"
+                    ],
+                    "flag_values": [
+                        0,
+                        1
+                    ]
                 },
                 "dimensions": [
                     "sub_image"
@@ -4035,7 +4401,19 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Data type of output pixels within the image MDS."
+                    "long_name": "Data type of output pixels within the image MDS.",
+                    "flag_meanings": [
+                        "32 bit Float",
+                        "16 bit Signed Integer",
+                        "16 bit Unsigned Integer",
+                        "8 bit Unsigned Integer"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2,
+                        3
+                    ]
                 },
                 "dimensions": [
                     "sub_image"
@@ -4424,7 +4802,17 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Doppler centroid estimation method used during processing. Both the DC calculated from orbit geometry and the DC estimated from the raw data are annotated within the Doppler data set; however, this parameter describes the actual DC method used during image processing."
+                    "long_name": "Doppler centroid estimation method used during processing. Both the DC calculated from orbit geometry and the DC estimated from the raw data are annotated within the Doppler data set; however, this parameter describes the actual DC method used during image processing.",
+                    "flag_meanings": [
+                        "Data Analysis",
+                        "Orbit and Attitude",
+                        "Pre-defined"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2
+                    ]
                 },
                 "dimensions": [
                     "sub_image"
@@ -4442,7 +4830,15 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Type of input data used for Doppler centroid estimation."
+                    "long_name": "Type of input data used for Doppler centroid estimation.",
+                    "flag_meanings": [
+                        "Raw",
+                        "Range Compressed"
+                    ],
+                    "flag_values": [
+                        0,
+                        1
+                    ]
                 },
                 "dimensions": [
                     "sub_image"
@@ -4532,7 +4928,17 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "When to perform the RFI mitigation step: Always, Never, BasedOnNoiseMeas."
+                    "long_name": "When to perform the RFI mitigation step: Always, Never, BasedOnNoiseMeas.",
+                    "flag_meanings": [
+                        "Never",
+                        "Always",
+                        "BasedOnNoiseMeas"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2
+                    ]
                 },
                 "dimensions": [
                     "sub_image"
@@ -4550,7 +4956,17 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "In what domain the RFI mitigation step should be performed: Time, Frequency, TimeAndFrequency."
+                    "long_name": "In what domain the RFI mitigation step should be performed: Time, Frequency, TimeAndFrequency.",
+                    "flag_meanings": [
+                        "Time",
+                        "Frequency",
+                        "TimeAndFrequency"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2
+                    ]
                 },
                 "dimensions": [
                     "sub_image"
@@ -4568,7 +4984,15 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Source of the reference replica: Nominal or Extracted."
+                    "long_name": "Source of the reference replica: Nominal or Extracted.",
+                    "flag_meanings": [
+                        "Nominal",
+                        "Extracted"
+                    ],
+                    "flag_values": [
+                        0,
+                        1
+                    ]
                 },
                 "dimensions": [
                     "sub_image"
@@ -4586,7 +5010,15 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "PG source used during processing (Model or Extracted)."
+                    "long_name": "PG source used during processing (Model or Extracted).",
+                    "flag_meanings": [
+                        "Extracted",
+                        "Model"
+                    ],
+                    "flag_values": [
+                        0,
+                        1
+                    ]
                 },
                 "dimensions": [
                     "sub_image"
@@ -4604,7 +5036,17 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Spectrum of range replica function used."
+                    "long_name": "Spectrum of range replica function used.",
+                    "flag_meanings": [
+                        "Unextended",
+                        "Extended Flat",
+                        "Extended Tapered"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2
+                    ]
                 },
                 "dimensions": [
                     "sub_image"
@@ -4733,7 +5175,15 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Name of the TOPS filter convention used during processing. This field describes how the TOPS ramping/de-ramping filters are defined. If set to Only Echo Lines then the filter is defined using only the echo lines in a burst; otherwise, if set to All Lines then the filter is defined using all the lines in a burst."
+                    "long_name": "Name of the TOPS filter convention used during processing. This field describes how the TOPS ramping/de-ramping filters are defined. If set to Only Echo Lines then the filter is defined using only the echo lines in a burst; otherwise, if set to All Lines then the filter is defined using all the lines in a burst.",
+                    "flag_meanings": [
+                        "All Lines",
+                        "Only Echo Lines"
+                    ],
+                    "flag_values": [
+                        0,
+                        1
+                    ]
                 },
                 "dimensions": [
                     "sub_image"
@@ -4751,7 +5201,15 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Source of the orbit data used during processing. Set to Extracted if the orbit information extracted from the sub-commutated acillary data in the source packet headers is used during processing. Set to Auxiliary if the orbit information from an input auxiliary file is used during processing."
+                    "long_name": "Source of the orbit data used during processing. Set to Extracted if the orbit information extracted from the sub-commutated acillary data in the source packet headers is used during processing. Set to Auxiliary if the orbit information from an input auxiliary file is used during processing.",
+                    "flag_meanings": [
+                        "Downlink",
+                        "Auxiliary"
+                    ],
+                    "flag_values": [
+                        0,
+                        1
+                    ]
                 },
                 "dimensions": [
                     "sub_image"
@@ -4769,7 +5227,15 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Source of the orbit data used during processing. Set to Extracted if the attitude information extracted from the sub-commutated acillary data in the source packet headers is used during processing. Set to Auxiliary if the attitude information from an input auxiliary file is used during processing."
+                    "long_name": "Source of the orbit data used during processing. Set to Extracted if the attitude information extracted from the sub-commutated acillary data in the source packet headers is used during processing. Set to Auxiliary if the attitude information from an input auxiliary file is used during processing.",
+                    "flag_meanings": [
+                        "Downlink",
+                        "Auxiliary"
+                    ],
+                    "flag_values": [
+                        0,
+                        1
+                    ]
                 },
                 "dimensions": [
                     "sub_image"
@@ -4787,7 +5253,47 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Swath to which this replica information applies."
+                    "long_name": "Swath to which this replica information applies.",
+                    "flag_meanings": [
+                        "IW",
+                        "IW1",
+                        "IW2",
+                        "IW3",
+                        "EW",
+                        "EW1",
+                        "EW2",
+                        "EW3",
+                        "EW4",
+                        "EW5",
+                        "WV1",
+                        "WV2",
+                        "S1",
+                        "S2",
+                        "S3",
+                        "S4",
+                        "S5",
+                        "S6"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17
+                    ]
                 },
                 "dimensions": [
                     "sub_image",
@@ -4825,7 +5331,17 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Name of the weighting window type used during processing."
+                    "long_name": "Name of the weighting window type used during processing.",
+                    "flag_meanings": [
+                        "Kaiser",
+                        "Hamming",
+                        "None"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2
+                    ]
                 },
                 "dimensions": [
                     "sub_image",
@@ -4962,7 +5478,17 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Name of the weighting window type used during processing."
+                    "long_name": "Name of the weighting window type used during processing.",
+                    "flag_meanings": [
+                        "Kaiser",
+                        "Hamming",
+                        "None"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2
+                    ]
                 },
                 "dimensions": [
                     "sub_image",
@@ -5119,7 +5645,47 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Swath to which this replica information applies."
+                    "long_name": "Swath to which this replica information applies.",
+                    "flag_meanings": [
+                        "IW",
+                        "IW1",
+                        "IW2",
+                        "IW3",
+                        "EW",
+                        "EW1",
+                        "EW2",
+                        "EW3",
+                        "EW4",
+                        "EW5",
+                        "WV1",
+                        "WV2",
+                        "S1",
+                        "S2",
+                        "S3",
+                        "S4",
+                        "S5",
+                        "S6"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17
+                    ]
                 },
                 "dimensions": [
                     "sub_image",
@@ -5176,7 +5742,19 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Type of RFI mitigation applied to the data set."
+                    "long_name": "Type of RFI mitigation applied to the data set.",
+                    "flag_meanings": [
+                        "None",
+                        "Time",
+                        "Frequency",
+                        "TimeFrequency"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2,
+                        3
+                    ]
                 },
                 "dimensions": [
                     "sub_image"
@@ -5751,7 +6329,47 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Swath to which the noise vector applies."
+                    "long_name": "Swath to which the noise vector applies.",
+                    "flag_meanings": [
+                        "IW",
+                        "IW1",
+                        "IW2",
+                        "IW3",
+                        "EW",
+                        "EW1",
+                        "EW2",
+                        "EW3",
+                        "EW4",
+                        "EW5",
+                        "WV1",
+                        "WV2",
+                        "S1",
+                        "S2",
+                        "S3",
+                        "S4",
+                        "S5",
+                        "S6"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17
+                    ]
                 },
                 "dimensions": [
                     "sub_image",
@@ -5906,7 +6524,41 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Reference frame of the orbit state data."
+                    "long_name": "Reference frame of the orbit state data.",
+                    "flag_meanings": [
+                        "Undefined",
+                        "Galactic",
+                        "BM1950",
+                        "BM2000",
+                        "HM2000",
+                        "GM2000",
+                        "Mean Of Date",
+                        "True Of Date",
+                        "Pseudo True Of Date",
+                        "Earth Fixed",
+                        "Topocentric",
+                        "Satellite Orbital",
+                        "Satellite Nominal",
+                        "Satellite Attitude",
+                        "Instrument Attitude"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13
+                    ]
                 },
                 "dimensions": [
                     "sub_image",
@@ -6065,7 +6717,41 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Reference frame of the orbit state data."
+                    "long_name": "Reference frame of the orbit state data.",
+                    "flag_meanings": [
+                        "Undefined",
+                        "Galactic",
+                        "BM1950",
+                        "BM2000",
+                        "HM2000",
+                        "GM2000",
+                        "Mean Of Date",
+                        "True Of Date",
+                        "Pseudo True Of Date",
+                        "Earth Fixed",
+                        "Topocentric",
+                        "Satellite Orbital",
+                        "Satellite Nominal",
+                        "Satellite Attitude",
+                        "Instrument Attitude"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13
+                    ]
                 },
                 "dimensions": [
                     "sub_image",
@@ -6541,7 +7227,47 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Swath to which this replica information applies."
+                    "long_name": "Swath to which this replica information applies.",
+                    "flag_meanings": [
+                        "IW",
+                        "IW1",
+                        "IW2",
+                        "IW3",
+                        "EW",
+                        "EW1",
+                        "EW2",
+                        "EW3",
+                        "EW4",
+                        "EW5",
+                        "WV1",
+                        "WV2",
+                        "S1",
+                        "S2",
+                        "S3",
+                        "S4",
+                        "S5",
+                        "S6"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17
+                    ]
                 },
                 "dimensions": [
                     "sub_image",
@@ -6702,7 +7428,47 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "Swath to which this replica information applies."
+                    "long_name": "Swath to which this replica information applies.",
+                    "flag_meanings": [
+                        "IW",
+                        "IW1",
+                        "IW2",
+                        "IW3",
+                        "EW",
+                        "EW1",
+                        "EW2",
+                        "EW3",
+                        "EW4",
+                        "EW5",
+                        "WV1",
+                        "WV2",
+                        "S1",
+                        "S2",
+                        "S3",
+                        "S4",
+                        "S5",
+                        "S6"
+                    ],
+                    "flag_values": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17
+                    ]
                 },
                 "dimensions": [
                     "sub_image",

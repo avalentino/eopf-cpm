@@ -7562,7 +7562,7 @@
             },
             "float": {
                 "name": "float32",
-                "default_value": "nan"
+                "default_value": NaN
             },
             "int": {
                 "name": "int32",
@@ -7574,7 +7574,7 @@
             },
             "complex": {
                 "name": "complex64",
-                "default_value": "nan"
+                "default_value": NaN
             },
             "string": {
                 "name": "|S128",

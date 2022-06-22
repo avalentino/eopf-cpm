@@ -1,6 +1,9 @@
+from typing import Any
+
 import dask.array
+
 from eopf.product.core import EOVariable
-from typing import Any, Sized
+
 
 def rechunk_array(eo_variable: EOVariable) -> dask.array:
     # rechunk to 1dimensional array
@@ -12,6 +15,7 @@ def rechunk_array(eo_variable: EOVariable) -> dask.array:
     else:
         raise AttributeError("Variable size incompatible with FT Fourier")
 
+
 def fft(eo_variable: EOVariable) -> dask.array:
     rechunked_data = rechunk_array(eo_variable)
     return dask.array.fft.fft(rechunked_data)
@@ -21,9 +25,11 @@ def ifft(eo_variable: EOVariable) -> dask.array:
     rechunked_data = rechunk_array(eo_variable)
     return dask.array.fft.ifft(rechunked_data)
 
+
 def fft2d(eo_variable: EOVariable) -> dask.array:
     rechunked_data = rechunk_array(eo_variable)
     return dask.array.fft.fft2(rechunked_data)
+
 
 def ifft2d(eo_variable: EOVariable) -> dask.array:
     rechunked_data = rechunk_array(eo_variable)

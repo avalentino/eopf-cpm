@@ -370,6 +370,7 @@
             "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#azimuthTime",
             "target_path": "/coordinates/coordinate_conversion/azimuth_time",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/datetime"
@@ -391,6 +392,7 @@
             "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#slantRangeTime",
             "target_path": "/coordinates/coordinate_conversion/slant_range_time",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/float"
@@ -412,6 +414,7 @@
             "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#sr0",
             "target_path": "/coordinates/coordinate_conversion/sr0",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/float"
@@ -433,6 +436,7 @@
             "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#srgrCoefficients",
             "target_path": "/coordinates/coordinate_conversion/srgr_coefficients",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/float",
@@ -455,6 +459,7 @@
             "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#gr0",
             "target_path": "/coordinates/coordinate_conversion/gr0",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/float"
@@ -476,6 +481,7 @@
             "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#grsrCoefficients",
             "target_path": "/coordinates/coordinate_conversion/grsr_coefficients",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/float",
@@ -4819,6 +4825,7 @@
             "source_path": "annotation/s1*.xml:imageAnnotation/imageInformation/sliceList/slice#sliceNumber",
             "target_path": "/quality/image_information/slices/slice_number",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/int"
@@ -4839,6 +4846,7 @@
             "source_path": "annotation/s1*.xml:imageAnnotation/imageInformation/sliceList/slice#sensingStartTime",
             "target_path": "/quality/image_information/slices/sensing_start_time",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/datetime"
@@ -4860,6 +4868,7 @@
             "source_path": "annotation/s1*.xml:imageAnnotation/imageInformation/sliceList/slice#sensingStopTime",
             "target_path": "/quality/image_information/slices/sensing_stop_time",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/datetime"
@@ -6617,6 +6626,7 @@
             "source_path": "annotation/calibration/noise-s1*.xml:noiseAzimuthVectorList/noiseAzimuthVector#swath",
             "target_path": "/quality/noise/azimuth_vectors/swath",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/swath_enum"
@@ -6677,6 +6687,7 @@
             "source_path": "annotation/calibration/noise-s1*.xml:noiseAzimuthVectorList/noiseAzimuthVector#firstAzimuthLine",
             "target_path": "/quality/noise/azimuth_vectors/first_azimuth_line",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/int"
@@ -6697,6 +6708,7 @@
             "source_path": "annotation/calibration/noise-s1*.xml:noiseAzimuthVectorList/noiseAzimuthVector#lastAzimuthLine",
             "target_path": "/quality/noise/azimuth_vectors/last_azimuth_line",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/int"
@@ -6717,6 +6729,7 @@
             "source_path": "annotation/calibration/noise-s1*.xml:noiseAzimuthVectorList/noiseAzimuthVector#firstRangeSample",
             "target_path": "/quality/noise/azimuth_vectors/first_range_sample",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/int"
@@ -6737,6 +6750,7 @@
             "source_path": "annotation/calibration/noise-s1*.xml:noiseAzimuthVectorList/noiseAzimuthVector#lastRangeSample",
             "target_path": "/quality/noise/azimuth_vectors/last_range_sample",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/int"
@@ -6757,6 +6771,7 @@
             "source_path": "annotation/calibration/noise-s1*.xml:noiseAzimuthVectorList/noiseAzimuthVector#line",
             "target_path": "/quality/noise/azimuth_vectors/line",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/int",
@@ -6779,6 +6794,7 @@
             "source_path": "annotation/calibration/noise-s1*.xml:noiseAzimuthVectorList/noiseAzimuthVector#noiseAzimuthLut",
             "target_path": "/quality/noise/azimuth_vectors/noise_azimuth_lut",
             "item_format": "xmlmultisource",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/float",

@@ -708,6 +708,8 @@ class XMLMultiSourceAccessor(EOProductStore):
 
     def iter(self, path: str) -> Iterator[str]:
         """Has no functionality within this store"""
+        if not self.is_variable(path):
+            raise KeyError
         yield from ()
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:

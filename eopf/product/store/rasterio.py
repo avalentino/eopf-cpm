@@ -243,10 +243,14 @@ class EOMultiSourceRasterIOAccessor(EOProductStore):
 
     # docstr-coverage: inherited
     def is_variable(self, path: str) -> bool:
-        return len(self._source_files) != 0
+        if path in ["", "/"]:
+            return False
+        return True
 
     def iter(self, path: str) -> Iterator[str]:
         """Has no functionality within this store"""
+        if not self.is_variable(path):
+            raise KeyError
         yield from ()
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:

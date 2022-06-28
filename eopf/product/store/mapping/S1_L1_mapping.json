@@ -435,7 +435,8 @@
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/float"
+                "target_type": "xml_mapping/types/float",
+                "is_array": "xml_mapping/true"
             },
             "parameters": {
                 "attributes": {
@@ -477,7 +478,8 @@
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/float"
+                "target_type": "xml_mapping/types/float",
+                "is_array": "xml_mapping/true"
             },
             "parameters": {
                 "attributes": {
@@ -603,7 +605,8 @@
             "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/int"
+                "target_type": "xml_mapping/types/int",
+                "is_array": "xml_mapping/true"
             },
             "parameters": {
                 "attributes": {
@@ -625,7 +628,8 @@
             "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/int"
+                "target_type": "xml_mapping/types/int",
+                "is_array": "xml_mapping/true"
             },
             "parameters": {
                 "attributes": {
@@ -4330,7 +4334,8 @@
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/float"
+                "target_type": "xml_mapping/types/float",
+                "is_array": "xml_mapping/true"
             },
             "parameters": {
                 "attributes": {
@@ -4351,7 +4356,8 @@
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/float"
+                "target_type": "xml_mapping/types/float",
+                "is_array": "xml_mapping/true"
             },
             "parameters": {
                 "attributes": {
@@ -6418,7 +6424,8 @@
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/int"
+                "target_type": "xml_mapping/types/int",
+                "is_array": "xml_mapping/true"
             },
             "parameters": {
                 "attributes": {
@@ -6439,7 +6446,8 @@
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/float"
+                "target_type": "xml_mapping/types/float",
+                "is_array": "xml_mapping/true"
             },
             "parameters": {
                 "attributes": {
@@ -6460,7 +6468,8 @@
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/float"
+                "target_type": "xml_mapping/types/float",
+                "is_array": "xml_mapping/true"
             },
             "parameters": {
                 "attributes": {
@@ -6481,7 +6490,8 @@
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/float"
+                "target_type": "xml_mapping/types/float",
+                "is_array": "xml_mapping/true"
             },
             "parameters": {
                 "attributes": {
@@ -6502,7 +6512,8 @@
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/float"
+                "target_type": "xml_mapping/types/float",
+                "is_array": "xml_mapping/true"
             },
             "parameters": {
                 "attributes": {
@@ -6564,7 +6575,8 @@
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/int"
+                "target_type": "xml_mapping/types/int",
+                "is_array": "xml_mapping/true"
             },
             "parameters": {
                 "attributes": {
@@ -6585,7 +6597,8 @@
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/float"
+                "target_type": "xml_mapping/types/float",
+                "is_array": "xml_mapping/true"
             },
             "parameters": {
                 "attributes": {
@@ -6746,7 +6759,8 @@
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/int"
+                "target_type": "xml_mapping/types/int",
+                "is_array": "xml_mapping/true"
             },
             "parameters": {
                 "attributes": {
@@ -6767,7 +6781,8 @@
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/float"
+                "target_type": "xml_mapping/types/float",
+                "is_array": "xml_mapping/true"
             },
             "parameters": {
                 "attributes": {
@@ -7312,7 +7327,8 @@
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/float"
+                "target_type": "xml_mapping/types/float",
+                "is_array": "xml_mapping/true"
             },
             "parameters": {
                 "attributes": {
@@ -7376,7 +7392,8 @@
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/float"
+                "target_type": "xml_mapping/types/float",
+                "is_array": "xml_mapping/true"
             },
             "parameters": {
                 "attributes": {
@@ -7397,7 +7414,8 @@
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/float"
+                "target_type": "xml_mapping/types/float",
+                "is_array": "xml_mapping/true"
             },
             "parameters": {
                 "attributes": {
@@ -7625,7 +7643,8 @@
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/float"
+                "target_type": "xml_mapping/types/float",
+                "is_array": "xml_mapping/true"
             },
             "parameters": {
                 "attributes": {
@@ -7647,7 +7666,8 @@
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/float"
+                "target_type": "xml_mapping/types/float",
+                "is_array": "xml_mapping/true"
             },
             "parameters": {
                 "attributes": {
@@ -7669,7 +7689,8 @@
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/float"
+                "target_type": "xml_mapping/types/float",
+                "is_array": "xml_mapping/true"
             },
             "parameters": {
                 "attributes": {
@@ -7690,7 +7711,8 @@
             "item_format": "xmlmultisource",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/float"
+                "target_type": "xml_mapping/types/float",
+                "is_array": "xml_mapping/true"
             },
             "parameters": {
                 "attributes": {
@@ -7869,6 +7891,7 @@
         }
     ],
     "xml_mapping": {
+        "true": true,
         "source_order": [
             "hh",
             "hv",

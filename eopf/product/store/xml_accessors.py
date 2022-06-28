@@ -394,12 +394,12 @@ class NDimensionalXPath:
         list of XML roots
     xpath_list: list[str]
         list of xpath strings to be applied on each XML tree root
-    expand_array_nodes: bool, optional
+    are_elements_arrays: bool, optional
         If True, each XML Element extracted from the xpaths may contain an array of values
     """
-    def __init__(self, xml_etree_roots, xpath_list, expand_array_nodes=True):
+    def __init__(self, xml_etree_roots, xpath_list, are_elements_arrays=True):
         self._list = self._recursive_xpath(xml_etree_roots, xpath_list)
-        if expand_array_nodes:
+        if are_elements_arrays:
             self._expand_array_nodes()
         self._gen = None
 
@@ -433,12 +433,11 @@ class NDimensionalXPath:
         """
         for idx, elem in self.enumerate():
             split_array = elem.text.split(sep)
-            if len(split_array) > 1:
-                self[idx] = []
-                for value in split_array:
-                    new_el = lxml.etree.Element(elem.tag)
-                    new_el.text = value
-                    self[idx].append(new_el)
+            self[idx] = []
+            for value in split_array:
+                new_el = lxml.etree.Element(elem.tag)
+                new_el.text = value
+                self[idx].append(new_el)
 
     def __getitem__(self, key):
         to_ret = self._list[key[0]]
@@ -573,6 +572,7 @@ class XMLMultiSourceAccessor(EOProductStore):
         self.url = [p for p in glob.iglob(url)]
         self._source_order = None
         self._target_type = None
+        self._is_array = False
 
     def open(self, mode: str = "r", **kwargs: Any) -> None:
         """Open the store in the given mode
@@ -594,6 +594,10 @@ class XMLMultiSourceAccessor(EOProductStore):
             self._target_type = kwargs["target_type"]
         except KeyError as e:
             raise TypeError(f"Missing configuration parameter: {e}")
+        try:
+            self._is_array = kwargs["is_array"]
+        except KeyError as e:
+            pass
 
         self._sort_source_urls()
         self._root = [lxml.etree.parse(url) for url in self.url]
@@ -606,21 +610,6 @@ class XMLMultiSourceAccessor(EOProductStore):
         for src_id in self._source_order:
             sorted_urls += [matching_url for matching_url in self.url if src_id in matching_url]
         self.url = sorted_urls
-
-    def _expand_array_nodes_from_target_type(self) -> bool:
-        """
-        Based on the target type, returns True if the XML field could be an array, otherwise False
-
-        Return
-        ----------
-        bool
-        """
-        if 'enumeration' in self._target_type:
-            return False
-        elif self._target_type['name'] == 'complex64':
-            return False
-        else:
-            return True
 
     def _decode_function_from_target_type(self):
         """
@@ -674,7 +663,7 @@ class XMLMultiSourceAccessor(EOProductStore):
 
         nd_xml_elem = NDimensionalXPath(self._root,
                                         key.split('#'),
-                                        expand_array_nodes=self._expand_array_nodes_from_target_type())
+                                        are_elements_arrays=self._is_array)
         decode_function = self._decode_function_from_target_type()
         ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type['name'], self._target_type['default_value'])
         if len(ndarray.shape) == 0:
@@ -701,7 +690,7 @@ class XMLMultiSourceAccessor(EOProductStore):
     def is_variable(self, path: str) -> bool:
         nd_xml_elem = NDimensionalXPath(self._root,
                                         path.split('#'),
-                                        expand_array_nodes=False)
+                                        are_elements_arrays=False)
         if not nd_xml_elem:
             return False
         return True

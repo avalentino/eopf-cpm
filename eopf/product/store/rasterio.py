@@ -4,7 +4,6 @@ from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Iterator, Optional, Union
 
 import numpy as np
-import rasterio
 import rioxarray
 import xarray
 
@@ -169,7 +168,7 @@ class EOMultiSourceRasterIOAccessor(EOProductStore):
         super().__init__(url)
         self.url = [p for p in glob.iglob(url)]
         self._source_order = None
-        self._source_files = None
+        self._stores = None
 
     def open(self, mode: str = "r", **kwargs):
         if mode != "r":
@@ -184,12 +183,12 @@ class EOMultiSourceRasterIOAccessor(EOProductStore):
         if not self.url:
             raise FileNotFoundError
         self._sort_source_urls()
-        self._source_files = [rasterio.open(url) for url in self.url]
+        self._stores = [EORasterIOAccessor(url) for url in self.url]
+        for store in self._stores:
+            store.open(mode)
 
-    def _get_ndarray_from_source_files(self):
-        if len(self._source_files) == 0:
-            raise KeyError
-        ndarray_list = [ref.read(1) for ref in self._source_files]
+    def _get_ndarray_from_stores(self):
+        ndarray_list = [store['value'] for store in self._stores]
         padded_shape = np.stack([arr.shape for arr in ndarray_list]).max(axis=0)
         pad_width_list = []
         for ndarray in ndarray_list:
@@ -197,7 +196,7 @@ class EOMultiSourceRasterIOAccessor(EOProductStore):
             for nth_dim_pad, nth_dim_shape in zip(padded_shape, ndarray.shape):
                 pad_width.append([0, nth_dim_pad - nth_dim_shape])
             pad_width_list.append(pad_width)
-        return np.stack([np.pad(arr, pad_width, constant_values=np.nan) for arr, pad_width in zip(ndarray_list, pad_width_list)])
+        return np.concatenate([np.pad(arr, pad_width, constant_values=np.nan) for arr, pad_width in zip(ndarray_list, pad_width_list)])
 
     def __getitem__(self, key: str) -> "EOObject":
         """
@@ -213,7 +212,7 @@ class EOMultiSourceRasterIOAccessor(EOProductStore):
         EOVariable
         """
         from eopf.product.core import EOVariable
-        ndarray = self._get_ndarray_from_source_files()
+        ndarray = self._get_ndarray_from_stores()
         return EOVariable(data=ndarray)
 
     def _sort_source_urls(self):
@@ -322,7 +321,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         """
         from eopf.product.core import EOVariable
         folded_dimension_size = int(self._parse_xml_xpath(self._folded_dimension_size_xpath))
-        ndarray = super()._get_ndarray_from_source_files()
+        ndarray = super()._get_ndarray_from_stores()
         if self._dimension_to_fold != 1:
             raise NotImplementedError
         else:

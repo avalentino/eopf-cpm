@@ -394,13 +394,10 @@ class NDimensionalXPath:
         list of XML roots
     xpath_list: list[str]
         list of xpath strings to be applied on each XML tree root
-    are_elements_arrays: bool, optional
-        If True, each XML Element extracted from the xpaths may contain an array of values
     """
-    def __init__(self, xml_etree_roots, xpath_list, are_elements_arrays=True):
+    def __init__(self, xml_etree_roots, xpath_list):
         self._list = self._recursive_xpath(xml_etree_roots, xpath_list)
-        if are_elements_arrays:
-            self._expand_array_nodes()
+        self._expand_array_nodes()
         self._gen = None
 
     def _recursive_xpath(self, elem_list, xpath_list):
@@ -424,7 +421,7 @@ class NDimensionalXPath:
             return [self._recursive_xpath(elem.xpath(xpath_list[0]), xpath_list[1:]) for elem in elem_list]
 
     def _expand_array_nodes(self, sep=None):
-        """Expand each XML element in the data structure as an array of values.
+        """Expand each XML element having a 'count' attribute to a list of values.
 
         Parameters
         ----------
@@ -432,12 +429,13 @@ class NDimensionalXPath:
             Separator used to expand the textual content of each XML element
         """
         for idx, elem in self.enumerate():
-            split_array = elem.text.split(sep)
-            self[idx] = []
-            for value in split_array:
-                new_el = lxml.etree.Element(elem.tag)
-                new_el.text = value
-                self[idx].append(new_el)
+            if 'count' in elem.attrib:
+                split_array = elem.text.split(sep)
+                self[idx] = []
+                for value in split_array:
+                    new_el = lxml.etree.Element(elem.tag)
+                    new_el.text = value
+                    self[idx].append(new_el)
 
     def __getitem__(self, key):
         to_ret = self._list[key[0]]
@@ -594,10 +592,6 @@ class XMLMultiSourceAccessor(EOProductStore):
             self._target_type = kwargs["target_type"]
         except KeyError as e:
             raise TypeError(f"Missing configuration parameter: {e}")
-        try:
-            self._is_array = kwargs["is_array"]
-        except KeyError as e:
-            pass
 
         self._sort_source_urls()
         self._root = [lxml.etree.parse(url) for url in self.url]
@@ -661,9 +655,7 @@ class XMLMultiSourceAccessor(EOProductStore):
         """
         from eopf.product.core import EOVariable
 
-        nd_xml_elem = NDimensionalXPath(self._root,
-                                        key.split('#'),
-                                        are_elements_arrays=self._is_array)
+        nd_xml_elem = NDimensionalXPath(self._root, key.split('#'))
         decode_function = self._decode_function_from_target_type()
         ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type['name'], self._target_type['default_value'])
         if len(ndarray.shape) == 0:
@@ -688,9 +680,7 @@ class XMLMultiSourceAccessor(EOProductStore):
 
     # docstr-coverage: inherited
     def is_variable(self, path: str) -> bool:
-        nd_xml_elem = NDimensionalXPath(self._root,
-                                        path.split('#'),
-                                        are_elements_arrays=False)
+        nd_xml_elem = NDimensionalXPath(self._root, path.split('#'))
         if not nd_xml_elem:
             return False
         return True

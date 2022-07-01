@@ -863,7 +863,7 @@
             }
         },
         {
-            "short_name": "polarisation_map",
+            "short_name": "iw_polarisation_map",
             "source_path": "annotation/s1?-iw1-*.xml:adsHeader/polarisation",
             "target_path": "/measurements/s1_iw/polarisation_map",
             "item_format": "xmlmultisource",
@@ -984,7 +984,7 @@
             }
         },
         {
-            "short_name": "polarisation_map",
+            "short_name": "ew_polarisation_map",
             "source_path": "annotation/s1?-ew1-*.xml:adsHeader/polarisation",
             "target_path": "/measurements/s1_ew/polarisation_map",
             "item_format": "xmlmultisource",

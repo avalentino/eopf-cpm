@@ -253,6 +253,7 @@ def impl_test_convert_safe_mapping(
 @pytest.mark.parametrize(
     "mapping_filename",
     [
+        lazy_fixture("S1_L1_MAPPING"),
         lazy_fixture("S1_IM_OCN_MAPPING"),
         lazy_fixture("S2A_MSIL1C_MAPPING"),
         lazy_fixture("S3_OL_1_EFR_MAPPING"),

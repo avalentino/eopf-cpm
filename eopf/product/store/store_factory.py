@@ -2,7 +2,11 @@ from typing import Any, Optional
 
 from eopf.product.store import EOProductStore
 from eopf.product.store.netcdf import EONetCDFStoreNCpy
-from eopf.product.store.rasterio import EORasterIOAccessor, EOMultiSourceRasterIOAccessor, EOFoldedMultiSourceRasterIOAccessor
+from eopf.product.store.rasterio import (
+    EORasterIOAccessor,
+    EOMultiSourceRasterIOAccessor,
+    EOFoldedMultiSourceRasterIOAccessor,
+)
 
 
 class EOStoreFactory:

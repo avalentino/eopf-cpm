@@ -51,7 +51,7 @@ def test_read_product(dask_client_all, store_type, get_key):
 @pytest.mark.integration
 @pytest.mark.parametrize(
     "store_type",
-    [lazy_fixture("S1_L1")],
+    [lazy_fixture("S1_L1"), lazy_fixture("S3_OL_1_EFR")],
 )
 def test_load_product(dask_client_all, store_type):
     store = EOSafeStore(store_type)
@@ -113,7 +113,8 @@ def test_convert_test_mapping(
 @pytest.mark.parametrize(
     "input_path, mapping_filename, output_extension, output_store, expected_optional_miss",
     [
-        (   lazy_fixture("S1_L1"),
+        (
+            lazy_fixture("S1_L1"),
             lazy_fixture("S1_L1_MAPPING"),
             ".zarr",
             EOZarrStore,

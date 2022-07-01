@@ -98,6 +98,7 @@ def S1_L1_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 LEVEL 1 mapping"""
     return os.path.join(MAPPING_FOLDER, "S1_L1_mapping.json")
 
+
 def S3_OL_1_EFR_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 OLCI LEVEL 1 mapping"""
     return os.path.join(MAPPING_FOLDER, "S3_OL_1_EFR_mapping.json")

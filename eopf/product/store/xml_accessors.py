@@ -631,6 +631,7 @@ class NDimensionalXPath:
     xpath_list: list[str]
         list of xpath strings to be applied on each XML tree root
     """
+
     def __init__(self, xml_etree_roots, xpath_list):
         self._list = self._recursive_xpath(xml_etree_roots, xpath_list)
         self._expand_array_nodes()
@@ -651,8 +652,10 @@ class NDimensionalXPath:
         list[lxml._ElementTree]
         """
         if len(xpath_list) == 1:
-            #return [elem.xpath(xpath_list[0]) for elem in elem_list]
-            return [extracted[0] if len(extracted := elem.xpath(xpath_list[0])) == 1 else extracted for elem in elem_list]
+            # return [elem.xpath(xpath_list[0]) for elem in elem_list]
+            return [
+                extracted[0] if len(extracted := elem.xpath(xpath_list[0])) == 1 else extracted for elem in elem_list
+            ]
         else:
             return [self._recursive_xpath(elem.xpath(xpath_list[0]), xpath_list[1:]) for elem in elem_list]
 
@@ -665,7 +668,7 @@ class NDimensionalXPath:
             Separator used to expand the textual content of each XML element
         """
         for idx, elem in self.enumerate():
-            if 'count' in elem.attrib:
+            if "count" in elem.attrib:
                 split_array = elem.text.split(sep)
                 self[idx] = []
                 for value in split_array:
@@ -740,7 +743,8 @@ class NDimensionalXPath:
         """Computes the shape of the N-dimensional array obtained from a list-of-list of depth N containing XML elements.
         The function computes also the amount of padding necessary in each dimension so that the N-dimensional array
         is not ragged.
-        Attention: the function assumes the tree representing the list-of-list is balanced, i.e. evey node has the same depth
+        Attention: the function assumes the tree representing the list-of-list is balanced, i.e. evey node has the same
+        depth.
 
         Parameters
         ----------
@@ -780,7 +784,7 @@ class NDimensionalXPath:
         shape = self.get_ndarray_shape()
         array = np.full(shape, default_value, dtype=type_str)
         for index, value in self.enumerate():
-            array_index = np.pad(index, (0, len(shape)-len(index)))
+            array_index = np.pad(index, (0, len(shape) - len(index)))
             array[tuple(array_index)] = decode_function(value)
         return array
 
@@ -800,6 +804,7 @@ class XMLMultiSourceAccessor(EOProductStore):
     url: str
         url to the target store
     """
+
     def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__(url)
         self._root = None
@@ -849,25 +854,25 @@ class XMLMultiSourceAccessor(EOProductStore):
         ----------
         function
         """
-        if 'enumeration' in self._target_type:
-            return lambda x, dic=self._target_type['enumeration']: dic[x.text]
+        if "enumeration" in self._target_type:
+            return lambda x, dic=self._target_type["enumeration"]: dic[x.text]
 
-        elif self._target_type['name'] == 'datetime64[us]':
+        elif self._target_type["name"] == "datetime64[us]":
             return lambda x: np.datetime64(datetime.fromisoformat(x.text))
 
-        elif self._target_type['name'] == 'float32':
+        elif self._target_type["name"] == "float32":
             return lambda x: np.float32(x.text)
 
-        elif self._target_type['name'] == 'int32':
+        elif self._target_type["name"] == "int32":
             return lambda x: np.int32(x.text)
 
-        elif self._target_type['name'] == 'bool':
-            return lambda x: x.text == 'true' or x.text == 'True'
+        elif self._target_type["name"] == "bool":
+            return lambda x: x.text == "true" or x.text == "True"
 
-        elif self._target_type['name'] == 'complex64':
-            return lambda x: float(x.find('re').text) + 1j * float(x.find('im').text)
+        elif self._target_type["name"] == "complex64":
+            return lambda x: float(x.find("re").text) + 1j * float(x.find("im").text)
 
-        elif self._target_type['name'] == '|S128':
+        elif self._target_type["name"] == "|S128":
             return lambda x: x.text
 
         else:
@@ -891,9 +896,9 @@ class XMLMultiSourceAccessor(EOProductStore):
         """
         from eopf.product.core import EOVariable
 
-        nd_xml_elem = NDimensionalXPath(self._root, key.split('#'))
+        nd_xml_elem = NDimensionalXPath(self._root, key.split("#"))
         decode_function = self._decode_function_from_target_type()
-        ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type['name'], self._target_type['default_value'])
+        ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type["name"], self._target_type["default_value"])
         if len(ndarray.shape) == 0:
             raise KeyError
         return EOVariable(data=ndarray)
@@ -916,7 +921,7 @@ class XMLMultiSourceAccessor(EOProductStore):
 
     # docstr-coverage: inherited
     def is_variable(self, path: str) -> bool:
-        nd_xml_elem = NDimensionalXPath(self._root, path.split('#'))
+        nd_xml_elem = NDimensionalXPath(self._root, path.split("#"))
         if not nd_xml_elem:
             return False
         return True

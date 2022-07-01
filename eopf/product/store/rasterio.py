@@ -164,6 +164,7 @@ class EOMultiSourceRasterIOAccessor(EOProductStore):
     url: str
         path or url to access
     """
+
     def __init__(self, url):
         super().__init__(url)
         self.url = [p for p in glob.iglob(url)]
@@ -179,17 +180,17 @@ class EOMultiSourceRasterIOAccessor(EOProductStore):
             self._source_order = kwargs["source_order"]
         except KeyError as e:
             raise TypeError(f"Missing configuration parameter: {e}")
-        
+
         if not self.url:
             raise FileNotFoundError
         self._sort_source_urls()
         self._stores = [EORasterIOAccessor(url) for url in self.url]
         for store in self._stores:
-            #FIXME: rioxarray fails to open the raster in case of complex data if chunks != None
+            # FIXME: rioxarray fails to open the raster in case of complex data if chunks != None
             store.open(mode, chunks=None)
 
     def _get_ndarray_from_stores(self):
-        ndarray_list = [store['value'] for store in self._stores]
+        ndarray_list = [store["value"] for store in self._stores]
         padded_shape = np.stack([arr.shape for arr in ndarray_list]).max(axis=0)
         pad_width_list = []
         for ndarray in ndarray_list:
@@ -197,7 +198,9 @@ class EOMultiSourceRasterIOAccessor(EOProductStore):
             for nth_dim_pad, nth_dim_shape in zip(padded_shape, ndarray.shape):
                 pad_width.append([0, nth_dim_pad - nth_dim_shape])
             pad_width_list.append(pad_width)
-        return np.concatenate([np.pad(arr, pad_width, constant_values=np.nan) for arr, pad_width in zip(ndarray_list, pad_width_list)])
+        return np.concatenate(
+            [np.pad(arr, pad_width, constant_values=np.nan) for arr, pad_width in zip(ndarray_list, pad_width_list)]
+        )
 
     def __getitem__(self, key: str) -> "EOObject":
         """
@@ -213,6 +216,7 @@ class EOMultiSourceRasterIOAccessor(EOProductStore):
         EOVariable
         """
         from eopf.product.core import EOVariable
+
         ndarray = self._get_ndarray_from_stores()
         return EOVariable(data=ndarray)
 
@@ -271,6 +275,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
     url: str
         path or url to access
     """
+
     def open(self, mode: str = "r", **kwargs):
         super().open(**kwargs)
         try:
@@ -293,7 +298,8 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         str
         """
         import lxml
-        xml_url, xpath = xml_xpath.split(':')
+
+        xml_url, xpath = xml_xpath.split(":")
         try:
             curr_dir = pathlib.Path(self.url[0]).parent
             xml_file = next(curr_dir.glob(xml_url))
@@ -321,6 +327,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         EOVariable
         """
         from eopf.product.core import EOVariable
+
         folded_dimension_size = int(self._parse_xml_xpath(self._folded_dimension_size_xpath))
         ndarray = super()._get_ndarray_from_stores()
         if self._dimension_to_fold != 1:

@@ -1,3 +1,5 @@
+import glob
+from datetime import datetime
 from pathlib import Path
 from typing import (
     TYPE_CHECKING,
@@ -14,8 +16,6 @@ from typing import (
 import lxml
 import numpy as np
 import xarray as xr
-import glob
-from datetime import datetime
 from lxml.etree import _ElementUnicodeResult
 
 from eopf.exceptions import StoreNotOpenError, XmlManifestNetCDFError, XmlParsingError

@@ -1,6 +1,6 @@
 import json
 import os
-from typing import Callable
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -10,12 +10,11 @@ from eopf.product.conveniences import open_store
 from eopf.product.core import EOProduct, EOVariable
 from eopf.product.store import EOProductStore, EOZarrStore
 from eopf.product.store.conveniences import convert
+from eopf.product.store.mapping_factory import EOMappingFactory
 from eopf.product.store.safe import EOSafeStore
 from eopf.product.utils import conv
 from tests.utils import assert_eovariable_equal
 
-from eopf.logging.log import EOLogFactory
-log = EOLogFactory().get_log()
 
 @pytest.mark.need_files
 @pytest.mark.unit
@@ -24,25 +23,26 @@ log = EOLogFactory().get_log()
     [
         (lazy_fixture("S1_L1"), "/coordinates/images/polarisation"),
         (lazy_fixture("S1_L1"), "/coordinates/images/swath"),
-        (lazy_fixture("S1_L1"), "/coordinates/geolocation_grid/azimuth_time"),
-        (lazy_fixture("S1_L1"), "/coordinates/coordinate_conversion/grsr_coefficients"),
-        (lazy_fixture("S1_L1"), "/coordinates/swath_merge/swath"),
-        (lazy_fixture("S1_L1"), "/coordinates/swath_merge/azimuth_time"),
-        (lazy_fixture("S1_L1"), "/coordinates/swath_merge/first_azimuth_line"),
-        (lazy_fixture("S1_L1"), "/coordinates/swath_merge/last_azimuth_line"),
-        (lazy_fixture("S1_L1"), "/coordinates/swath_merge/first_range_sample"),
-        (lazy_fixture("S1_L1"), "/coordinates/swath_merge/last_range_sample"),
-        # (lazy_fixture("S1_L1"), "/measurements/s1_iw/grd_iw"),
-        # (lazy_fixture("S1_L1"), "/measurements/s1_iw/slc_iw1"),
-        # (lazy_fixture("S1_L1"), "/quality/general_quality_information/product_quality_index"),
+        (lazy_fixture("S3_OL_1_EFR"), "/coordinates/image_grid/longitude"),
+        (lazy_fixture("S1_IM_OCN"), "/coordinates/osw/sub_swath"),
+        (lazy_fixture("S1_IM_OCN"), "/coordinates/owi/owiLon"),
+        (lazy_fixture("S1_IM_OCN"), "/coordinates/owi/owiPolarisationName"),
+        (lazy_fixture("S1_IM_OCN"), "/conditions/state_vector/sv_x"),
+        (lazy_fixture("S2A_MSIL1C"), "/conditions/geometry/saa"),
+        (lazy_fixture("S2A_MSIL1C"), "/quality/msk_detfoo_b11"),
+        (lazy_fixture("S2A_MSIL1C"), "/quality/msk_qualit_b11"),
+        (lazy_fixture("S2A_MSIL1C"), "/measurements/reflectances_20m/b05"),
+        (lazy_fixture("S2A_MSIL1C"), "/coordinates/meteo/longitude_meteo"),
+        (lazy_fixture("S2A_MSIL1C"), "/coordinates/tiepoint_grid/x_tp"),
+        (lazy_fixture("S2A_MSIL1C"), "/coordinates/image_grid_20m/x_20m"),
+        (lazy_fixture("S2A_MSIL1C"), "/conditions/meteo/omaod550"),
     ],
 )
 def test_read_product(dask_client_all, store_type, get_key):
     store = EOSafeStore(store_type)
     product = EOProduct("my_product", storage=store)
     product.open()
-    tmp = product[get_key]
-    log.info(str(tmp._data.as_numpy()))
+    product[get_key]
     assert isinstance(product.attrs, dict)
     product.store.close()
 
@@ -65,68 +65,155 @@ def test_load_product(dask_client_all, store_type):
 
 
 @pytest.mark.need_files
-@pytest.mark.integration
+@pytest.mark.unit
 @pytest.mark.parametrize(
-    "input_path, mapping_filename, output_formatter, output_store, expected_optional_miss",
+    "input_path, mapping_filename, output_extension, output_store, expected_optional_miss",
     [
-        (   lazy_fixture("S1_L1"),
-            lazy_fixture("S1_L1_MAPPING"),
-            lambda name: f"{name.replace('.zip', '.SAFE')}",
-            EOSafeStore,
-            0,
-        ),
         (
-            lazy_fixture("S3_OLCI_L1_EFR"),
-            lazy_fixture("S3_OLCI_L1_MAPPING"),
-            lambda name: f"{name.replace('.zip', '.SEN3')}",
-            EOSafeStore,
-            0,
-        ),
-        (
-            lazy_fixture("S3_OLCI_L1_EFR"),
-            lazy_fixture("S3_OLCI_L1_MAPPING"),
-            lambda name: f"{name.replace('.zip', '.zarr')}",
+            lazy_fixture("TEST_PRODUCT"),
+            "data/test_safe_mapping.json",
+            ".zarr",
             EOZarrStore,
-            0,
+            1,
         ),
         (
-            lazy_fixture("S2A_MSIL1C"),
-            lazy_fixture("S2A_MSIL1C_MAPPING"),
-            lambda name: f"{name.replace('.zip', '.zarr')}",
+            lazy_fixture("TEST_PRODUCT_ZIP"),
+            "data/test_safe_mapping.json",
+            ".zarr",
             EOZarrStore,
-            52,
+            1,
         ),
-        (
-            lazy_fixture("S2A_MSIL1C_ZIP"),
-            lazy_fixture("S2A_MSIL1C_MAPPING"),
-            lambda name: f"{name.replace('.zip', '.zarr')}",
-            EOZarrStore,
-            52,
-        ),
-        # (
-        #     lazy_fixture("S1_IM_OCN"),
-        #     lazy_fixture("S1_IM_OCN_MAPPING"),
-        #     lambda name: f"{name.replace('.zip', '.zarr')}",
-        #     EOZarrStore,
-        #     0,
-        # ),
     ],
 )
-def test_convert_safe_mapping(
+def test_convert_test_mapping(
     dask_client_all,
     input_path: str,
     mapping_filename: str,
-    output_formatter: Callable,
+    output_extension: str,
     output_store: type[EOProductStore],
     expected_optional_miss: int,
     OUTPUT_DIR: str,
 ):
-    source_store = EOSafeStore(input_path)
-    name = os.path.basename(input_path)
-    target_store = output_store(os.path.join(OUTPUT_DIR, output_formatter(name)))
+    mapping_factory = EOMappingFactory(False)
+    mapping_filename = str(Path(__file__).parent / mapping_filename)
+    mapping_factory.register_mapping(mapping_filename)
+    impl_test_convert_safe_mapping(
+        input_path,
+        mapping_filename,
+        output_extension,
+        output_store,
+        expected_optional_miss,
+        OUTPUT_DIR,
+        mapping_factory,
+    )
+
+
+@pytest.mark.need_files
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "input_path, mapping_filename, output_extension, output_store, expected_optional_miss",
+    [
+        (   lazy_fixture("S1_L1"),
+            lazy_fixture("S1_L1_MAPPING"),
+            ".zarr",
+            EOZarrStore,
+            0,
+        ),
+        # (
+        #     lazy_fixture("S1_IM_OCN"),
+        #     lazy_fixture("S1_IM_OCN_MAPPING"),
+        #     ".zarr",
+        #     EOZarrStore,
+        #     0,
+        # ),
+        (
+            lazy_fixture("S2A_MSIL1C"),
+            lazy_fixture("S2A_MSIL1C_MAPPING"),
+            ".zarr",
+            EOZarrStore,
+            52,
+        ),
+        # (
+        #     lazy_fixture("S3_OL_1_EFR"),
+        #     lazy_fixture("S3_OL_1_EFR_MAPPING"),
+        #     ".SEN3",
+        #     EOSafeStore,
+        #     0,
+        # ),
+        (
+            lazy_fixture("S3_OL_1_EFR"),
+            lazy_fixture("S3_OL_1_EFR_MAPPING"),
+            ".zarr",
+            EOZarrStore,
+            0,
+        ),
+        (
+            lazy_fixture("S3_OL_2_LFR"),
+            lazy_fixture("S3_OL_2_LFR_MAPPING"),
+            ".zarr",
+            EOZarrStore,
+            0,
+        ),
+        (
+            lazy_fixture("S3_SL_1_RBT"),
+            lazy_fixture("S3_SL_1_RBT_MAPPING"),
+            ".zarr",
+            EOZarrStore,
+            0,
+        ),
+        (
+            lazy_fixture("S3_SL_2_LST"),
+            lazy_fixture("S3_SL_2_LST_MAPPING"),
+            ".zarr",
+            EOZarrStore,
+            0,
+        ),
+        (
+            lazy_fixture("S3_SY_2_SYN"),
+            lazy_fixture("S3_SY_2_SYN_MAPPING"),
+            ".zarr",
+            EOZarrStore,
+            0,
+        ),
+    ],
+)
+def test_convert_safe_mapping(
+    client,  # dask client
+    input_path: str,
+    mapping_filename: str,
+    output_extension: str,
+    output_store: type[EOProductStore],
+    expected_optional_miss: int,
+    OUTPUT_DIR: str,
+):
+    impl_test_convert_safe_mapping(
+        input_path,
+        mapping_filename,
+        output_extension,
+        output_store,
+        expected_optional_miss,
+        OUTPUT_DIR,
+    )
+
+
+def impl_test_convert_safe_mapping(
+    input_path: str,
+    mapping_filename: str,
+    output_extension: str,
+    output_store: type[EOProductStore],
+    expected_optional_miss: int,
+    OUTPUT_DIR: str,
+    mapping_factory=None,
+):
+    source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
+    output_name = os.path.basename(input_path)
+    # switch extension of output_name
+    output_name, _ = os.path.splitext(output_name)
+    output_name += output_extension
+    target_store = output_store(os.path.join(OUTPUT_DIR, output_name))
     convert(source_store, target_store)
-    source_product = EOProduct("", storage=source_store)
-    target_product = EOProduct("", storage=target_store)
+    source_product = EOProduct("", storage=source_store, mapping_factory=mapping_factory)
+    target_product = EOProduct("", storage=target_store, mapping_factory=mapping_factory)
 
     with open(mapping_filename) as f:
         mappin_data = json.load(f)
@@ -160,3 +247,32 @@ def test_convert_safe_mapping(
             if isinstance(source_object, EOVariable):
                 assert_eovariable_equal(source_object, target_object)
     assert expected_optional_miss == optional_miss
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "mapping_filename",
+    [
+        lazy_fixture("S1_IM_OCN_MAPPING"),
+        lazy_fixture("S2A_MSIL1C_MAPPING"),
+        lazy_fixture("S3_OL_1_EFR_MAPPING"),
+        lazy_fixture("S3_OL_1_EFR_MAPPING"),
+        lazy_fixture("S3_OL_2_LFR_MAPPING"),
+        lazy_fixture("S3_SL_1_RBT_MAPPING"),
+        lazy_fixture("S3_SL_2_LST_MAPPING"),
+        lazy_fixture("S3_SY_2_SYN_MAPPING"),
+    ],
+)
+def test_short_name_conflict(mapping_filename):
+    short_names_dict = dict()
+    with open(mapping_filename) as f:
+        mapping_json = json.load(f)
+        for mapping in mapping_json["data_mapping"]:
+            if "short_name" not in mapping:
+                continue
+            assert "target_path" in mapping
+            short_name = mapping["short_name"]
+            if mapping["short_name"] in short_names_dict:
+                assert mapping["target_path"] == short_names_dict[short_name]
+            else:
+                short_names_dict[short_name] = mapping["target_path"]

@@ -4,12 +4,15 @@ from pathlib import Path
 from typing import (
     TYPE_CHECKING,
     Any,
+    Callable,
     Dict,
     Iterator,
     List,
     MutableMapping,
     Optional,
+    Sequence,
     TextIO,
+    Tuple,
     Union,
 )
 
@@ -626,30 +629,34 @@ class NDimensionalXPath:
 
     Parameters
     ----------
-    xml_etree_roots: list[lxml._ElementTree]
+    xml_etree_roots: list[lxml.etree._ElementTree]
         list of XML roots
     xpath_list: list[str]
         list of xpath strings to be applied on each XML tree root
     """
 
-    def __init__(self, xml_etree_roots, xpath_list):
+    def __init__(self, xml_etree_roots: List[lxml.etree._ElementTree], xpath_list: List[str]):
         self._list = self._recursive_xpath(xml_etree_roots, xpath_list)
         self._expand_array_nodes()
-        self._gen = None
+        self._gen: Iterator[Tuple[Any, lxml.etree._ElementTree]] = iter(())
 
-    def _recursive_xpath(self, elem_list, xpath_list):
+    def _recursive_xpath(
+        self,
+        elem_list: List[lxml.etree._ElementTree],
+        xpath_list: List[str],
+    ) -> List[lxml.etree._ElementTree]:
         """Recursively apply a list of xpaths on a list of XML elements.
 
         Parameters
         ----------
-        elem_list: list[lxml._ElementTree]
+        elem_list: list[lxml.etree._ElementTree]
             list of XML elements
         xpath_list: list[str]
             list of xpath strings to be applied on each XML element
 
         Return
         ----------
-        list[lxml._ElementTree]
+        list[lxml.etree._ElementTree]
         """
         if len(xpath_list) == 1:
             # return [elem.xpath(xpath_list[0]) for elem in elem_list]
@@ -659,7 +666,7 @@ class NDimensionalXPath:
         else:
             return [self._recursive_xpath(elem.xpath(xpath_list[0]), xpath_list[1:]) for elem in elem_list]
 
-    def _expand_array_nodes(self, sep=None):
+    def _expand_array_nodes(self, sep: str = None) -> None:
         """Expand each XML element having a 'count' attribute to a list of values.
 
         Parameters
@@ -676,34 +683,34 @@ class NDimensionalXPath:
                     new_el.text = value
                     self[idx].append(new_el)
 
-    def __getitem__(self, key):
+    def __getitem__(self, key: Sequence[int]) -> lxml.etree._ElementTree:
         to_ret = self._list[key[0]]
         for idx in key[1:]:
             to_ret = to_ret[idx]
         return to_ret
 
-    def __setitem__(self, key, value):
+    def __setitem__(self, key: Sequence[int], value: lxml.etree._ElementTree) -> None:
         last_list = self._list
         while len(key) > 1:
             last_list = last_list[key[0]]
             key = key[1:]
         last_list[key[0]] = value
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[Tuple[Any, lxml.etree._ElementTree]]:
         self._gen = self.enumerate()
         return self
 
-    def __next__(self):
+    def __next__(self) -> lxml.etree._ElementTree:
         next_idx, next_val = next(self._gen)
         return next_val
 
-    def __len__(self):
+    def __len__(self) -> int:
         num_elems = 0
         for v in self:
             num_elems += 1
         return num_elems
 
-    def enumerate(self):
+    def enumerate(self) -> Iterator[Tuple[Any, lxml.etree._ElementTree]]:
         """Generator yielding tuples in the form (index, value), where index is a tuple that can be used as an index,
         and value is an XML Element.
 
@@ -714,7 +721,7 @@ class NDimensionalXPath:
         yield from self._enumerate(self._list, None)
 
     @staticmethod
-    def _enumerate(lst, index):
+    def _enumerate(lst: Any, index: Any) -> Iterator[Tuple[Any, lxml.etree._ElementTree]]:
         if isinstance(lst, lxml.etree._Element):
             yield (index,), lst
         else:
@@ -725,7 +732,7 @@ class NDimensionalXPath:
                     else:
                         yield (index, *sub_index), sub_value
 
-    def get_ndarray_shape(self):
+    def get_ndarray_shape(self) -> List[int]:
         """Computes the shape of the N-dimensional array obtained from a list-of-list of depth N containing XML elements.
         The function computes also the amount of padding necessary in each dimension so that the N-dimensional array
         is not ragged.
@@ -735,11 +742,11 @@ class NDimensionalXPath:
         list[int]
         """
         if len(self) == 0:
-            return None
+            return []
         return self._get_ndarray_shape(self._list)
 
     @staticmethod
-    def _get_ndarray_shape(lst):
+    def _get_ndarray_shape(lst: Any) -> List[int]:
         """Computes the shape of the N-dimensional array obtained from a list-of-list of depth N containing XML elements.
         The function computes also the amount of padding necessary in each dimension so that the N-dimensional array
         is not ragged.
@@ -755,10 +762,10 @@ class NDimensionalXPath:
         list[int]
         """
         if isinstance(lst, lxml.etree._Element):
-            return None
+            return []
 
         max_sublist_shape = NDimensionalXPath._get_ndarray_shape(lst[0])
-        if max_sublist_shape is None:
+        if not max_sublist_shape:
             return [len(lst)]
 
         for list_elem in lst[1:]:
@@ -766,7 +773,12 @@ class NDimensionalXPath:
             max_sublist_shape = [max(a, b) for a, b in zip(max_sublist_shape, sublist_shape)]
         return [len(lst), *max_sublist_shape]
 
-    def to_ndarray(self, decode_function, type_str, default_value):
+    def to_ndarray(
+        self,
+        decode_function: Callable[[lxml.etree._Element], Any],
+        type_str: str,
+        default_value: Any,
+    ) -> np.typing.NDArray[Any]:
         """Creates a Numpy ndarray representation of the N-dimensional structure of XML elements generated by the xpath
 
         Parameters
@@ -806,11 +818,11 @@ class XMLMultiSourceAccessor(EOProductStore):
     """
 
     def __init__(self, url: str, **kwargs: Any) -> None:
-        super().__init__(url)
-        self._root = None
-        self.url = [p for p in glob.iglob(url)]
-        self._source_order = None
-        self._target_type = None
+        super().__init__("")
+        self._root: List[lxml.etree._ElementTree] = []
+        self.urls: List[str] = [p for p in glob.iglob(url)]
+        self._source_order: List[str] = []
+        self._target_type: Dict[str, Any] = {}
         self._is_array = False
 
     def open(self, mode: str = "r", **kwargs: Any) -> None:
@@ -835,18 +847,18 @@ class XMLMultiSourceAccessor(EOProductStore):
             raise TypeError(f"Missing configuration parameter: {e}")
 
         self._sort_source_urls()
-        self._root = [lxml.etree.parse(url) for url in self.url]
+        self._root = [lxml.etree.parse(url) for url in self.urls]
 
-    def _sort_source_urls(self):
+    def _sort_source_urls(self) -> None:
         """
-        Sort the URLS contained in self.url according to the priority given in self._source_order
+        Sort the URLS contained in self.urls according to the priority given in self._source_order
         """
         sorted_urls = []
         for src_id in self._source_order:
-            sorted_urls += [matching_url for matching_url in self.url if src_id in matching_url]
-        self.url = sorted_urls
+            sorted_urls += [matching_url for matching_url in self.urls if src_id in matching_url]
+        self.urls = sorted_urls
 
-    def _decode_function_from_target_type(self):
+    def _decode_function_from_target_type(self) -> Callable[[lxml.etree._Element], Any]:
         """
         This method is used to map a decode function to each target type
 
@@ -855,7 +867,12 @@ class XMLMultiSourceAccessor(EOProductStore):
         function
         """
         if "enumeration" in self._target_type:
-            return lambda x, dic=self._target_type["enumeration"]: dic[x.text]
+
+            def to_ret(x: lxml.etree._Element) -> Any:
+                return self._target_type["enumeration"][x.text]
+
+            return to_ret
+            # return lambda x, dic=self._target_type["enumeration"]: dic[x.text] #mypy did not like this
 
         elif self._target_type["name"] == "datetime64[us]":
             return lambda x: np.datetime64(datetime.fromisoformat(x.text))

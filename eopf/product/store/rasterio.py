@@ -1,7 +1,7 @@
 import glob
 import pathlib
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Iterator, Optional, Union
+from typing import TYPE_CHECKING, Any, Iterator, List, Optional, Union
 
 import numpy as np
 import rioxarray
@@ -35,7 +35,7 @@ class EORasterIOAccessor(EOProductStore):
         self._ref: Optional[Any] = None
         self._mode: Optional[str] = None
 
-    def __getitem__(self, key: str) -> "EOObject":
+    def __getitem__(self, key: str) -> Any:
         from eopf.product.core.eo_group import EOGroup
         from eopf.product.core.eo_variable import EOVariable
 
@@ -165,13 +165,13 @@ class EOMultiSourceRasterIOAccessor(EOProductStore):
         path or url to access
     """
 
-    def __init__(self, url):
-        super().__init__(url)
-        self.url = [p for p in glob.iglob(url)]
-        self._source_order = None
-        self._stores = None
+    def __init__(self, url: str):
+        super().__init__("")
+        self.urls: List[str] = [p for p in glob.iglob(url)]
+        self._source_order: List[str] = []
+        self._stores: List[EORasterIOAccessor] = []
 
-    def open(self, mode: str = "r", **kwargs):
+    def open(self, mode: str = "r", **kwargs: Any) -> None:
         if mode != "r":
             raise NotImplementedError()
 
@@ -181,15 +181,15 @@ class EOMultiSourceRasterIOAccessor(EOProductStore):
         except KeyError as e:
             raise TypeError(f"Missing configuration parameter: {e}")
 
-        if not self.url:
+        if not self.urls:
             raise FileNotFoundError
         self._sort_source_urls()
-        self._stores = [EORasterIOAccessor(url) for url in self.url]
+        self._stores = [EORasterIOAccessor(url) for url in self.urls]
         for store in self._stores:
             # FIXME: rioxarray fails to open the raster in case of complex data if chunks != None
             store.open(mode, chunks=None)
 
-    def _get_ndarray_from_stores(self):
+    def _get_ndarray_from_stores(self) -> np.typing.NDArray[Any]:
         ndarray_list = [store["value"] for store in self._stores]
         padded_shape = np.stack([arr.shape for arr in ndarray_list]).max(axis=0)
         pad_width_list = []
@@ -199,7 +199,7 @@ class EOMultiSourceRasterIOAccessor(EOProductStore):
                 pad_width.append([0, nth_dim_pad - nth_dim_shape])
             pad_width_list.append(pad_width)
         return np.concatenate(
-            [np.pad(arr, pad_width, constant_values=np.nan) for arr, pad_width in zip(ndarray_list, pad_width_list)]
+            [np.pad(arr, pad_width, constant_values=np.nan) for arr, pad_width in zip(ndarray_list, pad_width_list)],
         )
 
     def __getitem__(self, key: str) -> "EOObject":
@@ -220,14 +220,14 @@ class EOMultiSourceRasterIOAccessor(EOProductStore):
         ndarray = self._get_ndarray_from_stores()
         return EOVariable(data=ndarray)
 
-    def _sort_source_urls(self):
+    def _sort_source_urls(self) -> None:
         """
-        Sort the URLS contained in self.url according to the priority given in self._source_order
+        Sort the URLS contained in self.urls according to the priority given in self._source_order
         """
         sorted_urls = []
         for src_id in self._source_order:
-            sorted_urls += [matching_url for matching_url in self.url if src_id in matching_url]
-        self.url = sorted_urls
+            sorted_urls += [matching_url for matching_url in self.urls if src_id in matching_url]
+        self.urls = sorted_urls
 
     def __iter__(self) -> Iterator[str]:
         """Has no functionality within this store"""
@@ -276,7 +276,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         path or url to access
     """
 
-    def open(self, mode: str = "r", **kwargs):
+    def open(self, mode: str = "r", **kwargs: Any) -> None:
         super().open(**kwargs)
         try:
             self._dimension_to_fold = kwargs["dimension_to_fold"]
@@ -284,7 +284,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         except KeyError as e:
             raise TypeError(f"Missing configuration parameter: {e}")
 
-    def _parse_xml_xpath(self, xml_xpath):
+    def _parse_xml_xpath(self, xml_xpath: str) -> str:
         """
         Extracts the value of an xpath from a XML file.
 
@@ -301,7 +301,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
 
         xml_url, xpath = xml_xpath.split(":")
         try:
-            curr_dir = pathlib.Path(self.url[0]).parent
+            curr_dir = pathlib.Path(self.urls[0]).parent
             xml_file = next(curr_dir.glob(xml_url))
             xpath_list = lxml.etree.parse(str(xml_file)).xpath(xpath)
             elem = xpath_list[0]

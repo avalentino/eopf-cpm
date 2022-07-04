@@ -99,6 +99,7 @@ def S1_L1_MAPPING(MAPPING_FOLDER: str):
     return os.path.join(MAPPING_FOLDER, "S1_L1_mapping.json")
 
 
+@pytest.fixture
 def S3_OL_1_EFR_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 OLCI LEVEL 1 mapping"""
     return os.path.join(MAPPING_FOLDER, "S3_OL_1_EFR_mapping.json")
@@ -198,19 +199,18 @@ def S3_SY_2_SYN(INPUT_DIR):
 
 
 @pytest.fixture
+def S1_L1(INPUT_DIR: str):
+    """Path to a S1 LEVEL 1 product"""
+    return _glob_to_url(INPUT_DIR, "S1?*_1*.SAFE")
+
+
+@pytest.fixture
 def TEST_PRODUCT(INPUT_DIR):
     """Path to a S3 SY 2 SYN product"""
     return _glob_to_url(INPUT_DIR, "test*test")
 
 
 @pytest.fixture
-def S1_L1(INPUT_DIR: str):
-    """Path to a S1 LEVEL 1 product"""
-    file_name = "S1?*_1*.SAFE"
-    glob_path = os.path.join(INPUT_DIR, file_name)
-    return f"file://{glob.glob(glob_path)[0]}"
-
-
 def TEST_PRODUCT_ZIP(INPUT_DIR):
     """Path to a S3 SY 2 SYN product"""
     return _glob_to_url(INPUT_DIR, "test*zip", protocols=["zip"])

@@ -111,20 +111,23 @@ def test_convert_test_mapping(
 @pytest.mark.need_files
 @pytest.mark.integration
 @pytest.mark.parametrize(
-    "input_path, mapping_filename, output_extension, output_store, expected_optional_miss",
+    "input_path, mapping_filename, output_extension, output_store, min_expected_optional_miss,"
+    "max_expected_optional_miss",
     [
         (
             lazy_fixture("S1_L1"),
             lazy_fixture("S1_L1_MAPPING"),
             ".zarr",
             EOZarrStore,
-            0,
+            17,
+            55,
         ),
         # (
         #     lazy_fixture("S1_IM_OCN"),
         #     lazy_fixture("S1_IM_OCN_MAPPING"),
         #     ".zarr",
         #     EOZarrStore,
+        #     0,
         #     0,
         # ),
         (
@@ -133,12 +136,14 @@ def test_convert_test_mapping(
             ".zarr",
             EOZarrStore,
             52,
+            52,
         ),
         # (
         #     lazy_fixture("S3_OL_1_EFR"),
         #     lazy_fixture("S3_OL_1_EFR_MAPPING"),
         #     ".SEN3",
         #     EOSafeStore,
+        #     0,
         #     0,
         # ),
         (
@@ -147,12 +152,14 @@ def test_convert_test_mapping(
             ".zarr",
             EOZarrStore,
             0,
+            0,
         ),
         (
             lazy_fixture("S3_OL_2_LFR"),
             lazy_fixture("S3_OL_2_LFR_MAPPING"),
             ".zarr",
             EOZarrStore,
+            0,
             0,
         ),
         (
@@ -161,6 +168,7 @@ def test_convert_test_mapping(
             ".zarr",
             EOZarrStore,
             0,
+            0,
         ),
         (
             lazy_fixture("S3_SL_2_LST"),
@@ -168,12 +176,14 @@ def test_convert_test_mapping(
             ".zarr",
             EOZarrStore,
             0,
+            0,
         ),
         (
             lazy_fixture("S3_SY_2_SYN"),
             lazy_fixture("S3_SY_2_SYN_MAPPING"),
             ".zarr",
             EOZarrStore,
+            0,
             0,
         ),
     ],
@@ -184,7 +194,8 @@ def test_convert_safe_mapping(
     mapping_filename: str,
     output_extension: str,
     output_store: type[EOProductStore],
-    expected_optional_miss: int,
+    min_expected_optional_miss: int,
+    max_expected_optional_miss: int,
     OUTPUT_DIR: str,
 ):
     impl_test_convert_safe_mapping(
@@ -192,7 +203,8 @@ def test_convert_safe_mapping(
         mapping_filename,
         output_extension,
         output_store,
-        expected_optional_miss,
+        min_expected_optional_miss,
+        max_expected_optional_miss,
         OUTPUT_DIR,
     )
 
@@ -202,7 +214,8 @@ def impl_test_convert_safe_mapping(
     mapping_filename: str,
     output_extension: str,
     output_store: type[EOProductStore],
-    expected_optional_miss: int,
+    min_expected_optional_miss: int,
+    max_expected_optional_miss: int,
     OUTPUT_DIR: str,
     mapping_factory=None,
 ):
@@ -247,7 +260,8 @@ def impl_test_convert_safe_mapping(
                 np.testing.assert_equal(conv(source_object.attrs), conv(target_object.attrs))
             if isinstance(source_object, EOVariable):
                 assert_eovariable_equal(source_object, target_object)
-    assert expected_optional_miss == optional_miss
+    assert min_expected_optional_miss <= optional_miss
+    assert max_expected_optional_miss >= optional_miss
 
 
 @pytest.mark.unit

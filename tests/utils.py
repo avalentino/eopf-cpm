@@ -116,7 +116,7 @@ def assert_eovariable_equal(variable1, variable2):
 
     if variable1.is_masked and variable2.is_masked:
         assert np.ma.allequal(source_data, target_data)
-    elif source_data.dtype == np.dtype("S1") or target_data.dtype == np.dtype("S1"):
+    elif source_data.dtype.type is np.string_ or target_data.dtype.type is np.string_:
         assert np.array_equal(source_data, target_data)
     else:
         assert np.array_equal(source_data, target_data, equal_nan=True)

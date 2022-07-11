@@ -1,7 +1,7 @@
-from eopf.product.core import EOVariable
 from typing import Any
 
 import dask.array
+
 
 def rechunk_array(data: dask.array, **kwargs: Any) -> dask.array:
     # rechunk to 1dimensional array
@@ -18,8 +18,9 @@ def rechunk_array(data: dask.array, **kwargs: Any) -> dask.array:
     # No need for rechunk
     return data
 
+
 def wrap_numerical(func: Any, *args: Any, **kwargs: Any) -> Any:
-    # 
+    #
     try:
         return func(*args, **kwargs)
     except Exception as initial_exception:
@@ -30,5 +31,8 @@ def wrap_numerical(func: Any, *args: Any, **kwargs: Any) -> Any:
             try:
                 return func(rechunked_data, **kwargs)
             except Exception as final_exception:
-                raise AttributeError(f"Function {func.__name__} cannot be called with fully rechunked variables \n exception raised {final_exception}")
+                raise AttributeError(
+                    f"Function {func.__name__} cannot be called with fully rechunked variables \n"
+                    f"exception raised {final_exception}",
+                )
         raise AttributeError(f"Function cannot be called, and arrays cannot be rechunked, error {initial_exception}")

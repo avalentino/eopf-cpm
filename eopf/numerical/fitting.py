@@ -18,7 +18,7 @@ def polynomial_fitting_parralell(poly_a: dask.array, poly_b: dask.array, degree:
     return compute_average(raw_data.compute(), degree)
 
 
-def group_values(iterable: Iterable[Any], grouping: int) -> zip_longest:
+def group_values(iterable: Iterable[Any], grouping: int) -> zip_longest[Any]:
     # Group an iterable in smaller subgroups [1, 2, 3, 4, 5, 6] -> [(1, 2), (3, 4), (5, 6)]
     args = [iter(iterable)] * grouping
     return zip_longest(*args)

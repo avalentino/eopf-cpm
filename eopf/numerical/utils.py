@@ -65,11 +65,11 @@ def wrap_numerical(func: Any, *args: Any, **kwargs: Any) -> Any:
         return func(*args, **kwargs)
     except Exception as initial_exception:
         # Try to rechunk each input along axis
-        axis = kwargs.get("axis", 0)
+        axis = kwargs.get("axis", None)
         if any([hasattr(arr, "chunks") for arr in args]):
             rechunked_data = [rechunk_array(data_array, axis=axis) for data_array in args]
             try:
-                return func(rechunked_data, **kwargs)
+                return func(*rechunked_data, **kwargs)
             except Exception as final_exception:
                 raise AttributeError(
                     f"Function {func.__name__} cannot be called with fully rechunked variables \n"

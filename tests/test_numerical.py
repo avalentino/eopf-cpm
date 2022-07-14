@@ -1,21 +1,22 @@
-from eopf.product.store import EOSafeStore
-from eopf.product.core import EOProduct
-
-from pytest_lazyfixture import lazy_fixture
-import pytest
-import numpy
-import scipy
 import dask
-from eopf.numerical.fourier import fft, ifft, fft2d, ifft2d
+import numpy
+import pytest
+import scipy
+from pytest_lazyfixture import lazy_fixture
+
+from eopf.numerical.fitting import polynomial_fitting, polynomial_fitting_parralell
+from eopf.numerical.fourier import fft, fft2d, ifft, ifft2d
 from eopf.numerical.utils import rechunk_array, wrap_numerical
+from eopf.numerical.interpolate import nearest1d, linear1d
+
+from eopf.product.core import EOProduct
+from eopf.product.store import EOSafeStore
+
 
 @pytest.mark.parametrize(
     "legacy_product_path, numerical_func",
     [
-        (
-            lazy_fixture("S3_OL_1_EFR"),
-            [fft, ifft, fft2d, ifft2d]
-        ),
+        (lazy_fixture("S3_OL_1_EFR"), [fft, ifft, fft2d, ifft2d]),
     ],
 )
 def test_fourier_transform(legacy_product_path, numerical_func):
@@ -36,21 +37,69 @@ def test_fourier_transform(legacy_product_path, numerical_func):
             assert variable.data.dtype != transform_fft.dtype
             assert transform_fft.dtype == numpy.complex128
 
-def test_interpolation():
-    pass
+
+@pytest.mark.parametrize(
+    "legacy_product_path, unidiminterpolation",
+    [
+        (lazy_fixture("S3_OL_1_EFR"),
+        [nearest1d, linear1d])
+
+    ],
+)
+def test_interpolation(legacy_product_path, unidiminterpolation):
+    product = EOProduct("S3_OLCI", storage=EOSafeStore(legacy_product_path))
+    with product.open():
+        product.load()
+        variable_1 = product[product.short_names["oa04_radiance"]].data[0]
+        variable_2 = product[product.short_names["oa05_radiance"]].data[0]
+        for function in unidiminterpolation:
+            interpolate_func = function(variable_1, variable_2)
+            assert variable_1.shape[0] == len(interpolate_func.x)
+            assert variable_2.shape[0], len(interpolate_func.y)
+            import random
+            random_point = random.choice(interpolate_func.x)
+            random_scalar = random.uniform(0, 1)
+
+            val = interpolate_func(random_point + random_scalar)
+            assert val > min(interpolate_func.x)
+            assert val < max(interpolate_func.x)
+
+
 
 def test_filtering():
     pass
 
-def test_fitting():
-    pass
 
 @pytest.mark.parametrize(
     "legacy_product_path",
     [
-        (
-            lazy_fixture("S3_OL_1_EFR")
-        ),
+        (lazy_fixture("S3_OL_1_EFR")),
+    ],
+)
+def test_fitting(legacy_product_path):
+    degree = 2
+    product = EOProduct("S3_OLCI", storage=EOSafeStore(legacy_product_path))
+    with product.open():
+        product.load()
+        variable_1 = product[product.short_names["oa01_radiance"]]
+        variable_2 = product[product.short_names["oa02_radiance"]]
+        # Test polyfit with multidimensional chunked arrays
+        fit = polynomial_fitting(variable_1.data[0], variable_2.data[0], degree).compute()
+        assert len(variable_1.data[0].chunks) == len(variable_2.data[0].chunks)
+        chunk_size = len(variable_1.data[0].chunks[0])
+        # polyfit produce a pair of coordinates (shaped degree+1) for each chunk
+        assert len(fit) == (degree + 1) * chunk_size # min, med*n, max per each chunk
+        assert isinstance(fit, numpy.ndarray) # fitting coefficients should be a numpy array
+        # Parallell fitting computes average of each coefficient
+        # Output lenght should be as desribed, degree + 1
+        computed_chunked_fit = polynomial_fitting_parralell(variable_1.data[0], variable_2.data[0], degree)
+        assert len(computed_chunked_fit[0]) == degree + 1
+
+
+@pytest.mark.parametrize(
+    "legacy_product_path",
+    [
+        (lazy_fixture("S3_OL_1_EFR")),
     ],
 )
 def test_numerical_wrap(legacy_product_path):
@@ -65,7 +114,7 @@ def test_numerical_wrap(legacy_product_path):
         numpy_output = func(variable1, variable2, 2)
         # Verify if output data is the same.
         assert numpy.array_equal(numerical_output, numpy_output)
-        
+
         # Try to wrap a function that only works with unchunked data.
         func = dask.array.fft.fft_wrap(scipy.fft.fft)
         variable1 = product[product.short_names["oa03_radiance"]].data
@@ -78,12 +127,11 @@ def test_numerical_wrap(legacy_product_path):
         numerical_out = wrap_numerical(func, variable1)
         assert numerical_out.chunks[0] != variable1.chunks[0]
 
+
 @pytest.mark.parametrize(
     "legacy_product_path",
     [
-        (
-            lazy_fixture("S3_OL_1_EFR")
-        ),
+        (lazy_fixture("S3_OL_1_EFR")),
     ],
 )
 def test_numerical_rechunking(legacy_product_path):

@@ -67,7 +67,8 @@ def test_interpolation(legacy_product_path, unidiminterpolation):
 
 
 def test_filtering():
-    pass
+    # To be added real example from Aresys for L0.
+    ...
 
 
 @pytest.mark.parametrize(

@@ -1,9 +1,7 @@
-import glob
 import json
 import os
 import shutil
 from datetime import timedelta
-from typing import Optional
 
 import pytest
 
@@ -11,13 +9,14 @@ import pytest
 # dask_solomulti require client.
 # client require loop and cluster_fixture.
 from distributed.utils_test import (  # noqa # pylint: disable=unused-import
+    cleanup,
     client,
     cluster_fixture,
     loop,
 )
 from hypothesis import HealthCheck, settings
 
-from .utils import PARENT_DATA_PATH
+from .utils import EMBEDED_TEST_DATA_PATH, MAPPING_PATH, TEST_DATA_PATH, glob_fixture
 
 # ----------------------------------#
 # --- pytest command line options --#
@@ -48,10 +47,14 @@ def pytest_collection_modifyitems(config, items):
 @pytest.fixture
 def INPUT_DIR():
     """Path to te folder where the data should be readed"""
-    folder = os.environ.get("TEST_DATA_FOLDER", os.path.join(PARENT_DATA_PATH, "data"))
+    folder = TEST_DATA_PATH
     if os.path.isdir(folder):
         return folder
-    raise FileNotFoundError(f"{folder} does not exist or is not accessible")
+    raise FileNotFoundError(
+        f"{folder=} does not exist or is not accessible, "
+        "please refer to the online documentation to setup test data: "
+        "https://cpm.pages.csc-eopf.csgroup.space/eopf-cpm/main/contributing.html#testing",
+    )
 
 
 @pytest.fixture
@@ -67,13 +70,13 @@ def OUTPUT_DIR(tmp_path):
 @pytest.fixture
 def MAPPING_FOLDER():
     """Path to the folder that contain all the mappings"""
-    return os.path.join(PARENT_DATA_PATH, "eopf", "product", "store", "mapping")
+    return MAPPING_PATH
 
 
 @pytest.fixture
 def EMBEDED_TEST_DATA_FOLDER():
     """Path to test data folder"""
-    return os.path.join(PARENT_DATA_PATH, "tests", "data")
+    return EMBEDED_TEST_DATA_PATH
 
 
 # ----------------------------------#
@@ -88,20 +91,20 @@ def S1_IM_OCN_MAPPING(MAPPING_FOLDER: str):
 
 
 @pytest.fixture
-def S2A_MSIL1C_MAPPING(MAPPING_FOLDER: str):
-    """Path to a S2A MSIL1C mapping"""
+def S2_MSIL1C_MAPPING(MAPPING_FOLDER: str):
+    """Path to a S2 MSIL1C mapping"""
     return os.path.join(MAPPING_FOLDER, "S2_MSIL1C_mapping.json")
 
 
 @pytest.fixture
 def S3_OL_1_EFR_MAPPING(MAPPING_FOLDER: str):
-    """Path to a S3 OLCI LEVEL 1 mapping"""
+    """Path to a S3 OL LEVEL 1 mapping"""
     return os.path.join(MAPPING_FOLDER, "S3_OL_1_EFR_mapping.json")
 
 
 @pytest.fixture
 def S3_OL_2_LFR_MAPPING(MAPPING_FOLDER: str):
-    """Path to a S3 OLCI LEVEL 1 mapping"""
+    """Path to a S3 OL LEVEL 1 mapping"""
     return os.path.join(MAPPING_FOLDER, "S3_OL_2_LFR_mapping.json")
 
 
@@ -113,7 +116,7 @@ def S3_SL_1_RBT_MAPPING(MAPPING_FOLDER: str):
 
 @pytest.fixture
 def S3_SL_2_LST_MAPPING(MAPPING_FOLDER: str):
-    """Path to a S3 SL 1 RBT mapping"""
+    """Path to a S3 SL 2 LST mapping"""
     return os.path.join(MAPPING_FOLDER, "S3_SL_2_LST_mapping.json")
 
 
@@ -128,80 +131,103 @@ def S3_SY_2_SYN_MAPPING(MAPPING_FOLDER: str):
 # ----------------------------------#
 
 
-def _glob_to_url(input_dir: str, file_name_pattern: str, protocols: Optional[list[str]] = None):
-    if protocols is None:
-        protocols = []
-    protocols.append("file")
-
-    glob_path = os.path.join(input_dir, file_name_pattern)
-    matched_files = glob.glob(glob_path)
-    if len(matched_files) != 1:
-        raise IOError(f"{len(matched_files)} files matched {glob_path} instead of 1.")
-    protocols_string = "::".join(protocols)
-    return f"{protocols_string}://{matched_files[0]}"
+@glob_fixture("test*test")
+def TEST_PRODUCT(request):
+    """Path to a S3 SY 2 SYN product"""
+    return request.param
 
 
-@pytest.fixture
-def S1_IM_OCN(INPUT_DIR):
+@glob_fixture("test*zip", protocols=["zip"])
+def TEST_PRODUCT_ZIP(request):
+    """Path to a S3 SY 2 SYN product"""
+    return request.param
+
+
+# ############# S1 ##############
+@glob_fixture("S1*_IW_OCN*[!.zarr][!.SAFE].zip", protocols=["zip"])
+def S1_IM_OCN(request):
+    """Path to a S1 OCN LEVEL 1 product"""
+    return request.param
+
+
+@glob_fixture("S1*_IW_OCN*[!.zarr][!.SAFE].zip", protocols=["zip"])
+def S1_IM_OCN_ZIP(request):
+    """Path to a S1 OCN LEVEL 1 product"""
+    return request.param
+
+
+# ############# S2 ##############
+@glob_fixture("S2*_MSIL1C*.SAFE")
+def S2_MSIL1C(request):
     """Path to a S2 MSIL1C LEVEL 1 product"""
-    return _glob_to_url(INPUT_DIR, "S1A_IW_OCN*.zip", protocols=["zip"])
+    return request.param
 
 
-@pytest.fixture
-def S2A_MSIL1C(INPUT_DIR):
-    """Path to a S2 MSIL1C LEVEL 1 product"""
-    return _glob_to_url(
-        INPUT_DIR,
-        "S2A_MSIL1C*.SAFE",
-    )
-
-
-@pytest.fixture
-def S2A_MSIL1C_ZIP(INPUT_DIR):
+@glob_fixture("S2*_MSIL1C*[!.zarr][!.SAFE].zip", protocols=["zip"])
+def S2_MSIL1C_ZIP(request):
     """Path to a S2 MSIL1C LEVEL 1 product in zip format"""
-    return _glob_to_url(INPUT_DIR, "S2A_MSIL1C*.zip", protocols=["zip"])
+    return request.param
 
 
-@pytest.fixture
-def S3_OL_1_EFR(INPUT_DIR):
-    """Path to a S3 OLCI LEVEL 1 product"""
-    return _glob_to_url(INPUT_DIR, "S3*_OL_1_E*R*.zip", protocols=["zip"])
+# ############# S3 ##############
+@glob_fixture("S3*_OL_1_E*R*[!.zarr][!.SAFE].zip", protocols=["zip"])
+def S3_OL_1_EFR_ZIP(request):
+    """Path to a S3 OL LEVEL 1 product"""
+    return request.param
 
 
-@pytest.fixture
-def S3_OL_2_LFR(INPUT_DIR):
-    """Path to a S3 OLCI LEVEL 2 product"""
-    return _glob_to_url(INPUT_DIR, "S3*_OL_2_LFR*.SEN3")
+@glob_fixture("S3*_OL_1_E*R*.SEN3")
+def S3_OL_1_EFR(request):
+    """Path to a S3 OL LEVEL 2 product"""
+    return request.param
 
 
-@pytest.fixture
-def S3_SL_1_RBT(INPUT_DIR):
+@glob_fixture("S3*_OL_2_L*R*[!.zarr][!.SAFE].zip", protocols=["zip"])
+def S3_OL_2_LFR_ZIP(request):
+    """Path to a S3 OL LEVEL 2 product"""
+    return request.param
+
+
+@glob_fixture("S3*_OL_2_LFR*.SEN3")
+def S3_OL_2_LFR(request):
+    """Path to a S3 OL LEVEL 2 product"""
+    return request.param
+
+
+@glob_fixture("S3*_SL_1_RBT*.SEN3")
+def S3_SL_1_RBT(request):
     """Path to a S3 SL 1 RBT product"""
-    return _glob_to_url(INPUT_DIR, "S3*_SL_1_RBT*.SEN3")
+    return request.param
 
 
-@pytest.fixture
-def S3_SL_2_LST(INPUT_DIR):
+@glob_fixture("S3*_SL_1_RBT*[!.zarr][!.SAFE].zip", protocols=["zip"])
+def S3_SL_1_RBT_ZIP(request):
+    """"""
+    return request.param
+
+
+@glob_fixture("S3*_SL_2_LST*.SEN3")
+def S3_SL_2_LST(request):
     """Path to a S3 SL 2 LST product"""
-    return _glob_to_url(INPUT_DIR, "S3*_SL_2_LST*.SEN3")
+    return request.param
 
 
-@pytest.fixture
-def S3_SY_2_SYN(INPUT_DIR):
+@glob_fixture("S3*_SL_2_LST*[!.zarr][!.SAFE].zip", protocols=["zip"])
+def S3_SL_2_LST_ZIP(request):
+    """Path to a S3 SL 2 LST product"""
+    return request.param
+
+
+@glob_fixture("S3*_SY_2_SYN*.SEN3")
+def S3_SY_2_SYN(request):
     """Path to a S3 SY 2 SYN product"""
-    return _glob_to_url(INPUT_DIR, "S3*_SY_2_SYN*.SEN3")
+    return request.param
 
 
-@pytest.fixture
-def TEST_PRODUCT(INPUT_DIR):
+@glob_fixture("S3*_SY_2_SYN*[!.zarr][!.SAFE].zip", protocols=["zip"])
+def S3_SY_2_SYN_ZIP(request):
     """Path to a S3 SY 2 SYN product"""
-    return _glob_to_url(INPUT_DIR, "test*test")
-
-
-@pytest.fixture
-def TEST_PRODUCT_ZIP(INPUT_DIR):
-    """Path to a S3 SY 2 SYN product"""
-    return _glob_to_url(INPUT_DIR, "test*zip", protocols=["zip"])
+    return request.param
 
 
 # ----------------------------------#
@@ -248,10 +274,12 @@ def TRIGGER_JSON_FILE(dask_client_all, EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR, S3_
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, trigger_filename)
     with open(filepath) as f:
         data = json.load(f)
-    data["I/O"]["input_product"]["path"] = S3_OL_1_EFR
+    data["I/O"]["inputs_products"][0]["path"] = S3_OL_1_EFR
     data["I/O"]["output_product"]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_product"]["path"])
     if dask_client_all:
-        data["dask_context"] = {"distributed": "processes"}
+        data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}
+    else:
+        data["dask_context"] = {}
     output_name = os.path.join(OUTPUT_DIR, trigger_filename)
     with open(os.path.join(OUTPUT_DIR, trigger_filename), mode="w") as f:
         json.dump(data, f)

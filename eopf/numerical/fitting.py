@@ -5,7 +5,7 @@ import dask.array
 import numpy
 
 
-def polynomial_fitting(poly_a: dask.array, poly_b: dask.array, degree: Any) -> dask.array:
+def polynomial_fitting(poly_a: dask.array.Array, poly_b: dask.array.Array, degree: int) -> dask.array.Array:
     """
     This function is used for Least squares polynomial fit.
 
@@ -31,7 +31,7 @@ def polynomial_fitting(poly_a: dask.array, poly_b: dask.array, degree: Any) -> d
     return dask.array.map_blocks(lambda a, b, d: numpy.polyfit(a, b, d), poly_a, poly_b, degree, dtype=numpy.float_)
 
 
-def polynomial_fitting_parralell(poly_a: dask.array, poly_b: dask.array, degree: Any) -> List[float]:
+def polynomial_fitting_parralell(poly_a: dask.array.Array, poly_b: dask.array.Array, degree: Any) -> List[float]:
     """
     This function is used for chunked polynoms that need fitting.
     It produce 3 coefficients for each chunk and the compute and average.
@@ -54,7 +54,7 @@ def polynomial_fitting_parralell(poly_a: dask.array, poly_b: dask.array, degree:
     return compute_average(raw_data.compute(), degree)
 
 
-def group_values(iterable: Iterable[Any], grouping: int) -> zip_longest: #type: ignore
+def group_values(iterable: Iterable[Any], grouping: int) -> zip_longest[Any]:
     """
     Group an iterable in smaller subgroups
     EX: Grouping = 2

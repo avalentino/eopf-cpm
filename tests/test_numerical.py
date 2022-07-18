@@ -6,9 +6,8 @@ from pytest_lazyfixture import lazy_fixture
 
 from eopf.numerical.fitting import polynomial_fitting, polynomial_fitting_parralell
 from eopf.numerical.fourier import fft, fft2d, ifft, ifft2d
+from eopf.numerical.interpolate import linear1d, nearest1d
 from eopf.numerical.utils import rechunk_array, wrap_numerical
-from eopf.numerical.interpolate import nearest1d, linear1d
-
 from eopf.product.core import EOProduct
 from eopf.product.store import EOSafeStore
 
@@ -40,11 +39,7 @@ def test_fourier_transform(legacy_product_path, numerical_func):
 
 @pytest.mark.parametrize(
     "legacy_product_path, unidiminterpolation",
-    [
-        (lazy_fixture("S3_OL_1_EFR"),
-        [nearest1d, linear1d])
-
-    ],
+    [(lazy_fixture("S3_OL_1_EFR"), [nearest1d, linear1d])],
 )
 def test_interpolation(legacy_product_path, unidiminterpolation):
     product = EOProduct("S3_OLCI", storage=EOSafeStore(legacy_product_path))
@@ -57,13 +52,13 @@ def test_interpolation(legacy_product_path, unidiminterpolation):
             assert variable_1.shape[0] == len(interpolate_func.x)
             assert variable_2.shape[0], len(interpolate_func.y)
             import random
+
             random_point = random.choice(interpolate_func.x)
             random_scalar = random.uniform(0, 1)
 
             val = interpolate_func(random_point + random_scalar)
             assert val > min(interpolate_func.x)
             assert val < max(interpolate_func.x)
-
 
 
 def test_filtering():
@@ -89,8 +84,8 @@ def test_fitting(legacy_product_path):
         assert len(variable_1.data[0].chunks) == len(variable_2.data[0].chunks)
         chunk_size = len(variable_1.data[0].chunks[0])
         # polyfit produce a pair of coordinates (shaped degree+1) for each chunk
-        assert len(fit) == (degree + 1) * chunk_size # min, med*n, max per each chunk
-        assert isinstance(fit, numpy.ndarray) # fitting coefficients should be a numpy array
+        assert len(fit) == (degree + 1) * chunk_size  # min, med*n, max per each chunk
+        assert isinstance(fit, numpy.ndarray)  # fitting coefficients should be a numpy array
         # Parallell fitting computes average of each coefficient
         # Output lenght should be as desribed, degree + 1
         computed_chunked_fit = polynomial_fitting_parralell(variable_1.data[0], variable_2.data[0], degree)
@@ -122,7 +117,7 @@ def test_numerical_wrap(legacy_product_path):
         with pytest.raises(ValueError):
             # Function raise an ValueError since dask supports
             #  FFT only on single chunked data.
-            dask_out = func(variable1)
+            func(variable1)
             assert True
         # Wrap numerical catch ValueError, rechunk data and try again
         numerical_out = wrap_numerical(func, variable1)

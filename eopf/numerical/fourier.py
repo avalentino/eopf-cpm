@@ -7,7 +7,7 @@ from eopf.numerical.utils import rechunk_array
 from eopf.product.core import EOVariable
 
 
-def fft(eo_variable: EOVariable, **kwargs: Any) -> dask.array:
+def fft(eo_variable: EOVariable, **kwargs: Any) -> dask.array.Array:
     """
     This function is used to Compute the 1-D discrete Fourier Transform of an EoVariable.
 
@@ -46,7 +46,7 @@ def fft(eo_variable: EOVariable, **kwargs: Any) -> dask.array:
     return scipy_fft(rechunked_data, axis=axis)
 
 
-def ifft(eo_variable: EOVariable, **kwargs: Any) -> dask.array:
+def ifft(eo_variable: EOVariable, **kwargs: Any) -> dask.array.Array:
     """
     This functions is used to compute 1D Inverse discrete Fourier Transform.
     Docs and kwargs are similar, listed above (fft).
@@ -58,7 +58,7 @@ def ifft(eo_variable: EOVariable, **kwargs: Any) -> dask.array:
     return scipy_ifft(rechunked_data, axis=axis)
 
 
-def fft2d(eo_variable: EOVariable, **kwargs: Any) -> dask.array:
+def fft2d(eo_variable: EOVariable, **kwargs: Any) -> dask.array.Array:
     """
     This function is used to Compute the 2-D discrete Fourier Transform of an EoVariable.
     By default, the transform is computed over the last two axes of the input array
@@ -99,7 +99,7 @@ def fft2d(eo_variable: EOVariable, **kwargs: Any) -> dask.array:
     return dask.array.fft.fft2(rechunked_data)
 
 
-def ifft2d(eo_variable: EOVariable, **kwargs: Any) -> dask.array:
+def ifft2d(eo_variable: EOVariable, **kwargs: Any) -> dask.array.Array:
     """
     This functions is used to compute 2-D Inverse discrete Fourier Transform.
     Docs and kwargs are similar, listed above (fft2d).

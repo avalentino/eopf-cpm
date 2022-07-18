@@ -3,7 +3,7 @@ from typing import Any
 import dask.array
 
 
-def rechunk_array(data: dask.array, **kwargs: Any) -> dask.array:
+def rechunk_array(data: dask.array.Array, **kwargs: Any) -> dask.array.Array:
     """
     This function is used to rechunk axes of an dask array.
     If axis is not mentioned, first 2 dimension are rechunked.

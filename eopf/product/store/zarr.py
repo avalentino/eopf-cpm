@@ -10,7 +10,7 @@ from zarr.hierarchy import Group
 from zarr.storage import FSStore, contains_array, contains_group
 
 from eopf.exceptions import StoreNotOpenError
-from eopf.product.utils import conv
+from eopf.product.utils import conv, scale_and_mask, unscale_and_fill
 
 from .abstract import EOProductStore
 
@@ -184,15 +184,8 @@ class EOZarrStore(EOProductStore):
         # - avoid memory leak/let dask manage lazily close the data file
         # - read in parallel
         var_data = da.from_zarr(self.url, component=key, storage_options=self._dask_kwargs["storage_options"])
-
-        # apply scale and offset
-        if "scale_factor" in obj.attrs:
-            var_data *= obj.attrs["scale_factor"]
-
-        if "add_offset" in obj.attrs:
-            var_data += obj.attrs["add_offset"]
-
-        return EOVariable(data=var_data, attrs=obj.attrs)
+        raw_variable = EOVariable(data=var_data, attrs=obj.attrs)
+        return scale_and_mask(raw_variable)
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
         from eopf.product.core import EOGroup, EOVariable
@@ -202,15 +195,11 @@ class EOZarrStore(EOProductStore):
         if isinstance(value, EOGroup):
             self._root.create_group(key, overwrite=True)
         elif isinstance(value, EOVariable):
-            data = value.data
 
-            # apply scale and offset
-            if "add_offset" in value.attrs:
-                data -= value.attrs["add_offset"]
-            if "scale_factor" in value.attrs:
-                data /= value.attrs["scale_factor"]
+            # apply scale and offset, convert masked into filled array
+            value = unscale_and_fill(value)
 
-            dask_array = da.asarray(data, dtype=value.data.dtype)  # .data is generally already a dask array.
+            dask_array = da.asarray(value.data, dtype=value.dtype)  # .data is generally already a dask array.
             if dask_array.size > 0:
                 # We must use to_zarr for writing on a distributed cluster,
                 # but to_zarr fail to write array with a 0 dim (divide by zero Exception)

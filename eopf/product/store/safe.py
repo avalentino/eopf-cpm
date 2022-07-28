@@ -66,7 +66,7 @@ class SafeHierarchy(EOProductStore):
 
     # docstr-coverage: inherited
     def iter(self, path: str) -> Iterator[str]:
-        if not path in ["", "/"]:
+        if path not in ["", "/"]:
             raise NotImplementedError()
         for possible_child in self._optional_child_dict:
             optional_exist_check = self._optional_child_dict[possible_child]
@@ -637,6 +637,7 @@ class SafeMappingManager:
         if not isinstance(safe_hierachy, SafeHierarchy):
             raise TypeError("Unexpected accessor type.")
         if config.get(self.CONFIG_OPTIONAL, False):
+
             def optional_check_exist() -> bool:
                 mapping_match_list = self.get_accessors_from_mapping(target_path)
                 for accessor, config_accessor_path, _ in mapping_match_list:

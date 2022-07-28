@@ -1,6 +1,15 @@
 import warnings
 from types import TracebackType
-from typing import TYPE_CHECKING, Any, Iterable, MutableMapping, Optional, Type, Union
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Iterable,
+    MutableMapping,
+    Optional,
+    Type,
+    Union,
+    cast,
+)
 
 from eopf.exceptions import InvalidProductError, StoreNotDefinedError, StoreNotOpenError
 
@@ -327,3 +336,12 @@ class EOProduct(EOContainer):
             self._store = storage
         elif storage is not None:
             raise TypeError(f"{type(storage)} can't be used to instantiate EOProductStore.")
+
+    def _find_highest_resolution_variable(self, variables: Optional[list[str]] = None) -> "EOVariable":
+        return cast(EOGroup, self.measurements)._find_highest_resolution_variable(variables)
+
+    def _subset(self, region: tuple[int, int, int, int], reference: str = "", variables: list[str] = None):
+        output = self._init_similar()
+        for n, g in self.items():
+            output[n] = cast(EOGroup, g)._subset(region, reference, variables)
+        return output

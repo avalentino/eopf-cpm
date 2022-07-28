@@ -1,6 +1,11 @@
 import warnings
+from abc import abstractmethod
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Callable, Iterator, Optional
+
+import dask
+import dask.array as da
+import numpy as np
 
 from eopf.exceptions import EOObjectExistError, StoreNotDefinedError
 from eopf.product.core.eo_abstract import EOAbstract
@@ -492,3 +497,185 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
             yield value
             if isinstance(value, EOGroup):
                 yield from value.walk()
+
+    def _find_highest_resolution_variable(self, variables: Optional[list[str]] = None) -> "EOVariable":
+        reference = None
+        for _, v in self.variables:
+            path = v.path
+            short_name = v.attrs["short_name"] if "short_name" in v.attrs else None
+            # skip variable with neither path nor short name is in selected variables
+            if variables is not None and path not in variables and (short_name is None or short_name not in variables):
+                continue
+            if v._has_higher_resolution(reference):
+                reference = v
+        for _, g in self.groups:
+            group_reference = g._find_highest_resolution_variable(variables)
+            if group_reference._has_higher_resolution(reference):
+                reference = group_reference
+        return reference
+
+    def subset(
+        self,
+        region: Optional[tuple[int, int, int, int]] = None,
+        geo_region: Optional[tuple[float]] = None,
+        variables: Optional[list[str]] = None,
+        reference: Optional[str] = None,
+    ):
+        if region is None and geo_region is None and variables is None:
+            raise KeyError("either region or variables expected as parameter to Subset")
+        if reference:
+            ref_var = self.product[reference]
+        else:
+            ref_var = self._find_highest_resolution_variable(variables=variables)
+            if ref_var is None:
+                raise ValueError("no 2-D measurements variable found as reference")
+        if geo_region is not None:
+            geo_box = geo_region
+            if geo_box[2] <= 0 or geo_box[3] <= 0:
+                raise ValueError(f"non-positive extent in region {geo_region}")
+            pixel_box = self.determine_pixel_region(ref_var, geo_box)
+        elif region:
+            pixel_box = region
+            if pixel_box[2] <= 0 or pixel_box[3] <= 0:
+                raise ValueError(f"non-positive extent in region {region}")
+        else:
+            pixel_box = None
+        return self._subset(pixel_box, ref_var.path, variables)
+
+    def determine_pixel_region(
+        self,
+        reference: "EOVariable",
+        geo_region: tuple[float, ...],
+    ) -> tuple[int, int, int, int]:
+        """
+        Determines a pixel box from a geo box.
+        :param reference: variable with coordinates that shall be used for determining the geo region
+        :param geo_region: geo box as tuple lon,lat,width,height, width,height positive
+        :return: pixel region as string x,y,w,h
+        """
+        coordinate_names = reference.attrs["coordinates"]
+        if coordinate_names is not None:
+            y_varname, x_varname = coordinate_names.split(" ")[-2:]
+        else:
+            y_varname, x_varname = "lat", "lon"
+        x_var = self._find_coordinate(self.coordinates, x_varname, reference)
+        y_var = self._find_coordinate(self.coordinates, y_varname, reference)
+        if len(x_var.data.shape) == 1 and len(y_var.data.shape) == 1:
+            # 1-D coordinate variables
+            x_data = x_var.data.compute()
+            y_data = y_var.data.compute()
+            x_pos = np.arange(x_var.data.shape[0])
+            if x_varname.startswith("lon"):
+                # handles antimeridian
+                i_min = np.min(x_pos[(x_data - geo_region[0]) % 360.0 <= 180.0])
+                i_max = np.max(x_pos[(x_data - (geo_region[0] + geo_region[2])) % 360.0 > 180.0])
+            else:
+                i_min = np.min(x_pos[(x_data >= geo_region[0])])
+                i_max = np.max(x_pos[(x_data <= (geo_region[0] + geo_region[2]))])
+            # TODO handle descending orbits
+            y_pos = np.arange(y_var.data.shape[0])
+            if y_var[0] > y_var[1]:
+                j_min = np.min(y_pos[y_data <= (geo_region[1] + geo_region[3])])
+                j_max = np.max(y_pos[y_data >= geo_region[1]])
+            else:
+                j_min = np.min(y_pos[y_data >= geo_region[1]])
+                j_max = np.max(y_pos[y_data <= (geo_region[1] + geo_region[3])])
+            return i_min, j_min, i_max - i_min + 1, j_max - j_min + 1
+        else:
+            # 2-D coordinate variables
+            # create 3-D dask array of shape (4,num_blocks_y,num_blocks_x)
+            boxes_raw = da.map_blocks(
+                bbox_block,
+                x_var.data,
+                y_var.data,
+                chunksize=x_var.data.chunksize,
+                region=geo_region,
+                is_geographic=x_varname.startswith("lon"),
+                new_axis=[0],
+                meta=np.array([], dtype=np.int32),
+            )
+            # create pair of two dask arrays with shape (4) each
+            # only the first two values of the first array and the last two values of the last array have meaning
+            extrema = dask.compute(da.nanmin(boxes_raw, axis=(1, 2)), da.nanmax(boxes_raw, axis=(1, 2)))
+            # convert extrema to x_min, y_min, width, height
+            return extrema[0][0], extrema[0][1], extrema[1][2] - extrema[0][0] + 1, extrema[1][3] - extrema[0][1] + 1
+
+    def _find_coordinate(self, var_name: str, reference: "EOVariable") -> Optional["EOVariable"]:
+        for n, v in self.variables:
+            if n.startswith(var_name) and (
+                v.dims == reference.dims or ((len(v.dims) == 1 and v.dims[0] in reference.dims))
+            ):
+                return v
+        for n, g in self.groups:
+            v = self._find_coordinate(g, var_name, reference)
+            if v is not None:
+                return v
+        return None
+
+    @abstractmethod
+    def _subset(
+        self,
+        region: tuple[int, int, int, int],
+        reference: str = "",
+        variables: Optional[list[str]] = None,
+    ) -> "EOContainer":
+        ...
+
+    def _init_similar(self) -> "EOContainer":
+        attrs = {k: v for (k, v) in self.attrs.items() if k != "_ARRAY_DIMENSIONS"}
+        return type(self)(self.name, attrs=attrs)
+
+
+def bbox_block(
+    x_block: np.ndarray,
+    y_block: np.ndarray,
+    block_id: tuple[int, int],
+    chunksize: tuple[int, int],
+    region: tuple[int, int, int, int],
+    is_geographic: bool,
+    max_index=99999999,
+    min_index=-1,
+) -> np.ndarray:
+    """
+    Determines min and max of pixel coordinates in a block for the geo-region.
+    :param x_block: x coordinates 2-D ndarray
+    :param y_block: y coordinates 2-D ndarray
+    :param block_id: (block_row, block_col) block position, to calculate the pixel offset
+    :param chunksize: (chunksize_y, chunksize_x) block nominal size, to calculate the pixel offset
+    :param region: geo box as tuple lon,lat,width,height
+    :param is_geographic: whether x and y are lon and lat
+    :return: 3-D array of shape (4,1,1) with min_x, min_y, max_x, max_y, to be mosaic'ed by map_blocks
+    """
+    x_pos = np.tile(
+        np.arange(x_block.data.shape[1]) + block_id[-1] * chunksize[1],  # type: ignore
+        (x_block.shape[0], 1),  # type: ignore
+    )
+    y_pos = np.tile(
+        (np.arange(y_block.data.shape[0]) + block_id[-2] * chunksize[0]).reshape(  # type: ignore
+            (x_block.shape[0], 1),
+        ),
+        (1, x_block.shape[1]),
+    )
+    if is_geographic:
+        inside = (
+            ((x_block - region[0]) % 360.0 <= 180.0)
+            & ((x_block - (region[0] + region[2])) % 360.0 > 180.0)
+            & (y_block >= region[1])
+            & (y_block < region[1] + region[3])
+        )
+    else:
+        inside = (
+            (x_block >= region[0])
+            & (x_block < region[0] + region[2])
+            & (y_block >= region[1])
+            & (y_block < region[1] + region[3])
+        )
+    if np.any(inside):
+        i_min = np.min(x_pos[inside])
+        i_max = np.max(x_pos[inside])
+        j_min = np.min(y_pos[inside])
+        j_max = np.max(y_pos[inside])
+    else:
+        i_min = j_min = max_index
+        i_max = j_max = min_index
+    return np.array([i_min, j_min, i_max, j_max]).reshape((4, 1, 1))

@@ -89,3 +89,15 @@ class EOGroup(EOContainer, EOObject):
         for path in self:
             var_found += self[path]._find_by_dim(dims, shape)
         return var_found
+
+    def _subset(self, region: tuple[int, int, int, int], reference: str = "", variables: list[str] = None) -> "EOGroup":
+        output = self._init_similar()
+        for n, v in self.variables:
+            path = v.path
+            short_name = v.attrs["short_name"] if "short_name" in v.attrs else None
+            if variables is not None and path not in variables and (short_name is None or short_name not in variables):
+                continue
+            output[n] = v.subset(region, reference=reference, variables=variables)
+        for n, g in self.groups:
+            output[n] = g._subset(region, reference, variables)
+        return output

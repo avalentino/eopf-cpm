@@ -462,6 +462,63 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     def shape(self) -> tuple[int, ...]:
         return self._data.shape
 
+    def _subset_one_dim(
+        self,
+        dim_name: str,
+        subset: slice,
+    ) -> Any:
+        dimension = self.attrs["_ARRAY_DIMENSIONS"].index(dim_name)
+        if dimension <= 4:
+            data = self.data[tuple([*[slice(None)] * dimension, subset])]
+        else:
+            raise KeyError(f"too many dimensions in variable {self.name} for subset")
+        return data
+
+    def _subset_variable_x_and_y(self, region: tuple[int, int, int, int]) -> "EOVariable":
+        x, y, width, height = region
+        return self._init_similar(self.data[slice(y, y + height), slice(x, x + width)].rechunk(self.data.chunksize))
+
+    def _subset_variable_x_or_y(
+        self,
+        region: tuple[int, int, int, int],
+        dim_names_y_x: tuple[str, str],
+    ) -> "EOVariable":
+        x, y, width, height = region
+        try:
+            data = self._subset_one_dim(dim_names_y_x[0], slice(y, y + height))
+        except ValueError:
+            try:
+                data = self._subset_one_dim(dim_names_y_x[1], slice(x, y + width))
+            except ValueError:
+                raise KeyError(f"cannot find dimension {dim_names_y_x} in variable {self.name}")
+        return self._init_similar(data.rechunk(self.data.chunksize))
+
+    def subset(
+        self,
+        region: tuple[int, int, int, int],
+        reference: str = "",
+        variables: Optional[list[str]] = None,
+    ) -> "EOVariable":
+        if reference:
+            ref_var = self.product[reference]
+        else:
+            ref_var = self._find_highest_resolution_variable(variables=variables)
+            if ref_var is None:
+                raise ValueError("no 2-D measurements variable found as reference")
+        dim_names = ref_var.attrs["_ARRAY_DIMENSIONS"]
+        if self.sizes == ref_var.sizes:
+            return self._subset_variable_x_and_y(region)
+        elif dim_names[0] in self.sizes or dim_names[1] in self.sizes:
+            return self._subset_variable_x_or_y(region, dim_names)
+        else:
+            return self._init_similar(self.data)
+
+    def _find_highest_resolution_variable(self, variables: Optional[list[str]] = None):
+        return self.product._find_highest_resolution_variable(variables=variables)
+
+    def _has_higher_resolution(self, ref: Optional["EOVariable"]) -> bool:
+        return ref is None or max(self.sizes) > max(ref.sizes)
+
     def __getitem__(self, key: Any) -> "EOVariable":
         data = self._data[key]
         return self._init_similar(data)

@@ -66,7 +66,7 @@ class SafeHierarchy(EOProductStore):
 
     # docstr-coverage: inherited
     def iter(self, path: str) -> Iterator[str]:
-        if path != "":
+        if not path in ["", "/"]:
             raise NotImplementedError()
         for possible_child in self._optional_child_dict:
             optional_exist_check = self._optional_child_dict[possible_child]
@@ -206,7 +206,8 @@ class EOSafeStore(EOProductStore):
         for safe_path, accessor_path in self._accessor_manager.split_target_path(key):
             mapping_match_list = self._accessor_manager.get_accessors_from_mapping(safe_path)
             for accessor, config_accessor_path, _ in mapping_match_list:
-                config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
+                if config_accessor_path is None or (accessor_path and config_accessor_path):
+                    config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
                 # We should catch Key Error, and throw if the object isn't found in any of the accessors
                 del accessor[config_accessor_path]
 
@@ -224,7 +225,8 @@ class EOSafeStore(EOProductStore):
         for safe_path, accessor_path in self._accessor_manager.split_target_path(key):
             mapping_match_list = self._accessor_manager.get_accessors_from_mapping(safe_path)
             for accessor, config_accessor_path, config in mapping_match_list:
-                config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
+                if config_accessor_path is None or (accessor_path and config_accessor_path):
+                    config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
                 # We should catch Key Error, and throw if the object isn't found in any of the accessors
                 try:
                     accessed_object = accessor[config_accessor_path]
@@ -260,7 +262,8 @@ class EOSafeStore(EOProductStore):
         for safe_path, accessor_path in self._accessor_manager.split_target_path(key):
             mapping_match_list = self._accessor_manager.get_accessors_from_mapping(safe_path)
             for accessor, config_accessor_path, _ in mapping_match_list:
-                config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
+                if config_accessor_path is None or (accessor_path and config_accessor_path):
+                    config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
                 # We should catch Key Error, and throw if the object isn't set in any of the accessors
                 accessor[config_accessor_path] = value  # I hope we don't need to reverse apply_properties.
 
@@ -276,7 +279,8 @@ class EOSafeStore(EOProductStore):
         for safe_path, accessor_path in self._accessor_manager.split_target_path(path):
             mapping_match_list = self._accessor_manager.get_accessors_from_mapping(safe_path)
             for accessor, config_accessor_path, _ in mapping_match_list:
-                config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
+                if config_accessor_path is None or (accessor_path and config_accessor_path):
+                    config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
                 # Stores are not supposed to throw KeyError on is_group
                 if accessor.is_group(config_accessor_path):
                     return True
@@ -289,7 +293,8 @@ class EOSafeStore(EOProductStore):
         for safe_path, accessor_path in self._accessor_manager.split_target_path(path):
             mapping_match_list = self._accessor_manager.get_accessors_from_mapping(safe_path)
             for accessor, config_accessor_path, _ in mapping_match_list:
-                config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
+                if config_accessor_path is None or (accessor_path and config_accessor_path):
+                    config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
                 # Stores are not supposed to throw KeyError on is_group
                 if accessor.is_variable(config_accessor_path):
                     return True
@@ -303,7 +308,8 @@ class EOSafeStore(EOProductStore):
         for safe_path, accessor_path in self._accessor_manager.split_target_path(path):
             mapping_match_list = self._accessor_manager.get_accessors_from_mapping(safe_path)
             for accessor, config_accessor_path, _ in mapping_match_list:
-                config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
+                if config_accessor_path is None or (accessor_path and config_accessor_path):
+                    config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
                 # Should not throw exception if their store is Open.
                 key_set = key_set.union(accessor.iter(config_accessor_path))
         return iter(key_set)
@@ -319,7 +325,6 @@ class EOSafeStore(EOProductStore):
         super().open()
         self._accessor_manager.open_all(mode, fsspec_kwargs=storage_options, **kwargs)
         self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
-
         self._open_kwargs = kwargs
         if mode == "w":
             if fsspec.utils.infer_compression(self.url):
@@ -336,7 +341,8 @@ class EOSafeStore(EOProductStore):
         for safe_path, accessor_path in self._accessor_manager.split_target_path(group_path):
             mapping_match_list = self._accessor_manager.get_accessors_from_mapping(safe_path)
             for accessor, config_accessor_path, _ in mapping_match_list:
-                config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
+                if config_accessor_path is None or (accessor_path and config_accessor_path):
+                    config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
                 # We might want to catch Unimplemented/KeyError and throw one if none write_attrs suceed
                 accessor.write_attrs(config_accessor_path)
 
@@ -631,7 +637,6 @@ class SafeMappingManager:
         if not isinstance(safe_hierachy, SafeHierarchy):
             raise TypeError("Unexpected accessor type.")
         if config.get(self.CONFIG_OPTIONAL, False):
-
             def optional_check_exist() -> bool:
                 mapping_match_list = self.get_accessors_from_mapping(target_path)
                 for accessor, config_accessor_path, _ in mapping_match_list:

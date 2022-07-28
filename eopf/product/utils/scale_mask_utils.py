@@ -1,25 +1,29 @@
 import copy
+from typing import TYPE_CHECKING
 
 import dask.array as da
 import numpy as np
 
-from eopf.product import EOVariable
+if TYPE_CHECKING:  # pragma: no cover
+    from eopf.product import EOVariable
 
 
-def scale_and_mask(var: EOVariable) -> EOVariable:
+def scale_and_mask(var: "EOVariable") -> "EOVariable":
     """Mask invalid data then apply scale and offset."""
+    from eopf.product import EOVariable
+
     mask_info = EOVarScaleMaskConfig(var)
     var_data = var.data.copy()  # no-op, numpy compatibility as dask in-place does a copy while numpy one don't.
 
     mask = False  # true for indexes out of bounds
     if mask_info.valid_min is not None:  # For these one we consider 0 as a valid valid_min/max
-        mask = da.logical_or(mask, mask_info < mask_info.valid_min)
+        mask = da.logical_or(mask, var_data < mask_info.valid_min)
     if mask_info.valid_max is not None:
-        mask = da.logical_or(mask, mask_info > mask_info.valid_max)
+        mask = da.logical_or(mask, var_data > mask_info.valid_max)
     if mask is not False:
         var_data = da.ma.masked_array(var_data, mask, fill_value=mask_info.fill_value)
     else:
-        var_data = da.asarray(var_data, dtype=var_data.data.dtype)  # force data array kind to dask array
+        var_data = da.asarray(var_data, dtype=var.dtype)  # force data array kind to dask array
 
     if mask_info.scale:  # for these 0 is also ignored
         var_data *= mask_info.scale
@@ -28,12 +32,14 @@ def scale_and_mask(var: EOVariable) -> EOVariable:
     return EOVariable(data=var_data, dims=var.dims, attrs=copy.deepcopy(var.attrs))
 
 
-def unscale_and_fill(var: EOVariable) -> EOVariable:
+def unscale_and_fill(var: "EOVariable") -> "EOVariable":
     """Unapply scale and offset then fill masked data.
     If filling is needed, and no configuration (fill_value, optional : valid_min/max) is present in the attributes,
     a generic one is generated according to the data type.
 
     """
+    from eopf.product import EOVariable
+
     mask_info = EOVarScaleMaskConfig(var)
     var_data = var.data.copy()  # no-op, numpy compatibility as dask in-place does a copy while numpy one don't.
     if mask_info.offset:  # for these 0 is also ignored
@@ -42,12 +48,13 @@ def unscale_and_fill(var: EOVariable) -> EOVariable:
         var_data = da.divide(var, mask_info.scale, type=np.intc)
 
     attrs = copy.deepcopy(var.attrs)
-    if var_data.is_masked:
+    is_masked = da.any(da.ma.getmaskarray(var_data)).compute()  # should we always act as if it was masked instead?
+    if is_masked:
         # if the data is a masked array we must fill.
         var = EOVariable(data=var_data, dims=var.dims, attrs=attrs)  # don't want border effects
         mask_info = EOVarScaleMaskConfig(var)  # want to modify the lastest var from in place op.
         mask_info.fill_config_generation()
-        var_data = var_data.filled(fill_value=mask_info.fill_value)
+        var_data = da.ma.filled(var_data, fill_value=mask_info.fill_value)
         attrs = var.attrs
     return EOVariable(data=var_data, dims=var.dims, attrs=attrs)
 

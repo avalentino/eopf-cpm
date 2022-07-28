@@ -637,6 +637,7 @@ class SafeMappingManager:
         if not isinstance(safe_hierachy, SafeHierarchy):
             raise TypeError("Unexpected accessor type.")
         if config.get(self.CONFIG_OPTIONAL, False):
+
             def optional_check_exist() -> bool:
                 mapping_match_list = self.get_accessors_from_mapping(target_path)
                 for accessor, config_accessor_path, _ in mapping_match_list:

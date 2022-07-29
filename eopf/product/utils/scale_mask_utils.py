@@ -1,5 +1,5 @@
 import copy
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import dask.array as da
 import numpy as np
@@ -67,20 +67,21 @@ class EOVarScaleMaskConfig:
     RANGE_ATTR = "valid_range"
     SCALE_ATTR = "scale_factor"
 
-    def __init__(self, eovar: "EOVariable"):
+    def __init__(self, eovar: "EOVariable") -> None:
         self._eovar = eovar
 
     @property
-    def fill_value(self):
+    def fill_value(self) -> Any:
         if self.FILL_ATTR in self._eovar.attrs:
             return self._eovar.attrs[self.FILL_ATTR]
         return None
 
     @fill_value.setter
-    def fill_value(self, value):
+    def fill_value(self, value: Any) -> None:
         self._eovar.attrs[self.FILL_ATTR] = value
 
-    def fill_config_generation(self):
+    def fill_config_generation(self) -> None:
+        """If missing set the attrs necessary for filling then writing data."""
         if self.fill_value is not None:
             return
         # Default is to use type min-max as valid min and max.
@@ -111,27 +112,27 @@ class EOVarScaleMaskConfig:
                 self.valid_max = np.nextafter(self.fill_value, type_info.min)
 
     @property
-    def offset(self):
+    def offset(self) -> Any:
         if self.OFFSET_ATTR in self._eovar.attrs:
             return self._eovar.attrs[self.OFFSET_ATTR]
         return None
 
     @offset.setter
-    def offset(self, value):
+    def offset(self, value: Any) -> None:
         self._eovar.attrs[self.OFFSET_ATTR] = value
 
     @property
-    def scale(self):
+    def scale(self) -> Any:
         if self.SCALE_ATTR in self._eovar.attrs:
             return self._eovar.attrs[self.SCALE_ATTR]
         return None
 
     @scale.setter
-    def scale(self, value):
+    def scale(self, value) -> None:
         self._eovar.attrs[self.SCALE_ATTR] = value
 
     @property
-    def valid_min(self):
+    def valid_min(self) -> Any:
         if self.MIN_ATTR in self._eovar.attrs:
             return self._eovar.attrs[self.MIN_ATTR]
         if self.RANGE_ATTR in self._eovar.attrs:
@@ -139,14 +140,14 @@ class EOVarScaleMaskConfig:
         return None
 
     @valid_min.setter
-    def valid_min(self, value):
+    def valid_min(self, value: Any) -> None:
         if self.MIN_ATTR not in self._eovar.attrs:
             if self.RANGE_ATTR in self._eovar.attrs:
                 self._eovar.attrs[self.RANGE_ATTR][0] = value
         self._eovar.attrs[self.MIN_ATTR] = value
 
     @property
-    def valid_max(self):
+    def valid_max(self) -> Any:
         if self.MAX_ATTR in self._eovar.attrs:
             return self._eovar.attrs[self.MAX_ATTR]
         if self.RANGE_ATTR in self._eovar.attrs:
@@ -154,7 +155,7 @@ class EOVarScaleMaskConfig:
         return None
 
     @valid_max.setter
-    def valid_max(self, value):
+    def valid_max(self, value: Any) -> None:
         if self.MAX_ATTR not in self._eovar.attrs:
             if self.RANGE_ATTR in self._eovar.attrs:
                 self._eovar.attrs[self.RANGE_ATTR][1] = value

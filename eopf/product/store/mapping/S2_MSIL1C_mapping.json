@@ -12,7 +12,14 @@
             "target_path": "/coordinates/image_grid_10m/y_10m",
             "item_format": "jp2",
             "parameters": {
-                "dimensions": [ "y_10m" ]
+                "dimensions": [
+                    "y_10m"
+                ],
+                "attributes": {
+                    "units": "m",
+                    "long_name": "y coordinates of tile image at 10m",
+                    "comment": "meters from up-left pixel"
+                }
             }
         },
         {
@@ -21,7 +28,14 @@
             "target_path": "/coordinates/image_grid_10m/x_10m",
             "item_format": "jp2",
             "parameters": {
-                "dimensions": [ "x_10m" ]
+                "dimensions": [
+                    "x_10m"
+                ],
+                "attributes": {
+                    "units": "m",
+                    "long_name": "x coordinates of tile image at 10m",
+                    "comment": "meters from up-left pixel"
+                }
             }
         },
         {
@@ -36,7 +50,14 @@
             "target_path": "/coordinates/image_grid_20m/y_20m",
             "item_format": "jp2",
             "parameters": {
-                "dimensions": [ "y_20m" ]
+                "dimensions": [
+                    "y_20m"
+                ],
+                "attributes": {
+                    "units": "m",
+                    "long_name": "y coordinates of tile image at 20m",
+                    "comment": "meters from up-left pixel"
+                }
             }
         },
         {
@@ -45,7 +66,14 @@
             "target_path": "/coordinates/image_grid_20m/x_20m",
             "item_format": "jp2",
             "parameters": {
-                "dimensions": [ "x_20m" ]
+                "dimensions": [
+                    "x_20m"
+                ],
+                "attributes": {
+                    "units": "m",
+                    "long_name": "x coordinates of tile image at 20m",
+                    "comment": "meters from up-left pixel"
+                }
             }
         },
         {
@@ -60,7 +88,14 @@
             "target_path": "/coordinates/image_grid_60m/y_60m",
             "item_format": "jp2",
             "parameters": {
-                "dimensions": [ "y_60m" ]
+                "dimensions": [
+                    "y_60m"
+                ],
+                "attributes": {
+                    "units": "m",
+                    "long_name": "y coordinates of tile image at 60m",
+                    "comment": "meters from up-left pixel"
+                }
             }
         },
         {
@@ -69,7 +104,14 @@
             "target_path": "/coordinates/image_grid_60m/x_60m",
             "item_format": "jp2",
             "parameters": {
-                "dimensions": [ "x_60m" ]
+                "dimensions": [
+                    "x_60m"
+                ],
+                "attributes": {
+                    "units": "m",
+                    "long_name": "x coordinates of tile image at 60m",
+                    "comment": "meters from up-left pixel"
+                }
             }
         },
         {
@@ -78,35 +120,84 @@
             "target_path": "/coordinates/image_grid_60m/spatialref_60m",
             "item_format": "jp2"
         },
-
         {
-            "short_name": "y_tp",
+            "short_name": "y_a",
             "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/coordinates/tiepoint_grid/y_tp",
-            "item_format": "xmltp",
+            "target_path": "/coordinates/angles_grid/y_a",
             "local_path": "n1:Geometric_Info/Tile_Geocoding/Geoposition[@resolution='10']/ULY",
+            "item_format": "xmltp",
             "accessor_config": {
                 "namespace": "xml_mapping/namespace",
-                "step_path": "xml_mapping/xmltp/step_y",
-                "values_path": "xml_mapping/xmltp/values"
+                "step_path": "xml_mapping/xmltp_angles/step_y_angle",
+                "values_path": "xml_mapping/xmltp_angles/angle_values"
             },
             "parameters": {
-                "dimensions": [ "y_tp" ]
+                "dimensions": [
+                    "y_a"
+                ],
+                "attributes": {
+                    "units": "m",
+                    "long_name": "y coordinates of angles grid",
+                    "comment": "steps of 5km from up-left pixel"
+                }
             }
         },
         {
-            "short_name": "x_tp",
+            "short_name": "x_a",
             "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/coordinates/tiepoint_grid/x_tp",
-            "item_format": "xmltp",
+            "target_path": "/coordinates/angles_grid/x_a",
             "local_path": "n1:Geometric_Info/Tile_Geocoding/Geoposition[@resolution='10']/ULX",
+            "item_format": "xmltp",
             "accessor_config": {
                 "namespace": "xml_mapping/namespace",
-                "step_path": "xml_mapping/xmltp/step_x",
-                "values_path": "xml_mapping/xmltp/values"
+                "step_path": "xml_mapping/xmltp_angles/step_x_angle",
+                "values_path": "xml_mapping/xmltp_angles/angle_values"
             },
             "parameters": {
-                "dimensions": [ "x_tp" ]
+                "dimensions": [
+                    "x_a"
+                ],
+                "attributes": {
+                    "units": "m",
+                    "long_name": "x coordinates of angles grid",
+                    "comment": "steps of 5km from up-left pixel"
+                }
+            }
+        },
+       {
+            "short_name": "band",
+            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
+            "target_path": "/coordinates/angles_grid/band",
+            "item_format": "xmlbands",
+            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids",
+            "accessor_config": {
+                "namespace": "xml_mapping/namespace"
+            },
+            "parameters": {
+                "dimensions": [ "band" ],
+                "attributes": {
+                    "long_name": "band number",
+                    "flag_values": [ 0,1,2,3,4,5,6,7,8,9,10,11,12 ],
+                    "flag_meanings": "B1 B2 B3 B4 B5 B6 B7 B8 B8A B9 B10 B11 B12"
+                }
+            }
+        },
+        {
+            "short_name": "detector",
+            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
+            "target_path": "/coordinates/angles_grid/detector",
+            "item_format": "xmldetectors",
+            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids",
+            "accessor_config": {
+                "namespace": "xml_mapping/namespace"
+            },
+            "parameters": {
+                "dimensions": [ "detector" ],
+                "attributes": {
+                    "long_name": "detector number",
+                    "valid_min": 1,
+                    "valid_max": 12
+                }
             }
         },
         {
@@ -117,9 +208,12 @@
             "parameters": {
                 "attributes": {
                     "standard_name": "latitude",
+                    "long_name": "latitudes of ECMWF grid",
                     "units": "degrees_north"
                 },
-                "dimensions": [ "latitude_meteo" ]
+                "dimensions": [
+                    "latitude_meteo"
+                ]
             }
         },
         {
@@ -130,22 +224,36 @@
             "parameters": {
                 "attributes": {
                     "standard_name": "longitude",
+                    "long_name": "longitudes of ECMWF grid",
                     "units": "degrees_east"
                 },
-                "dimensions": [ "longitude_meteo" ]
+                "dimensions": [
+                    "longitude_meteo"
+                ]
             }
         },
-
         {
             "short_name": "b01",
             "source_path": "GRANULE/[^/]*/IMG_DATA/.*B01.jp2:value",
             "target_path": "/measurements/reflectances_60m/b01",
             "item_format": "jp2",
             "parameters": {
-                "sub_array" : {
+                "sub_array": {
                     "dim_0": 0
                 },
-                "dimensions": [ "y_60m", "x_60m" ]
+                "dimensions": [
+                    "y_60m",
+                    "x_60m"
+                ],
+                "attributes": {
+                    "long_name": "TOA reflectance from MSI acquisition at spectral band 01 443 nm",
+                    "units": "digital_counts",
+                    "_FillValue": 0,
+                    "scale_factor": 1e-4,
+                    "add_offset": -1000,
+                    "valid_min": 1,
+                    "valid_max": 65535
+                }
             }
         },
         {
@@ -154,10 +262,22 @@
             "target_path": "/measurements/reflectances_10m/b02",
             "item_format": "jp2",
             "parameters": {
-                "sub_array" : {
+                "sub_array": {
                     "dim_0": 0
                 },
-                "dimensions": [ "y_10m", "x_10m" ]
+                "dimensions": [
+                    "y_10m",
+                    "x_10m"
+                ],
+                "attributes": {
+                    "long_name": "TOA reflectance from MSI acquisition at spectral band 02 490 nm",
+                    "units": "digital_counts",
+                    "_FillValue": 0,
+                    "scale_factor": 1e-4,
+                    "add_offset": -1000,
+                    "valid_min": 1,
+                    "valid_max": 65535
+                }
             }
         },
         {
@@ -166,10 +286,22 @@
             "target_path": "/measurements/reflectances_10m/b03",
             "item_format": "jp2",
             "parameters": {
-                "sub_array" : {
+                "sub_array": {
                     "dim_0": 0
                 },
-                "dimensions": [ "y_10m", "x_10m" ]
+                "dimensions": [
+                    "y_10m",
+                    "x_10m"
+                ],
+                "attributes": {
+                    "long_name": "TOA reflectance from MSI acquisition at spectral band 03 560 nm",
+                    "units": "digital_counts",
+                    "_FillValue": 0,
+                    "scale_factor": 1e-4,
+                    "add_offset": -1000,
+                    "valid_min": 1,
+                    "valid_max": 65535
+                }
             }
         },
         {
@@ -178,10 +310,22 @@
             "target_path": "/measurements/reflectances_10m/b04",
             "item_format": "jp2",
             "parameters": {
-                "sub_array" : {
+                "sub_array": {
                     "dim_0": 0
                 },
-                "dimensions": [ "y_10m", "x_10m" ]
+                "dimensions": [
+                    "y_10m",
+                    "x_10m"
+                ],
+                "attributes": {
+                    "long_name": "TOA reflectance from MSI acquisition at spectral band 04 665 nm",
+                    "units": "digital_counts",
+                    "_FillValue": 0,
+                    "scale_factor": 1e-4,
+                    "add_offset": -1000,
+                    "valid_min": 1,
+                    "valid_max": 65535
+                }
             }
         },
         {
@@ -190,10 +334,22 @@
             "target_path": "/measurements/reflectances_20m/b05",
             "item_format": "jp2",
             "parameters": {
-                "sub_array" : {
+                "sub_array": {
                     "dim_0": 0
                 },
-                "dimensions": [ "y_20m", "x_20m" ]
+                "dimensions": [
+                    "y_20m",
+                    "x_20m"
+                ],
+                "attributes": {
+                    "long_name": "TOA reflectance from MSI acquisition at spectral band 05 705 nm",
+                    "units": "digital_counts",
+                    "_FillValue": 0,
+                    "scale_factor": 1e-4,
+                    "add_offset": -1000,
+                    "valid_min": 1,
+                    "valid_max": 65535
+                }
             }
         },
         {
@@ -202,10 +358,22 @@
             "target_path": "/measurements/reflectances_20m/b06",
             "item_format": "jp2",
             "parameters": {
-                "sub_array" : {
+                "sub_array": {
                     "dim_0": 0
                 },
-                "dimensions": [ "y_20m", "x_20m" ]
+                "dimensions": [
+                    "y_20m",
+                    "x_20m"
+                ],
+                "attributes": {
+                    "long_name": "TOA reflectance from MSI acquisition at spectral band 06 740 nm",
+                    "units": "digital_counts",
+                    "_FillValue": 0,
+                    "scale_factor": 1e-4,
+                    "add_offset": -1000,
+                    "valid_min": 1,
+                    "valid_max": 65535
+                }
             }
         },
         {
@@ -214,10 +382,22 @@
             "target_path": "/measurements/reflectances_20m/b07",
             "item_format": "jp2",
             "parameters": {
-                "sub_array" : {
+                "sub_array": {
                     "dim_0": 0
                 },
-                "dimensions": [ "y_20m", "x_20m" ]
+                "dimensions": [
+                    "y_20m",
+                    "x_20m"
+                ],
+                "attributes": {
+                    "long_name": "TOA reflectance from MSI acquisition at spectral band 07 783 nm",
+                    "units": "digital_counts",
+                    "_FillValue": 0,
+                    "scale_factor": 1e-4,
+                    "add_offset": -1000,
+                    "valid_min": 1,
+                    "valid_max": 65535
+                }
             }
         },
         {
@@ -226,10 +406,22 @@
             "target_path": "/measurements/reflectances_10m/b08",
             "item_format": "jp2",
             "parameters": {
-                "sub_array" : {
+                "sub_array": {
                     "dim_0": 0
                 },
-                "dimensions": [ "y_10m", "x_10m" ]
+                "dimensions": [
+                    "y_10m",
+                    "x_10m"
+                ],
+                "attributes": {
+                    "long_name": "TOA reflectance from MSI acquisition at spectral band 08 842 nm",
+                    "units": "digital_counts",
+                    "_FillValue": 0,
+                    "scale_factor": 1e-4,
+                    "add_offset": -1000,
+                    "valid_min": 1,
+                    "valid_max": 65535
+                }
             }
         },
         {
@@ -238,10 +430,22 @@
             "target_path": "/measurements/reflectances_20m/b8A",
             "item_format": "jp2",
             "parameters": {
-                "sub_array" : {
+                "sub_array": {
                     "dim_0": 0
                 },
-                "dimensions": [ "y_20m", "x_20m" ]
+                "dimensions": [
+                    "y_20m",
+                    "x_20m"
+                ],
+                "attributes": {
+                    "long_name": "TOA reflectance from MSI acquisition at spectral band 8A 865 nm",
+                    "units": "digital_counts",
+                    "_FillValue": 0,
+                    "scale_factor": 1e-4,
+                    "add_offset": -1000,
+                    "valid_min": 1,
+                    "valid_max": 65535
+                }
             }
         },
         {
@@ -250,10 +454,22 @@
             "target_path": "/measurements/reflectances_60m/b09",
             "item_format": "jp2",
             "parameters": {
-                "sub_array" : {
+                "sub_array": {
                     "dim_0": 0
                 },
-                "dimensions": [ "y_60m", "x_60m" ]
+                "dimensions": [
+                    "y_60m",
+                    "x_60m"
+                ],
+                "attributes": {
+                    "long_name": "TOA reflectance from MSI acquisition at spectral band 09 940 nm",
+                    "units": "digital_counts",
+                    "_FillValue": 0,
+                    "scale_factor": 1e-4,
+                    "add_offset": -1000,
+                    "valid_min": 1,
+                    "valid_max": 65535
+                }
             }
         },
         {
@@ -262,10 +478,22 @@
             "target_path": "/measurements/reflectances_60m/b10",
             "item_format": "jp2",
             "parameters": {
-                "sub_array" : {
+                "sub_array": {
                     "dim_0": 0
                 },
-                "dimensions": [ "y_60m", "x_60m" ]
+                "dimensions": [
+                    "y_60m",
+                    "x_60m"
+                ],
+                "attributes": {
+                    "long_name": "TOA reflectance from MSI acquisition at spectral band 10 1375 nm",
+                    "units": "digital_counts",
+                    "_FillValue": 0,
+                    "scale_factor": 1e-4,
+                    "add_offset": -1000,
+                    "valid_min": 1,
+                    "valid_max": 65535
+                }
             }
         },
         {
@@ -274,10 +502,22 @@
             "target_path": "/measurements/reflectances_20m/b11",
             "item_format": "jp2",
             "parameters": {
-                "sub_array" : {
+                "sub_array": {
                     "dim_0": 0
                 },
-                "dimensions": [ "y_20m", "x_20m" ]
+                "dimensions": [
+                    "y_20m",
+                    "x_20m"
+                ],
+                "attributes": {
+                    "long_name": "TOA reflectance from MSI acquisition at spectral band 11 1610 nm",
+                    "units": "digital_counts",
+                    "_FillValue": 0,
+                    "scale_factor": 1e-4,
+                    "add_offset": -1000,
+                    "valid_min": 1,
+                    "valid_max": 65535
+                }
             }
         },
         {
@@ -286,236 +526,600 @@
             "target_path": "/measurements/reflectances_20m/b12",
             "item_format": "jp2",
             "parameters": {
-                "sub_array" : {
+                "sub_array": {
                     "dim_0": 0
                 },
-                "dimensions": [ "y_20m", "x_20m" ]
+                "dimensions": [
+                    "y_20m",
+                    "x_20m"
+                ],
+                "attributes": {
+                    "long_name": "TOA reflectance from MSI acquisition at spectral band 12 2190 nm",
+                    "units": "digital_counts",
+                    "_FillValue": 0,
+                    "scale_factor": 1e-4,
+                    "add_offset": -1000,
+                    "valid_min": 1,
+                    "valid_max": 65535
+                }
             }
         },
-
         {
-            "short_name": "msk_classi",
+            "short_name": "msk_classif",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_CLASSI_B00.jp2:value",
-            "target_path": "/quality/msk_classi",
+            "target_path": "/conditions/msk_classif",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "source_bands": [ 1, 2, 3 ],
-                    "flag_masks": [ 1, 2, 4 ],
-                    "flag_meanings": "OPAQUE CIRRUS SNOW_ICE"
+                    "source_bands": [
+                        1,
+                        2,
+                        3
+                    ],
+                    "flag_masks": [
+                        1,
+                        2,
+                        4
+                    ],
+                    "flag_meanings": "OPAQUE CIRRUS SNOW_ICE",
+                    "long_name": "cloud classification mask",
+                    "comment": "provided in the final reference frame (ground geometry)"
                 },
-                "dimensions": [ "y_60m", "x_60m" ],
+                "dimensions": [
+                    "y_60m",
+                    "x_60m"
+                ],
                 "pack_bits": 0
             }
         },
         {
-            "short_name": "msk_qualit_b01",
+            "short_name": "msk_quality_b01",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B01.jp2:value",
-            "target_path": "/quality/msk_qualit_b01",
+            "target_path": "/quality/msk_quality_b01",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "source_bands": [ 1, 2, 3, 4, 5, 6, 7, 8 ],
-                    "flag_masks": [ 1, 2, 4, 8, 16, 32, 64, 128 ],
-                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A"
+                    "source_bands": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10
+                    ],
+                    "flag_masks": [
+                        1,
+                        2,
+                        4,
+                        8,
+                        16,
+                        32,
+                        64,
+                        128,
+                        256,
+                        512
+                    ],
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD"
                 },
-                "dimensions": [ "y_60m", "x_60m" ],
+                "dimensions": [
+                    "y_60m",
+                    "x_60m"
+                ],
                 "pack_bits": 0
             }
         },
         {
-            "short_name": "msk_qualit_b02",
+            "short_name": "msk_quality_b02",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B02.jp2:value",
-            "target_path": "/quality/msk_qualit_b02",
+            "target_path": "/quality/msk_quality_b02",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "source_bands": [ 1, 2, 3, 4, 5, 6, 7, 8 ],
-                    "flag_masks": [ 1, 2, 4, 8, 16, 32, 64, 128 ],
-                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A"
+                    "source_bands": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10
+                    ],
+                    "flag_masks": [
+                        1,
+                        2,
+                        4,
+                        8,
+                        16,
+                        32,
+                        64,
+                        128,
+                        256,
+                        512
+                    ],
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD"
                 },
-                "dimensions": [ "y_10m", "x_10m" ],
+                "dimensions": [
+                    "y_10m",
+                    "x_10m"
+                ],
                 "pack_bits": 0
             }
         },
         {
-            "short_name": "msk_qualit_b03",
+            "short_name": "msk_quality_b03",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B03.jp2:value",
-            "target_path": "/quality/msk_qualit_b03",
+            "target_path": "/quality/msk_quality_b03",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "source_bands": [ 1, 2, 3, 4, 5, 6, 7, 8 ],
-                    "flag_masks": [ 1, 2, 4, 8, 16, 32, 64, 128 ],
-                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A"
+                    "source_bands": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10
+                    ],
+                    "flag_masks": [
+                        1,
+                        2,
+                        4,
+                        8,
+                        16,
+                        32,
+                        64,
+                        128,
+                        256,
+                        512
+                    ],
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD"
                 },
-                "dimensions": [ "y_10m", "x_10m" ],
+                "dimensions": [
+                    "y_10m",
+                    "x_10m"
+                ],
                 "pack_bits": 0
             }
         },
         {
-            "short_name": "msk_qualit_b04",
+            "short_name": "msk_quality_b04",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B04.jp2:value",
-            "target_path": "/quality/msk_qualit_b04",
+            "target_path": "/quality/msk_quality_b04",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "source_bands": [ 1, 2, 3, 4, 5, 6, 7, 8 ],
-                    "flag_masks": [ 1, 2, 4, 8, 16, 32, 64, 128 ],
-                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A"
+                    "source_bands": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10
+                    ],
+                    "flag_masks": [
+                        1,
+                        2,
+                        4,
+                        8,
+                        16,
+                        32,
+                        64,
+                        128,
+                        256,
+                        512
+                    ],
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD"
                 },
-                "dimensions": [ "y_10m", "x_10m" ],
+                "dimensions": [
+                    "y_10m",
+                    "x_10m"
+                ],
                 "pack_bits": 0
             }
         },
         {
-            "short_name": "msk_qualit_b05",
+            "short_name": "msk_quality_b05",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B05.jp2:value",
-            "target_path": "/quality/msk_qualit_b05",
+            "target_path": "/quality/msk_quality_b05",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "source_bands": [ 1, 2, 3, 4, 5, 6, 7, 8 ],
-                    "flag_masks": [ 1, 2, 4, 8, 16, 32, 64, 128 ],
-                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A"
+                    "source_bands": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10
+                    ],
+                    "flag_masks": [
+                        1,
+                        2,
+                        4,
+                        8,
+                        16,
+                        32,
+                        64,
+                        128,
+                        256,
+                        512
+                    ],
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD"
                 },
-                "dimensions": [ "y_20m", "x_20m" ],
+                "dimensions": [
+                    "y_20m",
+                    "x_20m"
+                ],
                 "pack_bits": 0
             }
         },
         {
-            "short_name": "msk_qualit_b06",
+            "short_name": "msk_quality_b06",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B06.jp2:value",
-            "target_path": "/quality/msk_qualit_b06",
+            "target_path": "/quality/msk_quality_b06",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "source_bands": [ 1, 2, 3, 4, 5, 6, 7, 8 ],
-                    "flag_masks": [ 1, 2, 4, 8, 16, 32, 64, 128 ],
-                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A"
+                    "source_bands": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10
+                    ],
+                    "flag_masks": [
+                        1,
+                        2,
+                        4,
+                        8,
+                        16,
+                        32,
+                        64,
+                        128,
+                        256,
+                        512
+                    ],
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD"
                 },
-                "dimensions": [ "y_20m", "x_20m" ],
+                "dimensions": [
+                    "y_20m",
+                    "x_20m"
+                ],
                 "pack_bits": 0
             }
         },
         {
-            "short_name": "msk_qualit_b07",
+            "short_name": "msk_quality_b07",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B07.jp2:value",
-            "target_path": "/quality/msk_qualit_b07",
+            "target_path": "/quality/msk_quality_b07",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "source_bands": [ 1, 2, 3, 4, 5, 6, 7, 8 ],
-                    "flag_masks": [ 1, 2, 4, 8, 16, 32, 64, 128 ],
-                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A"
+                    "source_bands": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10
+                    ],
+                    "flag_masks": [
+                        1,
+                        2,
+                        4,
+                        8,
+                        16,
+                        32,
+                        64,
+                        128,
+                        256,
+                        512
+                    ],
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD"
                 },
-                "dimensions": [ "y_20m", "x_20m" ],
+                "dimensions": [
+                    "y_20m",
+                    "x_20m"
+                ],
                 "pack_bits": 0
             }
         },
         {
-            "short_name": "msk_qualit_b08",
+            "short_name": "msk_quality_b08",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B08.jp2:value",
-            "target_path": "/quality/msk_qualit_b08",
+            "target_path": "/quality/msk_quality_b08",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "source_bands": [ 1, 2, 3, 4, 5, 6, 7, 8 ],
-                    "flag_masks": [ 1, 2, 4, 8, 16, 32, 64, 128 ],
-                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A"
+                    "source_bands": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10
+                    ],
+                    "flag_masks": [
+                        1,
+                        2,
+                        4,
+                        8,
+                        16,
+                        32,
+                        64,
+                        128,
+                        256,
+                        512
+                    ],
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD"
                 },
-                "dimensions": [ "y_20m", "x_20m" ],
+                "dimensions": [
+                    "y_10m",
+                    "x_10m"
+                ],
                 "pack_bits": 0
             }
         },
         {
-            "short_name": "msk_qualit_b8a",
+            "short_name": "msk_quality_b8a",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B8A.jp2:value",
-            "target_path": "/quality/msk_qualit_b8a",
+            "target_path": "/quality/msk_quality_b8a",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "source_bands": [ 1, 2, 3, 4, 5, 6, 7, 8 ],
-                    "flag_masks": [ 1, 2, 4, 8, 16, 32, 64, 128 ],
-                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A"
+                    "source_bands": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10
+                    ],
+                    "flag_masks": [
+                        1,
+                        2,
+                        4,
+                        8,
+                        16,
+                        32,
+                        64,
+                        128,
+                        256,
+                        512
+                    ],
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD"
                 },
-                "dimensions": [ "y_20m", "x_20m" ],
+                "dimensions": [
+                    "y_20m",
+                    "x_20m"
+                ],
                 "pack_bits": 0
             }
         },
         {
-            "short_name": "msk_qualit_b09",
+            "short_name": "msk_quality_b09",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B09.jp2:value",
-            "target_path": "/quality/msk_qualit_b09",
+            "target_path": "/quality/msk_quality_b09",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "source_bands": [ 1, 2, 3, 4, 5, 6, 7, 8 ],
-                    "flag_masks": [ 1, 2, 4, 8, 16, 32, 64, 128 ],
-                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A"
+                    "source_bands": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10
+                    ],
+                    "flag_masks": [
+                        1,
+                        2,
+                        4,
+                        8,
+                        16,
+                        32,
+                        64,
+                        128,
+                        256,
+                        512
+                    ],
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD"
                 },
-                "dimensions": [ "y_60m", "x_60m" ],
+                "dimensions": [
+                    "y_60m",
+                    "x_60m"
+                ],
                 "pack_bits": 0
             }
         },
         {
-            "short_name": "msk_qualit_b10",
+            "short_name": "msk_quality_b10",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B10.jp2:value",
-            "target_path": "/quality/msk_qualit_b10",
+            "target_path": "/quality/msk_quality_b10",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "source_bands": [ 1, 2, 3, 4, 5, 6, 7, 8 ],
-                    "flag_masks": [ 1, 2, 4, 8, 16, 32, 64, 128 ],
-                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A"
+                    "source_bands": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10
+                    ],
+                    "flag_masks": [
+                        1,
+                        2,
+                        4,
+                        8,
+                        16,
+                        32,
+                        64,
+                        128,
+                        256,
+                        512
+                    ],
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD"
                 },
-                "dimensions": [ "y_60m", "x_60m" ],
+                "dimensions": [
+                    "y_60m",
+                    "x_60m"
+                ],
                 "pack_bits": 0
             }
         },
         {
-            "short_name": "msk_qualit_b11",
+            "short_name": "msk_quality_b11",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B11.jp2:value",
-            "target_path": "/quality/msk_qualit_b11",
+            "target_path": "/quality/msk_quality_b11",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "source_bands": [ 1, 2, 3, 4, 5, 6, 7, 8 ],
-                    "flag_masks": [ 1, 2, 4, 8, 16, 32, 64, 128 ],
-                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A"
+                    "source_bands": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10
+                    ],
+                    "flag_masks": [
+                        1,
+                        2,
+                        4,
+                        8,
+                        16,
+                        32,
+                        64,
+                        128,
+                        256,
+                        512
+                    ],
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD"
                 },
-                "dimensions": [ "y_20m", "x_20m" ],
+                "dimensions": [
+                    "y_20m",
+                    "x_20m"
+                ],
                 "pack_bits": 0
             }
         },
         {
-            "short_name": "msk_qualit_b12",
+            "short_name": "msk_quality_b12",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B12.jp2:value",
-            "target_path": "/quality/msk_qualit_b12",
+            "target_path": "/quality/msk_quality_b12",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "source_bands": [ 1, 2, 3, 4, 5, 6, 7, 8 ],
-                    "flag_masks": [ 1, 2, 4, 8, 16, 32, 64, 128 ],
-                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A"
+                    "source_bands": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10
+                    ],
+                    "flag_masks": [
+                        1,
+                        2,
+                        4,
+                        8,
+                        16,
+                        32,
+                        64,
+                        128,
+                        256,
+                        512
+                    ],
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD"
                 },
-                "dimensions": [ "y_20m", "x_20m" ],
+                "dimensions": [
+                    "y_20m",
+                    "x_20m"
+                ],
                 "pack_bits": 0
             }
         },
-
         {
             "short_name": "msk_detfoo_b01",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B01.jp2:value",
-            "target_path": "/quality/msk_detfoo_b01",
+            "target_path": "/conditions/msk_detfoo_b01",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "flag_values": [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 ],
+                    "flag_values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12"
                 },
-                "dimensions": [ "y_60m", "x_60m" ],
-                "sub_array" : {
+                "dimensions": [
+                    "y_60m",
+                    "x_60m"
+                ],
+                "sub_array": {
                     "dim_0": 0
                 }
             }
@@ -523,15 +1127,31 @@
         {
             "short_name": "msk_detfoo_b02",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B02.jp2:value",
-            "target_path": "/quality/msk_detfoo_b02",
+            "target_path": "/conditions/msk_detfoo_b02",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "flag_values": [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 ],
+                    "flag_values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12"
                 },
-                "dimensions": [ "y_10m", "x_10m" ],
-                "sub_array" : {
+                "dimensions": [
+                    "y_10m",
+                    "x_10m"
+                ],
+                "sub_array": {
                     "dim_0": 0
                 }
             }
@@ -539,15 +1159,31 @@
         {
             "short_name": "msk_detfoo_b03",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B03.jp2:value",
-            "target_path": "/quality/msk_detfoo_b03",
+            "target_path": "/conditions/msk_detfoo_b03",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "flag_values": [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 ],
+                    "flag_values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12"
                 },
-                "dimensions": [ "y_10m", "x_10m" ],
-                "sub_array" : {
+                "dimensions": [
+                    "y_10m",
+                    "x_10m"
+                ],
+                "sub_array": {
                     "dim_0": 0
                 }
             }
@@ -555,15 +1191,31 @@
         {
             "short_name": "msk_detfoo_b04",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B04.jp2:value",
-            "target_path": "/quality/msk_detfoo_b04",
+            "target_path": "/conditions/msk_detfoo_b04",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "flag_values": [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 ],
+                    "flag_values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12"
                 },
-                "dimensions": [ "y_10m", "x_10m" ],
-                "sub_array" : {
+                "dimensions": [
+                    "y_10m",
+                    "x_10m"
+                ],
+                "sub_array": {
                     "dim_0": 0
                 }
             }
@@ -571,15 +1223,31 @@
         {
             "short_name": "msk_detfoo_b05",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B05.jp2:value",
-            "target_path": "/quality/msk_detfoo_b05",
+            "target_path": "/conditions/msk_detfoo_b05",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "flag_values": [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 ],
+                    "flag_values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12"
                 },
-                "dimensions": [ "y_20m", "x_20m" ],
-                "sub_array" : {
+                "dimensions": [
+                    "y_20m",
+                    "x_20m"
+                ],
+                "sub_array": {
                     "dim_0": 0
                 }
             }
@@ -587,15 +1255,31 @@
         {
             "short_name": "msk_detfoo_b06",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B06.jp2:value",
-            "target_path": "/quality/msk_detfoo_b06",
+            "target_path": "/conditions/msk_detfoo_b06",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "flag_values": [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 ],
+                    "flag_values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12"
                 },
-                "dimensions": [ "y_20m", "x_20m" ],
-                "sub_array" : {
+                "dimensions": [
+                    "y_20m",
+                    "x_20m"
+                ],
+                "sub_array": {
                     "dim_0": 0
                 }
             }
@@ -603,15 +1287,31 @@
         {
             "short_name": "msk_detfoo_b07",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B07.jp2:value",
-            "target_path": "/quality/msk_detfoo_b07",
+            "target_path": "/conditions/msk_detfoo_b07",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "flag_values": [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 ],
+                    "flag_values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12"
                 },
-                "dimensions": [ "y_20m", "x_20m" ],
-                "sub_array" : {
+                "dimensions": [
+                    "y_20m",
+                    "x_20m"
+                ],
+                "sub_array": {
                     "dim_0": 0
                 }
             }
@@ -619,15 +1319,31 @@
         {
             "short_name": "msk_detfoo_b08",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B08.jp2:value",
-            "target_path": "/quality/msk_detfoo_b08",
+            "target_path": "/conditions/msk_detfoo_b08",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "flag_values": [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 ],
+                    "flag_values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12"
                 },
-                "dimensions": [ "y_20m", "x_20m" ],
-                "sub_array" : {
+                "dimensions": [
+                    "y_10m",
+                    "x_10m"
+                ],
+                "sub_array": {
                     "dim_0": 0
                 }
             }
@@ -635,15 +1351,31 @@
         {
             "short_name": "msk_detfoo_b8a",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B8A.jp2:value",
-            "target_path": "/quality/msk_detfoo_b8a",
+            "target_path": "/conditions/msk_detfoo_b8a",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "flag_values": [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 ],
+                    "flag_values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12"
                 },
-                "dimensions": [ "y_20m", "x_20m" ],
-                "sub_array" : {
+                "dimensions": [
+                    "y_20m",
+                    "x_20m"
+                ],
+                "sub_array": {
                     "dim_0": 0
                 }
             }
@@ -651,15 +1383,31 @@
         {
             "short_name": "msk_detfoo_b09",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B09.jp2:value",
-            "target_path": "/quality/msk_detfoo_b09",
+            "target_path": "/conditions/msk_detfoo_b09",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "flag_values": [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 ],
+                    "flag_values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12"
                 },
-                "dimensions": [ "y_60m", "x_60m" ],
-                "sub_array" : {
+                "dimensions": [
+                    "y_60m",
+                    "x_60m"
+                ],
+                "sub_array": {
                     "dim_0": 0
                 }
             }
@@ -667,15 +1415,31 @@
         {
             "short_name": "msk_detfoo_b10",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B10.jp2:value",
-            "target_path": "/quality/msk_detfoo_b10",
+            "target_path": "/conditions/msk_detfoo_b10",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "flag_values": [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 ],
+                    "flag_values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12"
                 },
-                "dimensions": [ "y_60m", "x_60m" ],
-                "sub_array" : {
+                "dimensions": [
+                    "y_60m",
+                    "x_60m"
+                ],
+                "sub_array": {
                     "dim_0": 0
                 }
             }
@@ -683,15 +1447,31 @@
         {
             "short_name": "msk_detfoo_b11",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B11.jp2:value",
-            "target_path": "/quality/msk_detfoo_b11",
+            "target_path": "/conditions/msk_detfoo_b11",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "flag_values": [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 ],
+                    "flag_values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12"
                 },
-                "dimensions": [ "y_20m", "x_20m" ],
-                "sub_array" : {
+                "dimensions": [
+                    "y_20m",
+                    "x_20m"
+                ],
+                "sub_array": {
                     "dim_0": 0
                 }
             }
@@ -699,20 +1479,35 @@
         {
             "short_name": "msk_detfoo_b12",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B12.jp2:value",
-            "target_path": "/quality/msk_detfoo_b12",
+            "target_path": "/conditions/msk_detfoo_b12",
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "flag_values": [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 ],
+                    "flag_values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12"
                 },
-                "dimensions": [ "y_20m", "x_20m" ],
-                "sub_array" : {
+                "dimensions": [
+                    "y_20m",
+                    "x_20m"
+                ],
+                "sub_array": {
                     "dim_0": 0
                 }
             }
         },
-
         {
             "short_name": "saa",
             "source_path": "GRANULE/[^/]*/MTD_TL.xml",
@@ -723,7 +1518,16 @@
                 "namespace": "xml_mapping/namespace"
             },
             "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ] }
+                "attributes": {
+                    "long_name": "sun azimuth angle",
+                    "units": "degrees",
+                    "comment": "corrected for earth-sun distance variation"
+                },
+                "dimensions": [
+                    "y_a",
+                    "x_a"
+                ]
+            }
         },
         {
             "short_name": "sza",
@@ -735,2221 +1539,131 @@
                 "namespace": "xml_mapping/namespace"
             },
             "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
+                "attributes": {
+                    "long_name": "sun zenith angle",
+                    "units": "degrees",
+                    "comment": "corrected for earth-sun distance variation"
+                },
+                "dimensions": [
+                    "y_a",
+                    "x_a"
+                ]
             }
         },
         {
-            "short_name": "vaa_b01_1",
+            "short_name": "vaa",
             "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b01_1",
-            "is_optional": true,
+            "target_path": "/conditions/geometry/vaa",
             "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='0' and @detectorId='1']/Azimuth/Values_List",
+            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Azimuth/Values_List",
             "accessor_config": {
                 "namespace": "xml_mapping/namespace"
             },
             "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
+                "dimensions": [
+                    "band",
+                    "detector",
+                    "y_a",
+                    "x_a"
+                ],
+                "attributes": {
+                    "long_name": "incidence azimuth angle",
+                    "units": "degrees"
+                }
             }
         },
         {
-            "short_name": "vza_b01_1",
+            "short_name": "vza",
             "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b01_1",
-            "is_optional": true,
+            "target_path": "/conditions/geometry/vza",
             "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='0' and @detectorId='1']/Zenith/Values_List",
+            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Zenith/Values_List",
             "accessor_config": {
                 "namespace": "xml_mapping/namespace"
             },
             "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
+                "dimensions": [
+                    "band",
+                    "detector",
+                    "y_a",
+                    "x_a"
+                ],
+                "attributes": {
+                    "long_name": "incidence zenith angle",
+                    "units": "degrees"
+                }
             }
         },
         {
-            "short_name": "vaa_b02_1",
+            "short_name": "mean_vaa",
             "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b02_1",
-            "is_optional": true,
+            "target_path": "/conditions/geometry/mean_vaa",
             "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='1' and @detectorId='1']/Azimuth/Values_List",
+            "local_path": "n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/AZIMUTH_ANGLE",
             "accessor_config": {
                 "namespace": "xml_mapping/namespace"
             },
             "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
+                "dimensions": [
+                    "band"
+                ],
+                "attributes": {
+                    "long_name": "mean viewing incidence azimuth angle",
+                    "units": "degrees",
+					"comment": "average over all detectors"
+                }
             }
         },
         {
-            "short_name": "vza_b02_1",
+            "short_name": "mean_vza",
             "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b02_1",
-            "is_optional": true,
+            "target_path": "/conditions/geometry/mean_vza",
             "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='1' and @detectorId='1']/Zenith/Values_List",
+            "local_path": "n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/ZENITH_ANGLE",
             "accessor_config": {
                 "namespace": "xml_mapping/namespace"
             },
             "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
+                "dimensions": [
+                    "band"
+                ],
+                "attributes": {
+                    "long_name": "mean viewing incidence zenith angle",
+                    "units": "degrees",
+					"comment": "average over all detectors"
+                }
             }
         },
         {
-            "short_name": "vaa_b03_1",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b03_1",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='2' and @detectorId='1']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b03_1",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b03_1",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='2' and @detectorId='1']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b04_1",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b04_1",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='3' and @detectorId='1']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b04_1",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b04_1",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='3' and @detectorId='1']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b05_1",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b05_1",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='4' and @detectorId='1']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b05_1",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b05_1",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='4' and @detectorId='1']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b06_1",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b06_1",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='5' and @detectorId='1']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b06_1",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b06_1",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='5' and @detectorId='1']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b07_1",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b07_1",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='6' and @detectorId='1']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b07_1",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b07_1",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='6' and @detectorId='1']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b08_1",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b08_1",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='7' and @detectorId='1']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b08_1",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b08_1",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='7' and @detectorId='1']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b8a_1",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b8a_1",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='8' and @detectorId='1']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b8a_1",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b8a_1",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='8' and @detectorId='1']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b09_1",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b09_1",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='9' and @detectorId='1']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b09_1",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b09_1",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='9' and @detectorId='1']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b10_1",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b10_1",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='10' and @detectorId='1']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b10_1",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b10_1",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='10' and @detectorId='1']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b11_1",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b11_1",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='11' and @detectorId='1']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b11_1",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b11_1",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='11' and @detectorId='1']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b12_1",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b12_1",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='12' and @detectorId='1']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b12_1",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b12_1",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='12' and @detectorId='1']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-
-        {
-            "short_name": "vaa_b01_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b01_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='0' and @detectorId='2']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b01_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b01_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='0' and @detectorId='2']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b02_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b02_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='1' and @detectorId='2']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b02_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b02_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='1' and @detectorId='2']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b03_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b03_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='2' and @detectorId='2']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b03_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b03_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='2' and @detectorId='2']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b04_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b04_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='3' and @detectorId='2']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b04_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b04_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='3' and @detectorId='2']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b05_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b05_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='4' and @detectorId='2']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b05_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b05_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='4' and @detectorId='2']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b06_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b06_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='5' and @detectorId='2']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b06_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b06_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='5' and @detectorId='2']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b07_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b07_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='6' and @detectorId='2']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b07_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b07_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='6' and @detectorId='2']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b08_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b08_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='7' and @detectorId='2']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b08_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b08_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='7' and @detectorId='2']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b8a_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b8a_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='8' and @detectorId='2']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b8a_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b8a_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='8' and @detectorId='2']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b09_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b09_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='9' and @detectorId='2']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b09_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b09_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='9' and @detectorId='2']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b10_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b10_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='10' and @detectorId='2']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b10_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b10_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='10' and @detectorId='2']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b11_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b11_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='11' and @detectorId='2']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b11_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b11_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='11' and @detectorId='2']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b12_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b12_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='12' and @detectorId='2']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b12_2",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b12_2",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='12' and @detectorId='2']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-
-        {
-            "short_name": "vaa_b01_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b01_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='0' and @detectorId='3']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b01_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b01_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='0' and @detectorId='3']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b02_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b02_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='1' and @detectorId='3']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b02_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b02_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='1' and @detectorId='3']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b03_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b03_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='2' and @detectorId='3']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b03_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b03_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='2' and @detectorId='3']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b04_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b04_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='3' and @detectorId='3']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b04_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b04_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='3' and @detectorId='3']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b05_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b05_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='4' and @detectorId='3']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b05_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b05_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='4' and @detectorId='3']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b06_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b06_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='5' and @detectorId='3']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b06_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b06_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='5' and @detectorId='3']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b07_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b07_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='6' and @detectorId='3']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b07_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b07_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='6' and @detectorId='3']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b08_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b08_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='7' and @detectorId='3']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b08_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b08_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='7' and @detectorId='3']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b09_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b09_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='9' and @detectorId='3']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b09_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b09_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='9' and @detectorId='3']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b10_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b10_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='10' and @detectorId='3']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b10_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b10_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='10' and @detectorId='3']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b11_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b11_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='11' and @detectorId='3']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b11_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b11_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='11' and @detectorId='3']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b12_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b12_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='12' and @detectorId='3']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b12_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b12_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='12' and @detectorId='3']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b8a_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b8a_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='8' and @detectorId='3']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b8a_3",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b8a_3",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='8' and @detectorId='3']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-
-        {
-            "short_name": "vaa_b01_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b01_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='0' and @detectorId='4']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b01_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b01_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='0' and @detectorId='4']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b02_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b02_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='1' and @detectorId='4']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b02_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b02_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='1' and @detectorId='4']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b03_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b03_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='2' and @detectorId='4']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b03_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b03_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='2' and @detectorId='4']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b04_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b04_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='3' and @detectorId='4']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b04_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b04_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='3' and @detectorId='4']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b05_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b05_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='4' and @detectorId='4']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b05_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b05_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='4' and @detectorId='4']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b06_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b06_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='5' and @detectorId='4']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b06_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b06_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='5' and @detectorId='4']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b07_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b07_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='6' and @detectorId='4']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b07_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b07_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='6' and @detectorId='4']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b08_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b08_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='7' and @detectorId='4']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b08_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b08_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='7' and @detectorId='4']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b8a_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b8a_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='8' and @detectorId='4']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b8a_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b8a_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='8' and @detectorId='4']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b09_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b09_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='9' and @detectorId='4']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b09_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b09_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='9' and @detectorId='4']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b10_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b10_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='10' and @detectorId='4']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b10_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b10_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='10' and @detectorId='4']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b11_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b11_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='11' and @detectorId='4']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b11_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b11_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='11' and @detectorId='4']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b12_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b12_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='12' and @detectorId='4']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b12_4",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b12_4",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='12' and @detectorId='4']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-
-        {
-            "short_name": "vaa_b01_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b01_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='0' and @detectorId='5']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b01_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b01_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='0' and @detectorId='5']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b02_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b02_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='1' and @detectorId='5']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b02_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b02_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='1' and @detectorId='5']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b03_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b03_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='2' and @detectorId='5']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b03_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b03_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='2' and @detectorId='5']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b04_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b04_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='3' and @detectorId='5']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b04_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b04_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='3' and @detectorId='5']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b05_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b05_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='4' and @detectorId='5']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b05_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b05_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='4' and @detectorId='5']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b06_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b06_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='5' and @detectorId='5']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b06_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b06_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='5' and @detectorId='5']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b07_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b07_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='6' and @detectorId='5']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b07_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b07_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='6' and @detectorId='5']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b08_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b08_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='7' and @detectorId='5']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b08_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b08_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='7' and @detectorId='5']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b8a_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b8a_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='8' and @detectorId='5']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b8a_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b8a_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='8' and @detectorId='5']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b09_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b09_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='9' and @detectorId='5']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b09_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b09_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='9' and @detectorId='5']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b10_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b10_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='10' and @detectorId='5']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b10_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b10_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='10' and @detectorId='5']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b11_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b11_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='11' and @detectorId='5']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b11_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b11_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='11' and @detectorId='5']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b12_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b12_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='12' and @detectorId='5']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b12_5",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b12_5",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='12' and @detectorId='5']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-
-        {
-            "short_name": "vaa_b01_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b01_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='0' and @detectorId='6']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b01_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b01_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='0' and @detectorId='6']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b02_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b02_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='1' and @detectorId='6']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b02_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b02_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='1' and @detectorId='6']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b03_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b03_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='2' and @detectorId='6']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b03_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b03_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='2' and @detectorId='6']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b04_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b04_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='3' and @detectorId='6']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b04_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b04_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='3' and @detectorId='6']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b05_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b05_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='4' and @detectorId='6']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b05_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b05_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='4' and @detectorId='6']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b06_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b06_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='5' and @detectorId='6']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b06_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b06_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='5' and @detectorId='6']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b07_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b07_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='6' and @detectorId='6']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b07_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b07_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='6' and @detectorId='6']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b8a_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b8a_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='8' and @detectorId='6']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b8a_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b8a_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='8' and @detectorId='6']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b08_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b08_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='7' and @detectorId='6']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b08_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b08_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='7' and @detectorId='6']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b09_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b09_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='9' and @detectorId='6']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b09_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b09_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='9' and @detectorId='6']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b10_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b10_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='10' and @detectorId='6']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b10_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b10_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='10' and @detectorId='6']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b11_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b11_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='11' and @detectorId='6']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b11_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b11_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='11' and @detectorId='6']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vaa_b12_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vaa_b12_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='12' and @detectorId='6']/Azimuth/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-        {
-            "short_name": "vza_b12_6",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/conditions/geometry/vza_b12_6",
-            "is_optional": true,
-            "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids[@bandId='12' and @detectorId='6']/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "xml_mapping/namespace"
-            },
-            "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ]
-            }
-        },
-
-        {
-            "short_name": "total_column_water_vapour",
+            "short_name": " total_column_water_vapour",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:tcwv",
             "target_path": "/conditions/meteo/tcwv",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
-                    "long_name": "total column water vapour"
+                    "long_name": "total column water vapour TCWV",
+                    "units": "kg/m2"
                 },
-                "dimensions": [ "latitude_meteo", "longitude_meteo" ]
+                "dimensions": [
+                    "latitude_meteo",
+                    "longitude_meteo"
+                ]
             }
         },
         {
-            "short_name": "mean_sea_level",
+            "short_name": "mean_sea_level_pressure",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:msl",
-            "target_path": "/conditions/meteo/msl",
+            "target_path": "/conditions/meteo/mslp",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
-                    "long_name": "mean sea level"
+                    "long_name": "mean sea level pressure MSLP",
+                    "units": "hPa"
                 },
-                "dimensions": [ "latitude_meteo", "longitude_meteo" ]
+                "dimensions": [
+                    "latitude_meteo",
+                    "longitude_meteo"
+                ]
             }
         },
         {
@@ -2959,9 +1673,13 @@
             "item_format": "grib",
             "parameters": {
                 "attributes": {
-                    "long_name": "total column ozone"
+                    "long_name": "total column ozone TCO3",
+                    "units": "kg/m2"
                 },
-                "dimensions": [ "latitude_meteo", "longitude_meteo" ]
+                "dimensions": [
+                    "latitude_meteo",
+                    "longitude_meteo"
+                ]
             }
         },
         {
@@ -2971,10 +1689,13 @@
             "item_format": "grib",
             "parameters": {
                 "attributes": {
-                    "standard_name": "eastward_wind",
-                    "long_name": "10m u wind component"
+                    "units": "m/s",
+                    "long_name": "10m eastward wind component"
                 },
-                "dimensions": [ "latitude_meteo", "longitude_meteo" ]
+                "dimensions": [
+                    "latitude_meteo",
+                    "longitude_meteo"
+                ]
             }
         },
         {
@@ -2984,25 +1705,31 @@
             "item_format": "grib",
             "parameters": {
                 "attributes": {
-                    "standard_name": "northward_wind",
-                    "long_name": "10m v wind component"
+                    "long_name": "10m northward wind component",
+                    "units": "m/s"
                 },
-                "dimensions": [ "latitude_meteo", "longitude_meteo" ]
+                "dimensions": [
+                    "latitude_meteo",
+                    "longitude_meteo"
+                ]
             }
         },
         {
             "short_name": "relative_humidity",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:r",
-            "target_path": "/conditions/meteo/r",
+            "target_path": "/conditions/meteo/rh",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
-                    "standard_name": "relative_humidity"
+                    "long_name": "relative humidity at surface pressure",
+                    "units": "%"
                 },
-                "dimensions": [ "latitude_meteo", "longitude_meteo" ]
+                "dimensions": [
+                    "latitude_meteo",
+                    "longitude_meteo"
+                ]
             }
         },
-
         {
             "short_name": "geopotential",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:z",
@@ -3010,9 +1737,12 @@
             "item_format": "grib",
             "parameters": {
                 "attributes": {
-                    "long_name": "geopotential"
+                    "long_name": "geopotential surface Z"
                 },
-                "dimensions": [ "latitude_meteo", "longitude_meteo" ]
+                "dimensions": [
+                    "latitude_meteo",
+                    "longitude_meteo"
+                ]
             }
         },
         {
@@ -3022,9 +1752,12 @@
             "item_format": "grib",
             "parameters": {
                 "attributes": {
-                    "long_name": "total aerosol optical depth at 469nm"
+                    "long_name": "total aerosol optical thickness at 469nm"
                 },
-                "dimensions": [ "latitude_meteo", "longitude_meteo" ]
+                "dimensions": [
+                    "latitude_meteo",
+                    "longitude_meteo"
+                ]
             }
         },
         {
@@ -3034,9 +1767,12 @@
             "item_format": "grib",
             "parameters": {
                 "attributes": {
-                    "long_name": "total aerosol optical depth at 550nm"
+                    "long_name": "total aerosol optical thickness at 550nm"
                 },
-                "dimensions": [ "latitude_meteo", "longitude_meteo" ]
+                "dimensions": [
+                    "latitude_meteo",
+                    "longitude_meteo"
+                ]
             }
         },
         {
@@ -3046,9 +1782,12 @@
             "item_format": "grib",
             "parameters": {
                 "attributes": {
-                    "long_name": "total aerosol optical depth at 670nm"
+                    "long_name": "total aerosol optical thickness at 670nm"
                 },
-                "dimensions": [ "latitude_meteo", "longitude_meteo" ]
+                "dimensions": [
+                    "latitude_meteo",
+                    "longitude_meteo"
+                ]
             }
         },
         {
@@ -3058,9 +1797,12 @@
             "item_format": "grib",
             "parameters": {
                 "attributes": {
-                    "long_name": "total aerosol optical depth at 865nm"
+                    "long_name": "total aerosol optical thickness at 865nm"
                 },
-                "dimensions": [ "latitude_meteo", "longitude_meteo" ]
+                "dimensions": [
+                    "latitude_meteo",
+                    "longitude_meteo"
+                ]
             }
         },
         {
@@ -3070,9 +1812,12 @@
             "item_format": "grib",
             "parameters": {
                 "attributes": {
-                    "long_name": "total aerosol optical depth at 1240nm"
+                    "long_name": "total aerosol optical thickness at 1240nm"
                 },
-                "dimensions": [ "latitude_meteo", "longitude_meteo" ]
+                "dimensions": [
+                    "latitude_meteo",
+                    "longitude_meteo"
+                ]
             }
         },
         {
@@ -3082,9 +1827,12 @@
             "item_format": "grib",
             "parameters": {
                 "attributes": {
-                    "long_name": "black carbon aerosol optical depth at 550nm"
+                    "long_name": "black carbon aerosol optical thickness at 550nm"
                 },
-                "dimensions": [ "latitude_meteo", "longitude_meteo" ]
+                "dimensions": [
+                    "latitude_meteo",
+                    "longitude_meteo"
+                ]
             }
         },
         {
@@ -3094,9 +1842,12 @@
             "item_format": "grib",
             "parameters": {
                 "attributes": {
-                    "long_name": "dust aerosol optical depth at 550nm"
+                    "long_name": "dust aerosol optical thickness at 550nm"
                 },
-                "dimensions": [ "latitude_meteo", "longitude_meteo" ]
+                "dimensions": [
+                    "latitude_meteo",
+                    "longitude_meteo"
+                ]
             }
         },
         {
@@ -3106,9 +1857,12 @@
             "item_format": "grib",
             "parameters": {
                 "attributes": {
-                    "long_name": "sea salt aerosol optical depth at 550nm"
+                    "long_name": "organic matter aerosol optical thickness at 550nm"
                 },
-                "dimensions": [ "latitude_meteo", "longitude_meteo" ]
+                "dimensions": [
+                    "latitude_meteo",
+                    "longitude_meteo"
+                ]
             }
         },
         {
@@ -3118,9 +1872,12 @@
             "item_format": "grib",
             "parameters": {
                 "attributes": {
-                    "long_name": "sea salt aerosol optical depth at 550nm"
+                    "long_name": "sea salt aerosol optical thickness at 550nm"
                 },
-                "dimensions": [ "latitude_meteo", "longitude_meteo" ]
+                "dimensions": [
+                    "latitude_meteo",
+                    "longitude_meteo"
+                ]
             }
         },
         {
@@ -3130,14 +1887,16 @@
             "item_format": "grib",
             "parameters": {
                 "attributes": {
-                    "long_name": "sulphate aerosol optical depth at 550nm"
+                    "long_name": "sulphate aerosol optical thickness at 550nm"
                 },
-                "dimensions": [ "latitude_meteo", "longitude_meteo" ]
+                "dimensions": [
+                    "latitude_meteo",
+                    "longitude_meteo"
+                ]
             }
         },
-
         {
-            "short_name": "manifest",
+           "short_name": "manifest",
             "source_path": "manifest.safe",
             "target_path": "/misc/manifest.safe",
             "item_format": "misc"
@@ -3274,7 +2033,6 @@
             "target_path": "/misc/$1_PVI.jp2",
             "item_format": "misc"
         },
-
         {
             "short_name": "metadata",
             "source_path": "manifest.safe",
@@ -3304,9 +2062,56 @@
                 "mapping": "metadata_mapping/MTD_TL",
                 "namespaces": "metadata_mapping/namespaces"
             }
+        },
+        {
+            "short_name": "metadata",
+            "source_path": "(MTD_MSIL1C|Level-1C_Tile_Metadata_File).xml",
+            "target_path": "/",
+            "item_format": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "EO_attributes",
+                "namespaces": "metadata_mapping/namespaces"
+            }
         }
     ],
-
+    "EO_attributes": {
+        "tile identification": "n1:Level-1C_User_Product/n1:General_Info/Product_Info/TILE_ID",
+        "datastrip identification": "n1:Level-1C_User_Product/n1:General_Info/DATASTRIP_ID",
+        "mean tile sensing time": "n1:Level-1C_User_Product/n1:General_Info/SENSING_TIME",
+        "tile processing time": "n1:Level-1C_User_Product/n1:General_Info/ARCHIVING_TIME",
+        "horizontal CRS name": "n1:Level-1C_User_Product/n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_NAME",
+        "horizonatl CRS code": "n1:Level-1C_User_Product/n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_CODE",
+        "tile dimensions (nrows,ncols) for each spectral band resolution": "n1:Level-1C_User_Product/n1:Geometric_Info/Tile_Geocoding/Size",
+        "tile geoposition (ULX,ULY) for each spectral band resolution": "n1:Level-1C_User_Product/n1:Geometric_Info/Tile_Geocoding/Geoposition",
+        "mean sun azimuth angle (all bands, all detectors)": "n1:Level-1C_User_Product/n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle",
+        "mean sun zenith angle (all bands, all detectors)": "n1:Level-1C_User_Product/n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle",
+        "cloudy coverage percentage over the tile": "n1:Level-1C_User_Product/n1:Quality_Indicators_Info/CLOUDY_PIXEL_PERCENTAGE",
+        "percentage of degraded MSI data in the tile": "n1:Level-1C_User_Product/n1:Quality_Indicators_Info/DEGRADED_MSI_DATA_PERCENTAGE",
+        "percentage of snow/ice coverage in the tile": "n1:Level-1C_User_Product/n1:Quality_Indicators_Info/SNOW_PIXEL_PERCENTAGE",
+        "sensing time of the first line of the first scene in the tile": "n1:Level-1C_User_Product/n1:General_Info/PRODUCT_START_TIME",
+        "sensing time of the first line of the last scene in the tile": "n1:Level-1C_User_Product/n1:General_Info/PRODUCT_STOP_TIME",
+        "processing level": "n1:Level-1C_User_Product/n1:General_Info/Product_Info/PROCESSING_LEVEL",
+        "product type": "n1:Level-1C_User_Product/n1:eneral_Info/PRODUCT_TYPE",
+        "processing baseline": "n1:Level-1C_User_Product/n1:General_Info/PROCESSING_BASELINE",
+        "generation time": "n1:Level-1C_User_Product/n1:General_Info/GENERATION_TIME",
+        "spacecraft name": "n1:Level-1C_User_Product/n1:General_Info/Datatake/SPACECRAFT_NAME",
+        "operation mode": "n1:Level-1C_User_Product/n1:General_Info/Datatake/DATATAKE_TYPE",
+        "absolute sensing orbit number": "n1:Level-1C_User_Product/n1:General_Info/Datatake/AbsoluteOrbitNumber",
+        "relative sensing orbit number": "n1:Level-1C_User_Product/n1:General_Info/Datatake/SENSING_ORBIT_NUMBER",
+        "sensing orbit direction": "n1:Level-1C_User_Product/n1:General_Info/Datatake/SENSING_ORBIT_DIRECTION",
+        "physical gain for each spectral band": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAIN",
+        "on-board compression flag (true or false)": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/ON_BOARD_COMPRESSION_MODE",
+        "quantification value to convert digital counts into reflectance": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/QUANTIFICATION_VALUE",
+        "radiometric offset for each spectral band": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Radiometric_Offset_List",
+        "reflectance correction from the Sun-Earth distance variation computed using the acquisition date": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/U",
+        "solar irradiance for each spectral band": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Solar_Irradiance_List",
+        "used DEM file name": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
+        "used GRI fine name": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/GRI_FILENAME",
+        "used IERS file name": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
+        "used ECMWF file names": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
+        "used CAMS file names": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/CAMS_DATA_REF",
+        "list of used processing parameters file names": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/GIPP_FILENAME"
+    },
     "metadata_mapping": {
         "manifest": {
             "CF": {
@@ -3389,62 +2194,6 @@
                 "result": {
                     "degradedDataPercentage": "/n1:Level-1C_Tile_ID/n1:Quality_Indicators_Info/Image_Content_QI/DEGRADED_MSI_DATA_PERCENTAGE"
                 }
-            },
-            "geometry": {
-                "mean_viewing_incidence_angle": {
-                    "B01": {
-                        "zenith_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='0']/ZENITH_ANGLE",
-                        "azimuth_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='0']/AZIMUTH_ANGLE"
-                    },
-                    "B02": {
-                        "zenith_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='1']/ZENITH_ANGLE",
-                        "azimuth_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='1']/AZIMUTH_ANGLE"
-                    },
-                    "B03": {
-                        "zenith_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='2']/ZENITH_ANGLE",
-                        "azimuth_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='2']/AZIMUTH_ANGLE"
-                    },
-                    "B04": {
-                        "zenith_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='3']/ZENITH_ANGLE",
-                        "azimuth_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='3']/AZIMUTH_ANGLE"
-                    },
-                    "B05": {
-                        "zenith_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='4']/ZENITH_ANGLE",
-                        "azimuth_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='4']/AZIMUTH_ANGLE"
-                    },
-                    "B06": {
-                        "zenith_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='5']/ZENITH_ANGLE",
-                        "azimuth_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='5']/AZIMUTH_ANGLE"
-                    },
-                    "B07": {
-                        "zenith_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='6']/ZENITH_ANGLE",
-                        "azimuth_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='6']/AZIMUTH_ANGLE"
-                    },
-                    "B08": {
-                        "zenith_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='7']/ZENITH_ANGLE",
-                        "azimuth_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='7']/AZIMUTH_ANGLE"
-                    },
-                    "B8A": {
-                        "zenith_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='8']/ZENITH_ANGLE",
-                        "azimuth_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='8']/AZIMUTH_ANGLE"
-                    },
-                    "B09": {
-                        "zenith_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='9']/ZENITH_ANGLE",
-                        "azimuth_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='9']/AZIMUTH_ANGLE"
-                    },
-                    "B10": {
-                        "zenith_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='10']/ZENITH_ANGLE",
-                        "azimuth_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='10']/AZIMUTH_ANGLE"
-                    },
-                    "B11": {
-                        "zenith_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='11']/ZENITH_ANGLE",
-                        "azimuth_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='11']/AZIMUTH_ANGLE"
-                    },
-                    "B12": {
-                        "zenith_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='12']/ZENITH_ANGLE",
-                        "azimuth_angle": "/n1:Level-1C_Tile_ID/n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle[@bandId='12']/AZIMUTH_ANGLE"
-                    }
-                }
             }
         },
         "namespaces": {
@@ -3452,20 +2201,18 @@
             "gml": "http://www.opengis.net/gml",
             "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
             "safe": "http://www.esa.int/safe/sentinel/1.1",
-            "sentinel3": "http://www.esa.int/safe/sentinel/sentinel-3/1.0",
-            "olci": "http://www.esa.int/safe/sentinel/sentinel-3/olci/1.0",
             "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/User_Product_Level-1C.xsd",
             "xsi": "http://www.w3.org/2001/XMLSchema-instance"
         }
     },
     "xml_mapping": {
-        "namespace":{
+        "namespace": {
             "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1C_Tile_Metadata.xsd"
         },
-        "xmltp": {
-            "step_x": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/COL_STEP",
-            "step_y": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/ROW_STEP",
-            "values": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/Values_List/VALUES"
+        "xmltp_angles": {
+            "step_x_angle": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/COL_STEP",
+            "step_y_angle": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/ROW_STEP",
+            "angle_values": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/Values_List/VALUES"
         }
     }
 }

@@ -10,6 +10,7 @@ from typing import (
     Optional,
     Union,
     ValuesView,
+    cast,
 )
 
 import numpy as np
@@ -499,8 +500,26 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         reference: str = "",
         variables: Optional[list[str]] = None,
     ) -> "EOVariable":
+        """
+        Creates a spatial subset and/or band subset of this EOVariable.
+
+        Unless specified as parameter reference is the variable in measurements with the highest resolution.
+
+        Parameters
+        ----------
+        region: tuple
+            pixel region as string x,y,w,h, w,h positive
+        variables: list[str]
+            list of variable short names to include, optional
+        reference: str
+            short name of measurement variable to be used for the geometry, optional
+
+        Returns
+        -------
+        New EOContainer with selected extent and/or measurement variables
+        """
         if reference:
-            ref_var = self.product[reference]
+            ref_var = cast(EOVariable, self.product[reference])
         else:
             ref_var = self._find_highest_resolution_variable(variables=variables)
             if ref_var is None:
@@ -513,11 +532,11 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         else:
             return self._init_similar(self.data)
 
-    def _find_highest_resolution_variable(self, variables: Optional[list[str]] = None):
+    def _find_highest_resolution_variable(self, variables: Optional[list[str]] = None) -> "EOVariable":
         return self.product._find_highest_resolution_variable(variables=variables)
 
     def _has_higher_resolution(self, ref: Optional["EOVariable"]) -> bool:
-        return ref is None or max(self.sizes) > max(ref.sizes)
+        return ref is None or max(self.sizes.values()) > max(ref.sizes.values())
 
     def __getitem__(self, key: Any) -> "EOVariable":
         data = self._data[key]

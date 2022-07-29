@@ -318,6 +318,13 @@ class EOProduct(EOContainer):
             print(indent + "├──", g[0])
             self._create_structure(g, level + 2)
 
+    def _init_similar(self) -> "EOProduct":
+        attrs = {k: v for (k, v) in self.attrs.items() if k != "_ARRAY_DIMENSIONS"}
+        return EOProduct(self.name, attrs=attrs)
+
+    def _find_highest_resolution_variable(self, variables: Optional[list[str]] = None) -> "EOVariable":
+        return cast(EOGroup, self.measurements)._find_highest_resolution_variable(variables)
+
     @property
     def _is_root(self) -> "bool":
         return True
@@ -326,6 +333,17 @@ class EOProduct(EOContainer):
         from ..formatting import renderer
 
         return renderer("product.html", product=self)
+
+    def _subset(
+        self,
+        region: tuple[int, int, int, int],
+        reference: str = "",
+        variables: list[str] = None,
+    ) -> "EOProduct":
+        output = self._init_similar()
+        for n, g in self.items():
+            output[n] = cast(EOGroup, g)._subset(region, reference, variables)
+        return output
 
     def __set_store(self, storage: Optional[Union[str, EOProductStore]] = None) -> None:
         from ..store.zarr import EOZarrStore
@@ -336,12 +354,3 @@ class EOProduct(EOContainer):
             self._store = storage
         elif storage is not None:
             raise TypeError(f"{type(storage)} can't be used to instantiate EOProductStore.")
-
-    def _find_highest_resolution_variable(self, variables: Optional[list[str]] = None) -> "EOVariable":
-        return cast(EOGroup, self.measurements)._find_highest_resolution_variable(variables)
-
-    def _subset(self, region: tuple[int, int, int, int], reference: str = "", variables: list[str] = None):
-        output = self._init_similar()
-        for n, g in self.items():
-            output[n] = cast(EOGroup, g)._subset(region, reference, variables)
-        return output

@@ -84,6 +84,10 @@ class EOGroup(EOContainer, EOObject):
         """
         raise NotImplementedError
 
+    def _init_similar(self) -> "EOGroup":
+        attrs = {k: v for (k, v) in self.attrs.items() if k != "_ARRAY_DIMENSIONS"}
+        return EOGroup(self.name, attrs=attrs)
+
     def _find_by_dim(self, dims: Iterable[str], shape: Optional[tuple[int, ...]] = None) -> list["EOObject"]:
         var_found = super()._find_by_dim(dims, shape)
         for path in self:

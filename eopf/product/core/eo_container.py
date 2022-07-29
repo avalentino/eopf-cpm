@@ -1,7 +1,7 @@
 import warnings
 from abc import abstractmethod
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Callable, Iterator, Optional
+from typing import TYPE_CHECKING, Any, Callable, Iterator, Optional, cast
 
 import dask
 import dask.array as da
@@ -11,6 +11,7 @@ from eopf.exceptions import EOObjectExistError, StoreNotDefinedError
 from eopf.product.core.eo_abstract import EOAbstract
 from eopf.product.store import StorageStatus
 from eopf.product.utils import (
+    bbox_block,
     downsplit_eo_path,
     is_absolute_eo_path,
     join_path,
@@ -386,162 +387,6 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
         # We want the method of the subtype.
         return self._recursive_add(norm_eo_path(name), local_adder, data, **kwargs)
 
-    def write(self) -> None:
-        """Write non synchronized subgroups, variables to the store
-
-        the store must be opened to work
-
-        Parameters
-        ----------
-        erase: bool, optional
-            if the data already exist, there should be erase or not
-
-        Raises
-        ------
-        StoreNotDefinedError
-            Trying to write without a store
-        StoreNotOpenError
-            Trying to write in a closed store
-
-        See Also
-        --------
-        EOProduct.open
-        EOProduct.load
-        """
-        super().write()
-        for name in self:
-            self[name].write()
-
-    def load(self) -> None:
-        """Load all the product in memory
-
-        The store must be open
-
-        Parameters
-        ----------
-        erase: bool, optional
-            if the data already exist, there should be erase or not
-
-        Raises
-        ------
-        StoreNotDefinedError
-            Trying to read without a store
-        StoreNotOpenError
-            Trying to read in a closed store
-
-        See Also
-        --------
-        EOProduct.open
-        EOProduct.write
-        """
-        from .eo_group import EOGroup
-
-        if self.store is None:  # pragma: no cover
-            raise StoreNotDefinedError("Store must be defined")
-        for key in self:
-            eo_object = self[key]
-            if isinstance(eo_object, EOGroup):
-                eo_object.load()
-
-    @property
-    def attrs(self) -> dict[str, Any]:
-        """dict[str, Any]: Attributes defined by this object"""
-        return self._attrs
-
-    @property
-    def groups(self) -> Iterator[tuple[str, "EOGroup"]]:
-        """Iterator over the sub EOGroup of this EOGroup"""
-        for key, value in self._groups.items():
-            yield key, value
-        if self.store is not None and self.store.status == StorageStatus.OPEN:
-            for key in self.store.iter(self.path):
-                path = join_path(self.path, key)
-                if key not in self._groups and self.store.is_group(path):
-                    yield key, self[path]
-        elif self.store is not None and self.store.status == StorageStatus.CLOSE:
-            warnings.warn("`for in` statement can't check store")
-
-    @property
-    def variables(self) -> Iterator[tuple[str, "EOVariable"]]:
-        """Iterator over the couples variable_name, EOVariable of this EOGroup"""
-        for key, value in self._variables.items():
-            yield key, value
-        if self.store is not None and self.store.status == StorageStatus.OPEN:
-            for key in self.store.iter(self.path):
-                path = join_path(self.path, key)
-                if key not in self._variables and self.store.is_variable(path):
-                    yield key, self[path]
-        elif self.store is not None and self.store.status == StorageStatus.CLOSE:
-            warnings.warn("`for in` statement can't check store")
-
-    def _ipython_key_completions_(self) -> list[str]:  # pragma: no cover
-        return [key for key in self.keys()]
-
-    @property
-    def _is_root(self) -> "bool":
-        return False
-
-    def walk(self) -> Iterator["EOObject"]:
-        """Iterate over all the internal hierarchy of this EOContainer
-
-        After yielding an EOGroup, all the internal hierarchy of this one
-        if yield too.
-
-        Yields
-        ------
-        EOObject
-        """
-        from .eo_group import EOGroup
-
-        for value in self.values():
-            yield value
-            if isinstance(value, EOGroup):
-                yield from value.walk()
-
-    def _find_highest_resolution_variable(self, variables: Optional[list[str]] = None) -> "EOVariable":
-        reference = None
-        for _, v in self.variables:
-            path = v.path
-            short_name = v.attrs["short_name"] if "short_name" in v.attrs else None
-            # skip variable with neither path nor short name is in selected variables
-            if variables is not None and path not in variables and (short_name is None or short_name not in variables):
-                continue
-            if v._has_higher_resolution(reference):
-                reference = v
-        for _, g in self.groups:
-            group_reference = g._find_highest_resolution_variable(variables)
-            if group_reference._has_higher_resolution(reference):
-                reference = group_reference
-        return reference
-
-    def subset(
-        self,
-        region: Optional[tuple[int, int, int, int]] = None,
-        geo_region: Optional[tuple[float]] = None,
-        variables: Optional[list[str]] = None,
-        reference: Optional[str] = None,
-    ):
-        if region is None and geo_region is None and variables is None:
-            raise KeyError("either region or variables expected as parameter to Subset")
-        if reference:
-            ref_var = self.product[reference]
-        else:
-            ref_var = self._find_highest_resolution_variable(variables=variables)
-            if ref_var is None:
-                raise ValueError("no 2-D measurements variable found as reference")
-        if geo_region is not None:
-            geo_box = geo_region
-            if geo_box[2] <= 0 or geo_box[3] <= 0:
-                raise ValueError(f"non-positive extent in region {geo_region}")
-            pixel_box = self.determine_pixel_region(ref_var, geo_box)
-        elif region:
-            pixel_box = region
-            if pixel_box[2] <= 0 or pixel_box[3] <= 0:
-                raise ValueError(f"non-positive extent in region {region}")
-        else:
-            pixel_box = None
-        return self._subset(pixel_box, ref_var.path, variables)
-
     def determine_pixel_region(
         self,
         reference: "EOVariable",
@@ -549,17 +394,29 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
     ) -> tuple[int, int, int, int]:
         """
         Determines a pixel box from a geo box.
-        :param reference: variable with coordinates that shall be used for determining the geo region
-        :param geo_region: geo box as tuple lon,lat,width,height, width,height positive
-        :return: pixel region as string x,y,w,h
+
+        Parameters
+        ----------
+        reference:
+            variable with coordinates that shall be used for determining the geo region
+        geo_region:
+            geo box as tuple lon,lat,width,height, width,height positive
+
+        Returns
+        -------
+        pixel region as x,y,w,h
         """
         coordinate_names = reference.attrs["coordinates"]
         if coordinate_names is not None:
             y_varname, x_varname = coordinate_names.split(" ")[-2:]
         else:
             y_varname, x_varname = "lat", "lon"
-        x_var = self._find_coordinate(self.coordinates, x_varname, reference)
-        y_var = self._find_coordinate(self.coordinates, y_varname, reference)
+        x_var = self.product.coordinates._find_coordinate(x_varname, reference)
+        y_var = self.product.coordinates._find_coordinate(y_varname, reference)
+        if x_var is None:
+            raise ValueError(f"Can't find coordinates for {x_varname}")
+        if y_var is None:
+            raise ValueError(f"Can't find coordinates for {y_varname}")
         if len(x_var.data.shape) == 1 and len(y_var.data.shape) == 1:
             # 1-D coordinate variables
             x_data = x_var.data.compute()
@@ -600,17 +457,197 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
             # convert extrema to x_min, y_min, width, height
             return extrema[0][0], extrema[0][1], extrema[1][2] - extrema[0][0] + 1, extrema[1][3] - extrema[0][1] + 1
 
+    def load(self) -> None:
+        """Load all the product in memory
+
+        The store must be open
+
+        Parameters
+        ----------
+        erase: bool, optional
+            if the data already exist, there should be erase or not
+
+        Raises
+        ------
+        StoreNotDefinedError
+            Trying to read without a store
+        StoreNotOpenError
+            Trying to read in a closed store
+
+        See Also
+        --------
+        EOProduct.open
+        EOProduct.write
+        """
+        from .eo_group import EOGroup
+
+        if self.store is None:  # pragma: no cover
+            raise StoreNotDefinedError("Store must be defined")
+        for key in self:
+            eo_object = self[key]
+            if isinstance(eo_object, EOGroup):
+                eo_object.load()
+
+    def write(self) -> None:
+        """Write non synchronized subgroups, variables to the store
+
+        the store must be opened to work
+
+        Parameters
+        ----------
+        erase: bool, optional
+            if the data already exist, there should be erase or not
+
+        Raises
+        ------
+        StoreNotDefinedError
+            Trying to write without a store
+        StoreNotOpenError
+            Trying to write in a closed store
+
+        See Also
+        --------
+        EOProduct.open
+        EOProduct.load
+        """
+        super().write()
+        for name in self:
+            self[name].write()
+
+    def subset(
+        self,
+        region: Optional[tuple[int, int, int, int]] = None,
+        geo_region: Optional[tuple[float, ...]] = None,
+        variables: Optional[list[str]] = None,
+        reference: Optional[str] = None,
+    ) -> "EOContainer":
+        """
+        Creates a spatial subset and/or band subset of this EOContainer.
+
+        At least one of region, geo_region, and variables shall be specified.
+        Unless specified as parameter reference is the variable in measurements with the highest resolution.
+
+        Parameters
+        ----------
+        region: tuple
+            pixel region as string x,y,w,h, w,h positive, optional
+        geo_region: tuple
+            geo box as string lon,lat,width,height, width,height positive, optional
+        variables: list[str]
+            list of variable short names to include, optional
+        reference: str
+            short name of measurement variable to be used for the geometry, optional
+
+        Returns
+        -------
+        New EOContainer with selected extent and/or measurement variables
+        """
+        if region is None and geo_region is None and variables is None:
+            raise KeyError("either region or variables expected as parameter to Subset")
+        if reference:
+            ref_var = cast(EOVariable, self.product[reference])
+        else:
+            ref_var = self._find_highest_resolution_variable(variables=variables)
+            if ref_var is None:
+                raise ValueError("no 2-D measurements variable found as reference")
+        if geo_region is not None:
+            geo_box = geo_region
+            if geo_box[2] <= 0 or geo_box[3] <= 0:
+                raise ValueError(f"non-positive extent in region {geo_region}")
+            pixel_box = self.determine_pixel_region(ref_var, geo_box)
+        elif region:
+            pixel_box = region
+            if pixel_box[2] <= 0 or pixel_box[3] <= 0:
+                raise ValueError(f"non-positive extent in region {region}")
+        else:
+            raise ValueError("Missing region information")
+        return self._subset(pixel_box, ref_var.path, variables)
+
+    def walk(self) -> Iterator["EOObject"]:
+        """Iterate over all the internal hierarchy of this EOContainer
+
+        After yielding an EOGroup, all the internal hierarchy of this one
+        if yield too.
+
+        Yields
+        ------
+        EOObject
+        """
+        from .eo_group import EOGroup
+
+        for value in self.values():
+            yield value
+            if isinstance(value, EOGroup):
+                yield from value.walk()
+
+    @property
+    def attrs(self) -> dict[str, Any]:
+        """dict[str, Any]: Attributes defined by this object"""
+        return self._attrs
+
+    @property
+    def groups(self) -> Iterator[tuple[str, "EOGroup"]]:
+        """Iterator over the sub EOGroup of this EOGroup"""
+        for key, value in self._groups.items():
+            yield key, value
+        if self.store is not None and self.store.status == StorageStatus.OPEN:
+            for key in self.store.iter(self.path):
+                path = join_path(self.path, key)
+                if key not in self._groups and self.store.is_group(path):
+                    yield key, self[path]
+        elif self.store is not None and self.store.status == StorageStatus.CLOSE:
+            warnings.warn("`for in` statement can't check store")
+
+    @property
+    def variables(self) -> Iterator[tuple[str, "EOVariable"]]:
+        """Iterator over the couples variable_name, EOVariable of this EOGroup"""
+        for key, value in self._variables.items():
+            yield key, value
+        if self.store is not None and self.store.status == StorageStatus.OPEN:
+            for key in self.store.iter(self.path):
+                path = join_path(self.path, key)
+                if key not in self._variables and self.store.is_variable(path):
+                    yield key, self[path]
+        elif self.store is not None and self.store.status == StorageStatus.CLOSE:
+            warnings.warn("`for in` statement can't check store")
+
+    def _find_highest_resolution_variable(self, variables: Optional[list[str]] = None) -> "EOVariable":
+        reference = None
+        for _, v in self.variables:
+            path = v.path
+            short_name = v.attrs["short_name"] if "short_name" in v.attrs else None
+            # skip variable with neither path nor short name is in selected variables
+            if variables is not None and path not in variables and (short_name is None or short_name not in variables):
+                continue
+            if v._has_higher_resolution(reference):
+                reference = v
+        for _, g in self.groups:
+            group_reference = g._find_highest_resolution_variable(variables)
+            if group_reference._has_higher_resolution(reference):
+                reference = group_reference
+        if reference is None:
+            raise ValueError("Can't find highest resolution variable")
+        return reference
+
+    def _ipython_key_completions_(self) -> list[str]:  # pragma: no cover
+        return [key for key in self.keys()]
+
+    @property
+    def _is_root(self) -> "bool":
+        return False
+
     def _find_coordinate(self, var_name: str, reference: "EOVariable") -> Optional["EOVariable"]:
+        v = None
         for n, v in self.variables:
             if n.startswith(var_name) and (
                 v.dims == reference.dims or ((len(v.dims) == 1 and v.dims[0] in reference.dims))
             ):
                 return v
         for n, g in self.groups:
-            v = self._find_coordinate(g, var_name, reference)
+            v = g._find_coordinate(var_name, reference)
             if v is not None:
                 return v
-        return None
+        return v
 
     @abstractmethod
     def _subset(
@@ -621,61 +658,6 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
     ) -> "EOContainer":
         ...
 
+    @abstractmethod
     def _init_similar(self) -> "EOContainer":
-        attrs = {k: v for (k, v) in self.attrs.items() if k != "_ARRAY_DIMENSIONS"}
-        return type(self)(self.name, attrs=attrs)
-
-
-def bbox_block(
-    x_block: np.ndarray,
-    y_block: np.ndarray,
-    block_id: tuple[int, int],
-    chunksize: tuple[int, int],
-    region: tuple[int, int, int, int],
-    is_geographic: bool,
-    max_index=99999999,
-    min_index=-1,
-) -> np.ndarray:
-    """
-    Determines min and max of pixel coordinates in a block for the geo-region.
-    :param x_block: x coordinates 2-D ndarray
-    :param y_block: y coordinates 2-D ndarray
-    :param block_id: (block_row, block_col) block position, to calculate the pixel offset
-    :param chunksize: (chunksize_y, chunksize_x) block nominal size, to calculate the pixel offset
-    :param region: geo box as tuple lon,lat,width,height
-    :param is_geographic: whether x and y are lon and lat
-    :return: 3-D array of shape (4,1,1) with min_x, min_y, max_x, max_y, to be mosaic'ed by map_blocks
-    """
-    x_pos = np.tile(
-        np.arange(x_block.data.shape[1]) + block_id[-1] * chunksize[1],  # type: ignore
-        (x_block.shape[0], 1),  # type: ignore
-    )
-    y_pos = np.tile(
-        (np.arange(y_block.data.shape[0]) + block_id[-2] * chunksize[0]).reshape(  # type: ignore
-            (x_block.shape[0], 1),
-        ),
-        (1, x_block.shape[1]),
-    )
-    if is_geographic:
-        inside = (
-            ((x_block - region[0]) % 360.0 <= 180.0)
-            & ((x_block - (region[0] + region[2])) % 360.0 > 180.0)
-            & (y_block >= region[1])
-            & (y_block < region[1] + region[3])
-        )
-    else:
-        inside = (
-            (x_block >= region[0])
-            & (x_block < region[0] + region[2])
-            & (y_block >= region[1])
-            & (y_block < region[1] + region[3])
-        )
-    if np.any(inside):
-        i_min = np.min(x_pos[inside])
-        i_max = np.max(x_pos[inside])
-        j_min = np.min(y_pos[inside])
-        j_max = np.max(y_pos[inside])
-    else:
-        i_min = j_min = max_index
-        i_max = j_max = min_index
-    return np.array([i_min, j_min, i_max, j_max]).reshape((4, 1, 1))
+        ...

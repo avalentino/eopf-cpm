@@ -1,5 +1,5 @@
 import copy
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Optional, Union
 
 import dask.array as da
 import numpy as np
@@ -17,9 +17,9 @@ def scale_and_mask(var: "EOVariable") -> "EOVariable":
 
     mask = False  # true for indexes out of bounds
     if mask_info.valid_min is not None:  # For these one we consider 0 as a valid valid_min/max
-        mask = da.logical_or(mask, var_data < mask_info.valid_min)
+        mask = da.logical_or(mask, var_data <= mask_info.valid_min)
     if mask_info.valid_max is not None:
-        mask = da.logical_or(mask, var_data > mask_info.valid_max)
+        mask = da.logical_or(mask, var_data >= mask_info.valid_max)
     if mask is not False:
         var_data = da.ma.masked_array(var_data, mask, fill_value=mask_info.fill_value)
     else:
@@ -132,31 +132,56 @@ class EOVarScaleMaskConfig:
         self._eovar.attrs[self.SCALE_ATTR] = value
 
     @property
-    def valid_min(self) -> Any:
+    def valid_min(self) -> Optional[Union[int, float]]:
         if self.MIN_ATTR in self._eovar.attrs:
-            return self._eovar.attrs[self.MIN_ATTR]
-        if self.RANGE_ATTR in self._eovar.attrs:
-            return self._eovar.attrs[self.RANGE_ATTR][0]
-        return None
+            return self._to_number(self._eovar.attrs[self.MIN_ATTR])
+        return self._to_number(self._get_valid_range(0))
 
     @valid_min.setter
     def valid_min(self, value: Any) -> None:
         if self.MIN_ATTR not in self._eovar.attrs:
             if self.RANGE_ATTR in self._eovar.attrs:
-                self._eovar.attrs[self.RANGE_ATTR][0] = value
+                self._set_valid_range(0, value)
         self._eovar.attrs[self.MIN_ATTR] = value
 
     @property
-    def valid_max(self) -> Any:
+    def valid_max(self) -> Optional[Union[int, float]]:
         if self.MAX_ATTR in self._eovar.attrs:
-            return self._eovar.attrs[self.MAX_ATTR]
-        if self.RANGE_ATTR in self._eovar.attrs:
-            return self._eovar.attrs[self.RANGE_ATTR][1]
-        return None
+            return self._to_number(self._eovar.attrs[self.MAX_ATTR])
+        return self._to_number(self._get_valid_range(1))
 
     @valid_max.setter
     def valid_max(self, value: Any) -> None:
         if self.MAX_ATTR not in self._eovar.attrs:
             if self.RANGE_ATTR in self._eovar.attrs:
-                self._eovar.attrs[self.RANGE_ATTR][1] = value
+                self._set_valid_range(1, value)
         self._eovar.attrs[self.MAX_ATTR] = value
+
+    def _get_valid_range(self, index: int) -> Optional[Any]:
+        if self.RANGE_ATTR not in self._eovar.attrs:
+            return None
+        valid_range = self._eovar.attrs[self.RANGE_ATTR]
+        if not valid_range:
+            return None
+        if isinstance(valid_range, str):  # a string like "[0.0, 100.0]"
+            clean_range = valid_range.translate({ord(c): None for c in "[ ]"})
+            valid_range = clean_range.split(",")
+        return valid_range[index]
+
+    def _set_valid_range(self, index: int, value: Any) -> None:
+        valid_range = self._eovar.attrs[self.RANGE_ATTR]
+        if isinstance(valid_range, str):  # a string like "[0.0, 100.0]"
+            range_list = [self._get_valid_range(i) for i in range(2)]
+            range_list[index] = value
+            self._eovar.attrs[self.RANGE_ATTR] = f"[{range_list[0]}, {range_list[1]}]"
+        else:
+            valid_range[index] = value
+
+    @staticmethod
+    def _to_number(string: Optional[str]) -> Union[int, float, None]:
+        if not string:
+            return None
+        try:
+            return int(string)
+        except ValueError:
+            return float(string)

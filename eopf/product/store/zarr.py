@@ -206,8 +206,7 @@ class EOZarrStore(EOProductStore):
                 delayed = dask_array.to_zarr(self.url, component=key, **self._dask_kwargs)
                 if delayed is not None:
                     self._delayed_list.append(delayed)
-            else:
-                self._root.create(key, shape=dask_array.shape)
+            self._root.create(key, shape=dask_array.shape)
         else:
             raise TypeError("Only EOGroup and EOVariable can be set")
         self.write_attrs(key, value.attrs)

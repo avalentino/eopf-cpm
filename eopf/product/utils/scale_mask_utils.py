@@ -72,9 +72,12 @@ class EOVarScaleMaskConfig:
 
     @property
     def fill_value(self) -> Any:
-        if self.FILL_ATTR in self._eovar.attrs:
-            return self._eovar.attrs[self.FILL_ATTR]
-        return None
+        if self.FILL_ATTR not in self._eovar.attrs:
+            return None
+        fill_value = self._eovar.attrs[self.FILL_ATTR]
+        if isinstance(self._eovar.dtype, np.number) and isinstance(fill_value, str):
+            fill_value = self._to_number(fill_value)
+        return fill_value
 
     @fill_value.setter
     def fill_value(self, value: Any) -> None:

@@ -128,7 +128,7 @@ class EOVarScaleMaskConfig:
         return None
 
     @scale.setter
-    def scale(self, value) -> None:
+    def scale(self, value: Any) -> None:
         self._eovar.attrs[self.SCALE_ATTR] = value
 
     @property

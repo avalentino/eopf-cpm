@@ -194,6 +194,7 @@ class EOZarrStore(EOProductStore):
             raise StoreNotOpenError("Store must be open before access to it")
         if isinstance(value, EOGroup):
             self._root.create_group(key, overwrite=True)
+            self.write_attrs(key, value.attrs)
         elif isinstance(value, EOVariable):
 
             # apply scale and offset, convert masked into filled array
@@ -204,12 +205,14 @@ class EOZarrStore(EOProductStore):
                 # We must use to_zarr for writing on a distributed cluster,
                 # but to_zarr fail to write array with a 0 dim (divide by zero Exception)
                 delayed = dask_array.to_zarr(self.url, component=key, **self._dask_kwargs)
+                # breakpoint()
                 if delayed is not None:
                     self._delayed_list.append(delayed)
-            self._root.create(key, shape=dask_array.shape)
+            else:
+                self._root.create(key, shape=dask_array.shape)
+                self.write_attrs(key, value.attrs)
         else:
             raise TypeError("Only EOGroup and EOVariable can be set")
-        self.write_attrs(key, value.attrs)
 
     def __delitem__(self, key: str) -> None:
         if self._root is None:

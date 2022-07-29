@@ -45,7 +45,7 @@ def unscale_and_fill(var: "EOVariable") -> "EOVariable":
     if mask_info.offset:  # for these 0 is also ignored
         var_data -= mask_info.offset
     if mask_info.scale:
-        var_data = da.divide(var, mask_info.scale, type=np.intc)
+        var_data = da.divide(var, mask_info.scale, dtype=np.intc)
 
     attrs = copy.deepcopy(var.attrs)
     is_masked = da.any(da.ma.getmaskarray(var_data)).compute()  # should we always act as if it was masked instead?

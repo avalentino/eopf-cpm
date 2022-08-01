@@ -77,3 +77,11 @@ class EOPCConfigFactoryAlreadyDefaultConfiguration(Exception):
 
 class EOTriggeringConfigurationError(Exception):
     """When Trigger configuration file is miss prepare"""
+
+
+class EOProgressConfigurationError(Exception):
+    """When Progress configuration was not set"""
+
+
+class EOProgressStepProgress(Exception):
+    """When the sum of each progress step is not sum _max_progress"""

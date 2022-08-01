@@ -20,6 +20,8 @@ from .errors import (
     StoreNotOpenError,
     XmlManifestNetCDFError,
     XmlParsingError,
+    EOProgressConfigurationError,
+    EOProgressStepProgress,
 )
 
 __all__ = [
@@ -43,4 +45,6 @@ __all__ = [
     "EOPCConfigFactoryNoDefaultConfiguration",
     "EOPCConfigFactoryAlreadyDefaultConfiguration",
     "EOTriggeringConfigurationError",
+    "EOProgressConfigurationError",
+    "EOProgressStepProgress",
 ]

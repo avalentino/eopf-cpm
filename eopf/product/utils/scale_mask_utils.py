@@ -75,7 +75,8 @@ class EOVarScaleMaskConfig:
         if self.FILL_ATTR not in self._eovar.attrs:
             return None
         fill_value = self._eovar.attrs[self.FILL_ATTR]
-        if isinstance(self._eovar.dtype, np.number) and isinstance(fill_value, str):
+        if np.issubdtype(self._eovar.dtype, np.number) and isinstance(fill_value, str):
+            # isinstance(self._eovar.dtype, np.number) fail on some dtype (float64)
             fill_value = self._to_number(fill_value)
         return fill_value
 
@@ -93,20 +94,21 @@ class EOVarScaleMaskConfig:
         # the biggest : unsigned integer and float
         # '\x00' : string
         type = self._eovar.dtype
-        if isinstance(type, np.character):  # abstract type parent of both str_ and unicode
+        # isinstance(self._eovar.dtype, np.number) fail on some dtype (ex : float64)
+        if np.issubdtype(type, np.character):  # abstract type parent of both str_ and unicode
             self.fill_value = "\x00"
 
-        if isinstance(type, np.signedinteger):  # abstract type parent of signed integer of any size
+        if np.issubdtype(type, np.signedinteger):  # abstract type parent of signed integer of any size
             self.fill_value = np.iinfo(type).min
             if self.valid_min is None:
                 self.valid_min = self.fill_value + 1
 
-        if isinstance(type, np.unsignedinteger):  # abstract type parent of unsigned integer of any size
+        if np.issubdtype(type, np.unsignedinteger):  # abstract type parent of unsigned integer of any size
             self.fill_value = np.iinfo(type).max
             if self.valid_max is None:
                 self.valid_max = self.fill_value - 1
 
-        if isinstance(type, np.inexact):  # abstract type parent of unsigned integer of all floats and complex
+        if np.issubdtype(type, np.inexact):  # abstract type parent of unsigned integer of all floats and complex
             type_info = np.finfo(type)
             self.fill_value = type_info.max
             if self.valid_max is None:

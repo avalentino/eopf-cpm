@@ -168,8 +168,8 @@
             "short_name": "band",
             "source_path": "GRANULE/[^/]*/MTD_TL.xml",
             "target_path": "/coordinates/angles_grid/band",
-            "item_format": "xmlbands",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids",
+            "item_format": "xmlangles",
+            "local_path": "to_bands(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
             "accessor_config": {
                 "namespace": "xml_mapping/namespace"
             },
@@ -186,8 +186,8 @@
             "short_name": "detector",
             "source_path": "GRANULE/[^/]*/MTD_TL.xml",
             "target_path": "/coordinates/angles_grid/detector",
-            "item_format": "xmldetectors",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids",
+            "item_format": "xmlangles",
+            "local_path": "to_detectors(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
             "accessor_config": {
                 "namespace": "xml_mapping/namespace"
             },

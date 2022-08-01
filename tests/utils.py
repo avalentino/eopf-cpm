@@ -120,11 +120,13 @@ def assert_eovariable_equal(variable1, variable2):
         target_data = variable2.data
 
     if variable1.is_masked and variable2.is_masked:
-        assert np.ma.allequal(source_data, target_data)
+
+        assert np.ma.allclose(source_data, target_data)
+
     elif source_data.dtype == np.dtype("S1") or target_data.dtype == np.dtype("S1"):
-        assert np.array_equal(source_data, target_data)
+        assert np.allclose(source_data, target_data)
     else:
-        assert np.array_equal(source_data, target_data, equal_nan=True)
+        assert np.allclose(source_data, target_data, equal_nan=True)
 
 
 def assert_is_subeocontainer(container1, container2):

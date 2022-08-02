@@ -146,8 +146,8 @@ class MemMapAccessor(EOProductStore):
             for k in range(self._poolmemmap._n_packets):
                 end_byte = length_in_bits // 8 + start_byte
                 parameter[k,] = self._poolmemmap._buffer[  # noqa
-                    self._poolmemmap._packet_offset[k]
-                    + start_byte : self._poolmemmap._packet_offset[k]  # noqa
+                    int(self._poolmemmap._packet_offset[k])
+                    + start_byte : int(self._poolmemmap._packet_offset[k])  # noqa
                     + end_byte  # noqa
                 ]
 

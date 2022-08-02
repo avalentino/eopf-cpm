@@ -477,7 +477,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     def _subset_variable_x_and_y(self, region: tuple[int, int, int, int]) -> "EOVariable":
         x, y, width, height = region
-        return self._init_similar(self.data[slice(y, y + height), slice(x, x + width)].rechunk(self.data.chunksize))
+        return self._init_similar(self.data[slice(x, x + width), slice(y, y + height)].rechunk(self.data.chunksize))
 
     def _subset_variable_x_or_y(
         self,
@@ -536,7 +536,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         return self.product._find_highest_resolution_variable(variables=variables)
 
     def _has_higher_resolution(self, ref: Optional["EOVariable"]) -> bool:
-        return ref is None or max(self.sizes.values()) > max(ref.sizes.values())
+        return ref is None or (max(self.sizes.values()) > max(ref.sizes.values()))
 
     def __getitem__(self, key: Any) -> "EOVariable":
         data = self._data[key]

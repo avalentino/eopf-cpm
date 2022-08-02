@@ -406,7 +406,7 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
         -------
         pixel region as x,y,w,h
         """
-        coordinate_names = reference.attrs["coordinates"]
+        coordinate_names = reference.attrs.get("coordinates")
         if coordinate_names is not None:
             y_varname, x_varname = coordinate_names.split(" ")[-2:]
         else:
@@ -542,6 +542,8 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
         -------
         New EOContainer with selected extent and/or measurement variables
         """
+        from .eo_variable import EOVariable
+
         if region is None and geo_region is None and variables is None:
             raise KeyError("either region or variables expected as parameter to Subset")
         if reference:
@@ -615,7 +617,7 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
         reference = None
         for _, v in self.variables:
             path = v.path
-            short_name = v.attrs["short_name"] if "short_name" in v.attrs else None
+            short_name = v.attrs.get("short_name")
             # skip variable with neither path nor short name is in selected variables
             if variables is not None and path not in variables and (short_name is None or short_name not in variables):
                 continue

@@ -1,5 +1,5 @@
 import json
-from typing import Any, Iterator, MutableMapping
+from typing import Any, Iterator, MutableMapping, Optional
 from unittest.mock import patch
 
 import numpy as np
@@ -17,6 +17,7 @@ from eopf.exceptions import (
 )
 from eopf.product.conveniences import init_product
 from eopf.product.core import EOGroup, EOProduct, EOVariable
+from eopf.product.core.eo_container import EOContainer
 from eopf.product.core.eo_object import _DIMENSIONS_NAME
 from eopf.product.store import EOProductStore
 from eopf.product.utils import upsplit_eo_path
@@ -585,3 +586,91 @@ def test_short_name(product, mapping_filename, expected_invalid):
             product[short_name] = EOVariable()
             assert product[short_name].path == path
     assert len(product.short_names) == mapping_count - expected_invalid
+
+
+@pytest.fixture
+def indexable_eoproduct():
+    product = init_product("product")
+    image = product.add_group("measurements/image")
+    for i in map(lambda x: f"{x:02d}", range(20)):
+        image.add_variable(i, data=np.random.sample(size=(20, 20)))
+    return product
+
+
+@pytest.fixture
+def indexable_geo_eoproduct():
+    product = init_product("product")
+    image = product.add_group("measurements/image")
+    for i in map(lambda x: f"{x:02d}", range(20)):
+        image.add_variable(i, data=np.random.sample(size=(20, 20)))
+    product.coordinates.add_variable("lat", data=range(20))
+    product.coordinates.add_variable("lon", data=range(20))
+    return product
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "container, region, geo_region, variables, reference",
+    [
+        # Region
+        (lazy_fixture("indexable_eoproduct"), (0, 0, 10, 10), None, None, None),
+        (lazy_fixture("indexable_eoproduct"), (3, 3, 10, 17), None, None, None),
+        (
+            lazy_fixture("indexable_eoproduct"),
+            (3, 1, 10, 17),
+            None,
+            list(map(lambda x: f"/measurements/image/{x:02d}", range(0, 20, 3))),
+            "/measurements/image/01",
+        ),
+        (lazy_fixture("indexable_eoproduct"), (3, 1, 10, 17), None, None, "/measurements/image/01"),
+        (
+            lazy_fixture("indexable_eoproduct"),
+            (3, 1, 10, 17),
+            None,
+            list(map(lambda x: f"/measurements/image/{x:02d}", range(0, 20, 3))),
+            None,
+        ),
+        # GeoRegion
+        # (lazy_fixture("indexable_geo_eoproduct"), None, (12, 12 ,3 ,3), None, None),
+        (
+            lazy_fixture("indexable_geo_eoproduct"),
+            None,
+            (12, 12, 3, 3),
+            list(map(lambda x: f"/measurements/image/{x:02d}", range(0, 20, 3))),
+            "/measurements/image/01",
+        ),
+        # (lazy_fixture("indexable_geo_eoproduct"), None, (12, 12 ,3 ,3), None, "/measurements/image/01"),
+        (
+            lazy_fixture("indexable_geo_eoproduct"),
+            None,
+            (12, 12, 3, 3),
+            list(map(lambda x: f"/measurements/image/{x:02d}", range(0, 20, 3))),
+            None,
+        ),
+    ],
+)
+def test_indexing_and_filtering(
+    container: EOContainer,
+    region: Optional[tuple[int, int, int, int]],
+    geo_region: Optional[tuple[float, ...]],
+    variables: Optional[list[str]],
+    reference: Optional[str],
+):
+    real_region = region
+    if geo_region:
+        if not reference:
+            ref = container._find_highest_resolution_variable(variables=variables)
+        else:
+            ref = container[reference]
+        real_region = container.determine_pixel_region(ref, geo_region)
+    x = container.subset(region=region, geo_region=geo_region, variables=variables, reference=reference)
+    assert isinstance(x, EOProduct)
+    start_x, end_x = real_region[0], real_region[0] + real_region[2]
+    start_y, end_y = real_region[1], real_region[1] + real_region[3]
+    for v in x.walk():
+        if isinstance(v, EOVariable):
+            assert tuple(v.sizes.values()) == (real_region[2], real_region[3])
+            assert np.array_equal(
+                container[v.path][start_x:end_x, start_y:end_y],
+                v,
+            )

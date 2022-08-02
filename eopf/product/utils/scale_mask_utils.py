@@ -8,22 +8,21 @@ if TYPE_CHECKING:  # pragma: no cover
     from eopf.product import EOVariable
 
 
+def mask_scalled(var: "EOVariable") -> "EOVariable":
+    """Mask invalid data on already scalled variable."""
+    from eopf.product import EOVariable
+
+    mask_info = EOVarScaleMaskConfig(var, True)
+    var_data = _mask(var.data, mask_info)
+    return EOVariable(data=var_data, dims=var.dims, attrs=copy.deepcopy(var.attrs))
+
+
 def scale_and_mask(var: "EOVariable") -> "EOVariable":
     """Mask invalid data then apply scale and offset."""
     from eopf.product import EOVariable
 
     mask_info = EOVarScaleMaskConfig(var)
-    var_data = var.data.copy()  # no-op, numpy compatibility as dask in-place does a copy while numpy one don't.
-
-    mask = False  # true for indexes out of bounds
-    if mask_info.valid_min is not None:  # For these one we consider 0 as a valid valid_min/max
-        mask = da.logical_or(mask, var_data <= mask_info.valid_min)
-    if mask_info.valid_max is not None:
-        mask = da.logical_or(mask, var_data >= mask_info.valid_max)
-    if mask is not False:
-        var_data = da.ma.masked_array(var_data, mask, fill_value=mask_info.fill_value)
-    else:
-        var_data = da.asarray(var_data, dtype=var.dtype)  # force data array kind to dask array
+    var_data = _mask(var.data, mask_info)
 
     if mask_info.scale:  # for these 0 is also ignored
         var_data *= mask_info.scale
@@ -49,7 +48,7 @@ def unscale_and_fill(var: "EOVariable") -> "EOVariable":
         var_data = da.divide(var, mask_info.scale).astype(np.intc)
 
     attrs = copy.deepcopy(var.attrs)
-    is_masked = da.any(da.ma.getmaskarray(var_data)).compute()  # should we always act as if it was masked instead?
+    is_masked = var.is_masked  # should we always act as if it was masked instead?
     if is_masked:
         # if the data is a masked array we must fill.
         var = EOVariable(data=var_data, dims=var.dims, attrs=attrs)  # don't want border effects
@@ -60,6 +59,20 @@ def unscale_and_fill(var: "EOVariable") -> "EOVariable":
     return EOVariable(data=var_data, dims=var.dims, attrs=attrs)
 
 
+def _mask(var_data: da.Array, mask_info: "EOVarScaleMaskConfig") -> da.Array:
+    """Estimate mask and apply it to var_data."""
+    mask = False  # true for indexes out of bounds
+    if mask_info.valid_min is not None:  # For these one we consider 0 as a valid valid_min/max
+        mask = da.logical_or(mask, var_data <= mask_info.valid_min)
+    if mask_info.valid_max is not None:
+        mask = da.logical_or(mask, var_data >= mask_info.valid_max)
+    if mask is not False:
+        var_data = da.ma.masked_array(var_data, mask, fill_value=mask_info.fill_value)
+    else:
+        var_data = da.asarray(var_data, dtype=var_data.dtype)  # force data array kind to dask array
+    return var_data
+
+
 class EOVarScaleMaskConfig:
     FILL_ATTR = "_FillValue"
     MIN_ATTR = "valid_min"
@@ -68,8 +81,9 @@ class EOVarScaleMaskConfig:
     RANGE_ATTR = "valid_range"
     SCALE_ATTR = "scale_factor"
 
-    def __init__(self, eovar: "EOVariable") -> None:
+    def __init__(self, eovar: "EOVariable", scale_attrs=False) -> None:
         self._eovar = eovar
+        self._scale_attrs = scale_attrs
 
     @property
     def fill_value(self) -> Any:
@@ -110,7 +124,7 @@ class EOVarScaleMaskConfig:
                 self.valid_max = self.fill_value - 1
 
         if np.issubdtype(type, np.inexact):  # abstract type parent of unsigned integer of all floats and complex
-            type_info = np.finfo(type)
+            type_info = np.finfo(type)  # type: ignore[arg-type]
             self.fill_value = type_info.max
             if self.valid_max is None:
                 # get the closest float strictly inferior to fill_value
@@ -140,8 +154,10 @@ class EOVarScaleMaskConfig:
     @property
     def valid_min(self) -> Optional[Union[int, float]]:
         if self.MIN_ATTR in self._eovar.attrs:
-            return self._to_number(self._eovar.attrs[self.MIN_ATTR])
-        return self._to_number(self._get_valid_range(0))
+            min = self._eovar.attrs[self.MIN_ATTR]
+        else:
+            min = self._get_valid_range(0)
+        return self._scale_attr(self._to_number(min))
 
     @valid_min.setter
     def valid_min(self, value: Any) -> None:
@@ -153,8 +169,10 @@ class EOVarScaleMaskConfig:
     @property
     def valid_max(self) -> Optional[Union[int, float]]:
         if self.MAX_ATTR in self._eovar.attrs:
-            return self._to_number(self._eovar.attrs[self.MAX_ATTR])
-        return self._to_number(self._get_valid_range(1))
+            max = self._eovar.attrs[self.MAX_ATTR]
+        else:
+            max = self._get_valid_range(1)
+        return self._scale_attr(self._to_number(max))
 
     @valid_max.setter
     def valid_max(self, value: Any) -> None:
@@ -191,3 +209,13 @@ class EOVarScaleMaskConfig:
             return int(string)
         except ValueError:
             return float(string)
+
+    def _scale_attr(self, val: Any):
+        """If we need to work on already scaled variables, we need to scale the valiid_min/max."""
+        if not val or not self._scale_attrs:
+            return val
+        if self.scale:
+            val *= self.scale
+        if self.offset:
+            val += self.offset
+        return val

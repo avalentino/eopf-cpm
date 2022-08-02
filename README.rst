@@ -22,13 +22,13 @@ a harmonized framework providing features such as:
    * logs and trace
    * processors triggering and workflows definition.
 
-.. |pipeline| image:: https://gitlab.csc-eopf.csgroup.space/cpm/eopf-cpm/badges/main/pipeline.svg
+.. |pipeline| image:: https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/badges/main/pipeline.svg
    :target: https://github.com/CSC-DPR/eopf-cpm/tree/main
 
-.. |coverage| image:: https://gitlab.csc-eopf.csgroup.space/cpm/eopf-cpm/badges/main/coverage.svg
+.. |coverage| image:: https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/badges/main/coverage.svg
    :target: https://github.com/CSC-DPR/eopf-cpm/tree/main
 
-.. |docstr-coverage| image:: https://gitlab.csc-eopf.csgroup.space/cpm/eopf-cpm/-/jobs/artifacts/main/raw/docstrcov.svg?job=docs-cov
+.. |docstr-coverage| image:: https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/jobs/artifacts/main/raw/docstrcov.svg?job=docs-cov
    :target: https://github.com/CSC-DPR/eopf-cpm/tree/main
 
 .. _dask: https://www.dask.org/

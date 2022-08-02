@@ -810,7 +810,7 @@
         },
 	    {
             "short_name": "aot_20",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_AOT_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*_AOT_.*.jp2:value",
             "target_path": "/measurements/r20m/aot",
             "item_format": "jp2",
             "parameters": {
@@ -2091,7 +2091,7 @@
             }
         },
         {
-            "short_name": " total_column_water_vapour",
+            "short_name": "total_column_water_vapour",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:tcwv",
             "target_path": "/conditions/meteo/tcwv",
             "item_format": "grib",

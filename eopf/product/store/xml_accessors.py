@@ -149,18 +149,20 @@ class XMLAnglesAccessor(EOProductStore):
     def is_group(self, path: str) -> bool:
         if self.status != StorageStatus.OPEN:
             raise StoreNotOpenError()
-        if path.endswith("Values_List"):
+        _, _, xpath = EOFormatterFactory().get_formatter(path)
+        if xpath.endswith("Values_List"):
             return False
-        nodes_matched = self._root.xpath(path, namespaces=self._namespaces)
+        nodes_matched = self._root.xpath(xpath, namespaces=self._namespaces)
         return len(nodes_matched) == 1
 
     # docstr-coverage: inherited
     def is_variable(self, path: str) -> bool:
         if self.status != StorageStatus.OPEN:
             raise StoreNotOpenError()
-        if not path.endswith("Values_List"):
+        _, _, xpath = EOFormatterFactory().get_formatter(path)
+        if not xpath.endswith("Values_List"):
             return False
-        nodes_matched = self._root.xpath(path, namespaces=self._namespaces)
+        nodes_matched = self._root.xpath(xpath, namespaces=self._namespaces)
         return len(nodes_matched) == 1
 
     def iter(self, path: str) -> Iterator[str]:

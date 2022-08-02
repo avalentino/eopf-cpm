@@ -1599,7 +1599,7 @@
             "source_path": "GRANULE/[^/]*/MTD_TL.xml",
             "target_path": "/conditions/geometry/mean_vaa",
             "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/AZIMUTH_ANGLE",
+            "local_path": "to_mean(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/AZIMUTH_ANGLE)",
             "accessor_config": {
                 "namespace": "xml_mapping/namespace"
             },
@@ -1619,7 +1619,7 @@
             "source_path": "GRANULE/[^/]*/MTD_TL.xml",
             "target_path": "/conditions/geometry/mean_vza",
             "item_format": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/ZENITH_ANGLE",
+            "local_path": "to_mean(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/ZENITH_ANGLE)",
             "accessor_config": {
                 "namespace": "xml_mapping/namespace"
             },
@@ -2036,7 +2036,7 @@
         {
             "short_name": "metadata",
             "source_path": "manifest.safe",
-            "target_path": "",
+            "target_path": "/",
             "item_format": "xmlmetadata",
             "accessor_config": {
                 "mapping": "metadata_mapping/manifest",
@@ -2046,7 +2046,7 @@
         {
             "short_name": "metadata",
             "source_path": "MTD_MSIL1C.xml",
-            "target_path": "",
+            "target_path": "/",
             "item_format": "xmlmetadata",
             "accessor_config": {
                 "mapping": "metadata_mapping/MTD_MSIL1C",
@@ -2056,7 +2056,7 @@
         {
             "short_name": "metadata",
             "source_path": "/GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "",
+            "target_path": "/",
             "item_format": "xmlmetadata",
             "accessor_config": {
                 "mapping": "metadata_mapping/MTD_TL",

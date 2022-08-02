@@ -24,6 +24,8 @@ def polynomial_fitting(poly_a: dask.array.Array, poly_b: dask.array.Array, degre
     List
         List of fitting coefficients
     """
+    if not (isinstance(poly_a, dask.array.Array) and isinstance(poly_b, dask.array.Array)):
+        raise TypeError("Input data should be dask-array")
     if len(poly_a.shape) > 1 and len(poly_b.shape) > 1:
         raise AttributeError("Input polynoms must be 1d arrays")
     if len(poly_a.chunks) != len(poly_b.chunks):
@@ -50,6 +52,8 @@ def polynomial_fitting_parralell(poly_a: dask.array.Array, poly_b: dask.array.Ar
     List
         List of average coefficients (min, med, max)
     """
+    if not (isinstance(poly_a, dask.array.Array) and isinstance(poly_b, dask.array.Array)):
+        raise TypeError("Input data should be dask-array")
     raw_data = polynomial_fitting(poly_a, poly_b, degree)
     return compute_average(raw_data.compute(), degree)
 

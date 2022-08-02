@@ -1,13 +1,15 @@
-from typing import Any, List
+from typing import Any, List, Union
 
-import dask
+import dask.array
 import numpy
 import scipy.signal
 
 from eopf.numerical.utils import rechunk_array
 
 
-def low_pass_filter(order: int, signal: List[Any], **kwargs: Any) -> Any:
+def low_pass_filter(
+    order: int, signal: Union[dask.array.Array, numpy.ndarray[Any, Any], List[Any]], **kwargs: Any
+) -> Any:
     """
     This function is used for creating a Nth-order lowpass filtering kernel (analog or digital).
 
@@ -32,31 +34,105 @@ def low_pass_filter(order: int, signal: List[Any], **kwargs: Any) -> Any:
     List
         (ndarray, ndarray) or (ndarray, ndarray, float) or ndarray depending on the output parameter.
     """
+    if type(signal) not in [dask.array.Array, numpy.array, list]:
+        raise TypeError("Input signal data type must be an array-like")
     # according to output kwarg, output can be numerator/denominator, pole-zero or second order sections
     return scipy.signal.butter(order, signal, btype="lowpass", **kwargs)
 
 
-def high_pass_filter(order: int, signal: List[Any], **kwargs: Any) -> Any:
+def high_pass_filter(
+    order: int, signal: Union[dask.array.Array, numpy.ndarray[Any, Any], List[Any]], **kwargs: Any
+) -> Any:
     """
     This function is used for creating a Nth-order highpass filtering kernel (analog or digital).
-    Inputs/outputs are described above.
+
+    Parameters
+    ----------
+    order: int
+        The order of the filter.
+    signal: dask.array / numpy.array
+        The critical frequency or frequencies.
+
+    kwargs
+    ----------
+    analog: bool
+        When True, return an analog filter, otherwise digital.
+    output: dict {"ba", "zpk", "sos"}
+        Type of output: numerator/denominator ("ba"), pole-zero ("zpk"), or second-order sections ("sos").
+        Default is "ba".
+    fs: float
+        The sampling frequncy of the digital system.
+    Return
+    ----------
+    List
+        (ndarray, ndarray) or (ndarray, ndarray, float) or ndarray depending on the output parameter.
     """
+    if type(signal) not in [dask.array.Array, numpy.array, list]:
+        raise TypeError("Input signal data type must be an array-like")
     return scipy.signal.butter(order, signal, btype="highpass", **kwargs)
 
 
-def bandpass_filter(order: int, signal: List[Any], **kwargs: Any) -> Any:
+def bandpass_filter(
+    order: int, signal: Union[dask.array.Array, numpy.ndarray[Any, Any], List[Any]], **kwargs: Any
+) -> Any:
     """
     This function is used for creating a Nth-order bandpass filtering kernel (analog or digital).
-    Inputs/outputs are described above.
+
+    Parameters
+    ----------
+    order: int
+        The order of the filter.
+    signal: dask.array / numpy.array
+        The critical frequency or frequencies.
+
+    kwargs
+    ----------
+    analog: bool
+        When True, return an analog filter, otherwise digital.
+    output: dict {"ba", "zpk", "sos"}
+        Type of output: numerator/denominator ("ba"), pole-zero ("zpk"), or second-order sections ("sos").
+        Default is "ba".
+    fs: float
+        The sampling frequncy of the digital system.
+    Return
+    ----------
+    List
+        (ndarray, ndarray) or (ndarray, ndarray, float) or ndarray depending on the output parameter.
     """
+    if type(signal) not in [dask.array.Array, numpy.array, list]:
+        raise TypeError("Input signal data type must be an array-like")
     return scipy.signal.butter(order, signal, btype="bandpass", **kwargs)
 
 
-def bandstop_filter(order: int, signal: List[Any], **kwargs: Any) -> Any:
+def bandstop_filter(
+    order: int, signal: Union[dask.array.Array, numpy.ndarray[Any, Any], List[Any]], **kwargs: Any
+) -> Any:
     """
     This function is used for creating a Nth-order bandstop filtering kernel (analog or digital).
-    Inputs/outputs are described above.
+
+    Parameters
+    ----------
+    order: int
+        The order of the filter.
+    signal: dask.array / numpy.array
+        The critical frequency or frequencies.
+
+    kwargs
+    ----------
+    analog: bool
+        When True, return an analog filter, otherwise digital.
+    output: dict {"ba", "zpk", "sos"}
+        Type of output: numerator/denominator ("ba"), pole-zero ("zpk"), or second-order sections ("sos").
+        Default is "ba".
+    fs: float
+        The sampling frequncy of the digital system.
+    Return
+    ----------
+    List
+        (ndarray, ndarray) or (ndarray, ndarray, float) or ndarray depending on the output parameter.
     """
+    if type(signal) not in [dask.array.Array, numpy.array, list]:
+        raise TypeError("Input signal data type must be an array-like")
     return scipy.signal.butter(order, signal, btype="bandstop", **kwargs)
 
 
@@ -95,7 +171,9 @@ def fir_filter(taps: int, bands: List[Any], desired: List[Any], **kwargs: Any) -
     return scipy.signal.remez(taps, bands, desired, **kwargs)
 
 
-def iir_filter(order: int, signal: Any, **kwargs: Any) -> numpy.ndarray[Any, Any]:
+def iir_filter(
+    order: int, signal: Union[dask.array.Array, numpy.ndarray[Any, Any]], **kwargs: Any
+) -> numpy.ndarray[Any, Any]:
     """
     This function is used in order to calculate the infinite impulse response filter (analog or digital).
 
@@ -103,7 +181,7 @@ def iir_filter(order: int, signal: Any, **kwargs: Any) -> numpy.ndarray[Any, Any
     ----------
     order: int
         The order of the filter.
-    signal: array_like
+    signal: dask.array
         A scalar or length-2 sequence giving the critical frequencies.
 
     kwargs
@@ -128,13 +206,18 @@ def iir_filter(order: int, signal: Any, **kwargs: Any) -> numpy.ndarray[Any, Any
     List
         (ndarray, ndarray) or (ndarray, ndarray, float) or ndarray depending on the output parameter.
     """
+    if type(signal) not in [dask.array.Array, numpy.array]:
+        raise TypeError("Input signal data type must be an array-like")
+
     if len(signal.shape) > 1:
         raise TypeError("only size-1 arrays can be converted to Python scalars")
     return scipy.signal.iirfilter(order, signal, **kwargs)
 
 
 def apply_fir_filter(
-    input_signal_1: numpy.ndarray[Any, Any], input_signal_2: dask.array.Array, **kwargs: Any
+    input_signal_1: numpy.ndarray[Any, Any],
+    input_signal_2: Union[dask.array.Array, numpy.ndarray[Any, Any]],
+    **kwargs: Any,
 ) -> numpy.ndarray[Any, Any]:
     """
     This function is used in order to apply finite impulse response filter.
@@ -161,13 +244,12 @@ def apply_fir_filter(
     """
     # input_signal_2 is EOVariable.data, therefore data is chunked and should be normalized.
     # check on which axis filter is performed. and check chunking on that axis (rechunk if needed only on that axis.)
-
     axis = kwargs.get("axes", 0)  # default set to 0 or None? axes not axis !! fftconvolve docs
     if hasattr(input_signal_1, "chunks") and hasattr(input_signal_2, "chunks"):
         if len(input_signal_1[axis].chunks) > 1:
             input_signal_1 = rechunk_array(input_signal_1, axis=axis)  # type: ignore
         if len(input_signal_2[axis].chunks) > 1:
-            input_signal_2 = rechunk_array(input_signal_2, axis=axis)
+            input_signal_2 = rechunk_array(input_signal_2, axis=axis)  # type: ignore
     return scipy.signal.fftconvolve(input_signal_1, input_signal_2, **kwargs)
     # WIP
     # if hasattr(input_signal_1, "chunks") and hasattr(input_signal_2, "chunks"):
@@ -176,7 +258,12 @@ def apply_fir_filter(
     # return scipy.signal.fftconvolve(input_signal_1, input_signal_2, **kwargs)
 
 
-def apply_iir_filter(numerator: List[Any], denominator: List[Any], input_array: dask.array.Array, **kwargs: Any) -> Any:
+def apply_iir_filter(
+    numerator: numpy.ndarray[Any, Any],
+    denominator: numpy.ndarray[Any, Any],
+    input_array: dask.array.Array,
+    **kwargs: Any,
+) -> Any:
     """
     Apply a digital filter forward and backward to a signal
 

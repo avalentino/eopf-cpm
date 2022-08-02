@@ -497,7 +497,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     def subset(
         self,
         region: tuple[int, int, int, int],
-        reference: str = "",
+        reference: Union[str, "EOVariable"] = "",
         variables: Optional[list[str]] = None,
     ) -> "EOVariable":
         """
@@ -518,8 +518,10 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         -------
         New EOContainer with selected extent and/or measurement variables
         """
-        if reference:
+        if isinstance(reference, str) and reference:
             ref_var = cast(EOVariable, self.product[reference])
+        elif isinstance(reference, EOVariable):
+            ref_var = reference
         else:
             ref_var = self._find_highest_resolution_variable(variables=variables)
             if ref_var is None:

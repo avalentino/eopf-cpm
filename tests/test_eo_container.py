@@ -631,7 +631,7 @@ def indexable_geo_eoproduct():
             None,
         ),
         # GeoRegion
-        # (lazy_fixture("indexable_geo_eoproduct"), None, (12, 12 ,3 ,3), None, None),
+        (lazy_fixture("indexable_geo_eoproduct"), None, (12, 12, 3, 3), None, None),
         (
             lazy_fixture("indexable_geo_eoproduct"),
             None,
@@ -639,7 +639,7 @@ def indexable_geo_eoproduct():
             list(map(lambda x: f"/measurements/image/{x:02d}", range(0, 20, 3))),
             "/measurements/image/01",
         ),
-        # (lazy_fixture("indexable_geo_eoproduct"), None, (12, 12 ,3 ,3), None, "/measurements/image/01"),
+        (lazy_fixture("indexable_geo_eoproduct"), None, (12, 12, 3, 3), None, "/measurements/image/01"),
         (
             lazy_fixture("indexable_geo_eoproduct"),
             None,
@@ -664,13 +664,19 @@ def test_indexing_and_filtering(
             ref = container[reference]
         real_region = container.determine_pixel_region(ref, geo_region)
     x = container.subset(region=region, geo_region=geo_region, variables=variables, reference=reference)
-    assert isinstance(x, EOProduct)
+    assert isinstance(x, EOProduct) and x.name == container.name
     start_x, end_x = real_region[0], real_region[0] + real_region[2]
     start_y, end_y = real_region[1], real_region[1] + real_region[3]
     for v in x.walk():
         if isinstance(v, EOVariable):
-            assert tuple(v.sizes.values()) == (real_region[2], real_region[3])
-            assert np.array_equal(
-                container[v.path][start_x:end_x, start_y:end_y],
-                v,
-            )
+            assert all(size in (real_region[2], real_region[3]) for size in v.sizes.values())
+            if len(v.dims) == 2:
+                assert np.array_equal(
+                    container[v.path][start_x:end_x, start_y:end_y],
+                    v,
+                )
+            else:
+                if v.dims[0] == real_region[2]:
+                    assert np.array_equal(container[v.path][start_x:end_x], v)
+                else:
+                    assert np.array_equal(container[v.path][start_y:end_y], v)

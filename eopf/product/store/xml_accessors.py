@@ -89,22 +89,25 @@ class XMLAnglesAccessor(EOProductStore):
         else:
             array_order = []
             max_detector_id = -1
+            max_band_id = -1
             max_shape: Any = (-1, -1)
             # Recover informations about each element in xpath's output (bandId, detectorId, data)
             for element in xpath_result:
                 # Get bandId and detectorID from parentID (i.e azimuth / zenith)
                 parent_node = element.getparent().getparent().attrib
                 band, detector = map(int, parent_node.values())
-                # Compute maximum detectorId
+                # Compute maximum bandId and detectorId
                 if detector > max_detector_id:
                     max_detector_id = detector
+                if band > max_band_id:
+                    max_band_id = band
                 data = self.get_values(f"{self._root.getpath(element)}/VALUES")
                 # Compute maximum data shape
                 if data.shape > max_shape:
                     max_shape = data.shape
                 array_order.append((band, detector, data))
             # Map data to 4d array
-            zs = np.zeros(shape=(len(array_order), max_detector_id + 1, *max_shape))
+            zs = np.zeros(shape=(max_band_id + 1, max_detector_id + 1, *max_shape))
             for array_parser in array_order:
                 zs[array_parser[0]][array_parser[1]] = array_parser[2]
             return xr.DataArray(zs, dims=["bands", "detectors", "y_tiepoints", "x_tiepoints"])

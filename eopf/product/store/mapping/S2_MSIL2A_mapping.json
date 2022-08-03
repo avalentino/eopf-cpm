@@ -2018,7 +2018,7 @@
             "parameters": {
                 "dimensions": [
                     "band",
-                    "detector",
+                    "detector_tbd1",
                     "y_a",
                     "x_a"
                 ],
@@ -2040,7 +2040,7 @@
             "parameters": {
                 "dimensions": [
                     "band",
-                    "detector",
+                    "detector_tbd2",
                     "y_a",
                     "x_a"
                 ],
@@ -2055,13 +2055,13 @@
             "source_path": "GRANULE/[^/]*/MTD_TL.xml",
             "target_path": "/conditions/geometry/mean_vaa",
             "item_format": "xmlangles",
-            "local_path": "to_mean(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/AZIMUTH_ANGLE)",
+            "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/AZIMUTH_ANGLE)",
             "accessor_config": {
                 "namespace": "xml_mapping/namespace"
             },
             "parameters": {
                 "dimensions": [
-                    "band"
+                    "band_tbd1"
                 ],
                 "attributes": {
                     "long_name": "mean viewing incidence azimuth angle",
@@ -2075,13 +2075,13 @@
             "source_path": "GRANULE/[^/]*/MTD_TL.xml",
             "target_path": "/conditions/geometry/mean_vza",
             "item_format": "xmlangles",
-            "local_path": "to_mean(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/ZENITH_ANGLE)",
+            "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/ZENITH_ANGLE)",
             "accessor_config": {
                 "namespace": "xml_mapping/namespace"
             },
             "parameters": {
                 "dimensions": [
-                    "band"
+                    "band_tbd2"
                 ],
                 "attributes": {
                     "long_name": "mean viewing incidence zenith angle",

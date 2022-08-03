@@ -5,6 +5,8 @@ from .errors import (
     EOObjectMultipleParentError,
     EOPCConfigFactoryAlreadyDefaultConfiguration,
     EOPCConfigFactoryNoDefaultConfiguration,
+    EOProgressConfigurationError,
+    EOProgressStepProgress,
     EOTriggeringConfigurationError,
     FormattingDecoratorMissingUri,
     FormattingError,
@@ -20,8 +22,6 @@ from .errors import (
     StoreNotOpenError,
     XmlManifestNetCDFError,
     XmlParsingError,
-    EOProgressConfigurationError,
-    EOProgressStepProgress,
 )
 
 __all__ = [

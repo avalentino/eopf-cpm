@@ -81,7 +81,7 @@ class EOVarScaleMaskConfig:
     RANGE_ATTR = "valid_range"
     SCALE_ATTR = "scale_factor"
 
-    def __init__(self, eovar: "EOVariable", scale_attrs=False) -> None:
+    def __init__(self, eovar: "EOVariable", scale_attrs: bool = False) -> None:
         self._eovar = eovar
         self._scale_attrs = scale_attrs
 
@@ -185,7 +185,8 @@ class EOVarScaleMaskConfig:
         if self.RANGE_ATTR not in self._eovar.attrs:
             return None
         valid_range = self._eovar.attrs[self.RANGE_ATTR]
-        if not valid_range:
+        if valid_range is not None and len(valid_range) > 0:
+            # can be a numpy array so a simple if not valid_range don't work
             return None
         if isinstance(valid_range, str):  # a string like "[0.0, 100.0]"
             clean_range = valid_range.translate({ord(c): None for c in "[ ]"})
@@ -210,7 +211,7 @@ class EOVarScaleMaskConfig:
         except ValueError:
             return float(string)
 
-    def _scale_attr(self, val: Any):
+    def _scale_attr(self, val: Union[int, float, None]) -> Union[int, float, None]:
         """If we need to work on already scaled variables, we need to scale the valiid_min/max."""
         if not val or not self._scale_attrs:
             return val

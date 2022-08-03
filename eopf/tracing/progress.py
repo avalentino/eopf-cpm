@@ -10,6 +10,48 @@ CARRIAGE_RETURN = "\r"
 
 
 class EOProgress(object):
+    """A progress bar ,
+
+    Parameters
+    ----------
+    url: str
+        file path to the legacy format manifest xml
+
+    Attributes
+    ----------
+    _max_progress: int
+        the maximum dimension of the progress bar in characters
+    _bar_width: int
+        the dimension of the progress bar in characters
+    _report_path: str
+        path to a file where the time reports for each step will be written
+    _cfg_set: bool : bool
+        indicator if configuration has been established
+
+    Examples
+    --------
+    >>> with Progress().cfg() as p:
+    >>> for i in range(10):
+    ...     time.sleep(0.5)
+    ...     p.step(step_progress=10)
+    ...
+
+    >>> def a_func():
+    ...     time.sleep(0.5)
+    ...     Progress().step("first", step_progress=5)
+    ...     time.sleep(1)
+    ...     Progress().step("second", step_progress=10)
+    ...     time.sleep(2)
+    ...     Progress().step("third", step_progress=20)
+    ...     time.sleep(4)
+    ...     Progress().step("fourth", step_progress=40)
+    ...     time.sleep(2.5)
+    ...     Progress().step("fifth", step_progress=25)
+    ...
+    >>> with Progress().cfg() as p:
+    ...     a_func()
+    """
+
     def __init__(self) -> None:
         self._max_progress: int
         self._bar_width: int
@@ -17,6 +59,8 @@ class EOProgress(object):
         self._cfg_set: bool = False
 
     def __enter__(self) -> "EOProgress":
+        """Function that ensure the setup of the EOProgress upon entering the with clause"""
+
         if not self._cfg_set:
             raise EOProgressConfigurationError("Do set the configuration before using the EOProgress")
         self._progress: int = 0
@@ -27,6 +71,8 @@ class EOProgress(object):
         return self
 
     def __exit__(self, *_: Any) -> None:
+        """Function that ensures the reset of the EOProgress exiting the with clause"""
+
         self._end_time = datetime.now()
         elapsed_time = self._end_time - self._start_time
         if self._progress != self._max_progress:
@@ -51,6 +97,22 @@ class EOProgress(object):
         bar_width: int = 100,
         report_path: str = "./eopf/logging/progress.log",
     ) -> "EOProgress":
+        """Function to set the configuratio attributes of the EOProgress
+
+        Parameters
+        ----------
+        max_progress: int
+            the maximum dimension of the progress bar in characters
+        bar_width: int
+            the dimension of the progress bar in characters
+        report_path: str
+            path to a file where the time reports for each step will be written
+
+        Returns
+        ----------
+        EOProgress: returns the configured EOProgress
+        """
+
         self._max_progress = max_progress
         self._bar_width = bar_width
         self._report_path = report_path
@@ -58,6 +120,16 @@ class EOProgress(object):
         return self
 
     def step(self, msg: str = None, step_progress: int = 1) -> None:
+        """Function to mark the completion of one step
+
+        Parameters
+        ----------
+        msg: str
+            a message to be written in the report upon the completion of current step
+        step_progress: int
+            the amount of progress completed with this step
+        """
+
         if self._progress < self._max_progress and (self._progress + step_progress) <= self._max_progress:
             step_end_time = datetime.now()
             elapsed_time_per_step = step_end_time - self._step_start_time
@@ -75,6 +147,7 @@ class EOProgress(object):
             raise KeyError("You have surpassed the total number of steps")
 
     def _draw_progress_bar(self) -> None:
+        """Function to draw the progress bar"""
 
         if self._progress == 0:
             finished_bars = 0

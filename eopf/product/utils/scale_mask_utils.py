@@ -151,7 +151,7 @@ class EOVarScaleMaskConfig:
         self._eovar.attrs[self.OFFSET_ATTR] = value
 
     @staticmethod
-    def restricted_attributes():
+    def restricted_attributes() -> tuple[str, ...]:
         return (
             EOVarScaleMaskConfig.FILL_ATTR,
             EOVarScaleMaskConfig.MIN_ATTR,

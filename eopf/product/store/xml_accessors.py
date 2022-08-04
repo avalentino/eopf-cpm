@@ -78,7 +78,10 @@ class XMLAnglesAccessor(EOProductStore):
         else:
             return EOVariable(data=self.create_eo_variable(xpath_result))
 
-    def create_eo_variable(self, xpath_result: List[lxml.etree._Element]) -> xr.DataArray:
+    def create_eo_variable(
+        self,
+        xpath_result: List[lxml.etree._Element],
+    ) -> Union[xr.DataArray, np.ma.core.MaskedArray[Any, Any]]:
         """
         This method is used to recover and create datasets with angles values stored under
         <<VALUES>> tag.
@@ -106,11 +109,18 @@ class XMLAnglesAccessor(EOProductStore):
                 if data.shape > max_shape:
                     max_shape = data.shape
                 array_order.append((band, detector, data))
+            data_shape = (max_band_id + 1, max_detector_id + 1, *max_shape)
+            # Create empty arrays for data and masks
+            zs = np.zeros(shape=data_shape)
+            mask_array = np.ones(shape=data_shape)
             # Map data to 4d array
-            zs = np.zeros(shape=(max_band_id + 1, max_detector_id + 1, *max_shape))
             for array_parser in array_order:
-                zs[array_parser[0]][array_parser[1]] = array_parser[2]
-            return xr.DataArray(zs, dims=["bands", "detectors", "y_tiepoints", "x_tiepoints"])
+                # Fill empty data array and mask array
+                row, column, data = array_parser[:3]
+                zs[row][column] = data
+                mask_array[row][column] = np.zeros(shape=data.shape)
+            data_array = xr.DataArray(zs, dims=["bands", "detectors", "y_tiepoints", "x_tiepoints"])
+            return np.ma.masked_array(data_array, mask=mask_array, fill_value=np.nan)
 
     def get_values(self, path: str) -> xr.DataArray:
         """

@@ -218,7 +218,6 @@ class EOZarrStore(EOProductStore):
                 self.write_attrs(key, value.attrs)
         else:
             raise TypeError("Only EOGroup and EOVariable can be set")
-        # self.write_attrs(key, value.attrs)
 
     def __delitem__(self, key: str) -> None:
         if self._root is None:

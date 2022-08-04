@@ -100,9 +100,14 @@ class EOVarScaleMaskConfig:
         self._eovar.attrs[self.FILL_ATTR] = value
 
     def fill_config_generation(self) -> None:
-        """If missing set the attrs necessary for filling then writing data."""
-        if self.fill_value is not None:
-            return
+        """If missing set the attrs necessary for filling then writing data.
+        Note that we consider a fill_value without valid_min/valid_max as having implicit
+        valid_min/valid_max that make it invalid, while it should be valid according to netcdf standard.
+        You can use the coresponding type limits as vali_min/max to bypass this and having an filled array without
+        validity limits.
+        """
+        # if self.fill_value is not None:
+        #    return
         # Default is to use type min-max as valid min and max.
         # except for the default fillvalue :
         # the smallest : signed integer
@@ -111,21 +116,25 @@ class EOVarScaleMaskConfig:
         type = self._eovar.dtype
         # isinstance(self._eovar.dtype, np.number) fail on some dtype (ex : float64)
         if np.issubdtype(type, np.character):  # abstract type parent of both str_ and unicode
-            self.fill_value = "\x00"
+            if self.fill_value is None:
+                self.fill_value = "\x00"
 
         if np.issubdtype(type, np.signedinteger):  # abstract type parent of signed integer of any size
-            self.fill_value = np.iinfo(type).min
+            if self.fill_value is None:
+                self.fill_value = np.iinfo(type).min
             if self.valid_min is None:
                 self.valid_min = self.fill_value + 1
 
         if np.issubdtype(type, np.unsignedinteger):  # abstract type parent of unsigned integer of any size
-            self.fill_value = np.iinfo(type).max
+            if self.fill_value is None:
+                self.fill_value = np.iinfo(type).max
             if self.valid_max is None:
                 self.valid_max = self.fill_value - 1
 
         if np.issubdtype(type, np.inexact):  # abstract type parent of unsigned integer of all floats and complex
             type_info = np.finfo(type)  # type: ignore[arg-type]
-            self.fill_value = type_info.max
+            if self.fill_value is None:
+                self.fill_value = type_info.max
             if self.valid_max is None:
                 # get the closest float strictly inferior to fill_value
                 # this method has mediocre results on integer.
@@ -140,6 +149,17 @@ class EOVarScaleMaskConfig:
     @offset.setter
     def offset(self, value: Any) -> None:
         self._eovar.attrs[self.OFFSET_ATTR] = value
+
+    @staticmethod
+    def restricted_attributes():
+        return (
+            EOVarScaleMaskConfig.FILL_ATTR,
+            EOVarScaleMaskConfig.MIN_ATTR,
+            EOVarScaleMaskConfig.MAX_ATTR,
+            EOVarScaleMaskConfig.OFFSET_ATTR,
+            EOVarScaleMaskConfig.RANGE_ATTR,
+            EOVarScaleMaskConfig.SCALE_ATTR,
+        )
 
     @property
     def scale(self) -> Any:

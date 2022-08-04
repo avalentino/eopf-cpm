@@ -231,8 +231,6 @@ class EONetCDFStoreNCpy(EOProductStore):
     def __setitem__(self, key: str, value: "EOObject") -> None:
         from eopf.product.core import EOGroup, EOVariable
 
-        print(value)
-        print(value.attrs)
         if self._root is None:
             raise StoreNotOpenError("Store must be open before access to it")
         if isinstance(value, EOGroup):

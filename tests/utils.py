@@ -137,13 +137,25 @@ def assert_eovariable_equal(variable1: EOVariable, variable2: EOVariable):
     else:
         target_data = variable2.data
 
-    if variable1.is_masked and variable2.is_masked:
-        assert np.ma.allclose(source_data, target_data)
-    else:
-        if np.issubdtype(source_data.dtype, np.inexact):
-            assert np.allclose(source_data, target_data, equal_nan=True)
+    # some variable are scalled int (self.scale * int) and can have large atol.
+    atol = max(EOVarScaleMaskConfig(variable1).scale or 1.0e-8, EOVarScaleMaskConfig(variable2).scale or 1.0e-8)
+    try:
+        if variable1.is_masked and variable2.is_masked:
+            assert np.ma.allclose(source_data, target_data, atol=atol)
         else:
-            assert np.array_equal(source_data, target_data, equal_nan=source_data.dtype != np.dtype("S1"))
+            if np.issubdtype(source_data.dtype, np.inexact):
+                assert np.allclose(source_data, target_data, equal_nan=True, atol=atol)
+            else:
+                assert np.array_equal(source_data, target_data, equal_nan=source_data.dtype != np.dtype("S1"))
+    except AssertionError:
+        print("ATTR:", variable1.attrs, variable2.attrs)
+        source_data = source_data.compute() if hasattr(source_data, "compute") else source_data
+        target_data = target_data.compute() if hasattr(target_data, "compute") else target_data
+        print("DATA:", source_data, "==", target_data)
+        print("ATOL:", atol)
+        ind = np.where(np.equal(np.isclose(variable1, variable2, atol=atol), False))
+        print("DIFF:", source_data[ind], "==", target_data[ind])
+        raise
 
 
 def assert_is_subeocontainer(container1, container2):

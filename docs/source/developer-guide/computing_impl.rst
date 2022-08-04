@@ -36,5 +36,5 @@ Examples of processors are available in those projects:
 * `S3 OLCI L2 Processor`_
 * `S2 Processor`_
 
-.. _S3 OLCI L2 Processor: https://gitlab.csc-eopf.csgroup.space/cpm/s3-olci-l2
-.. _S2 Processor: https://gitlab.csc-eopf.csgroup.space/eopf-s2-proc/eopf-s2-proc
+.. _S3 OLCI L2 Processor: https://gitlab.eopf.copernicus.eu/cpm/s3-olci-l2
+.. _S2 Processor: https://gitlab.eopf.copernicus.eu/eopf-s2-proc/eopf-s2-proc

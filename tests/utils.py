@@ -11,6 +11,7 @@ from hypothesis import strategies as st
 
 from eopf.product import EOVariable
 from eopf.product.core.eo_container import EOContainer
+from eopf.product.utils import EOVarScaleMaskConfig
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.core.eo_object import EOObject
@@ -108,7 +109,24 @@ def assert_issubdict(set_dict: dict, subset_dict: dict) -> bool:
     assert (set_dict | subset_dict) == set_dict
 
 
-def assert_eovariable_equal(variable1, variable2):
+def assert_eoobject_equal(obj1: "EOObject", obj2: "EOObject"):
+    """Check both objects have the same attributes, and if existing the same data.
+    Does not check childs of containers.
+    """
+    attrs1 = obj1.attrs.copy()
+    attrs2 = obj2.attrs.copy()
+    for restrict_attr in EOVarScaleMaskConfig.restricted_attributes():
+        attrs1.pop(restrict_attr, None)
+        attrs2.pop(restrict_attr, None)
+    np.testing.assert_equal(attrs1, attrs2)
+
+    if isinstance(obj1, EOVariable):
+        assert isinstance(obj2, EOVariable)
+        assert_eovariable_equal(obj1, obj2)
+
+
+def assert_eovariable_equal(variable1: EOVariable, variable2: EOVariable):
+    """Check both variables have the same data."""
     if variable1.is_masked:
         source_data = np.ma.getdata(variable1.data)
     else:
@@ -120,13 +138,12 @@ def assert_eovariable_equal(variable1, variable2):
         target_data = variable2.data
 
     if variable1.is_masked and variable2.is_masked:
-
         assert np.ma.allclose(source_data, target_data)
-
-    elif source_data.dtype == np.dtype("S1") or target_data.dtype == np.dtype("S1"):
-        assert np.allclose(source_data, target_data)
     else:
-        assert np.allclose(source_data, target_data, equal_nan=True)
+        if np.issubdtype(source_data.dtype, np.inexact):
+            assert np.allclose(source_data, target_data, equal_nan=True)
+        else:
+            assert np.array_equal(source_data, target_data, equal_nan=source_data.dtype != np.dtype("S1"))
 
 
 def assert_is_subeocontainer(container1, container2):

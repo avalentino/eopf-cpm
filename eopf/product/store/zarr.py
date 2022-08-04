@@ -187,6 +187,9 @@ class EOZarrStore(EOProductStore):
         raw_variable = EOVariable(data=var_data, attrs=obj.attrs)
         return scale_and_mask(raw_variable)
 
+    def _delayed_write_attrs(self, key: str, attrs: MutableMapping[str, Any] = {}) -> Delayed:
+        return dask.delayed(self.write_attrs)(key, attrs)
+
     def __setitem__(self, key: str, value: "EOObject") -> None:
         from eopf.product.core import EOGroup, EOVariable
 
@@ -205,9 +208,8 @@ class EOZarrStore(EOProductStore):
                 # We must use to_zarr for writing on a distributed cluster,
                 # but to_zarr fail to write array with a 0 dim (divide by zero Exception)
                 delayed_val = dask_array.to_zarr(self.url, component=key, **self._dask_kwargs)
-                delayed_attrs = self.write_attrs(key, value.attrs)
+                delayed_attrs = self._delayed_write_attrs(key, value.attrs)
 
-                # breakpoint()
                 if delayed_val is not None:
                     self._delayed_list.append(delayed_val)
                     self._delayed_list.append(delayed_attrs)
@@ -216,7 +218,6 @@ class EOZarrStore(EOProductStore):
                 self.write_attrs(key, value.attrs)
         else:
             raise TypeError("Only EOGroup and EOVariable can be set")
-        # self.write_attrs(key, value.attrs)
 
     def __delitem__(self, key: str) -> None:
         if self._root is None:

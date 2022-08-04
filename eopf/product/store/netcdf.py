@@ -15,7 +15,13 @@ from eopf.formatting import formatable_method
 from eopf.formatting.factory import unformatable_method
 from eopf.product.store import EOProductStore
 from eopf.product.store.zarr import EOZarrStore
-from eopf.product.utils import conv, decode_attrs, reverse_conv
+from eopf.product.utils import (
+    EOVarScaleMaskConfig,
+    conv,
+    decode_attrs,
+    reverse_conv,
+    unscale_and_fill,
+)
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.core.eo_object import EOObject
@@ -206,7 +212,10 @@ class EONetCDFStoreNCpy(EOProductStore):
         attrs = decode_netcdf_attrs(obj.__dict__)
         if self.is_group(key):
             return EOGroup(attrs=attrs)
-        return EOVariable(data=obj[:], attrs=attrs, dims=obj.dimensions)
+        raw_eovar = EOVariable(data=obj[:], attrs=attrs, dims=obj.dimensions)
+        # manually apply msk and scalling
+        # is equivalent to netcdf default mask_and_scale behaviour.
+        return unscale_and_fill(raw_eovar)
 
     def __iter__(self) -> Iterator[str]:
         if self._root is None:
@@ -222,6 +231,8 @@ class EONetCDFStoreNCpy(EOProductStore):
     def __setitem__(self, key: str, value: "EOObject") -> None:
         from eopf.product.core import EOGroup, EOVariable
 
+        print(value)
+        print(value.attrs)
         if self._root is None:
             raise StoreNotOpenError("Store must be open before access to it")
         if isinstance(value, EOGroup):
@@ -236,15 +247,21 @@ class EONetCDFStoreNCpy(EOProductStore):
                     raise ValueError(
                         "Netdf4 format does not support mutiples dimensions with the same name and different size.",
                     )
+            # Manually apply scaling and filling for cross compatibility
+            # as while very close there are some subtle difference
+            # to default behaviours when writing.
+            value = unscale_and_fill(value)
             # Create and write EOVariable
-            variable = self._root.createVariable(
+            variable: Variable = self._root.createVariable(
                 key,
                 value.data.dtype,
                 dimensions=value.dims,
                 zlib=self.zlib,
                 complevel=self.complevel,
                 shuffle=self.shuffle,
+                fill_value=EOVarScaleMaskConfig(value).fill_value,
             )
+            variable.set_auto_maskandscale(False)
             self.write_attrs(key, value.attrs, value.data.dtype)
             variable[:] = value.data
         else:
@@ -318,6 +335,7 @@ class EONetCDFStoreNCpy(EOProductStore):
         self.shuffle = bool(kwargs.pop("shuffle", True))
 
         self._root = Dataset(self.url, mode, **kwargs)
+        self._root.set_auto_maskandscale(False)
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}, data_type: Any = int) -> None:
         """

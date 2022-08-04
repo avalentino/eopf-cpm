@@ -45,7 +45,7 @@ def unscale_and_fill(var: "EOVariable") -> "EOVariable":
         var_data -= mask_info.offset
     if mask_info.scale:
         # cant set dtype in divide kwarg as dask don't support unsafe cast.
-        var_data = da.divide(var, mask_info.scale).astype(np.intc)
+        var_data = da.divide(var_data, mask_info.scale).astype(np.intc)
 
     attrs = copy.deepcopy(var.attrs)
     is_masked = var.is_masked  # should we always act as if it was masked instead?

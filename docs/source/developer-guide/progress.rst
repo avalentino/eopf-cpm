@@ -1,9 +1,9 @@
 Progress
 ========
 
-We provide the developpers 3 ways of printing a progress bar, available in the :py:file:`eopf.tracing.progress` module. 
-The :py:funcName:`eopf.tracing.progress.distributed_progress` and :py:funcName:`eopf.tracing.progress.local_progress` are 
-function wrappers for dask provided progress functionalities; for dask distributed and local processing respectively . 
+We provide the developpers 3 ways of printing a progress bar, available in the :py:file:`eopf.tracing.progress` module.
+The :py:funcName:`eopf.tracing.progress.distributed_progress` and :py:funcName:`eopf.tracing.progress.local_progress` are
+function wrappers for dask provided progress functionalities; for dask distributed and local processing respectively .
 However, the :py:class:`~eopf.tracing.progress.EOProgress` is in house implementation of a progress bar, which is meant to
 provide one singe progress bar as oposed to the dask implementations which provide multiple progress bars at the same time.
 
@@ -47,7 +47,7 @@ The EOProgress is configurable, such that developper can adjuts it to its need:
 - each step completed progress is configurable, defaults to 1
 - the sum of all completed progresses is configurable, defaults to 100
 - the length in characters of the progress is configurable, defaults to 100
-- the location to be written of the time report is configurable, defaults to ./eopf/tracing/progress.log  
+- the location to be written of the time report is configurable, defaults to ./eopf/tracing/progress.log
 
     .. code-block:: python
 

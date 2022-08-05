@@ -28,13 +28,16 @@ def test_fourier_transform(legacy_product_path, numerical_func):
             # Verify that input variable shape and chunks differ
             assert variable.data.shape != variable.data.chunks
             assert len(variable.data[0].chunks[0]) > 1 and len(variable.data[1].chunks[0]) > 1
-            transform_fft = transform(variable)
+            transform_fft = transform(variable.data)
             # Verify that output is rechunked.
             assert len(transform_fft[0].chunks[0]) == 1
             assert len(variable.data[0].chunks[0]) != len(transform_fft[0].chunks[0])
             # Verify data types of variable and FFT transform
             assert variable.data.dtype != transform_fft.dtype
             assert transform_fft.dtype == numpy.complex128
+            with pytest.raises(TypeError):
+                conv_data = numpy.asarray(variable.data)
+                transform(conv_data)
 
 
 @pytest.mark.parametrize(

@@ -177,7 +177,6 @@ class ToUNIXTimeSLSTRL1(EOAbstractFormatter):
         from eopf.product.core import EOVariable
 
         try:
-            print("IN", input)
             # compute the start and end time
             start = to_datetime(datetime.fromtimestamp(0, tz=UTC))
             end = to_datetime(input[:], utc=True)

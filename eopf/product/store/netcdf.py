@@ -8,11 +8,12 @@ from typing import TYPE_CHECKING, Any, Iterator, Optional, Union
 
 import fsspec
 import kerchunk.hdf
+import numpy as np
 from netCDF4 import Dataset, Group, Variable
 
 from eopf.exceptions import StoreNotOpenError
 from eopf.formatting import formatable_method
-from eopf.formatting.factory import unformatable_method
+from eopf.formatting.factory import reverse_formatable_method, unformatable_method
 from eopf.product.store import EOProductStore
 from eopf.product.store.zarr import EOZarrStore
 from eopf.product.utils import (
@@ -71,7 +72,7 @@ class EONetCDFStore(EOProductStore):
         return item
 
     # docstr-coverage: inherited
-    @unformatable_method()
+    @reverse_formatable_method()
     def __setitem__(self, key: str, value: "EOObject") -> None:
         self.sub_store[key] = value
 
@@ -227,7 +228,7 @@ class EONetCDFStoreNCpy(EOProductStore):
             raise StoreNotOpenError("Store must be open before access to it")
         return len(self._root.groups) + len(self._root.variables)
 
-    @unformatable_method()
+    @reverse_formatable_method()
     def __setitem__(self, key: str, value: "EOObject") -> None:
         from eopf.product.core import EOGroup, EOVariable
 
@@ -249,19 +250,26 @@ class EONetCDFStoreNCpy(EOProductStore):
             # as while very close there are some subtle difference
             # to default behaviours when writing.
             value = unscale_and_fill(value)
+            is_string = np.issubdtype(value.dtype, np.character)
+            data = value.data
+            dtype = value.dtype
+            if is_string:
+                data = np.asarray(data, dtype="S")
+                dtype = f"S{dtype.itemsize}"
             # Create and write EOVariable
             variable: Variable = self._root.createVariable(
                 key,
-                value.data.dtype,
+                dtype,
                 dimensions=value.dims,
                 zlib=self.zlib,
                 complevel=self.complevel,
                 shuffle=self.shuffle,
                 fill_value=EOVarScaleMaskConfig(value).fill_value,
             )
+
             variable.set_auto_maskandscale(False)
             self.write_attrs(key, value.attrs, value.data.dtype)
-            variable[:] = value.data
+            variable[:] = data
         else:
             raise TypeError("Only EOGroup and EOVariable can be set")
 

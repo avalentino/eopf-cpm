@@ -340,10 +340,7 @@ class EOProduct(EOContainer):
         reference: str = "",
         variables: list[str] = None,
     ) -> "EOProduct":
-        output = self._init_similar()
-        for n, g in self.items():
-            output[n] = cast(EOGroup, g)._subset(region, reference, variables)
-        return output
+        return cast(EOProduct, super()._subset(region, reference, variables))
 
     def __set_store(self, storage: Optional[Union[str, EOProductStore]] = None) -> None:
         from ..store.zarr import EOZarrStore

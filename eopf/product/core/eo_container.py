@@ -651,14 +651,22 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
                 return v
         return v
 
-    @abstractmethod
     def _subset(
         self,
         region: tuple[int, int, int, int],
         reference: str = "",
-        variables: Optional[list[str]] = None,
+        variables: list[str] = None,
     ) -> "EOContainer":
-        ...
+        output = self._init_similar()
+        for n, v in self.variables:
+            path = v.path
+            short_name = v.attrs["short_name"] if "short_name" in v.attrs else None
+            if variables is not None and path not in variables and (short_name is None or short_name not in variables):
+                continue
+            output[n] = v.subset(region, reference=reference, variables=variables)
+        for n, g in self.groups:
+            output[n] = g._subset(region, reference, variables)
+        return output
 
     @abstractmethod
     def _init_similar(self) -> "EOContainer":

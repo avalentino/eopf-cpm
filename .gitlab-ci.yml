@@ -233,6 +233,15 @@ deploy-package:
 
 build-image:
   stage: deploy
+  image:
+    name: gcr.io/kaniko-project/executor:debug
+    entrypoint: [""]
+  variables:
+    # Kaniko container image build
+    AWS_S3_USE_ARN_REGION: "false"
+    AWS_ACCESS_KEY_ID: "none"
+    AWS_SECRET_ACCESS_KEY: "none"
+    AWS_ACCAWS_SESSION_TOKENESS_KEY_ID: "none"
 
   # Default branch leaves tag empty (= latest tag)
   # All other branches are tagged with the escaped branch name (commit ref slug)

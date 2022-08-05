@@ -66,6 +66,16 @@ def _mask(var_data: da.Array, mask_info: "EOVarScaleMaskConfig") -> da.Array:
         mask = da.logical_or(mask, var_data <= mask_info.valid_min)
     if mask_info.valid_max is not None:
         mask = da.logical_or(mask, var_data >= mask_info.valid_max)
+    # Special cases for fill_value that are incompatible with the valid_min/max exclusion.
+    try:
+        is_nan_fill_value = np.isnan(mask_info.fill_value)
+    except TypeError:
+        is_nan_fill_value = False  # isnan not suported on this dtype -> dtype don't conta.
+    if is_nan_fill_value:
+        mask = da.logical_or(mask, da.isnan(var_data))  # The == would return false with NaN
+    if np.issubdtype(type, np.character):
+        mask = da.logical_or(mask, var_data == mask_info.fill_value)
+
     if mask is not False:
         var_data = da.ma.masked_array(var_data, mask, fill_value=mask_info.fill_value)
     else:

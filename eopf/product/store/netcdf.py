@@ -250,12 +250,11 @@ class EONetCDFStoreNCpy(EOProductStore):
             # as while very close there are some subtle difference
             # to default behaviours when writing.
             value = unscale_and_fill(value)
-            is_string = np.issubdtype(value.dtype, np.character)
             data = value.data
             dtype = value.dtype
-            if is_string:
+            if np.issubdtype(value.dtype, np.character):
                 data = np.asarray(data, dtype="S")
-                dtype = f"S{dtype.itemsize}"
+                dtype = f"S{dtype.itemsize}"  # type: ignore[union-attr]
             # Create and write EOVariable
             variable: Variable = self._root.createVariable(
                 key,

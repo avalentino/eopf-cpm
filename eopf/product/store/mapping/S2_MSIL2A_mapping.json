@@ -2497,7 +2497,6 @@
         "percentage of pixels classified as vegetation in the tile": "Quality_Indicators_Info/VEGETATION_PERCENTAGE",
         "percentage of pixels classified as no-vegetation in the tile": "Quality_Indicators_Info/NOT_VEGETATED_PERCENTAGE",
         "percentage of pixels classified as water in the tile": "Quality_Indicators_Info/WATER_PERCENTAGE",
-        "percentage of pixels classified as water in the tile": "Quality_Indicators_Info/WATER_PERCENTAGE",
         "percentage of pixels unclassified in the tile": "Quality_Indicators_Info/UNCLASSIFIED_PERCENTAGE",
         "percentage of pixels classified as cloud with medium probability in the tile": "Quality_Indicators_Info/MEDIUM_PROBA_CLOUDS_PERCENTAGE",
         "percentage of pixels classified as cloud with high probablility in the tile": "Quality_Indicators_Info/HIGH_PROBA_CLOUDS_PERCENTAGE",

@@ -1562,7 +1562,7 @@
             "parameters": {
                 "dimensions": [
                     "band",
-                    "detector",
+                    "detector_tbd1",
                     "y_a",
                     "x_a"
                 ],
@@ -1584,7 +1584,7 @@
             "parameters": {
                 "dimensions": [
                     "band",
-                    "detector",
+                    "detector_tbd2",
                     "y_a",
                     "x_a"
                 ],

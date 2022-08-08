@@ -42,7 +42,8 @@ class EOVariableOperatorsMixin(Generic[EOV_TYPE]):
         return np.asarray(self._data, dtype=dtype)
 
     def __array_ufunc__(self, ufunc: Any, method: str, *inputs: Any, **kwargs: Any) -> EOV_TYPE:
-        return self._init_similar(self._data.__array_ufunc__(ufunc, method, *[i._data for i in inputs], **kwargs))
+        data_list = [var._data if isinstance(var, EOVariableOperatorsMixin) else var for var in inputs]
+        return self._init_similar(self._data.__array_ufunc__(ufunc, method, *data_list, **kwargs))
 
     def __array_wrap__(self, obj: Any, context: Any = None) -> EOV_TYPE:
         return self._init_similar(self._data.__array_wrap__(obj, context=context))

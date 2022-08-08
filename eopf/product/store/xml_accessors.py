@@ -74,7 +74,7 @@ class XMLAnglesAccessor(EOProductStore):
         if len(xpath_result) == 0:
             raise KeyError(f"invalid xml xpath : {key}")
         if formatter_name is not None and formatter is not None:
-            return EOVariable(data=formatter(xpath_result))
+            return EOVariable(data=formatter.format(xpath_result))
         else:
             return EOVariable(data=self.create_eo_variable(xpath_result))
 
@@ -530,7 +530,7 @@ class XMLManifestAccessor(EOProductStore):
         if formatter_name is not None and formatter is not None:
             # Handle special formatters parameters (text, netcdf)
             if formatter_name == text_formatter_name:
-                return formatter(xpath)
+                return formatter.format(xpath)
             elif formatter_name == optional_formatter_name:
                 data = self._get_xml_data(xpath)
                 if data is None:
@@ -539,15 +539,15 @@ class XMLManifestAccessor(EOProductStore):
                     nested_data = self._get_xml_data(wxpth)
                     if nested_data is not None:
                         # Return nested wrapper if it contains data
-                        return wf(nested_data)  # type: ignore
+                        return wf.format(nested_data)  # type: ignore
                     # Else, if there is no nested wrapper and data is empty, return is_optional()
-                    return formatter(xpath)
+                    return formatter.format(xpath)
                 # Return data if found
                 return data
             elif formatter_name == image_size_formatter_name:
-                return formatter(self._get_nc_data(xpath))
+                return formatter.format(self._get_nc_data(xpath))
             # if formatter is defined, return it
-            return formatter(self._get_xml_data(xpath))
+            return formatter.format(self._get_xml_data(xpath))
         # If formatter is not defined, just read xpath and return data
         return self._get_xml_data(xpath)
 

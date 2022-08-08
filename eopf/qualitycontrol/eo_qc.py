@@ -119,9 +119,8 @@ class EOQCValidRange(EOQC):
     # docstr-coverage: inherited
     def check(self, eoproduct: EOProduct) -> bool:
         eovariable: EOVariable = eoproduct[self.eovariable_short_name]  # type: ignore[assignment]
-        variable = eovariable.compute()
-        if self.valid_min <= variable.data.min():
-            self._status = variable.data.max() <= self.valid_max
+        if self.valid_min <= eovariable.data.min():
+            self._status = eovariable.data.max() <= self.valid_max
         return self.status
 
 

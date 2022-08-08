@@ -211,6 +211,36 @@ def test_binary_ops_scalar_mixin(dask_client_all, a, b, ops_name):
     assert isinstance(ops_eo, EOVariable)
     ops_xr = getattr(a._data, ops_name)(b).compute()
     assert np.array_equal(ops_eo, ops_xr, equal_nan=True)
+    ops_eo = getattr(a, ops_name)(1.2).compute()
+    assert isinstance(ops_eo, EOVariable)
+    ops_xr = getattr(a._data, ops_name)(1.2).compute()
+    assert np.array_equal(ops_eo, ops_xr, equal_nan=True)
+
+
+@given(
+    a=eovariable_strategie(
+        data=xps.arrays(
+            dtype="float64",
+            shape=(3, 3, 3),
+            elements=st.integers(min_value=-100, max_value=100) | st.floats(min_value=-100, max_value=100),
+        ),
+        with_input=False,
+    ),
+)
+@pytest.mark.parametrize(
+    "b",
+    [
+        1,
+        2.3,
+    ],
+)
+def test_binary_heterogen_ufunc(dask_client_all, a, b):
+    import dask.array as da
+
+    float_result = da.divide(a, b).compute()
+    int_result = da.divide(a, b).astype(np.intc).compute()
+    for int_result, float_result in zip(np.ndarray.flatten(int_result.data), np.ndarray.flatten(float_result.data)):
+        assert int_result == int(float_result)
 
 
 @pytest.mark.unit

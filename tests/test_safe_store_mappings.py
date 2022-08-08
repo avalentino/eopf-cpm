@@ -2,19 +2,17 @@ import json
 import os
 from pathlib import Path
 
-import numpy as np
 import pytest
 from pytest_lazyfixture import lazy_fixture
 
 from eopf.product.conveniences import open_store
-from eopf.product.core import EOProduct, EOVariable
+from eopf.product.core import EOProduct
 from eopf.product.core.eo_object import EOObject
 from eopf.product.store import EOCogStore, EONetCDFStore, EOProductStore, EOZarrStore
 from eopf.product.store.conveniences import convert
 from eopf.product.store.mapping_factory import EOMappingFactory
 from eopf.product.store.safe import EOSafeStore
-from eopf.product.utils import conv
-from tests.utils import assert_eovariable_equal
+from tests.utils import assert_eoobject_equal
 
 
 ##########################################################################################
@@ -192,7 +190,7 @@ def test_convert_test_mapping(
         # not working 04.07 -> SEE ISSUE #71
         # (lazy_fixture("S1_IW_OCN_ZIP"), lazy_fixture("S1_IW_OCN_MAPPING"), ".SAFE", EOSafeStore, 0),
         # S1 zarr tests failing , see https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/jobs/14598
-        # (lazy_fixture("S1_IW_OCN_ZIP"), lazy_fixture("S1_IW_OCN_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S1_IW_OCN_ZIP"), lazy_fixture("S1_IW_OCN_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S1_IW_OCN_ZIP"), lazy_fixture("S1_IW_OCN_MAPPING"), ".cog", EOCogStore, 0),
         (lazy_fixture("S1_IW_OCN_ZIP"), lazy_fixture("S1_IW_OCN_MAPPING"), ".nc", EONetCDFStore, 0),
 
@@ -202,7 +200,7 @@ def test_convert_test_mapping(
         (lazy_fixture("S1_SM_OCN_ZIP"), lazy_fixture("S1_SM_OCN_MAPPING"), ".nc", EONetCDFStore, 0),
 
         # (lazy_fixture("S1_WV_OCN_ZIP"), lazy_fixture("S1_WV_OCN_MAPPING"), ".SAFE", EOSafeStore, 0),
-        # (lazy_fixture("S1_WV_OCN_ZIP"), lazy_fixture("S1_WV_OCN_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S1_WV_OCN_ZIP"), lazy_fixture("S1_WV_OCN_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S1_WV_OCN_ZIP"), lazy_fixture("S1_WV_OCN_MAPPING"), ".cog", EOCogStore, 0),
         (lazy_fixture("S1_WV_OCN_ZIP"), lazy_fixture("S1_WV_OCN_MAPPING"), ".nc", EONetCDFStore, 0),
 
@@ -342,12 +340,8 @@ def impl_test_convert_safe_mapping(
             if output_store != EOSafeStore or item["item_format"] not in read_only_format:
                 # 1.Not testing top level attributes
                 # 2.See Cog store issue #69 blocked by issue #29
-                if item["item_format"] != "xmlmetadata" and output_store != EOCogStore:
-                    np.testing.assert_equal(conv(source_object.attrs), conv(target_object.attrs))
-            if isinstance(source_object, EOVariable):
-                # TODO: we replaced netcdf_string_to_time
-                if "to_unix_time" not in item["source_path"]:
-                    assert_eovariable_equal(source_object, target_object)
+                if item["item_format"] != "xmlmetadata":
+                    assert_eoobject_equal(source_object, target_object)
     assert max_optional_miss >= optional_miss
 
 

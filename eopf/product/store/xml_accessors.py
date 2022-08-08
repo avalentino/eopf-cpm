@@ -604,6 +604,8 @@ class XMLManifestAccessor(EOProductStore):
 
     def __len__(self) -> int:
         """Has no functionality within this store"""
+        if self.status != StorageStatus.OPEN:
+            raise StoreNotOpenError()
         raise NotImplementedError()
 
     def __setitem__(self, key: str, value: "EOObject") -> None:

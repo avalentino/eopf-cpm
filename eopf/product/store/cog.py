@@ -22,7 +22,8 @@ from eopf.product.utils import decode_all_attrs, encode_all_attrs
 if TYPE_CHECKING:  # pragma: no cover
     from distributed import Lock
 
-    from eopf.product.core.eo_object import EOObject, EOVariable
+    from eopf.product.core import EOVariable
+    from eopf.product.core.eo_object import EOObject
 
 
 class EOCogStore(EOProductStore):

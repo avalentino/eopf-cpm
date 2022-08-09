@@ -59,6 +59,9 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     ):
         attrs = dict(attrs) if attrs is not None else {}
 
+        if isinstance(data, xarray.DataArray) or isinstance(data, EOVariable):
+            attrs = data.attrs | attrs  # prioritise attrs over data.attrs
+
         from .eo_object import _DIMENSIONS_NAME
 
         existing_dims = attrs.pop(_DIMENSIONS_NAME, [])
@@ -75,10 +78,10 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
                 input_dtype = data.dtype
                 data = xarray.DataArray(data=lazy_data, name=name, attrs=attrs, **kwargs).astype(input_dtype)
         elif isinstance(data, EOVariable):
-            data = xarray.DataArray(data=data._data, attrs=data.attrs | attrs, dims=data.dims)
+            data = xarray.DataArray(data=data._data, attrs=attrs, dims=data.dims)
         elif isinstance(data, xarray.DataArray):
             data = data.copy()
-            data.attrs.update(attrs)
+            data.attrs = attrs
 
         if data is None:
             data = xarray.DataArray(name=name, attrs=attrs, **kwargs)

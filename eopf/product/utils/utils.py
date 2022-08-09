@@ -1,7 +1,8 @@
 import datetime
 import platform
 import re
-from typing import Any, Callable, Optional, Sequence, Union
+from numbers import Number
+from typing import Any, Callable, Mapping, Optional, Sequence, Union
 
 import dask.array as da
 import dateutil.parser as date_parser
@@ -196,27 +197,91 @@ def reverse_conv(data_type: Any, obj: Any) -> Any:
     return obj
 
 
-def decode_attrs(attrs: Any) -> Any:
-    """Try to decode attributes as json if possible,
-    otherwise return the attrs as they are
+def decode_all_attrs(attrs_map: Mapping[str, Any]) -> dict[str, Any]:
+    """For each attribute try to decode it if it is a json,
+    otherwise return the attr as it is
+
+    Parameters
+    ----------
+    attrs: Mapping[str, Any]
+        mapping of attributes or a json dumps of an attribute
+
+    Returns
+    ----------
+    dict[str, Any]
+        the attributes
+    """
+    return {key: decode_attr(value) for key, value in attrs_map.items()}
+
+
+def decode_attr(attr: Any) -> Any:
+    """Try to decode an attribute as json if possible,
+    otherwise return the attr as it is
 
     Parameters
     ----------
     attrs: Any
-        an object containing attributes
+        an attribute or a json dump of an attribute
+
+    Returns
+    ----------
+    Any
+        the attribute
+    """
+    from json import JSONDecodeError, loads
+
+    try:
+        new_attrs = loads(attr)
+    except (JSONDecodeError, TypeError):
+        return attr
+    return new_attrs
+
+
+def encode_all_attrs(attrs_map: Mapping[str, Any], data_type: Any) -> dict[str, Any]:
+    """Encode all attribute in json as needed,
+    otherwise return the attr as it is
+
+    Parameters
+    ----------
+    attrs: Any
+        an attribute
 
     Returns
     ----------
     Any
         either the attributes as json or the attributes as received
     """
-    from json import JSONDecodeError, loads
+    conv_attr = dict()
+    from eopf.product.utils import EOVarScaleMaskConfig
 
-    try:
-        new_attrs = loads(attrs)
-    except (JSONDecodeError, TypeError):
-        return attrs
-    return new_attrs
+    for attr, attr_value in attrs_map.items():
+        if attr not in EOVarScaleMaskConfig.restricted_attributes():
+            attr_value = encode_attr(attr_value)
+        elif attr == EOVarScaleMaskConfig.FILL_ATTR and type(attr_value) is not data_type:
+            attr_value = reverse_conv(data_type, attr_value)
+        conv_attr[attr] = attr_value
+    return conv_attr
+
+
+def encode_attr(attr: Any) -> Any:
+    """Encode an attribute as json if needed,
+    otherwise return the attr as it is
+
+    Parameters
+    ----------
+    attrs: Any
+        an attribute
+
+    Returns
+    ----------
+    Any
+        either the attributes as json or the attributes as received
+    """
+    from json import dumps
+
+    if isinstance(attr, str) or isinstance(attr, Number):
+        return attr
+    return dumps(attr)
 
 
 def fs_match_path(pattern: str, filesystem: fsspec.FSMap) -> str:

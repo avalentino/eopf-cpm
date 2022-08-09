@@ -1,9 +1,7 @@
 import itertools as it
-import json
 import os
 import pathlib
-from collections.abc import Mapping, MutableMapping
-from numbers import Number
+from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Iterator, Optional, Union
 
 import fsspec
@@ -18,18 +16,13 @@ from eopf.product.store import EOProductStore
 from eopf.product.store.zarr import EOZarrStore
 from eopf.product.utils import (
     EOVarScaleMaskConfig,
-    conv,
-    decode_attrs,
-    reverse_conv,
+    decode_all_attrs,
+    encode_all_attrs,
     unscale_and_fill,
 )
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.core.eo_object import EOObject
-
-
-def decode_netcdf_attrs(ncattrs: Mapping[str, Any]) -> dict[str, Any]:
-    return {key: decode_attrs(value) for key, value in ncattrs.items()}
 
 
 class EONetCDFStore(EOProductStore):
@@ -68,7 +61,7 @@ class EONetCDFStore(EOProductStore):
     @formatable_method()
     def __getitem__(self, key: str) -> "EOObject":
         item = self.sub_store[key]
-        item.attrs.update(decode_netcdf_attrs(item.attrs))
+        item.attrs.update(decode_all_attrs(item.attrs))
         return item
 
     # docstr-coverage: inherited
@@ -210,7 +203,7 @@ class EONetCDFStoreNCpy(EOProductStore):
             obj = self._select_node(key)
         except IndexError as e:  # if key is invalid, netcdf4 raise IndexError ...
             raise KeyError(e)
-        attrs = decode_netcdf_attrs(obj.__dict__)
+        attrs = decode_all_attrs(obj.__dict__)
         if self.is_group(key):
             return EOGroup(attrs=attrs)
         raw_eovar = EOVariable(data=obj[:], attrs=attrs, dims=obj.dimensions)
@@ -355,15 +348,7 @@ class EONetCDFStoreNCpy(EOProductStore):
             raise StoreNotOpenError("Store must be open before access to it")
         current_node = self._select_node(group_path)
 
-        conv_attr: MutableMapping[str, Any] = {}
-        for attr, value in attrs.items():
-            attr_value = value
-            if attr not in self.RESTRICTED_ATTR_KEY:
-                if not isinstance(value, Number):
-                    attr_value = json.dumps(conv(attr_value))
-            elif type(attr_value) is not data_type:
-                attr_value = reverse_conv(data_type, attr_value)
-            conv_attr[attr] = attr_value
+        conv_attr = encode_all_attrs(attrs, data_type)
         current_node.setncatts(conv_attr)
 
     def _select_node(self, key: str) -> Union[Dataset, Group, Variable]:

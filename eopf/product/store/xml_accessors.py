@@ -81,7 +81,7 @@ class XMLAnglesAccessor(EOProductStore):
     def create_eo_variable(
         self,
         xpath_result: List[lxml.etree._Element],
-    ) -> Union[xr.DataArray, np.ma.core.MaskedArray[Any, Any]]:
+    ) -> xr.DataArray:
         """
         This method is used to recover and create datasets with angles values stored under
         <<VALUES>> tag.
@@ -91,36 +91,31 @@ class XMLAnglesAccessor(EOProductStore):
             return self.get_values(f"{self._root.getpath(xpath_result[0])}/VALUES")
         else:
             array_order = []
-            max_detector_id = -1
-            max_band_id = -1
+            detectors_set = set()
+            bands_set = set()
             max_shape: Any = (-1, -1)
             # Recover informations about each element in xpath's output (bandId, detectorId, data)
             for element in xpath_result:
                 # Get bandId and detectorID from parentID (i.e azimuth / zenith)
                 parent_node = element.getparent().getparent().attrib
                 band, detector = map(int, parent_node.values())
-                # Compute maximum bandId and detectorId
-                if detector > max_detector_id:
-                    max_detector_id = detector
-                if band > max_band_id:
-                    max_band_id = band
+                detectors_set.add(detector)
+                bands_set.add(band)
                 data = self.get_values(f"{self._root.getpath(element)}/VALUES")
                 # Compute maximum data shape
                 if data.shape > max_shape:
                     max_shape = data.shape
                 array_order.append((band, detector, data))
-            data_shape = (max_band_id + 1, max_detector_id + 1, *max_shape)
-            # Create empty arrays for data and masks
+            data_shape = (len(bands_set), len(detectors_set), *max_shape)
+            # Create empty arrays for data
             zs = np.zeros(shape=data_shape)
-            mask_array = np.ones(shape=data_shape)
             # Map data to 4d array
+            detectors = sorted(list(detectors_set))
             for array_parser in array_order:
-                # Fill empty data array and mask array
+                # Fill empty data array
                 row, column, data = array_parser[:3]
-                zs[row][column] = data
-                mask_array[row][column] = np.zeros(shape=data.shape)
-            data_array = xr.DataArray(zs, dims=["bands", "detectors", "y_tiepoints", "x_tiepoints"])
-            return np.ma.masked_array(data_array, mask=mask_array, fill_value=np.nan)
+                zs[row][detectors.index(column)] = data
+            return xr.DataArray(zs, dims=["bands", "detectors", "y_tiepoints", "x_tiepoints"])
 
     def get_values(self, path: str) -> xr.DataArray:
         """

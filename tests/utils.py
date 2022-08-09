@@ -146,16 +146,23 @@ def assert_eovariable_equal(variable1: EOVariable, variable2: EOVariable):
             if np.issubdtype(source_data.dtype, np.inexact):
                 assert np.allclose(source_data, target_data, equal_nan=True, atol=atol)
             else:
-                assert np.array_equal(source_data, target_data, equal_nan=source_data.dtype != np.dtype("S1"))
+                assert np.array_equal(source_data, target_data, equal_nan = True) #(source_data.dtype != np.dtype("S1")))
     except AssertionError:
-        print("ATTR:", variable1.attrs, variable2.attrs)
-        source_data = source_data.compute() if hasattr(source_data, "compute") else source_data
-        target_data = target_data.compute() if hasattr(target_data, "compute") else target_data
-        print("DATA:", source_data, "==", target_data)
-        print("ATOL:", atol)
-        ind = np.where(np.equal(np.isclose(variable1, variable2, atol=atol), False))
-        print("DIFF:", source_data[ind], "==", target_data[ind])
-        raise
+        ind = np.where(np.equal(np.isclose(variable1, variable2, equal_nan = True, atol=atol), False))
+        for i in  ind:
+            if  ( np.all(source_data[i] == np.nan) and np.all(target_data[i] == np.nan) )  :
+                # all ok
+                print("PASS", i)
+            else:
+                print("ATTR:", variable1.attrs, variable2.attrs)
+                source_data = source_data.compute() if hasattr(source_data, "compute") else source_data
+                target_data = target_data.compute() if hasattr(target_data, "compute") else target_data
+                print("SOURCE DATA:", source_data, " \n == \n TARGET DATA:", target_data)
+                print("ATOL:", atol)
+  
+                print("DIFF:", source_data[ind], "==", target_data[ind])
+                print("DIFF first:", source_data[i], "==", target_data[i])
+                raise
 
 
 def assert_is_subeocontainer(container1, container2):

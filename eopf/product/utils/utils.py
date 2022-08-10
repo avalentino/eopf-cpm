@@ -279,6 +279,7 @@ def encode_attr(attr: Any) -> Any:
     """
     from json import dumps
 
+    attr = conv(attr)
     if isinstance(attr, str) or isinstance(attr, Number):
         return attr
     return dumps(attr)

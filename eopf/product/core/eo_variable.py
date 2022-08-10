@@ -59,36 +59,33 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     ):
         attrs = dict(attrs) if attrs is not None else {}
 
-        if isinstance(data, xarray.DataArray) or isinstance(data, EOVariable):
-            attrs = data.attrs | attrs  # prioritise attrs over data.attrs
-
         from .eo_object import _DIMENSIONS_NAME
 
-        existing_dims = attrs.pop(_DIMENSIONS_NAME, [])
-        if not isinstance(data, (xarray.DataArray, EOVariable)) and data is not None:
+        existing_dims = attrs.pop(_DIMENSIONS_NAME, None)  # ignore data.attrs as if it exists we prefer data.dims
+        if isinstance(data, EOVariable):
+            data = data._data  # xarray.DataArray
+        if isinstance(data, xarray.DataArray):
+            attrs = data.attrs | attrs  # prioritise attrs over data.attrs
+        xda_data: xarray.DataArray
+        if data is None:
+            xda_data = xarray.DataArray(name=name, attrs=attrs, **kwargs)
+        elif isinstance(data, xarray.DataArray):
+            xda_data = data.copy()
+            xda_data.attrs = attrs
+        else:  # generic numpy/dask like array
             try:
                 lazy_data = da.asarray(data)
             except NotImplementedError:
                 # Some types of data don't support a method used by dask
                 # when it ask the data size in order to choose the optimal chunk size.
                 lazy_data = da.asarray(data, chunks=2000)
-            if not hasattr(data, "dtype"):
-                data = xarray.DataArray(data=lazy_data, name=name, attrs=attrs, **kwargs)
-            else:
-                input_dtype = data.dtype
-                data = xarray.DataArray(data=lazy_data, name=name, attrs=attrs, **kwargs).astype(input_dtype)
-        elif isinstance(data, EOVariable):
-            data = xarray.DataArray(data=data._data, attrs=attrs, dims=data.dims)
-        elif isinstance(data, xarray.DataArray):
-            data = data.copy()
-            data.attrs = attrs
-
-        if data is None:
-            data = xarray.DataArray(name=name, attrs=attrs, **kwargs)
+            xda_data = xarray.DataArray(data=lazy_data, name=name, attrs=attrs, **kwargs)
+            if hasattr(data, "dtype"):
+                xda_data = xda_data.astype(data.dtype)
 
         if not dims:
-            dims = existing_dims or data.dims
-        self._data: xarray.DataArray = data
+            dims = existing_dims or xda_data.dims  # type: ignore[assignment]
+        self._data: xarray.DataArray = xda_data
         EOObject.__init__(self, name, parent, dims=tuple(dims))
 
     def _init_similar(self, data: xarray.DataArray) -> "EOVariable":

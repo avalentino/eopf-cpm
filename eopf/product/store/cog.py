@@ -325,6 +325,7 @@ class EOCogStoreLOCAL(EOProductStore):
         EOVariable / EOGroup
         """
         from eopf.product.core import EOVariable
+        from eopf.product.core.eo_object import _DIMENSIONS_NAME
 
         if self.status == StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
@@ -344,7 +345,8 @@ class EOCogStoreLOCAL(EOProductStore):
             if key_path.with_suffix(suffix).is_file():
                 eov_name = key_path.stem
                 eov = self._read_eov(key_path.with_suffix(suffix), eov_name)
-                return EOVariable(eov_name, eov)
+                existing_dims = eov.attrs.pop(_DIMENSIONS_NAME, tuple())
+                return EOVariable(eov_name, eov, dims=existing_dims)
         # Read directory and return EOGroup
         if key_path.is_dir():
             return self._read_dir(key_path)

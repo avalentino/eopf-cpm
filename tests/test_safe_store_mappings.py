@@ -254,7 +254,7 @@ def test_convert_test_mapping(
         # S3_SY_2_SYN product type conversions
         (lazy_fixture("S3_SY_2_SYN_ZIP"), lazy_fixture("S3_SY_2_SYN_MAPPING"), ".SEN3", EOSafeStore, 0),
         (lazy_fixture("S3_SY_2_SYN_ZIP"), lazy_fixture("S3_SY_2_SYN_MAPPING"), ".zarr", EOZarrStore, 0),
-        # (lazy_fixture("S3_SY_2_SYN_ZIP"), lazy_fixture("S3_SY_2_SYN_MAPPING"), ".cog", EOCogStore, 0),
+        (lazy_fixture("S3_SY_2_SYN_ZIP"), lazy_fixture("S3_SY_2_SYN_MAPPING"), ".cog", EOCogStore, 0),
         (lazy_fixture("S3_SY_2_SYN_ZIP"), lazy_fixture("S3_SY_2_SYN_MAPPING"), ".nc", EONetCDFStore, 0),
         # S3_SR_1_SRA product type conversions -> MAPPING NOT AVAILABLE
         # (lazy_fixture("S3_SR_1_SRA_ZIP"), lazy_fixture("S3_SR_1_SRA_MAPPING"), ".SEN3", EOSafeStore, 0,),
@@ -300,6 +300,7 @@ def impl_test_convert_safe_mapping(
     OUTPUT_DIR: str,
     mapping_factory=None,
 ):
+
     read_only_format = ("xmlmetadata",)
     source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
     output_name = os.path.basename(input_path)
@@ -340,7 +341,7 @@ def impl_test_convert_safe_mapping(
             if output_store != EOSafeStore or item["item_format"] not in read_only_format:
                 # 1.Not testing top level attributes
                 # 2.See Cog store issue #69 blocked by issue #29
-                if item["item_format"] != "xmlmetadata":
+                if item["item_format"] != "xmlmetadata" : # and item["short_name"] != "vaa"  and item["short_name"] != "vza":
                     assert_eoobject_equal(source_object, target_object)
     assert max_optional_miss >= optional_miss
 

@@ -8,6 +8,7 @@ import fsspec
 import numpy as np
 import pytest
 from hypothesis import strategies as st
+import dask
 
 from eopf.product import EOVariable
 from eopf.product.core.eo_container import EOContainer
@@ -141,12 +142,16 @@ def assert_eovariable_equal(variable1: EOVariable, variable2: EOVariable):
     atol = max(EOVarScaleMaskConfig(variable1).scale or 1.0e-8, EOVarScaleMaskConfig(variable2).scale or 1.0e-8)
     try:
         if variable1.is_masked and variable2.is_masked:
-            assert np.ma.allclose(source_data, target_data, atol=atol)
+            compResult = np.ma.allclose(source_data, target_data, atol=atol)
         else:
             if np.issubdtype(source_data.dtype, np.inexact):
-                assert np.allclose(source_data, target_data, equal_nan=True, atol=atol)
+                compResult = np.allclose(source_data, target_data, equal_nan=True, atol=atol)
             else:
-                assert np.array_equal(source_data, target_data, equal_nan = True) #(source_data.dtype != np.dtype("S1")))
+                compResult = np.array_equal(source_data, target_data, equal_nan = (source_data.dtype != np.dtype("S1")))
+        if isinstance(compResult, dask.array.Array):
+            compResult = compResult.compute()
+        assert(compResult)
+
     except AssertionError:
         ind = np.where(np.equal(np.isclose(variable1, variable2, equal_nan = True, atol=atol), False))
         for i in  ind:

@@ -234,7 +234,7 @@ class EOVarScaleMaskConfig:
 
     @staticmethod
     def _to_number(string: Optional[str]) -> Union[int, float, None]:
-        if not string:
+        if string is None:
             return None
         try:
             return int(string)

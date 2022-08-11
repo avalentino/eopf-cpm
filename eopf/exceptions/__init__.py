@@ -11,7 +11,6 @@ from .errors import (
     FormattingDecoratorMissingUri,
     FormattingError,
     InvalidProductError,
-    LoggingConfigurationAlreadyExists,
     LoggingConfigurationDirDoesNotExist,
     LoggingConfigurationFileIsNotValid,
     LoggingConfigurationFileTypeNotSupported,

@@ -1,12 +1,11 @@
 from json import load
-from logging import CRITICAL, DEBUG, ERROR, INFO, NOTSET, WARNING, Logger, getLogger
+from logging import CRITICAL, DEBUG, ERROR, INFO, NOTSET, WARNING, Logger, getLogger, root
 from logging.config import dictConfig
 from pathlib import Path
 from typing import Optional, Union
 
 from eopf.conf import conf_loader
 from eopf.exceptions import (
-    LoggingConfigurationAlreadyExists,
     LoggingConfigurationDirDoesNotExist,
     LoggingConfigurationFileIsNotValid,
     LoggingConfigurationFileTypeNotSupported,
@@ -126,19 +125,24 @@ class EOLogFactory(object):
             When a given logging configuration file .conf/.yaml can applyed
         """
 
-        # retrive  the cfg file path based on the name
-        cfg_path = self.get_cfg_path(cfg_name)
+        # get all current defined loggers
+        current_loggers = [getLogger(name).name for name in root.manager.loggerDict]
 
-        # load json configuration file
-        try:
-            with open(cfg_path, "r") as f:
-                json_cfg = load(f)
-                dictConfig(json_cfg)
-        except Exception as e:
-            raise LoggingConfigurationFileIsNotValid(f"Invalid configuration file, reason: {e}")
+        # check wether the log was already created
+        if name not in current_loggers:
+            # retrive  the cfg file path based on the name
+            cfg_path = self.get_cfg_path(cfg_name)
+
+            # load json configuration file
+            try:
+                with open(cfg_path, "r") as f:
+                    json_cfg = load(f)
+                    dictConfig(json_cfg)
+            except Exception as e:
+                raise LoggingConfigurationFileIsNotValid(f"Invalid configuration file, reason: {e}")
 
         logger = getLogger(name)
-
+        
         # override the logging level from the cfg file
         if level and level != NOTSET:
             if level not in [DEBUG, INFO, WARNING, ERROR, CRITICAL]:
@@ -168,17 +172,17 @@ class EOLogFactory(object):
             When the logging file name does not have a .json extension
         """
 
-        if not isinstance(cfg_path, Path):
-            cfg_file_path = Path(cfg_path)
-        else:
-            cfg_file_path = cfg_path
-        if cfg_name in self._cfgs:
-            raise LoggingConfigurationAlreadyExists(f"A configuration file name {cfg_name} is already registered")
-        if not cfg_file_path.is_file():
-            raise FileNotFoundError(f"File {cfg_file_path} can not be found")
-        if cfg_file_path.suffix not in [".json"]:
-            raise LoggingConfigurationFileTypeNotSupported("Unsuported configuration file type")
-        self._cfgs[cfg_name] = cfg_file_path
+        # if the configuration does not exists register it
+        if cfg_name not in self._cfgs:
+            if not isinstance(cfg_path, Path):
+                cfg_file_path = Path(cfg_path)
+            else:
+                cfg_file_path = cfg_path
+            if not cfg_file_path.is_file():
+                raise FileNotFoundError(f"File {cfg_file_path} can not be found")
+            if cfg_file_path.suffix not in [".json"]:
+                raise LoggingConfigurationFileTypeNotSupported("Unsuported configuration file type")
+            self._cfgs[cfg_name] = cfg_file_path
 
     def register_cfg_dir(self) -> None:
         """Removes current logger configurations and registers new configurations from cfg_dir

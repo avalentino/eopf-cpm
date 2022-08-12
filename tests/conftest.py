@@ -334,6 +334,19 @@ def S2_MSIL2A_ZIP(request):
     return request.param
 
 
+# zarr products
+@glob_fixture("S2*_MSIL1C_*.zarr.zip", protocols=["zip"])
+def S2_MSIL1C_ZARR_ZIP(request):
+    """Path to a S2 MSIL1C LEVEL 2 product in zarr zip format"""
+    return request.param
+
+
+@glob_fixture("S2*_MSIL2A*[!.SAFE].zarr.zip", protocols=["zip"])
+def S2_MSIL2A_ZARR_ZIP(request):
+    """Path to a S2 MSIL2A LEVEL 2 product in zarr zip format"""
+    return request.param
+
+
 # ############# S3 ##############
 @glob_fixture("S3*_OL_1_E*R*[!.zarr][!.SAFE].zip", protocols=["zip"])
 def S3_OL_1_EFR_ZIP(request):

@@ -245,6 +245,10 @@ def test_convert_test_mapping(
         (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), ".cog", EOCogStore, 0, {}),
         (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), ".nc", EONetCDFStore, 0, {}),
 
+
+        # zarr to zip tests
+       (lazy_fixture("S2_MSIL1C_ZARR_ZIP"), lazy_fixture("S2_MSIL1C_MAPPING"), ".zarr", EOZarrStore, 156),
+ 
         # ####################### S3 product type conversions ########################
         # ---> S3/Level 0 - tests
         (lazy_fixture("S3_L0_ZIP"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0, {"delayed_writing": False}),
@@ -339,6 +343,18 @@ def impl_test_convert_safe_mapping(
     convert(source_store, target_store, target_kwargs=target_kwargs)
     source_product = EOProduct("", storage=source_store, mapping_factory=mapping_factory)
     target_product = EOProduct("", storage=target_store, mapping_factory=mapping_factory)
+
+    compare_values_in_stores(mapping_filename, source_product, target_product, max_optional_miss)
+
+
+
+def compare_values_in_stores(
+    mapping_filename: str,
+    source_product: EOProduct,
+    target_product: EOProduct,
+    max_optional_miss: int,
+):
+    read_only_format = ("xmlmetadata",)
 
     with open(mapping_filename) as f:
         mappin_data = json.load(f)
@@ -448,6 +464,45 @@ def test_compare_products(
                 if item["item_format"] != "xmlmetadata":
                     assert_eoobject_equal(source_object, target_object)
     assert max_optional_miss >= optional_miss
+
+
+
+@pytest.mark.need_files
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "input_path, mapping_filename, input_store, output_extension, output_store, max_optional_miss",
+    [
+        # fmt: off
+
+        (lazy_fixture("S2_MSIL1C_ZARR_ZIP"), lazy_fixture("S2_MSIL1C_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 0),
+        (lazy_fixture("S2_MSIL2A_ZARR_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 0),
+
+        # fmt: on
+    ],
+)
+def test_convert_any_mapping(
+    input_path: str,
+    mapping_filename: str,
+    output_extension: str,
+    input_store: type[EOProductStore],
+    output_store: type[EOProductStore],
+    max_optional_miss: int,
+    OUTPUT_DIR: str
+):
+    source_store = input_store(input_path)
+    output_name = os.path.basename(input_path)
+    # switch extension of output_name
+    output_name, _ = os.path.splitext(output_name)
+    output_name += output_extension
+    target_store = output_store(os.path.join(OUTPUT_DIR, output_name))
+    convert(source_store, target_store)
+    source_product = EOProduct("", storage=source_store, mapping_factory=mapping_factory)
+    target_product = EOProduct("", storage=target_store, mapping_factory=mapping_factory)
+
+    compare_values_in_stores(mapping_filename, source_product, target_product, max_optional_miss)
+
+
+
 
 
 @pytest.mark.unit

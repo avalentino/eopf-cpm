@@ -4,11 +4,11 @@ import logging
 import os
 from typing import TYPE_CHECKING, Any, Optional, Union
 
+import dask
 import fsspec
 import numpy as np
 import pytest
 from hypothesis import strategies as st
-import dask
 
 from eopf.product import EOVariable
 from eopf.product.core.eo_container import EOContainer
@@ -129,14 +129,14 @@ def assert_eoobject_equal(obj1: "EOObject", obj2: "EOObject"):
 def assert_eovariable_equal(variable1: EOVariable, variable2: EOVariable):
     """Check both variables have the same data."""
     if variable1.is_masked:
-        source_data = np.ma.getdata(variable1.data)
+        source_data = variable1.data.compute().data
     else:
-        source_data = variable1.data
+        source_data = variable1.data.compute()
 
     if variable2.is_masked:
-        target_data = np.ma.getdata(variable2.data)
+        target_data = variable2.data.compute().data
     else:
-        target_data = variable2.data
+        target_data = variable2.data.compute()
 
     # some variable are scalled int (self.scale * int) and can have large atol.
     atol = max(EOVarScaleMaskConfig(variable1).scale or 1.0e-8, EOVarScaleMaskConfig(variable2).scale or 1.0e-8)
@@ -147,16 +147,16 @@ def assert_eovariable_equal(variable1: EOVariable, variable2: EOVariable):
             if np.issubdtype(source_data.dtype, np.inexact):
                 compResult = np.allclose(source_data, target_data, equal_nan=True, atol=atol)
             else:
-                compResult = np.array_equal(source_data, target_data, equal_nan = (source_data.dtype != np.dtype("S1")))
+                compResult = np.array_equal(source_data, target_data, equal_nan=(source_data.dtype != np.dtype("S1")))
         if isinstance(compResult, dask.array.Array):
             compResult = compResult.compute()
-        assert(compResult)
+        assert compResult
 
     except AssertionError:
-        ind = np.where(np.equal(np.isclose(variable1, variable2, equal_nan = True, atol=atol), False))
-        for i in  ind:
-            if  ( np.all(source_data[i] == np.nan) and np.all(target_data[i] == np.nan) )  :
-                # all ok
+        ind = np.where(np.equal(np.isclose(variable1, variable2, equal_nan=True, atol=atol), False))
+        for i in ind:
+            if np.all(source_data[i] == np.nan) and np.all(target_data[i] == np.nan):
+                # all ok, this case should never happen
                 print("PASS", i)
             else:
                 print("ATTR:", variable1.attrs, variable2.attrs)
@@ -164,7 +164,7 @@ def assert_eovariable_equal(variable1: EOVariable, variable2: EOVariable):
                 target_data = target_data.compute() if hasattr(target_data, "compute") else target_data
                 print("SOURCE DATA:", source_data, " \n == \n TARGET DATA:", target_data)
                 print("ATOL:", atol)
-  
+
                 print("DIFF:", source_data[ind], "==", target_data[ind])
                 print("DIFF first:", source_data[i], "==", target_data[i])
                 raise

@@ -203,7 +203,7 @@
         {
             "short_name": "latitude_meteo",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:coordinates/latitude",
-            "target_path": "/coordinates/meteo/latitude_meteo",
+            "target_path": "/coordinates/meteo_grid/latitude_meteo",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -219,7 +219,7 @@
         {
             "short_name": "longitude_meteo",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:coordinates/longitude",
-            "target_path": "/coordinates/meteo/longitude_meteo",
+            "target_path": "/coordinates/meteo_grid/longitude_meteo",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2018,7 +2018,7 @@
             "parameters": {
                 "dimensions": [
                     "band",
-                    "detector_tbd1",
+                    "detector",
                     "y_a",
                     "x_a"
                 ],
@@ -2040,7 +2040,7 @@
             "parameters": {
                 "dimensions": [
                     "band",
-                    "detector_tbd2",
+                    "detector",
                     "y_a",
                     "x_a"
                 ],
@@ -2061,7 +2061,7 @@
             },
             "parameters": {
                 "dimensions": [
-                    "band_tbd1"
+                    "band"
                 ],
                 "attributes": {
                     "long_name": "mean viewing incidence azimuth angle",
@@ -2081,7 +2081,7 @@
             },
             "parameters": {
                 "dimensions": [
-                    "band_tbd2"
+                    "band"
                 ],
                 "attributes": {
                     "long_name": "mean viewing incidence zenith angle",
@@ -2093,7 +2093,7 @@
         {
             "short_name": "total_column_water_vapour",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:tcwv",
-            "target_path": "/conditions/meteo/tcwv",
+            "target_path": "/conditions/meteo_grid/tcwv",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2109,7 +2109,7 @@
         {
             "short_name": "mean_sea_level_pressure",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:msl",
-            "target_path": "/conditions/meteo/mslp",
+            "target_path": "/conditions/meteo_grid/mslp",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2125,7 +2125,7 @@
         {
             "short_name": "total_column_ozone",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:tco3",
-            "target_path": "/conditions/meteo/tco3",
+            "target_path": "/conditions/meteo_grid/tco3",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2141,7 +2141,7 @@
         {
             "short_name": "eastward_wind",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:u10",
-            "target_path": "/conditions/meteo/u10",
+            "target_path": "/conditions/meteo_grid/u10",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2157,7 +2157,7 @@
         {
             "short_name": "northward_wind",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:v10",
-            "target_path": "/conditions/meteo/v10",
+            "target_path": "/conditions/meteo_grid/v10",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2173,7 +2173,7 @@
         {
             "short_name": "relative_humidity",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:r",
-            "target_path": "/conditions/meteo/rh",
+            "target_path": "/conditions/meteo_grid/rh",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2189,7 +2189,7 @@
         {
             "short_name": "geopotential",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:z",
-            "target_path": "/conditions/meteo/geopotential",
+            "target_path": "/conditions/meteo_grid/geopotential",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2204,7 +2204,7 @@
         {
             "short_name": "aod469",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:aod469",
-            "target_path": "/conditions/meteo/aod469",
+            "target_path": "/conditions/meteo_grid/aod469",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2219,7 +2219,7 @@
         {
             "short_name": "aod550",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:aod550",
-            "target_path": "/conditions/meteo/aod550",
+            "target_path": "/conditions/meteo_grid/aod550",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2234,7 +2234,7 @@
         {
             "short_name": "aod670",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:aod670",
-            "target_path": "/conditions/meteo/aod670",
+            "target_path": "/conditions/meteo_grid/aod670",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2249,7 +2249,7 @@
         {
             "short_name": "aod865",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:aod865",
-            "target_path": "/conditions/meteo/aod865",
+            "target_path": "/conditions/meteo_grid/aod865",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2264,7 +2264,7 @@
         {
             "short_name": "aod1240",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:aod1240",
-            "target_path": "/conditions/meteo/aod1240",
+            "target_path": "/conditions/meteo_grid/aod1240",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2279,7 +2279,7 @@
         {
             "short_name": "black_carbon_aod550",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:bcaod550",
-            "target_path": "/conditions/meteo/bcaod550",
+            "target_path": "/conditions/meteo_grid/bcaod550",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2294,7 +2294,7 @@
         {
             "short_name": "dust_aod550",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:duaod550",
-            "target_path": "/conditions/meteo/duaod550",
+            "target_path": "/conditions/meteo_grid/duaod550",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2309,7 +2309,7 @@
         {
             "short_name": "organic_matter_aod550",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:omaod550",
-            "target_path": "/conditions/meteo/omaod550",
+            "target_path": "/conditions/meteo_grid/omaod550",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2324,7 +2324,7 @@
         {
             "short_name": "sea_salt_aod550",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:ssaod550",
-            "target_path": "/conditions/meteo/ssaod550",
+            "target_path": "/conditions/meteo_grid/ssaod550",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2339,7 +2339,7 @@
         {
             "short_name": "sulphate_aod550",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:suaod550",
-            "target_path": "/conditions/meteo/suaod550",
+            "target_path": "/conditions/meteo_grid/suaod550",
             "item_format": "grib",
             "parameters": {
                 "attributes": {

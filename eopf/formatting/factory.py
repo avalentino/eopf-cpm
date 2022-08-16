@@ -48,8 +48,8 @@ class EOFormatterFactory(object):
                 ToImageSize,
                 ToInt,
                 ToISO8601,
-                ToMean,
                 ToList,
+                ToMean,
                 ToStr,
                 ToUNIXTimeSLSTRL1,
             )

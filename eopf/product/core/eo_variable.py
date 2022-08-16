@@ -518,6 +518,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         -------
         New EOContainer with selected extent and/or measurement variables
         """
+        ref_var: Optional[EOVariable]
         if isinstance(reference, str) and reference:
             ref_var = cast(EOVariable, self.product[reference])
         elif isinstance(reference, EOVariable):
@@ -534,7 +535,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         else:
             return self._init_similar(self.data)
 
-    def _find_highest_resolution_variable(self, variables: Optional[list[str]] = None) -> "EOVariable":
+    def _find_highest_resolution_variable(self, variables: Optional[list[str]] = None) -> Optional["EOVariable"]:
         return self.product._find_highest_resolution_variable(variables=variables)
 
     def _has_higher_resolution(self, ref: Optional["EOVariable"]) -> bool:

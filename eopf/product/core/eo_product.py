@@ -322,7 +322,7 @@ class EOProduct(EOContainer):
         attrs = {k: v for (k, v) in self.attrs.items() if k != "_ARRAY_DIMENSIONS"}
         return EOProduct(self.name, attrs=attrs)
 
-    def _find_highest_resolution_variable(self, variables: Optional[list[str]] = None) -> "EOVariable":
+    def _find_highest_resolution_variable(self, variables: Optional[list[str]] = None) -> Optional["EOVariable"]:
         return cast(EOGroup, self.measurements)._find_highest_resolution_variable(variables)
 
     @property

@@ -546,6 +546,7 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
 
         if region is None and geo_region is None and variables is None:
             raise KeyError("either region or variables expected as parameter to Subset")
+        ref_var: Optional[EOVariable]
         if reference:
             ref_var = cast(EOVariable, self.product[reference])
         else:
@@ -613,7 +614,7 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
         elif self.store is not None and self.store.status == StorageStatus.CLOSE:
             warnings.warn("`for in` statement can't check store")
 
-    def _find_highest_resolution_variable(self, variables: Optional[list[str]] = None) -> "EOVariable":
+    def _find_highest_resolution_variable(self, variables: Optional[list[str]] = None) -> Optional["EOVariable"]:
         reference = None
         for _, v in self.variables:
             path = v.path
@@ -625,10 +626,8 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
                 reference = v
         for _, g in self.groups:
             group_reference = g._find_highest_resolution_variable(variables)
-            if group_reference._has_higher_resolution(reference):
+            if group_reference is not None and group_reference._has_higher_resolution(reference):
                 reference = group_reference
-        if reference is None:
-            raise ValueError("Can't find highest resolution variable")
         return reference
 
     def _ipython_key_completions_(self) -> list[str]:  # pragma: no cover

@@ -1,5 +1,4 @@
 import json
-import os
 from typing import Any, Iterator, MutableMapping, Optional, cast
 from unittest.mock import patch
 
@@ -20,7 +19,7 @@ from eopf.product.conveniences import init_product
 from eopf.product.core import EOGroup, EOProduct, EOVariable
 from eopf.product.core.eo_container import EOContainer
 from eopf.product.core.eo_object import _DIMENSIONS_NAME
-from eopf.product.store import EONetCDFStore, EOProductStore, EOZarrStore
+from eopf.product.store import EOProductStore, EOZarrStore
 from eopf.product.utils import upsplit_eo_path
 
 from .utils import assert_contain, assert_has_coords, compute_tree_structure
@@ -685,13 +684,18 @@ def test_indexing_and_filtering(
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "testdata_lat,testdata_lon",
+    "testdata_lat, testdata_lon, geo_region, expected",
     [
-        (np.array([60, 58, 56, 54, 52, 50]), np.array([178, 179, 180, -179, -178])),
-        (np.tile(np.array([60, 58, 56, 54, 52, 50]), (5, 1)).T, np.tile(np.array([178, 179, 180, -179, -178]), (6, 1))),
+        (np.array([60, 58, 56, 54, 52, 50]), np.array([178, 179, 180, -179, -178]), (178.5, 53, 3, 4), (1, 2, 3, 2)),
+        (
+            np.tile(np.array([60, 58, 56, 54, 52, 50]), (5, 1)).T,
+            np.tile(np.array([178, 179, 180, -179, -178]), (6, 1)),
+            (178.5, 53, 3, 4),
+            (1, 2, 3, 2),
+        ),
     ],
 )
-def test_determine_pixel_region(testdata_lat, testdata_lon):
+def test_determine_pixel_region(testdata_lat, testdata_lon, geo_region, expected):
     product = EOProduct("dummy")
     product.add_group("measurements")
     product.add_group("coordinates")
@@ -703,18 +707,17 @@ def test_determine_pixel_region(testdata_lat, testdata_lon):
         attrs={"coordinates": "lat lon"},
         dims=[6, 5],
     )
-    geo_region = (178.5, 53, 3, 4)
     region = product.determine_pixel_region(ref, geo_region)
-    assert region[0] == 1
-    assert region[1] == 2
-    assert region[2] == 3
-    assert region[3] == 2
+    assert region == expected
 
 
 @pytest.mark.need_files
 @pytest.mark.integration
-@pytest.mark.parametrize("input_data", [lazy_fixture("S3_OL_1_EFR_ZARR")])
-def test_determine_pixel_region_venice(input_data):
+@pytest.mark.parametrize(
+    "input_data, region, expected",
+    [(lazy_fixture("S3_OL_1_EFR_ZARR"), (12.2, 45.25, 0.3, 0.3), (2420, 2314, 110, 128))],
+)
+def test_determine_pixel_region_venice(input_data, region, expected):
     x = 12.2
     y = 45.25
     width = 0.3
@@ -730,50 +733,40 @@ def test_determine_pixel_region_venice(input_data):
         assert reference.dims == input_product.coordinates.image_grid.latitude.dims  # type: ignore
         assert reference.dims == input_product.coordinates.image_grid.longitude.dims  # type: ignore
         region = input_product.determine_pixel_region(
-            input_product,
             input_product.measurements.image.oa01_radiance,
             geo_region,
         )
-    assert region[0] == 2420
-    assert region[1] == 2314
-    assert region[2] == 110
-    assert region[3] == 128
+    assert region == expected
 
 
 @pytest.mark.need_files
 @pytest.mark.integration
 @pytest.mark.parametrize(
-    "input_data, x, y, width, height",
+    "input_data, region",
     [
-        (lazy_fixture("S3_OL_1_EFR_ZARR"), 2420, 2314, 110, 128),
+        (lazy_fixture("S3_OL_1_EFR_ZARR"), (2420, 2314, 110, 128)),
     ],
 )
-def test_subset_product(input_data, x, y, width, height, OUTPUT_DIR):
-    filebasename, *_ = "".join([os.path.basename(input_data).partition("."), "_subset.zarr"])
-    output_store = EOZarrStore(os.path.join(OUTPUT_DIR, filebasename))
-
+def test_subset_product(input_data, region):
     input_store = EOZarrStore(input_data)
     with EOProduct("product", input_store).open(storage=input_store) as input_product:
         assert cast(EOVariable, input_product.measurements.image.oa01_radiance)._has_higher_resolution(None)
         output_product = input_product.subset(
-            (x, y, width, height),
+            region,
         )
-        with output_product.open(storage=output_store, mode="w"):
-            output_product.write()
+        assert isinstance(output_product, EOProduct)
+        assert output_product.name == input_product.name
 
 
 @pytest.mark.need_files
 @pytest.mark.integration
-@pytest.mark.parametrize("input_data, x, y, width, height", [(lazy_fixture("S3_OL_1_EFR_ZARR"), 12.2, 45.5, 0.3, 0.3)])
-def test_subset_geo(input_data, x, y, width, height, OUTPUT_DIR):
+@pytest.mark.parametrize("input_data, geo_region", [(lazy_fixture("S3_OL_1_EFR_ZARR"), (12.2, 45.5, 0.3, 0.3))])
+def test_subset_geo(input_data, geo_region):
     """
     Unit test that calls the subset processor prototype.
     It verifies that the output is written (which pulls processing)
     and that there are no exceptions raised.
     """
-    filebasename, *_ = "".join([os.path.basename(input_data).partition("."), "_geosubset.nc"])
-    output_store = EONetCDFStore(os.path.join(OUTPUT_DIR, filebasename))
-
     input_store = EOZarrStore(input_data)
     with EOProduct("product", input_store).open(storage=input_store) as input_product:
         reference = cast(EOVariable, input_product.measurements.image.oa01_radiance)
@@ -784,10 +777,10 @@ def test_subset_geo(input_data, x, y, width, height, OUTPUT_DIR):
         assert reference.dims == input_product.coordinates.image_grid.latitude.dims  # type: ignore
         assert reference.dims == input_product.coordinates.image_grid.longitude.dims  # type: ignore
         output_product = input_product.subset(
-            geo_region=(x, y, width, height),
+            geo_region=geo_region,
         )
-        with output_product.open(storage=output_store, mode="w"):
-            output_product.write()
+        assert isinstance(output_product, EOProduct)
+        assert output_product.name == input_product.name
 
 
 @pytest.fixture
@@ -805,13 +798,10 @@ def S3_VARIABLES():
 @pytest.mark.need_files
 @pytest.mark.integration
 @pytest.mark.parametrize(
-    "input_data, x, y, width, height, variables",
-    [(lazy_fixture("S3_OL_1_EFR_ZARR"), 12.2, 45.25, 0.3, 0.3, lazy_fixture("S3_VARIABLES"))],
+    "input_data, geo_region, variables",
+    [(lazy_fixture("S3_OL_1_EFR_ZARR"), (12.2, 45.25, 0.3, 0.3), lazy_fixture("S3_VARIABLES"))],
 )
-def test_subset_variables(input_data, x, y, width, height, variables, OUTPUT_DIR):
-    filebasename, *_ = "".join([os.path.basename(input_data).partition("."), "_variablesubset.nc"])
-    output_store = EONetCDFStore(os.path.join(OUTPUT_DIR, filebasename))
-
+def test_subset_variables(input_data, geo_region, variables):
     input_store = EOZarrStore(input_data)
     with EOProduct("product", input_store).open(storage=input_store) as input_product:
         reference = cast(EOVariable, input_product.measurements.image.oa02_radiance)  # type: ignore
@@ -822,8 +812,8 @@ def test_subset_variables(input_data, x, y, width, height, variables, OUTPUT_DIR
         assert reference.dims == input_product.coordinates.image_grid.latitude.dims  # type: ignore
         assert reference.dims == input_product.coordinates.image_grid.longitude.dims  # type: ignore
         output_product = input_product.subset(
-            geo_region=(x, y, width, height),
+            geo_region=geo_region,
             variables=variables,
         )
-        with output_product.open(storage=output_store, mode="w"):
-            output_product.write()
+        assert isinstance(output_product, EOProduct)
+        assert output_product.name == input_product.name

@@ -8,7 +8,7 @@
     "data_mapping": [
         {
             "short_name": "echo_sample_ind",
-            "target_path": "coordinates/echo_sample_ind",
+            "target_path": "/coordinates/echo_sample_ind",
             "source_path": "measurement_l1bs.nc:echo_sample_ind",
             "item_format": "netcdf",
             "attributes": {
@@ -19,7 +19,7 @@
         },
         {
             "short_name": "alt_plrm",
-            "target_path": "coordinates/attitude/plrm/alt",
+            "target_path": "/coordinates/attitude/plrm/alt",
             "source_path": "measurement_l1bs.nc:alt_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -32,7 +32,7 @@
         },
         {
             "short_name": "orb_alt_rate_plrm",
-            "target_path": "coordinates/attitude/plrm/orb_alt_rate",
+            "target_path": "/coordinates/attitude/plrm/orb_alt_rate",
             "source_path": "measurement_l1bs.nc:orb_alt_rate_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -45,7 +45,7 @@
         },
         {
             "short_name": "pitch_sat_pointing_plrm",
-            "target_path": "coordinates/attitude/plrm/pitch_sat_pointing",
+            "target_path": "/coordinates/attitude/plrm/pitch_sat_pointing",
             "source_path": "measurement_l1bs.nc:pitch_sat_pointing_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -59,7 +59,7 @@
         },
         {
             "short_name": "pitch_sral_mispointing_plrm",
-            "target_path": "coordinates/attitude/plrm/pitch_sral_mispointing",
+            "target_path": "/coordinates/attitude/plrm/pitch_sral_mispointing",
             "source_path": "measurement_l1bs.nc:pitch_sral_mispointing_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -73,7 +73,7 @@
         },
         {
             "short_name": "roll_sat_pointing_plrm",
-            "target_path": "coordinates/attitude/plrm/roll_sat_pointing",
+            "target_path": "/coordinates/attitude/plrm/roll_sat_pointing",
             "source_path": "measurement_l1bs.nc:roll_sat_pointing_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -87,7 +87,7 @@
         },
         {
             "short_name": "roll_sral_mispointing_plrm",
-            "target_path": "coordinates/attitude/plrm/roll_sral_mispointing",
+            "target_path": "/coordinates/attitude/plrm/roll_sral_mispointing",
             "source_path": "measurement_l1bs.nc:roll_sral_mispointing_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -101,7 +101,7 @@
         },
         {
             "short_name": "yaw_sat_pointing_plrm",
-            "target_path": "coordinates/attitude/plrm/yaw_sat_pointing",
+            "target_path": "/coordinates/attitude/plrm/yaw_sat_pointing",
             "source_path": "measurement_l1bs.nc:yaw_sat_pointing_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -115,7 +115,7 @@
         },
         {
             "short_name": "yaw_sral_mispointing_plrm",
-            "target_path": "coordinates/attitude/plrm/yaw_sral_mispointing",
+            "target_path": "/coordinates/attitude/plrm/yaw_sral_mispointing",
             "source_path": "measurement_l1bs.nc:yaw_sral_mispointing_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -129,7 +129,7 @@
         },
         {
             "short_name": "alt_sar_ku",
-            "target_path": "coordinates/attitude/sar_ku/alt",
+            "target_path": "/coordinates/attitude/sar_ku/alt",
             "source_path": "measurement_l1bs.nc:alt_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -142,7 +142,7 @@
         },
         {
             "short_name": "x_pos_sar_ku",
-            "target_path": "coordinates/attitude/sar_ku/x_pos",
+            "target_path": "/coordinates/attitude/sar_ku/x_pos",
             "source_path": "measurement_l1bs.nc:x_pos_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -153,7 +153,7 @@
         },
         {
             "short_name": "y_pos_sar_ku",
-            "target_path": "coordinates/attitude/sar_ku/y_pos",
+            "target_path": "/coordinates/attitude/sar_ku/y_pos",
             "source_path": "measurement_l1bs.nc:y_pos_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -164,7 +164,7 @@
         },
         {
             "short_name": "z_pos_sar_ku",
-            "target_path": "coordinates/attitude/sar_ku/z_pos",
+            "target_path": "/coordinates/attitude/sar_ku/z_pos",
             "source_path": "measurement_l1bs.nc:z_pos_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -175,7 +175,7 @@
         },
         {
             "short_name": "orb_alt_rate_sar_ku",
-            "target_path": "coordinates/attitude/sar_ku/orb_alt_rate",
+            "target_path": "/coordinates/attitude/sar_ku/orb_alt_rate",
             "source_path": "measurement_l1bs.nc:orb_alt_rate_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -188,7 +188,7 @@
         },
         {
             "short_name": "pitch_sat_pointing_sar_ku",
-            "target_path": "coordinates/attitude/sar_ku/pitch_sat_pointing",
+            "target_path": "/coordinates/attitude/sar_ku/pitch_sat_pointing",
             "source_path": "measurement_l1bs.nc:pitch_sat_pointing_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -202,7 +202,7 @@
         },
         {
             "short_name": "pitch_sral_mispointing_sar_ku",
-            "target_path": "coordinates/attitude/sar_ku/pitch_sral_mispointing",
+            "target_path": "/coordinates/attitude/sar_ku/pitch_sral_mispointing",
             "source_path": "measurement_l1bs.nc:pitch_sral_mispointing_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -216,7 +216,7 @@
         },
         {
             "short_name": "roll_sat_pointing_sar_ku",
-            "target_path": "coordinates/attitude/sar_ku/roll_sat_pointing",
+            "target_path": "/coordinates/attitude/sar_ku/roll_sat_pointing",
             "source_path": "measurement_l1bs.nc:roll_sat_pointing_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -230,7 +230,7 @@
         },
         {
             "short_name": "roll_sral_mispointing_sar_ku",
-            "target_path": "coordinates/attitude/sar_ku/roll_sral_mispointing",
+            "target_path": "/coordinates/attitude/sar_ku/roll_sral_mispointing",
             "source_path": "measurement_l1bs.nc:roll_sral_mispointing_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -244,7 +244,7 @@
         },
         {
             "short_name": "x_vel_sar_ku",
-            "target_path": "coordinates/attitude/sar_ku/x_vel",
+            "target_path": "/coordinates/attitude/sar_ku/x_vel",
             "source_path": "measurement_l1bs.nc:x_vel_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -255,7 +255,7 @@
         },
         {
             "short_name": "y_vel_sar_ku",
-            "target_path": "coordinates/attitude/sar_ku/y_vel",
+            "target_path": "/coordinates/attitude/sar_ku/y_vel",
             "source_path": "measurement_l1bs.nc:y_vel_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -266,7 +266,7 @@
         },
         {
             "short_name": "yaw_sat_pointing_sar_ku",
-            "target_path": "coordinates/attitude/sar_ku/yaw_sat_pointing",
+            "target_path": "/coordinates/attitude/sar_ku/yaw_sat_pointing",
             "source_path": "measurement_l1bs.nc:yaw_sat_pointing_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -280,7 +280,7 @@
         },
         {
             "short_name": "yaw_sral_mispointing_sar_ku",
-            "target_path": "coordinates/attitude/sar_ku/yaw_sral_mispointing",
+            "target_path": "/coordinates/attitude/sar_ku/yaw_sral_mispointing",
             "source_path": "measurement_l1bs.nc:yaw_sral_mispointing_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -294,7 +294,7 @@
         },
         {
             "short_name": "z_vel_sar_ku",
-            "target_path": "coordinates/attitude/sar_ku/z_vel",
+            "target_path": "/coordinates/attitude/sar_ku/z_vel",
             "source_path": "measurement_l1bs.nc:z_vel_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -305,7 +305,7 @@
         },
         {
             "short_name": "burst_start_ind_sar_ku",
-            "target_path": "coordinates/burst/sar_ku/burst_start_ind",
+            "target_path": "/coordinates/burst/sar_ku/burst_start_ind",
             "source_path": "measurement_l1bs.nc:burst_start_ind_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -316,7 +316,7 @@
         },
         {
             "short_name": "burst_stop_ind_sar_ku",
-            "target_path": "coordinates/burst/sar_ku/burst_stop_ind",
+            "target_path": "/coordinates/burst/sar_ku/burst_stop_ind",
             "source_path": "measurement_l1bs.nc:burst_stop_ind_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -327,7 +327,7 @@
         },
         {
             "short_name": "lat_plrm",
-            "target_path": "coordinates/location/plrm/lat",
+            "target_path": "/coordinates/location/plrm/lat",
             "source_path": "measurement_l1bs.nc:lat_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -340,7 +340,7 @@
         },
         {
             "short_name": "lon_plrm",
-            "target_path": "coordinates/location/plrm/lon",
+            "target_path": "/coordinates/location/plrm/lon",
             "source_path": "measurement_l1bs.nc:lon_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -353,7 +353,7 @@
         },
         {
             "short_name": "lat_sar_ku",
-            "target_path": "coordinates/location/sar_ku/lat",
+            "target_path": "/coordinates/location/sar_ku/lat",
             "source_path": "measurement_l1bs.nc:lat_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -366,7 +366,7 @@
         },
         {
             "short_name": "lon_sar_ku",
-            "target_path": "coordinates/location/sar_ku/lon",
+            "target_path": "/coordinates/location/sar_ku/lon",
             "source_path": "measurement_l1bs.nc:lon_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -379,7 +379,7 @@
         },
         {
             "short_name": "meas_x_pos_sar_ku",
-            "target_path": "coordinates/location/sar_ku/meas_x_pos",
+            "target_path": "/coordinates/location/sar_ku/meas_x_pos",
             "source_path": "measurement_l1bs.nc:meas_x_pos_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -390,7 +390,7 @@
         },
         {
             "short_name": "meas_y_pos_sar_ku",
-            "target_path": "coordinates/location/sar_ku/meas_y_pos",
+            "target_path": "/coordinates/location/sar_ku/meas_y_pos",
             "source_path": "measurement_l1bs.nc:meas_y_pos_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -401,7 +401,7 @@
         },
         {
             "short_name": "meas_z_pos_sar_ku",
-            "target_path": "coordinates/location/sar_ku/meas_z_pos",
+            "target_path": "/coordinates/location/sar_ku/meas_z_pos",
             "source_path": "measurement_l1bs.nc:meas_z_pos_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -412,7 +412,7 @@
         },
         {
             "short_name": "time_plrm",
-            "target_path": "coordinates/time/plrm/time",
+            "target_path": "/coordinates/time/plrm/time",
             "source_path": "measurement_l1bs.nc:time_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -422,7 +422,7 @@
         },
         {
             "short_name": "utc_day_plrm",
-            "target_path": "coordinates/time/plrm/utc_day",
+            "target_path": "/coordinates/time/plrm/utc_day",
             "source_path": "measurement_l1bs.nc:UTC_day_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -433,7 +433,7 @@
         },
         {
             "short_name": "utc_sec_plrm",
-            "target_path": "coordinates/time/plrm/utc_sec",
+            "target_path": "/coordinates/time/plrm/utc_sec",
             "source_path": "measurement_l1bs.nc:UTC_sec_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -444,7 +444,7 @@
         },
         {
             "short_name": "time_sar_ku",
-            "target_path": "coordinates/time/sar_ku/time",
+            "target_path": "/coordinates/time/sar_ku/time",
             "source_path": "measurement_l1bs.nc:time_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -454,7 +454,7 @@
         },
         {
             "short_name": "utc_day_sar_ku",
-            "target_path": "coordinates/time/sar_ku/utc_day",
+            "target_path": "/coordinates/time/sar_ku/utc_day",
             "source_path": "measurement_l1bs.nc:UTC_day_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -465,7 +465,7 @@
         },
         {
             "short_name": "utc_sec_sar_ku",
-            "target_path": "coordinates/time/sar_ku/utc_sec",
+            "target_path": "/coordinates/time/sar_ku/utc_sec",
             "source_path": "measurement_l1bs.nc:UTC_sec_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -476,7 +476,7 @@
         },
         {
             "short_name": "agc_c_plrm",
-            "target_path": "measurements/plmr/agc_c",
+            "target_path": "/measurements/plmr/agc_c",
             "source_path": "measurement_l1bs.nc:agc_c_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -490,7 +490,7 @@
         },
         {
             "short_name": "agc_ku_plrm",
-            "target_path": "measurements/plmr/agc_ku",
+            "target_path": "/measurements/plmr/agc_ku",
             "source_path": "measurement_l1bs.nc:agc_ku_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -504,7 +504,7 @@
         },
         {
             "short_name": "cog_cor_plrm",
-            "target_path": "measurements/plmr/cog_cor",
+            "target_path": "/measurements/plmr/cog_cor",
             "source_path": "measurement_l1bs.nc:cog_cor_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -518,7 +518,7 @@
         },
         {
             "short_name": "i2q2_meas_c_plrm",
-            "target_path": "measurements/plmr/i2q2_meas_c",
+            "target_path": "/measurements/plmr/i2q2_meas_c",
             "source_path": "measurement_l1bs.nc:i2q2_meas_c_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -532,7 +532,7 @@
         },
         {
             "short_name": "i2q2_meas_ku_plrm",
-            "target_path": "measurements/plmr/i2q2_meas_ku",
+            "target_path": "/measurements/plmr/i2q2_meas_ku",
             "source_path": "measurement_l1bs.nc:i2q2_meas_ku_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -546,7 +546,7 @@
         },
         {
             "short_name": "int_path_cor_ku_plrm",
-            "target_path": "measurements/plmr/int_path_cor_ku",
+            "target_path": "/measurements/plmr/int_path_cor_ku",
             "source_path": "measurement_l1bs.nc:int_path_cor_ku_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -560,7 +560,7 @@
         },
         {
             "short_name": "range_ku_plrm",
-            "target_path": "measurements/plmr/range_ku",
+            "target_path": "/measurements/plmr/range_ku",
             "source_path": "measurement_l1bs.nc:range_ku_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -574,7 +574,7 @@
         },
         {
             "short_name": "scale_factor_c_plrm",
-            "target_path": "measurements/plmr/scale_factor_c",
+            "target_path": "/measurements/plmr/scale_factor_c",
             "source_path": "measurement_l1bs.nc:scale_factor_c_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -588,7 +588,7 @@
         },
         {
             "short_name": "scale_factor_ku_plrm",
-            "target_path": "measurements/plmr/scale_factor_ku",
+            "target_path": "/measurements/plmr/scale_factor_ku",
             "source_path": "measurement_l1bs.nc:scale_factor_ku_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -602,7 +602,7 @@
         },
         {
             "short_name": "sig0_cal_c_plrm",
-            "target_path": "measurements/plmr/sig0_cal_c",
+            "target_path": "/measurements/plmr/sig0_cal_c",
             "source_path": "measurement_l1bs.nc:sig0_cal_c_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -615,7 +615,7 @@
         },
         {
             "short_name": "sig0_cal_ku_plrm",
-            "target_path": "measurements/plmr/sig0_cal_ku",
+            "target_path": "/measurements/plmr/sig0_cal_ku",
             "source_path": "measurement_l1bs.nc:sig0_cal_ku_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -628,7 +628,7 @@
         },
         {
             "short_name": "snr_c_plrm",
-            "target_path": "measurements/plmr/snr_c",
+            "target_path": "/measurements/plmr/snr_c",
             "source_path": "measurement_l1bs.nc:snr_c_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -641,7 +641,7 @@
         },
         {
             "short_name": "snr_ku_plrm",
-            "target_path": "measurements/plmr/snr_ku",
+            "target_path": "/measurements/plmr/snr_ku",
             "source_path": "measurement_l1bs.nc:snr_ku_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -654,7 +654,7 @@
         },
         {
             "short_name": "uso_cor_plrm",
-            "target_path": "measurements/plmr/uso_cor",
+            "target_path": "/measurements/plmr/uso_cor",
             "source_path": "measurement_l1bs.nc:uso_cor_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -668,7 +668,7 @@
         },
         {
             "short_name": "agc_ku_plrm",
-            "target_path": "measurements/sar_ku/agc_ku",
+            "target_path": "/measurements/sar_ku/agc_ku",
             "source_path": "measurement_l1bs.nc:agc_ku_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -682,7 +682,7 @@
         },
         {
             "short_name": "agccode_ku_sar_ku",
-            "target_path": "measurements/sar_ku/agccode_ku",
+            "target_path": "/measurements/sar_ku/agccode_ku",
             "source_path": "measurement_l1bs.nc:agccode_ku_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -693,7 +693,7 @@
         },
         {
             "short_name": "cog_cor_plrm",
-            "target_path": "measurements/sar_ku/cog_cor",
+            "target_path": "/measurements/sar_ku/cog_cor",
             "source_path": "measurement_l1bs.nc:cog_cor_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -707,7 +707,7 @@
         },
         {
             "short_name": "i2q2_meas_ku_plrm",
-            "target_path": "measurements/sar_ku/i2q2_meas_ku",
+            "target_path": "/measurements/sar_ku/i2q2_meas_ku",
             "source_path": "measurement_l1bs.nc:i2q2_meas_ku_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -721,7 +721,7 @@
         },
         {
             "short_name": "i_echoes_ku_sar_ku",
-            "target_path": "measurements/sar_ku/i_echoes_ku",
+            "target_path": "/measurements/sar_ku/i_echoes_ku",
             "source_path": "measurement_l1bs.nc:i_echoes_ku_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -733,7 +733,7 @@
         },
         {
             "short_name": "int_path_cor_ku_plrm",
-            "target_path": "measurements/sar_ku/int_path_cor_ku",
+            "target_path": "/measurements/sar_ku/int_path_cor_ku",
             "source_path": "measurement_l1bs.nc:int_path_cor_ku_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -747,7 +747,7 @@
         },
         {
             "short_name": "nb_stack_sar_ku",
-            "target_path": "measurements/sar_ku/nb_stack",
+            "target_path": "/measurements/sar_ku/nb_stack",
             "source_path": "measurement_l1bs.nc:nb_stack_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -758,7 +758,7 @@
         },
         {
             "short_name": "q_echoes_ku_sar_ku",
-            "target_path": "measurements/sar_ku/q_echoes_ku",
+            "target_path": "/measurements/sar_ku/q_echoes_ku",
             "source_path": "measurement_l1bs.nc:q_echoes_ku_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -770,7 +770,7 @@
         },
         {
             "short_name": "range_ku_plrm",
-            "target_path": "measurements/sar_ku/range_ku",
+            "target_path": "/measurements/sar_ku/range_ku",
             "source_path": "measurement_l1bs.nc:range_ku_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -784,7 +784,7 @@
         },
         {
             "short_name": "scale_factor_ku_plrm",
-            "target_path": "measurements/sar_ku/scale_factor_ku",
+            "target_path": "/measurements/sar_ku/scale_factor_ku",
             "source_path": "measurement_l1bs.nc:scale_factor_ku_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -798,7 +798,7 @@
         },
         {
             "short_name": "sig0_cal_ku_plrm",
-            "target_path": "measurements/sar_ku/sig0_cal_ku",
+            "target_path": "/measurements/sar_ku/sig0_cal_ku",
             "source_path": "measurement_l1bs.nc:sig0_cal_ku_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -811,7 +811,7 @@
         },
         {
             "short_name": "snr_ku_plrm",
-            "target_path": "measurements/sar_ku/snr_ku",
+            "target_path": "/measurements/sar_ku/snr_ku",
             "source_path": "measurement_l1bs.nc:snr_ku_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -824,7 +824,7 @@
         },
         {
             "short_name": "uso_cor_plrm",
-            "target_path": "measurements/sar_ku/uso_cor",
+            "target_path": "/measurements/sar_ku/uso_cor",
             "source_path": "measurement_l1bs.nc:uso_cor_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -838,7 +838,7 @@
         },
         {
             "short_name": "stop_beam_ang_stack_sar_ku",
-            "target_path": "measurements/instruments/sar_ku/beam_ang_stack",
+            "target_path": "/measurements/instruments/sar_ku/beam_ang_stack",
             "source_path": "measurement_l1bs.nc:stop_beam_ang_stack_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -851,7 +851,7 @@
         },
         {
             "short_name": "iq_scale_factor_sar_ku",
-            "target_path": "measurements/instruments/sar_ku/iq_scale_factor",
+            "target_path": "/measurements/instruments/sar_ku/iq_scale_factor",
             "source_path": "measurement_l1bs.nc:iq_scale_factor_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -862,7 +862,7 @@
         },
         {
             "short_name": "kurt_stack_sar_ku",
-            "target_path": "measurements/instruments/sar_ku/kurt_stack",
+            "target_path": "/measurements/instruments/sar_ku/kurt_stack",
             "source_path": "measurement_l1bs.nc:kurt_stack_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -875,7 +875,7 @@
         },
         {
             "short_name": "max_loc_stack_sar_ku",
-            "target_path": "measurements/instruments/sar_ku/max_loc_stack",
+            "target_path": "/measurements/instruments/sar_ku/max_loc_stack",
             "source_path": "measurement_l1bs.nc:max_loc_stack_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -889,7 +889,7 @@
         },
         {
             "short_name": "max_stack_sar_ku",
-            "target_path": "measurements/instruments/sar_ku/max_stack",
+            "target_path": "/measurements/instruments/sar_ku/max_stack",
             "source_path": "measurement_l1bs.nc:max_stack_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -900,7 +900,7 @@
         },
         {
             "short_name": "power_var_stack_sar_ku",
-            "target_path": "measurements/instruments/sar_ku/power_var_stack",
+            "target_path": "/measurements/instruments/sar_ku/power_var_stack",
             "source_path": "measurement_l1bs.nc:power_var_stack_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -912,7 +912,7 @@
         },
         {
             "short_name": "skew_stack_sar_ku",
-            "target_path": "measurements/instruments/sar_ku/skew_stack",
+            "target_path": "/measurements/instruments/sar_ku/skew_stack",
             "source_path": "measurement_l1bs.nc:skew_stack_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -925,7 +925,7 @@
         },
         {
             "short_name": "start_beam_ang_stack_sar_ku",
-            "target_path": "measurements/instruments/sar_ku/start_beam_ang_stack",
+            "target_path": "/measurements/instruments/sar_ku/start_beam_ang_stack",
             "source_path": "measurement_l1bs.nc:start_beam_ang_stack_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -938,7 +938,7 @@
         },
         {
             "short_name": "start_look_angle_stack_sar_ku",
-            "target_path": "measurements/instruments/sar_ku/start_look_angle_stack",
+            "target_path": "/measurements/instruments/sar_ku/start_look_angle_stack",
             "source_path": "measurement_l1bs.nc:start_look_angle_stack_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -951,7 +951,7 @@
         },
         {
             "short_name": "stdev_stack_sar_ku",
-            "target_path": "measurements/instruments/sar_ku/stdev_stack",
+            "target_path": "/measurements/instruments/sar_ku/stdev_stack",
             "source_path": "measurement_l1bs.nc:stdev_stack_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -964,7 +964,7 @@
         },
         {
             "short_name": "stop_beam_ang_stack_sar_ku",
-            "target_path": "measurements/instruments/sar_ku/stop_beam_ang_stack",
+            "target_path": "/measurements/instruments/sar_ku/stop_beam_ang_stack",
             "source_path": "measurement_l1bs.nc:stop_beam_ang_stack_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -977,7 +977,7 @@
         },
         {
             "short_name": "stop_look_angle_stack_sar_ku",
-            "target_path": "measurements/instruments/sar_ku/stop_look_angle_stack",
+            "target_path": "/measurements/instruments/sar_ku/stop_look_angle_stack",
             "source_path": "measurement_l1bs.nc:stop_look_angle_stack_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -990,7 +990,7 @@
         },
         {
             "short_name": "beam_form_sar_ku",
-            "target_path": "quality/sar_ku/beam_form",
+            "target_path": "/quality/sar_ku/beam_form",
             "source_path": "measurement_l1bs.nc:beam_form_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -1003,7 +1003,7 @@
         },
         {
             "short_name": "records_count_plrm",
-            "target_path": "conditions/records_count_plrm",
+            "target_path": "/conditions/records_count_plrm",
             "source_path": "measurement_l1bs.nc:records_count_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -1015,7 +1015,7 @@
         },
         {
             "short_name": "records_count_sar_ku",
-            "target_path": "conditions/records_count_sar_ku",
+            "target_path": "/conditions/records_count_sar_ku",
             "source_path": "measurement_l1bs.nc:records_count_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
@@ -1027,7 +1027,7 @@
         },
         {
             "short_name": "max_multi_stack_ind",
-            "target_path": "conditions/instruments/max_multi_stack_ind",
+            "target_path": "/conditions/instruments/max_multi_stack_ind",
             "source_path": "measurement_l1bs.nc:max_multi_stack_ind",
             "item_format": "netcdf",
             "attributes": {
@@ -1038,7 +1038,7 @@
         },
         {
             "short_name": "surf_type_plrm",
-            "target_path": "conditions/geophysical/plrm/surf_type",
+            "target_path": "/conditions/geophysical/plrm/surf_type",
             "source_path": "measurement_l1bs.nc:surf_type_l1bs_echo_plrm",
             "item_format": "netcdf",
             "attributes": {
@@ -1056,7 +1056,7 @@
         },
         {
             "short_name": "surf_type_sar_ku",
-            "target_path": "conditions/geophysical/sar_ku/surf_type",
+            "target_path": "/conditions/geophysical/sar_ku/surf_type",
             "source_path": "measurement_l1bs.nc:surf_type_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {

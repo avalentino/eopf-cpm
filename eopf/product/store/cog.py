@@ -17,10 +17,12 @@ from eopf.exceptions import StoreNotOpenError
 from eopf.product.store import StorageStatus
 from eopf.product.store.abstract import EOProductStore
 from eopf.product.store.netcdf import EONetCDFStore
+from eopf.product.utils import decode_all_attrs, encode_all_attrs
 
 if TYPE_CHECKING:  # pragma: no cover
     from distributed import Lock
 
+    from eopf.product.core import EOVariable
     from eopf.product.core.eo_object import EOObject
 
 
@@ -323,6 +325,7 @@ class EOCogStoreLOCAL(EOProductStore):
         EOVariable / EOGroup
         """
         from eopf.product.core import EOVariable
+        from eopf.product.core.eo_object import _DIMENSIONS_NAME
 
         if self.status == StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
@@ -342,7 +345,8 @@ class EOCogStoreLOCAL(EOProductStore):
             if key_path.with_suffix(suffix).is_file():
                 eov_name = key_path.stem
                 eov = self._read_eov(key_path.with_suffix(suffix), eov_name)
-                return EOVariable(eov_name, eov)
+                existing_dims = eov.attrs.pop(_DIMENSIONS_NAME, tuple())
+                return EOVariable(eov_name, eov, dims=existing_dims)
         # Read directory and return EOGroup
         if key_path.is_dir():
             return self._read_dir(key_path)
@@ -497,7 +501,7 @@ class EOCogStoreLOCAL(EOProductStore):
             with open(attrs_file_path, "w") as fp:
                 dump(attrs, fp)
 
-    def _write_cog(self, value: Any, file_path: pathlib.Path) -> None:
+    def _write_cog(self, value: "EOVariable", file_path: pathlib.Path) -> None:
         """
         This method is used to write rasters to .cog files
 
@@ -511,16 +515,19 @@ class EOCogStoreLOCAL(EOProductStore):
         # set suffix .cog and transfrom to absolute path
         cog_path = file_path.with_suffix(".cog")
         abs_cog_path = cog_path.resolve()
+
+        from eopf.product import EOVariable
+
+        value = EOVariable(data=value)
         # if the dimension names are not x,y we need to let
         # rioxarray know which dimension is x and y
         if len(value.dims) == 2 and (value.dims[0] != "y" or value.dims[1] != "x"):
             value._data.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0], inplace=True)
+
+        value.attrs.update(encode_all_attrs(value.attrs, value.dtype))  # break eovariable internals like dims.
         # write the COG file
-        if isinstance(value, xarray.DataArray):
-            value.rio.to_raster(abs_cog_path, tiled=True, lock=self._lock, driver="COG")
-        else:
-            # EOVariable
-            value._data.rio.to_raster(abs_cog_path, tiled=True, lock=self._lock, driver="COG")
+        # EOVariable
+        value._data.rio.to_raster(abs_cog_path, tiled=True, lock=self._lock, driver="COG")
 
     def _write_netCDF4(self, value: "EOObject", file_path: pathlib.Path, var_name: str) -> None:
         """
@@ -555,7 +562,7 @@ class EOCogStoreLOCAL(EOProductStore):
         """
         return value.dims in self.expected_raster_dims
 
-    def _write_eov(self, value: "EOObject", output_dir: pathlib.Path, var_name: str) -> None:
+    def _write_eov(self, value: "EOVariable", output_dir: pathlib.Path, var_name: str) -> None:
         """
         This metod is used to write an EOVariable to cog or netcdf format.
         Parameters
@@ -595,11 +602,16 @@ class EOCogStoreLOCAL(EOProductStore):
         """
 
         if str(file).endswith(".cog"):
+            from eopf.product.core.eo_object import _DIMENSIONS_NAME
+
             # Return rasterio dataset for .cog and .nc files.
             data = rioxarray.open_rasterio(file, lock=False, chunks="auto")
-            cogeo_attrs = rio_cogeo.cog_info(file)
-            data.attrs = cogeo_attrs.Tags["Image Metadata"]
-            data.attrs["scale_factor"] = cogeo_attrs.Profile.Scales[0]
+            cogeo_raw_attrs = rio_cogeo.cog_info(file)
+            cogeo_attrs = decode_all_attrs(cogeo_raw_attrs.Tags["Image Metadata"])
+            data.attrs = cogeo_attrs
+            data.attrs["scale_factor"] = cogeo_raw_attrs.Profile.Scales[0]
+            if len(data.attrs[_DIMENSIONS_NAME]) == 2 and len(data.shape) == 3 and data.shape[0] == 1:
+                data = data[0, :, :]
             return data
         elif str(file).endswith(".nc"):
             data = EONetCDFStore(str(file))

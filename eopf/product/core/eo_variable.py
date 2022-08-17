@@ -95,7 +95,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         # we let our current data to work with their dimensions
         attrs = copy.deepcopy(self.attrs)
         attrs.pop(_DIMENSIONS_NAME, None)
-        return EOVariable(data=data, attrs=attrs)
+        dims = self.dims if data.shape else tuple()
+        return EOVariable(data=data, attrs=attrs, dims=dims)
 
     def assign_dims(self, dims: Iterable[str]) -> None:
         dims = tuple(dims)
@@ -486,10 +487,10 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     ) -> "EOVariable":
         x, y, width, height = region
         try:
-            data = self._subset_one_dim(dim_names_y_x[0], slice(y, y + height))
+            data = self._subset_one_dim(dim_names_y_x[1], slice(y, y + height))
         except ValueError:
             try:
-                data = self._subset_one_dim(dim_names_y_x[1], slice(x, x + width))
+                data = self._subset_one_dim(dim_names_y_x[0], slice(x, x + width))
             except ValueError:
                 raise KeyError(f"cannot find dimension {dim_names_y_x} in variable {self.name}")
         return self._init_similar(data.rechunk(self.data.chunksize))

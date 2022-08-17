@@ -677,9 +677,9 @@ def test_indexing_and_filtering(
                 )
             else:
                 if v.dims[0] == real_region[2]:
-                    assert np.array_equal(container[v.path][start_x:end_x], v)
-                else:
                     assert np.array_equal(container[v.path][start_y:end_y], v)
+                else:
+                    assert np.array_equal(container[v.path][start_x:end_x], v)
 
 
 @pytest.mark.unit

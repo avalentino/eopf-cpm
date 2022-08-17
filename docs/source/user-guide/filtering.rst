@@ -7,7 +7,7 @@ To help users to retrieve a subset of :py:class:`~eopf.product.core.eo_product.E
 and :py:class:`~eopf.product.core.eo_variable.EOVariable`, a standardize mechanisme is provided.
 
 .. list-table::
-   :widths: 25 25 50
+   :widths: 20 20 20 20 20
    :header-rows: 1
 
    * - Dimension lookup
@@ -60,6 +60,7 @@ For that, you can use the :py:method:`~eopf.product.core.eo_product.EOProduct.su
 It's possible to give a geo region instead of a bbox region:
 
     .. jupyter-execute::
+
         product.coordinates.add_variable("lat", data=range(20))
         product.coordinates.add_variable("lon", data=range(20))
 

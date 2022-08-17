@@ -659,7 +659,7 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
         output = self._init_similar()
         for n, v in self.variables:
             path = v.path
-            short_name = v.attrs["short_name"] if "short_name" in v.attrs else None
+            short_name = v.attrs.get("short_name")
             if variables is not None and path not in variables and (short_name is None or short_name not in variables):
                 continue
             output[n] = v.subset(region, reference=reference, variables=variables)

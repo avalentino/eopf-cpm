@@ -53,7 +53,7 @@ from tests.utils import assert_eoobject_equal
         # "item_format": "xmlangles",
         (lazy_fixture("S2_MSIL2A_ZIP"), "/conditions/geometry/saa"),
         # # "item_format": "jp2",
-        (lazy_fixture("S2_MSIL2A_ZIP"), "/conditions/msk_quality_b01"),
+        (lazy_fixture("S2_MSIL2A_ZIP"), "/conditions/msk_detfoo_b11"),
         # # "item_format": "xmltp",
         (lazy_fixture("S2_MSIL2A_ZIP"), "/coordinates/angles_grid/y_a"),
         # # "item_format": "grib",

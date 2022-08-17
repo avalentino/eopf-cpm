@@ -714,15 +714,10 @@ def test_determine_pixel_region(testdata_lat, testdata_lon, geo_region, expected
 @pytest.mark.need_files
 @pytest.mark.integration
 @pytest.mark.parametrize(
-    "input_data, region, expected",
+    "input_data, geo_region, expected",
     [(lazy_fixture("S3_OL_1_EFR_ZARR"), (12.2, 45.25, 0.3, 0.3), (2420, 2314, 110, 128))],
 )
-def test_determine_pixel_region_venice(input_data, region, expected):
-    x = 12.2
-    y = 45.25
-    width = 0.3
-    height = 0.3
-    geo_region = (x, y, width, height)
+def test_determine_pixel_region_venice(input_data, geo_region, expected):
     input_store = EOZarrStore(input_data)
     input_product = EOProduct("indexable_product", input_store)
     with input_product.open(storage=input_store):

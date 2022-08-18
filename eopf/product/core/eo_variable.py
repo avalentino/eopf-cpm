@@ -95,7 +95,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         # we let our current data to work with their dimensions
         attrs = copy.deepcopy(self.attrs)
         attrs.pop(_DIMENSIONS_NAME, None)
-        dims = self.dims if data.shape else tuple()
+        dims = self.dims if len(data.shape) == len(self.dims) else tuple()
         return EOVariable(data=data, attrs=attrs, dims=dims)
 
     def assign_dims(self, dims: Iterable[str]) -> None:

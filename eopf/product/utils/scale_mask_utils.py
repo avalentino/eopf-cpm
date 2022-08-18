@@ -63,9 +63,9 @@ def _mask(var_data: da.Array, mask_info: "EOVarScaleMaskConfig") -> da.Array:
     """Estimate mask and apply it to var_data."""
     mask = False  # true for indexes out of bounds
     if mask_info.valid_min is not None:  # For these one we consider 0 as a valid valid_min/max
-        mask = da.logical_or(mask, var_data <= mask_info.valid_min)
+        mask = da.logical_or(mask, var_data < mask_info.valid_min)
     if mask_info.valid_max is not None:
-        mask = da.logical_or(mask, var_data >= mask_info.valid_max)
+        mask = da.logical_or(mask, var_data > mask_info.valid_max)
     # Special cases for fill_value that are incompatible with the valid_min/max exclusion.
     try:
         is_nan_fill_value = np.isnan(mask_info.fill_value)

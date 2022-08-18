@@ -128,15 +128,8 @@ def assert_eoobject_equal(obj1: "EOObject", obj2: "EOObject"):
 
 def assert_eovariable_equal(variable1: EOVariable, variable2: EOVariable):
     """Check both variables have the same data."""
-    if variable1.is_masked:
-        source_data = variable1.data.compute().data
-    else:
-        source_data = variable1.data.compute()
-
-    if variable2.is_masked:
-        target_data = variable2.data.compute().data
-    else:
-        target_data = variable2.data.compute()
+    source_data = variable1.data.compute()
+    target_data = variable2.data.compute()
 
     # some variable are scalled int (self.scale * int) and can have large atol.
     atol = max(EOVarScaleMaskConfig(variable1).scale or 1.0e-8, EOVarScaleMaskConfig(variable2).scale or 1.0e-8)

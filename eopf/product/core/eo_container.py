@@ -657,6 +657,7 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
         variables: list[str] = None,
     ) -> "EOContainer":
         output = self._init_similar()
+        retrieved_data: EOObject
         for n, v in self.variables:
             path = v.path
             short_name = v.attrs.get("short_name")
@@ -667,13 +668,13 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
                 and (short_name is None or short_name not in variables)
             ):
                 continue
-            data = v.subset(region, reference=reference, variables=variables)
-            if len(data) > 0:
-                output[n] = data
+            retrieved_data = v.subset(region, reference=reference, variables=variables)
+            if len(retrieved_data) > 0:
+                output[n] = retrieved_data
         for n, g in self.groups:
-            data = g._subset(region, reference, variables)
-            if len(data) > 0:
-                output[n] = data
+            retrieved_data = g._subset(region, reference, variables)
+            if len(retrieved_data) > 0:
+                output[n] = retrieved_data
         return output
 
     @abstractmethod

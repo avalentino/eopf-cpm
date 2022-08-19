@@ -48,6 +48,7 @@ class EOFormatterFactory(object):
                 ToImageSize,
                 ToInt,
                 ToISO8601,
+                ToList,
                 ToMean,
                 ToStr,
                 ToUNIXTimeSLSTRL1,
@@ -67,6 +68,7 @@ class EOFormatterFactory(object):
             self.register_formatter(ToBands)
             self.register_formatter(ToMean)
             self.register_formatter(ToDetectors)
+            self.register_formatter(ToList)
         else:
             # to implement another logic of importing formatters
             pass

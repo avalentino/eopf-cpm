@@ -78,7 +78,10 @@ class XMLAnglesAccessor(EOProductStore):
         else:
             return EOVariable(data=self.create_eo_variable(xpath_result))
 
-    def create_eo_variable(self, xpath_result: List[lxml.etree._Element]) -> xr.DataArray:
+    def create_eo_variable(
+        self,
+        xpath_result: List[lxml.etree._Element],
+    ) -> xr.DataArray:
         """
         This method is used to recover and create datasets with angles values stored under
         <<VALUES>> tag.
@@ -88,25 +91,30 @@ class XMLAnglesAccessor(EOProductStore):
             return self.get_values(f"{self._root.getpath(xpath_result[0])}/VALUES")
         else:
             array_order = []
-            max_detector_id = -1
+            detectors_set = set()
+            bands_set = set()
             max_shape: Any = (-1, -1)
             # Recover informations about each element in xpath's output (bandId, detectorId, data)
             for element in xpath_result:
                 # Get bandId and detectorID from parentID (i.e azimuth / zenith)
                 parent_node = element.getparent().getparent().attrib
                 band, detector = map(int, parent_node.values())
-                # Compute maximum detectorId
-                if detector > max_detector_id:
-                    max_detector_id = detector
+                detectors_set.add(detector)
+                bands_set.add(band)
                 data = self.get_values(f"{self._root.getpath(element)}/VALUES")
                 # Compute maximum data shape
                 if data.shape > max_shape:
                     max_shape = data.shape
                 array_order.append((band, detector, data))
+            data_shape = (len(bands_set), len(detectors_set), *max_shape)
+            # Create empty arrays for data
+            zs = np.zeros(shape=data_shape)
             # Map data to 4d array
-            zs = np.zeros(shape=(len(array_order), max_detector_id + 1, *max_shape))
+            detectors = sorted(list(detectors_set))
             for array_parser in array_order:
-                zs[array_parser[0]][array_parser[1]] = array_parser[2]
+                # Fill empty data array
+                row, column, data = array_parser[:3]
+                zs[row][detectors.index(column)] = data
             return xr.DataArray(zs, dims=["bands", "detectors", "y_tiepoints", "x_tiepoints"])
 
     def get_values(self, path: str) -> xr.DataArray:
@@ -149,18 +157,20 @@ class XMLAnglesAccessor(EOProductStore):
     def is_group(self, path: str) -> bool:
         if self.status != StorageStatus.OPEN:
             raise StoreNotOpenError()
-        if path.endswith("Values_List"):
+        _, _, xpath = EOFormatterFactory().get_formatter(path)
+        if xpath.endswith("Values_List"):
             return False
-        nodes_matched = self._root.xpath(path, namespaces=self._namespaces)
+        nodes_matched = self._root.xpath(xpath, namespaces=self._namespaces)
         return len(nodes_matched) == 1
 
     # docstr-coverage: inherited
     def is_variable(self, path: str) -> bool:
         if self.status != StorageStatus.OPEN:
             raise StoreNotOpenError()
-        if not path.endswith("Values_List"):
+        _, _, xpath = EOFormatterFactory().get_formatter(path)
+        if not xpath.endswith("Values_List"):
             return False
-        nodes_matched = self._root.xpath(path, namespaces=self._namespaces)
+        nodes_matched = self._root.xpath(xpath, namespaces=self._namespaces)
         return len(nodes_matched) == 1
 
     def iter(self, path: str) -> Iterator[str]:

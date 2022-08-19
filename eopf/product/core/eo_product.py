@@ -214,7 +214,7 @@ class EOProduct(EOContainer):
         self.attrs[self._TYPE_ATTR_STR] = type
         if short_names is None:
             short_names = dict()
-            if type != "":
+            if type not in ["", " ", "\x00"]:
                 mapping = self._mapping_factory.get_mapping(product_type=type)
                 for data_mapping in mapping["data_mapping"]:
                     if "short_name" in data_mapping and data_mapping.get("target_path", "") not in ["", "/"]:

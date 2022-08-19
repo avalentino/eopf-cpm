@@ -203,7 +203,7 @@
         {
             "short_name": "latitude_meteo",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:coordinates/latitude",
-            "target_path": "/coordinates/meteo/latitude_meteo",
+            "target_path": "/coordinates/meteo_grid/latitude_meteo",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -219,7 +219,7 @@
         {
             "short_name": "longitude_meteo",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:coordinates/longitude",
-            "target_path": "/coordinates/meteo/longitude_meteo",
+            "target_path": "/coordinates/meteo_grid/longitude_meteo",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -235,7 +235,7 @@
         {
             "short_name": "b01_60",
             "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B01_.*.jp2:value",
-            "target_path": "/measurements/r60m/b01",
+            "target_path": "/measurements/reflectances_60m/b01",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -259,7 +259,7 @@
         {
             "short_name": "b02_60",
             "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B02_.*.jp2:value",
-            "target_path": "/measurements/r60m/b02",
+            "target_path": "/measurements/reflectances_60m/b02",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -283,7 +283,7 @@
         {
             "short_name": "b03_60",
             "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B03_.*.jp2:value",
-            "target_path": "/measurements/r60m/b03",
+            "target_path": "/measurements/reflectances_60m/b03",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -307,7 +307,7 @@
         {
             "short_name": "b04_60",
             "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B04_.*.jp2:value",
-            "target_path": "/measurements/r60m/b04",
+            "target_path": "/measurements/reflectances_60m/b04",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -331,7 +331,7 @@
         {
             "short_name": "b05_60",
             "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B05_.*.jp2:value",
-            "target_path": "/measurements/r60m/b05",
+            "target_path": "/measurements/reflectances_60m/b05",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -355,7 +355,7 @@
         {
             "short_name": "b06_60",
             "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B06_.*.jp2:value",
-            "target_path": "/measurements/r60m/b06",
+            "target_path": "/measurements/reflectances_60m/b06",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -379,7 +379,7 @@
         {
             "short_name": "b07_60",
             "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B07_.*.jp2:value",
-            "target_path": "/measurements/r60m/b07",
+            "target_path": "/measurements/reflectances_60m/b07",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -403,7 +403,7 @@
         {
             "short_name": "b8a_60",
             "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B8A_.*.jp2:value",
-            "target_path": "/measurements/r60m/b8a",
+            "target_path": "/measurements/reflectances_60m/b8a",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -427,7 +427,7 @@
         {
             "short_name": "b09_60",
             "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B09_.*.jp2:value",
-            "target_path": "/measurements/r60m/b09",
+            "target_path": "/measurements/reflectances_60m/b09",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -451,7 +451,7 @@
         {
             "short_name": "b11_60",
             "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B11_.*.jp2:value",
-            "target_path": "/measurements/r60m/b11",
+            "target_path": "/measurements/reflectances_60m/b11",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -475,7 +475,7 @@
         {
             "short_name": "b12_60",
             "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B12_.*.jp2:value",
-            "target_path": "/measurements/r60m/b12",
+            "target_path": "/measurements/reflectances_60m/b12",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -499,7 +499,7 @@
 	    {
             "short_name": "aot_60",
             "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_AOT_.*.jp2:value",
-            "target_path": "/measurements/r60m/aot",
+            "target_path": "/measurements/reflectances_60m/aot",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -523,7 +523,7 @@
 	    {
             "short_name": "wvc_60",
             "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_WVP_.*.jp2:value",
-            "target_path": "/measurements/r60m/wvc",
+            "target_path": "/measurements/reflectances_60m/wvc",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -547,7 +547,7 @@
 	    {
             "short_name": "scl_60",
             "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_SCL_.*.jp2:value",
-            "target_path": "/measurements/r60m/scl",
+            "target_path": "/measurements/reflectances_60m/scl",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -810,7 +810,7 @@
         },
 	    {
             "short_name": "aot_20",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_AOT_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*_AOT_.*.jp2:value",
             "target_path": "/measurements/r20m/aot",
             "item_format": "jp2",
             "parameters": {
@@ -2055,7 +2055,7 @@
             "source_path": "GRANULE/[^/]*/MTD_TL.xml",
             "target_path": "/conditions/geometry/mean_vaa",
             "item_format": "xmlangles",
-            "local_path": "to_mean(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/AZIMUTH_ANGLE)",
+            "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/AZIMUTH_ANGLE)",
             "accessor_config": {
                 "namespace": "xml_mapping/namespace"
             },
@@ -2075,7 +2075,7 @@
             "source_path": "GRANULE/[^/]*/MTD_TL.xml",
             "target_path": "/conditions/geometry/mean_vza",
             "item_format": "xmlangles",
-            "local_path": "to_mean(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/ZENITH_ANGLE)",
+            "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/ZENITH_ANGLE)",
             "accessor_config": {
                 "namespace": "xml_mapping/namespace"
             },
@@ -2091,9 +2091,9 @@
             }
         },
         {
-            "short_name": " total_column_water_vapour",
+            "short_name": "total_column_water_vapour",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:tcwv",
-            "target_path": "/conditions/meteo/tcwv",
+            "target_path": "/conditions/meteo_grid/tcwv",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2109,7 +2109,7 @@
         {
             "short_name": "mean_sea_level_pressure",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:msl",
-            "target_path": "/conditions/meteo/mslp",
+            "target_path": "/conditions/meteo_grid/mslp",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2125,7 +2125,7 @@
         {
             "short_name": "total_column_ozone",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:tco3",
-            "target_path": "/conditions/meteo/tco3",
+            "target_path": "/conditions/meteo_grid/tco3",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2141,7 +2141,7 @@
         {
             "short_name": "eastward_wind",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:u10",
-            "target_path": "/conditions/meteo/u10",
+            "target_path": "/conditions/meteo_grid/u10",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2157,7 +2157,7 @@
         {
             "short_name": "northward_wind",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:v10",
-            "target_path": "/conditions/meteo/v10",
+            "target_path": "/conditions/meteo_grid/v10",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2173,7 +2173,7 @@
         {
             "short_name": "relative_humidity",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:r",
-            "target_path": "/conditions/meteo/rh",
+            "target_path": "/conditions/meteo_grid/rh",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2189,7 +2189,7 @@
         {
             "short_name": "geopotential",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:z",
-            "target_path": "/conditions/meteo/geopotential",
+            "target_path": "/conditions/meteo_grid/geopotential",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2204,7 +2204,7 @@
         {
             "short_name": "aod469",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:aod469",
-            "target_path": "/conditions/meteo/aod469",
+            "target_path": "/conditions/meteo_grid/aod469",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2219,7 +2219,7 @@
         {
             "short_name": "aod550",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:aod550",
-            "target_path": "/conditions/meteo/aod550",
+            "target_path": "/conditions/meteo_grid/aod550",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2234,7 +2234,7 @@
         {
             "short_name": "aod670",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:aod670",
-            "target_path": "/conditions/meteo/aod670",
+            "target_path": "/conditions/meteo_grid/aod670",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2249,7 +2249,7 @@
         {
             "short_name": "aod865",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:aod865",
-            "target_path": "/conditions/meteo/aod865",
+            "target_path": "/conditions/meteo_grid/aod865",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2264,7 +2264,7 @@
         {
             "short_name": "aod1240",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:aod1240",
-            "target_path": "/conditions/meteo/aod1240",
+            "target_path": "/conditions/meteo_grid/aod1240",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2279,7 +2279,7 @@
         {
             "short_name": "black_carbon_aod550",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:bcaod550",
-            "target_path": "/conditions/meteo/bcaod550",
+            "target_path": "/conditions/meteo_grid/bcaod550",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2294,7 +2294,7 @@
         {
             "short_name": "dust_aod550",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:duaod550",
-            "target_path": "/conditions/meteo/duaod550",
+            "target_path": "/conditions/meteo_grid/duaod550",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2309,7 +2309,7 @@
         {
             "short_name": "organic_matter_aod550",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:omaod550",
-            "target_path": "/conditions/meteo/omaod550",
+            "target_path": "/conditions/meteo_grid/omaod550",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2324,7 +2324,7 @@
         {
             "short_name": "sea_salt_aod550",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:ssaod550",
-            "target_path": "/conditions/meteo/ssaod550",
+            "target_path": "/conditions/meteo_grid/ssaod550",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2339,7 +2339,7 @@
         {
             "short_name": "sulphate_aod550",
             "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:suaod550",
-            "target_path": "/conditions/meteo/suaod550",
+            "target_path": "/conditions/meteo_grid/suaod550",
             "item_format": "grib",
             "parameters": {
                 "attributes": {
@@ -2496,7 +2496,6 @@
         "percentage of pixels classified as cloud shadow in the tile": "Quality_Indicators_Info/CLOUD_SHADOW_PERCENTAGE",
         "percentage of pixels classified as vegetation in the tile": "Quality_Indicators_Info/VEGETATION_PERCENTAGE",
         "percentage of pixels classified as no-vegetation in the tile": "Quality_Indicators_Info/NOT_VEGETATED_PERCENTAGE",
-        "percentage of pixels classified as water in the tile": "Quality_Indicators_Info/WATER_PERCENTAGE",
         "percentage of pixels classified as water in the tile": "Quality_Indicators_Info/WATER_PERCENTAGE",
         "percentage of pixels unclassified in the tile": "Quality_Indicators_Info/UNCLASSIFIED_PERCENTAGE",
         "percentage of pixels classified as cloud with medium probability in the tile": "Quality_Indicators_Info/MEDIUM_PROBA_CLOUDS_PERCENTAGE",

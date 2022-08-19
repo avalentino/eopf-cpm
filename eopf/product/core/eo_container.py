@@ -660,11 +660,20 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
         for n, v in self.variables:
             path = v.path
             short_name = v.attrs.get("short_name")
-            if variables is not None and path not in variables and (short_name is None or short_name not in variables):
+            if (
+                not path.startswith("/coordinates")
+                and variables is not None
+                and path not in variables
+                and (short_name is None or short_name not in variables)
+            ):
                 continue
-            output[n] = v.subset(region, reference=reference, variables=variables)
+            data = v.subset(region, reference=reference, variables=variables)
+            if len(data) > 0:
+                output[n] = data
         for n, g in self.groups:
-            output[n] = g._subset(region, reference, variables)
+            data = g._subset(region, reference, variables)
+            if len(data) > 0:
+                output[n] = data
         return output
 
     @abstractmethod

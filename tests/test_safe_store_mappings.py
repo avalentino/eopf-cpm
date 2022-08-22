@@ -174,9 +174,9 @@ def test_convert_test_mapping(
         # S1 (L0 / L1 / OCN L2), S2 L1C / L2, S3 (L0, OLCI L1/L2, SLSTR L1/L2, SRAL L1/L2 , SYN L2 )
 
         # ####################### S1 product type conversions ########################
-        # ---> S1/Level 0 - tests -> MAPPING not available
-        # (lazy_fixture("S1_IW_RAW_ZIP"), lazy_fixture("S1_IW_RAW_MAPPING"), ".SAFE", EOSafeStore, 0,),
-        # (lazy_fixture("S1_IW_RAW_ZIP"), lazy_fixture("S1_IW_RAW_MAPPING"), ".zarr", EOZarrStore, 0,),
+        # ---> S1/Level 0 - tests 
+        (lazy_fixture("S1_L0"), lazy_fixture("S1_L0_MAPPING"), ".SAFE", EOSafeStore, 0,),
+        (lazy_fixture("S1_L0"), lazy_fixture("S1_L0_MAPPING"), ".zarr", EOZarrStore, 0,),
 
         # ---> S1/Level 1 - tests -> MAPPING not available
         # (lazy_fixture("S1_IW_SLC_ZIP"), lazy_fixture("S1_IW_SLC_MAPPING"), ".SAFE", EOSafeStore, 0,),
@@ -229,7 +229,8 @@ def test_convert_test_mapping(
         (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), ".nc", EONetCDFStore, 0),
 
         # ####################### S3 product type conversions ########################
-        # ---> S3/Level 0 - tests -> NO PRODUCTS AVAILABLE
+        # ---> S3/Level 0 - tests 
+        (lazy_fixture("S3_L0"), lazy_fixture("S3_L3_MAPPING"), ".zarr", EOZarrStore, 0,),
         # ---> S3/Level 1/2 - tests
         # S3_OL_1 product type conversions
         # (lazy_fixture("S3_OL_1_EFR_ZIP"), lazy_fixture("S3_OL_1_EFR_MAPPING"), ".SEN3", EOSafeStore, 1),

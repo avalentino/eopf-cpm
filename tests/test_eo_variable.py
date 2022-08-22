@@ -1,4 +1,5 @@
 import operator
+from typing import Optional
 
 import numpy as np
 import pytest
@@ -6,6 +7,7 @@ import xarray
 from hypothesis import given
 from hypothesis import strategies as st
 from hypothesis.extra import numpy as xps
+from pytest_lazyfixture import lazy_fixture
 
 from eopf.product.core import EOVariable
 
@@ -420,3 +422,53 @@ def test_conversion_failed(dask_client_all, a, conv, exc):
         conv(a)
     with pytest.raises(exc):
         conv(a._data)
+
+
+@pytest.fixture
+def indexable_eovar():
+    return EOVariable("a_name", data=np.random.sample(size=(20, 20)))
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "variable, region, variables, reference",
+    [
+        (lazy_fixture("indexable_eovar"), (0, 0, 10, 10), None, lazy_fixture("indexable_eovar")),
+        (lazy_fixture("indexable_eovar"), (3, 3, 10, 17), None, lazy_fixture("indexable_eovar")),
+        (
+            lazy_fixture("indexable_eovar"),
+            (3, 1, 10, 17),
+            list(map(lambda x: f"/measurements/image/{x:02d}", range(0, 20, 3))),
+            lazy_fixture("indexable_eovar"),
+        ),
+        (lazy_fixture("indexable_eovar"), (3, 1, 10, 17), None, lazy_fixture("indexable_eovar")),
+        (
+            lazy_fixture("indexable_eovar"),
+            (3, 1, 10, 17),
+            list(map(lambda x: f"/measurements/image/{x:02d}", range(0, 20, 3))),
+            lazy_fixture("indexable_eovar"),
+        ),
+    ],
+)
+def test_indexing_and_filtering(
+    variable: EOVariable,
+    region: tuple[int, int, int, int],
+    variables: Optional[list[str]],
+    reference: str,
+):
+    x = variable.subset(region, variables=variables, reference=reference)
+    assert isinstance(x, EOVariable)
+    start_x, end_x = region[0], region[0] + region[2]
+    start_y, end_y = region[1], region[1] + region[3]
+
+    assert all(size in (region[2], region[3]) for size in x.sizes.values())
+    if len(x.dims) == 2:
+        assert np.array_equal(
+            variable[start_x:end_x, start_y:end_y],
+            x,
+        )
+    else:
+        if x.dims[0] == region[2]:
+            assert np.array_equal(variable[start_x:end_x], x)
+        else:
+            assert np.array_equal(variable[start_y:end_y], x)

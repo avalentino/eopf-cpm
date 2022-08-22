@@ -37,7 +37,7 @@ Filtering an EOProduct
 
 :py:class:`~eopf.product.core.eo_product.EOProduct` is a hierarchy of :py:class:`~eopf.product.core.eo_group.EOGroup` and :py:class:`~eopf.product.core.eo_variable.EOVariable`.
 In many cases it can be usefull to extract a subpart of an EOProduct by providing a bounding box or a geographic region.
-For that, you can use the :py:method:`~eopf.product.core.eo_product.EOProduct.subset`:
+For that, you can use the :py:meth:`~eopf.product.core.eo_product.EOProduct.subset`.
 
     .. jupyter-execute::
 
@@ -47,21 +47,20 @@ For that, you can use the :py:method:`~eopf.product.core.eo_product.EOProduct.su
 
         image = product.add_group("measurements/image")
         for i in map(lambda x: f"{x:02d}", range(20)):
-            image.add_variable(i, data=np.random.sample(size=(20, 20)))
+            image.add_variable(i, data=np.random.sample(size=(20, 20)), dims=("rows", "columns"), attrs={"coordinates": "lat lon"})
+        product.coordinates.add_variable("lat", data=[range(20), range(20)], dims=("rows", "columns"))
+        product.coordinates.add_variable("lon", data=[range(20), range(20)], dims=("rows", "columns"))
 
-        product.subset(region=(0,3, 11, 5))
+        product.subset(region=(0, 3, 11, 5))
 
-:py:method:`~eopf.product.core.eo_product.EOProduct.subset` can also be used to select only specific variables:
+:py:meth:`~eopf.product.core.eo_product.EOProduct.subset` can also be used to select only specific variables:
 
     .. jupyter-execute::
 
-        product.subset(region=(0,3, 11, 5), variables=[f"/measurements/image/{i:02d}" for i in range(0,10, 2)])
+        product.subset(region=(0, 3, 11, 5), variables=[f"/measurements/image/{i:02d}" for i in range(0,10, 2)])
 
 It's possible to give a geo region instead of a bbox region:
 
     .. jupyter-execute::
-
-        product.coordinates.add_variable("lat", data=range(20))
-        product.coordinates.add_variable("lon", data=range(20))
 
         product.subset(geo_region=(12.2, 11.5, 0.3, 0.3))

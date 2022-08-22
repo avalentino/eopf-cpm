@@ -489,20 +489,6 @@
             }
         },
         {
-            "short_name": "agc_ku_plrm",
-            "target_path": "/measurements/plmr/agc_ku",
-            "source_path": "measurement_l1bs.nc:agc_ku_l1bs_echo_plrm",
-            "item_format": "netcdf",
-            "attributes": {
-                "long_name": "corrected AGC for ku band: l1bs_echo_plrm mode",
-                "scale_factor": 0.01,
-                "add_offset": 0.0,
-                "units": "dB ",
-                "comment": "AGC corrected for instrumental errors",
-                "_FillValue": 2147483647
-            }
-        },
-        {
             "short_name": "cog_cor_plrm",
             "target_path": "/measurements/plmr/cog_cor",
             "source_path": "measurement_l1bs.nc:cog_cor_l1bs_echo_plrm",

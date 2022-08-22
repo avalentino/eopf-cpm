@@ -2034,432 +2034,69 @@
             "item_format": "misc"
         },
         {
-            "short_name": "metadata",
-            "source_path": "manifest.safe",
-            "target_path": "/",
-            "item_format": "xmlmetadata",
-            "accessor_config": {
-                "mapping": "metadata_mapping/manifest",
-                "namespaces": "metadata_mapping/namespaces"
-            }
+          "short_name": "stac_discovery",
+          "target_path": "",
+          "source_path": "manifest.safe",
+          "item_format": "xmlmetadata",
+          "accessor_config": {
+                "mapping": "stac_discovery_manifest",
+                "namespaces": "namespaces"
+          }
         },
         {
-            "short_name": "metadata",
+            "short_name": "stac_discovery",
+            "target_path": "",
             "source_path": "MTD_MSIL1C.xml",
-            "target_path": "/",
             "item_format": "xmlmetadata",
             "accessor_config": {
-                "mapping": "metadata_mapping/MTD_MSIL1C",
-                "namespaces": "metadata_mapping/namespaces"
-            }
-        },
-        {
-            "short_name": "metadata",
-            "source_path": "/GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/",
-            "item_format": "xmlmetadata",
-            "accessor_config": {
-                "mapping": "metadata_mapping/MTD_TL",
-                "namespaces": "metadata_mapping/namespaces"
-            }
-        },
-        {
-            "short_name": "metadata",
-            "source_path": "(MTD_MSIL1C|Level-1C_Tile_Metadata_File).xml",
-            "target_path": "/",
-            "item_format": "xmlmetadata",
-            "accessor_config": {
-                "mapping": "EO_attributes",
-                "namespaces": "metadata_mapping/namespaces"
+                "mapping": "stac_discovery_metadata",
+                "namespaces": "namespaces"
             }
         }
     ],
 
-   	"stac_discovery": {
-	  "product_type": "S2MSINOL1C_",
-      "type": "Feature",
-      "stac_version": "1.0.0",
-      "stac_extensions": [
-        "https://stac-extensions.github.io/eopf/v1.0.0/schema.json"
-      ],
-      "ID": "S2MSINOL1C_...",
-      "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:posList)",
-      "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:posList)",
+    "stac_discovery_manifest": {
+        "type": "Text(Feature)",
+        "stac_version": "Text(1.0.0)",
+        "stac_extensions": [
+          "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)"
+        ],
+        "ID": "Text(S2MSINOL1C_...)",
+        "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:coordinates)",
+        "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:coordinates)"
+    },
 
+   	"stac_discovery_metadata": {
       "properties": {
-        "datetime": "null",
-        "start_datetime": "n1:Level-1C_User_Product/n1:General_Info/Product_Info/PRODUCT_START_TIME",
-        "end_datetime": "n1:Level-1C_User_Product/n1:General_Info/Product_Info/PRODUCT_STOP_TIME",
-        "created": "n1:Level-1C_User_Product/n1:General_Info/Product_Info/GENERATION_TIME",
-        "platform": "n1:Level-1C_User_Product/n1:General_Info/Datatake/SPACECRAFT_NAME",
-        "instrument": "Multi Spectral Imager MSI",
+        "datetime": "Text(null)",
+        "start_datetime": "n1:General_Info/Product_Info/PRODUCT_START_TIME",
+        "end_datetime": "n1:General_Info/Product_Info/PRODUCT_STOP_TIME",
+        "created": "n1:General_Info/Product_Info/GENERATION_TIME",
+        "platform": "n1:General_Info/Product_Info/Datatake/SPACECRAFT_NAME",
+        "instrument": "Text(Multi Spectral Imager MSI)",
         "eopf:product": {
-          "name": "n1:Level-1C_User_Product/n1:General_Info/Product_Info/PRODUCT_URI",
-          "timeliness": "NRT",
-          "instrument_mode": "n1:Level-1C_User_Product/n1:General_Info/Product_Info/Datatake/DATATAKE_TYPE",
-	      "data_take_ID": "n1:Level-1C_User_Product/n1:General_Info/DATASTRIP_ID",
-          "absolute_orbit_number": "n1:Level-1C_User_Product/n1:General_Info/Datatake/AbsoluteOrbitNumber",
-          "relative_orbit_number": "n1:Level-1C_User_Product/n1:General_Info/Datatake/SENSING_ORBIT_NUMBER",
-          "ground_track_direction": "n1:Level-1C_User_Product/n1:General_Info/Datatake/SENSING_ORBIT_DIRECTION"
+          "name": "n1:General_Info/Product_Info/PRODUCT_URI",
+          "timeliness": "Text(NRT)",
+          "instrument_mode": "n1:General_Info/Product_Info/Datatake/DATATAKE_TYPE",
+	      "data_take_ID": "n1:General_Info/Product_Info/Datatake/@datatakeIdentifier",
+          "absolute_orbit_number": "is_optional(n1:General_Info/Product_Info/Datatake/AbsoluteOrbitNumber)",
+          "relative_orbit_number": "to_int(n1:General_Info/Product_Info/Datatake/SENSING_ORBIT_NUMBER)",
+          "ground_track_direction": "n1:General_Info/Product_Info/Datatake/SENSING_ORBIT_DIRECTION"
         }
       }
     },
 
-    "EO_attributes": {
-        "UTM_zone_identification": "n1:Level-1C_User_Product/n1:General_Info/Product_Info/TILE_ID",
-        "mean_sensing_time": "n1:Level-1C_User_Product/n1:General_Info/SENSING_TIME",
-        "horizontal CRS name": "n1:Level-1C_User_Product/n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_NAME",
-        "horizonatl CRS code": "n1:Level-1C_User_Product/n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_CODE",
-        "image dimensions (nrows,ncols) for each spectral band resolution": "n1:Level-1C_User_Product/n1:Geometric_Info/Tile_Geocoding/Size",
-        "image geoposition (ULX,ULY) for each spectral band resolution": "n1:Level-1C_User_Product/n1:Geometric_Info/Tile_Geocoding/Geoposition",
-        "mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors": "n1:Level-1C_User_Product/n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle",
-        "mean_sun_zenith_angle_in_deg_for_all_bands_all_detectors": "n1:Level-1C_User_Product/n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle",
-        "percentage_of_cloud_coverage": "n1:Level-1C_User_Product/n1:Quality_Indicators_Info/CLOUDY_PIXEL_PERCENTAGE",
-        "percentage_of_degraded_MSI_data": "n1:Level-1C_User_Product/n1:Quality_Indicators_Info/DEGRADED_MSI_DATA_PERCENTAGE",
-		"percentage_of_degraded_MSI_data2": "/n1:Level-1C_Tile_ID/n1:Quality_Indicators_Info/Image_Content_QI/DEGRADED_MSI_DATA_PERCENTAGE",
-        "percentage_of_snow_or_ice_coverage": "n1:Level-1C_User_Product/n1:Quality_Indicators_Info/SNOW_PIXEL_PERCENTAGE",
-        "processing level": "n1:Level-1C_User_Product/n1:General_Info/Product_Info/PROCESSING_LEVEL",
-        "processing baseline": "n1:Level-1C_User_Product/n1:General_Info/Product_Info/PROCESSING_BASELINE",
-        "reflectance_correction_factor_from_the_Sun-Earth_distance_variation_computed_using_the_acquisition_date": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/U",
-        "NUC_table_ID": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/NUC_TABLE_ID",
-		"L0_ephemeris_data_quality": "n1:Level-1C_User_Product/n1:Quality_Indicators_Info/Geometric_Info/Geometric_QI/EPHEMERIS_QUALITY",
-        "L0_ancillary_data_quality": "n1:Level-1C_User_Product/n1:Quality_Indicators_Info/Geometric_Info/Geometric_QI/ANCILLARY_QUALITY",
-        "absolute_location_assessment_from_AOCS": "n1:Level-1C_User_Product/n1:Quality_Indicators_Info/Geometric_Info/Geometric_QI/Absolute_Location",
-        "planimetric_stability_assessment_from_AOCS": "n1:Level-1C_User_Product/n1:Quality_Indicators_Info/Geometric_Info/Geometric_QI/Planimetric_Stability",
-        "multispectral_registration_assessment": "n1:Level-1C_User_Product/n1:Quality_Indicators_Info/Geometric_Info/Geometric_QI/Multi_Spectral_Registration",
+    "namespaces": {
+        "xfdu": "urn:ccsds:schema:xfdu:1",
+        "gml": "http://www.opengis.net/gml",
+        "safe": "http://www.esa.int/safe/sentinel/1.1",
+        "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
+        "sentinel3": "http://www.esa.int/safe/sentinel/sentinel-3/1.0",
+        "olci": "http://www.esa.int/safe/sentinel/sentinel-3/olci/1.0",
+        "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/User_Product_Level-1C.xsd",
+        "xsi": "http://www.w3.org/2001/XMLSchema-instance"
+    },
 
-    "band_descriptions": {
-      "b01" : {
-	    "units": "nm",
-        "central_wavelength": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/CENTRAL",
-		"wavelength_min": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MIN",
-		"wavelength_max": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MAX",
-        "bandwidth": 20.0,
-		"spectral_response_step": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/STEP",
-		"spectral_response_values": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/VALUES",
-        "physical_gain": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS",
-        "solar_irradiance_W/m2/microm": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Solar_Irradiance_List",
-        "spatial_resolution_m": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE",
-        "onboard_integration_time_ms": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME"
-      },
-      "b02" : {
-	    "units": "nm",
-        "central_wavelength": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/CENTRAL",
-		"wavelength_min": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MIN",
-		"wavelength_max": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MAX",
-        "bandwidth": 65.0,
-		"spectral_response_step": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/STEP",
-		"spectral_response_values": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/VALUES",
-        "physical_gain": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS",
-        "solar_irradiance_W/m2/microm": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Solar_Irradiance_List",
-        "spatial_resolution_m": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE",
-        "onboard_integration_time_ms": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME"
-      },
-      "b03" : {
-	    "units": "nm",
-        "central_wavelength": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/CENTRAL",
-		"wavelength_min": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MIN",
-		"wavelength_max": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MAX",
-        "bandwidth": 35.0,
-		"spectral_response_step": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/STEP",
-		"spectral_response_values": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/VALUES",
-        "physical_gain": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS",
-        "solar_irradiance_W/m2/microm": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Solar_Irradiance_List",
-        "spatial_resolution_m": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE",
-        "onboard_integration_time_ms": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME"
-      },
-	  "b04" : {
-	    "units": "nm",
-        "central_wavelength": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/CENTRAL",
-		"wavelength_min": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MIN",
-		"wavelength_max": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MAX",
-        "bandwidth": 30.0,
-		"spectral_response_step": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/STEP",
-		"spectral_response_values": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/VALUES",
-        "physical_gain": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS",
-        "solar_irradiance_W/m2/microm": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Solar_Irradiance_List",
-        "spatial_resolution_m": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE",
-        "onboard_integration_time_ms": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME"
-      },
-	  "b05" : {
-	    "units": "nm",
-        "central_wavelength": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/CENTRAL",
-		"wavelength_min": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MIN",
-		"wavelength_max": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MAX",
-        "bandwidth": 15.0,
-		"spectral_response_step": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/STEP",
-		"spectral_response_values": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/VALUES",
-        "physical_gain": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS",
-        "solar_irradiance_W/m2/microm": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Solar_Irradiance_List",
-        "spatial_resolution_m": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE",
-        "onboard_integration_time_ms": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME"
-      },
-      "b06" : {
-	    "units": "nm",
-        "central_wavelength": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/CENTRAL",
-		"wavelength_min": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MIN",
-		"wavelength_max": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MAX",
-        "bandwidth": 13.0,
-		"spectral_response_step": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/STEP",
-		"spectral_response_values": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/VALUES",
-        "physical_gain": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS",
-        "solar_irradiance_W/m2/microm": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Solar_Irradiance_List",
-        "spatial_resolution_m": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE",
-        "onboard_integration_time_ms": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME"
-      },
-      "b07" : {
-	    "units": "nm",
-        "central_wavelength": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/CENTRAL",
-		"wavelength_min": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MIN",
-		"wavelength_max": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MAX",
-        "bandwidth": 19.0,
-		"spectral_response_step": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/STEP",
-		"spectral_response_values": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/VALUES",
-        "physical_gain": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS",
-        "solar_irradiance_W/m2/microm": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Solar_Irradiance_List",
-        "spatial_resolution_m": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE",
-        "onboard_integration_time_ms": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME"
-      },
-      "b08" : {
-	    "units": "nm",
-        "central_wavelength": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/CENTRAL",
-		"wavelength_min": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MIN",
-		"wavelength_max": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MAX",
-        "bandwidth": 105.0,
-		"spectral_response_step": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/STEP",
-		"spectral_response_values": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/VALUES",
-        "physical_gain": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS",
-        "solar_irradiance_W/m2/microm": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Solar_Irradiance_List",
-        "spatial_resolution_m": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE",
-        "onboard_integration_time_ms": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME"
-      },
-      "b8a" : {
-	    "units": "nm",
-        "central_wavelength": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/CENTRAL",
-		"wavelength_min": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MIN",
-		"wavelength_max": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MAX",
-        "bandwidth": 21.0,
-		"spectral_response_step": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/STEP",
-		"spectral_response_values": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/VALUES",
-        "physical_gain": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS",
-        "solar_irradiance_W/m2/microm": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Solar_Irradiance_List",
-        "spatial_resolution_m": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE",
-        "onboard_integration_time_ms": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME"
-      },
-      "b09" : {
-	    "units": "nm",
-        "central_wavelength": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/CENTRAL",
-		"wavelength_min": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MIN",
-		"wavelength_max": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MAX",
-        "bandwidth": 20.0,
-		"spectral_response_step": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/STEP",
-		"spectral_response_values": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/VALUES",
-        "physical_gain": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS",
-        "solar_irradiance_W/m2/microm": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Solar_Irradiance_List",
-        "spatial_resolution_m": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE",
-        "onboard_integration_time_ms": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME"
-      },
-      "b10" : {
-	    "units": "nm",
-        "central_wavelength": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/CENTRAL",
-		"wavelength_min": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MIN",
-		"wavelength_max": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MAX",
-        "bandwidth": 29.0,
-		"spectral_response_step": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/STEP",
-		"spectral_response_values": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/VALUES",
-        "physical_gain": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS",
-        "solar_irradiance_W/m2/microm": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Solar_Irradiance_List",
-        "spatial_resolution_m": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE",
-        "onboard_integration_time_ms": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME"
-      },
-      "b11" : {
-	    "units": "nm",
-        "central_wavelength": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/CENTRAL",
-		"wavelength_min": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MIN",
-		"wavelength_max": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MAX",
-        "bandwidth": 90.0,
-		"spectral_response_step": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/STEP",
-		"spectral_response_values": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/VALUES",
-        "physical_gain": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS",
-        "solar_irradiance_W/m2/microm": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Solar_Irradiance_List",
-        "spatial_resolution_m": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE",
-        "onboard_integration_time_ms": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME"
-      },
-      "b12" : {
-	    "units": "nm",
-        "central_wavelength": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/CENTRAL",
-		"wavelength_min": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MIN",
-		"wavelength_max": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/Wavelength/MAX",
-        "bandwidth": 180.0,
-		"spectral_response_step": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/STEP",
-		"spectral_response_values": "n1:Level-1C_User_Product/n1:Image_Data_Info/Radiometric_Info/Spectral_Information_List/Spectral_Informatio/Spectral_Response/VALUES",
-        "physical_gain": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS",
-        "solar_irradiance_W/m2/microm": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Solar_Irradiance_List",
-        "spatial_resolution_m": "n1:Level-1C_User_Product/n1:General_Info/Product_Image_Characteristics/Spectral_Information/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE",
-        "onboard_integration_time_ms": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME"
-      }
-    },
-    "meteo": {
-      "source": "ECMWF",
-      "type": "FORECAST"
-    },
-    "flags": {
-      "onboard_compression_flag": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/COMPRESS_MODE",
-      "onboard_equalization_flag": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/EQUALIZATION_MODE",
-      "SWIR_rearrangement_flag": "n1:Image_Data_Info/Radiometric_Info/SWIR_REARRANGEMENT_PROC",
-      "optical_crosstalk_correction_flag": "n1:Image_Data_Info/Radiometric_Info/CROSSTALK_OPTICAL_PROC",
-      "electronic_crosstalk_correction_flag": "n1:Image_Data_Info/Radiometric_Info/CROSSTALK_ELECTRONIC_PROC",
-      "geometric_refinement_flag": "n1:Image_Data_Info/Geometric_Info/Image_Refining"
-    },
-    "geometric_refinement": {
-       "geometric_refining_model_parameters": "n1:Quality_Indicators_Info/Geometric_Info/RGM",
-       "geometric_refining_quality": "n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality",
-       "geometric_refinement_results": "n1:Image_Data_Info/Geometric_Info/Image_Refining",
-       "applied_refining_corrections": "n1:Image_Data_Info/Geometric_Info/Refined_Corrections_List",
-       "mean_value_of_residual_displacements_at_all_tie_points_after_refinement_m": "n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality",
-       "standard_deviation_of_residual_displacements_at_all_tie_points_after_refinement_m": "n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality",
-       "spectral_band_of_reference": "n1:Image_Data_Info/Geometric_Info/Image_Refining/Refining_Characteristics/REFERENCE_BAND"
-    }
-  },
-
-  "processingHistory": [
-  { "type": "Raw Data",
-    "processor": null,
-    "processingTime": "2022-02-19T20:24:05.793694",
-    "output": "Downlinked Stream"
-  },
-  { "type": "Level-0 Product",
-    "processor": "L0",
-    "organisation": "ESA",
-    "processingEntity": "???",
-    "processingTime": "2022-02-19T20:52:44.750534",
-    "inputs": "Downlinked Stream",
-    "output": "S2MSINOL0__etc"
-  },
-  { "type": "Level-1A Product",
-    "processor": "Sentinel-2 IPF",
-    "version": "???",
-    "organisation": "ESA",
-    "processingEntity": "???",
-    "processingTime": "2022-02-19T20:55:28.000000",
-    "inputs": {
-      "used DEM file name": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
-      "used GRI file name": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/GRI_FILENAME",
-      "used IERS file name": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
-      "used ECMWF file names": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
-      "used CAMS file names": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/CAMS_DATA_REF",
-      "list of used processing parameters file names": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/GIPP_FILENAME",
-      "Level-0 Product": "S2MSINOL0__etc"
-    },
-    "output": "S2MSINOL1A_etc"
-  },
-  { "type": "Level-1B Product",
-    "processor": "Sentinel-2 IPF",
-    "version": "???",
-    "organisation": "ESA",
-    "processingEntity": "???",
-    "processingTime": "2022-02-19T20:56:58.000000",
-    "inputs": {
-      "used DEM file name": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
-      "used GRI file name": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/GRI_FILENAME",
-      "used IERS file name": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
-      "used ECMWF file names": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
-      "used CAMS file names": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/CAMS_DATA_REF",
-      "list of used processing parameters file names": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/GIPP_FILENAME",
-      "Level-1A Product": "S2MSINOL1A_etc"
-    },
-    "output": "S2MSINOL1B_etc"
-  },
-  { "type": "Level-1C Product",
-    "processor": "Sentinel-2 IPF",
-    "version": "???",
-    "organisation": "ESA",
-    "processingEntity": "???",
-    "processingTime": "2022-02-19T21:06:05.000000",
-    "inputs": {
-      "used DEM file name": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
-      "used GRI file name": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/GRI_FILENAME",
-      "used IERS file name": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
-      "used ECMWF file names": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
-      "used CAMS file names": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/CAMS_DATA_REF",
-      "list of used processing parameters file names": "n1:Level-1C_User_Product/n1:Auxiliary_Data_Info/GIPP_FILENAME",
-      "Level-1B Product": "S2MSINOL1B_etc"
-    },
-    "output": "S2MSINOL1C_etc"
-  }
-  ],
-
-   "metadata_mapping": {
-        "manifest": {
-            "OM_EOP": {
-                "procedure": {
-                    "platform": {
-                        "shortName": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:familyName",
-                        "serialIdentifier": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:number"
-                    },
-                    "instrument": {
-                        "shortName": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:familyName/@abbreviation"
-                    },
-                    "acquistionParameters": {
-                        "orbitNumber": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber",
-                        "orbitDirection": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber/@groundTrackDirection"
-                    }
-                },
-                "featureOfInterest": {
-                    "multiExtentOf": "metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:coordinates"
-                },
-                "result": {
-                    "product": {
-                        "fileName": "dataObjectSection/dataObject/byteStream/fileLocation/@href"
-                    }
-                },
-                "metadataProperty": {
-                    "processing": {
-                        "processingDate": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/@start",
-                        "processorName": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/@name"
-                    }
-                }
-            }
-        },
-        "MTD_MSIL1C": {
-            "OM_EOP": {
-                "featureOfInterest": {
-                    "multiExtentOf": "metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList"
-                },
-                "result": {
-                    "cloudCoverPercentage": "n1:Quality_Indicators_Info/Cloud_Coverage_Assessment",
-                    "snowCoverPercentage": "n1:Quality_Indicators_Info/Snow_Coverage_Assessment"
-                },
-                "metadataProperty": {
-                    "doi": "n1:General_Info/Product_Info/PRODUCT_DOI",
-                    "productType": "n1:General_Info/Product_Info/PRODUCT_TYPE",
-                    "productQualityStatus": "n1:Quality_Indicators_Info/Quality_Control_Checks/Quality_Inspections/quality_check['GENERAL_QUALITY']"
-                }
-            }
-        },
-
-        "namespaces": {
-            "xfdu": "urn:ccsds:schema:xfdu:1",
-            "gml": "http://www.opengis.net/gml",
-            "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
-            "safe": "http://www.esa.int/safe/sentinel/1.1",
-            "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/User_Product_Level-1C.xsd",
-            "xsi": "http://www.w3.org/2001/XMLSchema-instance"
-        }
-    },
     "xml_mapping": {
         "namespace": {
             "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1C_Tile_Metadata.xsd"

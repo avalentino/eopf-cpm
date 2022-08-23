@@ -93,6 +93,8 @@ unit-tests:
 
 integration-tests:
   stage: test
+  only:
+  - schedules
   before_script:
   - pip install .[tests] .[notebook]
   needs:

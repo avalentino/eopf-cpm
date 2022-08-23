@@ -195,7 +195,7 @@ def _glob_to_url(input_dir: str, file_name_pattern: str, protocols: Optional[lis
     protocols.append("file")
 
     glob_path = os.path.join(input_dir, file_name_pattern)
-    matched_files = glob.glob(glob_path)
+    matched_files = sorted(glob.glob(glob_path))
     if len(matched_files) == 0:
         logging.exception(f"No files for pattern {file_name_pattern} found in the {input_dir}")
         return ""

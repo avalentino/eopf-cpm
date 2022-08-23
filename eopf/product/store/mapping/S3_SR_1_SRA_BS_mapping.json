@@ -666,6 +666,21 @@
                 "_FillValue": 2147483647
             }
         },
+
+        {
+            "short_name": "agc_ku_sar_ku",
+            "target_path": "/measurements/sar_ku/agc_ku",
+            "source_path": "measurement_l1bs.nc:agc_ku_l1bs_echo_sar_ku",
+            "item_format": "netcdf",
+            "attributes": {
+                "long_name": "corrected AGC for ku band: l1bs_echo_plrm mode",
+                "scale_factor": 0.01,
+                "add_offset": 0.0,
+                "units": "dB ",
+                "comment": "AGC corrected for instrumental errors",
+                "_FillValue": 2147483647
+            }
+        },
         {
             "short_name": "agccode_ku_sar_ku",
             "target_path": "/measurements/sar_ku/agccode_ku",
@@ -678,9 +693,9 @@
             }
         },
         {
-            "short_name": "cog_cor_plrm",
+            "short_name": "cog_cor_sar_ku",
             "target_path": "/measurements/sar_ku/cog_cor",
-            "source_path": "measurement_l1bs.nc:cog_cor_l1bs_echo_plrm",
+            "source_path": "measurement_l1bs.nc:cog_cor_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
                 "long_name": "Distance antenna-CoG correction : l1bs_echo_plrm mode",
@@ -692,9 +707,9 @@
             }
         },
         {
-            "short_name": "i2q2_meas_ku_plrm",
+            "short_name": "i2q2_meas_ku_sar_ku",
             "target_path": "/measurements/sar_ku/i2q2_meas_ku",
-            "source_path": "measurement_l1bs.nc:i2q2_meas_ku_l1bs_echo_plrm",
+            "source_path": "measurement_l1bs.nc:i2q2_meas_ku_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
                 "long_name": "I2+Q2 measurement for ku band : l1bs_echo_plrm mode",
@@ -718,9 +733,9 @@
             }
         },
         {
-            "short_name": "int_path_cor_ku_plrm",
+            "short_name": "int_path_cor_ku_sar_ku",
             "target_path": "/measurements/sar_ku/int_path_cor_ku",
-            "source_path": "measurement_l1bs.nc:int_path_cor_ku_l1bs_echo_plrm",
+            "source_path": "measurement_l1bs.nc:int_path_cor_ku_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
                 "long_name": "internal path correction for ku band : l1bs_echo_plrm mode",
@@ -755,9 +770,9 @@
             }
         },
         {
-            "short_name": "range_ku_plrm",
+            "short_name": "range_ku_sar_ku",
             "target_path": "/measurements/sar_ku/range_ku",
-            "source_path": "measurement_l1bs.nc:range_ku_l1bs_echo_plrm",
+            "source_path": "measurement_l1bs.nc:range_ku_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
                 "long_name": "corrected range for ku band : l1bs_echo_plrm mode",
@@ -769,9 +784,9 @@
             }
         },
         {
-            "short_name": "scale_factor_ku_plrm",
+            "short_name": "scale_factor_ku_sar_ku",
             "target_path": "/measurements/sar_ku/scale_factor_ku",
-            "source_path": "measurement_l1bs.nc:scale_factor_ku_l1bs_echo_plrm",
+            "source_path": "measurement_l1bs.nc:scale_factor_ku_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
                 "long_name": "scaling factor for sigma0 evaluation for ku band: l1bs_echo_plrm mode",
@@ -783,9 +798,9 @@
             }
         },
         {
-            "short_name": "sig0_cal_ku_plrm",
+            "short_name": "sig0_cal_ku_sar_ku",
             "target_path": "/measurements/sar_ku/sig0_cal_ku",
-            "source_path": "measurement_l1bs.nc:sig0_cal_ku_l1bs_echo_plrm",
+            "source_path": "measurement_l1bs.nc:sig0_cal_ku_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
                 "long_name": "internal calibration correction on Sigma0 for ku band: l1bs_echo_plrm mode",
@@ -796,9 +811,9 @@
             }
         },
         {
-            "short_name": "snr_ku_plrm",
+            "short_name": "snr_ku_sar_ku",
             "target_path": "/measurements/sar_ku/snr_ku",
-            "source_path": "measurement_l1bs.nc:snr_ku_l1bs_echo_plrm",
+            "source_path": "measurement_l1bs.nc:snr_ku_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
                 "long_name": "snr estimation for ku band: l1bs_echo_plrm mode",
@@ -809,9 +824,9 @@
             }
         },
         {
-            "short_name": "uso_cor_plrm",
+            "short_name": "uso_cor_sar_ku",
             "target_path": "/measurements/sar_ku/uso_cor",
-            "source_path": "measurement_l1bs.nc:uso_cor_l1bs_echo_plrm",
+            "source_path": "measurement_l1bs.nc:uso_cor_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
                 "long_name": "USO frequency drift correction : l1bs_echo_plrm mode",
@@ -823,9 +838,9 @@
             }
         },
         {
-            "short_name": "stop_beam_ang_stack_sar_ku",
+            "short_name": "beam_ang_stack_sar_ku",
             "target_path": "/measurements/instruments/sar_ku/beam_ang_stack",
-            "source_path": "measurement_l1bs.nc:stop_beam_ang_stack_l1bs_echo_sar_ku",
+            "source_path": "measurement_l1bs.nc:beam_ang_stack_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "attributes": {
                 "long_name": "stop doppler beam angle in stack: l1bs_echo_sar_ku mode",

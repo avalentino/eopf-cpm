@@ -17,16 +17,7 @@ We provide a default Prometheus configuration file, i.e. prometheus-cpm.yml , wi
 for rapid configuration.
 """
 
-from .profiler import (
-    dask_profiler,
-    distributed_progress,
-    local_progress,
-    single_thread_profiler,
-)
+from .profiler import dask_profiler, single_thread_profiler
+from .progress import EOProgress, distributed_progress, local_progress
 
-__all__ = [
-    "dask_profiler",
-    "single_thread_profiler",
-    "local_progress",
-    "distributed_progress",
-]
+__all__ = ["dask_profiler", "single_thread_profiler", "local_progress", "distributed_progress", "EOProgress"]

@@ -164,8 +164,6 @@ class EOLogFactory(object):
 
         Raises
         ----------
-        LoggingConfigurationAlreadyExists
-            When a logging configuration with the same name is already registered
         FileNotFoundError
             When a file is not found at given location
         LoggingConfigurationFileTypeNotSupported

@@ -32,7 +32,6 @@ __all__ = [
     "StoreNotOpenError",
     "XmlParsingError",
     "LoggingConfigurationDirDoesNotExist",
-    "LoggingConfigurationAlreadyExists",
     "LoggingConfigurationFileTypeNotSupported",
     "LoggingConfigurationNotRegistered",
     "LoggingConfigurationFileIsNotValid",

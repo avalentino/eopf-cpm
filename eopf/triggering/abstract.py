@@ -6,16 +6,24 @@ from eopf.computing.abstract import EOProcessingUnit, EOProcessor
 from eopf.product.core.eo_product import EOProduct
 
 from .conf.dask_configuration import DaskContext
+from .conf.logging import configure_dask_logging
 from .parser.dask_context import EODaskContextParser
 from .parser.general import EOProcessParser
 from .parser.io import EOIOParser, ModificationMode
+from .parser.logging import EOLoggingConfParser
 from .parser.workflow import EOBreakPointParser, EOTriggerWorkflowParser
 
 
 class EOTrigger(ABC):
     """Abstract base class provide to implement trigger interface"""
 
-    PARSERS = (EOIOParser(), EODaskContextParser(), EOBreakPointParser(), EOTriggerWorkflowParser())
+    PARSERS = (
+        EOIOParser(),
+        EODaskContextParser(),
+        EOBreakPointParser(),
+        EOTriggerWorkflowParser(),
+        EOLoggingConfParser(),
+    )
 
     @staticmethod
     def run(
@@ -30,11 +38,12 @@ class EOTrigger(ABC):
             dict of metadata to find and run the processing unit, create the ouput product
             and write it.
         """
-        (processing_unit, io_config, dask_context) = EOTrigger.extract_from_payload(payload)
+        (processing_unit, io_config, dask_context, logging_config) = EOTrigger.extract_from_payload(payload)
         inputs_products = io_config["inputs"]
         mode = io_config["file_mode"]
         modif_mode = io_config["modification_mode"]
         with (dask_context, contextlib.ExitStack() as stack):
+            configure_dask_logging(dask_context.cluster, logging_config)
             products: list[EOProduct] = []
             for input_product in inputs_products:
                 product = input_product["instance"].open(mode=mode, **input_product["parameters"])
@@ -56,7 +65,7 @@ class EOTrigger(ABC):
     @staticmethod
     def extract_from_payload(
         payload: dict[str, Any],
-    ) -> tuple[EOProcessingUnit, dict[str, Any], DaskContext]:
+    ) -> tuple[EOProcessingUnit, dict[str, Any], DaskContext, dict[str, Any]]:
         """Retrieve all the information from the given payload
 
         the payload should have this keys:
@@ -65,6 +74,7 @@ class EOTrigger(ABC):
             * 'breakpoints': configure workflow element as breakpoint
             * 'I/O': configure Input/Ouput element
             * 'dask_context': configure dask scheduler and execution
+            * 'logging': configure logging
 
         See :ref:`triggering-usage`
 
@@ -82,8 +92,10 @@ class EOTrigger(ABC):
         dask_context = result["dask_context"]
         io_config = result["I/O"]
         processing_unit = result["workflow"]
+        logging_config = result["logging"]
         return (
             processing_unit,
             io_config,
             dask_context,
+            logging_config,
         )

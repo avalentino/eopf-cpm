@@ -55,15 +55,15 @@ the payload data is a dictionary that follow the following pattern::
             "cluster_type": "local",
             "cluster_config": {},
             "client_config": {}
-        }
+        },
+        "logging": {}
     }
-
 
 
 and the component respect the following rules:
 
 breakpoints:
-    configure breakpoint component :ref:`breakpoint-usage`
+    (``optional``) configure breakpoint component :ref:`breakpoint-usage`
 
         * **"related_unit"**: reference name of the processing unit concern by this breakpoint
         * **"break_mode"**: one of *r* (retrieve), *s* (skip), *w* (force write).
@@ -95,11 +95,53 @@ I/O:
             - **"store_type"**: :py:class:`~eopf.product.store.store_factory.EOStoreFactory` identifier of the store for the given product
 
 dask_context
-    configuration for :py:class:`~eopf.triggering.conf.dask_configuration.DaskContext`
+    (``optional``) configuration for :py:class:`~eopf.triggering.conf.dask_configuration.DaskContext`
 
         * **"cluster_type"**: type of dask cluster the should be used
         * **"cluster_config"**: configuration to five to the dask cluster
         * **"client_config"**: configuration for the :py:class:`~dask.distributed.Client`
+
+logging:
+    (``optional``) configuration for dask logging, if you are in a ``distributed`` context, can be one of the ``old-style`` and ``new-style`` configuration scheme
+    otherwise only ``new-style`` is supported.
+
+        * ``old-style``: key-value pairs of logger name and logging level:
+
+            .. code-block:: python
+
+                {
+                    "logging": {
+                        "distributed.client": "info",
+                        "eopf": "critical"
+                    }
+                }
+
+        * ``new-style``: python logging library style, see `Python logging configuration dictionary schema`_ to learn more about this format.
+
+            .. code-block:: python
+
+                {
+                    "version": 1,
+                    "logging": {
+                        "loggers": {
+                            "eopf": {
+                                "handlers": ["console"]
+                            }
+                        },
+                        "handlers": {
+                            "console": {
+                                "class": "logging.StreamHandler",
+                                "level": "INFO",
+                                "formatter": "default-fmt"
+                            }
+                        },
+                        "formatters": {
+                            "default-fmt": {
+                                "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+                            }
+                        }
+                    }
+                }
 
 
 CLI triggers
@@ -122,3 +164,6 @@ Available commands are:
     - **kafka**: send a message with the given payload json file to the specified kafka server and topic
     - **request**: send a post request with the given payload to the given web server
     - **local**: run :py:meth:`~eopf.triggering.abstract.EOTrigger.run` with the given payload json file data
+
+
+.. _Python logging configuration dictionary schema: https://docs.python.org/3/library/logging.config.html#logging-config-dictschema

@@ -197,6 +197,7 @@ def test_extract_payload(trigger_class, payload):
         processing_unit,
         io_config,
         ctx,
+        log_conf,
     ) = trigger_class.extract_from_payload(payload)
     factory = EOStoreFactory()
     if isinstance(processing_unit, EOProcessorWorkFlow):

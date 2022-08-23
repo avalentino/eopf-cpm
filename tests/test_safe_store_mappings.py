@@ -230,7 +230,7 @@ def test_convert_test_mapping(
 
         # ####################### S3 product type conversions ########################
         # ---> S3/Level 0 - tests 
-        (lazy_fixture("S3_L0"), lazy_fixture("S3_L3_MAPPING"), ".zarr", EOZarrStore, 0,),
+        (lazy_fixture("S3_L0"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0,),
         # ---> S3/Level 1/2 - tests
         # S3_OL_1 product type conversions
         # (lazy_fixture("S3_OL_1_EFR_ZIP"), lazy_fixture("S3_OL_1_EFR_MAPPING"), ".SEN3", EOSafeStore, 1),

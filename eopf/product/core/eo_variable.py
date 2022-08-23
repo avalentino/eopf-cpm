@@ -10,6 +10,7 @@ from typing import (
     Optional,
     Union,
     ValuesView,
+    cast,
 )
 
 import numpy as np
@@ -61,31 +62,31 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         from .eo_object import _DIMENSIONS_NAME
 
-        existing_dims = attrs.pop(_DIMENSIONS_NAME, [])
-        if not isinstance(data, (xarray.DataArray, EOVariable)) and data is not None:
+        existing_dims = attrs.pop(_DIMENSIONS_NAME, None)  # ignore data.attrs as if it exists we prefer data.dims
+        if isinstance(data, EOVariable):
+            data = data._data  # xarray.DataArray
+        if isinstance(data, xarray.DataArray):
+            attrs = data.attrs | attrs  # prioritise attrs over data.attrs
+        xda_data: xarray.DataArray
+        if data is None:
+            xda_data = xarray.DataArray(name=name, attrs=attrs, **kwargs)
+        elif isinstance(data, xarray.DataArray):
+            xda_data = data.copy()
+            xda_data.attrs = attrs
+        else:  # generic numpy/dask like array
             try:
                 lazy_data = da.asarray(data)
             except NotImplementedError:
                 # Some types of data don't support a method used by dask
                 # when it ask the data size in order to choose the optimal chunk size.
                 lazy_data = da.asarray(data, chunks=2000)
-            if not hasattr(data, "dtype"):
-                data = xarray.DataArray(data=lazy_data, name=name, attrs=attrs, **kwargs)
-            else:
-                input_dtype = data.dtype
-                data = xarray.DataArray(data=lazy_data, name=name, attrs=attrs, **kwargs).astype(input_dtype)
-        elif isinstance(data, EOVariable):
-            data = xarray.DataArray(data=data._data, attrs=data.attrs | attrs, dims=data.dims)
-        elif isinstance(data, xarray.DataArray):
-            data = data.copy()
-            data.attrs.update(attrs)
-
-        if data is None:
-            data = xarray.DataArray(name=name, attrs=attrs, **kwargs)
+            xda_data = xarray.DataArray(data=lazy_data, name=name, attrs=attrs, **kwargs)
+            if hasattr(data, "dtype"):
+                xda_data = xda_data.astype(data.dtype)
 
         if not dims:
-            dims = existing_dims or data.dims
-        self._data: xarray.DataArray = data
+            dims = existing_dims or xda_data.dims  # type: ignore[assignment]
+        self._data: xarray.DataArray = xda_data
         EOObject.__init__(self, name, parent, dims=tuple(dims))
 
     def _init_similar(self, data: xarray.DataArray) -> "EOVariable":
@@ -94,7 +95,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         # we let our current data to work with their dimensions
         attrs = copy.deepcopy(self.attrs)
         attrs.pop(_DIMENSIONS_NAME, None)
-        return EOVariable(data=data, attrs=attrs)
+        dims = self.dims if len(data.shape) == len(self.dims) else tuple()
+        return EOVariable(data=data, attrs=attrs, dims=dims)
 
     def assign_dims(self, dims: Iterable[str]) -> None:
         dims = tuple(dims)
@@ -461,6 +463,84 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     @property
     def shape(self) -> tuple[int, ...]:
         return self._data.shape
+
+    def _subset_one_dim(
+        self,
+        dim_name: str,
+        subset: slice,
+    ) -> Any:
+        dimension = self.attrs["_ARRAY_DIMENSIONS"].index(dim_name)
+        if dimension <= 4:
+            data = self.data[tuple([*[slice(None)] * dimension, subset])]
+        else:
+            raise KeyError(f"too many dimensions in variable {self.name} for subset")
+        return data
+
+    def _subset_variable_x_and_y(self, region: tuple[int, int, int, int]) -> "EOVariable":
+        x, y, width, height = region
+        return self._init_similar(self.data[slice(x, x + width), slice(y, y + height)].rechunk(self.data.chunksize))
+
+    def _subset_variable_x_or_y(
+        self,
+        region: tuple[int, int, int, int],
+        dim_names_y_x: tuple[str, str],
+    ) -> "EOVariable":
+        x, y, width, height = region
+        try:
+            data = self._subset_one_dim(dim_names_y_x[1], slice(y, y + height))
+        except ValueError:
+            try:
+                data = self._subset_one_dim(dim_names_y_x[0], slice(x, x + width))
+            except ValueError:
+                raise KeyError(f"cannot find dimension {dim_names_y_x} in variable {self.name}")
+        return self._init_similar(data.rechunk(self.data.chunksize))
+
+    def subset(
+        self,
+        region: tuple[int, int, int, int],
+        reference: Union[str, "EOVariable"] = "",
+        variables: Optional[list[str]] = None,
+    ) -> "EOVariable":
+        """
+        Creates a spatial subset and/or band subset of this EOVariable.
+
+        Unless specified as parameter reference is the variable in measurements with the highest resolution.
+
+        Parameters
+        ----------
+        region: tuple
+            pixel region as string x,y,w,h, w,h positive
+        variables: list[str]
+            list of variable short names to include, optional
+        reference: str
+            short name of measurement variable to be used for the geometry, optional
+
+        Returns
+        -------
+        New EOContainer with selected extent and/or measurement variables
+        """
+        ref_var: Optional[EOVariable]
+        if isinstance(reference, str) and reference:
+            ref_var = cast(EOVariable, self.product[reference])
+        elif isinstance(reference, EOVariable):
+            ref_var = reference
+        else:
+            ref_var = self._find_highest_resolution_variable(variables=variables)
+            if ref_var is None:
+                raise ValueError("no 2-D measurements variable found as reference")
+        dim_names = ref_var.attrs["_ARRAY_DIMENSIONS"]
+        if self.sizes == ref_var.sizes:
+            return self._subset_variable_x_and_y(region)
+        elif dim_names[0] in self.sizes or dim_names[1] in self.sizes:
+            return self._subset_variable_x_or_y(region, dim_names)
+        else:
+            return self._init_similar(self.data)
+
+    def _find_highest_resolution_variable(self, variables: Optional[list[str]] = None) -> Optional["EOVariable"]:
+        return self.product._find_highest_resolution_variable(variables=variables)
+
+    def _has_higher_resolution(self, ref: Optional["EOVariable"]) -> bool:
+        return ref is None or (max(self.sizes.values()) > max(ref.sizes.values()))
 
     def __getitem__(self, key: Any) -> "EOVariable":
         data = self._data[key]

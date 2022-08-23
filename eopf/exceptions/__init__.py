@@ -5,6 +5,8 @@ from .errors import (
     EOObjectMultipleParentError,
     EOPCConfigFactoryAlreadyDefaultConfiguration,
     EOPCConfigFactoryNoDefaultConfiguration,
+    EOProgressConfigurationError,
+    EOProgressStepProgress,
     EOTriggeringConfigurationError,
     FormattingDecoratorMissingUri,
     FormattingError,
@@ -43,4 +45,6 @@ __all__ = [
     "EOPCConfigFactoryNoDefaultConfiguration",
     "EOPCConfigFactoryAlreadyDefaultConfiguration",
     "EOTriggeringConfigurationError",
+    "EOProgressConfigurationError",
+    "EOProgressStepProgress",
 ]

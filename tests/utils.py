@@ -4,6 +4,7 @@ import logging
 import os
 from typing import TYPE_CHECKING, Any, Optional, Union
 
+import dask
 import fsspec
 import numpy as np
 import pytest
@@ -11,6 +12,7 @@ from hypothesis import strategies as st
 
 from eopf.product import EOVariable
 from eopf.product.core.eo_container import EOContainer
+from eopf.product.utils import EOVarScaleMaskConfig
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.core.eo_object import EOObject
@@ -108,23 +110,57 @@ def assert_issubdict(set_dict: dict, subset_dict: dict) -> bool:
     assert (set_dict | subset_dict) == set_dict
 
 
-def assert_eovariable_equal(variable1, variable2):
-    if variable1.is_masked:
-        source_data = np.ma.getdata(variable1.data)
-    else:
-        source_data = variable1.data
+def assert_eoobject_equal(obj1: "EOObject", obj2: "EOObject"):
+    """Check both objects have the same attributes, and if existing the same data.
+    Does not check childs of containers.
+    """
+    attrs1 = obj1.attrs.copy()
+    attrs2 = obj2.attrs.copy()
+    for restrict_attr in EOVarScaleMaskConfig.restricted_attributes():
+        attrs1.pop(restrict_attr, None)
+        attrs2.pop(restrict_attr, None)
+    np.testing.assert_equal(attrs1, attrs2)
 
-    if variable2.is_masked:
-        target_data = np.ma.getdata(variable2.data)
-    else:
-        target_data = variable2.data
+    if isinstance(obj1, EOVariable):
+        assert isinstance(obj2, EOVariable)
+        assert_eovariable_equal(obj1, obj2)
 
-    if variable1.is_masked and variable2.is_masked:
-        assert np.ma.allequal(source_data, target_data)
-    elif source_data.dtype == np.dtype("S1") or target_data.dtype == np.dtype("S1"):
-        assert np.array_equal(source_data, target_data)
-    else:
-        assert np.array_equal(source_data, target_data, equal_nan=True)
+
+def assert_eovariable_equal(variable1: EOVariable, variable2: EOVariable):
+    """Check both variables have the same data."""
+    source_data = variable1.data.compute()
+    target_data = variable2.data.compute()
+
+    # some variable are scalled int (self.scale * int) and can have large atol.
+    atol = max(EOVarScaleMaskConfig(variable1).scale or 1.0e-8, EOVarScaleMaskConfig(variable2).scale or 1.0e-8)
+    try:
+        if variable1.is_masked and variable2.is_masked:
+            compResult = np.ma.allclose(source_data, target_data, atol=atol)
+        else:
+            if np.issubdtype(source_data.dtype, np.inexact):
+                compResult = np.allclose(source_data, target_data, equal_nan=True, atol=atol)
+            else:
+                compResult = np.array_equal(source_data, target_data, equal_nan=(source_data.dtype != np.dtype("S1")))
+        if isinstance(compResult, dask.array.Array):
+            compResult = compResult.compute()
+        assert compResult
+
+    except AssertionError:
+        ind = np.where(np.equal(np.isclose(variable1, variable2, equal_nan=True, atol=atol), False))
+        for i in ind:
+            if np.all(source_data[i] == np.nan) and np.all(target_data[i] == np.nan):
+                # all ok, this case should never happen
+                print("PASS", i)
+            else:
+                print("ATTR:", variable1.attrs, variable2.attrs)
+                source_data = source_data.compute() if hasattr(source_data, "compute") else source_data
+                target_data = target_data.compute() if hasattr(target_data, "compute") else target_data
+                print("SOURCE DATA:", source_data, " \n == \n TARGET DATA:", target_data)
+                print("ATOL:", atol)
+
+                print("DIFF:", source_data[ind], "==", target_data[ind])
+                print("DIFF first:", source_data[i], "==", target_data[i])
+                raise
 
 
 def assert_is_subeocontainer(container1, container2):
@@ -159,7 +195,7 @@ def _glob_to_url(input_dir: str, file_name_pattern: str, protocols: Optional[lis
     protocols.append("file")
 
     glob_path = os.path.join(input_dir, file_name_pattern)
-    matched_files = glob.glob(glob_path)
+    matched_files = sorted(glob.glob(glob_path))
     if len(matched_files) == 0:
         logging.exception(f"No files for pattern {file_name_pattern} found in the {input_dir}")
         return ""

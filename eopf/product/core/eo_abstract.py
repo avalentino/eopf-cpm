@@ -1,10 +1,9 @@
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING, Any, Iterable, Optional
 
-from eopf.product.store import EOProductStore
-
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.core.eo_product import EOProduct
+    from eopf.product.store import EOProductStore
 
 
 class EOAbstract(ABC):  # pragma: no cover
@@ -52,7 +51,7 @@ class EOAbstract(ABC):  # pragma: no cover
 
     @property
     @abstractmethod
-    def store(self) -> Optional[EOProductStore]:
+    def store(self) -> Optional["EOProductStore"]:
         """EOProductStore or None: The store associated to its product
         or None if there is no store
 

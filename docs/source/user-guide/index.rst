@@ -16,4 +16,5 @@ examples that describe many common tasks that you can accomplish with the eopf c
    How to use Store and Accessors <stores>
    What is triggering and how to use it <triggering>
    Tutorial <tutorial>
+   Indexing and Filtering <filtering>
    How to configure <configuration>

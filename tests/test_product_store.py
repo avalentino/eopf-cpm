@@ -27,13 +27,16 @@ from eopf.product.store import (
 )
 from eopf.product.store.cog import EOCogStore
 from eopf.product.store.grib import EOGribAccessor
-from eopf.product.store.manifest import ManifestStore
 from eopf.product.store.rasterio import EORasterIOAccessor
 from eopf.product.store.wrappers import (
     FromAttributesToFlagValueAccessor,
     FromAttributesToVariableAccessor,
 )
-from eopf.product.store.xml_accessors import XMLAnglesAccessor, XMLTPAccessor
+from eopf.product.store.xml_accessors import (
+    XMLAnglesAccessor,
+    XMLManifestAccessor,
+    XMLTPAccessor,
+)
 
 from .decoder import Netcdfdecoder
 from .utils import (
@@ -279,7 +282,7 @@ def test_abstract_store_cant_be_instantiate():
         EORasterIOAccessor,
         EOSafeStore,
         EOCogStore,
-        ManifestStore,
+        XMLManifestAccessor,
         EORasterIOAccessor,
         EOGribAccessor,
         XMLAnglesAccessor,
@@ -379,7 +382,7 @@ def test_open_close_already(store, exceptions):
         (EONetCDFStore, (".nc",)),
         (EOSafeStore, (".SAFE", ".SEN3")),
         (EOCogStore, (".cogs",)),
-        (ManifestStore, ()),
+        (XMLManifestAccessor, ()),
         (EORasterIOAccessor, (".jp2", ".tiff")),
         (EOGribAccessor, (".grib",)),
         (XMLAnglesAccessor, ()),
@@ -412,7 +415,7 @@ def test_mtd_store_must_be_open():
     """Given a manifest store, when accessing items inside it without previously opening it,
     the function must raise a StoreNotOpenError error.
     """
-    store = ManifestStore(_FILES["json"])
+    store = XMLManifestAccessor(_FILES["json"])
     with pytest.raises(StoreNotOpenError):
         store["a_group"]
 
@@ -427,7 +430,7 @@ def test_init_manifest_store():
     the manifest's url must match the one given.
     """
     url = "/root/tmp"
-    manifest = ManifestStore(url)
+    manifest = XMLManifestAccessor(url)
     assert manifest.url == url
 
 
@@ -444,7 +447,7 @@ def test_open_manifest_store(config: Optional[dict], exception_type: Exception):
     """Given a manifest store, without passing configuration parameters
     the function must raise a MissingConfigurationParameter error.
     """
-    store = ManifestStore(_FILES["json"])
+    store = XMLManifestAccessor(_FILES["json"])
     with pytest.raises(exception_type):
         store.open(**config)
 
@@ -454,7 +457,7 @@ def test_close_manifest_store():
     """Given a manifest store, when trying to close it while not previously opening it,
     the function must raise a StoreNotOpen error.
     """
-    store = ManifestStore(_FILES["json"])
+    store = XMLManifestAccessor(_FILES["json"])
     with pytest.raises(StoreNotOpenError):
         store.close()
 

@@ -23,6 +23,7 @@ from eopf.exceptions import StoreNotOpenError
 from ..utils import (
     fs_match_path,
     join_eo_path_optional,
+    mask_scalled,
     partition_eo_path,
     regex_path_append,
     upsplit_eo_path,
@@ -210,7 +211,7 @@ class EOSafeStore(EOProductStore):
                 del accessor[config_accessor_path]
 
     def __getitem__(self, key: str) -> "EOObject":
-        from ..core import EOGroup
+        from ..core import EOGroup, EOVariable
 
         if self.status is StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
@@ -238,7 +239,10 @@ class EOSafeStore(EOProductStore):
             else:
                 raise last_error
         try:
-            return self._eo_object_merge(*eo_obj_list)
+            eo_obj = self._eo_object_merge(*eo_obj_list)
+            if isinstance(eo_obj, EOVariable):
+                eo_obj = mask_scalled(eo_obj)
+            return eo_obj
         except NotImplementedError as e:
             raise NotImplementedError("failed accessing key " + key + ": " + str(e)) from e
 

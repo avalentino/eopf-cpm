@@ -1,11 +1,8 @@
-# We need to use a mix of posixpath (normpath) and pathlib (partition) in the eo_path methods.
-# As we work with strings we use posixpath (the unix path specific implementation of os.path) as much as possible.
 import datetime
 import platform
-import posixpath
 import re
-from pathlib import PurePosixPath
-from typing import Any, Callable, Optional, Sequence, Union
+from numbers import Number
+from typing import Any, Callable, Mapping, Optional, Sequence, Union
 
 import dask.array as da
 import dateutil.parser as date_parser
@@ -200,48 +197,92 @@ def reverse_conv(data_type: Any, obj: Any) -> Any:
     return obj
 
 
-def decode_attrs(attrs: Any) -> Any:
-    """Try to decode attributes as json if possible,
-    otherwise return the attrs as they are
+def decode_all_attrs(attrs_map: Mapping[str, Any]) -> dict[str, Any]:
+    """For each attribute try to decode it if it is a json,
+    otherwise return the attr as it is
+
+    Parameters
+    ----------
+    attrs: Mapping[str, Any]
+        mapping of attributes or a json dumps of an attribute
+
+    Returns
+    ----------
+    dict[str, Any]
+        the attributes
+    """
+    return {key: decode_attr(value) for key, value in attrs_map.items()}
+
+
+def decode_attr(attr: Any) -> Any:
+    """Try to decode an attribute as json if possible,
+    otherwise return the attr as it is
 
     Parameters
     ----------
     attrs: Any
-        an object containing attributes
+        an attribute or a json dump of an attribute
+
+    Returns
+    ----------
+    Any
+        the attribute
+    """
+    from json import JSONDecodeError, loads
+
+    try:
+        new_attrs = loads(attr)
+    except (JSONDecodeError, TypeError):
+        return attr
+    return new_attrs
+
+
+def encode_all_attrs(attrs_map: Mapping[str, Any], data_type: Any) -> dict[str, Any]:
+    """Encode all attribute in json as needed,
+    otherwise return the attr as it is
+
+    Parameters
+    ----------
+    attrs: Any
+        an attribute
 
     Returns
     ----------
     Any
         either the attributes as json or the attributes as received
     """
-    from json import JSONDecodeError, loads
+    conv_attr = dict()
+    from eopf.product.utils import EOVarScaleMaskConfig
 
-    try:
-        new_attrs = loads(attrs)
-    except (JSONDecodeError, TypeError):
-        return attrs
-    return new_attrs
+    for attr, attr_value in attrs_map.items():
+        if attr not in EOVarScaleMaskConfig.restricted_attributes():
+            attr_value = encode_attr(attr_value)
+        elif attr == EOVarScaleMaskConfig.FILL_ATTR and type(attr_value) is not data_type:
+            attr_value = reverse_conv(data_type, attr_value)
+        conv_attr[attr] = attr_value
+    return conv_attr
 
 
-def downsplit_eo_path(eo_path: str) -> tuple[str, Optional[str]]:
-    """Extract base path and sub path
+def encode_attr(attr: Any) -> Any:
+    """Encode an attribute as json if needed,
+    otherwise return the attr as it is
 
     Parameters
     ----------
-    eo_path: str
+    attrs: Any
+        an attribute
 
     Returns
-    -------
-    str
-        folder name
-    str or None
-        sub path
+    ----------
+    Any
+        either the attributes as json or the attributes as received
     """
-    folder_name = partition_eo_path(eo_path)[0]
-    sub_path: Optional[str] = posixpath.relpath(eo_path, start=folder_name)
-    if sub_path == ".":
-        sub_path = None
-    return folder_name, sub_path
+    from json import dumps
+
+    attr = conv(attr)
+    if isinstance(attr, str) or isinstance(attr, Number):
+        return attr
+    return dumps(attr)
 
 
 def fs_match_path(pattern: str, filesystem: fsspec.FSMap) -> str:
@@ -268,22 +309,6 @@ def fs_match_path(pattern: str, filesystem: fsspec.FSMap) -> str:
     return pattern
 
 
-def is_absolute_eo_path(eo_path: str) -> bool:
-    """Check if the given path is absolute or not
-
-    Parameters
-    ----------
-    eo_path: str
-
-    Returns
-    -------
-    bool
-    """
-    eo_path = norm_eo_path(eo_path)
-    first_level, _ = downsplit_eo_path(eo_path)
-    return first_level in ["/", ".."]
-
-
 def join_path(*subpath: str, sep: str = "/") -> str:
     """Join elements from specific separator
 
@@ -298,37 +323,6 @@ def join_path(*subpath: str, sep: str = "/") -> str:
     str
     """
     return sep.join(subpath)
-
-
-def join_eo_path(*subpaths: str) -> str:
-    """Join eo object paths.
-
-    Parameters
-    ----------
-    *subpaths: str
-
-    Returns
-    -------
-    str
-    """
-    return norm_eo_path(posixpath.join(*subpaths))
-
-
-def join_eo_path_optional(*subpaths: Optional[str]) -> str:
-    """Join eo object paths.
-
-    Parameters
-    ----------
-    *subpaths: str
-
-    Returns
-    -------
-    str
-    """
-    valid_subpaths = [path for path in subpaths if path]
-    if not valid_subpaths:
-        return ""
-    return join_eo_path(*valid_subpaths)
 
 
 def get_min_datetime_for_timestamp() -> datetime.datetime:
@@ -349,27 +343,6 @@ def get_managed_numpy_dtype(type_: Optional[str] = None) -> tuple[type, ...]:
     else:
         types = [dtype for type_group in managed_type.values() for dtype in type_group]
     return tuple(getattr(np, attr) for attr in types if hasattr(np, attr))
-
-
-def norm_eo_path(eo_path: str) -> str:
-    """Normalize an eo object path.
-
-    Parameters
-    ----------
-    eo_path: str
-
-    Returns
-    -------
-    str
-    """
-    if eo_path == "":
-        raise KeyError("Invalid empty eo_path")
-    # Do not use pathlib (does not remove ..)
-    eo_path = posixpath.normpath(eo_path)
-    # text is a special path so it's not normalised by normpath
-    if eo_path.startswith("//"):
-        return eo_path[1:]
-    return eo_path
 
 
 def regex_path_append(path1: Optional[str], path2: Optional[str]) -> Optional[str]:
@@ -399,40 +372,6 @@ def parse_xml(path: Any) -> Any:
         ElementTree object loaded with source elements :
     """
     return etree.parse(path)
-
-
-def product_relative_path(eo_context: str, eo_path: str) -> str:
-    """Return eo_path relative to the product (an absolute path without the leading /).
-
-    Parameters
-    ----------
-    eo_context: str
-        base path context
-    eo_path: str
-
-    Returns
-    -------
-    str
-    """
-    absolute_path = join_eo_path(eo_context, eo_path)
-    first_level_relative_path = downsplit_eo_path(absolute_path)[1]
-    if first_level_relative_path is None:
-        return ""
-    return first_level_relative_path
-
-
-def partition_eo_path(eo_path: str) -> tuple[str, ...]:
-    """Extract each elements of the eo_path
-
-    Parameters
-    ----------
-    eo_path: str
-
-    Returns
-    -------
-    tuple[str, ...]
-    """
-    return PurePosixPath(eo_path).parts
 
 
 def translate_structure(
@@ -465,20 +404,6 @@ def translate_structure(
         return apply_xpath(dom, map_value, namespaces)
 
 
-def upsplit_eo_path(eo_path: str) -> tuple[str, ...]:
-    """Split the given path
-
-    Parameters
-    ----------
-    eo_path: str
-
-    Returns
-    -------
-    tuple[str, ...]
-    """
-    return posixpath.split(eo_path)
-
-
 def xarray_to_data_map_block(
     func: Callable[[Any], Any], data_array: xarray.DataArray, *args: Any, **kwargs: Any
 ) -> da.Array:
@@ -486,3 +411,70 @@ def xarray_to_data_map_block(
     if isinstance(array, da.Array):
         return da.map_blocks(func, array, *args, **kwargs)
     return func(array, *args, **kwargs)
+
+
+def bbox_block(
+    x_block: np.ndarray[Any, np.dtype[Any]],
+    y_block: np.ndarray[Any, np.dtype[Any]],
+    block_id: tuple[int, int],
+    chunksize: tuple[int, int],
+    region: tuple[int, int, int, int],
+    is_geographic: bool,
+    max_index: int = 99999999,
+    min_index: int = -1,
+) -> np.ndarray[Any, np.dtype[Any]]:
+    """
+    Determines min and max of pixel coordinates in a block for the geo-region.
+
+    Parameters
+    ----------
+    x_block:
+        x coordinates 2-D ndarray
+    y_block:
+        y coordinates 2-D ndarray
+    block_id:
+        (block_row, block_col) block position, to calculate the pixel offset
+    chunksize:
+        (chunksize_y, chunksize_x) block nominal size, to calculate the pixel offset
+    region:
+        geo box as tuple lon,lat,width,height
+    is_geographic:
+        whether x and y are lon and lat
+
+    Returns
+    -------
+    3-D array of shape (4,1,1) with min_x, min_y, max_x, max_y, to be mosaic'ed by map_blocks
+    """
+    x_pos = np.tile(
+        np.arange(x_block.data.shape[1]) + block_id[-1] * chunksize[1],  # type: ignore
+        (x_block.shape[0], 1),
+    )
+    y_pos = np.tile(
+        (np.arange(y_block.data.shape[0]) + block_id[-2] * chunksize[0]).reshape(  # type: ignore
+            (x_block.shape[0], 1),
+        ),
+        (1, x_block.shape[1]),
+    )
+    if is_geographic:
+        inside = (
+            ((x_block - region[0]) % 360.0 <= 180.0)
+            & ((x_block - (region[0] + region[2])) % 360.0 > 180.0)
+            & (y_block >= region[1])
+            & (y_block < region[1] + region[3])
+        )
+    else:
+        inside = (
+            (x_block >= region[0])
+            & (x_block < region[0] + region[2])
+            & (y_block >= region[1])
+            & (y_block < region[1] + region[3])
+        )
+    if np.any(inside):
+        i_min = np.min(x_pos[inside])
+        i_max = np.max(x_pos[inside])
+        j_min = np.min(y_pos[inside])
+        j_max = np.max(y_pos[inside])
+    else:
+        i_min = j_min = max_index
+        i_max = j_max = min_index
+    return np.array([i_min, j_min, i_max, j_max]).reshape((4, 1, 1))

@@ -48,7 +48,7 @@ Index URL
 
 You can add an index url to help pip to retrieve dependencies by using ``--extra-index-url`` option::
 
-    $ pip install eopf --extra-index-url https://__token__:<your_personal_token>@gitlab.csc-eopf.csgroup.space/api/v4/projects/14/packages/pypi/simple
+    $ pip install eopf --extra-index-url https://__token__:<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple
 
 
 GIT URL
@@ -56,12 +56,12 @@ GIT URL
 
 To make an installation of a python package, `pip`_ manage it by passing the GIT URL prefixed by ``git+``::
 
-    $ pip install git+https://__token__:<your_personal_token>@gitlab.csc-eopf.csgroup.space/cpm/eopf-cpm.git
+    $ pip install git+https://__token__:<your_personal_token>@gitlab.eopf.copernicus.eu/cpm/eopf-cpm.git
 
 In this case you can specify a target branch or tag if you want a specific
 version by adding ``@targetbranch`` at the end of GIT URL::
 
-    $ pip install git+https://__token__:<your_personal_token>@gitlab.csc-eopf.csgroup.space/cpm/eopf-cpm.git@v0.2.0
+    $ pip install git+https://__token__:<your_personal_token>@gitlab.eopf.copernicus.eu/cpm/eopf-cpm.git@v0.2.0
 
 
 Optional dependencies
@@ -93,8 +93,8 @@ To use optional dependencies with ``extra-index-url`` you just have to add ``[my
 
 .. code-block:: bash
 
-    $ pip install eopf[notebook] --extra-index-url https://__token__:<your_personal_token>@gitlab.csc-eopf.csgroup.space/api/v4/projects/14/packages/pypi/simple
-    $ pip install eopf[tests,notebook] --extra-index-url https://__token__:<your_personal_token>@gitlab.csc-eopf.csgroup.space/api/v4/projects/14/packages/pypi/simple
+    $ pip install eopf[notebook] --extra-index-url https://__token__:<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple
+    $ pip install eopf[tests,notebook] --extra-index-url https://__token__:<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple
 
 GIT URL
 ~~~~~~~
@@ -104,8 +104,8 @@ at the end of the GIT URL, after the branch name:
 
 .. code-block:: bash
 
-    $ pip install git+https://__token__:<your_personal_token>@gitlab.csc-eopf.csgroup.space/cpm/eopf-cpm.git@v0.2.0#egg=eopf[notebook]
-    $ pip install git+https://__token__:<your_personal_token>@gitlab.csc-eopf.csgroup.space/cpm/eopf-cpm.git@v0.2.0#egg=eopf[notebook,tests]
+    $ pip install git+https://__token__:<your_personal_token>@gitlab.eopf.copernicus.eu/cpm/eopf-cpm.git@v0.2.0#egg=eopf[notebook]
+    $ pip install git+https://__token__:<your_personal_token>@gitlab.eopf.copernicus.eu/cpm/eopf-cpm.git@v0.2.0#egg=eopf[notebook,tests]
 
 
 Installation folder

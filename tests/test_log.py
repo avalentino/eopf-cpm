@@ -36,7 +36,7 @@ def test_unregistered_configuration():
     """Test when trying to get log without a registered configuration it raises LoggingConfigurationNotRegistered"""
     test_factory = EOLogFactory()
     with pytest.raises(LoggingConfigurationNotRegistered):
-        _ = test_factory.get_log(cfg_name="default2")
+        _ = test_factory.get_log(name="default2")
 
 
 @pytest.mark.unit

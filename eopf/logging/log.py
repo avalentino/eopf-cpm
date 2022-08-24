@@ -1,5 +1,15 @@
 from json import load
-from logging import CRITICAL, DEBUG, ERROR, INFO, NOTSET, WARNING, Logger, getLogger, root
+from logging import (
+    CRITICAL,
+    DEBUG,
+    ERROR,
+    INFO,
+    NOTSET,
+    WARNING,
+    Logger,
+    getLogger,
+    root,
+)
 from logging.config import dictConfig
 from pathlib import Path
 from typing import Optional, Union
@@ -101,7 +111,6 @@ class EOLogFactory(object):
 
     def get_log(
         self,
-        cfg_name: str = "default",
         name: str = "default",
         level: int = None,
     ) -> Logger:
@@ -110,9 +119,6 @@ class EOLogFactory(object):
 
         Parameters
         ----------
-        cfg_name: str
-            name of the logger configuration
-
         name: str
             name of the logger
 
@@ -131,7 +137,7 @@ class EOLogFactory(object):
         # check wether the log was already created
         if name not in current_loggers:
             # retrive  the cfg file path based on the name
-            cfg_path = self.get_cfg_path(cfg_name)
+            cfg_path = self.get_cfg_path(name)
 
             # load json configuration file
             try:
@@ -142,7 +148,7 @@ class EOLogFactory(object):
                 raise LoggingConfigurationFileIsNotValid(f"Invalid configuration file, reason: {e}")
 
         logger = getLogger(name)
-        
+
         # override the logging level from the cfg file
         if level and level != NOTSET:
             if level not in [DEBUG, INFO, WARNING, ERROR, CRITICAL]:

@@ -143,8 +143,8 @@ request the same name. This helps avoid creating many objects of the same type.
 
     .. jupyter-execute::
 
-        log1 = EOLogFactory().get_log(name="root")
-        log2 = EOLogFactory().get_log(name="root")
+        log1 = EOLogFactory().get_log(name="file")
+        log2 = EOLogFactory().get_log(name="file")
         print(id(log1))
         print(id(log2))
 

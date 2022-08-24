@@ -2513,7 +2513,7 @@
         "stac_extensions": [
           "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)"
         ],
-        "ID": "Text(S2MSINOL1C_...)",
+        "ID": "Text(S2MSINOL2A_...)",
         "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:coordinates)",
         "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:coordinates)"
     },
@@ -2543,8 +2543,6 @@
         "mean_sensing_time": "n1:General_Info/SENSING_TIME",
         "horizontal CRS name": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_NAME",
         "horizonatl CRS code": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_CODE",
-        "image dimensions (nrows,ncols) for each spectral band resolution": "n1:Geometric_Info/Tile_Geocoding/Size",
-        "image geoposition (ULX,ULY) for each spectral band resolution": "is_optional(n1:Geometric_Info/Tile_Geocoding/Geoposition)",
         "mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors": "n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle/AZIMUTH_ANGLE",
         "mean_sun_zenith_angle_in_deg_for_all_bands_all_detectors": "n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle/ZENITH_ANGLE",
         "percentage_of_cloud_coverage": "n1:Quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_PERCENTAGE",

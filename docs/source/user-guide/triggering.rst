@@ -105,15 +105,14 @@ logging:
     (``optional``) configuration for dask logging, if you are in a ``distributed`` context, can be one of the ``old-style`` and ``new-style`` configuration scheme
     otherwise only ``new-style`` is supported.
 
-        * ``old-style``: key-value pairs of logger name and logging level:
+        * ``old-style``: key-value pairs of logger name and logging level. Format can be done by adding ``distributed.admin.log-format``.
 
             .. code-block:: python
 
                 {
-                    "logging": {
-                        "distributed.client": "info",
-                        "eopf": "critical"
-                    }
+                    "distributed.client": "info",
+                    "eopf": "critical",
+                    "distributed.admin.log-format": "%(asctime)s : %(levelname)s : %(module)s : %(funcName)s",
                 }
 
         * ``new-style``: python logging library style, see `Python logging configuration dictionary schema`_ to learn more about this format.
@@ -122,23 +121,21 @@ logging:
 
                 {
                     "version": 1,
-                    "logging": {
-                        "loggers": {
-                            "eopf": {
-                                "handlers": ["console"]
-                            }
-                        },
-                        "handlers": {
-                            "console": {
-                                "class": "logging.StreamHandler",
-                                "level": "INFO",
-                                "formatter": "default-fmt"
-                            }
-                        },
-                        "formatters": {
-                            "default-fmt": {
-                                "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
-                            }
+                    "loggers": {
+                        "eopf": {
+                            "handlers": ["console"]
+                        }
+                    },
+                    "handlers": {
+                        "console": {
+                            "class": "logging.StreamHandler",
+                            "level": "INFO",
+                            "formatter": "default-fmt"
+                        }
+                    },
+                    "formatters": {
+                        "default-fmt": {
+                            "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
                         }
                     }
                 }

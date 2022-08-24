@@ -14,7 +14,7 @@ class EOLoggingConfParser(EOTriggeringKeyParser):
         if data_to_parse is None:
             return self.DEFAULT, []
         if not isinstance(data_to_parse, dict):
-            return self.DEFAULT, [f"logging misconfigurd, should be a dict, but is {type(data_to_parse)}"]
+            return self.DEFAULT, [f"logging misconfigured, should be a dict, but is {type(data_to_parse)}"]
         errors = self._check_conf_validity(data_to_parse)
         if errors:
             return None, errors
@@ -26,7 +26,7 @@ class EOLoggingConfParser(EOTriggeringKeyParser):
             return data[0]
         merged_data: dict[str, Any]
         if all("version" in d for d in data):
-            merged_data = {}
+            merged_data = {"version": 1}
             for key in ("loggers", "handlers", "formatters", "filters"):
                 merged_data.setdefault(key, {})
                 for d in filter(lambda x: key in x, data):

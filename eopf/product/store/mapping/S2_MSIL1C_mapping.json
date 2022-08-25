@@ -2093,7 +2093,8 @@
         ],
         "ID": "Text(S2MSINOL1C_...)",
         "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:coordinates)",
-        "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:coordinates)"
+        "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:coordinates)",
+        "orbit_number": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber"
     },
 
    	"stac_discovery_metadata": {
@@ -2109,7 +2110,6 @@
           "timeliness": "Text(NRT)",
           "instrument_mode": "n1:General_Info/Product_Info/Datatake/DATATAKE_TYPE",
 	      "data_take_ID": "n1:General_Info/Product_Info/Datatake/@datatakeIdentifier",
-          "absolute_orbit_number": "is_optional(n1:General_Info/Product_Info/Datatake/AbsoluteOrbitNumber)",
           "relative_orbit_number": "to_int(n1:General_Info/Product_Info/Datatake/SENSING_ORBIT_NUMBER)",
           "ground_track_direction": "n1:General_Info/Product_Info/Datatake/SENSING_ORBIT_DIRECTION"
         }
@@ -2126,7 +2126,6 @@
         "mean_sun_zenith_angle_in_deg_for_all_bands_all_detectors": "n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle/ZENITH_ANGLE",
         "percentage_of_cloud_coverage": "n1:Quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_PERCENTAGE",
         "percentage_of_snow_or_ice_coverage": "n1:Quality_Indicators_Info/Image_Content_QI/SNOW_PIXEL_PERCENTAGE",
-        "NUC_table_ID": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/NUC_TABLE_ID)",
 		"L0_ephemeris_data_quality": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_QI/EPHEMERIS_QUALITY)",
         "L0_ancillary_data_quality": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_QI/ANCILLARY_QUALITY)",
         "absolute_location_assessment_from_AOCS": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_QI/Absolute_Location)",
@@ -2152,9 +2151,7 @@
 		"spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/Spectral_Response/VALUES",
         "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='0']",
         "solar_irradiance_W/m2/microm": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='0']",
-        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE)",
-        "onboard_integration_time_ms": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME)"
+        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/RESOLUTION"
       },
       "b02" : {
 	    "units": "Text(nm)",
@@ -2166,9 +2163,7 @@
 		"spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/Spectral_Response/VALUES",
         "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='1']",
         "solar_irradiance_W/m2/microm": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='1']",
-        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE)",
-        "onboard_integration_time_ms": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME)"
+        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/RESOLUTION"
       },
       "b03" : {
 	    "units": "Text(nm)",
@@ -2180,9 +2175,7 @@
 		"spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/Spectral_Response/VALUES",
         "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='2']",
         "solar_irradiance_W/m2/microm": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='2']",
-        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE)",
-        "onboard_integration_time_ms": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME)"
+        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/RESOLUTION"
       },
 	  "b04" : {
 	    "units": "Text(nm)",
@@ -2194,9 +2187,7 @@
 		"spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/Spectral_Response/VALUES",
         "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='3']",
         "solar_irradiance_W/m2/microm": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='3']",
-        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE)",
-        "onboard_integration_time_ms": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME)"
+        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/RESOLUTION"
       },
 	  "b05" : {
 	    "units": "Text(nm)",
@@ -2208,9 +2199,7 @@
 		"spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/Spectral_Response/VALUES",
         "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='4']",
         "solar_irradiance_W/m2/microm": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='4']",
-        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE)",
-        "onboard_integration_time_ms": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME)"
+        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/RESOLUTION"
       },
       "b06" : {
 	    "units": "Text(nm)",
@@ -2222,9 +2211,7 @@
 		"spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/Spectral_Response/VALUES",
         "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='5']",
         "solar_irradiance_W/m2/microm": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='5']",
-        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE)",
-        "onboard_integration_time_ms": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME)"
+        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/RESOLUTION"
       },
       "b07" : {
 	    "units": "Text(nm)",
@@ -2236,9 +2223,7 @@
 		"spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/Spectral_Response/VALUES",
         "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='6']",
         "solar_irradiance_W/m2/microm": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='6']",
-        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE)",
-        "onboard_integration_time_ms": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME)"
+        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/RESOLUTION"
       },
       "b08" : {
 	    "units": "Text(nm)",
@@ -2250,9 +2235,7 @@
 		"spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/Spectral_Response/VALUES",
         "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='7']",
         "solar_irradiance_W/m2/microm": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='7']",
-        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE)",
-        "onboard_integration_time_ms": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME)"
+        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/RESOLUTION"
       },
       "b8a" : {
 	    "units": "Text(nm)",
@@ -2264,9 +2247,7 @@
 		"spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/Spectral_Response/VALUES",
         "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='8']",
         "solar_irradiance_W/m2/microm": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='8']",
-        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE)",
-        "onboard_integration_time_ms": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME)"
+        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/RESOLUTION"
       },
       "b09" : {
 	    "units": "Text(nm)",
@@ -2278,9 +2259,7 @@
 		"spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/Spectral_Response/VALUES",
         "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='9']",
         "solar_irradiance_W/m2/microm": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='9']",
-        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE)",
-        "onboard_integration_time_ms": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME)"
+        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/RESOLUTION"
       },
       "b10" : {
 	    "units": "Text(nm)",
@@ -2292,9 +2271,7 @@
 		"spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/Spectral_Response/VALUES",
         "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='10']",
         "solar_irradiance_W/m2/microm": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='10']",
-        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE)",
-        "onboard_integration_time_ms": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME)"
+        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/RESOLUTION"
       },
       "b11" : {
 	    "units": "Text(nm)",
@@ -2306,9 +2283,7 @@
 		"spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/Spectral_Response/VALUES",
         "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='11']",
         "solar_irradiance_W/m2/microm": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='11']",
-        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE)",
-        "onboard_integration_time_ms": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME)"
+        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/RESOLUTION"
       },
       "b12" : {
 	    "units": "Text(nm)",
@@ -2320,9 +2295,7 @@
 		"spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Spectral_Response/VALUES",
         "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='12']",
         "solar_irradiance_W/m2/microm": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='12']",
-        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/RESOLUTION",
-        "onboard_compression_rate_Mbit/s": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/COMPRESSION_RATE)",
-        "onboard_integration_time_ms": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/INTEGRATION_TIME)"
+        "spatial_resolution_m": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/RESOLUTION"
       }
     },
     "meteo": {
@@ -2333,6 +2306,8 @@
 
     "top_attributes_datastrip":
     {
+
+        "NUC_table_ID": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/NUC_TABLE_ID",
         "flags": {
             "onboard_compression_flag": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/COMPRESS_MODE",
             "onboard_equalization_flag": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/EQUALIZATION_MODE)",
@@ -2368,6 +2343,74 @@
             {
                 "x_stdv": "n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/X_STDV",
                 "y_stdv": "n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/Y_STDV"
+            },
+            "band_descriptions":
+            {
+                "b01":
+                {
+                    "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='0']/COMPRESSION_RATE",
+                    "integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='0']/INTEGRATION_TIME"
+                },
+                "b02":
+                {
+                    "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='1']/COMPRESSION_RATE",
+                    "integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='1']/INTEGRATION_TIME"
+                },
+                "b03":
+                {
+                    "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='2']/COMPRESSION_RATE",
+                    "integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='2']/INTEGRATION_TIME"
+                },
+                "b04":
+                {
+                    "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='3']/COMPRESSION_RATE",
+                    "integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='3']/INTEGRATION_TIME"
+                },
+                "b05":
+                {
+                    "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='4']/COMPRESSION_RATE",
+                    "integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='4']/INTEGRATION_TIME"
+                },
+                "b06":
+                {
+                    "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='5']/COMPRESSION_RATE",
+                    "integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='5']/INTEGRATION_TIME"
+                },
+                "b07":
+                {
+                    "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='6']/COMPRESSION_RATE",
+                    "integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='6']/INTEGRATION_TIME"
+                },
+                "b08":
+                {
+                    "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='7']/COMPRESSION_RATE",
+                    "integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='7']/INTEGRATION_TIME"
+                },
+                "b8a":
+                {
+                    "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='8']/COMPRESSION_RATE",
+                    "integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='8']/INTEGRATION_TIME"
+                },
+                "b09":
+                {
+                    "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='9']/COMPRESSION_RATE",
+                    "integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='9']/INTEGRATION_TIME"
+                },
+                "b10":
+                {
+                    "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='10']/COMPRESSION_RATE",
+                    "integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='10']/INTEGRATION_TIME"
+                },
+                "b11":
+                {
+                    "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='11']/COMPRESSION_RATE",
+                    "integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='11']/INTEGRATION_TIME"
+                },
+                "b12":
+                {
+                    "onboard_compression_rate_Mbit/s": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='12']/COMPRESSION_RATE",
+                    "integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='12']/INTEGRATION_TIME"
+                }
             }
         }
     },

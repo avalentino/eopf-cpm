@@ -8,12 +8,7 @@ from pytest_lazyfixture import lazy_fixture
 from eopf.product.conveniences import open_store
 from eopf.product.core import EOProduct
 from eopf.product.core.eo_object import EOObject
-from eopf.product.store import (  
-    EOCogStore,
-    EONetCDFStore,
-    EOProductStore,
-    EOZarrStore,
-)
+from eopf.product.store import EOCogStore, EONetCDFStore, EOProductStore, EOZarrStore
 from eopf.product.store.conveniences import convert
 from eopf.product.store.mapping_factory import EOMappingFactory
 from eopf.product.store.safe import EOSafeStore
@@ -98,7 +93,7 @@ def test_read_product(dask_client_all, input_path, key_path):
     assert isinstance(eoval, EOObject)
     assert isinstance(product.attrs, dict)
     product.store.close()
-    del(product)
+    del product
 
 
 @pytest.mark.need_files
@@ -131,7 +126,7 @@ def test_load_product(dask_client_all, input_path):
     assert len(product._groups) > 0
     assert isinstance(product.attrs, dict)
     product.store.close()
-    del(product)
+    del product
 
 
 @pytest.mark.need_files
@@ -230,8 +225,8 @@ def test_convert_test_mapping(
         # Not working -> see issue #82
         # (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), ".SAFE", EOSafeStore, 52,),
         (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), ".zarr", EOZarrStore, 52),
-        (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), ".cog", EOCogStore, 0,),
-        (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), ".nc", EONetCDFStore, 0,),
+        (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), ".cog", EOCogStore, 0),
+        (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), ".nc", EONetCDFStore, 0),
 
         # ####################### S3 product type conversions ########################
         # ---> S3/Level 0 - tests -> NO PRODUCTS AVAILABLE
@@ -352,8 +347,8 @@ def impl_test_convert_safe_mapping(
                 ):  # and item["short_name"] != "vaa"  and item["short_name"] != "vza":
                     assert_eoobject_equal(source_object, target_object)
     assert max_optional_miss >= optional_miss
-    del(source_product)
-    del(target_product)
+    del source_product
+    del target_product
 
 
 @pytest.mark.unit

@@ -88,8 +88,8 @@ def EMBEDED_TEST_DATA_FOLDER():
 def S1_L0_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 RAW IW Level 0 mapping"""
     return os.path.join(MAPPING_FOLDER, "S1_L0_mapping.json")
-
-
+    
+    
 @pytest.fixture
 def S1_IW_OCN_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 OCN IW 1 mapping"""
@@ -129,10 +129,10 @@ def S2_MSIL2A_MAPPING(MAPPING_FOLDER: str):
 @pytest.fixture
 def S3_L0_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 LEVEL 0 mapping"""
-    print("\nS3_L0_MAPPING = ")
+    print ("\nS3_L0_MAPPING = ")
 
     return os.path.join(MAPPING_FOLDER, "S3_L0_mapping.json")
-
+    
 
 @pytest.fixture
 def S3_OL_1_EFR_MAPPING(MAPPING_FOLDER: str):
@@ -186,7 +186,6 @@ def TEST_PRODUCT_ZIP(request):
     """Path to a S3 SY 2 SYN product"""
     return request.param
 
-
 # ############# Level 0 - S1, S2, S3 ##############
 # S1A_IW_RAW__0SDH_20220406T130116_20220406T130148_042653_0516C6_6FA3.SAFE
 @glob_fixture("S1*_*_RAW_*.SAFE")
@@ -194,6 +193,12 @@ def S1_L0(request):
     """Path to a S1 LEVEL 0 product"""
     return request.param
 
+
+@glob_fixture("S1*_*_RAW_*.zarr")
+def S1_L0_ZARR(request):
+    """Path to a S1 LEVEL 0 product"""
+    return request.param
+    
 
 @glob_fixture("S1*_*_RAW_*.zip", protocols=["zip"])
 def S1_L0_ZIP(request):
@@ -215,6 +220,12 @@ def S2_L0_ZIP(request):
     return request.param
 
 
+@glob_fixture("S2*_OPER_PRD_*.zarr")
+def S2_L0_ZARR(request):
+    """Path to a S2 LEVEL 0 product"""
+    return request.param
+    
+
 @glob_fixture("S3*_*_0_*.SEN3")
 def S3_L0(request):
     """Path to a S3 LEVEL 0 product"""
@@ -227,6 +238,12 @@ def S3_L0_ZIP(request):
     return request.param
 
 
+@glob_fixture("S3*_*_0_*.zarr")
+def S3_L0_ZARR(request):
+    """Path to a S3 LEVEL 0 product"""
+    return request.param
+    
+    
 # ############# S1 ##############
 @glob_fixture("S1*_IW_OCN*[!.zarr]")
 def S1_IW_OCN(request):

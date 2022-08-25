@@ -611,10 +611,10 @@ class EOCogStoreLOCAL(EOProductStore):
             from eopf.product.core.eo_object import _DIMENSIONS_NAME
 
             # Return rasterio dataset for .cog and .nc files.
-            rio_data = rioxarray.open_rasterio(  # type: ignore[arg-type]  # rioxarray chunks value is mistyped
+            rio_data = rioxarray.open_rasterio(
                 file,
                 lock=False,
-                chunks="auto",
+                chunks="auto",  # type: ignore[arg-type]  # rioxarray chunks value is mistyped
             )
             if isinstance(rio_data, list):
                 raise NotImplementedError("There no implementation for list of Dataset")
@@ -622,7 +622,7 @@ class EOCogStoreLOCAL(EOProductStore):
             if isinstance(rio_data, xarray.Dataset):
                 data = rio_data.to_array()
             else:
-                data = cast(xarray.DataArray, rio_data)
+                data = rio_data
             cogeo_raw_attrs = rio_cogeo.cog_info(file)
             cogeo_attrs = decode_all_attrs(cogeo_raw_attrs.Tags["Image Metadata"])
             data.attrs = cogeo_attrs
@@ -631,6 +631,8 @@ class EOCogStoreLOCAL(EOProductStore):
                 data = data[0, :, :]
             return data
         elif str(file).endswith(".nc"):
+            from eopf.product import EOVariable
+
             reader = EONetCDFStore(str(file))
             # FIXME: if open, should be close at a moement
             reader.open()

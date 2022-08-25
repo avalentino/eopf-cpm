@@ -189,7 +189,7 @@ def realize_strategy(draw, to_realize: Union[Any, st.SearchStrategy]):
     return to_realize
 
 
-def _glob_to_url(input_dir: str, file_name_pattern: str, protocols: Optional[list[str]] = None):
+def _glob_to_url(input_dir: str, file_name_pattern: str, protocols: Optional[list[str]] = None, with_protocol=True):
     if protocols is None:
         protocols = []
     protocols.append("file")
@@ -200,10 +200,10 @@ def _glob_to_url(input_dir: str, file_name_pattern: str, protocols: Optional[lis
         logging.exception(f"No files for pattern {file_name_pattern} found in the {input_dir}")
         return ""
 
-    protocols_string = "::".join(protocols)
+    protocols_string = f'{"::".join(protocols)}://' * with_protocol
     if TEST_ONLY_ONE_PRODUCT:
-        return [f"{protocols_string}://{matched_files[0]}"]
-    return [f"{protocols_string}://{matched_file}" for matched_file in matched_files]
+        return [f"{protocols_string}{matched_files[0]}"]
+    return [f"{protocols_string}{matched_file}" for matched_file in matched_files]
 
 
 PARENT_DATA_PATH = os.path.abspath(os.path.join(os.path.abspath(os.path.dirname(__file__)), ".."))
@@ -226,11 +226,14 @@ S3_CONFIG_REAL = dict(
 
 
 def glob_fixture(
-    glob_pattern: str, input_dir: str = TEST_DATA_PATH, protocols: Optional[list[str]] = None, **kwargs: Any
+    glob_pattern: str,
+    input_dir: str = TEST_DATA_PATH,
+    protocols: Optional[list[str]] = None,
+    with_protocol=True,
+    **kwargs: Any,
 ):
     params = kwargs.setdefault("params", [])
-    params.extend(_glob_to_url(input_dir, glob_pattern, protocols=protocols))
-    print("\nglob_fixture", params)
+    params.extend(_glob_to_url(input_dir, glob_pattern, protocols=protocols, with_protocol=with_protocol))
     return pytest.fixture(**kwargs)
 
 

@@ -213,6 +213,8 @@ class EOCogStore(EOProductStore):
     def __setitem__(self, key: str, value: "EOObject") -> None:
         if self.status == StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
+        if key.startswith("/"):
+            key = key[1:]
         if self._sub_store is not None:
             self._sub_store[key] = value
 
@@ -451,10 +453,10 @@ class EOCogStoreLOCAL(EOProductStore):
     def iter(self, path: str) -> Iterator[str]:
         if self.status != StorageStatus.OPEN:
             raise StoreNotOpenError()
-        if self._mode == "w":
-            raise NotImplementedError("Only available in reading mode")
         # Get the full path of requested iterator
         iter_path = Path(self.url).resolve() / path.removeprefix(self.sep)
+        if not iter_path.exists():
+            raise FileNotFoundError(f"Path {iter_path} not found in {self.url}")
         for item in os.listdir(iter_path):
             item_path = Path(iter_path / item)
             # check if item is directory or an accepted file (.cog, .nc)

@@ -26,6 +26,7 @@ def CONFIGURATION_FOLDER(OUTPUT_DIR):
     return os.path.join(OUTPUT_DIR, "config")
 
 
+@pytest.mark.unit
 def test_load(INI_CONF_FILE):
     with (
         mock.patch("eopf.conf.EOPFConfiguration.setup"),
@@ -44,6 +45,7 @@ def test_load(INI_CONF_FILE):
         assert all(hasattr(config, value.replace("-", "_")) for value in config.configurable_values)
 
 
+@pytest.mark.unit
 def test_load_ini(INI_CONF_FILE):
     with mock.patch("eopf.conf.EOPFConfiguration.setup"):
         config = EOPFConfiguration()
@@ -53,6 +55,7 @@ def test_load_ini(INI_CONF_FILE):
         assert all(hasattr(config, value.replace("-", "_")) for value in config.configurable_values)
 
 
+@pytest.mark.unit
 def test_load_toml(TOML_CONF_FILE):
     with mock.patch("eopf.conf.EOPFConfiguration.setup"):
         config = EOPFConfiguration()
@@ -62,6 +65,7 @@ def test_load_toml(TOML_CONF_FILE):
         assert all(hasattr(config, value.replace("-", "_")) for value in config.configurable_values)
 
 
+@pytest.mark.unit
 def test_load_environ():
     with (
         mock.patch.dict(
@@ -81,6 +85,7 @@ def test_load_environ():
         assert all(hasattr(config, value.replace("-", "_")) for value in config.configurable_values)
 
 
+@pytest.mark.unit
 def test_setup(CONFIGURATION_FOLDER):
 
     with mock.patch.dict(

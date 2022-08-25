@@ -2054,6 +2054,16 @@
             }
         },
         {
+            "short_name": "metadata",
+            "source_path": "/DATASTRIP/[^/]*/MTD_DS.xml",
+            "target_path": "",
+            "item_format": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "top_attributes_datastrip",
+                "namespaces": "datastrip_namespaces"
+            }
+        },
+        {
             "short_name": "stac_discovery",
             "target_path": "",
             "source_path": "manifest.safe",
@@ -2129,6 +2139,7 @@
         "processing baseline": "n1:General_Info/Product_Info/PROCESSING_BASELINE",
         "reflectance_correction_factor_from_the_Sun-Earth_distance_variation_computed_using_the_acquisition_date": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/U",
         "percentage_of_degraded_MSI_data": "n1:Quality_Indicators_Info/Technical_Quality_Assessment/DEGRADED_MSI_DATA_PERCENTAGE",
+        "spectral_band_of_reference": "n1:General_Info/Product_Image_Characteristics/REFERENCE_BAND",
 
     "band_descriptions": {
       "b01" : {
@@ -2317,25 +2328,49 @@
     "meteo": {
       "source": "Text(ECMWF)",
       "type": "Text(FORECAST)"
-    },
-    "flags": {
-      "onboard_compression_flag": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/COMPRESS_MODE)",
-      "onboard_equalization_flag": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/EQUALIZATION_MODE)",
-      "SWIR_rearrangement_flag": "is_optional(n1:Image_Data_Info/Radiometric_Info/SWIR_REARRANGEMENT_PROC)",
-      "optical_crosstalk_correction_flag": "is_optional(n1:Image_Data_Info/Radiometric_Info/CROSSTALK_OPTICAL_PROC)",
-      "electronic_crosstalk_correction_flag": "is_optional(n1:Image_Data_Info/Radiometric_Info/CROSSTALK_ELECTRONIC_PROC)",
-      "geometric_refinement_flag": "is_optional(n1:Image_Data_Info/Geometric_Info/Image_Refining)"
-    },
-    "geometric_refinement": {
-       "geometric_refining_model_parameters": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/RGM)",
-       "geometric_refining_quality": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality)",
-       "geometric_refinement_results": "is_optional(n1:Image_Data_Info/Geometric_Info/Image_Refining)",
-       "applied_refining_corrections": "is_optional(n1:Image_Data_Info/Geometric_Info/Refined_Corrections_List)",
-       "mean_value_of_residual_displacements_at_all_tie_points_after_refinement_m": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality)",
-       "standard_deviation_of_residual_displacements_at_all_tie_points_after_refinement_m": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality)",
-       "spectral_band_of_reference": "n1:General_Info/Product_Image_Characteristics/REFERENCE_BAND"
     }
-  },
+    },
+
+    "top_attributes_datastrip":
+    {
+        "flags": {
+            "onboard_compression_flag": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/COMPRESS_MODE",
+            "onboard_equalization_flag": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/EQUALIZATION_MODE)",
+            "SWIR_rearrangement_flag": "is_optional(n1:Image_Data_Info/Radiometric_Info/SWIR_REARRANGEMENT_PROC)",
+            "optical_crosstalk_correction_flag": "is_optional(n1:Image_Data_Info/Radiometric_Info/CROSSTALK_OPTICAL_PROC)",
+            "electronic_crosstalk_correction_flag": "is_optional(n1:Image_Data_Info/Radiometric_Info/CROSSTALK_ELECTRONIC_PROC)"
+        },
+        "geometric_refinement": {
+            "spacecraft_rotation":
+            {
+                "X":
+                {
+                    "degree": "n1:Image_Data_Info/Geometric_Info/Refined_Corrections_List/Refined_Corrections/MSI_State/Rotation/X/DEGREE",
+                    "coefficients": "n1:Image_Data_Info/Geometric_Info/Refined_Corrections_List/Refined_Corrections/MSI_State/Rotation/X/COEFFICIENTS"
+                },
+                "Y":
+                {
+                    "degree": "n1:Image_Data_Info/Geometric_Info/Refined_Corrections_List/Refined_Corrections/MSI_State/Rotation/Y/DEGREE",
+                    "coefficients": "n1:Image_Data_Info/Geometric_Info/Refined_Corrections_List/Refined_Corrections/MSI_State/Rotation/Y/COEFFICIENTS"
+                },
+                "Z":
+                {
+                    "degree": "n1:Image_Data_Info/Geometric_Info/Refined_Corrections_List/Refined_Corrections/MSI_State/Rotation/Z/DEGREE",
+                    "coefficients": "n1:Image_Data_Info/Geometric_Info/Refined_Corrections_List/Refined_Corrections/MSI_State/Rotation/Z/COEFFICIENTS"
+                }
+            },
+            "mean_value_of_residual_displacements_at_all_tie_points_after_refinement_m":
+            {
+                "x_mean": "n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/X_MEAN",
+                "y_mean": "n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/Y_MEAN"
+            },
+            "standard_deviation_of_residual_displacements_at_all_tie_points_after_refinement_m":
+            {
+                "x_stdv": "n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/X_STDV",
+                "y_stdv": "n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/Y_STDV"
+            }
+        }
+    },
 
   "processingHistory": [
   { "type": "Raw Data",
@@ -2492,6 +2527,16 @@
         "sentinel3": "http://www.esa.int/safe/sentinel/sentinel-3/1.0",
         "olci": "http://www.esa.int/safe/sentinel/sentinel-3/olci/1.0",
         "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1C_Tile_Metadata.xsd",
+        "xsi": "http://www.w3.org/2001/XMLSchema-instance"
+    },
+    "datastrip_namespaces": {
+        "xfdu": "urn:ccsds:schema:xfdu:1",
+        "gml": "http://www.opengis.net/gml",
+        "safe": "http://www.esa.int/safe/sentinel/1.1",
+        "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
+        "sentinel3": "http://www.esa.int/safe/sentinel/sentinel-3/1.0",
+        "olci": "http://www.esa.int/safe/sentinel/sentinel-3/olci/1.0",
+        "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1C_Datastrip_Metadata.xsd",
         "xsi": "http://www.w3.org/2001/XMLSchema-instance"
     }
 }

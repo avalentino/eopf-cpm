@@ -174,7 +174,7 @@ def test_convert_test_mapping(
         # S1 (L0 / L1 / OCN L2), S2 L1C / L2, S3 (L0, OLCI L1/L2, SLSTR L1/L2, SRAL L1/L2 , SYN L2 )
 
         # ####################### S1 product type conversions ########################
-        # ---> S1/Level 0 - tests 
+        # ---> S1/Level 0 - tests
         # tested with manual conversion test function (next)
         # (lazy_fixture("S1_L0"), lazy_fixture("S1_L0_MAPPING"), ".zarr", EOZarrStore, 0,),
 
@@ -206,8 +206,8 @@ def test_convert_test_mapping(
         (lazy_fixture("S1_WV_OCN_ZIP"), lazy_fixture("S1_WV_OCN_MAPPING"), ".nc", EONetCDFStore, 0),
 
         # ####################### S2 product type conversions ########################
-        # ---> S2/Level 0 - tests 
-        (lazy_fixture("S2_L0"), lazy_fixture("S2_L0_MAPPING"), ".zarr", EOZarrStore, 0,),
+        # ---> S2/Level 0 - tests
+        (lazy_fixture("S2_L0"), lazy_fixture("S2_L0_MAPPING"), ".zarr", EOZarrStore, 0),
         # ---> S2/Level 1 - tests
         # not working 04.07 -> SEE ISSUE #76
         # S2_MSIL1C - UNZIP Format -  product type conversions
@@ -230,8 +230,8 @@ def test_convert_test_mapping(
         (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), ".nc", EONetCDFStore, 0),
 
         # ####################### S3 product type conversions ########################
-        # ---> S3/Level 0 - tests 
-        (lazy_fixture("S3_L0"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0,),
+        # ---> S3/Level 0 - tests
+        (lazy_fixture("S3_L0"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0),
         # ---> S3/Level 1/2 - tests
         # S3_OL_1 product type conversions
         # (lazy_fixture("S3_OL_1_EFR_ZIP"), lazy_fixture("S3_OL_1_EFR_MAPPING"), ".SEN3", EOSafeStore, 1),
@@ -359,9 +359,9 @@ def impl_test_convert_safe_mapping(
     "input_path, mapping_filename, output_extension, output_store, max_optional_miss",
     [
         # fmt: off
-        (lazy_fixture("S1_L0"), lazy_fixture("S1_L0_MAPPING"), ".zarr", EOZarrStore, 116,),
-        (lazy_fixture("S2_L0"), lazy_fixture("S2_L0_MAPPING"), ".zarr", EOZarrStore, 0,),        
-        (lazy_fixture("S3_L0"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0,),
+        (lazy_fixture("S1_L0"), lazy_fixture("S1_L0_MAPPING"), ".zarr", EOZarrStore, 116),
+        # (lazy_fixture("S2_L0"), lazy_fixture("S2_L0_MAPPING"), ".zarr", EOZarrStore, 0,),
+        (lazy_fixture("S3_L0"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0),
         # fmt: on
     ],
 )
@@ -376,7 +376,7 @@ def test_manual_compare(
     mapping_factory=None,
 ):
     from .utils import TEST_DATA_PATH
-    
+
     read_only_format = ("xmlmetadata",)
     source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
     output_name = os.path.basename(input_path)
@@ -384,7 +384,7 @@ def test_manual_compare(
     output_name, _ = os.path.splitext(output_name)
     output_name += output_extension
     output_name = os.path.join(TEST_DATA_PATH, output_name)
-    assert(os.path.exists(output_name))
+    assert os.path.exists(output_name)
     target_store = output_store(output_name)
 
     source_product = EOProduct("", storage=source_store, mapping_factory=mapping_factory)
@@ -419,14 +419,11 @@ def test_manual_compare(
             if output_store != EOSafeStore or item["item_format"] not in read_only_format:
                 # 1.Not testing top level attributes
                 # 2.See Cog store issue #69 blocked by issue #29
-                if (
-                    item["item_format"] != "xmlmetadata"
-                ):  
+                if item["item_format"] != "xmlmetadata":
                     assert_eoobject_equal(source_object, target_object)
     assert max_optional_miss >= optional_miss
-    
-    
-    
+
+
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "mapping_filename",

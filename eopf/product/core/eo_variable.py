@@ -17,13 +17,12 @@ import numpy as np
 import xarray
 from dask import array as da
 from numpy.typing import DTypeLike
+from xarray.core.types import ErrorOptionsWithWarn
 
 from eopf.product.core.eo_mixins import EOVariableOperatorsMixin
 from eopf.product.core.eo_object import _DIMENSIONS_NAME, EOObject
 
 if TYPE_CHECKING:  # pragma: no cover
-    from xarray.core.types import ErrorOptionsWithWarn
-
     from eopf.product.core.eo_container import EOContainer
 
 

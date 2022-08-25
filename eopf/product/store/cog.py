@@ -587,7 +587,7 @@ class EOCogStoreLOCAL(EOProductStore):
         else:
             self._write_netCDF4(value, file_path, os.path.basename(var_name))
 
-    def _read_eov(self, file: Path, eov_name: str) -> Union[xarray.DataArray, EOVariable]:
+    def _read_eov(self, file: Path, eov_name: str) -> Union[xarray.DataArray, "EOVariable"]:
         """
         This metod is used to read a file and return it as rasterio dataset.
 

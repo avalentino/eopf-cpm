@@ -356,19 +356,18 @@ def impl_test_convert_safe_mapping(
 @pytest.mark.need_files
 @pytest.mark.integration
 @pytest.mark.parametrize(
-    "input_path, output_path, mapping_filename, output_extension, output_store, max_optional_miss",
+    "input_path, mapping_filename, output_extension, output_store, max_optional_miss",
     [
         # fmt: off
-        (lazy_fixture("S1_L0"), lazy_fixture("S1_L0_ZARR"), lazy_fixture("S1_L0_MAPPING"), ".zarr", EOZarrStore, 116,),
-        (lazy_fixture("S2_L0"), lazy_fixture("S2_L0_ZARR"), lazy_fixture("S2_L0_MAPPING"), ".zarr", EOZarrStore, 0,),        
-        (lazy_fixture("S3_L0"), lazy_fixture("S3_L0_ZARR"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0,),
+        (lazy_fixture("S1_L0"), lazy_fixture("S1_L0_MAPPING"), ".zarr", EOZarrStore, 116,),
+        (lazy_fixture("S2_L0"), lazy_fixture("S2_L0_MAPPING"), ".zarr", EOZarrStore, 0,),        
+        (lazy_fixture("S3_L0"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0,),
         # fmt: on
     ],
 )
 def test_manual_compare(
     client,  # dask client
     input_path: str,
-    output_path: str,
     mapping_filename: str,
     output_extension: str,
     output_store: type[EOProductStore],
@@ -376,10 +375,18 @@ def test_manual_compare(
     OUTPUT_DIR: str,
     mapping_factory=None,
 ):
-
+    from .utils import TEST_DATA_PATH
+    
     read_only_format = ("xmlmetadata",)
     source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
-    target_store = output_store(output_path)
+    output_name = os.path.basename(input_path)
+    # switch extension of output_name
+    output_name, _ = os.path.splitext(output_name)
+    output_name += output_extension
+    output_name = os.path.join(TEST_DATA_PATH, output_name)
+    assert(os.path.exists(output_name))
+    target_store = output_store(output_name)
+
     source_product = EOProduct("", storage=source_store, mapping_factory=mapping_factory)
     target_product = EOProduct("", storage=target_store, mapping_factory=mapping_factory)
 

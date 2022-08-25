@@ -209,7 +209,7 @@ class EOZarrStore(EOProductStore):
                 # but to_zarr fail to write array with a 0 dim (divide by zero Exception)
                 delayed_val = dask_array.to_zarr(self.url, component=key, **self._dask_kwargs)
                 delayed_attrs = self._delayed_write_attrs(key, value.attrs)
-                
+
                 if delayed_val is not None:
                     self._delayed_list.append(delayed_val)
                     self._delayed_list.append(delayed_attrs)

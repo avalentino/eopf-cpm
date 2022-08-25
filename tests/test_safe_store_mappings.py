@@ -98,6 +98,7 @@ def test_read_product(dask_client_all, input_path, key_path):
     assert isinstance(eoval, EOObject)
     assert isinstance(product.attrs, dict)
     product.store.close()
+    del(product)
 
 
 @pytest.mark.need_files
@@ -130,6 +131,7 @@ def test_load_product(dask_client_all, input_path):
     assert len(product._groups) > 0
     assert isinstance(product.attrs, dict)
     product.store.close()
+    del(product)
 
 
 @pytest.mark.need_files

@@ -99,8 +99,8 @@ class MemMapAccessor(EOProductStore):
         try:
             with open(self.url, "rb") as f:
                 pool._buffer = np.fromfile(f, np.dtype("B"))
-        except IOError:
-            raise IOError(f"Error While Opening {self.url}!")
+        except IOError as e:
+            raise IOError(f"Error While Opening {self.url}, {e}!")
 
         pool._packet_length = np.zeros((self.incr_step), dtype="uint")
         pool._packet_offset = np.zeros((self.incr_step), dtype="uint")
@@ -125,16 +125,16 @@ class MemMapAccessor(EOProductStore):
     def parsekey(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Any:
 
         if output_type == "var_bytearray":
-            start_byte = offset_in_bits // 8
+            start_byte = int(offset_in_bits // 8)
             parameter = np.zeros(
-                (self._poolmemmap._n_packets, np.max(self._poolmemmap._packet_length) - start_byte),
+                (self._poolmemmap._n_packets, int(np.max(self._poolmemmap._packet_length) - start_byte)),
                 dtype="uint8",
             )
-            for k in range(self._poolmemmap._n_packets):
-                end_byte = self._poolmemmap._packet_length[k]
-                parameter[k, 0 : end_byte - start_byte] = self._poolmemmap._buffer[  # noqa
-                    self._poolmemmap._packet_offset[k]
-                    + start_byte : self._poolmemmap._packet_offset[k]  # noqa
+            for k in range(int(self._poolmemmap._n_packets)):
+                end_byte = int(self._poolmemmap._packet_length[k])
+                parameter[k, 0 : int(end_byte - start_byte)] = self._poolmemmap._buffer[  # noqa
+                    int(self._poolmemmap._packet_offset[k])
+                    + start_byte : int(self._poolmemmap._packet_offset[k])  # noqa
                     + end_byte  # noqa
                 ]
 
@@ -146,8 +146,8 @@ class MemMapAccessor(EOProductStore):
             for k in range(self._poolmemmap._n_packets):
                 end_byte = length_in_bits // 8 + start_byte
                 parameter[k,] = self._poolmemmap._buffer[  # noqa
-                    self._poolmemmap._packet_offset[k]
-                    + start_byte : self._poolmemmap._packet_offset[k]  # noqa
+                    int(self._poolmemmap._packet_offset[k])
+                    + start_byte : int(self._poolmemmap._packet_offset[k])  # noqa
                     + end_byte  # noqa
                 ]
 

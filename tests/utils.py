@@ -230,6 +230,7 @@ def glob_fixture(
 ):
     params = kwargs.setdefault("params", [])
     params.extend(_glob_to_url(input_dir, glob_pattern, protocols=protocols))
+    print("\nglob_fixture", params)
     return pytest.fixture(**kwargs)
 
 

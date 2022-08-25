@@ -22,6 +22,8 @@ from eopf.product.core.eo_mixins import EOVariableOperatorsMixin
 from eopf.product.core.eo_object import _DIMENSIONS_NAME, EOObject
 
 if TYPE_CHECKING:  # pragma: no cover
+    from xarray.core.types import ErrorOptionsWithWarn
+
     from eopf.product.core.eo_container import EOContainer
 
 
@@ -294,7 +296,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         self,
         indexers: Optional[Mapping[Any, Any]] = None,
         drop: bool = False,
-        missing_dims: str = "raise",
+        missing_dims: ErrorOptionsWithWarn = "raise",
         **indexers_kwargs: Any,
     ) -> "EOVariable":
         """Return a new EOVariable whose data is given by integer indexing

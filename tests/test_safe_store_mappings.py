@@ -365,7 +365,7 @@ def impl_test_convert_safe_mapping(
         # fmt: on
     ],
 )
-def test_manual_compare(
+def test_compare_products(
     client,  # dask client
     input_path: str,
     mapping_filename: str,

@@ -1,5 +1,6 @@
 import datetime
 import json
+import logging
 import re
 import time
 from multiprocessing import Process
@@ -14,6 +15,7 @@ from eopf.product.store.store_factory import EOStoreFactory
 from eopf.triggering import EOCLITrigger, EOEventTrigger, EOWebTrigger
 from eopf.triggering.abstract import EOTrigger
 from eopf.triggering.conf.dask_configuration import DaskContext
+from eopf.triggering.conf.logging import configure_dask_logging
 from eopf.triggering.parser.workflow import EOProcessorWorkFlow
 
 
@@ -166,6 +168,20 @@ def test_web_trigger(client, TRIGGER_JSON_FILE):
                 "inputs_products": [{"id": "OLCI", "path": "product_path", "store_type": "safe", "store_params": {}}],
                 "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr", "store_params": {}},
             },
+            "logging": {
+                "version": 1,
+                "loggers": {
+                    "eopf": {
+                        "level": "DEBUG",
+                        "handlers": ["console"],
+                    },
+                },
+                "handlers": {
+                    "console": {
+                        "class": "logging.StreamHandler",
+                    },
+                },
+            },
         },
         {
             "workflow": [
@@ -197,6 +213,7 @@ def test_extract_payload(trigger_class, payload):
         processing_unit,
         io_config,
         ctx,
+        log_conf,
     ) = trigger_class.extract_from_payload(payload)
     factory = EOStoreFactory()
     if isinstance(processing_unit, EOProcessorWorkFlow):
@@ -226,6 +243,18 @@ def test_extract_payload(trigger_class, payload):
     assert io_config["output"]["parameters"] == payload["I/O"].get("output_product", {}).get("store_params", {})
 
     assert isinstance(ctx, DaskContext)
+
+    configure_dask_logging(ctx.cluster, log_conf)
+    if "version" in log_conf:
+        for logger_name, logger_config in log_conf.get("loggers", {}).items():
+            tested_logger = logging.getLogger(logger_name)
+            if "level" in logger_config:
+                assert logging.getLevelName(tested_logger.level) == logger_config["level"].upper()
+                assert all(handler.name in logger_config["handlers"] for handler in tested_logger.handlers)
+    else:
+        for logger_name, level in log_conf.items():
+            tested_logger = logging.getLogger(logger_name)
+            assert logging.getLevelName(tested_logger.level) == level.upper()
 
 
 @pytest.mark.unit
@@ -295,3 +324,55 @@ def test_extract_payload(trigger_class, payload):
 def test_failed_extract_payload(trigger_class, payload, exception):
     with pytest.raises(exception):
         trigger_class.extract_from_payload(payload)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "log_conf",
+    [
+        {
+            "version": 1,
+            "loggers": {
+                "eopf": {
+                    "level": "DEBUG",
+                    "handlers": ["console"],
+                },
+            },
+            "handlers": {
+                "console": {
+                    "class": "logging.StreamHandler",
+                    "formatter": "default",
+                },
+            },
+            "formatters": {
+                "default": {
+                    "format": (
+                        "%(asctime)s : %(levelname)s : %(module)s : %(funcName)s : %(lineno)d : "
+                        "(Process Details : (%(process)d, %(processName)s), "
+                        "Thread Details : (%(thread)d, %(threadName)s))\nLog : %(message)s"
+                    ),
+                },
+            },
+        },
+        {
+            "eopf": "info",
+            "distributed.admin.log-format": (
+                "%(asctime)s : %(levelname)s : %(module)s : %(funcName)s : %(lineno)d : "
+                "(Process Details : (%(process)d, %(processName)s), "
+                "Thread Details : (%(thread)d, %(threadName)s))\nLog : %(message)s"
+            ),
+        },
+    ],
+)
+def test_configuration_logging(dask_client_all, log_conf):
+    configure_dask_logging("local", log_conf)
+    if "version" in log_conf:
+        for logger_name, logger_config in log_conf.get("loggers", {}).items():
+            tested_logger = logging.getLogger(logger_name)
+            if "level" in logger_config:
+                assert logging.getLevelName(tested_logger.level) == logger_config["level"].upper()
+                assert all(handler.name in logger_config["handlers"] for handler in tested_logger.handlers)
+    else:
+        for logger_name, level in log_conf.items():
+            tested_logger = logging.getLogger(logger_name)
+            assert logging.getLevelName(tested_logger.level) == level.upper()

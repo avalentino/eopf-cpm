@@ -124,13 +124,13 @@ def is_date(string: str) -> bool:
     # minimal size of valid date is year size (4 character)
     if len(string) < 4:
         return False
-    # if string can be converted to numerical data types, it's not a date
+    # Try to convert to float, if possible, it's not a date.
     try:
         float(string)
-        int(string)
-    except ValueError:
         return False
-    print(string)
+    except ValueError:
+        pass
+
     try:
         date_parser.parse(string)
         return True

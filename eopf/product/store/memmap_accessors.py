@@ -121,12 +121,24 @@ class MemMap:
             return parameter
 
 
-class FixedMemMap(MemMap):
+class FixedMemMap:
+    _items: dict[str, Any] = {}
+
+    def __new__(cls: type["FixedMemMap"], url: str) -> "FixedMemMap":
+
+        if url not in cls._items:
+            cls._items[url] = super().__new__(cls)
+        return cls._items[url]
+
     def __init__(self, url: str):
         if hasattr(self, "url"):
             return
         self.url = url
         self.reset()
+
+    @property
+    def loaded(self) -> bool:
+        return self._loaded
 
     def reset(self) -> None:
         self._loaded: bool = False
@@ -181,7 +193,6 @@ class FixedMemMap(MemMap):
 
 class MemMapAccessor(EOProductStore):
     def __init__(self, url: str, **kwargs: Any) -> None:
-        print(url)
         url = next(glob.iglob(url), "")
 
         self._memmap = MemMap(url)

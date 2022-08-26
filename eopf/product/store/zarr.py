@@ -96,8 +96,8 @@ class EOZarrStore(EOProductStore):
         mode: str = "r",
         consolidated: bool = True,
         delayed_writing: bool = True,
-        zarr_kwargs={},
-        dask_kwargs={},
+        zarr_kwargs: dict[str, Any] = {},
+        dask_kwargs: dict[str, Any] = {},
         **kwargs: Any,
     ) -> None:
         """Open the store in the given mode
@@ -140,7 +140,7 @@ class EOZarrStore(EOProductStore):
             self._root: Group = zarr.open(store=self.url, mode=mode, **self._zarr_kwargs)
         self._fs = self._root.store
 
-    def _compute(self):
+    def _compute(self) -> None:
         if len(self._delayed_list) > 0:
             dask.compute(self._delayed_list)
         self._delayed_list = []

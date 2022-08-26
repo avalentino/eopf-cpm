@@ -91,7 +91,15 @@ class EOZarrStore(EOProductStore):
         self._dask_kwargs: dict[str, Any] = dict()
 
     # docstr-coverage: inherited
-    def open(self, mode: str = "r", consolidated: bool = True, **kwargs: Any) -> None:
+    def open(
+        self,
+        mode: str = "r",
+        consolidated: bool = True,
+        delayed_writing: bool = True,
+        zarr_kwargs={},
+        dask_kwargs={},
+        **kwargs: Any,
+    ) -> None:
         """Open the store in the given mode
 
         library specifics parameters :
@@ -103,23 +111,26 @@ class EOZarrStore(EOProductStore):
             mode to open the store
         consolidated: bool
             in reading mode, indicate if consolidate metadata file should be use or not
+        delayed_writing: bool
+            writing should be made when closing or when setting an item
+        zarr_kwargs: dict
+            kwargs for zarr librabry
+        dask_kwargs: dict
+            kwargs for dask
         **kwargs: Any
             extra kwargs of open on librairy used.
         """
         super().open()
         self._mode = mode
         # dask can take specific kwargs (and probably zarr too).
-        kwargs.setdefault("zarr_kwargs", dict())
-        kwargs.setdefault("dask_kwargs", dict())
-        dask_kwargs = kwargs["dask_kwargs"]
         dask_kwargs.setdefault("storage_options", dict())
         if not mode.startswith("r") or "+" in mode:
             dask_kwargs.setdefault("compressor", self.DEFAULT_COMPRESSOR)
             dask_kwargs.setdefault("compute", False)
             dask_kwargs.setdefault("overwrite", True)
-
-        self._zarr_kwargs = kwargs.pop("zarr_kwargs")
-        self._dask_kwargs = kwargs.pop("dask_kwargs")
+        self._delayed_writing = delayed_writing
+        self._zarr_kwargs = zarr_kwargs
+        self._dask_kwargs = dask_kwargs
         self._zarr_kwargs.update(**kwargs)
         self._dask_kwargs.update(**kwargs)
 
@@ -129,6 +140,11 @@ class EOZarrStore(EOProductStore):
             self._root: Group = zarr.open(store=self.url, mode=mode, **self._zarr_kwargs)
         self._fs = self._root.store
 
+    def _compute(self):
+        if len(self._delayed_list) > 0:
+            dask.compute(self._delayed_list)
+        self._delayed_list = []
+
     # docstr-coverage: inherited
     def close(self) -> None:
         super().close()
@@ -136,9 +152,7 @@ class EOZarrStore(EOProductStore):
         if not isinstance(self._root, Group):
             raise StoreNotOpenError("Store must be open before close it")
 
-        if len(self._delayed_list) > 0:
-            dask.compute(self._delayed_list)
-        self._delayed_list = []
+        self._compute()
 
         # only if we write
         if any(self._mode.startswith(mode) for mode in ("w", "a")) or "+" in self._mode:
@@ -218,6 +232,8 @@ class EOZarrStore(EOProductStore):
                 self.write_attrs(key, value.attrs)
         else:
             raise TypeError("Only EOGroup and EOVariable can be set")
+        if not self._delayed_writing:
+            self._compute()
 
     def __delitem__(self, key: str) -> None:
         if self._root is None:

@@ -1,6 +1,6 @@
 import os
 import pathlib
-from typing import TYPE_CHECKING, Any, Iterable, Iterator, Optional
+from typing import TYPE_CHECKING, Any, Iterable, Iterator, KeysView, Optional, cast
 
 import xarray as xr
 
@@ -53,9 +53,9 @@ class EOGribAccessor(EOReadOnlyStore):
             raise StoreNotOpenError("Store must be open before access to it")
         keys: Iterable[str]
         if path in ["", "/"]:
-            keys = ["coordinates", *self._ds.keys()]
+            keys = ["coordinates", *cast(KeysView[str], self._ds.keys())]
         elif path in ["coordinates", "/coordinates", "coordinates/", "/coordinates/"]:
-            keys = self._ds.coords.keys()
+            keys = cast(KeysView[str], self._ds.coords.keys())
         else:
             raise KeyError(f"key {path} not exist")
         return iter(keys)

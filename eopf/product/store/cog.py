@@ -3,7 +3,7 @@ import pathlib
 from collections.abc import MutableMapping
 from json import loads
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Iterator, Optional
+from typing import TYPE_CHECKING, Any, Iterator, Optional, Union, cast
 
 import boto3
 import fsspec
@@ -213,6 +213,8 @@ class EOCogStore(EOProductStore):
     def __setitem__(self, key: str, value: "EOObject") -> None:
         if self.status == StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
+        if key.startswith("/"):
+            key = key[1:]
         if self._sub_store is not None:
             self._sub_store[key] = value
 
@@ -262,11 +264,12 @@ class EOCogStore(EOProductStore):
 
         with self._raster_env:
             try:
-                variable_data = xarray.open_dataset(full_file_path, engine="rasterio", chunks="auto")
-                return variable_name, variable_data["band"]
+                xarray_data = xarray.open_dataset(full_file_path, engine="rasterio", chunks="auto")
+                return variable_name, xarray_data["band"]
             except (ValueError, rasterio.errors.RasterioIOError):
                 # Use netcdf for files that cannot be read with xarray
                 if not self._is_zip:
+                    variable_data: EOObject
                     data = EONetCDFStore(full_file_path)
                     data.open(storage_options=self.storage_options)
                     variable_data = data[variable_name]
@@ -369,6 +372,7 @@ class EOCogStoreLOCAL(EOProductStore):
     def __setitem__(self, key: str, value: "EOObject") -> None:
         """
         This metod is used to write an EOObject
+
         Parameters
         ----------
         key: str
@@ -377,7 +381,7 @@ class EOCogStoreLOCAL(EOProductStore):
             EOObject data to be written
 
         Raise
-        ----------
+        -----
         StoreNotOpenError, if store is not open
         NotImplementedError, if mode is not w(rite) / value is not EOGroup or EOVariable
         """
@@ -449,10 +453,10 @@ class EOCogStoreLOCAL(EOProductStore):
     def iter(self, path: str) -> Iterator[str]:
         if self.status != StorageStatus.OPEN:
             raise StoreNotOpenError()
-        if self._mode == "w":
-            raise NotImplementedError("Only available in reading mode")
         # Get the full path of requested iterator
         iter_path = Path(self.url).resolve() / path.removeprefix(self.sep)
+        if not iter_path.exists():
+            raise FileNotFoundError(f"Path {iter_path} not found in {self.url}")
         for item in os.listdir(iter_path):
             item_path = Path(iter_path / item)
             # check if item is directory or an accepted file (.cog, .nc)
@@ -555,6 +559,7 @@ class EOCogStoreLOCAL(EOProductStore):
     def _is_raster(self, value: Any) -> bool:
         """
         This metod is used if dataset dimensions match with a standard format.
+
         Parameters
         ----------
         value: Any
@@ -565,6 +570,7 @@ class EOCogStoreLOCAL(EOProductStore):
     def _write_eov(self, value: "EOVariable", output_dir: pathlib.Path, var_name: str) -> None:
         """
         This metod is used to write an EOVariable to cog or netcdf format.
+
         Parameters
         ----------
         value: EOVariable
@@ -583,21 +589,23 @@ class EOCogStoreLOCAL(EOProductStore):
         else:
             self._write_netCDF4(value, file_path, os.path.basename(var_name))
 
-    def _read_eov(self, file: Path, eov_name: str) -> xarray.DataArray:
+    def _read_eov(self, file: Path, eov_name: str) -> Union[xarray.DataArray, "EOVariable"]:
         """
         This metod is used to read a file and return it as rasterio dataset.
+
         Parameters
         ----------
         file: pathlib.Path
             Path to input .cog or .nc file
         eov_name: str
             Name of EOVariable
+
         Raise
-        ----------
+        -----
         TypeError, when input file cannot be read or converted by rasterrio
 
         Return
-        ----------
+        ------
         xarray.DataArray
         """
 
@@ -605,7 +613,18 @@ class EOCogStoreLOCAL(EOProductStore):
             from eopf.product.core.eo_object import _DIMENSIONS_NAME
 
             # Return rasterio dataset for .cog and .nc files.
-            data = rioxarray.open_rasterio(file, lock=False, chunks="auto")
+            rio_data = rioxarray.open_rasterio(
+                file,
+                lock=False,
+                chunks="auto",  # type: ignore[arg-type]  # rioxarray chunks value is mistyped
+            )
+            if isinstance(rio_data, list):
+                raise NotImplementedError("There no implementation for list of Dataset")
+            data: xarray.DataArray
+            if isinstance(rio_data, xarray.Dataset):
+                data = rio_data.to_array()
+            else:
+                data = rio_data
             cogeo_raw_attrs = rio_cogeo.cog_info(file)
             cogeo_attrs = decode_all_attrs(cogeo_raw_attrs.Tags["Image Metadata"])
             data.attrs = cogeo_attrs
@@ -614,21 +633,26 @@ class EOCogStoreLOCAL(EOProductStore):
                 data = data[0, :, :]
             return data
         elif str(file).endswith(".nc"):
-            data = EONetCDFStore(str(file))
-            data.open()
-            return data[eov_name]
+            from eopf.product import EOVariable
+
+            reader = EONetCDFStore(str(file))
+            # FIXME: if open, should be close at a moement
+            reader.open()
+            return cast(EOVariable, reader[eov_name])
         else:
             raise IOError(f"Can NOT read: {file}")
 
     def _read_attrs(self, dir_path: Path) -> dict[str, Any]:
         """
         This metod is used to read json attributes of an EOGroup.
+
         Parameters
         ----------
         dir_path: pathlib.Path
             Path to input .json file
+
         Return
-        ----------
+        ------
         dict[str, Any]
         """
         attrs_path = dir_path / self.attributes_file_name
@@ -641,12 +665,14 @@ class EOCogStoreLOCAL(EOProductStore):
     def _read_dir(self, dir_path: Path) -> "EOObject":
         """
         This metod is used to create and EOGroup at a given path.
+
         Parameters
         ----------
         dir_path: pathlib.Path
             Path to directory to be converted
+
         Return
-        ----------
+        ------
         EOObject
         """
         from eopf.product.core import EOGroup

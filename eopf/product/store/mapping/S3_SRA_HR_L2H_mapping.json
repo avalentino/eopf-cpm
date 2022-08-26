@@ -17,7 +17,18 @@
         "comment": "number of 20Hz measurements associated to the 1Hz measurement"
       }
     },
-
+    {
+      "short_name": "num_20hz_meas_01_ku",
+      "target_path": "coordinates/num_20hz_meas_01_ku",
+      "source_path": "enhanced_measurement.nc:num_20hz_meas_01_ku",
+      "item_format": "netcdf",
+      "attributes": {
+        "_FillValue": 32767,
+        "long_name": "number of 20Hz measurements in 1Hz Ku band",
+        "units": "count",
+        "comment": "number of 20Hz measurements associated to the 1Hz measurement"
+      }
+    },
     {
       "short_name": "alt_20_c",
       "target_path": "/coordinates/location/alt_20_c",
@@ -156,7 +167,7 @@
     },
     {
       "short_name": "utc_time_1hz_20_c",
-      "target_path": "/coordinates/time/UTC_time_1hz_20_c",
+      "target_path": "/coordinates/time/utc_time_1hz_20_c",
       "source_path": "enhanced_measurement.nc:UTC_time_1hz_20_c",
       "item_format": "netcdf",
       "attributes": {

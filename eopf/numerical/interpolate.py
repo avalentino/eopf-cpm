@@ -12,7 +12,7 @@ def nearest1d(data_x: dask.array.Array, data_y: dask.array.Array, **kwargs: Any)
     ----------
     data_x: array shaped (N,)
         A 1-D array of real values.
-    data_y: array shaped (*, N, *)
+    data_y: array shaped (\*, N, \*)
         A N-D array of real values. The length of y along the interpolation axis must be equal to the length of x.
 
     kwargs
@@ -76,7 +76,7 @@ def linear1d(data_x: dask.array.Array, data_y: dask.array.Array, **kwargs: Any) 
     ----------
     data_x: array shaped (N,)
         A 1-D array of real values.
-    data_y: array shaped (*, N, *)
+    data_y: array shaped (\*, N, \*)
         A N-D array of real values. The length of y along the interpolation axis must be equal to the length of x.
 
     kwargs
@@ -157,7 +157,7 @@ def cubic1d(data_x: dask.array.Array, data_y: dask.array.Array, **kwargs: Any) -
     ----------
     data_x: array shaped (N,)
         A 1-D array of real values.
-    data_y: array shaped (*, N, *)
+    data_y: array shaped (\*, N, \*)
         A N-D array of real values. The length of y along the interpolation axis must be equal to the length of x.
 
     kwargs
@@ -238,7 +238,7 @@ def quadratic1d(data_x: dask.array.Array, data_y: dask.array.Array, **kwargs: An
     ----------
     data_x: array shaped (N,)
         A 1-D array of real values.
-    data_y: array shaped (*, N, *)
+    data_y: array shaped (\*, N, \*)
         A N-D array of real values. The length of y along the interpolation axis must be equal to the length of x.
 
     kwargs

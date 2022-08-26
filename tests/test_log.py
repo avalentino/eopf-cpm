@@ -4,7 +4,6 @@ from pathlib import Path
 import pytest
 
 from eopf.exceptions import (
-    LoggingConfigurationAlreadyExists,
     LoggingConfigurationDirDoesNotExist,
     LoggingConfigurationFileIsNotValid,
     LoggingConfigurationFileTypeNotSupported,
@@ -37,7 +36,7 @@ def test_unregistered_configuration():
     """Test when trying to get log without a registered configuration it raises LoggingConfigurationNotRegistered"""
     test_factory = EOLogFactory()
     with pytest.raises(LoggingConfigurationNotRegistered):
-        _ = test_factory.get_log(cfg_name="default2")
+        _ = test_factory.get_log(name="default2")
 
 
 @pytest.mark.unit
@@ -58,14 +57,6 @@ def test_singletone():
     test_factory_1 = EOLogFactory()
     test_factory_2 = EOLogFactory()
     assert id(test_factory_1) == id(test_factory_2)
-
-
-@pytest.mark.unit
-def test_register_duplicate_cfg():
-    """Test that when setting the cfg dir with a non-existent dir it raises LoggingConfigurationDirDoesNotExist"""
-    test_factory = EOLogFactory()
-    with pytest.raises(LoggingConfigurationAlreadyExists):
-        _ = test_factory.register_cfg("default", "")
 
 
 @pytest.mark.unit

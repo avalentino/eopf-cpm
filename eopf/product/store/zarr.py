@@ -187,6 +187,9 @@ class EOZarrStore(EOProductStore):
         raw_variable = EOVariable(data=var_data, attrs=obj.attrs)
         return scale_and_mask(raw_variable)
 
+    def _delayed_write_attrs(self, key: str, attrs: MutableMapping[str, Any] = {}) -> Delayed:
+        return dask.delayed(self.write_attrs)(key, attrs)
+
     def __setitem__(self, key: str, value: "EOObject") -> None:
         from eopf.product.core import EOGroup, EOVariable
 
@@ -194,6 +197,7 @@ class EOZarrStore(EOProductStore):
             raise StoreNotOpenError("Store must be open before access to it")
         if isinstance(value, EOGroup):
             self._root.create_group(key, overwrite=True)
+            self.write_attrs(key, value.attrs)
         elif isinstance(value, EOVariable):
 
             # apply scale and offset, convert masked into filled array
@@ -203,14 +207,17 @@ class EOZarrStore(EOProductStore):
             if dask_array.size > 0:
                 # We must use to_zarr for writing on a distributed cluster,
                 # but to_zarr fail to write array with a 0 dim (divide by zero Exception)
-                delayed = dask_array.to_zarr(self.url, component=key, **self._dask_kwargs)
-                if delayed is not None:
-                    self._delayed_list.append(delayed)
+                delayed_val = dask_array.to_zarr(self.url, component=key, **self._dask_kwargs)
+                delayed_attrs = self._delayed_write_attrs(key, value.attrs)
+
+                if delayed_val is not None:
+                    self._delayed_list.append(delayed_val)
+                    self._delayed_list.append(delayed_attrs)
             else:
                 self._root.create(key, shape=dask_array.shape)
+                self.write_attrs(key, value.attrs)
         else:
             raise TypeError("Only EOGroup and EOVariable can be set")
-        self.write_attrs(key, value.attrs)
 
     def __delitem__(self, key: str) -> None:
         if self._root is None:

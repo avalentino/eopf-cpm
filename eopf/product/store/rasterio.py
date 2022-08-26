@@ -104,7 +104,7 @@ class EORasterIOAccessor(EOProductStore):
             return iter(["value", "coordinates"])
 
         if isinstance(node, xarray.core.coordinates.Coordinates):
-            return iter(node.keys())
+            return iter(node.keys())  # type: ignore
 
         return iter([])
 

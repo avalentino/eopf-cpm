@@ -20,19 +20,11 @@
             "class": "logging.StreamHandler",
             "level": "INFO",
             "formatter": "console"
-        },
-        "progress": {
-            "class": "logging.handlers.TimedRotatingFileHandler",
-            "when": "midnight",
-            "backupCount": "60",
-            "formatter": "file",
-            "level": "DEBUG",
-            "filename": "progress.log"
         }
     },
 
     "root": {
         "level": "INFO",
-        "handlers": ["file", "console", "progress"]
+        "handlers": ["file", "console"]
     }
 }

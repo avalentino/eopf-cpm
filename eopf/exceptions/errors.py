@@ -31,10 +31,6 @@ class LoggingConfigurationDirDoesNotExist(Exception):
     """When the preset or given logging directory does not exist"""
 
 
-class LoggingConfigurationAlreadyExists(Exception):
-    """When a logging configuration with the same name is already registered"""
-
-
 class LoggingConfigurationFileTypeNotSupported(Exception):
     """When the logging file name does not have a .conf or .yaml extension"""
 
@@ -77,3 +73,11 @@ class EOPCConfigFactoryAlreadyDefaultConfiguration(Exception):
 
 class EOTriggeringConfigurationError(Exception):
     """When Trigger configuration file is miss prepare"""
+
+
+class EOProgressConfigurationError(Exception):
+    """When Progress configuration was not set"""
+
+
+class EOProgressStepProgress(Exception):
+    """When the sum of each progress step is not sum _max_progress"""

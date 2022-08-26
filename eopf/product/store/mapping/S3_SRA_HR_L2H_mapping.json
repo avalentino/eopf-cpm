@@ -19,7 +19,7 @@
     },
     {
       "short_name": "num_20hz_meas_01_ku",
-      "target_path": "coordinates/num_20hz_meas_01_ku",
+      "target_path": "/coordinates/num_20hz_meas_01_ku",
       "source_path": "enhanced_measurement.nc:num_20hz_meas_01_ku",
       "item_format": "netcdf",
       "attributes": {

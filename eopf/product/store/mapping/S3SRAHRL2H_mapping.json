@@ -4115,7 +4115,7 @@
       }
     }
   ],
-  
+
     "stac_discovery": {
     "type": "Text(Feature)",
     "stac_version": "Text(1.0.0)",

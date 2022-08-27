@@ -2551,8 +2551,8 @@
     {
         "UTM_zone_identification": "n1:General_Info/TILE_ID",
         "mean_sensing_time": "n1:General_Info/SENSING_TIME",
-        "horizontal CRS name": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_NAME",
-        "horizonatl CRS code": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_CODE",
+        "horizontal_CRS_name": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_NAME",
+        "horizonatl_CRS_code": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_CODE",
         "mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors": "n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle/AZIMUTH_ANGLE",
         "mean_sun_zenith_angle_in_deg_for_all_bands_all_detectors": "n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle/ZENITH_ANGLE",
         "percentage_of_cloud_coverage": "n1:Quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_PERCENTAGE",
@@ -2564,7 +2564,7 @@
         "percentage_of_pixels_classified_as_cloud_shadow": "n1:Quality_Indicators_Info/Image_Content_QI/CLOUD_SHADOW_PERCENTAGE",
         "percentage_of_pixels_classified_as_vegetation": "n1:Quality_Indicators_Info/Image_Content_QI/VEGETATION_PERCENTAGE",
         "percentage_of_pixels_classified_as_no-vegetation": "n1:Quality_Indicators_Info/Image_Content_QI/NOT_VEGETATED_PERCENTAGE",
-        "percentage_of_pixels_classified_as_water ": "n1:Quality_Indicators_Info/Image_Content_QI/WATER_PERCENTAGE",
+        "percentage_of_pixels_classified_as_water": "n1:Quality_Indicators_Info/Image_Content_QI/WATER_PERCENTAGE",
         "percentage_of_pixels_unclassified": "n1:Quality_Indicators_Info/Image_Content_QI/UNCLASSIFIED_PERCENTAGE",
         "percentage_of_pixels_classified_as_cloud_with_medium_probability": "n1:Quality_Indicators_Info/Image_Content_QI/MEDIUM_PROBA_CLOUDS_PERCENTAGE",
         "percentage_of_pixels_classified_as_cloud_with_high_probablility": "n1:Quality_Indicators_Info/Image_Content_QI/HIGH_PROBA_CLOUDS_PERCENTAGE",
@@ -2580,8 +2580,8 @@
         "ozone_value": "n1:Quality_Indicators_Info/Image_Content_QI/OZONE_VALUE"
     },
     "top_attributes": {
-        "processing level": "n1:General_Info/Product_Info/PROCESSING_LEVEL",
-        "processing baseline": "n1:General_Info/Product_Info/PROCESSING_BASELINE",
+        "processing_level": "n1:General_Info/Product_Info/PROCESSING_LEVEL",
+        "processing_baseline": "n1:General_Info/Product_Info/PROCESSING_BASELINE",
         "reflectance_correction_factor_from_the_Sun-Earth_distance_variation_computed_using_the_acquisition_date": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/U",
         "band_descriptions": {
             "b01" : {

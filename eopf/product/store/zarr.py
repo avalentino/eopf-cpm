@@ -96,8 +96,8 @@ class EOZarrStore(EOProductStore):
         mode: str = "r",
         consolidated: bool = True,
         delayed_writing: bool = True,
-        zarr_kwargs: dict[str, Any] = {},
-        dask_kwargs: dict[str, Any] = {},
+        zarr_kwargs: dict[str, Any] = None,
+        dask_kwargs: dict[str, Any] = None,
         **kwargs: Any,
     ) -> None:
         """Open the store in the given mode
@@ -123,6 +123,13 @@ class EOZarrStore(EOProductStore):
         super().open()
         self._mode = mode
         # dask can take specific kwargs (and probably zarr too).
+
+        if zarr_kwargs is None:
+            zarr_kwargs = {}
+
+        if dask_kwargs is None:
+            dask_kwargs = {}
+
         dask_kwargs.setdefault("storage_options", dict())
         if not mode.startswith("r") or "+" in mode:
             dask_kwargs.setdefault("compressor", self.DEFAULT_COMPRESSOR)

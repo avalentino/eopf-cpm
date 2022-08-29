@@ -459,7 +459,7 @@ def test_compare_products(
                 target_object = target_product
             assert type(source_object) == type(target_object)
 
-            if output_store != EOSafeStore or item["item_format"] not in read_only_format:
+            if isinstance(target_product._store, EOSafeStore) or item["item_format"] not in read_only_format:
                 # 1.Not testing top level attributes
                 if item["item_format"] != "xmlmetadata":
                     assert_eoobject_equal(source_object, target_object)
@@ -473,9 +473,16 @@ def test_compare_products(
     "input_path, mapping_filename, input_store, output_extension, output_store, max_optional_miss",
     [
         # fmt: off
+        (lazy_fixture("S1_IW_OCN_ZARR"), lazy_fixture("S1_IW_OCN_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 0),
+        (lazy_fixture("S1_SM_OCN_ZARR"), lazy_fixture("S1_SM_OCN_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 0),
+        (lazy_fixture("S1_WV_OCN_ZARR"), lazy_fixture("S1_WV_OCN_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 0),
 
-        (lazy_fixture("S2_MSIL1C_ZARR_ZIP"), lazy_fixture("S2_MSIL1C_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 0),
-        (lazy_fixture("S2_MSIL2A_ZARR_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 0),
+        (lazy_fixture("S3_OL_1_ZARR"), lazy_fixture("S3_OL_1_EFR_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
+        (lazy_fixture("S3_OL_2_ZARR"), lazy_fixture("S3_OL_2_LFR_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
+        (lazy_fixture("S3_SL_1_ZARR"), lazy_fixture("S3_SL_1_RBT_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
+        (lazy_fixture("S3_SL_2_ZARR"), lazy_fixture("S3_SL_2_LST_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
+        (lazy_fixture("S3_SY_2_ZARR"), lazy_fixture("S3_SY_2_SYN_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
+        
 
         # fmt: on
     ],
@@ -496,10 +503,10 @@ def test_convert_any_mapping(
     output_name += output_extension
     target_store = output_store(os.path.join(OUTPUT_DIR, output_name))
     convert(source_store, target_store)
-    source_product = EOProduct("", storage=source_store, mapping_factory=mapping_factory)
-    target_product = EOProduct("", storage=target_store, mapping_factory=mapping_factory)
+    source_product = EOProduct("", storage=source_store)
+    target_product = EOProduct("", storage=target_store)
 
-    compare_values_in_stores(mapping_filename, source_product, target_product, max_optional_miss)
+    compare_values_in_stores(mapping_filename, target_product, source_product, max_optional_miss)
 
 
 

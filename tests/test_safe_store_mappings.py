@@ -1,6 +1,6 @@
 import json
 import os
-from pathlib import Path
+from typing import Any
 
 import pytest
 from pytest_lazyfixture import lazy_fixture
@@ -135,15 +135,25 @@ def test_load_product(dask_client_all, input_path):
     del product
 
 
+@pytest.fixture
+def safe_mapping(EMBEDED_TEST_DATA_FOLDER):
+    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "test_safe_mapping.json")
+
+
 @pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "input_path, mapping_filename, output_extension, output_store, max_optional_miss",
+    "input_path, mapping_filename, output_extension, output_store, max_optional_miss, target_kwargs",
     [
-        # fmt: off
-        (lazy_fixture("TEST_PRODUCT"), "data/test_safe_mapping.json", ".zarr", EOZarrStore, 1),
-        (lazy_fixture("TEST_PRODUCT_ZIP"), "data/test_safe_mapping.json", ".zarr", EOZarrStore, 1),
-        # fmt: on
+        (
+            lazy_fixture("TEST_PRODUCT"),
+            lazy_fixture("safe_mapping"),
+            ".zarr",
+            EOZarrStore,
+            1,
+            {"delayed_writing": False},
+        ),
+        (lazy_fixture("TEST_PRODUCT_ZIP"), lazy_fixture("safe_mapping"), ".zarr", EOZarrStore, 1, {}),
     ],
 )
 def test_convert_test_mapping(
@@ -153,10 +163,10 @@ def test_convert_test_mapping(
     output_extension: str,
     output_store: type[EOProductStore],
     max_optional_miss: int,
+    target_kwargs: dict[str, Any],
     OUTPUT_DIR: str,
 ):
     mapping_factory = EOMappingFactory(False)
-    mapping_filename = str(Path(__file__).parent / mapping_filename)
     mapping_factory.register_mapping(mapping_filename)
     impl_test_convert_safe_mapping(
         input_path,
@@ -165,7 +175,8 @@ def test_convert_test_mapping(
         output_store,
         max_optional_miss,
         OUTPUT_DIR,
-        mapping_factory,
+        mapping_factory=mapping_factory,
+        target_kwargs=target_kwargs,
     )
 
 
@@ -375,8 +386,8 @@ def test_convert_safe_mapping(
         output_extension,
         output_store,
         max_optional_miss,
-        target_kwargs,
         OUTPUT_DIR,
+        target_kwargs=target_kwargs,
     )
 
 
@@ -386,8 +397,8 @@ def impl_test_convert_safe_mapping(
     output_extension: str,
     output_store: type[EOProductStore],
     max_optional_miss: int,
-    target_kwargs: dict,
     OUTPUT_DIR: str,
+    target_kwargs: dict = {},
     mapping_factory=None,
 ):
 

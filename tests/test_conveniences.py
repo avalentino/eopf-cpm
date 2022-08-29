@@ -17,7 +17,6 @@ from eopf.product.utils import (
     bbox_block,
     conv,
     convert_to_unix_time,
-    is_date,
     parse_xml,
     reverse_conv,
     translate_structure,
@@ -118,18 +117,6 @@ def test_apply_xpath(tree):
         "title": "S3A_OL_1_EFR____20220116T092821_20220116T093121_20220117T134858_0179_081_036_2160_LN1_O_NT_002.SEN3",
         "Conventions": "CF-1.9",
     }
-
-
-@pytest.mark.unit
-def test_is_date():
-    string_date_1 = "2020-03-31T17:19:29.230522Z"  # Zulu time
-    string_date_2 = "2020-03-31T17:19:29.230522GMT+3"  # GMT+3 Time
-    string_date_3 = "some_random_string"
-    dt_date = datetime.datetime(2020, 3, 31, 17, 19, 29, 230522)
-    assert is_date(string_date_1)
-    assert is_date(string_date_2)
-    assert is_date(str(dt_date))
-    assert not is_date(string_date_3)
 
 
 @pytest.mark.unit

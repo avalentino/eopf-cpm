@@ -5,7 +5,6 @@ from numbers import Number
 from typing import Any, Callable, Mapping, Optional, Sequence, Union
 
 import dask.array as da
-import dateutil.parser as date_parser
 import fsspec
 import lxml
 import numpy as np
@@ -94,8 +93,6 @@ def conv(obj: Any) -> Any:
 
     # check str or datetime-like string
     if isinstance(obj, str):
-        if is_date(obj):
-            return convert_to_unix_time(obj)
         return str(obj)
 
     # check datetime
@@ -107,35 +104,6 @@ def conv(obj: Any) -> Any:
 
     # if no conversion can be done
     return obj
-
-
-def is_date(string: str) -> bool:
-    """Return whether the string can be interpreted as a date.
-
-    Parameters
-    ----------
-    string: str
-        string to check for date
-
-    Returns
-    ----------
-    bool
-    """
-    # minimal size of valid date is year size (4 character)
-    if len(string) < 4:
-        return False
-    # Try to convert to float, if possible, it's not a date.
-    try:
-        float(string)
-        return False
-    except ValueError:
-        pass
-
-    try:
-        date_parser.parse(string)
-        return True
-    except ValueError:
-        return False
 
 
 def convert_to_unix_time(date: Any) -> Any:

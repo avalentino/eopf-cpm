@@ -19497,17 +19497,19 @@
       "item_format": "xmlmetadata",
       "accessor_config": {
         "mapping": "stac_discovery",
-        "namespaces": "namespaces"
+        "namespaces": "namespaces",
+        "path_template": "manifest_template_path"
       }
     },
     {
       "short_name": "conditions_metadata",
       "target_path": "conditions",
-      "source_path": "xfdumanifest.xml",
+      "source_path": "xfdumanifest.xml:conditions",
       "item_format": "xmlmetadata",
       "accessor_config": {
         "mapping": "conditions_metadata",
-        "namespaces": "namespaces"
+        "namespaces": "namespaces",
+        "path_template": "manifest_template_path"
       }
     }
   ],
@@ -19972,6 +19974,10 @@
     "platform": {
       "nssdc_identifier": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier"
     }
+  },
+  "manifest_template_path": {
+    "template_folder": "/home/gbeaucha/work_dev/eopf-cpm/eopf/product/store/templates",
+    "template_name": "S3_SL_1_RBT_manifest.xml"
   },
   "namespaces": {
     "xfdu": "urn:ccsds:schema:xfdu:1",

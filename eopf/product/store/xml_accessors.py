@@ -11,10 +11,12 @@ from typing import (
     TextIO,
     Union,
 )
+from weakref import WeakValueDictionary
 
 import lxml
 import numpy as np
 import xarray as xr
+from jinja2 import Environment, FileSystemLoader
 from lxml.etree import _ElementUnicodeResult
 
 from eopf.exceptions import StoreNotOpenError, XmlManifestNetCDFError, XmlParsingError
@@ -299,6 +301,7 @@ class XMLManifestAccessor(EOProductStore):
         self._attrs: MutableMapping[str, Any] = {}
         self._parsed_xml: lxml.etree._ElementTree = None
         self._xml_fobj: Optional[TextIO] = None
+        self._pattern_writer: Optional[PatternWriter] = None
 
     def open(self, mode: str = "r", **kwargs: Any) -> None:
         """Open the store, the xml file and set the necessary configuration parameters
@@ -310,9 +313,16 @@ class XMLManifestAccessor(EOProductStore):
         **kwargs: Any
             extra kwargs through which configuration parameters are passsed
         """
+        if mode in ["w", "w+", "a"]:
+            pattern_infos = kwargs["path_template"]
+            self._pattern_writter = PatternWriter(
+                self.url,
+                pattern_infos["template_folder"],
+                pattern_infos["template_name"],
+            )
+            return
         if mode != "r":
             raise NotImplementedError()
-
         # get configuration parameters
         try:
             self._metada_mapping: MutableMapping[str, Any] = kwargs["mapping"]
@@ -327,6 +337,7 @@ class XMLManifestAccessor(EOProductStore):
     def close(self) -> None:
         super().close()
         self._xml_fobj = None
+        self._pattern_writer = None
 
     def __getitem__(self, key: str) -> "EOObject":
         """Getter for CF and OM_EOP attributes of the EOProduct
@@ -619,21 +630,17 @@ class XMLManifestAccessor(EOProductStore):
         raise NotImplementedError()
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
-        raise NotImplementedError()
+        self.write_attrs(key, value.attrs)
 
     def is_group(self, path: str) -> bool:
         if self._xml_fobj is None:
             raise StoreNotOpenError("Store must be open before access to it")
-        if path in ["", "/"]:
-            return True
-        raise NotImplementedError()
+        return True
 
     def is_variable(self, path: str) -> bool:
         if self._xml_fobj is None:
             raise StoreNotOpenError("Store must be open before access to it")
-        if path in ["", "/"]:
-            return False
-        raise NotImplementedError()
+        return False
 
     def iter(self, path: str) -> Iterator[str]:
         """Has no functionality within this store"""
@@ -642,4 +649,33 @@ class XMLManifestAccessor(EOProductStore):
         yield from ()
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
-        raise NotImplementedError()
+        if self._pattern_writter is None:
+            raise StoreNotOpenError("Store must be open before access to it")
+        self._pattern_writter[group_path] = attrs
+
+
+class PatternWriter:
+    _singleton_by_url: WeakValueDictionary["PatternWriter"] = WeakValueDictionary()
+
+    def __new__(cls: type["PatternWriter"], url: str, templates_path: str, templates_name: str) -> "PatternWriter":
+        # Only one when multiple accessors try to write in the same file.
+        if url not in cls._singleton_by_url:
+            cls._singleton_by_url[url] = super().__new__(cls)
+        return cls._singleton_by_url[url]
+
+    def __init__(self, url: str, templates_path: str, template_name: str):
+        env = Environment(loader=FileSystemLoader(templates_path), autoescape=True)
+        self._template = env.get_template(template_name)
+        self._url = url
+        self._context_data: dict[str, dict[str, Any]] = dict()  # dict of attributes by group path
+
+    def __setitem__(self, key, value):
+        if key in ["", "/"]:
+            key = "PRODUCT"
+        self._context_data[key] = value
+        # no need to fuse, we cna have multiple time the same key but then value will be the same object.
+
+    def __del__(self):
+        output = self._template.render(**self._context_data)
+        with open(self._url, "w") as f:
+            f.write(output)

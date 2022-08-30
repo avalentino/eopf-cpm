@@ -344,7 +344,7 @@ class EOSafeStore(EOProductStore):
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
                 # We might want to catch Unimplemented/KeyError and throw one if none write_attrs suceed
-                accessor.write_attrs(config_accessor_path)
+                accessor.write_attrs(config_accessor_path, attrs)
 
     def _apply_mapping_properties(self, eo_obj: "EOObject", config: dict[str, Any], debug_key: str) -> "EOObject":
         """Modify the eo_object according to the json data_mapping config.

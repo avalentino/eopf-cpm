@@ -470,6 +470,31 @@ def S1_WV_OCN_ZIP(request):
 
 
 
+@glob_fixture("S2*_MSIL1C*.zarr")
+def S2_MSIL1C_ZARR(request):
+    """Path to a S2 MSIL1C LEVEL 1 product"""
+    return request.param
+
+
+@glob_fixture("S2*_MSIL1C*.zarr.zip", protocols=["zip"])
+def S2_MSIL1C_ZARR_ZIP(request):
+    """Path to a S2 MSIL1C LEVEL 1 product in zip format"""
+    return request.param
+
+
+@glob_fixture("S2*_MSIL2A*.zarr")
+def S2_MSIL2A_ZARR(request):
+    """Path to a S2 MSIL2A LEVEL 2 product"""
+    return request.param
+
+
+@glob_fixture("S2*_MSIL2A*.zarr.zip", protocols=["zip"])
+def S2_MSIL2A_ZARR_ZIP(request):
+    """Path to a S2 MSIL2A LEVEL 2 product in zip format"""
+    return request.param
+
+
+
 
 @glob_fixture("S3*_OL_1_E*R*.zarr")
 def S3_OL_1_ZARR(request):

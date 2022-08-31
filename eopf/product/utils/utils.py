@@ -1,8 +1,10 @@
+import contextlib
 import datetime
+import os
 import platform
 import re
 from numbers import Number
-from typing import Any, Callable, Mapping, Optional, Sequence, Union
+from typing import Any, Callable, Generator, Mapping, Optional, Sequence, Union
 
 import dask.array as da
 import fsspec
@@ -260,6 +262,25 @@ def encode_attr(attr: Any) -> Any:
     return dumps(attr)
 
 
+@contextlib.contextmanager
+def env_context(environ: dict[str, str]) -> Generator[None, None, None]:
+    """Context that temporarily set the process environment variables."""
+    old_environement = os.environ.copy()
+    os.environ.update(environ)
+    try:
+        yield
+    finally:
+        os.environ.clear()
+        os.environ.update(old_environement)
+
+
+def env_context_eopf() -> Generator[None, None, None]:
+    import eopf
+
+    eopf_path = os.path.dirname(eopf.__file__)
+    return env_context({"EOPF_ROOT": eopf_path})
+
+
 def fs_match_path(pattern: str, filesystem: fsspec.FSMap) -> str:
     """Find and return the first occurence of a path matchin
     a given pattern.
@@ -318,6 +339,14 @@ def get_managed_numpy_dtype(type_: Optional[str] = None) -> tuple[type, ...]:
     else:
         types = [dtype for type_group in managed_type.values() for dtype in type_group]
     return tuple(getattr(np, attr) for attr in types if hasattr(np, attr))
+
+
+def nested_apply(nested_dict: Any, func) -> Any:
+    """Apply a function to each element of nested_dict and return resulting dictionary."""
+    if isinstance(nested_dict, Mapping):
+        return {k: nested_apply(v, func) for k, v in nested_dict.items()}
+    else:
+        return func(nested_dict)
 
 
 def regex_path_append(path1: Optional[str], path2: Optional[str]) -> Optional[str]:

@@ -21,9 +21,11 @@ import numpy as np
 from eopf.exceptions import StoreNotOpenError
 
 from ..utils import (
+    env_context_eopf,
     fs_match_path,
     join_eo_path_optional,
     mask_scalled,
+    nested_apply,
     partition_eo_path,
     regex_path_append,
     upsplit_eo_path,
@@ -618,6 +620,14 @@ class SafeMappingManager:
             self._extract_accessor_config(config, json_data)
         except TypeError as e:
             raise TypeError("error in " + target_path + ": " + str(e)) from e
+
+        def expand_env_vars(obj: Any) -> Any:
+            if isinstance(obj, str):
+                return os.path.expandvars(obj)
+            return obj
+
+        with env_context_eopf():
+            config = nested_apply(config, expand_env_vars)
         if target_path in self._config_mapping:
             self._config_mapping[target_path].append(config)
         else:

@@ -173,6 +173,7 @@ def test_convert_test_mapping(
         # ---> S1/Level 1 - tests
         # S1_L1 - UNZIP Format -  product type conversions
         # (lazy_fixture("S1_L1"), lazy_fixture("S1_L1_MAPPING"), ".SAFE", EOSafeStore, 62),
+        (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".zarr", EOZarrStore, 62),
         (lazy_fixture("S1_L1"), lazy_fixture("S1_L1_MAPPING"), ".zarr", EOZarrStore, 62),
         # (lazy_fixture("S1_L1"), lazy_fixture("S1_L1_MAPPING"), ".cog", EOCogStore, 62),
         # (lazy_fixture("S1_L1"), lazy_fixture("S1_L1_MAPPING"), ".nc", EONetCDFStore, 62),

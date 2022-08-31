@@ -315,11 +315,12 @@ class XMLManifestAccessor(EOProductStore):
         """
         if mode in ["w", "w+", "a"]:
             pattern_infos = kwargs["path_template"]
-            self._pattern_writter = PatternWriter(
+            self._pattern_writer = PatternWriter.sync_writer(
                 self.url,
                 pattern_infos["template_folder"],
                 pattern_infos["template_name"],
             )
+            super().open(mode=mode)
             return
         if mode != "r":
             raise NotImplementedError()
@@ -337,6 +338,8 @@ class XMLManifestAccessor(EOProductStore):
     def close(self) -> None:
         super().close()
         self._xml_fobj = None
+        if self._pattern_writer:
+            self._pattern_writer.close()
         self._pattern_writer = None
 
     def __getitem__(self, key: str) -> "EOObject":
@@ -649,25 +652,31 @@ class XMLManifestAccessor(EOProductStore):
         yield from ()
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
-        if self._pattern_writter is None:
+        if self._pattern_writer is None:
             raise StoreNotOpenError("Store must be open before access to it")
-        self._pattern_writter[group_path] = attrs
+        self._pattern_writer[group_path] = attrs
 
 
 class PatternWriter:
-    _singleton_by_url: WeakValueDictionary["PatternWriter"] = WeakValueDictionary()
+    """Class writing a file according to a jenja pattern.
+    Prefer using the sync_writer factory to create this class as it manage
+    multiple instance of this class writing the same file.
 
-    def __new__(cls: type["PatternWriter"], url: str, templates_path: str, templates_name: str) -> "PatternWriter":
-        # Only one when multiple accessors try to write in the same file.
-        if url not in cls._singleton_by_url:
-            cls._singleton_by_url[url] = super().__new__(cls)
-        return cls._singleton_by_url[url]
+    """
+
+    _singleton_by_url: WeakValueDictionary[str, "PatternWriter"] = WeakValueDictionary()
+
+    def __del__(self):
+        if self._ref_count != 0:
+            self._ref_count = 0
+            self._write()
 
     def __init__(self, url: str, templates_path: str, template_name: str):
         env = Environment(loader=FileSystemLoader(templates_path), autoescape=True)
         self._template = env.get_template(template_name)
         self._url = url
         self._context_data: dict[str, dict[str, Any]] = dict()  # dict of attributes by group path
+        self._ref_count = 1
 
     def __setitem__(self, key, value):
         if key in ["", "/"]:
@@ -675,7 +684,40 @@ class PatternWriter:
         self._context_data[key] = value
         # no need to fuse, we cna have multiple time the same key but then value will be the same object.
 
-    def __del__(self):
-        output = self._template.render(**self._context_data)
+    def close(self) -> None:
+        self._ref_count -= 1
+        if self._ref_count == 0:
+            self._write()
+
+    def _write(self) -> None:
+        """Write the file. Automatically called when all writers on an url are closed or deleted."""
+        output = self._template.render(self._context_data)
+
         with open(self._url, "w") as f:
             f.write(output)
+
+    @classmethod
+    def sync_writer(cls: type["PatternWriter"], url: str, templates_path: str, template_name: str) -> "PatternWriter":
+        """Factory of PatternWriter. Return one PatternWriter by url, and allow opening/closing counting.
+            Writing different patterns on one url is not supported.
+        Parameters
+        ----------
+        url : url of the written file
+        templates_path : path to the pattenr folder
+        template_name : name of the pattern file used (in the pattern folder)
+
+        Returns
+        -------
+            PatternWriter of url according to templates_path/template_name
+        """
+        # Only one when multiple accessors try to write in the same file.
+        new_obj: PatternWriter
+        if url not in cls._singleton_by_url:
+            new_obj = PatternWriter(url, templates_path, template_name)
+            cls._singleton_by_url[url] = new_obj
+        else:
+            new_obj = cls._singleton_by_url[url]
+            new_obj._ref_count += 1
+        # we need to know when all Accessors using this Writter are closed.
+        # not sure why relying on GC ref count + weakref fail.
+        return new_obj

@@ -499,11 +499,12 @@ class ToProcessingHistory(EOAbstractFormatter):
             Returns the input
         """
         self.safe_namespace = "sentinel-safe"
-        xml_node, self.namespaces = packed_data
+        xml_node, self.namespaces, product_name = packed_data
         accu: List[Any] = list()
+        level = "L1" if product_name[2:].rfind("1") < product_name[2:].rfind("2") else "L2"
         self.transform(
-            "S3A_OL_2_LFR____20220613T102856_20220613T103156_20220614T134120_0179_086_222_1980_PS1_O_NT_002.SEN3",
-            "L1",
+            product_name,
+            level,
             xml_node,
             accu,
         )

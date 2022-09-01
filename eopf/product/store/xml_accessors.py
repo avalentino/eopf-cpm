@@ -304,6 +304,7 @@ class XMLManifestAccessor(EOProductStore):
         self._attrs: MutableMapping[str, Any] = {}
         self._parsed_xml: lxml.etree._ElementTree = None
         self._xml_fobj: Optional[TextIO] = None
+        self._product_name = str()
 
     def open(self, mode: str = "r", **kwargs: Any) -> None:
         """Open the store, the xml file and set the necessary configuration parameters
@@ -378,6 +379,8 @@ class XMLManifestAccessor(EOProductStore):
         # This function is used to parse an convert each value from attributes dictionary
         internal_dict = dict()
         for key, value in attributes_dict.items():
+            if key == "id":
+                self._product_name = apply_xpath(self._parsed_xml, value, self._namespaces)
             # Recursive call for nested dictionaries
             if isinstance(value, dict):
                 internal_dict[key] = self.translate_attributes(value)
@@ -549,7 +552,7 @@ class XMLManifestAccessor(EOProductStore):
             # Handle special formatters parameters (text, netcdf)
             # Use match from 3.10
             if formatter_name == procesing_history_name:
-                return formatter.format((self._get_xml_raw_data(xpath), self._namespaces))
+                return formatter.format((self._get_xml_raw_data(xpath), self._namespaces, self._product_name))
             if formatter_name == text_formatter_name:
                 return formatter.format(xpath)
             elif formatter_name == optional_formatter_name:

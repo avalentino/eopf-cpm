@@ -19,7 +19,12 @@ from lxml.etree import _ElementUnicodeResult
 
 from eopf.exceptions import StoreNotOpenError, XmlManifestNetCDFError, XmlParsingError
 from eopf.formatting import EOFormatterFactory
-from eopf.formatting.formatters import IsOptional, Text, ToImageSize
+from eopf.formatting.formatters import (
+    IsOptional,
+    Text,
+    ToImageSize,
+    ToProcessingHistory,
+)
 from eopf.product.core.eo_variable import EOVariable
 from eopf.product.store import EONetCDFStore, EOProductStore, StorageStatus
 from eopf.product.utils import apply_xpath, parse_xml  # to be reviewed
@@ -435,6 +440,9 @@ class XMLManifestAccessor(EOProductStore):
             local_list_of_dicts.append(local_dict)
         return local_list_of_dicts
 
+    def _get_xml_raw_data(self, xpath: str) -> Any:
+        return self._parsed_xml.xpath(xpath, namespaces=self._namespaces)[0]
+
     def _get_xml_data(self, xpath: str) -> Any:
         """Used to get data from xml file
 
@@ -452,7 +460,6 @@ class XMLManifestAccessor(EOProductStore):
             return None
 
         xml_data = self._parsed_xml.xpath(xpath, namespaces=self._namespaces)[0]
-
         if isinstance(xml_data, _ElementUnicodeResult):
             # Convert ElementUnicodeResult to string
             return str(xml_data)
@@ -534,11 +541,15 @@ class XMLManifestAccessor(EOProductStore):
         image_size_formatter_name = ToImageSize.name
         text_formatter_name = Text.name
         optional_formatter_name = IsOptional.name
+        procesing_history_name = ToProcessingHistory.name
         # parse the path
         formatter_name, formatter, xpath = EOFormatterFactory().get_formatter(path)
 
         if formatter_name is not None and formatter is not None:
             # Handle special formatters parameters (text, netcdf)
+            # Use match from 3.10
+            if formatter_name == procesing_history_name:
+                return formatter.format((self._get_xml_raw_data(xpath), self._namespaces))
             if formatter_name == text_formatter_name:
                 return formatter.format(xpath)
             elif formatter_name == optional_formatter_name:

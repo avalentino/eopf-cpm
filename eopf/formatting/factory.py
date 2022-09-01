@@ -50,6 +50,7 @@ class EOFormatterFactory(object):
                 ToISO8601,
                 ToList,
                 ToMean,
+                ToProcessingHistory,
                 ToStr,
                 ToUNIXTimeSLSTRL1,
             )
@@ -69,6 +70,7 @@ class EOFormatterFactory(object):
             self.register_formatter(ToMean)
             self.register_formatter(ToDetectors)
             self.register_formatter(ToList)
+            self.register_formatter(ToProcessingHistory)
         else:
             # to implement another logic of importing formatters
             pass

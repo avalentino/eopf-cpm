@@ -1,5 +1,5 @@
 import json
-from typing import Any, Iterator, MutableMapping
+from typing import Any, Iterator, MutableMapping, Optional, cast
 from unittest.mock import patch
 
 import numpy as np
@@ -17,8 +17,9 @@ from eopf.exceptions import (
 )
 from eopf.product.conveniences import init_product
 from eopf.product.core import EOGroup, EOProduct, EOVariable
+from eopf.product.core.eo_container import EOContainer
 from eopf.product.core.eo_object import _DIMENSIONS_NAME
-from eopf.product.store import EOProductStore
+from eopf.product.store import EOProductStore, EOZarrStore
 from eopf.product.utils import upsplit_eo_path
 
 from .utils import assert_contain, assert_has_coords, compute_tree_structure
@@ -548,7 +549,7 @@ def test_group_to_product(product):
 @pytest.mark.parametrize(
     "mapping_filename, expected_invalid",
     [
-        #    (lazy_fixture("S1_IM_OCN_MAPPING"),2),
+        #    (lazy_fixture("S1_IW_OCN_MAPPING"),2),
         # todo: temporary : until S2 mapping fix
         # (lazy_fixture("S2A_MSIL1C_MAPPING"), 3),
         (lazy_fixture("S3_OL_1_EFR_MAPPING"), 1),  # invalid for conditions_metadata and stac_discovery
@@ -585,3 +586,229 @@ def test_short_name(product, mapping_filename, expected_invalid):
             product[short_name] = EOVariable()
             assert product[short_name].path == path
     assert len(product.short_names) == mapping_count - expected_invalid
+
+
+@pytest.fixture
+def indexable_eoproduct():
+    product = init_product("product")
+    image = product.add_group("measurements/image")
+    for i in map(lambda x: f"{x:02d}", range(20)):
+        image.add_variable(i, data=np.random.sample(size=(20, 20)))
+    return product
+
+
+@pytest.fixture
+def indexable_geo_eoproduct():
+    product = init_product("product")
+    image = product.add_group("measurements/image")
+    for i in map(lambda x: f"{x:02d}", range(20)):
+        image.add_variable(i, data=np.random.sample(size=(20, 20)))
+    product.coordinates.add_variable("lat", data=range(20))
+    product.coordinates.add_variable("lon", data=range(20))
+    return product
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "container, region, geo_region, variables, reference",
+    [
+        # Region
+        (lazy_fixture("indexable_eoproduct"), (0, 0, 10, 10), None, None, None),
+        (lazy_fixture("indexable_eoproduct"), (3, 3, 10, 17), None, None, None),
+        (
+            lazy_fixture("indexable_eoproduct"),
+            (3, 1, 10, 17),
+            None,
+            list(map(lambda x: f"/measurements/image/{x:02d}", range(0, 20, 3))),
+            "/measurements/image/01",
+        ),
+        (lazy_fixture("indexable_eoproduct"), (3, 1, 10, 17), None, None, "/measurements/image/01"),
+        (
+            lazy_fixture("indexable_eoproduct"),
+            (3, 1, 10, 17),
+            None,
+            list(map(lambda x: f"/measurements/image/{x:02d}", range(0, 20, 3))),
+            None,
+        ),
+        # GeoRegion
+        (lazy_fixture("indexable_geo_eoproduct"), None, (12, 12, 3, 3), None, None),
+        (
+            lazy_fixture("indexable_geo_eoproduct"),
+            None,
+            (12, 12, 3, 3),
+            list(map(lambda x: f"/measurements/image/{x:02d}", range(0, 20, 3))),
+            "/measurements/image/01",
+        ),
+        (lazy_fixture("indexable_geo_eoproduct"), None, (12, 12, 3, 3), None, "/measurements/image/01"),
+        (
+            lazy_fixture("indexable_geo_eoproduct"),
+            None,
+            (12, 12, 3, 3),
+            list(map(lambda x: f"/measurements/image/{x:02d}", range(0, 20, 3))),
+            None,
+        ),
+    ],
+)
+def test_indexing_and_filtering(
+    container: EOContainer,
+    region: Optional[tuple[int, int, int, int]],
+    geo_region: Optional[tuple[float, ...]],
+    variables: Optional[list[str]],
+    reference: Optional[str],
+):
+    real_region = region
+    if geo_region:
+        if not reference:
+            ref = container._find_highest_resolution_variable(variables=variables)
+        else:
+            ref = container[reference]
+        real_region = container.determine_pixel_region(ref, geo_region)
+    x = container.subset(region=region, geo_region=geo_region, variables=variables, reference=reference)
+    assert isinstance(x, EOProduct) and x.name == container.name
+    start_x, end_x = real_region[0], real_region[0] + real_region[2]
+    start_y, end_y = real_region[1], real_region[1] + real_region[3]
+    for v in x.walk():
+        if isinstance(v, EOVariable):
+            assert all(size in (real_region[2], real_region[3]) for size in v.sizes.values())
+            if len(v.dims) == 2:
+                assert np.array_equal(
+                    container[v.path][start_x:end_x, start_y:end_y],
+                    v,
+                )
+            else:
+                if v.dims[0] == real_region[2]:
+                    assert np.array_equal(container[v.path][start_y:end_y], v)
+                else:
+                    assert np.array_equal(container[v.path][start_x:end_x], v)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "testdata_lat, testdata_lon, geo_region, expected",
+    [
+        (np.array([60, 58, 56, 54, 52, 50]), np.array([178, 179, 180, -179, -178]), (178.5, 53, 3, 4), (1, 2, 3, 2)),
+        (
+            np.tile(np.array([60, 58, 56, 54, 52, 50]), (5, 1)).T,
+            np.tile(np.array([178, 179, 180, -179, -178]), (6, 1)),
+            (178.5, 53, 3, 4),
+            (1, 2, 3, 2),
+        ),
+    ],
+)
+def test_determine_pixel_region(testdata_lat, testdata_lon, geo_region, expected):
+    product = EOProduct("dummy")
+    product.add_group("measurements")
+    product.add_group("coordinates")
+    product.coordinates.add_variable("lat", testdata_lat, dims=testdata_lat.shape)
+    product.coordinates.add_variable("lon", testdata_lon, dims=testdata_lon.shape)
+    ref = product.measurements.add_variable(
+        "refl_1",
+        np.arange(6 * 5).reshape((6, 5)),
+        attrs={"coordinates": "lat lon"},
+        dims=[6, 5],
+    )
+    region = product.determine_pixel_region(ref, geo_region)
+    assert region == expected
+
+
+@pytest.mark.need_files
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "input_data, geo_region, expected",
+    [(lazy_fixture("S3_OL_1_EFR_ZARR"), (12.2, 45.25, 0.3, 0.3), (2420, 2314, 110, 128))],
+)
+def test_determine_pixel_region_venice(input_data, geo_region, expected):
+    input_store = EOZarrStore(input_data)
+    input_product = EOProduct("indexable_product", input_store)
+    with input_product.open(storage=input_store):
+        reference = input_product.measurements.image.oa01_radiance  # type: ignore
+        assert reference.attrs["coordinates"].endswith("latitude longitude")
+        assert reference.attrs["coordinates"].split(" ")[-2:] == ["latitude", "longitude"]
+        assert reference.dims == ("rows", "columns")
+        assert reference.dims == input_product.coordinates.image_grid.latitude.dims  # type: ignore
+        assert reference.dims == input_product.coordinates.image_grid.longitude.dims  # type: ignore
+        region = input_product.determine_pixel_region(
+            input_product.measurements.image.oa01_radiance,
+            geo_region,
+        )
+    assert region == expected
+
+
+@pytest.mark.need_files
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "input_data, region",
+    [
+        (lazy_fixture("S3_OL_1_EFR_ZARR"), (2420, 2314, 110, 128)),
+    ],
+)
+def test_subset_product(input_data, region):
+    input_store = EOZarrStore(input_data)
+    with EOProduct("product", input_store).open(storage=input_store) as input_product:
+        assert cast(EOVariable, input_product.measurements.image.oa01_radiance)._has_higher_resolution(None)
+        output_product = input_product.subset(
+            region,
+        )
+        assert isinstance(output_product, EOProduct)
+        assert output_product.name == input_product.name
+
+
+@pytest.mark.need_files
+@pytest.mark.integration
+@pytest.mark.parametrize("input_data, geo_region", [(lazy_fixture("S3_OL_1_EFR_ZARR"), (12.2, 45.5, 0.3, 0.3))])
+def test_subset_geo(input_data, geo_region):
+    """
+    Unit test that calls the subset processor prototype.
+    It verifies that the output is written (which pulls processing)
+    and that there are no exceptions raised.
+    """
+    input_store = EOZarrStore(input_data)
+    with EOProduct("product", input_store).open(storage=input_store) as input_product:
+        reference = cast(EOVariable, input_product.measurements.image.oa01_radiance)
+        assert reference._has_higher_resolution(None)
+        assert reference.attrs["coordinates"].endswith("latitude longitude")
+        assert reference.attrs["coordinates"].split(" ")[-2:] == ["latitude", "longitude"]
+        assert reference.dims == ("rows", "columns")
+        assert reference.dims == input_product.coordinates.image_grid.latitude.dims  # type: ignore
+        assert reference.dims == input_product.coordinates.image_grid.longitude.dims  # type: ignore
+        output_product = input_product.subset(
+            geo_region=geo_region,
+        )
+        assert isinstance(output_product, EOProduct)
+        assert output_product.name == input_product.name
+
+
+@pytest.fixture
+def S3_VARIABLES():
+    return [
+        "/coordinates/image_grid/latitude",
+        "/coordinates/image_grid/longitude",
+        "/measurements/image/oa08_radiance",
+        "/measurements/image/oa05_radiance",
+        "/measurements/image/oa02_radiance",
+        "/quality/image/quality_flags",
+    ]
+
+
+@pytest.mark.need_files
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "input_data, geo_region, variables",
+    [(lazy_fixture("S3_OL_1_EFR_ZARR"), (12.2, 45.25, 0.3, 0.3), lazy_fixture("S3_VARIABLES"))],
+)
+def test_subset_variables(input_data, geo_region, variables):
+    input_store = EOZarrStore(input_data)
+    with EOProduct("product", input_store).open(storage=input_store) as input_product:
+        reference = cast(EOVariable, input_product.measurements.image.oa02_radiance)  # type: ignore
+        assert reference._has_higher_resolution(None)
+        assert reference.attrs["coordinates"].endswith("latitude longitude")
+        assert reference.attrs["coordinates"].split(" ")[-2:] == ["latitude", "longitude"]
+        assert reference.dims == ("rows", "columns")
+        assert reference.dims == input_product.coordinates.image_grid.latitude.dims  # type: ignore
+        assert reference.dims == input_product.coordinates.image_grid.longitude.dims  # type: ignore
+        output_product = input_product.subset(
+            geo_region=geo_region,
+            variables=variables,
+        )
+        assert isinstance(output_product, EOProduct)
+        assert output_product.name == input_product.name

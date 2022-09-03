@@ -1,8 +1,10 @@
+import concurrent.futures
 import glob
 import logging
 import os
 from typing import TYPE_CHECKING, Any, Optional, Union
 
+import dask
 import fsspec
 import numpy as np
 import pytest
@@ -10,6 +12,7 @@ from hypothesis import strategies as st
 
 from eopf.product import EOVariable
 from eopf.product.core.eo_container import EOContainer
+from eopf.product.utils import EOVarScaleMaskConfig
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.core.eo_object import EOObject
@@ -107,23 +110,41 @@ def assert_issubdict(set_dict: dict, subset_dict: dict) -> bool:
     assert (set_dict | subset_dict) == set_dict
 
 
-def assert_eovariable_equal(variable1, variable2):
-    if variable1.is_masked:
-        source_data = np.ma.getdata(variable1.data)
-    else:
-        source_data = variable1.data
+def assert_eovariable_equal(variable1: EOVariable, variable2: EOVariable):
+    """Check both variables have the same data."""
+    source_data = variable1.data.compute()
+    target_data = variable2.data.compute()
 
-    if variable2.is_masked:
-        target_data = np.ma.getdata(variable2.data)
-    else:
-        target_data = variable2.data
+    # some variable are scalled int (self.scale * int) and can have large atol.
+    atol = max(EOVarScaleMaskConfig(variable1).scale or 1.0e-8, EOVarScaleMaskConfig(variable2).scale or 1.0e-8)
+    try:
+        if variable1.is_masked and variable2.is_masked:
+            compResult = np.ma.allclose(source_data, target_data, atol=atol)
+        else:
+            if np.issubdtype(source_data.dtype, np.inexact):
+                compResult = np.allclose(source_data, target_data, equal_nan=True, atol=atol)
+            else:
+                compResult = np.array_equal(source_data, target_data, equal_nan=(source_data.dtype != np.dtype("S1")))
+        if isinstance(compResult, dask.array.Array):
+            compResult = compResult.compute()
+        assert compResult
 
-    if variable1.is_masked and variable2.is_masked:
-        assert np.ma.allequal(source_data, target_data)
-    elif source_data.dtype.type is np.string_ or target_data.dtype.type is np.string_:
-        assert np.array_equal(source_data, target_data)
-    else:
-        assert np.array_equal(source_data, target_data, equal_nan=True)
+    except AssertionError:
+        ind = np.where(np.equal(np.isclose(variable1, variable2, equal_nan=True, atol=atol), False))
+        for i in ind:
+            if np.all(source_data[i] == np.nan) and np.all(target_data[i] == np.nan):
+                # all ok, this case should never happen
+                print("PASS", i)
+            else:
+                print("ATTR:", variable1.attrs, variable2.attrs)
+                source_data = source_data.compute() if hasattr(source_data, "compute") else source_data
+                target_data = target_data.compute() if hasattr(target_data, "compute") else target_data
+                print("SOURCE DATA:", source_data, " \n == \n TARGET DATA:", target_data)
+                print("ATOL:", atol)
+
+                print("DIFF:", source_data[ind], "==", target_data[ind])
+                print("DIFF first:", source_data[i], "==", target_data[i])
+                raise
 
 
 def assert_is_subeocontainer(container1, container2):
@@ -152,25 +173,25 @@ def realize_strategy(draw, to_realize: Union[Any, st.SearchStrategy]):
     return to_realize
 
 
-def _glob_to_url(input_dir: str, file_name_pattern: str, protocols: Optional[list[str]] = None):
+def _glob_to_url(input_dir: str, file_name_pattern: str, protocols: Optional[list[str]] = None, with_protocol=True):
     if protocols is None:
         protocols = []
     protocols.append("file")
 
     glob_path = os.path.join(input_dir, file_name_pattern)
-    matched_files = glob.glob(glob_path)
+    matched_files = sorted(glob.glob(glob_path))
     if len(matched_files) == 0:
         logging.exception(f"No files for pattern {file_name_pattern} found in the {input_dir}")
         return ""
 
-    protocols_string = "::".join(protocols)
+    protocols_string = f'{"::".join(protocols)}://' * with_protocol
     if TEST_ONLY_ONE_PRODUCT:
-        return [f"{protocols_string}://{matched_files[0]}"]
-    return [f"{protocols_string}://{matched_file}" for matched_file in matched_files]
+        return [f"{protocols_string}{matched_files[0]}"]
+    return [f"{protocols_string}{matched_file}" for matched_file in matched_files]
 
 
-PARENT_DATA_PATH = os.path.join(os.path.abspath(os.path.dirname(__file__)), "..")
-TEST_DATA_PATH = os.environ.get("TEST_DATA_FOLDER", os.path.join(PARENT_DATA_PATH, "data"))
+PARENT_DATA_PATH = os.path.abspath(os.path.join(os.path.abspath(os.path.dirname(__file__)), ".."))
+TEST_DATA_PATH = os.path.join(PARENT_DATA_PATH, os.path.abspath(os.environ.get("TEST_DATA_FOLDER", "data")))
 EMBEDED_TEST_DATA_PATH = os.path.join(PARENT_DATA_PATH, "tests", "data")
 MAPPING_PATH = os.path.join(PARENT_DATA_PATH, "eopf", "product", "store", "mapping")
 TEST_ONLY_ONE_PRODUCT = os.environ.get("TEST_ONLY_ONE_PRODUCT") in [True, "True", "true", 1, "1"]
@@ -189,8 +210,38 @@ S3_CONFIG_REAL = dict(
 
 
 def glob_fixture(
-    glob_pattern: str, input_dir: str = TEST_DATA_PATH, protocols: Optional[list[str]] = None, **kwargs: Any
+    glob_pattern: str,
+    input_dir: str = TEST_DATA_PATH,
+    protocols: Optional[list[str]] = None,
+    with_protocol=True,
+    **kwargs: Any,
 ):
     params = kwargs.setdefault("params", [])
-    params.extend(_glob_to_url(input_dir, glob_pattern, protocols=protocols))
+    params.extend(_glob_to_url(input_dir, glob_pattern, protocols=protocols, with_protocol=with_protocol))
     return pytest.fixture(**kwargs)
+
+
+def load_file_from_s3(filename, data_mapper, dest_path):
+    real_path = os.path.join(data_mapper.root, filename)
+    real_dest_path = os.path.join(dest_path, filename)
+    dir_file_name = os.path.dirname(real_path)
+    if not os.path.isfile(real_dest_path):
+        os.makedirs(dir_file_name, exist_ok=True)
+        data_mapper.fs.get(real_path, real_dest_path)
+        logging.debug(f"COPY {S3_TEST_DATA_PROTOCOL}://{real_path} IN {real_dest_path}")
+
+
+def load_data():
+    if S3_TEST_DATA_PROTOCOL == "s3":
+        logging.debug("Data folder configuration found for S3 storage.")
+        data_mapper = fsspec.get_mapper(f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}", **S3_CONFIG_REAL)
+        os.makedirs(TEST_DATA_PATH, exist_ok=True)
+        with concurrent.futures.ThreadPoolExecutor() as executor:
+            pool = [executor.submit(load_file_from_s3, file, data_mapper, TEST_DATA_PATH) for file in data_mapper]
+            concurrent.futures.wait(pool)
+    else:
+        logging.debug("No Data folder configuration for S3 storage.")
+
+
+# used at import time to prevent @glob_fixture to be loaded before the data is loaded
+load_data()

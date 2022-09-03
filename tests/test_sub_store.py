@@ -183,8 +183,8 @@ def test_xml_tiepoints_accessor(EMBEDED_TEST_DATA_FOLDER, mapping, ul, dummy_arr
 
     config = {
         "namespace": map_config["xml_mapping"]["namespace"],
-        "step_path": map_config["xml_mapping"]["xmltp"][f"step_{kind}"],
-        "values_path": map_config["xml_mapping"]["xmltp"]["values"],
+        "step_path": map_config["xml_mapping"]["xmltp_angles"][f"step_{kind}_angle"],
+        "values_path": map_config["xml_mapping"]["xmltp_angles"]["angle_values"],
     }
     tp_accessor = XMLTPAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "MTD_TL.xml"))
     dummy_array = [
@@ -238,7 +238,7 @@ def test_fromattributestovarstore(
 @pytest.mark.integration
 @pytest.mark.parametrize(
     "path, mapping",
-    [(lazy_fixture("S3_OL_1_EFR"), lazy_fixture("S3_OL_1_EFR_MAPPING"))],
+    [(lazy_fixture("S3_OL_1_EFR_ZIP"), lazy_fixture("S3_OL_1_EFR_MAPPING"))],
 )
 def test_extended_xml_manifest_accessor(path: str, mapping: str, tmp_path: pathlib.Path):
     fsmap = fsspec.get_mapper(path)
@@ -254,17 +254,12 @@ def test_extended_xml_manifest_accessor(path: str, mapping: str, tmp_path: pathl
         assert isinstance(eog, EOGroup)
         stac_discovery = eog.attrs
         expected_type = "Feature"
-        expected_instruments = {
-            "name": "Ocean Land Colour Instrument",
-            "short_name": "OLCI",
-            "mode": "Earth Observation",
-            "identifier": "EO",
-        }
+        expected_instrument = "OLCI"
         expected_FR_res = 270
         expected_bright_percent = 3.586159
         expected_links = [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}]
         assert stac_discovery["type"] == expected_type
-        assert stac_discovery["properties"]["eopf:instrument"] == expected_instruments
+        assert stac_discovery["properties"]["instrument"] == expected_instrument
         assert isinstance(stac_discovery["properties"]["eopf:resolutions"]["FR"], int)
         assert stac_discovery["properties"]["eopf:resolutions"]["FR"] == expected_FR_res
         assert isinstance(

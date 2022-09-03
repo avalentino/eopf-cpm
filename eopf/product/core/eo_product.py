@@ -1,6 +1,15 @@
 import warnings
 from types import TracebackType
-from typing import TYPE_CHECKING, Any, Iterable, MutableMapping, Optional, Type, Union
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Iterable,
+    MutableMapping,
+    Optional,
+    Type,
+    Union,
+    cast,
+)
 
 from eopf.exceptions import InvalidProductError, StoreNotDefinedError, StoreNotOpenError
 
@@ -214,7 +223,7 @@ class EOProduct(EOContainer):
         self.attrs[self._TYPE_ATTR_STR] = type
         if short_names is None:
             short_names = dict()
-            if type != "":
+            if type not in ["", " ", "\x00"]:
                 mapping = self._mapping_factory.get_mapping(product_type=type)
                 for data_mapping in mapping["data_mapping"]:
                     if "short_name" in data_mapping and data_mapping.get("target_path", "") not in ["", "/"]:
@@ -309,6 +318,13 @@ class EOProduct(EOContainer):
             print(indent + "├──", g[0])
             self._create_structure(g, level + 2)
 
+    def _init_similar(self) -> "EOProduct":
+        attrs = {k: v for (k, v) in self.attrs.items() if k != "_ARRAY_DIMENSIONS"}
+        return EOProduct(self.name, attrs=attrs)
+
+    def _find_highest_resolution_variable(self, variables: Optional[list[str]] = None) -> Optional["EOVariable"]:
+        return cast(EOGroup, self.measurements)._find_highest_resolution_variable(variables)
+
     @property
     def _is_root(self) -> "bool":
         return True
@@ -317,6 +333,14 @@ class EOProduct(EOContainer):
         from ..formatting import renderer
 
         return renderer("product.html", product=self)
+
+    def _subset(
+        self,
+        region: tuple[int, int, int, int],
+        reference: str = "",
+        variables: list[str] = None,
+    ) -> "EOProduct":
+        return cast(EOProduct, super()._subset(region, reference, variables))
 
     def __set_store(self, storage: Optional[Union[str, EOProductStore]] = None) -> None:
         from ..store.zarr import EOZarrStore

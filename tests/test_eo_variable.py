@@ -1,4 +1,5 @@
 import operator
+from typing import Optional
 
 import numpy as np
 import pytest
@@ -6,6 +7,7 @@ import xarray
 from hypothesis import given
 from hypothesis import strategies as st
 from hypothesis.extra import numpy as xps
+from pytest_lazyfixture import lazy_fixture
 
 from eopf.product.core import EOVariable
 
@@ -211,6 +213,37 @@ def test_binary_ops_scalar_mixin(dask_client_all, a, b, ops_name):
     assert isinstance(ops_eo, EOVariable)
     ops_xr = getattr(a._data, ops_name)(b).compute()
     assert np.array_equal(ops_eo, ops_xr, equal_nan=True)
+    ops_eo = getattr(a, ops_name)(1.2).compute()
+    assert isinstance(ops_eo, EOVariable)
+    ops_xr = getattr(a._data, ops_name)(1.2).compute()
+    assert np.array_equal(ops_eo, ops_xr, equal_nan=True)
+
+
+@pytest.mark.unit
+@given(
+    a=eovariable_strategie(
+        data=xps.arrays(
+            dtype="float64",
+            shape=(3, 3, 3),
+            elements=st.integers(min_value=-100, max_value=100) | st.floats(min_value=-100, max_value=100),
+        ),
+        with_input=False,
+    ),
+)
+@pytest.mark.parametrize(
+    "b",
+    [
+        1,
+        2.3,
+    ],
+)
+def test_binary_heterogen_ufunc(dask_client_all, a, b):
+    import dask.array as da
+
+    float_result = da.divide(a, b).compute()
+    int_result = da.divide(a, b).astype(np.intc).compute()
+    for int_result, float_result in zip(np.ndarray.flatten(int_result.data), np.ndarray.flatten(float_result.data)):
+        assert int_result == int(float_result)
 
 
 @pytest.mark.unit
@@ -390,3 +423,53 @@ def test_conversion_failed(dask_client_all, a, conv, exc):
         conv(a)
     with pytest.raises(exc):
         conv(a._data)
+
+
+@pytest.fixture
+def indexable_eovar():
+    return EOVariable("a_name", data=np.random.sample(size=(20, 20)))
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "variable, region, variables, reference",
+    [
+        (lazy_fixture("indexable_eovar"), (0, 0, 10, 10), None, lazy_fixture("indexable_eovar")),
+        (lazy_fixture("indexable_eovar"), (3, 3, 10, 17), None, lazy_fixture("indexable_eovar")),
+        (
+            lazy_fixture("indexable_eovar"),
+            (3, 1, 10, 17),
+            list(map(lambda x: f"/measurements/image/{x:02d}", range(0, 20, 3))),
+            lazy_fixture("indexable_eovar"),
+        ),
+        (lazy_fixture("indexable_eovar"), (3, 1, 10, 17), None, lazy_fixture("indexable_eovar")),
+        (
+            lazy_fixture("indexable_eovar"),
+            (3, 1, 10, 17),
+            list(map(lambda x: f"/measurements/image/{x:02d}", range(0, 20, 3))),
+            lazy_fixture("indexable_eovar"),
+        ),
+    ],
+)
+def test_indexing_and_filtering(
+    variable: EOVariable,
+    region: tuple[int, int, int, int],
+    variables: Optional[list[str]],
+    reference: str,
+):
+    x = variable.subset(region, variables=variables, reference=reference)
+    assert isinstance(x, EOVariable)
+    start_x, end_x = region[0], region[0] + region[2]
+    start_y, end_y = region[1], region[1] + region[3]
+
+    assert all(size in (region[2], region[3]) for size in x.sizes.values())
+    if len(x.dims) == 2:
+        assert np.array_equal(
+            variable[start_x:end_x, start_y:end_y],
+            x,
+        )
+    else:
+        if x.dims[0] == region[2]:
+            assert np.array_equal(variable[start_x:end_x], x)
+        else:
+            assert np.array_equal(variable[start_y:end_y], x)

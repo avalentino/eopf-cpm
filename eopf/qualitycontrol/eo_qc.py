@@ -32,9 +32,6 @@ class EOQC(ABC):
         The message if the quality check pass.
     message_if_failed: str
         The message if the quality check fail.
-    status: bool
-        Status of the quality check, true if it's ok, false if not ot if the quality check was not executed.
-
     """
 
     def __init__(self, check_id: str, check_version: str, message_if_passed: str, message_if_failed: str) -> None:
@@ -122,9 +119,8 @@ class EOQCValidRange(EOQC):
     # docstr-coverage: inherited
     def check(self, eoproduct: EOProduct) -> bool:
         eovariable: EOVariable = eoproduct[self.eovariable_short_name]  # type: ignore[assignment]
-        variable = eovariable.compute()
-        if self.valid_min <= variable.data.min():
-            self._status = variable.data.max() <= self.valid_max
+        if self.valid_min <= eovariable.data.min():
+            self._status = eovariable.data.max() <= self.valid_max
         return self.status
 
 

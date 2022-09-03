@@ -8,15 +8,15 @@ import dask
 import hypothesis.extra.numpy as xps
 import hypothesis.extra.pytz as xptz
 import hypothesis.strategies as st
-import numpy
+import numpy as np
 import pytest
 from hypothesis import HealthCheck, assume, given, settings
 
 from eopf.product.utils import (
     apply_xpath,
+    bbox_block,
     conv,
     convert_to_unix_time,
-    is_date,
     parse_xml,
     reverse_conv,
     translate_structure,
@@ -117,18 +117,6 @@ def test_apply_xpath(tree):
         "title": "S3A_OL_1_EFR____20220116T092821_20220116T093121_20220117T134858_0179_081_036_2160_LN1_O_NT_002.SEN3",
         "Conventions": "CF-1.9",
     }
-
-
-@pytest.mark.unit
-def test_is_date():
-    string_date_1 = "2020-03-31T17:19:29.230522Z"  # Zulu time
-    string_date_2 = "2020-03-31T17:19:29.230522GMT+3"  # GMT+3 Time
-    string_date_3 = "some_random_string"
-    dt_date = datetime.datetime(2020, 3, 31, 17, 19, 29, 230522)
-    assert is_date(string_date_1)
-    assert is_date(string_date_2)
-    assert is_date(str(dt_date))
-    assert not is_date(string_date_3)
 
 
 @pytest.mark.unit
@@ -237,7 +225,7 @@ def test_conv(value_and_type):
 @pytest.mark.parametrize(
     "sysmax, maxint",
     [
-        (numpy.int64(sys.maxsize), numpy.int64(9223372036854775807)),
+        (np.int64(sys.maxsize), np.int64(9223372036854775807)),
     ],
 )
 def test_maxint_conv(sysmax, maxint):
@@ -249,22 +237,22 @@ def test_maxint_conv(sysmax, maxint):
 @given(
     value_and_types=st.one_of(
         value_with_type(
-            st.integers(min_value=numpy.iinfo("int64").min, max_value=numpy.iinfo("int64").max),
+            st.integers(min_value=np.iinfo("int64").min, max_value=np.iinfo("int64").max),
             int,
             xps.integer_dtypes(endianness="=", sizes=(64,)),
         ),
         value_with_type(
-            st.integers(min_value=numpy.iinfo("int32").min, max_value=numpy.iinfo("int32").max),
+            st.integers(min_value=np.iinfo("int32").min, max_value=np.iinfo("int32").max),
             int,
             xps.integer_dtypes(endianness="=", sizes=(32,)),
         ),
         value_with_type(
-            st.integers(min_value=numpy.iinfo("int16").min, max_value=numpy.iinfo("int16").max),
+            st.integers(min_value=np.iinfo("int16").min, max_value=np.iinfo("int16").max),
             int,
             xps.integer_dtypes(endianness="=", sizes=(16,)),
         ),
         value_with_type(
-            st.integers(min_value=numpy.iinfo("int8").min, max_value=numpy.iinfo("int8").max),
+            st.integers(min_value=np.iinfo("int8").min, max_value=np.iinfo("int8").max),
             int,
             xps.integer_dtypes(endianness="=", sizes=(8,)),
         ),
@@ -279,8 +267,8 @@ def test_reverse_conv(value_and_types):
     assert isinstance(value, current_type)
     # convert value to given data type (int64, int32, float64 etc .. )
     converted_value = reverse_conv(data_type, value)
-    # check if conversion is performed according to given data (int -> numpy.int64, float -> numpy.float64)
-    assert numpy.issubdtype(type(converted_value), data_type)
+    # check if conversion is performed according to given data (int -> np.int64, float -> np.float64)
+    assert np.issubdtype(type(converted_value), data_type)
     # check if converted data type is changed and not match with old one
     assert type(converted_value) != current_type
 
@@ -312,3 +300,26 @@ def test_hypotesis_with_dask(dask_client_all, value_and_type):
     except KeyError:
         dask_distributed = False
     assert dask_distributed == (dask_client_all is not None)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "testdata_block_x,testdata_block_y",
+    [(np.array([[5, 6, 7, 8], [6, 7, 8, 9], [7, 8, 9, 10]]), np.array([[9, 9, 8, 8], [7, 7, 6, 6], [5, 5, 4, 4]]))],
+)
+def test_bbox_block(testdata_block_x, testdata_block_y):
+    block_id = (1, 2)
+    region = [5.5, 7.5, 3.0, 4.0]
+    chunksize = (3, 4)
+    bbox = bbox_block(
+        testdata_block_x,
+        testdata_block_y,
+        block_id=block_id,
+        chunksize=chunksize,
+        region=region,
+        is_geographic=True,
+    )
+    assert bbox[0, 0, 0] == 9
+    assert bbox[1, 0, 0] == 3
+    assert bbox[2, 0, 0] == 11
+    assert bbox[3, 0, 0] == 3

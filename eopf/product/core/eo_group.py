@@ -1,5 +1,5 @@
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Iterable, Optional, Union
+from typing import TYPE_CHECKING, Any, Iterable, Optional, Union, cast
 
 from eopf.product.core.eo_container import EOContainer
 from eopf.product.core.eo_object import EOObject
@@ -84,11 +84,15 @@ class EOGroup(EOContainer, EOObject):
         """
         raise NotImplementedError
 
+    def _init_similar(self) -> "EOGroup":
+        attrs = {k: v for (k, v) in self.attrs.items() if k != "_ARRAY_DIMENSIONS"}
+        return EOGroup(self.name, attrs=attrs)
+
     def _find_by_dim(self, dims: Iterable[str], shape: Optional[tuple[int, ...]] = None) -> list["EOObject"]:
         var_found = super()._find_by_dim(dims, shape)
         for path in self:
             var_found += self[path]._find_by_dim(dims, shape)
         return var_found
 
-    def __len__(self) -> int:
-        return super().__len__() + len(set(self._variables))
+    def _subset(self, region: tuple[int, int, int, int], reference: str = "", variables: list[str] = None) -> "EOGroup":
+        return cast(EOGroup, super()._subset(region, reference, variables))

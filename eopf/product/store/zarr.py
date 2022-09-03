@@ -10,7 +10,7 @@ from zarr.hierarchy import Group
 from zarr.storage import FSStore, contains_array, contains_group
 
 from eopf.exceptions import StoreNotOpenError
-from eopf.product.utils import conv
+from eopf.product.utils import conv, scale_and_mask, unscale_and_fill
 
 from .abstract import EOProductStore
 
@@ -184,9 +184,11 @@ class EOZarrStore(EOProductStore):
         # - avoid memory leak/let dask manage lazily close the data file
         # - read in parallel
         var_data = da.from_zarr(self.url, component=key, storage_options=self._dask_kwargs["storage_options"])
-        if "scale_factor" in obj.attrs:
-            var_data *= obj.attrs["scale_factor"]
-        return EOVariable(data=var_data, attrs=obj.attrs)
+        raw_variable = EOVariable(data=var_data, attrs=obj.attrs)
+        return scale_and_mask(raw_variable)
+
+    def _delayed_write_attrs(self, key: str, attrs: MutableMapping[str, Any] = {}) -> Delayed:
+        return dask.delayed(self.write_attrs)(key, attrs)
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
         from eopf.product.core import EOGroup, EOVariable
@@ -195,26 +197,27 @@ class EOZarrStore(EOProductStore):
             raise StoreNotOpenError("Store must be open before access to it")
         if isinstance(value, EOGroup):
             self._root.create_group(key, overwrite=True)
+            self.write_attrs(key, value.attrs)
         elif isinstance(value, EOVariable):
-            data = value.data
-            if "scale_factor" in value.attrs:
-                data /= value.attrs["scale_factor"]
-            # masked array should be processed to be writted correctly
-            if value.is_masked:
-                dask_array = da.ma.masked_array(data, fill_value=value.attrs.get("_FillValue"))
-            else:
-                dask_array = da.asarray(data, dtype=value.data.dtype)  # .data is generally already a dask array.
+
+            # apply scale and offset, convert masked into filled array
+            value = unscale_and_fill(value)
+
+            dask_array = da.asarray(value.data, dtype=value.dtype)  # .data is generally already a dask array.
             if dask_array.size > 0:
                 # We must use to_zarr for writing on a distributed cluster,
                 # but to_zarr fail to write array with a 0 dim (divide by zero Exception)
-                delayed = dask_array.to_zarr(self.url, component=key, **self._dask_kwargs)
-                if delayed is not None:
-                    self._delayed_list.append(delayed)
+                delayed_val = dask_array.to_zarr(self.url, component=key, **self._dask_kwargs)
+                delayed_attrs = self._delayed_write_attrs(key, value.attrs)
+
+                if delayed_val is not None:
+                    self._delayed_list.append(delayed_val)
+                    self._delayed_list.append(delayed_attrs)
             else:
                 self._root.create(key, shape=dask_array.shape)
+                self.write_attrs(key, value.attrs)
         else:
             raise TypeError("Only EOGroup and EOVariable can be set")
-        self.write_attrs(key, value.attrs)
 
     def __delitem__(self, key: str) -> None:
         if self._root is None:

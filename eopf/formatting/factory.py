@@ -1,6 +1,6 @@
 from functools import wraps
 from re import compile
-from typing import Any, Callable, Union
+from typing import Any, Callable, Optional, TypeVar, Union
 
 from eopf.exceptions import FormattingDecoratorMissingUri
 from eopf.exceptions.warnings import FormatterAlreadyRegistered
@@ -48,6 +48,7 @@ class EOFormatterFactory(object):
                 ToImageSize,
                 ToInt,
                 ToISO8601,
+                ToList,
                 ToMean,
                 ToStr,
                 ToUNIXTimeSLSTRL1,
@@ -67,6 +68,7 @@ class EOFormatterFactory(object):
             self.register_formatter(ToBands)
             self.register_formatter(ToMean)
             self.register_formatter(ToDetectors)
+            self.register_formatter(ToList)
         else:
             # to implement another logic of importing formatters
             pass
@@ -88,7 +90,7 @@ class EOFormatterFactory(object):
     def get_formatter(
         self,
         path: Any,
-    ) -> tuple[Union[str, None], Union[Callable[[EOAbstractFormatter], Any], None], Any]:
+    ) -> tuple[Union[str, None], Optional[EOAbstractFormatter], Any]:
         """
         Function retrieve a formatter and path without the formatter pattern
 
@@ -122,9 +124,9 @@ class EOFormatterFactory(object):
             inner_path = m[3]
 
             if prefix:
-                return formatter_name, self._formatters[formatter_name]().format, prefix + inner_path
+                return formatter_name, self._formatters[formatter_name](), prefix + inner_path
             else:
-                return formatter_name, self._formatters[formatter_name]().format, inner_path
+                return formatter_name, self._formatters[formatter_name](), inner_path
 
         else:
             # no formatter pattern found
@@ -170,13 +172,16 @@ def formatable_func(fn: Callable[[Any], Any]) -> Any:
         # call the decorated function
         decorated_func_ret = fn(*new_args, **kwargs)
         if formatter is not None:
-            return formatter(decorated_func_ret)
+            return formatter.format(decorated_func_ret)
         return decorated_func_ret
 
     return wrap
 
 
-class formatable_method(object):
+CALLABLE_TYPE = TypeVar("CALLABLE_TYPE", bound="Callable[..., Any]")
+
+
+class formatable_method:
     """Decorator class to allow class methods to allow formating of the return\
 
     Parameters
@@ -204,34 +209,112 @@ class formatable_method(object):
     >>> ex.get_val("to_str(a_val)")
     """
 
-    def __init__(self, fn: Callable[[Any], Any], decorator_factory: EOFormatterFactory = None) -> None:
-        self.fn = fn
-        self.parent_obj: object = None
-
+    def __init__(self, decorator_factory: EOFormatterFactory = None, formatable: bool = True) -> None:
+        self.formatable = formatable
         if decorator_factory:
             self.decorator_factory = decorator_factory
         else:
             self.decorator_factory = EOFormatterFactory()
 
-    def __get__(self, obj: object, _: Any = None) -> "formatable_method":
-        self.parent_obj = obj
-        return self
+    def __call__(self, fn: CALLABLE_TYPE) -> CALLABLE_TYPE:
+        def inner(this: Any, formatable: str, *args: list[Any], **kwargs: dict[str, Any]) -> Any:
 
-    def __call__(self, *args: Any, **kwargs: Any) -> Any:
+            # parse the path, which should always be the first argument
+            _, formatter, formatter_stripped_uri = self.decorator_factory.get_formatter(formatable)
+            # replace the first argument with the formatter_stripped_uri
 
-        if not len(args) >= 1:
-            raise FormattingDecoratorMissingUri("The decorated function does not contain a URI")
+            # call the decorated function
+            decorated_method_ret = fn(this, formatter_stripped_uri, *args, **kwargs)
+            if self.formatable and formatter is not None:
+                return formatter.format(decorated_method_ret)
 
-        # parse the path, which should always be the first argument
-        _, formatter, formatter_stripped_uri = self.decorator_factory.get_formatter(args[0])
-        # replace the first argument with the formatter_stripped_uri
-        lst_args = list(args)
-        lst_args[0] = formatter_stripped_uri
-        new_args = tuple(lst_args)
+            return decorated_method_ret
 
-        # call the decorated function
-        decorated_method_ret = self.fn(self.parent_obj, *new_args, **kwargs)
-        if formatter is not None:
-            return formatter(decorated_method_ret)
+        return inner  # type: ignore
 
-        return decorated_method_ret
+
+class reverse_formatable_method:
+    """Decorator class to allow class methods to reverse the formating of the return\
+
+    Parameters
+    ----------
+    fn: Callable[[Any], Any]
+        a method of class which has a return
+
+    Attributes
+    ----------
+    fn: Callable[[Any], Any]
+        a method of class which has a return
+    parent_obj: Any
+        the object coresponding to the decorated method
+
+    Examples
+    --------
+    >>> class example(object):
+    ...     def __init__(self, val:int):
+    ...         self.d: Dict[str, int] = {"a_val": val}
+    ...
+    ...     @reverse_formatable_method
+    ...     def set_val(self, url: str):
+    ...         return self.d[url]
+    >>> ex = example(2)
+    >>> ex.set_val("to_str(a_val)")
+    """
+
+    def __init__(self, decorator_factory: EOFormatterFactory = None, formatable: bool = True) -> None:
+        self.formatable = formatable
+        if decorator_factory:
+            self.decorator_factory = decorator_factory
+        else:
+            self.decorator_factory = EOFormatterFactory()
+
+    def __call__(self, fn: CALLABLE_TYPE) -> CALLABLE_TYPE:
+        def inner(this: Any, formatable: str, arg_to_reverse: Any, *args: list[Any], **kwargs: dict[str, Any]) -> Any:
+
+            # parse the path, which should always be the first argument
+            _, formatter, formatter_stripped_uri = self.decorator_factory.get_formatter(formatable)
+            # replace the first argument with the formatter_stripped_uri
+            if self.formatable and formatter is not None:
+                arg_to_reverse = formatter.reverse_format(arg_to_reverse)
+            # call the decorated function
+            decorated_method_ret = fn(this, formatter_stripped_uri, arg_to_reverse, *args, **kwargs)
+
+            return decorated_method_ret
+
+        return inner  # type: ignore
+
+
+class unformatable_method(formatable_method):
+    """Decorator class to allow class methods to ignore formating of the return\
+
+    Parameters
+    ----------
+    fn: Callable[[Any], Any]
+        a method of class which has a return
+
+    Attributes
+    ----------
+    fn: Callable[[Any], Any]
+        a method of class which has a return
+    parent_obj: Any
+        the object coresponding to the decorated method
+
+    Examples
+    --------
+    >>> class example(object):
+    ...     def __init__(self, val:int):
+    ...         self.d: Dict[str, int] = {"a_val": val}
+    ...
+    ...     @unformatable_method
+    ...     def get_val(self, url: str):
+    ...         return self.d[url]
+    >>> ex = example(2)
+    >>> ex.get_val("to_str(a_val)")
+    """
+
+    def __init__(
+        self,
+        decorator_factory: EOFormatterFactory = None,
+        formatable: bool = False,
+    ) -> None:
+        super().__init__(decorator_factory, formatable)

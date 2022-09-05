@@ -22,7 +22,16 @@ level = mapping_dict["recognition"]["product_type"]
 destination_file = f"{level}_MTD_TL.xml"
 
 
-def set_xml_by_xpath(tree: ElementTree, namespaces: dict[str, str], xpath: str, data: str) -> None:
+def set_xml_by_xpath(tree: Any, namespaces: dict[str, str], xpath: str, data: str) -> None:
+    """Set data at xpath in a xml tree (according to namespaces)
+
+    Parameters
+    ----------
+    tree: xml library ElementTree to modify
+    namespaces
+    xpath
+    data
+    """
     path_list = xpath.split("/@")
     for node in tree.xpath(path_list[0], namespaces=namespaces):
         # a/@b means attrib b of a. If there is no /@ it's not an attrib but the content (text) of the node.
@@ -40,6 +49,17 @@ def _to_str_path(attr_path_list: list[str]) -> str:
 
 
 def to_jinja_pattern(attr_path_list: list[str], pattern_type: Optional[str] = "") -> str:
+    """Generate a jinja pattern string according to attr_path_list and pattern_type.
+
+    Parameters
+    ----------
+    attr_path_list
+    pattern_type
+
+    Returns
+    -------
+
+    """
     jinja_attr_path = _to_str_path(attr_path_list)
     if pattern_type in [None, "", "to_int", "to_float"]:
         return "{{ " + jinja_attr_path + " }}"
@@ -107,6 +127,19 @@ def convert_tree_to_template(
     source_path: str,
     format_factory: EOFormatterFactory,
 ) -> None:
+    """Modify a filled xml tree to a template  xml tree correponding to a mapping.
+
+    Parameters
+    ----------
+    tree
+    parsed_mapping
+    source_path
+    format_factory
+
+    Returns
+    -------
+
+    """
     for mapping in parsed_mapping["data_mapping"]:
         if mapping["item_format"] != "xmlmetadata":
             continue
@@ -127,19 +160,35 @@ def convert_tree_to_template(
 def convert_mapping_to_template(
     safe_file: str,
     manifest_source_path: str,
-    mapping: Union[str, dict],
+    mapping: Union[str, dict[str, Any]],
     destination_file: str,
     format_factory: EOFormatterFactory = None,
 ) -> None:
+    """Generate and write a template  xml tree correponding to a mapping from an existing filled xml file.
+
+    Parameters
+    ----------
+    tree
+    parsed_mapping
+    source_path
+    format_factory
+
+    Returns
+    -------
+
+    """
     if format_factory is None:
         format_factory = EOFormatterFactory()
-    if not isinstance(mapping, dict):
+    mapping_dict: dict[str, Any]
+    if isinstance(mapping, dict):
+        mapping_dict = mapping
+    else:
         with open(mapping, "r") as f_mapping:
-            mapping = json.load(f_mapping)
+            mapping_dict = json.load(f_mapping)
     source_safe_folder = Path(safe_file)
     manifest_file = str(source_safe_folder / manifest_source_path)
     tree = etree.parse(manifest_file)
-    convert_tree_to_template(tree, mapping, manifest_source_path, format_factory)
+    convert_tree_to_template(tree, mapping_dict, manifest_source_path, format_factory)
     with open(destination_file, "wb") as f:
         tree.write(f, encoding="utf-8")
 

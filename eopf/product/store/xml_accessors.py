@@ -666,19 +666,19 @@ class PatternWriter:
 
     _singleton_by_url: WeakValueDictionary[str, "PatternWriter"] = WeakValueDictionary()
 
-    def __del__(self):
-        if self._ref_count != 0:
-            self._ref_count = 0
-            self._write()
-
     def __init__(self, url: str, templates_path: str, template_name: str):
         env = Environment(loader=FileSystemLoader(templates_path), autoescape=True)
         self._template = env.get_template(template_name)
         self._url = url
         self._context_data: dict[str, dict[str, Any]] = dict()  # dict of attributes by group path
-        self._ref_count = 1
+        self._ref_count: int = 1
 
-    def __setitem__(self, key, value):
+    def __del__(self) -> None:
+        if self._ref_count != 0:
+            self._ref_count = 0
+            self._write()
+
+    def __setitem__(self, key: str, value: Any) -> None:
         if key in ["", "/"]:
             key = "PRODUCT"
         self._context_data[key] = value

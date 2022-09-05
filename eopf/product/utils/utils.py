@@ -4,7 +4,16 @@ import os
 import platform
 import re
 from numbers import Number
-from typing import Any, Callable, Generator, Mapping, Optional, Sequence, Union
+from typing import (
+    Any,
+    Callable,
+    ContextManager,
+    Iterator,
+    Mapping,
+    Optional,
+    Sequence,
+    Union,
+)
 
 import dask.array as da
 import fsspec
@@ -263,7 +272,7 @@ def encode_attr(attr: Any) -> Any:
 
 
 @contextlib.contextmanager
-def env_context(environ: dict[str, str]) -> Generator[None, None, None]:
+def env_context(environ: dict[str, str]) -> Iterator[None]:
     """Context that temporarily set the process environment variables."""
     old_environement = os.environ.copy()
     os.environ.update(environ)
@@ -274,7 +283,7 @@ def env_context(environ: dict[str, str]) -> Generator[None, None, None]:
         os.environ.update(old_environement)
 
 
-def env_context_eopf() -> Generator[None, None, None]:
+def env_context_eopf() -> ContextManager[None]:
     import eopf
 
     eopf_path = os.path.dirname(eopf.__file__)
@@ -341,7 +350,7 @@ def get_managed_numpy_dtype(type_: Optional[str] = None) -> tuple[type, ...]:
     return tuple(getattr(np, attr) for attr in types if hasattr(np, attr))
 
 
-def nested_apply(nested_dict: Any, func) -> Any:
+def nested_apply(nested_dict: Any, func: Callable[[Any], Any]) -> Any:
     """Apply a function to each element of nested_dict and return resulting dictionary."""
     if isinstance(nested_dict, Mapping):
         return {k: nested_apply(v, func) for k, v in nested_dict.items()}

@@ -350,12 +350,12 @@ def test_convert_test_mapping(
         # S3_SR_1_SRA product type conversions -> MAPPING NOT AVAILABLE
         # (lazy_fixture("S3_SR_1_SRA_ZIP"), lazy_fixture("S3_SR_1_SRA_MAPPING"), ".SEN3", EOSafeStore, 0,),
         (
-                lazy_fixture("S3_SR_1_SRA_ZIP"),
-                lazy_fixture("S3_SR_1_SRA_MAPPING"),
-                ".zarr",
-                EOZarrStore,
-                0,
-                {"delayed_writing":False}
+            lazy_fixture("S3_SR_1_SRA_ZIP"),
+            lazy_fixture("S3_SR_1_SRA_MAPPING"),
+            ".zarr",
+            EOZarrStore,
+            0,
+            {"delayed_writing": False},
         ),
         (lazy_fixture("S3_SR_1_SRA_ZIP"), lazy_fixture("S3_SR_1_SRA_MAPPING"), ".cog", EOCogStore, 0, {}),
         (lazy_fixture("S3_SR_1_SRA_ZIP"), lazy_fixture("S3_SR_1_SRA_MAPPING"), ".nc", EONetCDFStore, 0, {}),

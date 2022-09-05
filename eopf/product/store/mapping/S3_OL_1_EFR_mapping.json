@@ -1227,7 +1227,8 @@
       "item_format": "xmlmetadata",
       "accessor_config": {
         "mapping": "stac_discovery",
-        "namespaces": "namespaces"
+        "namespaces": "namespaces",
+        "path_template": "manifest_template_path"
       }
     },
     {
@@ -1237,7 +1238,8 @@
       "item_format": "xmlmetadata",
       "accessor_config": {
         "mapping": "conditions_metadata",
-        "namespaces": "namespaces"
+        "namespaces": "namespaces",
+        "path_template": "manifest_template_path"
       }
     }
   ],
@@ -1509,6 +1511,10 @@
     "platform": {
       "nssdc_identifier": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier"
     }
+  },
+  "manifest_template_path": {
+    "template_folder": "$EOPF_ROOT/product/store/templates",
+    "template_name": "S3_OL_1_EFR_manifest.xml"
   },
   "namespaces": {
     "xfdu": "urn:ccsds:schema:xfdu:1",

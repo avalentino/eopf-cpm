@@ -19543,7 +19543,7 @@
           ]
         }
       ],
-      "eopf:resolutions ": {
+      "eopf:resolutions": {
         "1 km": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:resolution[@grid='1 km']/slstr:spatialResolution)",
         "0.5 km stripe A": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:resolution[@grid='0.5 km stripe A']/slstr:spatialResolution)",
         "0.5 km stripe B": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:resolution[@grid='0.5 km stripe B']/slstr:spatialResolution)",

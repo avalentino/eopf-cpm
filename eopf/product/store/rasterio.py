@@ -187,7 +187,7 @@ class EOMultiSourceRasterIOAccessor(EOProductStore):
         self._stores = [EORasterIOAccessor(url) for url in self.urls]
         for store in self._stores:
             # FIXME: rioxarray fails to open the raster in case of complex data if chunks != None
-            store.open(mode, chunks=None)
+            store.open(mode)
 
     def _get_ndarray_from_stores(self) -> np.typing.NDArray[Any]:
         ndarray_list = [store["value"] for store in self._stores]

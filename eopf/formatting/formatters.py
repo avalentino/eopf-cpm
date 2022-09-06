@@ -422,3 +422,90 @@ class ToList(EOAbstractFormatter):
 
     def format(self, xpath_input: List[lxml.etree._Element]) -> Any:
         return [float(element.text) for element in xpath_input]
+
+
+class ToProcessingHistory(EOAbstractFormatter):
+
+    # docstr-coverage: inherited
+    name = "to_processing_history"
+
+    def get_attr(self, node: Any, path: str) -> Any:
+        childs = node.xpath(path, namespaces=self.namespaces)
+        if len(childs) > 0:
+            return str(childs[0])
+        else:
+            return None
+
+    def transform(self, output: Any, output_role: Any, node: Any, accu: Any) -> str:
+        if node is not None:
+            processor = self.get_attr(node, f"{self.safe_namespace}:facility/{self.safe_namespace}:software/@name")
+            version = self.get_attr(node, f"{self.safe_namespace}:facility/{self.safe_namespace}:software/@version")
+            facility_name = self.get_attr(node, f"{self.safe_namespace}:facility/@name")
+            facility_organisation = self.get_attr(node, f"{self.safe_namespace}:facility/@organisation")
+            processing_time = self.get_attr(node, "@stop")
+            inputs: Any = dict()
+            for child in node.xpath(f"{self.safe_namespace}:resource", namespaces=self.namespaces):
+                role = self.get_attr(child, "@role")
+                input = self.transform(
+                    self.get_attr(child, "@name"),
+                    self.get_attr(child, "@role"),
+                    child.xpath(f"{self.safe_namespace}:processing", namespaces=self.namespaces)[0]
+                    if len(child.xpath(f"{self.safe_namespace}:processing", namespaces=self.namespaces)) > 0
+                    else None,
+                    accu,
+                )
+                if input == "":
+                    continue
+                if role in inputs:
+                    inputs[role + "1"] = inputs.pop(role)
+                    inputs[role + "2"] = input
+                elif role + "1" in inputs:
+                    for i in range(3, 999):
+                        if not role + str(i) in inputs:
+                            inputs[role + str(i)] = input
+                            break
+                        if i > 997:
+                            raise KeyError("too many inputs with identical role " + role + " for " + output)
+                else:
+                    inputs[role] = input
+            record = dict()
+            record["type"] = output_role
+            record["processor"] = processor
+            if version:
+                record["version"] = version
+            if facility_name and facility_organisation:
+                record["processingCentre"] = facility_name + ", " + facility_organisation
+            if processing_time:
+                record["processingTime"] = processing_time
+            if len(inputs) > 0:
+                record["inputs"] = inputs
+            record["output"] = output
+            accu.append(record)
+        else:
+            pass
+        return output
+
+    def format(self, packed_data) -> Any:  # type: ignore
+        """
+
+        Parameters
+        ----------
+        input: Any
+            input
+
+        Returns
+        ----------
+        Any:
+            Returns the input
+        """
+        self.safe_namespace = "sentinel-safe"
+        xml_node, self.namespaces, product_name = packed_data
+        accu: List[Any] = list()
+        level = "L1" if product_name[2:].rfind("1") < product_name[2:].rfind("2") else "L2"
+        self.transform(
+            product_name,
+            level,
+            xml_node,
+            accu,
+        )
+        return accu

@@ -1239,6 +1239,16 @@
         "mapping": "conditions_metadata",
         "namespaces": "namespaces"
       }
+    },
+    {
+      "short_name": "processing_history",
+      "target_path": "conditions",
+      "source_path": "xfdumanifest.xml",
+      "item_format": "xmlmetadata",
+      "accessor_config": {
+        "mapping": "processing_history",
+        "namespaces": "namespaces"
+      }
     }
   ],
   "stac_discovery": {
@@ -1510,6 +1520,13 @@
       "nssdc_identifier": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier"
     }
   },
+
+  "processing_history":
+  {
+    "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
+    "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)"
+  },
+
   "namespaces": {
     "xfdu": "urn:ccsds:schema:xfdu:1",
     "gml": "http://www.opengis.net/gml",

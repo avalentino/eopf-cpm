@@ -65,8 +65,6 @@ def test_interpolation(legacy_product_path, unidiminterpolation):
                 random_point = random.choice(interpolate_func.x)
                 random_scalar = random.uniform(0, 1)
 
-            print(random_scalar, random_point, max(interpolate_func.y))
-            assert False
             val = interpolate_func(random_point + random_scalar)
             assert val > min(interpolate_func.x)
             assert val < max(interpolate_func.x)

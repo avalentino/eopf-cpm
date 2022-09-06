@@ -760,8 +760,8 @@ class NDimensionalXPath:
                         yield (index, *sub_index), sub_value
 
     def get_ndarray_shape(self) -> List[int]:
-        """Computes the shape of the N-dimensional array obtained from a list-of-list of depth N containing XML elements.
-        The function computes also the amount of padding necessary in each dimension so that the N-dimensional array
+        """Compute the shape of the N-dimensional array obtained from a list-of-list of depth N containing XML elements.
+        Also computes the amount of padding necessary in each dimension so that the N-dimensional array
         is not ragged.
 
         Return
@@ -774,7 +774,7 @@ class NDimensionalXPath:
 
     @staticmethod
     def _get_ndarray_shape(lst: Any) -> List[int]:
-        """Computes the shape of the N-dimensional array obtained from a list-of-list of depth N containing XML elements.
+        """Compute the shape of the N-dimensional array obtained from a list-of-list of depth N containing XML elements.
         The function computes also the amount of padding necessary in each dimension so that the N-dimensional array
         is not ragged.
         Attention: the function assumes the tree representing the list-of-list is balanced, i.e. evey node has the same

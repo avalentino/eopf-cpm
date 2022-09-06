@@ -12,7 +12,7 @@ from eopf.product.store import EOCogStore, EONetCDFStore, EOProductStore, EOZarr
 from eopf.product.store.conveniences import convert
 from eopf.product.store.mapping_factory import EOMappingFactory
 from eopf.product.store.safe import EOSafeStore
-from tests.utils import assert_eovariable_equal
+from tests.utils import assert_eoobject_equal
 
 
 ##########################################################################################

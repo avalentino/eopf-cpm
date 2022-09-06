@@ -12,7 +12,7 @@ from eopf.product.store import EOCogStore, EONetCDFStore, EOProductStore, EOZarr
 from eopf.product.store.conveniences import convert
 from eopf.product.store.mapping_factory import EOMappingFactory
 from eopf.product.store.safe import EOSafeStore
-from tests.utils import assert_eoobject_equal
+from tests.utils import assert_eovariable_equal
 
 
 ##########################################################################################
@@ -110,7 +110,6 @@ def test_read_product(dask_client_all, input_path, key_path):
 @pytest.mark.parametrize(
     "input_path",
     [
-
         lazy_fixture("S1_L1"),
         # see issues #84, #85
         # lazy_fixture("S3_SR_2_LAN_ZIP"),
@@ -119,9 +118,7 @@ def test_read_product(dask_client_all, input_path, key_path):
         lazy_fixture("S3_SL_1_RBT_ZIP"),
         lazy_fixture("S3_SL_2_LST_ZIP"),
         lazy_fixture("S3_SY_2_SYN_ZIP"),
-
         # not working 04.07
-
         lazy_fixture("S2_MSIL2A_ZIP"),
         lazy_fixture("S2_MSIL1C_ZIP"),
         lazy_fixture("S2_MSIL1C"),

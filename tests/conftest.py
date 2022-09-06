@@ -253,6 +253,7 @@ def S3_L0_ZARR(request):
 
 # ############# S1 ##############
 
+
 @glob_fixture("S1?*_1*.SAFE")
 def S1_L1(request):
     """Path to a S1 LEVEL 1 product"""
@@ -260,11 +261,10 @@ def S1_L1(request):
 
 
 @glob_fixture("S1?*_1*[!.zarr][!.SAFE].zip", protocols=["zip"])
-#@glob_fixture("S1A_IW_SLC__1SDV_20180308T161930_20180308T161957_020926_023E81_214F.zip", protocols=["zip"])
+# @glob_fixture("S1A_IW_SLC__1SDV_20180308T161930_20180308T161957_020926_023E81_214F.zip", protocols=["zip"])
 def S1_L1_ZIP(request):
     """Path to a S1 LEVEL 1 product in zip format"""
     return request.param
-
 
 
 @glob_fixture("S1*_IW_OCN*[!.zarr]")

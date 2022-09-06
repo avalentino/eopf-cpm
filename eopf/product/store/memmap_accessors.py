@@ -11,56 +11,191 @@ if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.core.eo_object import EOObject
 
 
-class PoolMemMap:
+class MemMap:
+    _items: dict[str, Any] = {}
 
-    _buffer: Any
-    _n_packets: int
-    _packet_length: Any
-    _packet_offset: Any
-    _items: Any
-
-    _n_packets = 0
-    _loaded = False
-    _items = {}
-
-    def __new__(cls: type["PoolMemMap"], url: str) -> "PoolMemMap":
+    def __new__(cls: type["MemMap"], url: str) -> "MemMap":
 
         if url not in cls._items:
             cls._items[url] = super().__new__(cls)
         return cls._items[url]
 
-    def open(self, url: str) -> None:
+    def __init__(self, url: str):
+        if hasattr(self, "url"):
+            return
+        self.url = url
+        self._incr_step = 10000
+        self._primary_header = 6
+        self.reset()
 
-        if url == "":
+    def reset(self) -> None:
+        self._loaded: bool = False
+        self._n_packets: int = 0
+        self._buffer: Any = None
+        self._packet_length: Any = None
+        self._packet_offset: Any = None
+
+    @property
+    def loaded(self) -> bool:
+        return self._loaded
+
+    def loadbuffer(self) -> None:
+        if self._loaded:
             return
 
-        if not self._loaded:
-            self._loaded = True
+        try:
+            with open(self.url, "rb") as f:
+                self._buffer = np.fromfile(f, np.dtype("B"))
+        except IOError as e:
+            raise IOError(f"Error While Opening {self.url}, {e}!")
 
-    def close(self) -> None:
+        self._packet_length = np.zeros((self._incr_step), dtype="uint")
+        self._packet_offset = np.zeros((self._incr_step), dtype="uint")
 
-        self._loaded = False
-        self._n_packets = 0
+        k = 0
+        while k < len(self._buffer):
+            if self._buffer[k] != 12:
+                raise ValueError(f"Buffered value {self._buffer[k]} != 12.")
 
-        if hasattr(self, "_buffer"):
-            del self._buffer
-        if hasattr(self, "_packet_length"):
-            del self._packet_length
-        if hasattr(self, "_packet_offset"):
-            del self._packet_offset
+            if self._n_packets == self._packet_length.shape[0]:
+                self._packet_length.resize(self._n_packets + self._incr_step, refcheck=False)
+                self._packet_offset.resize(self._n_packets + self._incr_step, refcheck=False)
+
+            self._packet_offset[self._n_packets] = k
+            self._packet_length[self._n_packets] = (
+                int.from_bytes(self._buffer[k + 4 : k + self._primary_header], "big") + self._primary_header + 1  # noqa
+            )
+
+            k += int(self._packet_length[self._n_packets])
+            self._n_packets += 1
+        self._buffer = None
+        self._loaded = True
+
+    def parsekey(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Any:
+
+        if output_type == "var_bytearray":
+            start_byte = int(offset_in_bits // 8)
+            parameter = np.zeros(
+                (self._n_packets, int(np.max(self._packet_length) - start_byte)),
+                dtype="uint8",
+            )
+            for k in range(int(self._n_packets)):
+                end_byte = int(self._packet_length[k])
+                offset = int(self._packet_offset[k]) + start_byte
+                count = end_byte - start_byte
+                with open(self.url, "rb") as f:
+                    parameter[k, 0:count] = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
+            return parameter
+
+        elif output_type == "bytearray":
+            start_byte = offset_in_bits // 8
+            parameter = np.zeros((self._n_packets, length_in_bits // 8), dtype="uint8")
+            for k in range(self._n_packets):
+                end_byte = length_in_bits // 8 + start_byte
+                offset = int(self._packet_offset[k]) + start_byte
+                count = end_byte - start_byte
+                with open(self.url, "rb") as f:
+                    parameter[
+                        k,
+                    ] = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
+            return parameter
+
+        else:
+            output_packets = self._n_packets
+            if output_type[:2] == "s_":
+                output_packets = 1
+                output_type = output_type[2:]
+            parameter = np.zeros(output_packets, dtype=output_type)
+            start_byte = offset_in_bits // 8
+            end_byte = (offset_in_bits + length_in_bits - 1) // 8 + 1
+            shift = end_byte * 8 - (offset_in_bits + length_in_bits)
+            mask = np.sum(2 ** np.arange(length_in_bits))
+
+            for k in range(output_packets):
+                offset = int(self._packet_offset[k]) + start_byte
+                count = end_byte - start_byte
+                with open(self.url, "rb") as f:
+                    data = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset) >> shift
+                parameter[k] = (int.from_bytes(data, "big")) & mask
+
+            return parameter
+
+
+class FixedMemMap:
+    _items: dict[str, Any] = {}
+
+    def __new__(cls: type["FixedMemMap"], url: str) -> "FixedMemMap":
+
+        if url not in cls._items:
+            cls._items[url] = super().__new__(cls)
+        return cls._items[url]
+
+    def __init__(self, url: str):
+        if hasattr(self, "url"):
+            return
+        self.url = url
+        self.reset()
+
+    @property
+    def loaded(self) -> bool:
+        return self._loaded
+
+    def reset(self) -> None:
+        self._loaded: bool = False
+        self._n_packets: int = 0
+        self._size: Any = None
+
+    def loadbuffer(self) -> None:
+        if self._loaded:
+            return
+        try:
+            with open(self.url, "rb") as f:
+                self._size = np.fromfile(f, np.dtype("B")).size
+        except IOError:
+            raise IOError(f"Error While Opening {self.url}")
+        self._loaded = True
+
+    def parsekey(self, offset_in_bits: int, length_in_bits: int, packet_len: int, output_type: Any) -> Any:
+        n_packets = self._size // packet_len
+        if output_type == "bytearray":
+            start_byte = offset_in_bits // 8
+            parameter = np.zeros((n_packets, length_in_bits // 8), dtype="uint8")
+            for k in range(n_packets):
+                end_byte = length_in_bits // 8 + start_byte
+                offset = packet_len * k + start_byte
+                count = end_byte - start_byte
+                with open(self.url, "rb") as f:
+                    parameter[
+                        k,
+                    ] = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
+            return parameter
+
+        else:
+            output_packets = n_packets
+            if output_type[:2] == "s_":
+                output_packets = 1
+                output_type = output_type[2:]
+            parameter = np.zeros(output_packets, dtype=output_type)
+            start_byte = offset_in_bits // 8
+            end_byte = (offset_in_bits + length_in_bits - 1) // 8 + 1
+            shift = end_byte * 8 - (offset_in_bits + length_in_bits)
+            mask = np.sum(2 ** np.arange(length_in_bits))
+
+            for k in range(output_packets):
+                offset = packet_len * k + start_byte
+                count = end_byte - start_byte
+                with open(self.url, "rb") as f:
+                    data = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset) >> shift
+                parameter[k] = (int.from_bytes(data, "big")) & mask
+
+            return parameter
 
 
 class MemMapAccessor(EOProductStore):
-
-    incr_step = 10000
-    primary_header = 6
-
     def __init__(self, url: str, **kwargs: Any) -> None:
-        if hasattr(self, "url"):
-            return
         url = next(glob.iglob(url), "")
 
-        self._poolmemmap = PoolMemMap(url)
+        self._memmap = MemMap(url)
         self.url = url
         self._target_type = None
         super().__init__(url)
@@ -80,102 +215,11 @@ class MemMapAccessor(EOProductStore):
 
         super().open(mode=mode)
 
-        if not self._poolmemmap._loaded:
-            self.loadbuffer(self._poolmemmap)
-            self._poolmemmap._loaded = True
+        self._memmap.loadbuffer()
 
     def close(self) -> None:
-
-        if self._status == StorageStatus.CLOSE:
-            return
-
-        super().close()
-
-        if hasattr(self, "_poolmemmap"):
-            self._poolmemmap.close()
-
-    def loadbuffer(self, pool: PoolMemMap) -> None:
-
-        try:
-            with open(self.url, "rb") as f:
-                pool._buffer = np.fromfile(f, np.dtype("B"))
-        except IOError as e:
-            raise IOError(f"Error While Opening {self.url}, {e}!")
-
-        pool._packet_length = np.zeros((self.incr_step), dtype="uint")
-        pool._packet_offset = np.zeros((self.incr_step), dtype="uint")
-
-        k = 0
-        while k < len(pool._buffer):
-            if pool._buffer[k] != 12:
-                raise ValueError(f"Buffered value {pool._buffer[k]} != 12.")
-
-            if pool._n_packets == pool._packet_length.shape[0]:
-                (pool._packet_length).resize(pool._n_packets + self.incr_step, refcheck=False)
-                (pool._packet_offset).resize(pool._n_packets + self.incr_step, refcheck=False)
-
-            pool._packet_offset[pool._n_packets] = k
-            pool._packet_length[pool._n_packets] = (
-                int.from_bytes(pool._buffer[k + 4 : k + self.primary_header], "big") + self.primary_header + 1  # noqa
-            )
-
-            k += int(pool._packet_length[pool._n_packets])
-            pool._n_packets += 1
-
-    def parsekey(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Any:
-
-        if output_type == "var_bytearray":
-            start_byte = int(offset_in_bits // 8)
-            parameter = np.zeros(
-                (self._poolmemmap._n_packets, int(np.max(self._poolmemmap._packet_length) - start_byte)),
-                dtype="uint8",
-            )
-            for k in range(int(self._poolmemmap._n_packets)):
-                end_byte = int(self._poolmemmap._packet_length[k])
-                parameter[k, 0 : int(end_byte - start_byte)] = self._poolmemmap._buffer[  # noqa
-                    int(self._poolmemmap._packet_offset[k])
-                    + start_byte : int(self._poolmemmap._packet_offset[k])  # noqa
-                    + end_byte  # noqa
-                ]
-
-            return parameter
-
-        elif output_type == "bytearray":
-            start_byte = offset_in_bits // 8
-            parameter = np.zeros((self._poolmemmap._n_packets, length_in_bits // 8), dtype="uint8")
-            for k in range(self._poolmemmap._n_packets):
-                end_byte = length_in_bits // 8 + start_byte
-                parameter[k,] = self._poolmemmap._buffer[  # noqa
-                    int(self._poolmemmap._packet_offset[k])
-                    + start_byte : int(self._poolmemmap._packet_offset[k])  # noqa
-                    + end_byte  # noqa
-                ]
-
-            return parameter
-
-        else:
-            output_packets = self._poolmemmap._n_packets
-            if output_type[:2] == "s_":
-                output_packets = 1
-                output_type = output_type[2:]
-            parameter = np.zeros(output_packets, dtype=output_type)
-            start_byte = offset_in_bits // 8
-            end_byte = (offset_in_bits + length_in_bits - 1) // 8 + 1
-            shift = end_byte * 8 - (offset_in_bits + length_in_bits)
-            mask = np.sum(2 ** np.arange(length_in_bits))
-
-            for k in range(output_packets):
-                data = (
-                    self._poolmemmap._buffer[
-                        int(self._poolmemmap._packet_offset[k] + start_byte) : int(  # noqa
-                            self._poolmemmap._packet_offset[k] + end_byte,
-                        )  # noqa
-                    ]
-                    >> shift
-                )
-                parameter[k] = (int.from_bytes(data, "big")) & mask
-
-            return parameter
+        self._memmap.reset()
+        return super().close()
 
     def __getitem__(self, key: slice) -> "EOObject":  # type: ignore
         """
@@ -199,7 +243,7 @@ class MemMapAccessor(EOProductStore):
         offset_in_bits = key.start
         length_in_bits = key.step
 
-        ndarray = self.parsekey(offset_in_bits, length_in_bits, self._target_type)
+        ndarray = self._memmap.parsekey(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
             raise KeyError
         return EOVariable(data=ndarray)
@@ -237,7 +281,7 @@ class FixedMemMapAccessor(EOProductStore):
             return
         url = next(glob.iglob(url), "")
 
-        self._poolmemmap = PoolMemMap(url)
+        self._memmap = FixedMemMap(url)
         self.url = url
         self._target_type = None
         super().__init__(url)
@@ -257,58 +301,11 @@ class FixedMemMapAccessor(EOProductStore):
 
         super().open(mode=mode)
 
-        if not self._poolmemmap._loaded:
-            self.loadbuffer(self._poolmemmap)
-            self._poolmemmap._loaded = True
+        self._memmap.loadbuffer()
 
     def close(self) -> None:
-        if self._status == StorageStatus.CLOSE:
-            return
-
-        super().close()
-
-        if hasattr(self, "_poolmemmap"):
-            self._poolmemmap.close()
-
-    def loadbuffer(self, pool: PoolMemMap) -> None:
-
-        try:
-            with open(self.url, "rb") as f:
-                pool._buffer = np.fromfile(f, np.dtype("B"))
-        except IOError:
-            raise IOError(f"Error While Opening {self.url}")
-
-    def parsekey(self, offset_in_bits: int, length_in_bits: int, packet_len: int, output_type: Any) -> Any:
-
-        if output_type == "bytearray":
-            start_byte = offset_in_bits // 8
-            parameter = np.zeros((self._poolmemmap._n_packets, length_in_bits // 8), dtype="uint8")
-            for k in range(self._poolmemmap._n_packets):
-                end_byte = length_in_bits // 8 + start_byte
-                parameter[k,] = self._poolmemmap._buffer[  # noqa
-                    packet_len * k + start_byte : packet_len * k + end_byte  # noqa
-                ]
-
-            return parameter
-
-        else:
-            output_packets = self._poolmemmap._n_packets
-            if output_type[:2] == "s_":
-                output_packets = 1
-                output_type = output_type[2:]
-            parameter = np.zeros(output_packets, dtype=output_type)
-            start_byte = offset_in_bits // 8
-            end_byte = (offset_in_bits + length_in_bits - 1) // 8 + 1
-            shift = end_byte * 8 - (offset_in_bits + length_in_bits)
-            mask = np.sum(2 ** np.arange(length_in_bits))
-
-            for k in range(output_packets):
-                data = (
-                    self._poolmemmap._buffer[packet_len * k + start_byte : packet_len * k + end_byte] >> shift  # noqa
-                )  # noqa
-                parameter[k] = (int.from_bytes(data, "big")) & mask
-
-            return parameter
+        self._memmap.reset()
+        return super().close()
 
     def __getitem__(self, key: slice) -> "EOObject":  # type: ignore
         """
@@ -332,9 +329,8 @@ class FixedMemMapAccessor(EOProductStore):
         offset_in_bits = key.start
         length_in_bits = key.stop - offset_in_bits
         packet_length = key.step
-        self._poolmemmap._n_packets = self._poolmemmap._buffer.size // packet_length
 
-        ndarray = self.parsekey(offset_in_bits, length_in_bits, packet_length, self._target_type)
+        ndarray = self._memmap.parsekey(offset_in_bits, length_in_bits, packet_length, self._target_type)
         if len(ndarray.shape) == 0:
             raise KeyError
         return EOVariable(data=ndarray)

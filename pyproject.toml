@@ -125,6 +125,9 @@ attribute_element_to_flag_variable = "eopf.product.store.wrappers:FromAttributes
 L0packetlist = "eopf.product.store.memmap_accessors:MemMapAccessor"
 L0annotationlist = "eopf.product.store.memmap_accessors:FixedMemMapAccessor"
 filename_to_subswath = "eopf.product.store.filename_to_variable:FilenameToVariableAccessor"
+multi_source_raster = "eopf.product.store.rasterio:EOMultiSourceRasterIOAccessor"
+xmlmultisource = "eopf.product.store.xml_accessors:XMLMultiSourceAccessor"
+folded_multi_source_raster = "eopf.product.store.rasterio:EOFoldedMultiSourceRasterIOAccessor"
 
 [project.entry-points."eopf.store.mapping_folder"]
 default = "eopf.product.store.mapping"

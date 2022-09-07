@@ -4144,6 +4144,16 @@
         "mapping": "other_metadata",
         "namespaces": "namespaces"
       }
+    },
+    {
+      "short_name": "processing_history",
+      "target_path": "conditions",
+      "source_path": "xfdumanifest.xml",
+      "item_format": "xmlmetadata",
+      "accessor_config": {
+        "mapping": "processing_history",
+        "namespaces": "namespaces"
+      }
     }
   ],
 
@@ -4248,69 +4258,13 @@
       "nssdc_identifier": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier"
     }
   },
-  "processingHistory": [
-    { "type": "Raw Data",
-      "processor": null,
-      "processingTime": "2022-02-19T20:24:05.793694",
-      "output": "Downlinked Stream"
-    },
-    { "type": "Level-0 Product",
-      "processor": "L0",
-      "organisation": "ESA",
-      "processingEntity": "???",
-      "processingTime": "2022-02-19T20:52:44.750534",
-      "inputs": "Downlinked Stream",
-      "output": "S3SRAHRL0__etc"
-    },
-    { "type": "Level-1A Product",
-      "processor": "Sentinel-3 STM IPF",
-      "version": "???",
-      "organisation": "ESA",
-      "processingEntity": "???",
-      "processingTime": "2022-02-19T20:55:28.000000",
-      "inputs": {
-        "list of ADF": "???",
-        "list of calibration file names": "???",
-        "list of MWR file names": "???",
-        "list of ECMWF file names": "???",
-        "list of navatt file names": "???",
-        "Level-0 Product": "S3SRAHRL0__etc"
-      },
-      "output": "S3SRAHRL1A_etc"
-    },
-    { "type": "Level-1B Product",
-      "processor": "Sentinel-3 STM IPF",
-      "version": "???",
-      "organisation": "ESA",
-      "processingEntity": "???",
-      "processingTime": "2022-02-19T20:56:58.000000",
-      "inputs": {
-        "list of ADF": "???",
-        "list of calibration file names": "???",
-        "list of MWR file names": "???",
-        "list of ECMWF file names": "???",
-        "list of navatt file names": "???",
-        "Level-1A Product": "S3SRAHRL1A_etc"
-      },
-      "output": "S3SRAHRL1B_etc"
-    },
-    { "type": "Level-2 Hydrology Product",
-      "processor": "Sentinel-3 STM IPF",
-      "version": "???",
-      "organisation": "ESA",
-      "processingEntity": "???",
-      "processingTime": "2022-02-19T21:06:05.000000",
-      "inputs": {
-        "list of ADF": "???",
-        "list of calibration file names": "???",
-        "list of MWR file names": "???",
-        "list of ECMWF file names": "???",
-        "list of navatt file names": "???",
-        "Level-1B Product": "S3SRAHRL1B_etc"
-      },
-      "output": "S3SRAHRL2H_etc"
-    }
-  ],
+
+  "processing_history":
+  {
+    "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
+    "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)"
+  },
+
   "namespaces": {
     "xfdu": "urn:ccsds:schema:xfdu:1",
     "gml": "http://www.opengis.net/gml",

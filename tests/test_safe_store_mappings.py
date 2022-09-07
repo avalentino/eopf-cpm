@@ -202,20 +202,18 @@ def test_convert_test_mapping(
         # ---> S1/Level 0 - tests
         # tested with manual conversion test function (next)
         # (lazy_fixture("S1_L0"), lazy_fixture("S1_L0_MAPPING"), ".zarr", EOZarrStore, 0,),
-
         # ---> S1/Level 1 - tests
         # S1_L1 - UNZIP Format -  product type conversions
-        # (lazy_fixture("S1_L1"), lazy_fixture("S1_L1_MAPPING"), ".SAFE", EOSafeStore, 62),
-        (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".zarr", EOZarrStore, 62),
-        (lazy_fixture("S1_L1"), lazy_fixture("S1_L1_MAPPING"), ".zarr", EOZarrStore, 62),
-        # (lazy_fixture("S1_L1"), lazy_fixture("S1_L1_MAPPING"), ".cog", EOCogStore, 62),
-        # (lazy_fixture("S1_L1"), lazy_fixture("S1_L1_MAPPING"), ".nc", EONetCDFStore, 62),
+        # (lazy_fixture("S1_L1"), lazy_fixture("S1_L1_MAPPING"), ".SAFE", EOSafeStore, 62, {}),
+        (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".zarr", EOZarrStore, 62, {}),
+        (lazy_fixture("S1_L1"), lazy_fixture("S1_L1_MAPPING"), ".zarr", EOZarrStore, 62, {}),
+        # (lazy_fixture("S1_L1"), lazy_fixture("S1_L1_MAPPING"), ".cog", EOCogStore, 62, {}),
+        # (lazy_fixture("S1_L1"), lazy_fixture("S1_L1_MAPPING"), ".nc", EONetCDFStore, 62, {}),
         # S1_L1 - ZIP Format -  product type conversions
-        # (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".SAFE", EOSafeStore, 62),
-        # (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".zarr", EOZarrStore, 62),
-        # (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".cog", EOCogStore, 62),
-        # (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".nc", EONetCDFStore, 62),
-
+        # (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".SAFE", EOSafeStore, 62, {}),
+        # (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".zarr", EOZarrStore, 62, {}),
+        # (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".cog", EOCogStore, 62, {}),
+        # (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".nc", EONetCDFStore, 62, {}),
         # ---> S1/Level 2 - tests
         # not working 04.07 -> SEE ISSUE #71
         # (lazy_fixture("S1_IW_OCN_ZIP"), lazy_fixture("S1_IW_OCN_MAPPING"), ".SAFE", EOSafeStore, 0),
@@ -473,6 +471,7 @@ def impl_test_convert_safe_mapping(
     [
         # fmt: off
         (lazy_fixture("S1_L0"), lazy_fixture("S1_L0_MAPPING"), ".zarr", EOZarrStore, 116),
+        (lazy_fixture("S1_L1"), lazy_fixture("S1_L1_MAPPING"), ".zarr", EOZarrStore, 116),
         # (lazy_fixture("S2_L0"), lazy_fixture("S2_L0_MAPPING"), ".zarr", EOZarrStore, 0,),
         (lazy_fixture("S3_L0"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0),
         # fmt: on
@@ -541,6 +540,7 @@ def test_compare_products(
 @pytest.mark.parametrize(
     "mapping_filename",
     [
+        lazy_fixture("S1_L1_MAPPING"),
         lazy_fixture("S1_IW_OCN_MAPPING"),
         lazy_fixture("S1_WV_OCN_MAPPING"),
         lazy_fixture("S1_SM_OCN_MAPPING"),

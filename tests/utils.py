@@ -110,6 +110,22 @@ def assert_issubdict(set_dict: dict, subset_dict: dict) -> bool:
     assert (set_dict | subset_dict) == set_dict
 
 
+def assert_eoobject_equal(obj1: "EOObject", obj2: "EOObject"):
+    """Check both objects have the same attributes, and if existing the same data.
+    Does not check childs of containers.
+    """
+    attrs1 = obj1.attrs.copy()
+    attrs2 = obj2.attrs.copy()
+    for restrict_attr in EOVarScaleMaskConfig.restricted_attributes():
+        attrs1.pop(restrict_attr, None)
+        attrs2.pop(restrict_attr, None)
+    np.testing.assert_equal(attrs1, attrs2)
+
+    if isinstance(obj1, EOVariable):
+        assert isinstance(obj2, EOVariable)
+        assert_eovariable_equal(obj1, obj2)
+
+
 def assert_eovariable_equal(variable1: EOVariable, variable2: EOVariable):
     """Check both variables have the same data."""
     source_data = variable1.data.compute()
@@ -124,7 +140,11 @@ def assert_eovariable_equal(variable1: EOVariable, variable2: EOVariable):
             if np.issubdtype(source_data.dtype, np.inexact):
                 compResult = np.allclose(source_data, target_data, equal_nan=True, atol=atol)
             else:
-                compResult = np.array_equal(source_data, target_data, equal_nan=(source_data.dtype != np.dtype("S1")))
+                compResult = np.array_equal(
+                    source_data,
+                    target_data,
+                    equal_nan=(source_data.dtype.type is not np.string_),
+                )
         if isinstance(compResult, dask.array.Array):
             compResult = compResult.compute()
         assert compResult

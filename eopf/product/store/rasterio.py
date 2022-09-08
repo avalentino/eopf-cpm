@@ -113,7 +113,10 @@ class EORasterIOAccessor(EOProductStore):
         super().open(mode=mode)
         if "chunks" not in kwargs:
             kwargs["chunks"] = True
-        self._ref = rioxarray.open_rasterio(self.url, **kwargs)
+        if mode == "r":
+            self._ref = rioxarray.open_rasterio(self.url, **kwargs)
+        else:
+            raise NotImplementedError
         self._mode = mode
 
     # docstr-coverage: inherited

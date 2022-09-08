@@ -1,0 +1,560 @@
+<n1:Level-2A_User_Product xmlns:n1="https://psd-14.sentinel2.eo.esa.int/PSD/User_Product_Level-2A.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://psd-14.sentinel2.eo.esa.int/PSD/User_Product_Level-2A.xsd">
+    <n1:General_Info>
+        <Product_Info>
+            <PRODUCT_START_TIME>{{ PRODUCT['properties']['start_datetime'] }}</PRODUCT_START_TIME>
+            <PRODUCT_STOP_TIME>{{ PRODUCT['properties']['end_datetime'] }}</PRODUCT_STOP_TIME>
+            <PRODUCT_URI>{{ PRODUCT['properties']['eopf:product']['name'] }}</PRODUCT_URI>
+            <PROCESSING_LEVEL>{{ PRODUCT['processing_level'] }}</PROCESSING_LEVEL>
+            <PRODUCT_TYPE>S2MSI2A</PRODUCT_TYPE>
+            <PROCESSING_BASELINE>{{ PRODUCT['processing_baseline'] }}</PROCESSING_BASELINE>
+            <PRODUCT_DOI>https://doi.org/10.5270/S2_-znk9xsj</PRODUCT_DOI>
+            <GENERATION_TIME>{{ PRODUCT['properties']['created'] }}</GENERATION_TIME>
+            <PREVIEW_IMAGE_URL>Not applicable</PREVIEW_IMAGE_URL>
+            <PREVIEW_GEO_INFO>Not applicable</PREVIEW_GEO_INFO>
+            <Datatake datatakeIdentifier="{{ PRODUCT['properties']['eopf:product']['data_take_ID'] }}">
+      <SPACECRAFT_NAME>{{ PRODUCT['properties']['platform'] }}</SPACECRAFT_NAME>
+      <DATATAKE_TYPE>{{ PRODUCT['properties']['eopf:product']['instrument_mode'] }}</DATATAKE_TYPE>
+      <DATATAKE_SENSING_START>2022-06-14T08:16:11.024Z</DATATAKE_SENSING_START>
+      <SENSING_ORBIT_NUMBER>{{ PRODUCT['properties']['eopf:product']['relative_orbit_number'] }}</SENSING_ORBIT_NUMBER>
+      <SENSING_ORBIT_DIRECTION>{{ PRODUCT['properties']['eopf:product']['ground_track_direction'] }}</SENSING_ORBIT_DIRECTION>
+    </Datatake>
+<Query_Options completeSingleTile="true">
+<PRODUCT_FORMAT>SAFE_COMPACT</PRODUCT_FORMAT>
+</Query_Options>
+<Product_Organisation>
+                <Granule_List>
+                    <Granule datastripIdentifier="S2A_OPER_MSI_L2A_DS_ATOS_20220614T120009_S20220614T082301_N04.00" granuleIdentifier="S2A_OPER_MSI_L2A_TL_ATOS_20220614T120009_A036440_T36RVP_N04.00" imageFormat="JPEG2000">
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R10m/T36RVP_20220614T081611_B02_10m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R10m/T36RVP_20220614T081611_B03_10m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R10m/T36RVP_20220614T081611_B04_10m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R10m/T36RVP_20220614T081611_B08_10m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R10m/T36RVP_20220614T081611_TCI_10m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R10m/T36RVP_20220614T081611_AOT_10m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R10m/T36RVP_20220614T081611_WVP_10m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R20m/T36RVP_20220614T081611_B01_20m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R20m/T36RVP_20220614T081611_B02_20m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R20m/T36RVP_20220614T081611_B03_20m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R20m/T36RVP_20220614T081611_B04_20m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R20m/T36RVP_20220614T081611_B05_20m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R20m/T36RVP_20220614T081611_B06_20m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R20m/T36RVP_20220614T081611_B07_20m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R20m/T36RVP_20220614T081611_B8A_20m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R20m/T36RVP_20220614T081611_B11_20m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R20m/T36RVP_20220614T081611_B12_20m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R20m/T36RVP_20220614T081611_TCI_20m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R20m/T36RVP_20220614T081611_AOT_20m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R20m/T36RVP_20220614T081611_WVP_20m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R20m/T36RVP_20220614T081611_SCL_20m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R60m/T36RVP_20220614T081611_B01_60m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R60m/T36RVP_20220614T081611_B02_60m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R60m/T36RVP_20220614T081611_B03_60m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R60m/T36RVP_20220614T081611_B04_60m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R60m/T36RVP_20220614T081611_B05_60m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R60m/T36RVP_20220614T081611_B06_60m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R60m/T36RVP_20220614T081611_B07_60m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R60m/T36RVP_20220614T081611_B8A_60m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R60m/T36RVP_20220614T081611_B09_60m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R60m/T36RVP_20220614T081611_B11_60m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R60m/T36RVP_20220614T081611_B12_60m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R60m/T36RVP_20220614T081611_TCI_60m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R60m/T36RVP_20220614T081611_AOT_60m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R60m/T36RVP_20220614T081611_WVP_60m</IMAGE_FILE>
+                        <IMAGE_FILE>GRANULE/L2A_T36RVP_A036440_20220614T082301/IMG_DATA/R60m/T36RVP_20220614T081611_SCL_60m</IMAGE_FILE>
+                    </Granule>
+                </Granule_List>
+</Product_Organisation>
+        </Product_Info>
+        <Product_Image_Characteristics>
+            <Special_Values>
+                <SPECIAL_VALUE_TEXT>NODATA</SPECIAL_VALUE_TEXT>
+                <SPECIAL_VALUE_INDEX>0</SPECIAL_VALUE_INDEX>
+            </Special_Values>
+            <Special_Values>
+                <SPECIAL_VALUE_TEXT>SATURATED</SPECIAL_VALUE_TEXT>
+                <SPECIAL_VALUE_INDEX>65535</SPECIAL_VALUE_INDEX>
+            </Special_Values>
+            <Image_Display_Order>
+                <RED_CHANNEL>3</RED_CHANNEL>
+                <GREEN_CHANNEL>2</GREEN_CHANNEL>
+                <BLUE_CHANNEL>1</BLUE_CHANNEL>
+            </Image_Display_Order>
+            <QUANTIFICATION_VALUES_LIST>
+                <BOA_QUANTIFICATION_VALUE unit="none">10000</BOA_QUANTIFICATION_VALUE>
+                <AOT_QUANTIFICATION_VALUE unit="none">1000.0</AOT_QUANTIFICATION_VALUE>
+                <WVP_QUANTIFICATION_VALUE unit="cm">1000.0</WVP_QUANTIFICATION_VALUE>
+            </QUANTIFICATION_VALUES_LIST>
+            <BOA_ADD_OFFSET_VALUES_LIST>
+        <BOA_ADD_OFFSET band_id="0">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="1">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="2">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="3">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="4">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="5">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="6">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="7">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="8">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="9">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="10">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="11">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="12">-1000</BOA_ADD_OFFSET>
+      </BOA_ADD_OFFSET_VALUES_LIST>
+            <Reflectance_Conversion>
+        <U>{{ PRODUCT['reflectance_correction_factor_from_the_Sun-Earth_distance_variation_computed_using_the_acquisition_date'] }}</U>
+        <Solar_Irradiance_List>
+          <SOLAR_IRRADIANCE bandId="0" unit="W/m²/µm">{{ PRODUCT['band_descriptions']['b01']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="1" unit="W/m²/µm">{{ PRODUCT['band_descriptions']['b02']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="2" unit="W/m²/µm">{{ PRODUCT['band_descriptions']['b03']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="3" unit="W/m²/µm">{{ PRODUCT['band_descriptions']['b04']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="4" unit="W/m²/µm">{{ PRODUCT['band_descriptions']['b05']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="5" unit="W/m²/µm">{{ PRODUCT['band_descriptions']['b06']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="6" unit="W/m²/µm">{{ PRODUCT['band_descriptions']['b07']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="7" unit="W/m²/µm">{{ PRODUCT['band_descriptions']['b08']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="8" unit="W/m²/µm">{{ PRODUCT['band_descriptions']['b8a']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="9" unit="W/m²/µm">{{ PRODUCT['band_descriptions']['b09']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="10" unit="W/m²/µm">{{ PRODUCT['band_descriptions']['b10']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="11" unit="W/m²/µm">{{ PRODUCT['band_descriptions']['b11']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="12" unit="W/m²/µm">{{ PRODUCT['band_descriptions']['b12']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+        </Solar_Irradiance_List>
+      </Reflectance_Conversion>
+            <Spectral_Information_List>
+        <Spectral_Information bandId="0" physicalBand="B1">
+          <RESOLUTION>{{ PRODUCT['band_descriptions']['b01']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">{{ PRODUCT['band_descriptions']['b01']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b01']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b01']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">{{ PRODUCT['band_descriptions']['b01']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b01']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="1" physicalBand="B2">
+          <RESOLUTION>{{ PRODUCT['band_descriptions']['b02']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">{{ PRODUCT['band_descriptions']['b02']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b02']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b02']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">{{ PRODUCT['band_descriptions']['b02']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b02']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="2" physicalBand="B3">
+          <RESOLUTION>{{ PRODUCT['band_descriptions']['b03']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">{{ PRODUCT['band_descriptions']['b03']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b03']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b03']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">{{ PRODUCT['band_descriptions']['b03']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b03']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="3" physicalBand="B4">
+          <RESOLUTION>{{ PRODUCT['band_descriptions']['b04']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">{{ PRODUCT['band_descriptions']['b04']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b04']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b04']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">{{ PRODUCT['band_descriptions']['b04']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b04']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="4" physicalBand="B5">
+          <RESOLUTION>{{ PRODUCT['band_descriptions']['b05']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">{{ PRODUCT['band_descriptions']['b05']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b05']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b05']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">{{ PRODUCT['band_descriptions']['b05']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b05']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="5" physicalBand="B6">
+          <RESOLUTION>{{ PRODUCT['band_descriptions']['b06']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">{{ PRODUCT['band_descriptions']['b06']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b06']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b06']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">{{ PRODUCT['band_descriptions']['b06']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b06']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="6" physicalBand="B7">
+          <RESOLUTION>{{ PRODUCT['band_descriptions']['b07']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">{{ PRODUCT['band_descriptions']['b07']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b07']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b07']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">{{ PRODUCT['band_descriptions']['b07']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b07']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="7" physicalBand="B8">
+          <RESOLUTION>{{ PRODUCT['band_descriptions']['b08']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">{{ PRODUCT['band_descriptions']['b08']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b08']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b08']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">{{ PRODUCT['band_descriptions']['b08']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b08']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="8" physicalBand="B8A">
+          <RESOLUTION>{{ PRODUCT['band_descriptions']['b8a']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">{{ PRODUCT['band_descriptions']['b8a']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b8a']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b8a']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">{{ PRODUCT['band_descriptions']['b8a']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b8a']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="9" physicalBand="B9">
+          <RESOLUTION>{{ PRODUCT['band_descriptions']['b09']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">{{ PRODUCT['band_descriptions']['b09']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b09']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b09']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">{{ PRODUCT['band_descriptions']['b09']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b09']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="10" physicalBand="B10">
+          <RESOLUTION>{{ PRODUCT['band_descriptions']['b10']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">{{ PRODUCT['band_descriptions']['b10']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b10']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b10']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">{{ PRODUCT['band_descriptions']['b10']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b10']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="11" physicalBand="B11">
+          <RESOLUTION>{{ PRODUCT['band_descriptions']['b11']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">{{ PRODUCT['band_descriptions']['b11']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b11']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b11']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">{{ PRODUCT['band_descriptions']['b11']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b11']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="12" physicalBand="B12">
+          <RESOLUTION>{{ PRODUCT['band_descriptions']['b12']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">{{ PRODUCT['band_descriptions']['b12']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b12']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b12']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">{{ PRODUCT['band_descriptions']['b12']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b12']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+      </Spectral_Information_List>
+            <PHYSICAL_GAINS bandId="0">{{ PRODUCT['band_descriptions']['b01']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="1">{{ PRODUCT['band_descriptions']['b02']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="2">{{ PRODUCT['band_descriptions']['b03']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="3">{{ PRODUCT['band_descriptions']['b04']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="4">{{ PRODUCT['band_descriptions']['b05']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="5">{{ PRODUCT['band_descriptions']['b06']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="6">{{ PRODUCT['band_descriptions']['b07']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="7">{{ PRODUCT['band_descriptions']['b08']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="8">{{ PRODUCT['band_descriptions']['b8a']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="9">{{ PRODUCT['band_descriptions']['b09']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="10">{{ PRODUCT['band_descriptions']['b10']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="11">{{ PRODUCT['band_descriptions']['b11']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="12">{{ PRODUCT['band_descriptions']['b12']['physical_gain'] }}</PHYSICAL_GAINS>
+            <REFERENCE_BAND>3</REFERENCE_BAND>
+            <Scene_Classification_List>
+                <Scene_Classification_ID>
+                    <SCENE_CLASSIFICATION_TEXT>SC_NODATA</SCENE_CLASSIFICATION_TEXT>
+                    <SCENE_CLASSIFICATION_INDEX>0</SCENE_CLASSIFICATION_INDEX>
+                </Scene_Classification_ID>
+                <Scene_Classification_ID>
+                    <SCENE_CLASSIFICATION_TEXT>SC_SATURATED_DEFECTIVE</SCENE_CLASSIFICATION_TEXT>
+                    <SCENE_CLASSIFICATION_INDEX>1</SCENE_CLASSIFICATION_INDEX>
+                </Scene_Classification_ID>
+                <Scene_Classification_ID>
+                    <SCENE_CLASSIFICATION_TEXT>SC_DARK_FEATURE_SHADOW</SCENE_CLASSIFICATION_TEXT>
+                    <SCENE_CLASSIFICATION_INDEX>2</SCENE_CLASSIFICATION_INDEX>
+                </Scene_Classification_ID>
+                <Scene_Classification_ID>
+                    <SCENE_CLASSIFICATION_TEXT>SC_CLOUD_SHADOW</SCENE_CLASSIFICATION_TEXT>
+                    <SCENE_CLASSIFICATION_INDEX>3</SCENE_CLASSIFICATION_INDEX>
+                </Scene_Classification_ID>
+                <Scene_Classification_ID>
+                    <SCENE_CLASSIFICATION_TEXT>SC_VEGETATION</SCENE_CLASSIFICATION_TEXT>
+                    <SCENE_CLASSIFICATION_INDEX>4</SCENE_CLASSIFICATION_INDEX>
+                </Scene_Classification_ID>
+                <Scene_Classification_ID>
+                    <SCENE_CLASSIFICATION_TEXT>SC_NOT_VEGETATED</SCENE_CLASSIFICATION_TEXT>
+                    <SCENE_CLASSIFICATION_INDEX>5</SCENE_CLASSIFICATION_INDEX>
+                </Scene_Classification_ID>
+                <Scene_Classification_ID>
+                    <SCENE_CLASSIFICATION_TEXT>SC_WATER</SCENE_CLASSIFICATION_TEXT>
+                    <SCENE_CLASSIFICATION_INDEX>6</SCENE_CLASSIFICATION_INDEX>
+                </Scene_Classification_ID>
+                <Scene_Classification_ID>
+                    <SCENE_CLASSIFICATION_TEXT>SC_UNCLASSIFIED</SCENE_CLASSIFICATION_TEXT>
+                    <SCENE_CLASSIFICATION_INDEX>7</SCENE_CLASSIFICATION_INDEX>
+                </Scene_Classification_ID>
+                <Scene_Classification_ID>
+                    <SCENE_CLASSIFICATION_TEXT>SC_CLOUD_MEDIUM_PROBA</SCENE_CLASSIFICATION_TEXT>
+                    <SCENE_CLASSIFICATION_INDEX>8</SCENE_CLASSIFICATION_INDEX>
+                </Scene_Classification_ID>
+                <Scene_Classification_ID>
+                    <SCENE_CLASSIFICATION_TEXT>SC_CLOUD_HIGH_PROBA</SCENE_CLASSIFICATION_TEXT>
+                    <SCENE_CLASSIFICATION_INDEX>9</SCENE_CLASSIFICATION_INDEX>
+                </Scene_Classification_ID>
+                <Scene_Classification_ID>
+                    <SCENE_CLASSIFICATION_TEXT>SC_THIN_CIRRUS</SCENE_CLASSIFICATION_TEXT>
+                    <SCENE_CLASSIFICATION_INDEX>10</SCENE_CLASSIFICATION_INDEX>
+                </Scene_Classification_ID>
+                <Scene_Classification_ID>
+                    <SCENE_CLASSIFICATION_TEXT>SC_SNOW_ICE</SCENE_CLASSIFICATION_TEXT>
+                    <SCENE_CLASSIFICATION_INDEX>11</SCENE_CLASSIFICATION_INDEX>
+                </Scene_Classification_ID>
+            </Scene_Classification_List>
+        </Product_Image_Characteristics>
+    </n1:General_Info>
+    <n1:Geometric_Info>
+        <Product_Footprint>
+            <Product_Footprint>
+                <Global_Footprint>
+                    <EXT_POS_LIST>26.16679133021589 31.998979481884987 26.21648102063054 32.01105531840586 26.219896197155975 33.09770684890006 25.22838138534894 33.0968999823652 25.225075914286972 32.00683361925302 26.16679133021589 31.998979481884987 </EXT_POS_LIST>
+                </Global_Footprint>
+            </Product_Footprint>
+            <RASTER_CS_TYPE>POINT</RASTER_CS_TYPE>
+            <PIXEL_ORIGIN>1</PIXEL_ORIGIN>
+        </Product_Footprint>
+        <Coordinate_Reference_System>
+            <GEO_TABLES version="1">EPSG</GEO_TABLES>
+            <HORIZONTAL_CS_TYPE>GEOGRAPHIC</HORIZONTAL_CS_TYPE>
+        </Coordinate_Reference_System>
+    </n1:Geometric_Info>
+    <n1:Auxiliary_Data_Info>
+        <GIPP_List>
+      <GIPP_FILENAME type="GIP_INVLOC" version="0006">S2A_OPER_GIP_INVLOC_MPC__20171206T000000_V20150703T000000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_LREXTR" version="0001">S2A_OPER_GIP_LREXTR_MPC__20150605T094736_V20150622T000000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_ATMIMA" version="0002">S2A_OPER_GIP_ATMIMA_MPC__20150605T094744_V20150622T000000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_ATMSAD" version="0005">S2A_OPER_GIP_ATMSAD_MPC__20160729T000005_V20150703T000000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_BLINDP" version="0003">S2A_OPER_GIP_BLINDP_MPC__20150605T094736_V20150622T000000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_CLOINV" version="0005">S2A_OPER_GIP_CLOINV_MPC__20210609T000005_V20210823T030000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_CLOPAR" version="0001">S2A_OPER_GIP_CLOPAR_MPC__20220120T000001_V20220125T022000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_CONVER" version="999">S2A_OPER_GIP_CONVER_MPC__20150710T131444_V20150627T000000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_DATATI" version="0007">S2A_OPER_GIP_DATATI_MPC__20151117T131048_V20150703T000000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_DECOMP" version="0000">S2A_OPER_GIP_DECOMP_MPC__20121031T075922_V19830101T000000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_EARMOD" version="0001">S2__OPER_GIP_EARMOD_MPC__20150605T094736_V20150622T000000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_ECMWFP" version="0002">S2A_OPER_GIP_ECMWFP_MPC__20121031T075922_V19830101T000000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_G2PARA" version="0024">S2A_OPER_GIP_G2PARA_MPC__20220120T000024_V20220125T022000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_G2PARE" version="0002">S2A_OPER_GIP_G2PARE_MPC__20150605T094736_V20150622T000000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_GEOPAR" version="0003">S2A_OPER_GIP_GEOPAR_MPC__20150605T094741_V20150622T000000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_INTDET" version="0010">S2A_OPER_GIP_INTDET_MPC__20220120T000010_V20220125T022000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_JP2KPA" version="0006">S2A_OPER_GIP_JP2KPA_MPC__20220120T000006_V20220125T022000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_MASPAR" version="0009">S2A_OPER_GIP_MASPAR_MPC__20220120T000009_V20220125T022000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_OLQCPA" version="0000">S2A_OPER_GIP_OLQCPA_MPC__20220119T000039_V20220125T022000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_PRDLOC" version="0012">S2A_OPER_GIP_PRDLOC_MPC__20180301T130000_V20180305T005000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_PROBAS" version="0400">S2A_OPER_GIP_PROBAS_MPC__20220607T000400_V20150622T000000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2ABCA" version="0223">S2A_OPER_GIP_R2ABCA_MPC__20220608T084900_V20220613T233000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2BINN" version="0003">S2A_OPER_GIP_R2BINN_MPC__20150605T094803_V20150622T000000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2CRCO" version="0003">S2A_OPER_GIP_R2CRCO_MPC__20151023T224715_V20150622T224715_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">S2A_OPER_GIP_R2DECT_MPC__20150605T094741_V20150622T000000_21000101T000000_B07</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">S2A_OPER_GIP_R2DECT_MPC__20150605T094742_V20150622T000000_21000101T000000_B11</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">S2A_OPER_GIP_R2DECT_MPC__20150605T094741_V20150622T000000_21000101T000000_B08</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">S2A_OPER_GIP_R2DECT_MPC__20150605T094741_V20150622T000000_21000101T000000_B02</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">S2A_OPER_GIP_R2DECT_MPC__20150605T094741_V20150622T000000_21000101T000000_B04</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">S2A_OPER_GIP_R2DECT_MPC__20150605T094741_V20150622T000000_21000101T000000_B05</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">S2A_OPER_GIP_R2DECT_MPC__20150605T094741_V20150622T000000_21000101T000000_B01</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">S2A_OPER_GIP_R2DECT_MPC__20150605T094742_V20150622T000000_21000101T000000_B12</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">S2A_OPER_GIP_R2DECT_MPC__20150605T094742_V20150622T000000_21000101T000000_B09</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">S2A_OPER_GIP_R2DECT_MPC__20150605T094742_V20150622T000000_21000101T000000_B10</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">S2A_OPER_GIP_R2DECT_MPC__20150605T094741_V20150622T000000_21000101T000000_B8A</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">S2A_OPER_GIP_R2DECT_MPC__20150605T094741_V20150622T000000_21000101T000000_B06</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">S2A_OPER_GIP_R2DECT_MPC__20150605T094741_V20150622T000000_21000101T000000_B03</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">S2A_OPER_GIP_R2DEFI_MPC__20150605T094741_V20150622T000000_21000101T000000_B11</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">S2A_OPER_GIP_R2DEFI_MPC__20150605T094741_V20150622T000000_21000101T000000_B04</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">S2A_OPER_GIP_R2DEFI_MPC__20150605T094741_V20150622T000000_21000101T000000_B8A</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">S2A_OPER_GIP_R2DEFI_MPC__20150605T094741_V20150622T000000_21000101T000000_B07</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">S2A_OPER_GIP_R2DEFI_MPC__20150605T094741_V20150622T000000_21000101T000000_B06</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">S2A_OPER_GIP_R2DEFI_MPC__20150605T094741_V20150622T000000_21000101T000000_B12</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">S2A_OPER_GIP_R2DEFI_MPC__20150605T094741_V20150622T000000_21000101T000000_B03</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">S2A_OPER_GIP_R2DEFI_MPC__20150605T094741_V20150622T000000_21000101T000000_B02</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">S2A_OPER_GIP_R2DEFI_MPC__20150605T094741_V20150622T000000_21000101T000000_B10</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">S2A_OPER_GIP_R2DEFI_MPC__20150605T094741_V20150622T000000_21000101T000000_B05</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">S2A_OPER_GIP_R2DEFI_MPC__20150605T094741_V20150622T000000_21000101T000000_B09</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">S2A_OPER_GIP_R2DEFI_MPC__20150605T094741_V20150622T000000_21000101T000000_B08</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">S2A_OPER_GIP_R2DEFI_MPC__20150605T094742_V20150622T000000_21000101T000000_B01</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">S2A_OPER_GIP_R2DENT_MPC__20150605T094742_V20150622T000000_21000101T000000_B8A</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">S2A_OPER_GIP_R2DENT_MPC__20150605T094742_V20150622T000000_21000101T000000_B03</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">S2A_OPER_GIP_R2DENT_MPC__20150605T094742_V20150622T000000_21000101T000000_B08</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">S2A_OPER_GIP_R2DENT_MPC__20150605T094742_V20150622T000000_21000101T000000_B05</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">S2A_OPER_GIP_R2DENT_MPC__20150605T094741_V20150622T000000_21000101T000000_B01</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">S2A_OPER_GIP_R2DENT_MPC__20150605T094742_V20150622T000000_21000101T000000_B06</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">S2A_OPER_GIP_R2DENT_MPC__20150605T094742_V20150622T000000_21000101T000000_B11</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">S2A_OPER_GIP_R2DENT_MPC__20150605T094742_V20150622T000000_21000101T000000_B12</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">S2A_OPER_GIP_R2DENT_MPC__20150605T094742_V20150622T000000_21000101T000000_B07</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">S2A_OPER_GIP_R2DENT_MPC__20150605T094742_V20150622T000000_21000101T000000_B09</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">S2A_OPER_GIP_R2DENT_MPC__20150605T094742_V20150622T000000_21000101T000000_B02</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">S2A_OPER_GIP_R2DENT_MPC__20150605T094742_V20150622T000000_21000101T000000_B04</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">S2A_OPER_GIP_R2DENT_MPC__20150605T094742_V20150622T000000_21000101T000000_B10</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEPI" version="0022">S2A_OPER_GIP_R2DEPI_MPC__20180713T000022_V20180716T010000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">S2A_OPER_GIP_R2EOB2_MPC__20190412T145327_V20190429T000000_21000101T000000_B08</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">S2A_OPER_GIP_R2EOB2_MPC__20190412T145327_V20190429T000000_21000101T000000_B11</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">S2A_OPER_GIP_R2EOB2_MPC__20190412T145327_V20190429T000000_21000101T000000_B03</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">S2A_OPER_GIP_R2EOB2_MPC__20190412T145327_V20190429T000000_21000101T000000_B12</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">S2A_OPER_GIP_R2EOB2_MPC__20190412T145327_V20190429T000000_21000101T000000_B02</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">S2A_OPER_GIP_R2EOB2_MPC__20190412T145327_V20190429T000000_21000101T000000_B09</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">S2A_OPER_GIP_R2EOB2_MPC__20190412T145327_V20190429T000000_21000101T000000_B8A</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">S2A_OPER_GIP_R2EOB2_MPC__20190412T145327_V20190429T000000_21000101T000000_B10</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">S2A_OPER_GIP_R2EOB2_MPC__20190412T145327_V20190429T000000_21000101T000000_B07</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">S2A_OPER_GIP_R2EOB2_MPC__20190412T145327_V20190429T000000_21000101T000000_B01</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">S2A_OPER_GIP_R2EOB2_MPC__20190412T145327_V20190429T000000_21000101T000000_B05</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">S2A_OPER_GIP_R2EOB2_MPC__20190412T145327_V20190429T000000_21000101T000000_B04</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">S2A_OPER_GIP_R2EOB2_MPC__20190412T145327_V20190429T000000_21000101T000000_B06</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0192">S2A_OPER_GIP_R2EQOG_MPC__20220608T084900_V20220613T233000_21000101T000000_B03</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0192">S2A_OPER_GIP_R2EQOG_MPC__20220608T084900_V20220613T233000_21000101T000000_B06</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0192">S2A_OPER_GIP_R2EQOG_MPC__20220608T084900_V20220613T233000_21000101T000000_B08</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0192">S2A_OPER_GIP_R2EQOG_MPC__20220608T084900_V20220613T233000_21000101T000000_B04</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0192">S2A_OPER_GIP_R2EQOG_MPC__20220608T084900_V20220613T233000_21000101T000000_B05</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0192">S2A_OPER_GIP_R2EQOG_MPC__20220608T084900_V20220613T233000_21000101T000000_B02</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0192">S2A_OPER_GIP_R2EQOG_MPC__20220608T084900_V20220613T233000_21000101T000000_B12</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0192">S2A_OPER_GIP_R2EQOG_MPC__20220608T084900_V20220613T233000_21000101T000000_B09</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0192">S2A_OPER_GIP_R2EQOG_MPC__20220608T084900_V20220613T233000_21000101T000000_B10</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0192">S2A_OPER_GIP_R2EQOG_MPC__20220608T084900_V20220613T233000_21000101T000000_B11</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0192">S2A_OPER_GIP_R2EQOG_MPC__20220608T084900_V20220613T233000_21000101T000000_B01</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0192">S2A_OPER_GIP_R2EQOG_MPC__20220608T084900_V20220613T233000_21000101T000000_B8A</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0192">S2A_OPER_GIP_R2EQOG_MPC__20220608T084900_V20220613T233000_21000101T000000_B07</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">S2A_OPER_GIP_R2L2NC_MPC__20150605T094742_V20150622T000000_21000101T000000_B8A</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">S2A_OPER_GIP_R2L2NC_MPC__20150605T094741_V20150622T000000_21000101T000000_B03</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">S2A_OPER_GIP_R2L2NC_MPC__20150605T094742_V20150622T000000_21000101T000000_B10</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">S2A_OPER_GIP_R2L2NC_MPC__20150605T094742_V20150622T000000_21000101T000000_B04</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">S2A_OPER_GIP_R2L2NC_MPC__20150605T094742_V20150622T000000_21000101T000000_B06</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">S2A_OPER_GIP_R2L2NC_MPC__20150605T094742_V20150622T000000_21000101T000000_B07</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">S2A_OPER_GIP_R2L2NC_MPC__20150605T094742_V20150622T000000_21000101T000000_B09</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">S2A_OPER_GIP_R2L2NC_MPC__20150605T094742_V20150622T000000_21000101T000000_B02</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">S2A_OPER_GIP_R2L2NC_MPC__20150605T094742_V20150622T000000_21000101T000000_B01</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">S2A_OPER_GIP_R2L2NC_MPC__20150605T094742_V20150622T000000_21000101T000000_B08</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">S2A_OPER_GIP_R2L2NC_MPC__20150605T094742_V20150622T000000_21000101T000000_B05</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">S2A_OPER_GIP_R2L2NC_MPC__20150605T094742_V20150622T000000_21000101T000000_B12</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">S2A_OPER_GIP_R2L2NC_MPC__20150605T094742_V20150622T000000_21000101T000000_B11</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2NOMO" version="0004">S2A_OPER_GIP_R2NOMO_MPC__20150605T094803_V20150622T000000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2PARA" version="0008">S2A_OPER_GIP_R2PARA_MPC__20220120T000008_V20220125T022000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2SWIR" version="0021">S2A_OPER_GIP_R2SWIR_MPC__20180406T000021_V20180604T100000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">S2A_OPER_GIP_R2WAFI_MPC__20150605T094742_V20150622T000000_21000101T000000_B07</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">S2A_OPER_GIP_R2WAFI_MPC__20150605T094742_V20150622T000000_21000101T000000_B03</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">S2A_OPER_GIP_R2WAFI_MPC__20150605T094742_V20150622T000000_21000101T000000_B12</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">S2A_OPER_GIP_R2WAFI_MPC__20150605T094742_V20150622T000000_21000101T000000_B8A</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">S2A_OPER_GIP_R2WAFI_MPC__20150605T094742_V20150622T000000_21000101T000000_B02</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">S2A_OPER_GIP_R2WAFI_MPC__20150605T094742_V20150622T000000_21000101T000000_B06</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">S2A_OPER_GIP_R2WAFI_MPC__20150605T094742_V20150622T000000_21000101T000000_B04</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">S2A_OPER_GIP_R2WAFI_MPC__20150605T094742_V20150622T000000_21000101T000000_B10</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">S2A_OPER_GIP_R2WAFI_MPC__20150605T094742_V20150622T000000_21000101T000000_B08</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">S2A_OPER_GIP_R2WAFI_MPC__20150605T094742_V20150622T000000_21000101T000000_B11</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">S2A_OPER_GIP_R2WAFI_MPC__20150605T094742_V20150622T000000_21000101T000000_B01</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">S2A_OPER_GIP_R2WAFI_MPC__20150605T094742_V20150622T000000_21000101T000000_B09</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">S2A_OPER_GIP_R2WAFI_MPC__20150605T094742_V20150622T000000_21000101T000000_B05</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_RESPAR" version="0001">S2A_OPER_GIP_RESPAR_MPC__20150605T094736_V20150622T000000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_SPAMOD" version="0025">S2A_OPER_GIP_SPAMOD_MPC__20220120T000025_V20220125T022000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_TILPAR" version="0007">S2A_OPER_GIP_TILPAR_MPC__20151209T095117_V20150622T000000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">S2A_OPER_GIP_VIEDIR_MPC__20151117T131050_V20150703T000000_21000101T000000_B11</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">S2A_OPER_GIP_VIEDIR_MPC__20151117T131050_V20150703T000000_21000101T000000_B09</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">S2A_OPER_GIP_VIEDIR_MPC__20151117T131048_V20150703T000000_21000101T000000_B01</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">S2A_OPER_GIP_VIEDIR_MPC__20151117T131050_V20150703T000000_21000101T000000_B07</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">S2A_OPER_GIP_VIEDIR_MPC__20151117T131049_V20150703T000000_21000101T000000_B02</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">S2A_OPER_GIP_VIEDIR_MPC__20151117T131050_V20150703T000000_21000101T000000_B05</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">S2A_OPER_GIP_VIEDIR_MPC__20151117T131049_V20150703T000000_21000101T000000_B03</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">S2A_OPER_GIP_VIEDIR_MPC__20151117T131050_V20150703T000000_21000101T000000_B8A</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">S2A_OPER_GIP_VIEDIR_MPC__20151117T131049_V20150703T000000_21000101T000000_B04</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">S2A_OPER_GIP_VIEDIR_MPC__20151117T131051_V20150703T000000_21000101T000000_B12</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">S2A_OPER_GIP_VIEDIR_MPC__20151117T131050_V20150703T000000_21000101T000000_B08</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">S2A_OPER_GIP_VIEDIR_MPC__20151117T131050_V20150703T000000_21000101T000000_B10</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">S2A_OPER_GIP_VIEDIR_MPC__20151117T131050_V20150703T000000_21000101T000000_B06</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_L2ACSC" version="21001">S2__OPER_GIP_L2ACSC_MPC__20220121T000003_V20220125T022000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_L2ACAC" version="21001">S2__OPER_GIP_L2ACAC_MPC__20220121T000004_V20220125T022000_21000101T000000_B00</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_PROBA2" version="0400">S2__OPER_GIP_PROBA2_MPC__20220314T000400_V20220316T030000_21000101T000000_B00</GIPP_FILENAME>
+
+</GIPP_List>
+        <PRODUCTION_DEM_TYPE>CopernicusDEM90</PRODUCTION_DEM_TYPE>
+        <IERS_BULLETIN_FILENAME>S2__OPER_AUX_UT1UTC_PDMC_20220610T000000_V20220610T000000_20230609T000000</IERS_BULLETIN_FILENAME>
+        <GRI_List>
+            <GRI_FILENAME>S2A_OPER_GRI_MSIL1B_MPC__20160523T140350_S20160226T082850</GRI_FILENAME>
+            <GRI_FILENAME>S2A_OPER_GRI_MSIL1B_MPC__20160914T124948_S20160307T082910</GRI_FILENAME>
+            <GRI_FILENAME>S2A_OPER_GRI_MSIL1B_MPC__20161018T120000_S20150820T082331</GRI_FILENAME>
+            <GRI_FILENAME>S2A_OPER_GRI_MSIL1B_MPC__20161018T120000_S20150830T082008</GRI_FILENAME>
+            <GRI_FILENAME>S2A_OPER_GRI_MSIL1B_MPC__20161018T120000_S20150919T082432</GRI_FILENAME>
+            <GRI_FILENAME>S2A_OPER_GRI_MSIL1B_MPC__20180412T123142_S20170730T082058</GRI_FILENAME>
+        </GRI_List>
+        <ECMWF_DATA_REF>S2__OPER_AUX_ECMWFD_ADG__20220613T120000_V20220613T210000_20220615T150000</ECMWF_DATA_REF>
+        <LUT_List>
+            <LUT_FILENAME>None</LUT_FILENAME>
+        </LUT_List>
+        <SNOW_CLIMATOLOGY_MAP>GlobalSnowMap.tiff</SNOW_CLIMATOLOGY_MAP>
+        <ESACCI_WaterBodies_Map>ESACCI-LC-L4-WB-Map-150m-P13Y-2000-v4.0.tif</ESACCI_WaterBodies_Map>
+        <ESACCI_LandCover_Map>ESACCI-LC-L4-LCCS-Map-300m-P1Y-2015-v2.0.7.tif</ESACCI_LandCover_Map>
+        <ESACCI_SnowCondition_Map_Dir>ESACCI-LC-L4-Snow-Cond-500m-MONTHLY-2000-2012-v2.4</ESACCI_SnowCondition_Map_Dir>
+    </n1:Auxiliary_Data_Info>
+    <n1:Quality_Indicators_Info>
+        <Cloud_Coverage_Assessment>6.3E-5</Cloud_Coverage_Assessment>
+        <Technical_Quality_Assessment>
+            <DEGRADED_ANC_DATA_PERCENTAGE>0.0</DEGRADED_ANC_DATA_PERCENTAGE>
+            <DEGRADED_MSI_DATA_PERCENTAGE>0</DEGRADED_MSI_DATA_PERCENTAGE>
+        </Technical_Quality_Assessment>
+        <Quality_Control_Checks>
+            <Quality_Inspections>
+                <quality_check checkType="FORMAT_CORRECTNESS">PASSED</quality_check>
+                <quality_check checkType="GENERAL_QUALITY">PASSED</quality_check>
+                <quality_check checkType="GEOMETRIC_QUALITY">PASSED</quality_check>
+                <quality_check checkType="L2A_QUALITY">PASSED</quality_check>
+                <quality_check checkType="RADIOMETRIC_QUALITY">PASSED</quality_check>
+                <quality_check checkType="SENSOR_QUALITY">PASSED</quality_check>
+            </Quality_Inspections>
+            <Failed_Inspections/>
+        </Quality_Control_Checks>
+        <Image_Content_QI>
+            <CLOUDY_PIXEL_OVER_LAND_PERCENTAGE>4.4E-5</CLOUDY_PIXEL_OVER_LAND_PERCENTAGE>
+            <NODATA_PIXEL_PERCENTAGE>0.028255</NODATA_PIXEL_PERCENTAGE>
+            <SATURATED_DEFECTIVE_PIXEL_PERCENTAGE>0.0</SATURATED_DEFECTIVE_PIXEL_PERCENTAGE>
+            <DARK_FEATURES_PERCENTAGE>9.6E-5</DARK_FEATURES_PERCENTAGE>
+            <CLOUD_SHADOW_PERCENTAGE>3.98E-4</CLOUD_SHADOW_PERCENTAGE>
+            <VEGETATION_PERCENTAGE>7.367396</VEGETATION_PERCENTAGE>
+            <NOT_VEGETATED_PERCENTAGE>91.478205</NOT_VEGETATED_PERCENTAGE>
+            <WATER_PERCENTAGE>0.943807</WATER_PERCENTAGE>
+            <UNCLASSIFIED_PERCENTAGE>0.210032</UNCLASSIFIED_PERCENTAGE>
+            <MEDIUM_PROBA_CLOUDS_PERCENTAGE>4.3E-5</MEDIUM_PROBA_CLOUDS_PERCENTAGE>
+            <HIGH_PROBA_CLOUDS_PERCENTAGE>2.0E-5</HIGH_PROBA_CLOUDS_PERCENTAGE>
+            <THIN_CIRRUS_PERCENTAGE>0.0</THIN_CIRRUS_PERCENTAGE>
+            <SNOW_ICE_PERCENTAGE>0.0</SNOW_ICE_PERCENTAGE>
+            <RADIATIVE_TRANSFER_ACCURACY>0.0</RADIATIVE_TRANSFER_ACCURACY>
+            <WATER_VAPOUR_RETRIEVAL_ACCURACY>0.0</WATER_VAPOUR_RETRIEVAL_ACCURACY>
+            <AOT_RETRIEVAL_ACCURACY>0.0</AOT_RETRIEVAL_ACCURACY>
+            <AOT_RETRIEVAL_METHOD>CAMS</AOT_RETRIEVAL_METHOD>
+            <GRANULE_MEAN_AOT>0.303322</GRANULE_MEAN_AOT>
+            <GRANULE_MEAN_WV>1.541847</GRANULE_MEAN_WV>
+            <OZONE_SOURCE>AUX_ECMWFT</OZONE_SOURCE>
+            <OZONE_VALUE>281.637753</OZONE_VALUE>
+        </Image_Content_QI>
+    </n1:Quality_Indicators_Info>
+</n1:Level-2A_User_Product>

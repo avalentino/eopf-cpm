@@ -2040,7 +2040,8 @@
             "item_format": "xmlmetadata",
             "accessor_config": {
                 "mapping": "top_attributes",
-                "namespaces": "namespaces"
+                "namespaces": "namespaces",
+                "path_template": "MTD_MSIL1C_template_path"
             }
         },
         {
@@ -2050,7 +2051,8 @@
             "item_format": "xmlmetadata",
             "accessor_config": {
                 "mapping": "top_attributes_metadata",
-                "namespaces": "top_attrs_namespaces"
+                "namespaces": "top_attrs_namespaces",
+                "path_template": "MTD_TL_template_path"
             }
         },
         {
@@ -2060,7 +2062,8 @@
             "item_format": "xmlmetadata",
             "accessor_config": {
                 "mapping": "top_attributes_datastrip",
-                "namespaces": "datastrip_namespaces"
+                "namespaces": "datastrip_namespaces",
+                "path_template": "MTD_DS_template_path"
             }
         },
         {
@@ -2070,7 +2073,8 @@
             "item_format": "xmlmetadata",
             "accessor_config": {
                   "mapping": "stac_discovery_manifest",
-                  "namespaces": "namespaces"
+                  "namespaces": "namespaces",
+                  "path_template": "manifest_template_path"
             }
           },
           {
@@ -2080,7 +2084,8 @@
               "item_format": "xmlmetadata",
               "accessor_config": {
                   "mapping": "stac_discovery_metadata",
-                  "namespaces": "namespaces"
+                  "namespaces": "namespaces",
+                  "path_template": "MTD_MSIL1C_template_path"
               }
           }
     ],
@@ -2581,5 +2586,21 @@
         "olci": "http://www.esa.int/safe/sentinel/sentinel-3/olci/1.0",
         "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1C_Datastrip_Metadata.xsd",
         "xsi": "http://www.w3.org/2001/XMLSchema-instance"
-    }
+    },
+  "manifest_template_path": {
+    "template_folder": "$EOPF_ROOT/product/store/templates",
+    "template_name": "S2_MSIL1C_manifest.xml"
+  },
+  "MTD_DS_template_path": {
+    "template_folder": "$EOPF_ROOT/product/store/templates",
+    "template_name": "S2_MSIL1C_MTD_DS.xml"
+  },
+  "MTD_MSIL1C_template_path": {
+    "template_folder": "$EOPF_ROOT/product/store/templates",
+    "template_name": "S2_MSIL1C_MTD_MSIL1C.xml"
+  },
+  "MTD_TL_template_path": {
+    "template_folder": "$EOPF_ROOT/product/store/templates",
+    "template_name": "S2_MSIL1C_MTD_TL.xml"
+  }
 }

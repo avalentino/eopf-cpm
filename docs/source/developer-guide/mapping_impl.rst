@@ -117,6 +117,9 @@ The rest of the json file can contain anything. It can notably be used by the `a
 
 In the example xml_mapping is used like that.
 
+Note: environments variables can be used. $EOPF_ROOT will refer to the path of the eopf module.
+For example "$EOPF_ROOT/product/store/templates" would be replaced by the absolute path to the templates folder.
+
 Adding mapping in a plugin
 --------------------------
 

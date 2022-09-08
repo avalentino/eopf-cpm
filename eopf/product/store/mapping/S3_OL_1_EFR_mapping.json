@@ -1249,7 +1249,8 @@
       "item_format": "xmlmetadata",
       "accessor_config": {
         "mapping": "processing_history",
-        "namespaces": "namespaces"
+        "namespaces": "namespaces",
+        "path_template": "manifest_template_path"
       }
     }
   ],

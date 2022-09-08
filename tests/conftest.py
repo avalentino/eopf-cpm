@@ -165,6 +165,12 @@ def S3_SY_2_SYN_MAPPING(MAPPING_FOLDER: str):
 
 
 @pytest.fixture
+def S3_SR_1_SRA_MAPPING(MAPPING_FOLDER: str):
+    """Path to a S3 SR 1 SRA mapping"""
+    return os.path.join(MAPPING_FOLDER, "S3_SR_1_SRA_BS_mapping.json")
+
+
+@pytest.fixture
 def S3_SR_2_LAN_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SR 2 LAN mapping"""
     return os.path.join(MAPPING_FOLDER, "S3_SR_2_LAN_mapping.json")
@@ -374,15 +380,27 @@ def S3_SY_2_SYN_ZIP(request):
     return request.param
 
 
+@glob_fixture("S3*_SR_1_SRA*.SEN3")
+def S3_SR_1_SRA(request):
+    """Path to a S3 SR 1 SRA product"""
+    return request.param
+
+
+@glob_fixture("S3*_SR_1_SRA*[!.zarr][!.SAFE].zip", protocols=["zip"])
+def S3_SR_1_SRA_ZIP(request):
+    """Path to a S3 SR 1 SRA product"""
+    return request.param
+
+
 @glob_fixture("S3*_SR_2_LAN*.SEN3")
 def S3_SR_2_LAN(request):
-    """Path to a S3 SY 2 SYN product"""
+    """Path to a S3 SR 2 LAN product"""
     return request.param
 
 
 @glob_fixture("S3*_SR_2_LAN*[!.zarr][!.SAFE].zip", protocols=["zip"])
 def S3_SR_2_LAN_ZIP(request):
-    """Path to a S3 SY 2 SYN product"""
+    """Path to a S3 SR 2 LAN product"""
     return request.param
 
 

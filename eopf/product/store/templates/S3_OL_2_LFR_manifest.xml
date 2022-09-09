@@ -77,7 +77,7 @@
             <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="General Product Information">
                <xmlData>
                   <sentinel3:generalProductInformation>
-                     <sentinel3:productName>{{ PRODUCT['properties']['eopf:product']['name'] }}</sentinel3:productName>
+                     <sentinel3:productName>{{ conditions['id'] }}</sentinel3:productName>
                      <sentinel3:productType>{{ PRODUCT['properties']['eopf:product']['type'] }}</sentinel3:productType>
                      <sentinel3:timeliness>{{ PRODUCT['properties']['eopf:product']['timeliness'] }}</sentinel3:timeliness>
                      <sentinel3:baselineCollection>{{ PRODUCT['properties']['eopf:product']['collection'] }}</sentinel3:baselineCollection>

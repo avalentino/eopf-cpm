@@ -51,7 +51,7 @@
             <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Platform Description">
                <xmlData>
                   <sentinel-safe:platform>
-                     <sentinel-safe:nssdcIdentifier>{{ PRODUCT['platform']['nssdc_identifier'] }}</sentinel-safe:nssdcIdentifier>
+                     <sentinel-safe:nssdcIdentifier>{{ conditions['platform']['nssdc_identifier'] }}</sentinel-safe:nssdcIdentifier>
                      <sentinel-safe:familyName>{{ PRODUCT['properties']['platform'][:-1] }}</sentinel-safe:familyName>
                      <sentinel-safe:number>{{ PRODUCT['properties']['platform'][-1] }}</sentinel-safe:number>
                      <sentinel-safe:instrument>
@@ -94,9 +94,9 @@
                      </sentinel3:dumpInformation>
                      <sentinel3:dispositionMode>Operational</sentinel3:dispositionMode>
                      <sentinel3:productUnit>
-                        <sentinel3:type>{{ PRODUCT['product_unit']['type'] }}</sentinel3:type>
-                        <sentinel3:duration>{{ PRODUCT['product_unit']['duration'] }}</sentinel3:duration>
-                        <sentinel3:alongtrackCoordinate>{{ PRODUCT['product_unit']['alongtrack_coordinate'] }}</sentinel3:alongtrackCoordinate>
+                        <sentinel3:type>{{ conditions['product_unit']['type'] }}</sentinel3:type>
+                        <sentinel3:duration>{{ conditions['product_unit']['duration'] }}</sentinel3:duration>
+                        <sentinel3:alongtrackCoordinate>{{ conditions['product_unit']['alongtrack_coordinate'] }}</sentinel3:alongtrackCoordinate>
                      </sentinel3:productUnit>
                   </sentinel3:generalProductInformation>
                </xmlData>
@@ -114,9 +114,9 @@
                         <sentinel3:landPixels percentage="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['land']['percent'] }}"/>
                         <sentinel3:cloudyPixels percentage="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['cloud']['percent'] }}"/>
                      </olci:classificationSummary>
-                     <olci:atmosphericCorrectionType>{{ PRODUCT['data_information']['atm_correction_type'] }}</olci:atmosphericCorrectionType>
-                     <olci:measurementAccuracy>{{ PRODUCT['data_information']['measurement_accuracy'] }}</olci:measurementAccuracy>
-                     <olci:accuracyReference>{{ PRODUCT['data_information']['accuracy_reference'] }}</olci:accuracyReference>
+                     <olci:atmosphericCorrectionType>{{ conditions['data_information']['atm_correction_type'] }}</olci:atmosphericCorrectionType>
+                     <olci:measurementAccuracy>{{ conditions['data_information']['measurement_accuracy'] }}</olci:measurementAccuracy>
+                     <olci:accuracyReference>{{ conditions['data_information']['accuracy_reference'] }}</olci:accuracyReference>
                      <olci:imageSize>
                         <sentinel3:rows>{{ PRODUCT['properties']['eopf:product']['image_size']['rows'] }}</sentinel3:rows>
                         <sentinel3:columns>{{ PRODUCT['properties']['eopf:product']['image_size']['columns'] }}</sentinel3:columns>
@@ -128,15 +128,15 @@
                         <olci:saturatedPixels value="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['saturated']['count'] }}" percentage="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['saturated']['percent'] }}"/>
                         <olci:dubiousSamples value="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['dubious']['count'] }}" percentage="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['dubious']['percent'] }}"/>
                      </olci:pixelQualitySummary>
-                     <olci:ecmwfType timeRelevance="{{ PRODUCT['meteo']['time_relevance'] }}">{{ PRODUCT['meteo']['type'] }}</olci:ecmwfType>
-                     <olci:earthSunDistance>{{ PRODUCT['data_information']['earth_sun_distance'] }}</olci:earthSunDistance>
-                     <olci:oclStatus>{{ PRODUCT['data_information']['ocl_status'] }}</olci:oclStatus>
+                     <olci:ecmwfType timeRelevance="{{ conditions['meteo']['time_relevance'] }}">{{ conditions['meteo']['type'] }}</olci:ecmwfType>
+                     <olci:earthSunDistance>{{ conditions['data_information']['earth_sun_distance'] }}</olci:earthSunDistance>
+                     <olci:oclStatus>{{ conditions['data_information']['ocl_status'] }}</olci:oclStatus>
                      <olci:samplingParameters>
-                        <olci:alTimeSampling>{{ PRODUCT['data_information']['sampling']['along_track_time'] }}</olci:alTimeSampling>
-                        <olci:alSpatialSampling>{{ PRODUCT['data_information']['sampling']['along_track_spatial'] }}</olci:alSpatialSampling>
-                        <olci:acSpatialSampling>{{ PRODUCT['data_information']['sampling']['across_track_spatial'] }}</olci:acSpatialSampling>
-                        <olci:rowsPerTiePoint>{{ PRODUCT['data_information']['sampling']['rows_per_tiepoint'] }}</olci:rowsPerTiePoint>
-                        <olci:columnsPerTiePoint>{{ PRODUCT['data_information']['sampling']['cols_per_tiepoint'] }}</olci:columnsPerTiePoint>
+                        <olci:alTimeSampling>{{ conditions['data_information']['sampling']['along_track_time'] }}</olci:alTimeSampling>
+                        <olci:alSpatialSampling>{{ conditions['data_information']['sampling']['along_track_spatial'] }}</olci:alSpatialSampling>
+                        <olci:acSpatialSampling>{{ conditions['data_information']['sampling']['across_track_spatial'] }}</olci:acSpatialSampling>
+                        <olci:rowsPerTiePoint>{{ conditions['data_information']['sampling']['rows_per_tiepoint'] }}</olci:rowsPerTiePoint>
+                        <olci:columnsPerTiePoint>{{ conditions['data_information']['sampling']['cols_per_tiepoint'] }}</olci:columnsPerTiePoint>
                      </olci:samplingParameters>
                   </olci:olciProductInformation>
                </xmlData>
@@ -146,41 +146,41 @@
             <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Orbit Reference">
                <xmlData>
                   <sentinel-safe:orbitReference>
-                     <sentinel-safe:orbitNumber type="{{ PRODUCT['orbit_reference']['type'] }}" groundTrackDirection="{{ PRODUCT['properties']['eopf:product']['ground_track_direction'] }}">{{ PRODUCT['properties']['eopf:product']['absolute_orbit_number'] }}</sentinel-safe:orbitNumber>
+                     <sentinel-safe:orbitNumber type="{{ conditions['orbit_reference']['type'] }}" groundTrackDirection="{{ PRODUCT['properties']['eopf:product']['ground_track_direction'] }}">{{ PRODUCT['properties']['eopf:product']['absolute_orbit_number'] }}</sentinel-safe:orbitNumber>
                      <sentinel-safe:relativeOrbitNumber type="start" groundTrackDirection="descending">{{ PRODUCT['properties']['eopf:product']['relative_orbit_number'] }}</sentinel-safe:relativeOrbitNumber>
-                     <sentinel-safe:passNumber type="start" groundTrackDirection="descending">{{ PRODUCT['orbit_reference']['absolute_pass_number'] }}</sentinel-safe:passNumber>
-                     <sentinel-safe:relativePassNumber type="start" groundTrackDirection="descending">{{ PRODUCT['orbit_reference']['relative_pass_number'] }}</sentinel-safe:relativePassNumber>
-                     <sentinel-safe:cycleNumber>{{ PRODUCT['orbit_reference']['cycle_number'] }}</sentinel-safe:cycleNumber>
-                     <sentinel-safe:phaseIdentifier>{{ PRODUCT['orbit_reference']['phase_identifier'] }}</sentinel-safe:phaseIdentifier>
+                     <sentinel-safe:passNumber type="start" groundTrackDirection="descending">{{ conditions['orbit_reference']['absolute_pass_number'] }}</sentinel-safe:passNumber>
+                     <sentinel-safe:relativePassNumber type="start" groundTrackDirection="descending">{{ conditions['orbit_reference']['relative_pass_number'] }}</sentinel-safe:relativePassNumber>
+                     <sentinel-safe:cycleNumber>{{ conditions['orbit_reference']['cycle_number'] }}</sentinel-safe:cycleNumber>
+                     <sentinel-safe:phaseIdentifier>{{ conditions['orbit_reference']['phase_identifier'] }}</sentinel-safe:phaseIdentifier>
                      <sentinel-safe:elementSet>
                         <sentinel-safe:ephemeris>
-                           <sentinel-safe:epoch type="TAI">{{ PRODUCT['orbit_reference']['ephemeris']['start']['TAI'] }}</sentinel-safe:epoch>
-                           <sentinel-safe:epoch type="UTC">{{ PRODUCT['orbit_reference']['ephemeris']['start']['UTC'] }}</sentinel-safe:epoch>
-                           <sentinel-safe:epoch type="UT1">{{ PRODUCT['orbit_reference']['ephemeris']['start']['UT1'] }}</sentinel-safe:epoch>
+                           <sentinel-safe:epoch type="TAI">{{ conditions['orbit_reference']['ephemeris']['start']['TAI'] }}</sentinel-safe:epoch>
+                           <sentinel-safe:epoch type="UTC">{{ conditions['orbit_reference']['ephemeris']['start']['UTC'] }}</sentinel-safe:epoch>
+                           <sentinel-safe:epoch type="UT1">{{ conditions['orbit_reference']['ephemeris']['start']['UT1'] }}</sentinel-safe:epoch>
                            <sentinel-safe:position>
-                              <sentinel-safe:x>{{ PRODUCT['orbit_reference']['ephemeris']['start']['position']['x'] }}</sentinel-safe:x>
-                              <sentinel-safe:y>{{ PRODUCT['orbit_reference']['ephemeris']['start']['position']['y'] }}</sentinel-safe:y>
-                              <sentinel-safe:z>{{ PRODUCT['orbit_reference']['ephemeris']['start']['position']['z'] }}</sentinel-safe:z>
+                              <sentinel-safe:x>{{ conditions['orbit_reference']['ephemeris']['start']['position']['x'] }}</sentinel-safe:x>
+                              <sentinel-safe:y>{{ conditions['orbit_reference']['ephemeris']['start']['position']['y'] }}</sentinel-safe:y>
+                              <sentinel-safe:z>{{ conditions['orbit_reference']['ephemeris']['start']['position']['z'] }}</sentinel-safe:z>
                            </sentinel-safe:position>
                            <sentinel-safe:velocity>
-                              <sentinel-safe:x>{{ PRODUCT['orbit_reference']['ephemeris']['start']['velocity']['x'] }}</sentinel-safe:x>
-                              <sentinel-safe:y>{{ PRODUCT['orbit_reference']['ephemeris']['start']['velocity']['y'] }}</sentinel-safe:y>
-                              <sentinel-safe:z>{{ PRODUCT['orbit_reference']['ephemeris']['start']['velocity']['z'] }}</sentinel-safe:z>
+                              <sentinel-safe:x>{{ conditions['orbit_reference']['ephemeris']['start']['velocity']['x'] }}</sentinel-safe:x>
+                              <sentinel-safe:y>{{ conditions['orbit_reference']['ephemeris']['start']['velocity']['y'] }}</sentinel-safe:y>
+                              <sentinel-safe:z>{{ conditions['orbit_reference']['ephemeris']['start']['velocity']['z'] }}</sentinel-safe:z>
                            </sentinel-safe:velocity>
                         </sentinel-safe:ephemeris>
                         <sentinel-safe:ephemeris>
-                           <sentinel-safe:epoch type="TAI">{{ PRODUCT['orbit_reference']['ephemeris']['stop']['TAI'] }}</sentinel-safe:epoch>
-                           <sentinel-safe:epoch type="UTC">{{ PRODUCT['orbit_reference']['ephemeris']['stop']['UTC'] }}</sentinel-safe:epoch>
-                           <sentinel-safe:epoch type="UT1">{{ PRODUCT['orbit_reference']['ephemeris']['stop']['UT1'] }}</sentinel-safe:epoch>
+                           <sentinel-safe:epoch type="TAI">{{ conditions['orbit_reference']['ephemeris']['stop']['TAI'] }}</sentinel-safe:epoch>
+                           <sentinel-safe:epoch type="UTC">{{ conditions['orbit_reference']['ephemeris']['stop']['UTC'] }}</sentinel-safe:epoch>
+                           <sentinel-safe:epoch type="UT1">{{ conditions['orbit_reference']['ephemeris']['stop']['UT1'] }}</sentinel-safe:epoch>
                            <sentinel-safe:position>
-                              <sentinel-safe:x>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['position']['x'] }}</sentinel-safe:x>
-                              <sentinel-safe:y>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['position']['y'] }}</sentinel-safe:y>
-                              <sentinel-safe:z>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['position']['z'] }}</sentinel-safe:z>
+                              <sentinel-safe:x>{{ conditions['orbit_reference']['ephemeris']['stop']['position']['x'] }}</sentinel-safe:x>
+                              <sentinel-safe:y>{{ conditions['orbit_reference']['ephemeris']['stop']['position']['y'] }}</sentinel-safe:y>
+                              <sentinel-safe:z>{{ conditions['orbit_reference']['ephemeris']['stop']['position']['z'] }}</sentinel-safe:z>
                            </sentinel-safe:position>
                            <sentinel-safe:velocity>
-                              <sentinel-safe:x>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['velocity']['x'] }}</sentinel-safe:x>
-                              <sentinel-safe:y>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['velocity']['y'] }}</sentinel-safe:y>
-                              <sentinel-safe:z>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['velocity']['z'] }}</sentinel-safe:z>
+                              <sentinel-safe:x>{{ conditions['orbit_reference']['ephemeris']['stop']['velocity']['x'] }}</sentinel-safe:x>
+                              <sentinel-safe:y>{{ conditions['orbit_reference']['ephemeris']['stop']['velocity']['y'] }}</sentinel-safe:y>
+                              <sentinel-safe:z>{{ conditions['orbit_reference']['ephemeris']['stop']['velocity']['z'] }}</sentinel-safe:z>
                            </sentinel-safe:velocity>
                         </sentinel-safe:ephemeris>
                      </sentinel-safe:elementSet>

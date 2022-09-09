@@ -143,13 +143,14 @@ def convert_tree_to_template(
     for mapping in parsed_mapping["data_mapping"]:
         if mapping["item_format"] != "xmlmetadata":
             continue
-        pattern = re.compile(mapping["source_path"].lstrip("/"))
+        source_path_split = mapping["source_path"].split(":")
+        pattern = re.compile(source_path_split[0].lstrip("/"))
         if not pattern.match(source_path):
             continue
         namespaces = parsed_mapping[mapping["accessor_config"]["namespaces"]]
         attributes_mapping = parsed_mapping[mapping["accessor_config"]["mapping"]]
         local_name = ""
-        source_path_split = mapping["source_path"].split(":")
+
         if len(source_path_split) >= 2:
             local_name = source_path_split[-1]
         if local_name in ["", "/"]:

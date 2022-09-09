@@ -82,7 +82,6 @@ from tests.utils import assert_eoobject_equal
         (lazy_fixture("S3_SR_1_SRA_ZIP"), "/coordinates/attitude/plrm/alt"),
         (lazy_fixture("S3_SR_1_SRA_ZIP"), "/measurements/plmr/agc_c"),
         (lazy_fixture("S3_SR_1_SRA_ZIP"), "/quality/sar_ku/beam_form"),
-        # see issues #84, #85
         # "item_format": "netcdf"
         # (lazy_fixture("S3_SR_2_LAN_ZIP"), "/coordinates/attitude/c/alt_20"),
         # (lazy_fixture("S3_SR_2_LAN_ZIP"), "/measurements/geophysical/inv_bar_cor_01"),
@@ -106,7 +105,6 @@ def test_read_product(dask_client_all, input_path, key_path):
 @pytest.mark.parametrize(
     "input_path",
     [
-        # see issues #84, #85
         # lazy_fixture("S3_SR_2_LAN_ZIP"),
         lazy_fixture("S3_SR_1_SRA_ZIP"),
         lazy_fixture("S3_OL_1_EFR_ZIP"),
@@ -114,7 +112,6 @@ def test_read_product(dask_client_all, input_path, key_path):
         lazy_fixture("S3_SL_1_RBT_ZIP"),
         lazy_fixture("S3_SL_2_LST_ZIP"),
         lazy_fixture("S3_SY_2_SYN_ZIP"),
-        # see issues #82
         lazy_fixture("S2_MSIL2A_ZIP"),
         lazy_fixture("S2_MSIL1C_ZIP"),
         lazy_fixture("S2_MSIL1C"),
@@ -202,7 +199,6 @@ def test_convert_test_mapping(
         # (lazy_fixture("S1_IW_GRD_ZIP"), lazy_fixture("S1_IW_GRD_MAPPING"), ".nc", EONetCDFStore, 0,),
 
         # ---> S1/Level 2 - tests
-        # not working 04.07 -> SEE ISSUE #71
         (
             lazy_fixture("S1_IW_OCN_ZIP"), lazy_fixture("S1_IW_OCN_MAPPING"), ".zarr", EOZarrStore, 0,
             {"delayed_writing": False},
@@ -230,7 +226,6 @@ def test_convert_test_mapping(
         # (lazy_fixture("S2_L0"), lazy_fixture("S2_L0_MAPPING"), ".zarr", EOZarrStore, 0, {"delayed_writing": False}),
 
         # ---> S2/Level 1 - tests
-        # not working 04.07 -> SEE ISSUE #76
         # S2_MSIL1C - UNZIP Format -  product type conversions
         (
             lazy_fixture("S2_MSIL1C"), lazy_fixture("S2_MSIL1C_MAPPING"), ".zarr", EOZarrStore, 156,
@@ -239,7 +234,6 @@ def test_convert_test_mapping(
         (lazy_fixture("S2_MSIL1C"), lazy_fixture("S2_MSIL1C_MAPPING"), ".cog", EOCogStore, 156, {}),
         (lazy_fixture("S2_MSIL1C"), lazy_fixture("S2_MSIL1C_MAPPING"), ".nc", EONetCDFStore, 156, {}),
         # # S2_MSIL1C - ZIP Format - product type conversions
-        # Not working -> see issue #76
         (
             lazy_fixture("S2_MSIL1C_ZIP"), lazy_fixture("S2_MSIL1C_MAPPING"), ".zarr", EOZarrStore, 156,
             {"delayed_writing": True},
@@ -248,7 +242,6 @@ def test_convert_test_mapping(
         (lazy_fixture("S2_MSIL1C_ZIP"), lazy_fixture("S2_MSIL1C_MAPPING"), ".nc", EONetCDFStore, 156, {}),
         # ---> S2/Level 2 - tests -> MAPPING not available
         # S2_MSIL2A - ZIP Format - product type conversions
-        # Not working -> see issue #82
         (
             lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), ".zarr", EOZarrStore, 52,
             {"delayed_writing": True},
@@ -288,7 +281,6 @@ def test_convert_test_mapping(
         ),
         (lazy_fixture("S3_SL_2_LST_ZIP"), lazy_fixture("S3_SL_2_LST_MAPPING"), ".cog", EOCogStore, 0, {}),
         (lazy_fixture("S3_SL_2_LST_ZIP"), lazy_fixture("S3_SL_2_LST_MAPPING"), ".nc", EONetCDFStore, 0, {}),
-        # NOT WORKING -> SEE ISSUE 70
         # S3_SY_2_SYN product type conversions
         (
             lazy_fixture("S3_SY_2_SYN_ZIP"), lazy_fixture("S3_SY_2_SYN_MAPPING"), ".zarr", EOZarrStore, 0,
@@ -296,7 +288,6 @@ def test_convert_test_mapping(
         ),
         (lazy_fixture("S3_SY_2_SYN_ZIP"), lazy_fixture("S3_SY_2_SYN_MAPPING"), ".cog", EOCogStore, 0, {}),
         (lazy_fixture("S3_SY_2_SYN_ZIP"), lazy_fixture("S3_SY_2_SYN_MAPPING"), ".nc", EONetCDFStore, 0, {}),
-        # S3_SR_1_SRA product type conversions -> MAPPING NOT AVAILABLE
         (
             lazy_fixture("S3_SR_1_SRA_ZIP"), lazy_fixture("S3_SR_1_SRA_MAPPING"), ".SEN3", EOZarrStore, 0,
             {"delayed_writing": False},
@@ -304,7 +295,6 @@ def test_convert_test_mapping(
         (lazy_fixture("S3_SR_1_SRA_ZIP"), lazy_fixture("S3_SR_1_SRA_MAPPING"), ".cog", EOCogStore, 0, {}),
         (lazy_fixture("S3_SR_1_SRA_ZIP"), lazy_fixture("S3_SR_1_SRA_MAPPING"), ".nc", EONetCDFStore, 0, {}),
         # S3_SR_2_LAN product type conversions
-        # Not working -> #84, #85
         # (lazy_fixture("S3_SR_2_LAN_ZIP"), lazy_fixture("S3_SR_2_LAN_MAPPING"), ".zarr", EOZarrStore, 1,
         #             {"delayed_writing": False},),
         # (lazy_fixture("S3_SR_2_LAN_ZIP"), lazy_fixture("S3_SR_2_LAN_MAPPING"), ".cog", EOCogStore, 1,{}),
@@ -385,10 +375,7 @@ def impl_test_convert_safe_mapping(
 
             if output_store != EOSafeStore or item["item_format"] not in read_only_format:
                 # 1.Not testing top level attributes
-                # 2.See Cog store issue #69 blocked by issue #29
-                if (
-                    item["item_format"] != "xmlmetadata"
-                ):  # and item["short_name"] != "vaa"  and item["short_name"] != "vza":
+                if item["item_format"] != "xmlmetadata":
                     assert_eoobject_equal(source_object, target_object)
     assert max_optional_miss >= optional_miss
     del source_product
@@ -460,7 +447,6 @@ def test_compare_products(
 
             if output_store != EOSafeStore or item["item_format"] not in read_only_format:
                 # 1.Not testing top level attributes
-                # 2.See Cog store issue #69 blocked by issue #29
                 if item["item_format"] != "xmlmetadata":
                     assert_eoobject_equal(source_object, target_object)
     assert max_optional_miss >= optional_miss

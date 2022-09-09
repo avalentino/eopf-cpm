@@ -531,7 +531,7 @@
     {
       "short_name": "conditions_metadata",
       "target_path": "conditions",
-      "source_path": "xfdumanifest.xml",
+      "source_path": "xfdumanifest.xml:conditions",
       "item_format": "xmlmetadata",
       "accessor_config": {
         "mapping": "conditions_metadata",

@@ -1,6 +1,7 @@
 import ast
 import os
 import pathlib
+import re
 import tempfile
 import warnings
 from functools import reduce
@@ -426,6 +427,7 @@ class SafeMappingManager:
     CONFIG_SOURCE_FILE = "source_path"
     CONFIG_TARGET = "target_path"
     SAFE_HIERARCHY_FORMAT = "SafeHierarchy"
+    REGEX_PATTERN = re.compile(r"\[.*?[^\\]\]")
 
     def __init__(
         self,
@@ -588,7 +590,8 @@ class SafeMappingManager:
                     accessor_file = self._uncompress_file(file_path)
                 else:
                     if self._mode[0] in ["w", "W"]:
-                        file_path = file_path.replace(".*", "FILL.")
+                        file_path = self.REGEX_PATTERN.sub("PATTERN", file_path)
+                        file_path = file_path.replace(".*", "FILL")
                         file_path = file_path.replace("*", "STAR")
                     accessor_file = self._fs_map_access.fs.sep.join([self._fs_map_access.root, file_path])
                 if self._mode[0] not in ["r", "R", "c", "C"]:

@@ -2015,8 +2015,17 @@
                 },
                 "dimensions": [ "packet_number_vh"]
             }
-        }
-
+        },
+    {
+      "short_name": "stac_discovery",
+      "target_path": "",
+      "source_path": "manifest.safe",
+      "item_format": "xmlmetadata",
+      "accessor_config": {
+        "mapping": "stac_discovery",
+        "namespaces": "namespaces"
+      }
+    }
         ],
     "l0_mapping": {
         "types": {
@@ -2045,5 +2054,93 @@
             "var_bytearray": "var_bytearray",
             "bytearray": "bytearray"
         }
+    },
+      "stac_discovery": {
+    "type": "Text(Feature)",
+    "stac_version": "Text(1.0.0)",
+    "stac_extensions": [
+      "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)"
+    ],
+    "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/standAloneProductInformation/productClassDescription",
+    "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/frameSet/frame/footPrint/coordinates)",
+    "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/frameSet/frame/footPrint/coordinates)",
+    "properties": {
+      "datetime": "Text(null)",
+      "start_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/acquisitionPeriod/startTime",
+      "end_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/acquisitionPeriod/stopTime",
+      "start_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/acquisitionPeriod/extension/s1:timeANX:s1:startTimeANX",
+      "end_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/acquisitionPeriod/extension/s1:timeANX:s1:endTimeANX",
+        "platform": "concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/platform/familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/platform/number)",
+      "instrument": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/platform/instrument/familyName/@abbreviation",
+        "instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/platform/instrument/extension/s1sar:instrumentMode/s1sar:mode",
+      "providers": [
+        {
+          "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/processing/resource[@role='L0 Product']/processing/facility/@name",
+          "roles": [
+            "Text(processor)"
+          ]
+        },
+        {
+          "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/processing/resource[@role='L0 Product']/processing/facility/@organisation",
+          "roles": [
+            "Text(producer)"
+          ]
+        }
+      ],
+      "eopf:product": {
+        "name": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/standAloneProductInformation/productClassDescription",
+        "class": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/standAloneProductInformation/productClass",
+         "consolidation": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/standAloneProductInformation/productConsolidation",
+         "cal_isp_present": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/standAloneProductInformation/calISPPresent",
+         "noise_isp_present": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/standAloneProductInformation/noiseISPPresent",
+         "instrument_configuration_id": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/standAloneProductInformation/instrumentConfigurationID)",
+         "mission_data_take_id": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/standAloneProductInformation/missionDataTakeID)",
+         "circulation_flag": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/standAloneProductInformation/circulationFlag)",
+        "slice_product_flag": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/standAloneProductInformation/sliceProductFlag",
+         "slice_number": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/standAloneProductInformation/sliceNumber)",
+         "theoretical_slice_len": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/standAloneProductInformation/theoreticalSliceLength)",
+        "slice_overlap": "to_float(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/standAloneProductInformation/sliceOverlap)",
+        "echo_compression_Type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/standAloneProductInformation/echoCompressionType",
+       "noise_compression_Type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/standAloneProductInformation/noiseCompressionType",
+       "cal_compression_Type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/standAloneProductInformation/calCompressionType",
+
+        "absolute_orbit_number_start": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/orbitReference/orbitNumber[@type='start'])",
+        "absolute_orbit_number_stop": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/orbitReference/orbitNumber[@type='stop'])",
+        "relative_orbit_number_start": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/orbitReference/relativeOrbitNumber[@type='start'])",
+        "relative_orbit_number_stop": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/orbitReference/relativeOrbitNumber[@type='stop'])"
+      }
+      },
+        "links": [
+        {
+          "rel": "Text(self)",
+          "href": "Text(./.zattrs.json)",
+          "type": "Text(application/json)"
+        }
+      ],
+      "assets": []
+    },
+    "conditions_metadata": {
+      "orbit_reference": {
+        "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/orbitReference/cycleNumber)",
+        "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/orbitReference/phaseIdentifier)",
+       "orbit_pass": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/orbitReference/extension/s1:pass",
+          "ascending_node_time": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/orbitReference/extension/s1:ascendingNodeTime"
+      },
+       "platform": {
+        "nssdc_identifier": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/platform/nssdcIdentifier"
+      }
+    },
+    "processing_history": {
+      "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
+      "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)"
+    },
+    "namespaces": {
+      "xfdu": "urn:ccsds:schema:xfdu:1",
+      "gml": "http://www.opengis.net/gml",
+      "safe": "http://www.esa.int/safe/sentinel/1.1",
+      "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
+      "sentinel1": "http://www.esa.int/safe/sentinel/sentinel-1/1.0",
+      "s1-level0": "esa/safe/sentinel-1.0/sentinel-1/sar/level-0/standard/iwdp",
+      "xsi": "http://www.w3.org/2001/XMLSchema-instance"
     }
-}
+  }

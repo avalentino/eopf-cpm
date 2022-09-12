@@ -105,7 +105,6 @@ def test_read_product(dask_client_all, input_path, key_path):
 @pytest.mark.parametrize(
     "input_path",
     [
-        # lazy_fixture("S3_SR_2_LAN_ZIP"),
         lazy_fixture("S3_SR_1_SRA_ZIP"),
         lazy_fixture("S3_SR_2_LAN_HY_ZIP"),
         lazy_fixture("S3_OL_1_EFR_ZIP"),
@@ -296,6 +295,7 @@ def test_convert_test_mapping(
         (lazy_fixture("S3_SR_1_SRA_ZIP"), lazy_fixture("S3_SR_1_SRA_MAPPING"), ".cog", EOCogStore, 0, {}),
         (lazy_fixture("S3_SR_1_SRA_ZIP"), lazy_fixture("S3_SR_1_SRA_MAPPING"), ".nc", EONetCDFStore, 0, {}),
         # S3_SR_2_LAN product type conversions
+        # see test_compare_products, moved tests there due to high memory usage of pytest
         # (lazy_fixture("S3_SR_2_LAN_ZIP"), lazy_fixture("S3_SR_2_LAN_MAPPING"), ".zarr", EOZarrStore, 1,
         #             {"delayed_writing": False},),
         # (lazy_fixture("S3_SR_2_LAN_ZIP"), lazy_fixture("S3_SR_2_LAN_MAPPING"), ".cog", EOCogStore, 1,{}),

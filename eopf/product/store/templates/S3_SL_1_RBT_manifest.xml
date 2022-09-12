@@ -1,0 +1,2081 @@
+<xfdu:XFDU xmlns:xfdu="urn:ccsds:schema:xfdu:1" xmlns:sentinel-safe="http://www.esa.int/safe/sentinel/1.1" xmlns:gml="http://www.opengis.net/gml" xmlns:sentinel3="http://www.esa.int/safe/sentinel/sentinel-3/1.0" xmlns:slstr="http://www.esa.int/safe/sentinel/sentinel-3/slstr/1.0" version="esa/safe/sentinel/sentinel-3/slstr/level-1/1.0">
+  <informationPackageMap>
+    <xfdu:contentUnit ID="packageUnit" unitType="Information Package" textInfo="SENTINEL-3 SLSTR Level 1 package" dmdID="acquisitionPeriod platform measurementOrbitReference measurementFrameSet measurementQualityInformation generalProductInformation slstrProductInformation processing" pdiID="processing">
+      <xfdu:contentUnit ID="ADFUnit" unitType="Annotation Data Unit" textInfo="VISCAL data obtained from input VISCAL ADF">
+        <dataObjectPointer dataObjectID="ADFData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_CARTESIAN_AN_Unit" unitType="Annotation Data Unit" textInfo="Full resolution cartesian coordinates for the A stripe grid, nadir view">
+        <dataObjectPointer dataObjectID="SLSTR_CARTESIAN_AN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_CARTESIAN_AO_Unit" unitType="Annotation Data Unit" textInfo="Full resolution cartesian coordinates for the A stripe grid, oblique view">
+        <dataObjectPointer dataObjectID="SLSTR_CARTESIAN_AO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_CARTESIAN_BN_Unit" unitType="Annotation Data Unit" textInfo="Full resolution cartesian coordinates for the B stripe grid, nadir view">
+        <dataObjectPointer dataObjectID="SLSTR_CARTESIAN_BN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_CARTESIAN_BO_Unit" unitType="Annotation Data Unit" textInfo="Full resolution cartesian coordinates for the B stripe grid, oblique view">
+        <dataObjectPointer dataObjectID="SLSTR_CARTESIAN_BO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_CARTESIAN_FN_Unit" unitType="Annotation Data Unit" textInfo="Full resolution cartesian coordinates for the 1km F1 grid, nadir view">
+        <dataObjectPointer dataObjectID="SLSTR_CARTESIAN_FN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_CARTESIAN_FO_Unit" unitType="Annotation Data Unit" textInfo="Full resolution cartesian coordinates for the 1km F1 grid, oblique view">
+        <dataObjectPointer dataObjectID="SLSTR_CARTESIAN_FO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_CARTESIAN_IN_Unit" unitType="Annotation Data Unit" textInfo="Full resolution cartesian coordinates for the 1km TIR grid, nadir view">
+        <dataObjectPointer dataObjectID="SLSTR_CARTESIAN_IN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_CARTESIAN_IO_Unit" unitType="Annotation Data Unit" textInfo="Full resolution cartesian coordinates for the 1km TIR grid, oblique view">
+        <dataObjectPointer dataObjectID="SLSTR_CARTESIAN_IO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_CARTESIAN_TX_Unit" unitType="Annotation Data Unit" textInfo="16km cartesian coordinates">
+        <dataObjectPointer dataObjectID="SLSTR_CARTESIAN_TX_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_F1_BT_FN_Unit" unitType="Measurement Data Unit" textInfo="Gridded pixel brightness temperature for channel F1 (1km F1 grid, nadir view)" dmdID="SLSTR_F1_QUALITY_FN_Annotation SLSTR_FLAGS_FN_Annotation SLSTR_INDICES_FN_Annotation SLSTR_GEODETIC_FN_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_FN_Annotation SLSTR_GEOMETRY_TN_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_F1_BT_FN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_F1_BT_FO_Unit" unitType="Measurement Data Unit" textInfo="Gridded pixel brightness temperature for channel F1 (1km F1 grid, oblique view)" dmdID="SLSTR_F1_QUALITY_FO_Annotation SLSTR_FLAGS_FO_Annotation SLSTR_INDICES_FO_Annotation SLSTR_GEODETIC_FO_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_FO_Annotation SLSTR_GEOMETRY_TO_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_F1_BT_FO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_F1_QUALITY_FN_Unit" unitType="Annotation Data Unit" textInfo="Thermal Infrared quality annotations for channel F1 (1km F1 grid, nadir view)">
+        <dataObjectPointer dataObjectID="SLSTR_F1_QUALITY_FN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_F1_QUALITY_FO_Unit" unitType="Annotation Data Unit" textInfo="Thermal Infrared quality annotations for channel F1 (1km F1 grid, oblique view)">
+        <dataObjectPointer dataObjectID="SLSTR_F1_QUALITY_FO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_F2_BT_IN_Unit" unitType="Measurement Data Unit" textInfo="Gridded pixel brightness temperature for channel F2 (1km TIR grid, nadir view)" dmdID="SLSTR_F2_QUALITY_IN_Annotation SLSTR_FLAGS_IN_Annotation SLSTR_INDICES_IN_Annotation SLSTR_GEODETIC_IN_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_IN_Annotation SLSTR_GEOMETRY_TN_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_F2_BT_IN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_F2_BT_IO_Unit" unitType="Measurement Data Unit" textInfo="Gridded pixel brightness temperature for channel F1 (1km TIR grid, oblique view)" dmdID="SLSTR_F2_QUALITY_IO_Annotation SLSTR_FLAGS_IO_Annotation SLSTR_INDICES_IO_Annotation SLSTR_GEODETIC_IO_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_IO_Annotation SLSTR_GEOMETRY_TO_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_F2_BT_IO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_F2_QUALITY_IN_Unit" unitType="Annotation Data Unit" textInfo="Thermal Infrared quality annotations for channel F2 (1km TIR grid, nadir view)">
+        <dataObjectPointer dataObjectID="SLSTR_F2_QUALITY_IN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_F2_QUALITY_IO_Unit" unitType="Annotation Data Unit" textInfo="Thermal Infrared quality annotations for channel F2 (1km TIR grid, oblique view)">
+        <dataObjectPointer dataObjectID="SLSTR_F2_QUALITY_IO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_FLAGS_AN_Unit" unitType="Annotation Data Unit" textInfo="Global flags for the A stripe grid, nadir view">
+        <dataObjectPointer dataObjectID="SLSTR_FLAGS_AN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_FLAGS_AO_Unit" unitType="Annotation Data Unit" textInfo="Global flags for the A stripe grid, oblique view">
+        <dataObjectPointer dataObjectID="SLSTR_FLAGS_AO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_FLAGS_BN_Unit" unitType="Annotation Data Unit" textInfo="Global flags for the B stripe grid, nadir view">
+        <dataObjectPointer dataObjectID="SLSTR_FLAGS_BN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_FLAGS_BO_Unit" unitType="Annotation Data Unit" textInfo="Global flags for the B stripe grid, oblique view">
+        <dataObjectPointer dataObjectID="SLSTR_FLAGS_BO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_FLAGS_FN_Unit" unitType="Annotation Data Unit" textInfo="Global flags for the 1km F1 grid, nadir view">
+        <dataObjectPointer dataObjectID="SLSTR_FLAGS_FN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_FLAGS_FO_Unit" unitType="Annotation Data Unit" textInfo="Global flags for the 1km F1 grid, oblique view">
+        <dataObjectPointer dataObjectID="SLSTR_FLAGS_FO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_FLAGS_IN_Unit" unitType="Annotation Data Unit" textInfo="Global flags for the 1km TIR grid, nadir view">
+        <dataObjectPointer dataObjectID="SLSTR_FLAGS_IN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_FLAGS_IO_Unit" unitType="Annotation Data Unit" textInfo="Global flags for the 1km TIR grid, oblique view">
+        <dataObjectPointer dataObjectID="SLSTR_FLAGS_IO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_GEODETIC_AN_Unit" unitType="Annotation Data Unit" textInfo="Full resolution geodetic coordinates for the A stripe grid, nadir view">
+        <dataObjectPointer dataObjectID="SLSTR_GEODETIC_AN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_GEODETIC_AO_Unit" unitType="Annotation Data Unit" textInfo="Full resolution geodetic coordinates for the A stripe grid, oblique view">
+        <dataObjectPointer dataObjectID="SLSTR_GEODETIC_AO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_GEODETIC_BN_Unit" unitType="Annotation Data Unit" textInfo="Full resolution geodetic coordinates for the B stripe grid, nadir view">
+        <dataObjectPointer dataObjectID="SLSTR_GEODETIC_BN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_GEODETIC_BO_Unit" unitType="Annotation Data Unit" textInfo="Full resolution geodetic coordinates for the B stripe grid, oblique view">
+        <dataObjectPointer dataObjectID="SLSTR_GEODETIC_BO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_GEODETIC_FN_Unit" unitType="Annotation Data Unit" textInfo="Full resolution geodetic coordinates for the 1km F1 grid, nadir view">
+        <dataObjectPointer dataObjectID="SLSTR_GEODETIC_FN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_GEODETIC_FO_Unit" unitType="Annotation Data Unit" textInfo="Full resolution geodetic coordinates for the 1km F1 grid, oblique view">
+        <dataObjectPointer dataObjectID="SLSTR_GEODETIC_FO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_GEODETIC_IN_Unit" unitType="Annotation Data Unit" textInfo="Full resolution geodetic coordinates for the 1km TIR grid, nadir view">
+        <dataObjectPointer dataObjectID="SLSTR_GEODETIC_IN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_GEODETIC_IO_Unit" unitType="Annotation Data Unit" textInfo="Full resolution geodetic coordinates for the 1km TIR grid, oblique view">
+        <dataObjectPointer dataObjectID="SLSTR_GEODETIC_IO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_GEODETIC_TX_Unit" unitType="Annotation Data Unit" textInfo="16km geodetic coordinates">
+        <dataObjectPointer dataObjectID="SLSTR_GEODETIC_TX_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_GEOMETRY_TN_Unit" unitType="Annotation Data Unit" textInfo="16km solar and satellite geometry annotations, nadir view">
+        <dataObjectPointer dataObjectID="SLSTR_GEOMETRY_TN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_GEOMETRY_TO_Unit" unitType="Annotation Data Unit" textInfo="16km solar and satellite geometry annotations, oblique view">
+        <dataObjectPointer dataObjectID="SLSTR_GEOMETRY_TO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_INDICES_AN_Unit" unitType="Annotation Data Unit" textInfo="Scan, pixel and detector annotations for the A stripe grid, nadir view">
+        <dataObjectPointer dataObjectID="SLSTR_INDICES_AN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_INDICES_AO_Unit" unitType="Annotation Data Unit" textInfo="Scan, pixel and detector annotations for the A stripe grid, oblique view">
+        <dataObjectPointer dataObjectID="SLSTR_INDICES_AO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_INDICES_BN_Unit" unitType="Annotation Data Unit" textInfo="Scan, pixel and detector annotations for the B stripe grid, nadir view">
+        <dataObjectPointer dataObjectID="SLSTR_INDICES_BN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_INDICES_BO_Unit" unitType="Annotation Data Unit" textInfo="Scan, pixel and detector annotations for the B stripe grid, oblique view">
+        <dataObjectPointer dataObjectID="SLSTR_INDICES_BO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_INDICES_FN_Unit" unitType="Annotation Data Unit" textInfo="Scan, pixel and detector annotations for the 1km F1 grid, nadir view">
+        <dataObjectPointer dataObjectID="SLSTR_INDICES_FN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_INDICES_FO_Unit" unitType="Annotation Data Unit" textInfo="Scan, pixel and detector annotations for the 1km F1 grid, oblique view">
+        <dataObjectPointer dataObjectID="SLSTR_INDICES_FO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_INDICES_IN_Unit" unitType="Annotation Data Unit" textInfo="Scan, pixel and detector annotations for the 1km TIR grid, nadir view">
+        <dataObjectPointer dataObjectID="SLSTR_INDICES_IN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_INDICES_IO_Unit" unitType="Annotation Data Unit" textInfo="Scan, pixel and detector annotations for the 1km TIR grid, oblique view">
+        <dataObjectPointer dataObjectID="SLSTR_INDICES_IO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_MET_TX_Unit" unitType="Annotation Data Unit" textInfo="Meteorological parameters regridded onto the 16km tie points">
+        <dataObjectPointer dataObjectID="SLSTR_MET_TX_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S1_QUALITY_AN_Unit" unitType="Annotation Data Unit" textInfo="Visible and Shortwave IR quality annotations for channel S1 (A stripe grid, nadir view)">
+        <dataObjectPointer dataObjectID="SLSTR_S1_QUALITY_AN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S1_QUALITY_AO_Unit" unitType="Annotation Data Unit" textInfo="Visible and Shortwave IR quality annotations for channel S1 (A stripe grid, oblique view)">
+        <dataObjectPointer dataObjectID="SLSTR_S1_QUALITY_AO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S1_RAD_AN_Unit" unitType="Measurement Data Unit" textInfo="TOA radiance for channel S1 (A stripe grid, nadir view)" dmdID="SLSTR_S1_QUALITY_AN_Annotation SLSTR_FLAGS_AN_Annotation SLSTR_INDICES_AN_Annotation SLSTR_GEODETIC_AN_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_AN_Annotation SLSTR_TIME_A_Annotation SLSTR_GEOMETRY_TN_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S1_RAD_AN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S1_RAD_AO_Unit" unitType="Measurement Data Unit" textInfo="TOA radiance for channel S1 (A stripe grid, oblique view)" dmdID="SLSTR_S1_QUALITY_AO_Annotation SLSTR_FLAGS_AN_Annotation SLSTR_INDICES_AO_Annotation SLSTR_GEODETIC_AO_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_AO_Annotation SLSTR_TIME_A_Annotation SLSTR_GEOMETRY_TO_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S1_RAD_AO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S2_QUALITY_AN_Unit" unitType="Annotation Data Unit" textInfo="Visible and Shortwave IR quality annotations for channel S2 (A stripe grid, nadir view)">
+        <dataObjectPointer dataObjectID="SLSTR_S2_QUALITY_AN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S2_QUALITY_AO_Unit" unitType="Annotation Data Unit" textInfo="Visible and Shortwave IR quality annotations for channel S2 (A stripe grid, oblique view)">
+        <dataObjectPointer dataObjectID="SLSTR_S2_QUALITY_AO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S2_RAD_AN_Unit" unitType="Measurement Data Unit" textInfo="TOA radiance for channel S2 (A stripe grid, nadir view)" dmdID="SLSTR_S2_QUALITY_AN_Annotation SLSTR_FLAGS_AN_Annotation SLSTR_INDICES_AN_Annotation SLSTR_GEODETIC_AN_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_AN_Annotation SLSTR_TIME_A_Annotation SLSTR_GEOMETRY_TN_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S2_RAD_AN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S2_RAD_AO_Unit" unitType="Measurement Data Unit" textInfo="TOA radiance for channel S2 (A stripe grid, oblique view)" dmdID="SLSTR_S2_QUALITY_AO_Annotation SLSTR_FLAGS_AN_Annotation SLSTR_INDICES_AO_Annotation SLSTR_GEODETIC_AO_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_AO_Annotation SLSTR_TIME_A_Annotation SLSTR_GEOMETRY_TO_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S2_RAD_AO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S3_QUALITY_AN_Unit" unitType="Annotation Data Unit" textInfo="Visible and Shortwave IR quality annotations for channel S3 (A stripe grid, nadir view)">
+        <dataObjectPointer dataObjectID="SLSTR_S3_QUALITY_AN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S3_QUALITY_AO_Unit" unitType="Annotation Data Unit" textInfo="Visible and Shortwave IR quality annotations for channel S3 (A stripe grid, oblique view)">
+        <dataObjectPointer dataObjectID="SLSTR_S3_QUALITY_AO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S3_RAD_AN_Unit" unitType="Measurement Data Unit" textInfo="TOA radiance for channel S3 (A stripe grid, nadir view)" dmdID="SLSTR_S3_QUALITY_AN_Annotation SLSTR_FLAGS_AN_Annotation SLSTR_INDICES_AN_Annotation SLSTR_GEODETIC_AN_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_AN_Annotation SLSTR_TIME_A_Annotation SLSTR_GEOMETRY_TN_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S3_RAD_AN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S3_RAD_AO_Unit" unitType="Measurement Data Unit" textInfo="TOA radiance for channel S3 (A stripe grid, oblique view)" dmdID="SLSTR_S3_QUALITY_AO_Annotation SLSTR_FLAGS_AN_Annotation SLSTR_INDICES_AO_Annotation SLSTR_GEODETIC_AO_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_AO_Annotation SLSTR_TIME_A_Annotation SLSTR_GEOMETRY_TO_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S3_RAD_AO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S4_QUALITY_AN_Unit" unitType="Annotation Data Unit" textInfo="Visible and Shortwave IR quality annotations for channel S4 (A stripe grid, nadir view)">
+        <dataObjectPointer dataObjectID="SLSTR_S4_QUALITY_AN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S4_QUALITY_AO_Unit" unitType="Annotation Data Unit" textInfo="Visible and Shortwave IR quality annotations for channel S4 (A stripe grid, oblique view)">
+        <dataObjectPointer dataObjectID="SLSTR_S4_QUALITY_AO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S4_QUALITY_BN_Unit" unitType="Annotation Data Unit" textInfo="Visible and Shortwave IR quality annotations for channel S4 (B stripe grid, nadir view)">
+        <dataObjectPointer dataObjectID="SLSTR_S4_QUALITY_BN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S4_QUALITY_BO_Unit" unitType="Annotation Data Unit" textInfo="Visible and Shortwave IR quality annotations for channel S4 (B stripe grid, oblique view)">
+        <dataObjectPointer dataObjectID="SLSTR_S4_QUALITY_BO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S4_RAD_AN_Unit" unitType="Measurement Data Unit" textInfo="TOA radiance for channel S4 (A stripe grid, nadir view)" dmdID="SLSTR_S4_QUALITY_AN_Annotation SLSTR_FLAGS_AN_Annotation SLSTR_INDICES_AN_Annotation SLSTR_GEODETIC_AN_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_AN_Annotation SLSTR_TIME_A_Annotation SLSTR_GEOMETRY_TN_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S4_RAD_AN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S4_RAD_AO_Unit" unitType="Measurement Data Unit" textInfo="TOA radiance for channel S4 (A stripe grid, oblique view)" dmdID="SLSTR_S4_QUALITY_AO_Annotation SLSTR_FLAGS_AN_Annotation SLSTR_INDICES_AO_Annotation SLSTR_GEODETIC_AO_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_AO_Annotation SLSTR_GEOMETRY_TO_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S4_RAD_AO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S4_RAD_BN_Unit" unitType="Measurement Data Unit" textInfo="TOA radiance for channel S4 (B stripe grid, nadir view)" dmdID="SLSTR_S4_QUALITY_BN_Annotation SLSTR_FLAGS_BN_Annotation SLSTR_INDICES_BN_Annotation SLSTR_GEODETIC_BN_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_BN_Annotation SLSTR_TIME_B_Annotation SLSTR_GEOMETRY_TN_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S4_RAD_BN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S4_RAD_BO_Unit" unitType="Measurement Data Unit" textInfo="TOA radiance for channel S4 (B stripe grid, oblique view)" dmdID="SLSTR_S4_QUALITY_BO_Annotation SLSTR_FLAGS_BO_Annotation SLSTR_INDICES_BO_Annotation SLSTR_GEODETIC_BO_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_BO_Annotation SLSTR_GEOMETRY_TO_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S4_RAD_BO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S5_QUALITY_AN_Unit" unitType="Annotation Data Unit" textInfo="Visible and Shortwave IR quality annotations for channel S5 (A stripe grid, nadir view)">
+        <dataObjectPointer dataObjectID="SLSTR_S5_QUALITY_AN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S5_QUALITY_AO_Unit" unitType="Annotation Data Unit" textInfo="Visible and Shortwave IR quality annotations for channel S5 (A stripe grid, oblique view)">
+        <dataObjectPointer dataObjectID="SLSTR_S5_QUALITY_AO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S5_QUALITY_BN_Unit" unitType="Annotation Data Unit" textInfo="Visible and Shortwave IR quality annotations for channel S5 (B stripe grid, nadir view)">
+        <dataObjectPointer dataObjectID="SLSTR_S5_QUALITY_BN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S5_QUALITY_BO_Unit" unitType="Annotation Data Unit" textInfo="Visible and Shortwave IR quality annotations for channel S5 (B stripe grid, oblique view)">
+        <dataObjectPointer dataObjectID="SLSTR_S5_QUALITY_BO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S5_RAD_AN_Unit" unitType="Measurement Data Unit" textInfo="TOA radiance for channel S5 (A stripe grid, nadir view)" dmdID="SLSTR_S5_QUALITY_AN_Annotation SLSTR_FLAGS_AN_Annotation SLSTR_INDICES_AN_Annotation SLSTR_GEODETIC_AN_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_AN_Annotation SLSTR_TIME_A_Annotation SLSTR_GEOMETRY_TN_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S5_RAD_AN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S5_RAD_AO_Unit" unitType="Measurement Data Unit" textInfo="TOA radiance for channel S5 (A stripe grid, oblique view)" dmdID="SLSTR_S5_QUALITY_AO_Annotation SLSTR_FLAGS_AN_Annotation SLSTR_INDICES_AO_Annotation SLSTR_GEODETIC_AO_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_AO_Annotation SLSTR_GEOMETRY_TO_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S5_RAD_AO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S5_RAD_BN_Unit" unitType="Measurement Data Unit" textInfo="TOA radiance for channel S5 (B stripe grid, nadir view)" dmdID="SLSTR_S5_QUALITY_BN_Annotation SLSTR_FLAGS_BN_Annotation SLSTR_INDICES_BN_Annotation SLSTR_GEODETIC_BN_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_BN_Annotation SLSTR_TIME_B_Annotation SLSTR_GEOMETRY_TN_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S5_RAD_BN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S5_RAD_BO_Unit" unitType="Measurement Data Unit" textInfo="TOA radiance for channel S5 (B stripe grid, oblique view)" dmdID="SLSTR_S5_QUALITY_BO_Annotation SLSTR_FLAGS_BO_Annotation SLSTR_INDICES_BO_Annotation SLSTR_GEODETIC_BO_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_BO_Annotation SLSTR_GEOMETRY_TO_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S5_RAD_BO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S6_QUALITY_AN_Unit" unitType="Annotation Data Unit" textInfo="Visible and Shortwave IR quality annotations for channel S6 (A stripe grid, nadir view)">
+        <dataObjectPointer dataObjectID="SLSTR_S6_QUALITY_AN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S6_QUALITY_AO_Unit" unitType="Annotation Data Unit" textInfo="Visible and Shortwave IR quality annotations for channel S6 (A stripe grid, oblique view)">
+        <dataObjectPointer dataObjectID="SLSTR_S6_QUALITY_AO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S6_QUALITY_BN_Unit" unitType="Annotation Data Unit" textInfo="Visible and Shortwave IR quality annotations for channel S6 (B stripe grid, nadir view)">
+        <dataObjectPointer dataObjectID="SLSTR_S6_QUALITY_BN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S6_QUALITY_BO_Unit" unitType="Annotation Data Unit" textInfo="Visible and Shortwave IR quality annotations for channel S6 (B stripe grid, oblique view)">
+        <dataObjectPointer dataObjectID="SLSTR_S6_QUALITY_BO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S6_RAD_AN_Unit" unitType="Measurement Data Unit" textInfo="TOA radiance for channel S6 (A stripe grid, nadir view)" dmdID="SLSTR_S6_QUALITY_AN_Annotation SLSTR_FLAGS_AN_Annotation SLSTR_INDICES_AN_Annotation SLSTR_GEODETIC_AN_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_AN_Annotation SLSTR_TIME_A_Annotation SLSTR_GEOMETRY_TN_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S6_RAD_AN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S6_RAD_AO_Unit" unitType="Measurement Data Unit" textInfo="TOA radiance for channel S6 (A stripe grid, oblique view)" dmdID="SLSTR_S6_QUALITY_AO_Annotation SLSTR_FLAGS_AN_Annotation SLSTR_INDICES_AO_Annotation SLSTR_GEODETIC_AO_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_AO_Annotation SLSTR_GEOMETRY_TO_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S6_RAD_AO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S6_RAD_BN_Unit" unitType="Measurement Data Unit" textInfo="TOA radiance for channel S6 (B stripe grid, nadir view)" dmdID="SLSTR_S6_QUALITY_BN_Annotation SLSTR_FLAGS_BN_Annotation SLSTR_INDICES_BN_Annotation SLSTR_GEODETIC_BN_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_BN_Annotation SLSTR_TIME_B_Annotation SLSTR_GEOMETRY_TN_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S6_RAD_BN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S6_RAD_BO_Unit" unitType="Measurement Data Unit" textInfo="TOA radiance for channel S6 (B stripe grid, oblique view)" dmdID="SLSTR_S6_QUALITY_BO_Annotation SLSTR_FLAGS_BO_Annotation SLSTR_INDICES_BO_Annotation SLSTR_GEODETIC_BO_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_BO_Annotation SLSTR_GEOMETRY_TO_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S6_RAD_BO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S7_BT_IN_Unit" unitType="Measurement Data Unit" textInfo="Gridded pixel brightness temperature for channel S7 (1km TIR grid, nadir view)" dmdID="SLSTR_S7_QUALITY_IN_Annotation SLSTR_FLAGS_IN_Annotation SLSTR_INDICES_IN_Annotation SLSTR_GEODETIC_IN_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_IN_Annotation SLSTR_GEOMETRY_TN_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S7_BT_IN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S7_BT_IO_Unit" unitType="Measurement Data Unit" textInfo="Gridded pixel brightness temperature for channel S7 (1km TIR grid, oblique view)" dmdID="SLSTR_S7_QUALITY_IO_Annotation SLSTR_FLAGS_IO_Annotation SLSTR_INDICES_IO_Annotation SLSTR_GEODETIC_IO_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_IO_Annotation SLSTR_GEOMETRY_TO_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S7_BT_IO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S7_QUALITY_IN_Unit" unitType="Annotation Data Unit" textInfo="Thermal Infrared quality annotations for channel S7 (1km TIR grid, nadir view)">
+        <dataObjectPointer dataObjectID="SLSTR_S7_QUALITY_IN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S7_QUALITY_IO_Unit" unitType="Annotation Data Unit" textInfo="Thermal Infrared quality annotations for channel S7 (1km TIR grid, oblique view)">
+        <dataObjectPointer dataObjectID="SLSTR_S7_QUALITY_IO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S8_BT_IN_Unit" unitType="Measurement Data Unit" textInfo="Gridded pixel brightness temperature for channel S8 (1km TIR grid, nadir view)" dmdID="SLSTR_S8_QUALITY_IN_Annotation SLSTR_FLAGS_IN_Annotation SLSTR_INDICES_IN_Annotation SLSTR_GEODETIC_IN_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_IN_Annotation SLSTR_GEOMETRY_TN_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S8_BT_IN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S8_BT_IO_Unit" unitType="Measurement Data Unit" textInfo="Gridded pixel brightness temperature for channel S8 (1km TIR grid, oblique view)" dmdID="SLSTR_S8_QUALITY_IO_Annotation SLSTR_FLAGS_IO_Annotation SLSTR_INDICES_IO_Annotation SLSTR_GEODETIC_IO_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_IO_Annotation SLSTR_GEOMETRY_TO_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S8_BT_IO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S8_QUALITY_IN_Unit" unitType="Annotation Data Unit" textInfo="Thermal Infrared quality annotations for channel S8 (1km TIR grid, nadir view)">
+        <dataObjectPointer dataObjectID="SLSTR_S8_QUALITY_IN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S8_QUALITY_IO_Unit" unitType="Annotation Data Unit" textInfo="Thermal Infrared quality annotations for channel S8 (1km TIR grid, oblique view)">
+        <dataObjectPointer dataObjectID="SLSTR_S8_QUALITY_IO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S9_BT_IN_Unit" unitType="Measurement Data Unit" textInfo="Gridded pixel brightness temperature for channel S9 (1km TIR grid, nadir view)" dmdID="SLSTR_S9_QUALITY_IN_Annotation SLSTR_FLAGS_IN_Annotation SLSTR_INDICES_IN_Annotation SLSTR_GEODETIC_IN_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_IN_Annotation SLSTR_GEOMETRY_TN_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S9_BT_IN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S9_BT_IO_Unit" unitType="Measurement Data Unit" textInfo="Gridded pixel brightness temperature for channel S9 (1km TIR grid, oblique view)" dmdID="SLSTR_S9_QUALITY_IO_Annotation SLSTR_FLAGS_IO_Annotation SLSTR_INDICES_IO_Annotation SLSTR_GEODETIC_IO_Annotation SLSTR_GEODETIC_TX_Annotation SLSTR_CARTESIAN_IO_Annotation SLSTR_GEOMETRY_TO_Annotation SLSTR_MET_TX_Annotation">
+        <dataObjectPointer dataObjectID="SLSTR_S9_BT_IO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S9_QUALITY_IN_Unit" unitType="Annotation Data Unit" textInfo="Thermal Infrared quality annotations for channel S9 (1km TIR grid, nadir view)">
+        <dataObjectPointer dataObjectID="SLSTR_S9_QUALITY_IN_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_S9_QUALITY_IO_Unit" unitType="Annotation Data Unit" textInfo="Thermal Infrared quality annotations for channel S9 (1km TIR grid, oblique view)">
+        <dataObjectPointer dataObjectID="SLSTR_S9_QUALITY_IO_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_TIME_A_Unit" unitType="Annotation Data Unit" textInfo="Time annotations for the A stripe grid">
+        <dataObjectPointer dataObjectID="SLSTR_TIME_A_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_TIME_B_Unit" unitType="Annotation Data Unit" textInfo="Time annotations for the B stripe grid">
+        <dataObjectPointer dataObjectID="SLSTR_TIME_B_Data"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="SLSTR_TIME_I_Unit" unitType="Annotation Data Unit" textInfo="Time annotations for the 1 KM grid">
+        <dataObjectPointer dataObjectID="SLSTR_TIME_I_Data"/>
+      </xfdu:contentUnit>
+    </xfdu:contentUnit>
+  </informationPackageMap>
+  <metadataSection>
+    <metadataObject ID="acquisitionPeriod" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Acquisition Period">
+        <xmlData>
+          <sentinel-safe:acquisitionPeriod>
+            <sentinel-safe:startTime>{{ PRODUCT['properties']['start_datetime'] }}</sentinel-safe:startTime>
+            <sentinel-safe:stopTime>{{ PRODUCT['properties']['end_datetime'] }}</sentinel-safe:stopTime>
+          </sentinel-safe:acquisitionPeriod>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+    <metadataObject ID="platform" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Platform Description">
+        <xmlData>
+          <sentinel-safe:platform>
+            <sentinel-safe:nssdcIdentifier>{{ conditions['platform']['nssdc_identifier'] }}</sentinel-safe:nssdcIdentifier>
+            <sentinel-safe:familyName>{{ PRODUCT.properties.platform[-1] }}</sentinel-safe:familyName>
+            <sentinel-safe:number>{{ PRODUCT.properties.platform[:-1] }}</sentinel-safe:number>
+            <sentinel-safe:instrument>
+              <sentinel-safe:familyName abbreviation="{{ PRODUCT['properties']['instrument'] }}">Sea and Land Surface Temperature Radiometer</sentinel-safe:familyName>
+              <sentinel-safe:mode identifier="EO">{{ PRODUCT['properties']['eopf:product']['instrument_mode'] }}</sentinel-safe:mode>
+            </sentinel-safe:instrument>
+          </sentinel-safe:platform>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+    <metadataObject ID="measurementFrameSet" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Frame Set">
+        <xmlData>
+          <sentinel-safe:frameSet>
+            <sentinel-safe:footPrint srsName="http://www.opengis.net/def/crs/EPSG/0/4326">
+              <gml:posList>{% for coord in PRODUCT['geometry'] %}{{ coord [1] }} {{ coord [0] }} {% endfor %}</gml:posList>
+            </sentinel-safe:footPrint>
+          </sentinel-safe:frameSet>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+    <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="General Product Information">
+        <xmlData>
+          <sentinel3:generalProductInformation>
+            <sentinel3:productName>{{ PRODUCT['properties']['eopf:product']['name'] }}</sentinel3:productName>
+            <sentinel3:productType>{{ PRODUCT['properties']['eopf:product']['type'] }}</sentinel3:productType>
+            <sentinel3:timeliness>{{ PRODUCT['properties']['eopf:product']['timeliness'] }}</sentinel3:timeliness>
+            <sentinel3:baselineCollection>{{ PRODUCT['properties']['eopf:product']['collection'] }}</sentinel3:baselineCollection>
+            <sentinel3:creationTime>{{ PRODUCT['properties']['created'][:-1].replace('-','').replace(':','') }}</sentinel3:creationTime>
+            <sentinel3:productSize>476907479</sentinel3:productSize>
+            <sentinel3:dumpInformation>
+              <sentinel3:granuleNumber>3</sentinel3:granuleNumber>
+              <sentinel3:granulePosition>NONE</sentinel3:granulePosition>
+              <sentinel3:dumpStart>2022-01-18T08:24:59.758011Z</sentinel3:dumpStart>
+              <sentinel3:receivingGroundStation>CGS</sentinel3:receivingGroundStation>
+              <sentinel3:receivingStartTime>2022-01-18T10:06:20.221170Z</sentinel3:receivingStartTime>
+              <sentinel3:receivingStopTime>2022-01-18T10:06:34.190847Z</sentinel3:receivingStopTime>
+            </sentinel3:dumpInformation>
+            <sentinel3:dispositionMode>Operational</sentinel3:dispositionMode>
+            <sentinel3:productUnit>
+              <sentinel3:type>{{ conditions['product_unit']['type'] }}</sentinel3:type>
+              <sentinel3:duration>{{ conditions['product_unit']['duration'] }}</sentinel3:duration>
+              <sentinel3:alongtrackCoordinate>{{ conditions['product_unit']['alongtrack_coordinate'] }}</sentinel3:alongtrackCoordinate>
+            </sentinel3:productUnit>
+          </sentinel3:generalProductInformation>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+    <metadataObject ID="slstrProductInformation" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Slstr Product Information">
+        <xmlData>
+          <slstr:slstrProductInformation>
+            <slstr:classificationSummary grid="1 km">
+              <sentinel3:salineWaterPixels percentage="19.409688">{{ conditions['pixel_classifications']['1 km']['saline_water']['percent'] }}</sentinel3:salineWaterPixels>
+              <sentinel3:landPixels percentage="80.590313">{{ conditions['pixel_classifications']['1 km']['land']['percent'] }}</sentinel3:landPixels>
+              <sentinel3:coastalPixels percentage="0.143090">{{ conditions['pixel_classifications']['1 km']['coastal']['percent'] }}</sentinel3:coastalPixels>
+              <sentinel3:freshInlandWaterPixels percentage="1.307292">{{ conditions['pixel_classifications']['1 km']['inland_water']['percent'] }}</sentinel3:freshInlandWaterPixels>
+              <sentinel3:tidalRegionPixels percentage="0.000000">{{ conditions['pixel_classifications']['1 km']['tidal']['percent'] }}</sentinel3:tidalRegionPixels>
+              <sentinel3:cloudyPixels percentage="61.647465">{{ conditions['pixel_classifications']['1 km']['cloud']['percent'] }}</sentinel3:cloudyPixels>
+            </slstr:classificationSummary>
+            <slstr:classificationSummary grid="0.5 km stripe A">
+              <sentinel3:salineWaterPixels percentage="19.411319">{{ conditions['pixel_classifications']['0.5 km stripe A']['saline_water']['percent'] }}</sentinel3:salineWaterPixels>
+              <sentinel3:landPixels percentage="80.588681">{{ conditions['pixel_classifications']['0.5 km stripe A']['land']['percent'] }}</sentinel3:landPixels>
+              <sentinel3:coastalPixels percentage="0.147014">{{ conditions['pixel_classifications']['0.5 km stripe A']['coastal']['percent'] }}</sentinel3:coastalPixels>
+              <sentinel3:freshInlandWaterPixels percentage="1.301788">{{ conditions['pixel_classifications']['0.5 km stripe A']['inland_water']['percent'] }}</sentinel3:freshInlandWaterPixels>
+              <sentinel3:tidalRegionPixels percentage="0.000000">{{ conditions['pixel_classifications']['0.5 km stripe A']['tidal']['percent'] }}</sentinel3:tidalRegionPixels>
+              <sentinel3:cloudyPixels percentage="57.375599">{{ conditions['pixel_classifications']['0.5 km stripe A']['cloud']['percent'] }}</sentinel3:cloudyPixels>
+            </slstr:classificationSummary>
+            <slstr:classificationSummary grid="0.5 km stripe B">
+              <sentinel3:salineWaterPixels percentage="19.412144">{{ conditions['pixel_classifications']['0.5 km stripe B']['saline_water']['percent'] }}</sentinel3:salineWaterPixels>
+              <sentinel3:landPixels percentage="80.587856">{{ conditions['pixel_classifications']['0.5 km stripe B']['land']['percent'] }}</sentinel3:landPixels>
+              <sentinel3:coastalPixels percentage="0.145408">{{ conditions['pixel_classifications']['0.5 km stripe B']['coastal']['percent'] }}</sentinel3:coastalPixels>
+              <sentinel3:freshInlandWaterPixels percentage="1.299080">{{ conditions['pixel_classifications']['0.5 km stripe B']['inland_water']['percent'] }}</sentinel3:freshInlandWaterPixels>
+              <sentinel3:tidalRegionPixels percentage="0.000000">{{ conditions['pixel_classifications']['0.5 km stripe B']['tidal']['percent'] }}</sentinel3:tidalRegionPixels>
+              <sentinel3:cloudyPixels percentage="57.375599">{{ conditions['pixel_classifications']['0.5 km stripe B']['cloud']['percent'] }}</sentinel3:cloudyPixels>
+            </slstr:classificationSummary>
+            <slstr:classificationSummary grid="F1">
+              <sentinel3:salineWaterPixels percentage="19.411076">{{ conditions['pixel_classifications']['F1']['saline_water']['percent'] }}</sentinel3:salineWaterPixels>
+              <sentinel3:landPixels percentage="80.588924">{{ conditions['pixel_classifications']['F1']['land']['percent'] }}</sentinel3:landPixels>
+              <sentinel3:coastalPixels percentage="0.146806">{{ conditions['pixel_classifications']['F1']['coastal']['percent'] }}</sentinel3:coastalPixels>
+              <sentinel3:freshInlandWaterPixels percentage="1.302431">{{ conditions['pixel_classifications']['F1']['inland_water']['percent'] }}</sentinel3:freshInlandWaterPixels>
+              <sentinel3:tidalRegionPixels percentage="0.000000">{{ conditions['pixel_classifications']['F1']['tidal']['percent'] }}</sentinel3:tidalRegionPixels>
+              <sentinel3:cloudyPixels percentage="61.647465">{{ conditions['pixel_classifications']['F1']['cloud']['percent'] }}</sentinel3:cloudyPixels>
+            </slstr:classificationSummary>
+            <slstr:resolution grid="1 km">
+              <slstr:spatialResolution>{{ PRODUCT['properties']['eopf:resolutions']['1 km'] }}</slstr:spatialResolution>
+            </slstr:resolution>
+            <slstr:resolution grid="0.5 km stripe A">
+              <slstr:spatialResolution>{{ PRODUCT['properties']['eopf:resolutions']['0.5 km stripe A'] }}</slstr:spatialResolution>
+            </slstr:resolution>
+            <slstr:resolution grid="0.5 km stripe B">
+              <slstr:spatialResolution>{{ PRODUCT['properties']['eopf:resolutions']['0.5 km stripe B'] }}</slstr:spatialResolution>
+            </slstr:resolution>
+            <slstr:resolution grid="F1">
+              <slstr:spatialResolution>{{ PRODUCT['properties']['eopf:resolutions']['F1'] }}</slstr:spatialResolution>
+            </slstr:resolution>
+            <slstr:resolution grid="Tie Points">
+              <slstr:spatialResolution>{{ PRODUCT['properties']['eopf:resolutions']['Tie Points'] }}</slstr:spatialResolution>
+            </slstr:resolution>
+            <slstr:nadirImageSize grid="1 km">
+              <sentinel3:startOffset>{{ conditions['data_information']['nadir_image_sizes']['1 km']['start_offset'] }}</sentinel3:startOffset>
+              <sentinel3:trackOffset>{{ conditions['data_information']['nadir_image_sizes']['1 km']['track_offset'] }}</sentinel3:trackOffset>
+              <sentinel3:rows>{{ conditions['data_information']['nadir_image_sizes']['1 km']['rows'] }}</sentinel3:rows>
+              <sentinel3:columns>{{ conditions['data_information']['nadir_image_sizes']['1 km']['columns'] }}</sentinel3:columns>
+            </slstr:nadirImageSize>
+            <slstr:nadirImageSize grid="0.5 km stripe A">
+              <sentinel3:startOffset>{{ conditions['data_information']['nadir_image_sizes']['0.5 km stripe A']['start_offset'] }}</sentinel3:startOffset>
+              <sentinel3:trackOffset>{{ conditions['data_information']['nadir_image_sizes']['0.5 km stripe A']['track_offset'] }}</sentinel3:trackOffset>
+              <sentinel3:rows>{{ conditions['data_information']['nadir_image_sizes']['0.5 km stripe A']['rows'] }}</sentinel3:rows>
+              <sentinel3:columns>{{ conditions['data_information']['nadir_image_sizes']['0.5 km stripe A']['columns'] }}</sentinel3:columns>
+            </slstr:nadirImageSize>
+            <slstr:nadirImageSize grid="0.5 km stripe B">
+              <sentinel3:startOffset>{{ conditions['data_information']['nadir_image_sizes']['0.5 km stripe B']['start_offset'] }}</sentinel3:startOffset>
+              <sentinel3:trackOffset>{{ conditions['data_information']['nadir_image_sizes']['0.5 km stripe B']['track_offset'] }}</sentinel3:trackOffset>
+              <sentinel3:rows>{{ conditions['data_information']['nadir_image_sizes']['0.5 km stripe B']['rows'] }}</sentinel3:rows>
+              <sentinel3:columns>{{ conditions['data_information']['nadir_image_sizes']['0.5 km stripe B']['columns'] }}</sentinel3:columns>
+            </slstr:nadirImageSize>
+            <slstr:nadirImageSize grid="F1">
+              <sentinel3:startOffset>{{ conditions['data_information']['nadir_image_sizes']['F1']['start_offset'] }}</sentinel3:startOffset>
+              <sentinel3:trackOffset>{{ conditions['data_information']['nadir_image_sizes']['F1']['track_offset'] }}</sentinel3:trackOffset>
+              <sentinel3:rows>{{ conditions['data_information']['nadir_image_sizes']['F1']['rows'] }}</sentinel3:rows>
+              <sentinel3:columns>{{ conditions['data_information']['nadir_image_sizes']['F1']['columns'] }}</sentinel3:columns>
+            </slstr:nadirImageSize>
+            <slstr:nadirImageSize grid="Tie Points">
+              <sentinel3:startOffset>{{ conditions['data_information']['nadir_image_sizes']['Tie Points']['start_offset'] }}</sentinel3:startOffset>
+              <sentinel3:trackOffset>{{ conditions['data_information']['nadir_image_sizes']['Tie Points']['track_offset'] }}</sentinel3:trackOffset>
+              <sentinel3:rows>{{ conditions['data_information']['nadir_image_sizes']['Tie Points']['rows'] }}</sentinel3:rows>
+              <sentinel3:columns>{{ conditions['data_information']['nadir_image_sizes']['Tie Points']['columns'] }}</sentinel3:columns>
+            </slstr:nadirImageSize>
+            <slstr:obliqueImageSize grid="1 km">
+              <sentinel3:startOffset>{{ conditions['data_information']['oblique_image_sizes']['1 km']['start_offset'] }}</sentinel3:startOffset>
+              <sentinel3:trackOffset>{{ conditions['data_information']['oblique_image_sizes']['1 km']['track_offset'] }}</sentinel3:trackOffset>
+              <sentinel3:rows>{{ conditions['data_information']['oblique_image_sizes']['1 km']['rows'] }}</sentinel3:rows>
+              <sentinel3:columns>{{ conditions['data_information']['oblique_image_sizes']['1 km']['columns'] }}</sentinel3:columns>
+            </slstr:obliqueImageSize>
+            <slstr:obliqueImageSize grid="0.5 km stripe A">
+              <sentinel3:startOffset>{{ conditions['data_information']['oblique_image_sizes']['0.5 km stripe A']['start_offset'] }}</sentinel3:startOffset>
+              <sentinel3:trackOffset>{{ conditions['data_information']['oblique_image_sizes']['0.5 km stripe A']['track_offset'] }}</sentinel3:trackOffset>
+              <sentinel3:rows>{{ conditions['data_information']['oblique_image_sizes']['0.5 km stripe A']['rows'] }}</sentinel3:rows>
+              <sentinel3:columns>{{ conditions['data_information']['oblique_image_sizes']['0.5 km stripe A']['columns'] }}</sentinel3:columns>
+            </slstr:obliqueImageSize>
+            <slstr:obliqueImageSize grid="0.5 km stripe B">
+              <sentinel3:startOffset>{{ conditions['data_information']['oblique_image_sizes']['0.5 km stripe B']['start_offset'] }}</sentinel3:startOffset>
+              <sentinel3:trackOffset>{{ conditions['data_information']['oblique_image_sizes']['0.5 km stripe B']['track_offset'] }}</sentinel3:trackOffset>
+              <sentinel3:rows>{{ conditions['data_information']['oblique_image_sizes']['0.5 km stripe B']['rows'] }}</sentinel3:rows>
+              <sentinel3:columns>{{ conditions['data_information']['oblique_image_sizes']['0.5 km stripe B']['columns'] }}</sentinel3:columns>
+            </slstr:obliqueImageSize>
+            <slstr:obliqueImageSize grid="F1">
+              <sentinel3:startOffset>{{ conditions['data_information']['oblique_image_sizes']['F1']['start_offset'] }}</sentinel3:startOffset>
+              <sentinel3:trackOffset>{{ conditions['data_information']['oblique_image_sizes']['F1']['track_offset'] }}</sentinel3:trackOffset>
+              <sentinel3:rows>{{ conditions['data_information']['oblique_image_sizes']['F1']['rows'] }}</sentinel3:rows>
+              <sentinel3:columns>{{ conditions['data_information']['oblique_image_sizes']['F1']['columns'] }}</sentinel3:columns>
+            </slstr:obliqueImageSize>
+            <slstr:obliqueImageSize grid="Tie Points">
+              <sentinel3:startOffset>{{ conditions['data_information']['oblique_image_sizes']['Tie Points']['start_offset'] }}</sentinel3:startOffset>
+              <sentinel3:trackOffset>{{ conditions['data_information']['oblique_image_sizes']['Tie Points']['track_offset'] }}</sentinel3:trackOffset>
+              <sentinel3:rows>{{ conditions['data_information']['oblique_image_sizes']['Tie Points']['rows'] }}</sentinel3:rows>
+              <sentinel3:columns>{{ conditions['data_information']['oblique_image_sizes']['Tie Points']['columns'] }}</sentinel3:columns>
+            </slstr:obliqueImageSize>
+            <slstr:measurementAccuracy>{{ conditions['data_information']['measurement_accuracy'] }}</slstr:measurementAccuracy>
+            <slstr:accuracyReference>{{ conditions['data_information']['accuracy_reference'] }}</slstr:accuracyReference>
+            <slstr:pixelQualitySummary grid="1 km">
+              <slstr:cosmeticPixels value="{{ conditions['pixel_classifications']['1 km']['cosmetic']['count'] }}" percentage="{{ conditions['pixel_classifications']['1 km']['cosmetic']['percent'] }}"/>
+              <slstr:duplicatedPixels value="{{ conditions['pixel_classifications']['1 km']['duplicated']['count'] }}" percentage="{{ conditions['pixel_classifications']['1 km']['duplicated']['percent'] }}"/>
+              <slstr:saturatedPixels value="{{ conditions['pixel_classifications']['1 km']['saturated']['count'] }}" percentage="{{ conditions['pixel_classifications']['1 km']['saturated']['percent'] }}"/>
+              <slstr:outOfRangePixels value="{{ conditions['pixel_classifications']['1 km']['out_of_range']['count'] }}" percentage="{{ conditions['pixel_classifications']['1 km']['out_of_range']['percent'] }}"/>
+            </slstr:pixelQualitySummary>
+            <slstr:pixelQualitySummary grid="0.5 km stripe A">
+              <slstr:cosmeticPixels value="{{ conditions['pixel_classifications']['0.5 km stripe A']['cosmetic']['count'] }}" percentage="{{ conditions['pixel_classifications']['0.5 km stripe A']['cosmetic']['percent'] }}"/>
+              <slstr:duplicatedPixels value="{{ conditions['pixel_classifications']['0.5 km stripe A']['duplicated']['count'] }}" percentage="{{ conditions['pixel_classifications']['0.5 km stripe A']['duplicated']['percent'] }}"/>
+              <slstr:saturatedPixels value="{{ conditions['pixel_classifications']['0.5 km stripe A']['saturated']['count'] }}" percentage="{{ conditions['pixel_classifications']['0.5 km stripe A']['saturated']['percent'] }}"/>
+              <slstr:outOfRangePixels value="{{ conditions['pixel_classifications']['0.5 km stripe A']['out_of_range']['count'] }}" percentage="{{ conditions['pixel_classifications']['0.5 km stripe A']['out_of_range']['percent'] }}"/>
+            </slstr:pixelQualitySummary>
+            <slstr:pixelQualitySummary grid="0.5 km stripe B">
+              <slstr:cosmeticPixels value="{{ conditions['pixel_classifications']['0.5 km stripe B']['cosmetic']['count'] }}" percentage="{{ conditions['pixel_classifications']['0.5 km stripe B']['cosmetic']['percent'] }}"/>
+              <slstr:duplicatedPixels value="{{ conditions['pixel_classifications']['0.5 km stripe B']['duplicated']['count'] }}" percentage="{{ conditions['pixel_classifications']['0.5 km stripe B']['duplicated']['percent'] }}"/>
+              <slstr:saturatedPixels value="{{ conditions['pixel_classifications']['0.5 km stripe B']['saturated']['count'] }}" percentage="{{ conditions['pixel_classifications']['0.5 km stripe B']['saturated']['percent'] }}"/>
+              <slstr:outOfRangePixels value="{{ conditions['pixel_classifications']['0.5 km stripe B']['out_of_range']['count'] }}" percentage="{{ conditions['pixel_classifications']['0.5 km stripe B']['out_of_range']['percent'] }}"/>
+            </slstr:pixelQualitySummary>
+            <slstr:pixelQualitySummary grid="F1">
+              <slstr:cosmeticPixels value="{{ conditions['pixel_classifications']['F1']['cosmetic']['count'] }}" percentage="{{ conditions['pixel_classifications']['F1']['cosmetic']['percent'] }}"/>
+              <slstr:duplicatedPixels value="{{ conditions['pixel_classifications']['F1']['duplicated']['count'] }}" percentage="{{ conditions['pixel_classifications']['F1']['duplicated']['percent'] }}"/>
+              <slstr:saturatedPixels value="{{ conditions['pixel_classifications']['F1']['saturated']['count'] }}" percentage="{{ conditions['pixel_classifications']['F1']['saturated']['percent'] }}"/>
+              <slstr:outOfRangePixels value="{{ conditions['pixel_classifications']['F1']['out_of_range']['count'] }}" percentage="{{ conditions['pixel_classifications']['F1']['out_of_range']['percent'] }}"/>
+            </slstr:pixelQualitySummary>
+            <slstr:ecmwfType timeRelevance="{{ conditions['meteo']['time_relevance'] }}">{{ conditions['meteo']['type'] }}</slstr:ecmwfType>
+            <slstr:temperatureSummary>
+              <slstr:temperature element="S1_Detector">
+                <slstr:min>{{ conditions['instrument_status']['detector_temperatures']['S1_Detector']['min'] }}</slstr:min>
+                <slstr:max>{{ conditions['instrument_status']['detector_temperatures']['S1_Detector']['max'] }}</slstr:max>
+              </slstr:temperature>
+              <slstr:temperature element="S2_Detector">
+                <slstr:min>{{ conditions['instrument_status']['detector_temperatures']['S2_Detector']['min'] }}</slstr:min>
+                <slstr:max>{{ conditions['instrument_status']['detector_temperatures']['S2_Detector']['max'] }}</slstr:max>
+              </slstr:temperature>
+              <slstr:temperature element="S3_Detector">
+                <slstr:min>{{ conditions['instrument_status']['detector_temperatures']['S3_Detector']['min'] }}</slstr:min>
+                <slstr:max>{{ conditions['instrument_status']['detector_temperatures']['S3_Detector']['max'] }}</slstr:max>
+              </slstr:temperature>
+              <slstr:temperature element="S4_Detector">
+                <slstr:min>{{ conditions['instrument_status']['detector_temperatures']['S4_Detector']['min'] }}</slstr:min>
+                <slstr:max>{{ conditions['instrument_status']['detector_temperatures']['S4_Detector']['max'] }}</slstr:max>
+              </slstr:temperature>
+              <slstr:temperature element="S5_Detector">
+                <slstr:min>{{ conditions['instrument_status']['detector_temperatures']['S5_Detector']['min'] }}</slstr:min>
+                <slstr:max>{{ conditions['instrument_status']['detector_temperatures']['S5_Detector']['max'] }}</slstr:max>
+              </slstr:temperature>
+              <slstr:temperature element="S6_Detector">
+                <slstr:min>{{ conditions['instrument_status']['detector_temperatures']['S6_Detector']['min'] }}</slstr:min>
+                <slstr:max>{{ conditions['instrument_status']['detector_temperatures']['S6_Detector']['max'] }}</slstr:max>
+              </slstr:temperature>
+              <slstr:temperature element="S7_Detector">
+                <slstr:min>{{ conditions['instrument_status']['detector_temperatures']['S7_Detector']['min'] }}</slstr:min>
+                <slstr:max>{{ conditions['instrument_status']['detector_temperatures']['S7_Detector']['max'] }}</slstr:max>
+              </slstr:temperature>
+              <slstr:temperature element="S8_Detector">
+                <slstr:min>{{ conditions['instrument_status']['detector_temperatures']['S8_Detector']['min'] }}</slstr:min>
+                <slstr:max>{{ conditions['instrument_status']['detector_temperatures']['S8_Detector']['max'] }}</slstr:max>
+              </slstr:temperature>
+              <slstr:temperature element="S9_Detector">
+                <slstr:min>{{ conditions['instrument_status']['detector_temperatures']['S9_Detector']['min'] }}</slstr:min>
+                <slstr:max>{{ conditions['instrument_status']['detector_temperatures']['S9_Detector']['max'] }}</slstr:max>
+              </slstr:temperature>
+            </slstr:temperatureSummary>
+            <slstr:bandDescriptions bands="11">
+              <sentinel3:band name="S1">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['S1']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['S1']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="S2">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['S2']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['S2']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="S3">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['S3']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['S3']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="S4">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['S4']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['S4']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="S5">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['S5']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['S5']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="S6">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['S6']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['S6']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="S7">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['S7']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['S7']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="S8">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['S8']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['S8']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="S9">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['S9']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['S9']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="F1">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['F1']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['F1']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="F2">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['F2']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['F2']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+            </slstr:bandDescriptions>
+          </slstr:slstrProductInformation>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+    <metadataObject ID="measurementOrbitReference" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Orbit Reference">
+        <xmlData>
+          <sentinel-safe:orbitReference>
+            <sentinel-safe:orbitNumber type="{{ conditions['orbit_reference']['type'] }}" groundTrackDirection="{{ PRODUCT['properties']['eopf:product']['ground_track_direction'] }}">{{ PRODUCT['properties']['eopf:product']['absolute_orbit_number'] }}</sentinel-safe:orbitNumber>
+            <sentinel-safe:relativeOrbitNumber type="start" groundTrackDirection="descending">{{ PRODUCT['properties']['eopf:product']['relative_orbit_number'] }}</sentinel-safe:relativeOrbitNumber>
+            <sentinel-safe:passNumber type="start" groundTrackDirection="descending">{{ conditions['orbit_reference']['absolute_pass_number'] }}</sentinel-safe:passNumber>
+            <sentinel-safe:relativePassNumber type="start" groundTrackDirection="descending">{{ conditions['orbit_reference']['relative_pass_number'] }}</sentinel-safe:relativePassNumber>
+            <sentinel-safe:cycleNumber>{{ conditions['orbit_reference']['cycle_number'] }}</sentinel-safe:cycleNumber>
+            <sentinel-safe:phaseIdentifier>{{ conditions['orbit_reference']['phase_identifier'] }}</sentinel-safe:phaseIdentifier>
+            <sentinel-safe:elementSet>
+              <sentinel-safe:ephemeris>
+                <sentinel-safe:epoch type="TAI">{{ conditions['orbit_reference']['ephemeris']['start']['TAI'] }}</sentinel-safe:epoch>
+                <sentinel-safe:epoch type="UTC">{{ conditions['orbit_reference']['ephemeris']['start']['UTC'] }}</sentinel-safe:epoch>
+                <sentinel-safe:epoch type="UT1">{{ conditions['orbit_reference']['ephemeris']['start']['UT1'] }}</sentinel-safe:epoch>
+                <sentinel-safe:position>
+                  <sentinel-safe:x>{{ conditions['orbit_reference']['ephemeris']['start']['position']['x'] }}</sentinel-safe:x>
+                  <sentinel-safe:y>{{ conditions['orbit_reference']['ephemeris']['start']['position']['y'] }}</sentinel-safe:y>
+                  <sentinel-safe:z>{{ conditions['orbit_reference']['ephemeris']['start']['position']['z'] }}</sentinel-safe:z>
+                </sentinel-safe:position>
+                <sentinel-safe:velocity>
+                  <sentinel-safe:x>{{ conditions['orbit_reference']['ephemeris']['start']['velocity']['x'] }}</sentinel-safe:x>
+                  <sentinel-safe:y>{{ conditions['orbit_reference']['ephemeris']['start']['velocity']['y'] }}</sentinel-safe:y>
+                  <sentinel-safe:z>{{ conditions['orbit_reference']['ephemeris']['start']['velocity']['z'] }}</sentinel-safe:z>
+                </sentinel-safe:velocity>
+              </sentinel-safe:ephemeris>
+              <sentinel-safe:ephemeris>
+                <sentinel-safe:epoch type="TAI">{{ conditions['orbit_reference']['ephemeris']['stop']['TAI'] }}</sentinel-safe:epoch>
+                <sentinel-safe:epoch type="UTC">{{ conditions['orbit_reference']['ephemeris']['stop']['UTC'] }}</sentinel-safe:epoch>
+                <sentinel-safe:epoch type="UT1">{{ conditions['orbit_reference']['ephemeris']['stop']['UT1'] }}</sentinel-safe:epoch>
+                <sentinel-safe:position>
+                  <sentinel-safe:x>{{ conditions['orbit_reference']['ephemeris']['stop']['position']['x'] }}</sentinel-safe:x>
+                  <sentinel-safe:y>{{ conditions['orbit_reference']['ephemeris']['stop']['position']['y'] }}</sentinel-safe:y>
+                  <sentinel-safe:z>{{ conditions['orbit_reference']['ephemeris']['stop']['position']['z'] }}</sentinel-safe:z>
+                </sentinel-safe:position>
+                <sentinel-safe:velocity>
+                  <sentinel-safe:x>{{ conditions['orbit_reference']['ephemeris']['stop']['velocity']['x'] }}</sentinel-safe:x>
+                  <sentinel-safe:y>{{ conditions['orbit_reference']['ephemeris']['stop']['velocity']['y'] }}</sentinel-safe:y>
+                  <sentinel-safe:z>{{ conditions['orbit_reference']['ephemeris']['stop']['velocity']['z'] }}</sentinel-safe:z>
+                </sentinel-safe:velocity>
+              </sentinel-safe:ephemeris>
+            </sentinel-safe:elementSet>
+          </sentinel-safe:orbitReference>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+    <metadataObject ID="measurementQualityInformation" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Quality Information">
+        <xmlData>
+          <sentinel-safe:qualityInformation>
+            <sentinel-safe:extension>
+              <sentinel3:productQuality>
+                <sentinel3:onlineQualityCheck>PASSED</sentinel3:onlineQualityCheck>
+              </sentinel3:productQuality>
+            </sentinel-safe:extension>
+          </sentinel-safe:qualityInformation>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+    <metadataObject ID="processing" classification="PROVENANCE" category="PDI">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Processing">
+        <xmlData>
+          <sentinel-safe:processing name="DataProcessing" outputLevel="1" start="2022-01-18T11:03:08.000000" stop="2022-01-18T11:03:09.847291">
+            <sentinel-safe:facility name="Land SLSTR and SYN Processing and Archiving Centre [LN2]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+              <sentinel-safe:hardware name="OPE"/>
+              <sentinel-safe:software name="PUG" version="03.39"/>
+            </sentinel-safe:facility>
+            <sentinel-safe:resource name="S3IPF.PDS.005.1 - Product Data Format Specification - SLSTR Level 1 Products" role="Product Data Format Specification" version="2.9"/>
+            <sentinel-safe:resource name="Metadata Specification, Excel document S3IPF.PDS.008" role="Metadata Specification" version="3.7"/>
+            <sentinel-safe:resource name="S3A_SL_1_RBT____20220118T083500_20220118T084000_20220118T101958_0299_081_064______LN2_O_NR_004.SEN3" role="L1 Product">
+              <sentinel-safe:processing name="DataProcessing" outputLevel="1" start="2022-01-18T10:19:32.373328" stop="2022-01-18T11:00:36.660762">
+                <sentinel-safe:facility name="{{ PRODUCT['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">
+                  <sentinel-safe:hardware name="OPE"/>
+                  <sentinel-safe:software name="IPF-SL-1" version="06.18"/>
+                </sentinel-safe:facility>
+                <sentinel-safe:resource name="S3__AX___CLM_AX_20000101T000000_20991231T235959_20151214T120000___________________MPC_O_AL_001.SEN3" role="Coastline Mask file">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3__AX___DEM_AX_20000101T000000_20991231T235959_20151214T120000___________________MPC_O_AL_001.SEN3" role="Digital Elevation Model GETASSE30V2">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                           </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                  <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                    <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="2.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3__AX___LWM_AX_20000101T000000_20991231T235959_20151214T120000___________________MPC_O_AL_001.SEN3" role="Land/Water Mask file">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3__AX___MF1_AX_20220117T060000_20220117T180000_20220117T055707___________________ECW_O_NR_001.SEN3" role="ECMWF Meteorological Data (Forecast ) FC SFC and FC PL">
+                  <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                    <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="2.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3__AX___MF1_AX_20220117T120000_20220118T000000_20220117T055707___________________ECW_O_NR_001.SEN3" role="ECMWF Meteorological Data (Forecast ) FC SFC and FC PL">
+                  <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                    <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="2.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3__AX___MF1_AX_20220117T180000_20220118T060000_20220117T175850___________________ECW_O_NR_001.SEN3" role="ECMWF Meteorological Data (Forecast ) FC SFC and FC PL">
+                  <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                    <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="2.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3__AX___MF1_AX_20220118T000000_20220118T120000_20220117T175848___________________ECW_O_NR_001.SEN3" role="ECMWF Meteorological Data (Forecast ) FC SFC and FC PL">
+                  <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                    <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="2.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3__AX___MF1_AX_20220118T060000_20220118T180000_20220118T055851___________________ECW_O_NR_001.SEN3" role="ECMWF Meteorological Data (Forecast ) FC SFC and FC PL">
+                  <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                    <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="2.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3__AX___MF1_AX_20220118T120000_20220119T000000_20220118T055903___________________ECW_O_NR_001.SEN3" role="ECMWF Meteorological Data (Forecast ) FC SFC and FC PL">
+                  <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                    <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="2.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3__AX___OOM_AX_20000101T000000_20991231T235959_20151214T120000___________________MPC_O_AL_001.SEN3" role="Open Ocean Mask file">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                  <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                    <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="2.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3__AX___TRM_AX_20000101T000000_20991231T235959_20151214T120000___________________MPC_O_AL_001.SEN3" role="Tidal Regions Mask file">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_0_SLT____20220118T083000_20220118T083500_20220118T101842_0299_081_064______LN2_O_NR_002.SEN3" role="L0 Product">
+                  <sentinel-safe:processing name="DataProcessing" outputLevel="0" start="2022-01-18T10:18:39.407984" stop="2022-01-18T10:18:52.148426">
+                    <sentinel-safe:facility name="Land SLSTR and SYN Processing and Archiving Centre [LN2]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="IPF-0" version="06.13"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_SL_0_SLT__G_20220118T083018_20220118T083518_20220118T101721_0300______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_TM_0_NAT____20220118T082501_20220118T100554_20220118T101736_6052_081_064______LN2_O_AL_002.SEN3" role="Orbit File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_TM_0_NAT____20220118T082501_20220118T100554_20220118T101736_6052_081_064______LN2_O_AL_002.SEN3" role="L0 Product">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_TM_0_NAT____20220118T082501_20220118T100554_20220118T101736_6052_081_064______LN2_O_AL_002.SEN3" role="Orbit File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_TM_0_NAT____20220118T082501_20220118T100554_20220118T101736_6052_081_064______LN2_O_AL_002.SEN3" role="L0 Product">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_0_SLT____20220118T083500_20220118T084000_20220118T101846_0299_081_064______LN2_O_NR_002.SEN3" role="L0 Product">
+                  <sentinel-safe:processing name="DataProcessing" outputLevel="0" start="2022-01-18T10:18:39.293196" stop="2022-01-18T10:18:56.440189">
+                    <sentinel-safe:facility name="Land SLSTR and SYN Processing and Archiving Centre [LN2]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="IPF-0" version="06.13"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_SL_0_SLT__G_20220118T083518_20220118T084018_20220118T101722_0300______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_TM_0_NAT____20220118T082501_20220118T100554_20220118T101736_6052_081_064______LN2_O_AL_002.SEN3" role="Orbit File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_TM_0_NAT____20220118T082501_20220118T100554_20220118T101736_6052_081_064______LN2_O_AL_002.SEN3" role="L0 Product">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_TM_0_NAT____20220118T082501_20220118T100554_20220118T101736_6052_081_064______LN2_O_AL_002.SEN3" role="Orbit File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_TM_0_NAT____20220118T082501_20220118T100554_20220118T101736_6052_081_064______LN2_O_AL_002.SEN3" role="L0 Product">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_0_SLT____20220118T084000_20220118T084500_20220118T101841_0299_081_064______LN2_O_NR_002.SEN3" role="L0 Product">
+                  <sentinel-safe:processing name="DataProcessing" outputLevel="0" start="2022-01-18T10:18:40.299440" stop="2022-01-18T10:18:51.133888">
+                    <sentinel-safe:facility name="Land SLSTR and SYN Processing and Archiving Centre [LN2]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="IPF-0" version="06.13"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_SL_0_SLT__G_20220118T084018_20220118T084518_20220118T101723_0300______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_TM_0_NAT____20220118T082501_20220118T100554_20220118T101736_6052_081_064______LN2_O_AL_002.SEN3" role="Orbit File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_TM_0_NAT____20220118T082501_20220118T100554_20220118T101736_6052_081_064______LN2_O_AL_002.SEN3" role="L0 Product">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_TM_0_NAT____20220118T082501_20220118T100554_20220118T101736_6052_081_064______LN2_O_AL_002.SEN3" role="Orbit File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_TM_0_NAT____20220118T082501_20220118T100554_20220118T101736_6052_081_064______LN2_O_AL_002.SEN3" role="L0 Product">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_ADJ_AX_20160216T000000_20991231T235959_20180202T120000___________________MPC_O_AL_001.SEN3" role="SLSTR AVHRR/SLSTR Adjustement Parameters Data File">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_ANC_AX_20160216T000000_20991231T235959_20190912T120000___________________MPC_O_AL_010.SEN3" role="SLSTR Ancillary data file">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_CDP_AX_20160216T000000_20991231T235959_20180202T120000___________________MPC_O_AL_001.SEN3" role="SLSTR Conditional Probability LUT - Cloudy Conditions Data File">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_CLO_AX_20160216T000000_20991231T235959_20180202T120000___________________MPC_O_AL_006.SEN3" role="SLSTR Cloud LUT Data File">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_CLP_AX_20160216T000000_20991231T235959_20180202T120000___________________MPC_O_AL_001.SEN3" role="SLSTR Conditional Probability LUT - Clear Conditions Data File">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_ESSTAX_20160216T000000_20991231T235959_20180202T120000___________________MPC_O_AL_001.SEN3" role="SLSTR Map of SST Uncertainties Data File">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_GEC_AX_20190101T000000_20991231T235959_20191010T120000___________________MPC_O_AL_009.SEN3" role="SLSTR Geometric Calibration Data File">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_GEO_AX_20160216T000000_20991231T235959_20190912T120000___________________MPC_O_AL_008.SEN3" role="SLSTR Geometry Data file">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_IRE_AX_20160216T000000_20991231T235959_20180202T120000___________________MPC_O_AL_001.SEN3" role="SLSTR Input Land Surface IR Emissivity Data File">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_LCC_AX_20160216T000000_20991231T235959_20201015T120000___________________MPC_O_AL_002.SEN3" role="SLSTR Input Land Cloud Coefficient Data File">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_NAS4AX_20160216T000000_20991231T235959_20180202T120000___________________MPC_O_AL_010.SEN3" role="SLSTR Visible and shortwave infrared (Visible-SWIR) characterisation data file S4 NADIR Stripe A">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_NAS5AX_20160216T000000_20991231T235959_20180202T120000___________________MPC_O_AL_010.SEN3" role="SLSTR Visible and shortwave infrared (Visible-SWIR) characterisation data file S5 NADIR Stripe A">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_NAS6AX_20160216T000000_20991231T235959_20180202T120000___________________MPC_O_AL_010.SEN3" role="SLSTR Visible and shortwave infrared (Visible-SWIR) characterisation data file S6 NADIR Stripe A">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_NBS4AX_20160216T000000_20991231T235959_20180202T120000___________________MPC_O_AL_010.SEN3" role="SLSTR Visible and shortwave infrared (Visible-SWIR) characterisation data file S4 NADIR Stripe B">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_NBS5AX_20160216T000000_20991231T235959_20180202T120000___________________MPC_O_AL_010.SEN3" role="SLSTR Visible and shortwave infrared (Visible-SWIR) characterisation data file S5 NADIR Stripe B">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_NBS6AX_20160216T000000_20991231T235959_20180202T120000___________________MPC_O_AL_010.SEN3" role="SLSTR Visible and shortwave infrared (Visible-SWIR) characterisation data file S6 NADIR Stripe B">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_N_F1AX_20160216T000000_20991231T235959_20170324T120000___________________MPC_O_AL_006.SEN3" role="SLSTR Thermal infrared (TIR) characterisation data file F1 NADIR">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_N_F2AX_20160216T000000_20991231T235959_20170324T120000___________________MPC_O_AL_006.SEN3" role="SLSTR Thermal infrared (TIR) characterisation data file F2 NADIR">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_N_S1AX_20160216T000000_20991231T235959_20180202T120000___________________MPC_O_AL_009.SEN3" role="SLSTR Visible and shortwave infrared (Visible-SWIR) characterisation data file S1 NADIR">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_N_S2AX_20160216T000000_20991231T235959_20180202T120000___________________MPC_O_AL_009.SEN3" role="SLSTR Visible and shortwave infrared (Visible-SWIR) characterisation data file S2 NADIR">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_N_S3AX_20160216T000000_20991231T235959_20180202T120000___________________MPC_O_AL_009.SEN3" role="SLSTR Visible and shortwave infrared (Visible-SWIR) characterisation data file S3 NADIR">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_N_S7AX_20160216T000000_20991231T235959_20170324T120000___________________MPC_O_AL_006.SEN3" role="SLSTR Thermal infrared (TIR) characterisation data file S7 NADIR">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_N_S8AX_20160216T000000_20991231T235959_20170324T120000___________________MPC_O_AL_006.SEN3" role="SLSTR Thermal infrared (TIR) characterisation data file S8 NADIR">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_N_S9AX_20160216T000000_20991231T235959_20170324T120000___________________MPC_O_AL_006.SEN3" role="SLSTR Thermal infrared (TIR) characterisation data file S9 NADIR">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_OAS4AX_20160418T094050_20991231T235959_20180202T120000___________________MPC_O_AL_012.SEN3" role="SLSTR Visible and shortwave infrared (Visible-SWIR) characterisation data file S4 OBLIQUE Stripe A">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_OAS5AX_20160418T094050_20991231T235959_20180202T120000___________________MPC_O_AL_012.SEN3" role="SLSTR Visible and shortwave infrared (Visible-SWIR) characterisation data file S5 OBLIQUE Stripe A">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_OAS6AX_20160418T094050_20991231T235959_20180202T120000___________________MPC_O_AL_012.SEN3" role="SLSTR Visible and shortwave infrared (Visible-SWIR) characterisation data file S6 OBLIQUE Stripe A">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_OBS4AX_20160418T094050_20991231T235959_20180202T120000___________________MPC_O_AL_012.SEN3" role="SLSTR Visible and shortwave infrared (Visible-SWIR) characterisation data file S4 OBLIQUE Stripe B">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_OBS5AX_20160418T094050_20991231T235959_20180202T120000___________________MPC_O_AL_012.SEN3" role="SLSTR Visible and shortwave infrared (Visible-SWIR) characterisation data file S5 OBLIQUE Stripe B">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_OBS6AX_20160418T094050_20991231T235959_20180202T120000___________________MPC_O_AL_012.SEN3" role="SLSTR Visible and shortwave infrared (Visible-SWIR) characterisation data file S6 OBLIQUE Stripe B">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_O_F1AX_20160216T000000_20991231T235959_20170324T120000___________________MPC_O_AL_006.SEN3" role="SLSTR Thermal infrared (TIR) characterisation data file F1 OBLIQUE">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_O_F2AX_20160216T000000_20991231T235959_20170324T120000___________________MPC_O_AL_006.SEN3" role="SLSTR Thermal infrared (TIR) characterisation data file F2 OBLIQUE">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_O_S1AX_20160418T094050_20991231T235959_20180202T120000___________________MPC_O_AL_011.SEN3" role="SLSTR Visible and shortwave infrared (Visible-SWIR) characterisation data file S1 OBLIQUE">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_O_S2AX_20160418T094050_20991231T235959_20180202T120000___________________MPC_O_AL_011.SEN3" role="SLSTR Visible and shortwave infrared (Visible-SWIR) characterisation data file S2 OBLIQUE">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_O_S3AX_20160418T094050_20991231T235959_20180202T120000___________________MPC_O_AL_011.SEN3" role="SLSTR Visible and shortwave infrared (Visible-SWIR) characterisation data file S3 OBLIQUE">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_O_S7AX_20160216T000000_20991231T235959_20170324T120000___________________MPC_O_AL_006.SEN3" role="SLSTR Thermal infrared (TIR) characterisation data file S7 OBLIQUE">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_O_S8AX_20160216T000000_20991231T235959_20170324T120000___________________MPC_O_AL_006.SEN3" role="SLSTR Thermal infrared (TIR) characterisation data file S8 OBLIQUE">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_O_S9AX_20160216T000000_20991231T235959_20170324T120000___________________MPC_O_AL_006.SEN3" role="SLSTR Thermal infrared (TIR) characterisation data file S9 OBLIQUE">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_PCP_AX_20160216T000000_20991231T235959_20190912T120000___________________MPC_O_AL_012.SEN3" role="SLSTR Processing Control Parameter File">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_RTT_AX_20160216T000000_20991231T235959_20180202T120000___________________MPC_O_AL_001.SEN3" role="SLSTR RTTOV Coefficients Data File">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_VIC_AX_20160216T000000_20991231T235959_20161012T120000___________________MPC_O_AL_004.SEN3" role="SLSTR Vicarious Calibration Data File">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_SL_1_VSC_AX_20220118T061851_20500101T000000_20220118T083805___________________LN2_O_NN____.SEN3" role="SLSTR VISCAL Data file">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="Land SLSTR and SYN Processing and Archiving Centre [LN2]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="IPF-SL-1" version="06.18"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3__SL_2_LSTBAX_20000101T000000_20991231T235959_20151214T120000___________________MPC_O_AL_001.SEN3" role="SLSTR LST biome data file">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_TM_0_NAT____20220118T064337_20220118T082500_20220118T083416_6083_081_063______LN2_O_AL_002.SEN3" role="Orbit File">
+                           </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_TM_0_NAT____20220118T064337_20220118T082500_20220118T083416_6083_081_063______LN2_O_AL_002.SEN3" role="L0 Product">
+                  <sentinel-safe:processing name="DataProcessing" outputLevel="0" start="2022-01-18T08:34:14.438874" stop="2022-01-18T08:34:27.073642">
+                    <sentinel-safe:facility name="Land SLSTR and SYN Processing and Archiving Centre [LN2]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="IPF-0" version="06.13"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220118T064355_20220118T082518_20220118T083402_6083______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_TM_0_NAT____20220118T064337_20220118T082450_20220118T082718_6073_081_063______LN2_O_AL_002.SEN3" role="Orbit File">
+                           </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_TM_0_NAT____20220118T064337_20220118T082450_20220118T082718_6073_081_063______LN2_O_AL_002.SEN3" role="L0 Product">
+                  <sentinel-safe:processing name="DataProcessing" outputLevel="0" start="2022-01-18T08:27:14.461754" stop="2022-01-18T08:27:28.410881">
+                    <sentinel-safe:facility name="Land SLSTR and SYN Processing and Archiving Centre [LN2]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="IPF-0" version="06.13"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220118T064355_20220118T082508_20220118T082651_6073______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_TM_0_NAT____20220118T082501_20220118T100534_20220118T100855_6033_081_064______LN2_O_AL_002.SEN3" role="Orbit File">
+                           </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_TM_0_NAT____20220118T082501_20220118T100534_20220118T100855_6033_081_064______LN2_O_AL_002.SEN3" role="L0 Product">
+                  <sentinel-safe:processing name="DataProcessing" outputLevel="0" start="2022-01-18T10:08:55.126709" stop="2022-01-18T10:09:08.169991">
+                    <sentinel-safe:facility name="Land SLSTR and SYN Processing and Archiving Centre [LN2]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="IPF-0" version="06.13"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220118T082519_20220118T100552_20220118T100830_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_TM_0_NAT____20220118T082501_20220118T100554_20220118T101736_6052_081_064______LN2_O_AL_002.SEN3" role="Orbit File">
+                           </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_TM_0_NAT____20220118T082501_20220118T100554_20220118T101736_6052_081_064______LN2_O_AL_002.SEN3" role="L0 Product">
+                  <sentinel-safe:processing name="DataProcessing" outputLevel="0" start="2022-01-18T10:17:34.500709" stop="2022-01-18T10:17:50.358195">
+                    <sentinel-safe:facility name="Land SLSTR and SYN Processing and Archiving Centre [LN2]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="IPF-0" version="06.13"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220115T000000_20220125T000000_20220118T065346___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220118T082519_20220118T100612_20220118T101713_6053______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3IPF PDS 005.1 - i2r9 - Product Data Format Specification - SLSTR Level 1" role="Product Data Format Specification - SLSTR">
+                           </sentinel-safe:resource>
+              </sentinel-safe:processing>
+            </sentinel-safe:resource>
+          </sentinel-safe:processing>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+    <metadataObject ID="SLSTR_CARTESIAN_AN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_CARTESIAN_AN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_CARTESIAN_AO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_CARTESIAN_AO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_CARTESIAN_BN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_CARTESIAN_BN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_CARTESIAN_BO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_CARTESIAN_BO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_CARTESIAN_FN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_CARTESIAN_FN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_CARTESIAN_FO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_CARTESIAN_FO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_CARTESIAN_IN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_CARTESIAN_IN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_CARTESIAN_IO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_CARTESIAN_IO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_F1_QUALITY_FN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_F1_QUALITY_FN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_F1_QUALITY_FO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_F1_QUALITY_FO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_F2_QUALITY_IN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_F2_QUALITY_IN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_F2_QUALITY_IO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_F2_QUALITY_IO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_FLAGS_AN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_FLAGS_AN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_FLAGS_AO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_FLAGS_AO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_FLAGS_BN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_FLAGS_BN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_FLAGS_BO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_FLAGS_BO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_FLAGS_FN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_FLAGS_FN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_FLAGS_FO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_FLAGS_FO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_FLAGS_IN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_FLAGS_IN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_FLAGS_IO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_FLAGS_IO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_GEODETIC_AN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_GEODETIC_AN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_GEODETIC_AO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_GEODETIC_AO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_GEODETIC_BN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_GEODETIC_BN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_GEODETIC_BO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_GEODETIC_BO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_GEODETIC_FN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_GEODETIC_FN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_GEODETIC_FO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_GEODETIC_FO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_GEODETIC_IN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_GEODETIC_IN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_GEODETIC_IO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_GEODETIC_IO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_GEODETIC_TX_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_GEODETIC_TX_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_GEOMETRY_TN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_GEOMETRY_TN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_GEOMETRY_TO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_GEOMETRY_TO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_INDICES_AN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_INDICES_AN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_INDICES_AO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_INDICES_AO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_INDICES_BN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_INDICES_BN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_INDICES_BO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_INDICES_BO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_INDICES_FN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_INDICES_FN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_INDICES_FO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_INDICES_FO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_INDICES_IN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_INDICES_IN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_INDICES_IO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_INDICES_IO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_MET_TX_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_MET_TX_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S1_QUALITY_AN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S1_QUALITY_AN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S1_QUALITY_AO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S1_QUALITY_AO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S2_QUALITY_AN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S2_QUALITY_AN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S2_QUALITY_AO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S2_QUALITY_AO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S3_QUALITY_AN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S3_QUALITY_AN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S3_QUALITY_AO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S3_QUALITY_AO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S4_QUALITY_AN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S4_QUALITY_AN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S4_QUALITY_AO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S4_QUALITY_AO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S4_QUALITY_BN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S4_QUALITY_BN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S4_QUALITY_BO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S4_QUALITY_BO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S5_QUALITY_AN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S5_QUALITY_AN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S5_QUALITY_AO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S5_QUALITY_AO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S5_QUALITY_BN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S5_QUALITY_BN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S5_QUALITY_BO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S5_QUALITY_BO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S6_QUALITY_AN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S6_QUALITY_AN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S6_QUALITY_AO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S6_QUALITY_AO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S6_QUALITY_BN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S6_QUALITY_BN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S6_QUALITY_BO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S6_QUALITY_BO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S7_QUALITY_IN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S7_QUALITY_IN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S7_QUALITY_IO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S7_QUALITY_IO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S8_QUALITY_IN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S8_QUALITY_IN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S8_QUALITY_IO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S8_QUALITY_IO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S9_QUALITY_IN_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S9_QUALITY_IN_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_S9_QUALITY_IO_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_S9_QUALITY_IO_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_TIME_A_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_TIME_A_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_TIME_B_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_TIME_B_Data"/>
+    </metadataObject>
+    <metadataObject ID="SLSTR_TIME_I_Annotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="SLSTR_TIME_I_Data"/>
+    </metadataObject>
+  </metadataSection>
+  <dataObjectSection>
+    <dataObject ID="ADFData">
+      <byteStream mimeType="application/x-netcdf" size="160398">
+        <fileLocation locatorType="URL" textInfo="VISCAL data obtained from input VISCAL ADF" href="./viscal.nc"/>
+        <checksum checksumName="MD5">a2317bf50ec70057326b9d350fddfd31</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_CARTESIAN_AN_Data">
+      <byteStream mimeType="application/x-netcdf" size="19019452">
+        <fileLocation locatorType="URL" textInfo="Full resolution cartesian coordinates for the A stripe grid, nadir view" href="./cartesian_an.nc"/>
+        <checksum checksumName="MD5">f93b3c983064fdf54af789ec187e48cb</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_CARTESIAN_AO_Data">
+      <byteStream mimeType="application/x-netcdf" size="10463379">
+        <fileLocation locatorType="URL" textInfo="Full resolution cartesian coordinates for the A stripe grid, oblique view" href="./cartesian_ao.nc"/>
+        <checksum checksumName="MD5">fef400a19fb2a009a1ed5f2dba5d1b11</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_CARTESIAN_BN_Data">
+      <byteStream mimeType="application/x-netcdf" size="18982470">
+        <fileLocation locatorType="URL" textInfo="Full resolution cartesian coordinates for the B stripe grid, nadir view" href="./cartesian_bn.nc"/>
+        <checksum checksumName="MD5">d046b942888836ea6ad247018ef7f895</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_CARTESIAN_BO_Data">
+      <byteStream mimeType="application/x-netcdf" size="10573237">
+        <fileLocation locatorType="URL" textInfo="Full resolution cartesian coordinates for the B stripe grid, oblique view" href="./cartesian_bo.nc"/>
+        <checksum checksumName="MD5">1a7d2ab9cd0f6762596bd54d4466a64f</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_CARTESIAN_FN_Data">
+      <byteStream mimeType="application/x-netcdf" size="4990841">
+        <fileLocation locatorType="URL" textInfo="Full resolution cartesian coordinates for the 1km F1 grid, nadir view" href="./cartesian_fn.nc"/>
+        <checksum checksumName="MD5">f3e24f660874c626f0e54b7f33090129</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_CARTESIAN_FO_Data">
+      <byteStream mimeType="application/x-netcdf" size="2907423">
+        <fileLocation locatorType="URL" textInfo="Full resolution cartesian coordinates for the 1km F1 grid, oblique view" href="./cartesian_fo.nc"/>
+        <checksum checksumName="MD5">2a2773a6c4c9dd0659a94aabbad3490f</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_CARTESIAN_IN_Data">
+      <byteStream mimeType="application/x-netcdf" size="4952653">
+        <fileLocation locatorType="URL" textInfo="Full resolution cartesian coordinates for the 1km TIR grid, nadir view" href="./cartesian_in.nc"/>
+        <checksum checksumName="MD5">fa64ae754af639e4f564c1b04721428c</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_CARTESIAN_IO_Data">
+      <byteStream mimeType="application/x-netcdf" size="2905278">
+        <fileLocation locatorType="URL" textInfo="Full resolution cartesian coordinates for the 1km TIR grid, oblique view" href="./cartesian_io.nc"/>
+        <checksum checksumName="MD5">3b5eb628b47b56bd811779c79fec4752</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_CARTESIAN_TX_Data">
+      <byteStream mimeType="application/x-netcdf" size="42818">
+        <fileLocation locatorType="URL" textInfo="16km cartesian coordinates" href="./cartesian_tx.nc"/>
+        <checksum checksumName="MD5">3be7db06b497d040176b04610466f13b</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_F1_BT_FN_Data">
+      <byteStream mimeType="application/x-netcdf" size="2899526">
+        <fileLocation locatorType="URL" textInfo="Gridded pixel brightness temperature for channel F1 (1km F1 grid, nadir view)" href="./F1_BT_fn.nc"/>
+        <checksum checksumName="MD5">4485910f5dde4e53a94e22c33d1ab424</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_F1_BT_FO_Data">
+      <byteStream mimeType="application/x-netcdf" size="1592329">
+        <fileLocation locatorType="URL" textInfo="Gridded pixel brightness temperature for channel F1 (1km F1 grid, oblique view)" href="./F1_BT_fo.nc"/>
+        <checksum checksumName="MD5">befa4bf3cfa33535b8926591a0534150</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_F1_QUALITY_FN_Data">
+      <byteStream mimeType="application/x-netcdf" size="111003">
+        <fileLocation locatorType="URL" textInfo="Thermal Infrared quality annotations for channel F1 (1km F1 grid, nadir view)" href="./F1_quality_fn.nc"/>
+        <checksum checksumName="MD5">d9860194d03503f344f7335982f9d95b</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_F1_QUALITY_FO_Data">
+      <byteStream mimeType="application/x-netcdf" size="113341">
+        <fileLocation locatorType="URL" textInfo="Thermal Infrared quality annotations for channel F1 (1km F1 grid, oblique view)" href="./F1_quality_fo.nc"/>
+        <checksum checksumName="MD5">e0e578e8069568e713985f411da63137</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_F2_BT_IN_Data">
+      <byteStream mimeType="application/x-netcdf" size="2680453">
+        <fileLocation locatorType="URL" textInfo="Gridded pixel brightness temperature for channel F2 (1km TIR grid, nadir view)" href="./F2_BT_in.nc"/>
+        <checksum checksumName="MD5">86f30fc0f88682da8400ebcae6273e91</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_F2_BT_IO_Data">
+      <byteStream mimeType="application/x-netcdf" size="1517021">
+        <fileLocation locatorType="URL" textInfo="Gridded pixel brightness temperature for channel F1 (1km TIR grid, oblique view)" href="./F2_BT_io.nc"/>
+        <checksum checksumName="MD5">72bfc699dd275e6892136c400a1eac2f</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_F2_QUALITY_IN_Data">
+      <byteStream mimeType="application/x-netcdf" size="111455">
+        <fileLocation locatorType="URL" textInfo="Thermal Infrared quality annotations for channel F2 (1km TIR grid, nadir view)" href="./F2_quality_in.nc"/>
+        <checksum checksumName="MD5">4a6068bf96215c96bd9cc619fe3a4db7</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_F2_QUALITY_IO_Data">
+      <byteStream mimeType="application/x-netcdf" size="113538">
+        <fileLocation locatorType="URL" textInfo="Thermal Infrared quality annotations for channel F2 (1km TIR grid, oblique view)" href="./F2_quality_io.nc"/>
+        <checksum checksumName="MD5">7f23cb649bb3deff39d7a5cd41d4c23d</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_FLAGS_AN_Data">
+      <byteStream mimeType="application/x-netcdf" size="3870032">
+        <fileLocation locatorType="URL" textInfo="Global flags for the A stripe grid, nadir view" href="./flags_an.nc"/>
+        <checksum checksumName="MD5">db272e5bb31fce46354724ef4806a7c1</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_FLAGS_AO_Data">
+      <byteStream mimeType="application/x-netcdf" size="2025688">
+        <fileLocation locatorType="URL" textInfo="Global flags for the A stripe grid, oblique view" href="./flags_ao.nc"/>
+        <checksum checksumName="MD5">3a5438e8d84cf7a682ed3aa0044d6ad9</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_FLAGS_BN_Data">
+      <byteStream mimeType="application/x-netcdf" size="3847358">
+        <fileLocation locatorType="URL" textInfo="Global flags for the B stripe grid, nadir view" href="./flags_bn.nc"/>
+        <checksum checksumName="MD5">4708dcb9eeb63fe994bec585e09be8ae</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_FLAGS_BO_Data">
+      <byteStream mimeType="application/x-netcdf" size="2063749">
+        <fileLocation locatorType="URL" textInfo="Global flags for the B stripe grid, oblique view" href="./flags_bo.nc"/>
+        <checksum checksumName="MD5">ef26718ec4245990091e24caeb64b103</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_FLAGS_FN_Data">
+      <byteStream mimeType="application/x-netcdf" size="1290648">
+        <fileLocation locatorType="URL" textInfo="Global flags for the 1km F1 grid, nadir view" href="./flags_fn.nc"/>
+        <checksum checksumName="MD5">6916dbf0c5d8f886f01f2ece216ab8f4</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_FLAGS_FO_Data">
+      <byteStream mimeType="application/x-netcdf" size="715921">
+        <fileLocation locatorType="URL" textInfo="Global flags for the 1km F1 grid, oblique view" href="./flags_fo.nc"/>
+        <checksum checksumName="MD5">6e9d1cf89800ee431fb0646f8b6c7f78</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_FLAGS_IN_Data">
+      <byteStream mimeType="application/x-netcdf" size="1413507">
+        <fileLocation locatorType="URL" textInfo="Global flags for the 1km TIR grid, nadir view" href="./flags_in.nc"/>
+        <checksum checksumName="MD5">2c0a84fddc61f46638351d424b9e8804</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_FLAGS_IO_Data">
+      <byteStream mimeType="application/x-netcdf" size="799970">
+        <fileLocation locatorType="URL" textInfo="Global flags for the 1km TIR grid, oblique view" href="./flags_io.nc"/>
+        <checksum checksumName="MD5">06a918429759f08b0ad5dd2d4f3b410a</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_GEODETIC_AN_Data">
+      <byteStream mimeType="application/x-netcdf" size="33737025">
+        <fileLocation locatorType="URL" textInfo="Full resolution geodetic coordinates for the A stripe grid, nadir view" href="./geodetic_an.nc"/>
+        <checksum checksumName="MD5">e9ae6e04a033a915eda50c7f910047b6</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_GEODETIC_AO_Data">
+      <byteStream mimeType="application/x-netcdf" size="18592821">
+        <fileLocation locatorType="URL" textInfo="Full resolution geodetic coordinates for the A stripe grid, oblique view" href="./geodetic_ao.nc"/>
+        <checksum checksumName="MD5">98415381db12f8aba2a9844cfe52afc2</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_GEODETIC_BN_Data">
+      <byteStream mimeType="application/x-netcdf" size="33582959">
+        <fileLocation locatorType="URL" textInfo="Full resolution geodetic coordinates for the B stripe grid, nadir view" href="./geodetic_bn.nc"/>
+        <checksum checksumName="MD5">1997d3a87778237202113accb5adeca5</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_GEODETIC_BO_Data">
+      <byteStream mimeType="application/x-netcdf" size="18751613">
+        <fileLocation locatorType="URL" textInfo="Full resolution geodetic coordinates for the B stripe grid, oblique view" href="./geodetic_bo.nc"/>
+        <checksum checksumName="MD5">a5d9052ec7e9cf00206ece0c62c44210</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_GEODETIC_FN_Data">
+      <byteStream mimeType="application/x-netcdf" size="9158750">
+        <fileLocation locatorType="URL" textInfo="Full resolution geodetic coordinates for the 1km F1 grid, nadir view" href="./geodetic_fn.nc"/>
+        <checksum checksumName="MD5">19bd8d3c439ed1777eabe6bac5bbbf49</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_GEODETIC_FO_Data">
+      <byteStream mimeType="application/x-netcdf" size="5198279">
+        <fileLocation locatorType="URL" textInfo="Full resolution geodetic coordinates for the 1km F1 grid, oblique view" href="./geodetic_fo.nc"/>
+        <checksum checksumName="MD5">c1e3ad7d029e5bb96de36b9b0d65ab5c</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_GEODETIC_IN_Data">
+      <byteStream mimeType="application/x-netcdf" size="9108588">
+        <fileLocation locatorType="URL" textInfo="Full resolution geodetic coordinates for the 1km TIR grid, nadir view" href="./geodetic_in.nc"/>
+        <checksum checksumName="MD5">ac0fb4c42ada08f275cd26e644c492b6</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_GEODETIC_IO_Data">
+      <byteStream mimeType="application/x-netcdf" size="5195959">
+        <fileLocation locatorType="URL" textInfo="Full resolution geodetic coordinates for the 1km TIR grid, oblique view" href="./geodetic_io.nc"/>
+        <checksum checksumName="MD5">affa5a4b99f1b7b2a323001c2e7f112a</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_GEODETIC_TX_Data">
+      <byteStream mimeType="application/x-netcdf" size="1715136">
+        <fileLocation locatorType="URL" textInfo="16km geodetic coordinates" href="./geodetic_tx.nc"/>
+        <checksum checksumName="MD5">b7e6a540ee26e7ab0ee5c5b3821a1501</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_GEOMETRY_TN_Data">
+      <byteStream mimeType="application/x-netcdf" size="3374478">
+        <fileLocation locatorType="URL" textInfo="16km solar and satellite geometry annotations, nadir view" href="./geometry_tn.nc"/>
+        <checksum checksumName="MD5">2d61f1db174f28c6db563d5e3e971d1a</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_GEOMETRY_TO_Data">
+      <byteStream mimeType="application/x-netcdf" size="1858156">
+        <fileLocation locatorType="URL" textInfo="16km solar and satellite geometry annotations, oblique view" href="./geometry_to.nc"/>
+        <checksum checksumName="MD5">e1adc007db118dd63bf0012dae1d688a</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_INDICES_AN_Data">
+      <byteStream mimeType="application/x-netcdf" size="4242256">
+        <fileLocation locatorType="URL" textInfo="Scan, pixel and detector annotations for the A stripe grid, nadir view" href="./indices_an.nc"/>
+        <checksum checksumName="MD5">34014c593700e39482ae4913d26e8600</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_INDICES_AO_Data">
+      <byteStream mimeType="application/x-netcdf" size="2883313">
+        <fileLocation locatorType="URL" textInfo="Scan, pixel and detector annotations for the A stripe grid, oblique view" href="./indices_ao.nc"/>
+        <checksum checksumName="MD5">befaba839726f06ead5d210e132c5162</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_INDICES_BN_Data">
+      <byteStream mimeType="application/x-netcdf" size="4203894">
+        <fileLocation locatorType="URL" textInfo="Scan, pixel and detector annotations for the B stripe grid, nadir view" href="./indices_bn.nc"/>
+        <checksum checksumName="MD5">db3acae9bad717b70991fc9da5dfa097</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_INDICES_BO_Data">
+      <byteStream mimeType="application/x-netcdf" size="2917501">
+        <fileLocation locatorType="URL" textInfo="Scan, pixel and detector annotations for the B stripe grid, oblique view" href="./indices_bo.nc"/>
+        <checksum checksumName="MD5">74cc12075cbb26437027efcf677b3cca</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_INDICES_FN_Data">
+      <byteStream mimeType="application/x-netcdf" size="1022388">
+        <fileLocation locatorType="URL" textInfo="Scan, pixel and detector annotations for the 1km F1 grid, nadir view" href="./indices_fn.nc"/>
+        <checksum checksumName="MD5">6b09f7d57aa0313c1a2fad04c886993b</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_INDICES_FO_Data">
+      <byteStream mimeType="application/x-netcdf" size="701474">
+        <fileLocation locatorType="URL" textInfo="Scan, pixel and detector annotations for the 1km F1 grid, oblique view" href="./indices_fo.nc"/>
+        <checksum checksumName="MD5">f2f362c34f378866a36feb5baaf54805</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_INDICES_IN_Data">
+      <byteStream mimeType="application/x-netcdf" size="1008974">
+        <fileLocation locatorType="URL" textInfo="Scan, pixel and detector annotations for the 1km TIR grid, nadir view" href="./indices_in.nc"/>
+        <checksum checksumName="MD5">7d380ce435f9b750ddf571d4a0aa1402</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_INDICES_IO_Data">
+      <byteStream mimeType="application/x-netcdf" size="703470">
+        <fileLocation locatorType="URL" textInfo="Scan, pixel and detector annotations for the 1km TIR grid, oblique view" href="./indices_io.nc"/>
+        <checksum checksumName="MD5">f0db950ce8ed4ce0ca8880fdc912c51f</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_MET_TX_Data">
+      <byteStream mimeType="application/x-netcdf" size="39642997">
+        <fileLocation locatorType="URL" textInfo="Meteorological parameters regridded onto the 16km tie points" href="./met_tx.nc"/>
+        <checksum checksumName="MD5">f4c9e604308fcb81f78edbb881653880</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S1_QUALITY_AN_Data">
+      <byteStream mimeType="application/x-netcdf" size="74579">
+        <fileLocation locatorType="URL" textInfo="Visible and Shortwave IR quality annotations for channel S1 (A stripe grid, nadir view)" href="./S1_quality_an.nc"/>
+        <checksum checksumName="MD5">6208e35830b8c8bac2a7caa25fc02b6b</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S1_QUALITY_AO_Data">
+      <byteStream mimeType="application/x-netcdf" size="74787">
+        <fileLocation locatorType="URL" textInfo="Visible and Shortwave IR quality annotations for channel S1 (A stripe grid, oblique view)" href="./S1_quality_ao.nc"/>
+        <checksum checksumName="MD5">2d14729e9b847ff21ca5bc9cca025720</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S1_RAD_AN_Data">
+      <byteStream mimeType="application/x-netcdf" size="12202202">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for channel S1 (A stripe grid, nadir view)" href="./S1_radiance_an.nc"/>
+        <checksum checksumName="MD5">805ed5ff9ed88d189206963284273777</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S1_RAD_AO_Data">
+      <byteStream mimeType="application/x-netcdf" size="6627566">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for channel S1 (A stripe grid, oblique view)" href="./S1_radiance_ao.nc"/>
+        <checksum checksumName="MD5">d26a5b7b69fa044e0c60d6c1e262f453</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S2_QUALITY_AN_Data">
+      <byteStream mimeType="application/x-netcdf" size="74226">
+        <fileLocation locatorType="URL" textInfo="Visible and Shortwave IR quality annotations for channel S2 (A stripe grid, nadir view)" href="./S2_quality_an.nc"/>
+        <checksum checksumName="MD5">6b47154732e01c56e2bd6d5ed336c27d</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S2_QUALITY_AO_Data">
+      <byteStream mimeType="application/x-netcdf" size="73921">
+        <fileLocation locatorType="URL" textInfo="Visible and Shortwave IR quality annotations for channel S2 (A stripe grid, oblique view)" href="./S2_quality_ao.nc"/>
+        <checksum checksumName="MD5">a4d76be75970a4e778f44b4a0e7465cb</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S2_RAD_AN_Data">
+      <byteStream mimeType="application/x-netcdf" size="12449142">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for channel S2 (A stripe grid, nadir view)" href="./S2_radiance_an.nc"/>
+        <checksum checksumName="MD5">9b0d42dedfe426eeb1d7c5519af2da7a</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S2_RAD_AO_Data">
+      <byteStream mimeType="application/x-netcdf" size="6760064">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for channel S2 (A stripe grid, oblique view)" href="./S2_radiance_ao.nc"/>
+        <checksum checksumName="MD5">f2112f6fe7aafe513c877829877ce0d5</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S3_QUALITY_AN_Data">
+      <byteStream mimeType="application/x-netcdf" size="74384">
+        <fileLocation locatorType="URL" textInfo="Visible and Shortwave IR quality annotations for channel S3 (A stripe grid, nadir view)" href="./S3_quality_an.nc"/>
+        <checksum checksumName="MD5">ae4d022dd7625de96f76e8fcab384bab</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S3_QUALITY_AO_Data">
+      <byteStream mimeType="application/x-netcdf" size="74306">
+        <fileLocation locatorType="URL" textInfo="Visible and Shortwave IR quality annotations for channel S3 (A stripe grid, oblique view)" href="./S3_quality_ao.nc"/>
+        <checksum checksumName="MD5">9a7c759d3d9b10a2097264350609a988</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S3_RAD_AN_Data">
+      <byteStream mimeType="application/x-netcdf" size="12841785">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for channel S3 (A stripe grid, nadir view)" href="./S3_radiance_an.nc"/>
+        <checksum checksumName="MD5">0c2e853ed3dd257a4ee3e60a22227557</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S3_RAD_AO_Data">
+      <byteStream mimeType="application/x-netcdf" size="6986499">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for channel S3 (A stripe grid, oblique view)" href="./S3_radiance_ao.nc"/>
+        <checksum checksumName="MD5">d586fe18c7db6e1560721dd1bf97f333</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S4_QUALITY_AN_Data">
+      <byteStream mimeType="application/x-netcdf" size="84287">
+        <fileLocation locatorType="URL" textInfo="Visible and Shortwave IR quality annotations for channel S4 (A stripe grid, nadir view)" href="./S4_quality_an.nc"/>
+        <checksum checksumName="MD5">049f404cc20694cf463812aff6a1fe27</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S4_QUALITY_AO_Data">
+      <byteStream mimeType="application/x-netcdf" size="88454">
+        <fileLocation locatorType="URL" textInfo="Visible and Shortwave IR quality annotations for channel S4 (A stripe grid, oblique view)" href="./S4_quality_ao.nc"/>
+        <checksum checksumName="MD5">57d9c4512b0702b943c5508986b6b2a9</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S4_QUALITY_BN_Data">
+      <byteStream mimeType="application/x-netcdf" size="84436">
+        <fileLocation locatorType="URL" textInfo="Visible and Shortwave IR quality annotations for channel S4 (B stripe grid, nadir view)" href="./S4_quality_bn.nc"/>
+        <checksum checksumName="MD5">848dd5aa97eac00fb9c76dca16a26aaa</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S4_QUALITY_BO_Data">
+      <byteStream mimeType="application/x-netcdf" size="88554">
+        <fileLocation locatorType="URL" textInfo="Visible and Shortwave IR quality annotations for channel S4 (B stripe grid, oblique view)" href="./S4_quality_bo.nc"/>
+        <checksum checksumName="MD5">96d94a2ac9685a6a4558c98743ba23bb</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S4_RAD_AN_Data">
+      <byteStream mimeType="application/x-netcdf" size="9865377">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for channel S4 (A stripe grid, nadir view)" href="./S4_radiance_an.nc"/>
+        <checksum checksumName="MD5">96b4d9bce5df0abfd018013100157217</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S4_RAD_AO_Data">
+      <byteStream mimeType="application/x-netcdf" size="5396225">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for channel S4 (A stripe grid, oblique view)" href="./S4_radiance_ao.nc"/>
+        <checksum checksumName="MD5">8c50e0656c3c987a16bbefa75737f016</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S4_RAD_BN_Data">
+      <byteStream mimeType="application/x-netcdf" size="10084371">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for channel S4 (B stripe grid, nadir view)" href="./S4_radiance_bn.nc"/>
+        <checksum checksumName="MD5">f83dc1e69c0e982006587c384e12d841</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S4_RAD_BO_Data">
+      <byteStream mimeType="application/x-netcdf" size="5552326">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for channel S4 (B stripe grid, oblique view)" href="./S4_radiance_bo.nc"/>
+        <checksum checksumName="MD5">e8b5dc13e2114464eeae4c1c0f6c02de</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S5_QUALITY_AN_Data">
+      <byteStream mimeType="application/x-netcdf" size="84106">
+        <fileLocation locatorType="URL" textInfo="Visible and Shortwave IR quality annotations for channel S5 (A stripe grid, nadir view)" href="./S5_quality_an.nc"/>
+        <checksum checksumName="MD5">812dca4cc5bf3988ad210a6c021417ce</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S5_QUALITY_AO_Data">
+      <byteStream mimeType="application/x-netcdf" size="87825">
+        <fileLocation locatorType="URL" textInfo="Visible and Shortwave IR quality annotations for channel S5 (A stripe grid, oblique view)" href="./S5_quality_ao.nc"/>
+        <checksum checksumName="MD5">a699bac515a0982943c7673c9067ea92</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S5_QUALITY_BN_Data">
+      <byteStream mimeType="application/x-netcdf" size="83949">
+        <fileLocation locatorType="URL" textInfo="Visible and Shortwave IR quality annotations for channel S5 (B stripe grid, nadir view)" href="./S5_quality_bn.nc"/>
+        <checksum checksumName="MD5">bf076fe81f744cb31221eb8d99b0e9be</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S5_QUALITY_BO_Data">
+      <byteStream mimeType="application/x-netcdf" size="87764">
+        <fileLocation locatorType="URL" textInfo="Visible and Shortwave IR quality annotations for channel S5 (B stripe grid, oblique view)" href="./S5_quality_bo.nc"/>
+        <checksum checksumName="MD5">d54329021bedf3f10f06ac7410dab67e</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S5_RAD_AN_Data">
+      <byteStream mimeType="application/x-netcdf" size="12244966">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for channel S5 (A stripe grid, nadir view)" href="./S5_radiance_an.nc"/>
+        <checksum checksumName="MD5">57ae5267dfe8acaa66a3ba1a38220a30</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S5_RAD_AO_Data">
+      <byteStream mimeType="application/x-netcdf" size="6733095">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for channel S5 (A stripe grid, oblique view)" href="./S5_radiance_ao.nc"/>
+        <checksum checksumName="MD5">f54e615e9361c600c840f76e514e1b76</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S5_RAD_BN_Data">
+      <byteStream mimeType="application/x-netcdf" size="12209177">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for channel S5 (B stripe grid, nadir view)" href="./S5_radiance_bn.nc"/>
+        <checksum checksumName="MD5">2115d5d880a2431378a71265a03606e7</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S5_RAD_BO_Data">
+      <byteStream mimeType="application/x-netcdf" size="6785164">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for channel S5 (B stripe grid, oblique view)" href="./S5_radiance_bo.nc"/>
+        <checksum checksumName="MD5">062f7c0f6e99e9121a3468675d20c010</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S6_QUALITY_AN_Data">
+      <byteStream mimeType="application/x-netcdf" size="84279">
+        <fileLocation locatorType="URL" textInfo="Visible and Shortwave IR quality annotations for channel S6 (A stripe grid, nadir view)" href="./S6_quality_an.nc"/>
+        <checksum checksumName="MD5">8ca3f1e24b7cac886d3f278fa604e43d</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S6_QUALITY_AO_Data">
+      <byteStream mimeType="application/x-netcdf" size="87818">
+        <fileLocation locatorType="URL" textInfo="Visible and Shortwave IR quality annotations for channel S6 (A stripe grid, oblique view)" href="./S6_quality_ao.nc"/>
+        <checksum checksumName="MD5">0625686faab18d8774395fbcc944550b</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S6_QUALITY_BN_Data">
+      <byteStream mimeType="application/x-netcdf" size="84119">
+        <fileLocation locatorType="URL" textInfo="Visible and Shortwave IR quality annotations for channel S6 (B stripe grid, nadir view)" href="./S6_quality_bn.nc"/>
+        <checksum checksumName="MD5">3d1ca4b40a67d6bc922b80be660fe101</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S6_QUALITY_BO_Data">
+      <byteStream mimeType="application/x-netcdf" size="87845">
+        <fileLocation locatorType="URL" textInfo="Visible and Shortwave IR quality annotations for channel S6 (B stripe grid, oblique view)" href="./S6_quality_bo.nc"/>
+        <checksum checksumName="MD5">1869cf176310632beac8fb6a010386f7</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S6_RAD_AN_Data">
+      <byteStream mimeType="application/x-netcdf" size="11989964">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for channel S6 (A stripe grid, nadir view)" href="./S6_radiance_an.nc"/>
+        <checksum checksumName="MD5">fab60f54331c40ff2ca0d2a05dd119f6</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S6_RAD_AO_Data">
+      <byteStream mimeType="application/x-netcdf" size="6610699">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for channel S6 (A stripe grid, oblique view)" href="./S6_radiance_ao.nc"/>
+        <checksum checksumName="MD5">b4d94f5c477bea1c2cfb153c5bc62046</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S6_RAD_BN_Data">
+      <byteStream mimeType="application/x-netcdf" size="11953983">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for channel S6 (B stripe grid, nadir view)" href="./S6_radiance_bn.nc"/>
+        <checksum checksumName="MD5">d71787280be11bfa5ba3f1d2fae2b376</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S6_RAD_BO_Data">
+      <byteStream mimeType="application/x-netcdf" size="6663381">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for channel S6 (B stripe grid, oblique view)" href="./S6_radiance_bo.nc"/>
+        <checksum checksumName="MD5">77df3e48127acf36f2af42b1222d6589</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S7_BT_IN_Data">
+      <byteStream mimeType="application/x-netcdf" size="2818648">
+        <fileLocation locatorType="URL" textInfo="Gridded pixel brightness temperature for channel S7 (1km TIR grid, nadir view)" href="./S7_BT_in.nc"/>
+        <checksum checksumName="MD5">67ae105d2911c6b21faee341f135eca5</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S7_BT_IO_Data">
+      <byteStream mimeType="application/x-netcdf" size="1583541">
+        <fileLocation locatorType="URL" textInfo="Gridded pixel brightness temperature for channel S7 (1km TIR grid, oblique view)" href="./S7_BT_io.nc"/>
+        <checksum checksumName="MD5">9799aba4bcca0251e9d9bb3440f8aaa6</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S7_QUALITY_IN_Data">
+      <byteStream mimeType="application/x-netcdf" size="124236">
+        <fileLocation locatorType="URL" textInfo="Thermal Infrared quality annotations for channel S7 (1km TIR grid, nadir view)" href="./S7_quality_in.nc"/>
+        <checksum checksumName="MD5">eb73e5c03244c4b63f472ec2ca5dc3d4</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S7_QUALITY_IO_Data">
+      <byteStream mimeType="application/x-netcdf" size="128161">
+        <fileLocation locatorType="URL" textInfo="Thermal Infrared quality annotations for channel S7 (1km TIR grid, oblique view)" href="./S7_quality_io.nc"/>
+        <checksum checksumName="MD5">784abb5a4ae846385a5a757057fa78f6</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S8_BT_IN_Data">
+      <byteStream mimeType="application/x-netcdf" size="2670315">
+        <fileLocation locatorType="URL" textInfo="Gridded pixel brightness temperature for channel S8 (1km TIR grid, nadir view)" href="./S8_BT_in.nc"/>
+        <checksum checksumName="MD5">d09582d594f7349ac23976c9a28ab3ca</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S8_BT_IO_Data">
+      <byteStream mimeType="application/x-netcdf" size="1510721">
+        <fileLocation locatorType="URL" textInfo="Gridded pixel brightness temperature for channel S8 (1km TIR grid, oblique view)" href="./S8_BT_io.nc"/>
+        <checksum checksumName="MD5">3e7f3a345b39855c55fe40acf558039c</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S8_QUALITY_IN_Data">
+      <byteStream mimeType="application/x-netcdf" size="120043">
+        <fileLocation locatorType="URL" textInfo="Thermal Infrared quality annotations for channel S8 (1km TIR grid, nadir view)" href="./S8_quality_in.nc"/>
+        <checksum checksumName="MD5">d3826ef0f263fe7d2de6d01cd927f3ea</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S8_QUALITY_IO_Data">
+      <byteStream mimeType="application/x-netcdf" size="123246">
+        <fileLocation locatorType="URL" textInfo="Thermal Infrared quality annotations for channel S8 (1km TIR grid, oblique view)" href="./S8_quality_io.nc"/>
+        <checksum checksumName="MD5">146a77c1801958d1c1d508fc40ee4904</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S9_BT_IN_Data">
+      <byteStream mimeType="application/x-netcdf" size="2673009">
+        <fileLocation locatorType="URL" textInfo="Gridded pixel brightness temperature for channel S9 (1km TIR grid, nadir view)" href="./S9_BT_in.nc"/>
+        <checksum checksumName="MD5">a401f445de48b4f2f14442f7874cc3a3</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S9_BT_IO_Data">
+      <byteStream mimeType="application/x-netcdf" size="1511333">
+        <fileLocation locatorType="URL" textInfo="Gridded pixel brightness temperature for channel S9 (1km TIR grid, oblique view)" href="./S9_BT_io.nc"/>
+        <checksum checksumName="MD5">23e961799a9aac909f0d64feedc051d0</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S9_QUALITY_IN_Data">
+      <byteStream mimeType="application/x-netcdf" size="120296">
+        <fileLocation locatorType="URL" textInfo="Thermal Infrared quality annotations for channel S9 (1km TIR grid, nadir view)" href="./S9_quality_in.nc"/>
+        <checksum checksumName="MD5">9ea8217b4451a4080ddd209153a5fa5e</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_S9_QUALITY_IO_Data">
+      <byteStream mimeType="application/x-netcdf" size="123703">
+        <fileLocation locatorType="URL" textInfo="Thermal Infrared quality annotations for channel S9 (1km TIR grid, oblique view)" href="./S9_quality_io.nc"/>
+        <checksum checksumName="MD5">036b655956dc0f4beaec83a2f73599dc</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_TIME_A_Data">
+      <byteStream mimeType="application/x-netcdf" size="68204">
+        <fileLocation locatorType="URL" textInfo="Time annotations for the A stripe grid" href="./time_an.nc"/>
+        <checksum checksumName="MD5">87d5246a9c257386660371e63306b14f</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_TIME_B_Data">
+      <byteStream mimeType="application/x-netcdf" size="68342">
+        <fileLocation locatorType="URL" textInfo="Time annotations for the B stripe grid" href="./time_bn.nc"/>
+        <checksum checksumName="MD5">845b7fb5feadba51c2efe3d6724b8d09</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="SLSTR_TIME_I_Data">
+      <byteStream mimeType="application/x-netcdf" size="64537">
+        <fileLocation locatorType="URL" textInfo="Time annotations for the 1 KM grid" href="./time_in.nc"/>
+        <checksum checksumName="MD5">6f2d3b34e7d409a57cc251d838b838ce</checksum>
+      </byteStream>
+    </dataObject>
+  </dataObjectSection>
+</xfdu:XFDU>

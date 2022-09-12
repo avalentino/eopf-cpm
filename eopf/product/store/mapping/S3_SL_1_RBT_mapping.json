@@ -19497,17 +19497,19 @@
       "item_format": "xmlmetadata",
       "accessor_config": {
         "mapping": "stac_discovery",
-        "namespaces": "namespaces"
+        "namespaces": "namespaces",
+        "path_template": "manifest_template_path"
       }
     },
     {
       "short_name": "conditions_metadata",
       "target_path": "conditions",
-      "source_path": "xfdumanifest.xml",
+      "source_path": "xfdumanifest.xml:conditions",
       "item_format": "xmlmetadata",
       "accessor_config": {
         "mapping": "conditions_metadata",
-        "namespaces": "namespaces"
+        "namespaces": "namespaces",
+        "path_template": "manifest_template_path"
       }
     }
   ],
@@ -19541,7 +19543,7 @@
           ]
         }
       ],
-      "eopf:resolutions ": {
+      "eopf:resolutions": {
         "1 km": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:resolution[@grid='1 km']/slstr:spatialResolution)",
         "0.5 km stripe A": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:resolution[@grid='0.5 km stripe A']/slstr:spatialResolution)",
         "0.5 km stripe B": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:resolution[@grid='0.5 km stripe B']/slstr:spatialResolution)",
@@ -19972,6 +19974,10 @@
     "platform": {
       "nssdc_identifier": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier"
     }
+  },
+  "manifest_template_path": {
+    "template_folder": "$EOPF_ROOT/product/store/templates",
+    "template_name": "S3_SL_1_RBT_manifest.xml"
   },
   "namespaces": {
     "xfdu": "urn:ccsds:schema:xfdu:1",

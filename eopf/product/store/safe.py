@@ -1,6 +1,7 @@
 import ast
 import os
 import pathlib
+import re
 import tempfile
 import warnings
 from functools import reduce
@@ -21,9 +22,11 @@ import numpy as np
 from eopf.exceptions import StoreNotOpenError
 
 from ..utils import (
+    env_context_eopf,
     fs_match_path,
     join_eo_path_optional,
     mask_scalled,
+    nested_apply,
     partition_eo_path,
     regex_path_append,
     upsplit_eo_path,
@@ -344,7 +347,7 @@ class EOSafeStore(EOProductStore):
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
                 # We might want to catch Unimplemented/KeyError and throw one if none write_attrs suceed
-                accessor.write_attrs(config_accessor_path)
+                accessor.write_attrs(config_accessor_path, attrs)
 
     def _apply_mapping_properties(self, eo_obj: "EOObject", config: dict[str, Any], debug_key: str) -> "EOObject":
         """Modify the eo_object according to the json data_mapping config.
@@ -424,6 +427,7 @@ class SafeMappingManager:
     CONFIG_SOURCE_FILE = "source_path"
     CONFIG_TARGET = "target_path"
     SAFE_HIERARCHY_FORMAT = "SafeHierarchy"
+    REGEX_PATTERN = re.compile(r"\[.*?[^\\]\]")
 
     def __init__(
         self,
@@ -586,7 +590,8 @@ class SafeMappingManager:
                     accessor_file = self._uncompress_file(file_path)
                 else:
                     if self._mode[0] in ["w", "W"]:
-                        file_path = file_path.replace(".*", "FILL.")
+                        file_path = self.REGEX_PATTERN.sub("PATTERN", file_path)
+                        file_path = file_path.replace(".*", "FILL")
                         file_path = file_path.replace("*", "STAR")
                     accessor_file = self._fs_map_access.fs.sep.join([self._fs_map_access.root, file_path])
                 if self._mode[0] not in ["r", "R", "c", "C"]:
@@ -618,6 +623,14 @@ class SafeMappingManager:
             self._extract_accessor_config(config, json_data)
         except TypeError as e:
             raise TypeError("error in " + target_path + ": " + str(e)) from e
+
+        def expand_env_vars(obj: Any) -> Any:
+            if isinstance(obj, str):
+                return os.path.expandvars(obj)
+            return obj
+
+        with env_context_eopf():
+            config = nested_apply(config, expand_env_vars)
         if target_path in self._config_mapping:
             self._config_mapping[target_path].append(config)
         else:

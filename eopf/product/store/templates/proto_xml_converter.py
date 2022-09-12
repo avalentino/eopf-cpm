@@ -1,0 +1,199 @@
+import json
+import re
+from pathlib import Path
+from typing import Any, Optional, Union
+from xml.etree.ElementTree import ElementTree
+
+from lxml import etree
+
+from eopf.formatting import EOFormatterFactory
+
+# main config
+from eopf.product.store.mapping_factory import EOMappingFactory
+
+source_safe_folder = (
+    "/home/gbeaucha/CSC-DPR/xml_datas/S2A_MSIL2A_20220614T081611_N0400_R121_T36RVP_20220614T120009.SAFE"
+)
+manifest_local_path = "GRANULE/L2A_T36RVP_A036440_20220614T082301/MTD_TL.xml"
+
+# generated config
+mapping_dict = EOMappingFactory().get_mapping(file_path=Path(source_safe_folder).name)
+level = mapping_dict["recognition"]["product_type"]
+destination_file = f"{level}_MTD_TL.xml"
+
+
+def set_xml_by_xpath(tree: Any, namespaces: dict[str, str], xpath: str, data: str) -> None:
+    """Set data at xpath in a xml tree (according to namespaces)
+
+    Parameters
+    ----------
+    tree: xml library ElementTree to modify
+    namespaces
+    xpath
+    data
+    """
+    path_list = xpath.split("/@")
+    for node in tree.xpath(path_list[0], namespaces=namespaces):
+        # a/@b means attrib b of a. If there is no /@ it's not an attrib but the content (text) of the node.
+        if len(path_list) == 1:
+            node.text = data
+        elif len(path_list) == 2:
+            node.attrib[path_list[1]] = data
+        else:
+            # Not supposed to happen
+            print("FAIL", xpath, data)
+
+
+def _to_str_path(attr_path_list: list[str]) -> str:
+    return attr_path_list[0] + "[" + "][".join(attr_path_list[1:]) + "]"
+
+
+def to_jinja_pattern(attr_path_list: list[str], pattern_type: Optional[str] = "") -> str:
+    """Generate a jinja pattern string according to attr_path_list and pattern_type.
+
+    Parameters
+    ----------
+    attr_path_list
+    pattern_type
+
+    Returns
+    -------
+
+    """
+    jinja_attr_path = _to_str_path(attr_path_list)
+    if pattern_type in [None, "", "to_int", "to_float"]:
+        return "{{ " + jinja_attr_path + " }}"
+    if pattern_type in ["to_geoJson"]:
+        return "{% for coord in " + jinja_attr_path + " %}{{ coord [1] }} {{ coord [0] }} {% endfor %}"
+    if pattern_type in ["to_ISO8601"]:
+        return "{{ " + jinja_attr_path + "[:-1].replace('-','').replace(':','') }}"
+    if pattern_type in ["is_optional"]:
+        print("MISS", jinja_attr_path, pattern_type)
+        # A sign the mapping should have multiple pattern?
+        print("    suggestion : If the xpath is present add :")
+        print("    {{ " + jinja_attr_path + " }}")
+        return ""
+    if pattern_type in ["to_bbox", "to_imageSize"]:
+        print("SKIP", jinja_attr_path, pattern_type)
+        return ""
+    if pattern_type in ["Text"]:
+        print("SKIP", jinja_attr_path, pattern_type)
+        return ""
+    print("UNKN", jinja_attr_path, pattern_type)
+    return ""
+
+
+def _convert_tree_to_template_impl(
+    tree: ElementTree,
+    attr_path_list: list[str],
+    attributes_mapping: Any,
+    namespaces: dict[str, str],
+    format_factory: EOFormatterFactory,
+) -> None:
+    if isinstance(attributes_mapping, dict):
+        for key, attr_mapping in attributes_mapping.items():
+            _convert_tree_to_template_impl(
+                tree,
+                attr_path_list + [f"'{key}'"],
+                attr_mapping,
+                namespaces,
+                format_factory,
+            )
+    elif isinstance(attributes_mapping, list):
+        for index, attr_mapping in enumerate(attributes_mapping):
+            _convert_tree_to_template_impl(
+                tree,
+                attr_path_list + [f"{index}"],
+                attr_mapping,
+                namespaces,
+                format_factory,
+            )
+    else:
+        pattern_type, _, xpath = format_factory.get_formatter(attributes_mapping)
+        if xpath.startswith("concat"):  # not recognised by the formater factory.
+            print("MISS", attr_path_list, "concat")  # size of each part of the concat is unknown -> can't (auto?) slipt
+            jinja_attr_path = _to_str_path(attr_path_list)
+            print("    suggestion : if all concatened size is predictable replace the concat parts by something like:")
+            print("    1) {{ " + jinja_attr_path + "[:-1] }}  2) {{ " + jinja_attr_path + "[-1] }}")
+            return
+        pattern = to_jinja_pattern(attr_path_list, pattern_type)
+        if pattern:
+            set_xml_by_xpath(tree, namespaces, xpath, pattern)
+
+
+def convert_tree_to_template(
+    tree: ElementTree,
+    parsed_mapping: dict[str, Any],
+    source_path: str,
+    format_factory: EOFormatterFactory,
+) -> None:
+    """Modify a filled xml tree to a template  xml tree correponding to a mapping.
+
+    Parameters
+    ----------
+    tree
+    parsed_mapping
+    source_path
+    format_factory
+
+    Returns
+    -------
+
+    """
+    for mapping in parsed_mapping["data_mapping"]:
+        if mapping["item_format"] != "xmlmetadata":
+            continue
+        source_path_split = mapping["source_path"].split(":")
+        pattern = re.compile(source_path_split[0].lstrip("/"))
+        if not pattern.match(source_path):
+            continue
+        namespaces = parsed_mapping[mapping["accessor_config"]["namespaces"]]
+        attributes_mapping = parsed_mapping[mapping["accessor_config"]["mapping"]]
+        local_name = ""
+
+        if len(source_path_split) >= 2:
+            local_name = source_path_split[-1]
+        if local_name in ["", "/"]:
+            local_name = "PRODUCT"
+        _convert_tree_to_template_impl(tree, [local_name], attributes_mapping, namespaces, format_factory)
+
+
+def convert_mapping_to_template(
+    safe_file: str,
+    manifest_source_path: str,
+    mapping: Union[str, dict[str, Any]],
+    destination_file: str,
+    format_factory: EOFormatterFactory = None,
+) -> None:
+    """Generate and write a template  xml tree correponding to a mapping from an existing filled xml file.
+
+    Parameters
+    ----------
+    tree
+    parsed_mapping
+    source_path
+    format_factory
+
+    Returns
+    -------
+
+    """
+    if format_factory is None:
+        format_factory = EOFormatterFactory()
+    mapping_dict: dict[str, Any]
+    if isinstance(mapping, dict):
+        mapping_dict = mapping
+    else:
+        with open(mapping, "r") as f_mapping:
+            mapping_dict = json.load(f_mapping)
+    source_safe_folder = Path(safe_file)
+    manifest_file = str(source_safe_folder / manifest_source_path)
+    tree = etree.parse(manifest_file)
+    convert_tree_to_template(tree, mapping_dict, manifest_source_path, format_factory)
+    with open(destination_file, "wb") as f:
+        tree.write(f, encoding="utf-8")
+
+
+convert_mapping_to_template(source_safe_folder, manifest_local_path, mapping_dict, destination_file)
+
+# concat : {{ PRODUCT.properties.platform[:-1] }} {{ PRODUCT.properties.platform[-1] }}

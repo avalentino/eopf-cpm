@@ -195,7 +195,7 @@ class XMLAnglesAccessor(EOProductStore):
         raise NotImplementedError()
 
 
- XMLTPAccessor(EOProductStore):
+class XMLTPAccessor(EOProductStore):
     def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__(url)
         self._root = lxml.etree._ElementTree
@@ -674,8 +674,8 @@ class XMLManifestAccessor(EOProductStore):
         if self._pattern_writer is None:
             raise StoreNotOpenError("Store must be open before access to it")
         self._pattern_writer[group_path] = attrs
-        
-        
+
+
 class PatternWriter:
     """Class writing a file according to a jenja pattern.
     Prefer using the sync_writer factory to create this class as it manage
@@ -739,8 +739,8 @@ class PatternWriter:
             new_obj._ref_count += 1
         # we need to know when all Accessors using this Writter are closed.
         # not sure why relying on GC ref count + weakref fail.
-        return new_obj  
-        
+        return new_obj
+
 
 class NDimensionalXPath:
     """Representation of an N-dimensional data structure containing XML elements.
@@ -1069,4 +1069,4 @@ class XMLMultiSourceAccessor(EOProductStore):
         yield from ()
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
-        raise NotImplementedError()   
+        raise NotImplementedError()

@@ -173,7 +173,7 @@ def S3_SR_1_SRA_MAPPING(MAPPING_FOLDER: str):
 @pytest.fixture
 def S3_SR_2_LAN_HY_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SR 2 LAN mapping"""
-    return os.path.join(MAPPING_FOLDER, "S3_SRA_HR_L2H_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S3_SRA_HY_L2H_mapping.json")
 
 
 # ----------------------------------#

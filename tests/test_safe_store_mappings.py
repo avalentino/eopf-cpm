@@ -83,9 +83,9 @@ from tests.utils import assert_eoobject_equal
         (lazy_fixture("S3_SR_1_SRA_ZIP"), "/measurements/plmr/agc_c"),
         (lazy_fixture("S3_SR_1_SRA_ZIP"), "/quality/sar_ku/beam_form"),
         # "item_format": "netcdf"
-        # (lazy_fixture("S3_SR_2_LAN_ZIP"), "/coordinates/attitude/c/alt_20"),
-        # (lazy_fixture("S3_SR_2_LAN_ZIP"), "/measurements/geophysical/inv_bar_cor_01"),
-        # (lazy_fixture("S3_SR_2_LAN_ZIP"), "/quality/l1b/ku/oper_instr_20"),
+        (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), "/coordinates/location/lat_01"),
+        (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), "/measurements/tracker/c/agc_20"),
+        (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), "/quality/l1b/c/acq_stat_20"),
         # fmt: on
     ],
 )
@@ -105,8 +105,8 @@ def test_read_product(dask_client_all, input_path, key_path):
 @pytest.mark.parametrize(
     "input_path",
     [
-        # lazy_fixture("S3_SR_2_LAN_ZIP"),
         lazy_fixture("S3_SR_1_SRA_ZIP"),
+        lazy_fixture("S3_SR_2_LAN_HY_ZIP"),
         lazy_fixture("S3_OL_1_EFR_ZIP"),
         lazy_fixture("S3_OL_2_LFR_ZIP"),
         lazy_fixture("S3_SL_1_RBT_ZIP"),
@@ -295,6 +295,7 @@ def test_convert_test_mapping(
         (lazy_fixture("S3_SR_1_SRA_ZIP"), lazy_fixture("S3_SR_1_SRA_MAPPING"), ".cog", EOCogStore, 0, {}),
         (lazy_fixture("S3_SR_1_SRA_ZIP"), lazy_fixture("S3_SR_1_SRA_MAPPING"), ".nc", EONetCDFStore, 0, {}),
         # S3_SR_2_LAN product type conversions
+        # see test_compare_products, moved tests there due to high memory usage of pytest
         # (lazy_fixture("S3_SR_2_LAN_ZIP"), lazy_fixture("S3_SR_2_LAN_MAPPING"), ".zarr", EOZarrStore, 1,
         #             {"delayed_writing": False},),
         # (lazy_fixture("S3_SR_2_LAN_ZIP"), lazy_fixture("S3_SR_2_LAN_MAPPING"), ".cog", EOCogStore, 1,{}),
@@ -391,6 +392,9 @@ def impl_test_convert_safe_mapping(
         (lazy_fixture("S1_L0"), lazy_fixture("S1_L0_MAPPING"), ".zarr", EOZarrStore, 116),
         # (lazy_fixture("S2_L0"), lazy_fixture("S2_L0_MAPPING"), ".zarr", EOZarrStore, 0,),
         (lazy_fixture("S3_L0"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".cog", EOCogStore, 0),
+        (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".nc", EONetCDFStore, 0),
         # fmt: on
     ],
 )
@@ -468,7 +472,7 @@ def test_compare_products(
         lazy_fixture("S3_SL_2_LST_MAPPING"),
         lazy_fixture("S3_SY_2_SYN_MAPPING"),
         lazy_fixture("S3_SR_1_SRA_MAPPING"),
-        lazy_fixture("S3_SR_2_LAN_MAPPING"),
+        lazy_fixture("S3_SR_2_LAN_HY_MAPPING"),
     ],
 )
 def test_short_name_conflict(mapping_filename):

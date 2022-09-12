@@ -17,7 +17,18 @@
         "comment": "number of 20Hz measurements associated to the 1Hz measurement"
       }
     },
-
+    {
+      "short_name": "num_20hz_meas_01_ku",
+      "target_path": "/coordinates/num_20hz_meas_01_ku",
+      "source_path": "enhanced_measurement.nc:num_20hz_meas_01_ku",
+      "item_format": "netcdf",
+      "attributes": {
+        "_FillValue": 32767,
+        "long_name": "number of 20Hz measurements in 1Hz Ku band",
+        "units": "count",
+        "comment": "number of 20Hz measurements associated to the 1Hz measurement"
+      }
+    },
     {
       "short_name": "alt_20_c",
       "target_path": "/coordinates/location/alt_20_c",
@@ -156,7 +167,7 @@
     },
     {
       "short_name": "utc_time_1hz_20_c",
-      "target_path": "/coordinates/time/UTC_time_1hz_20_c",
+      "target_path": "/coordinates/time/utc_time_1hz_20_c",
       "source_path": "enhanced_measurement.nc:UTC_time_1hz_20_c",
       "item_format": "netcdf",
       "attributes": {
@@ -4113,6 +4124,36 @@
         "flag_meanings": "valid invalid",
         "coordinates": "lon_01 lat_01"
       }
+    },
+    {
+      "short_name": "stac_discovery",
+      "target_path": "",
+      "source_path": "xfdumanifest.xml",
+      "item_format": "xmlmetadata",
+      "accessor_config": {
+        "mapping": "stac_discovery",
+        "namespaces": "namespaces"
+      }
+    },
+    {
+      "short_name": "metadata",
+      "target_path": "",
+      "source_path": "xfdumanifest.xml",
+      "item_format": "xmlmetadata",
+      "accessor_config": {
+        "mapping": "other_metadata",
+        "namespaces": "namespaces"
+      }
+    },
+    {
+      "short_name": "processing_history",
+      "target_path": "conditions",
+      "source_path": "xfdumanifest.xml",
+      "item_format": "xmlmetadata",
+      "accessor_config": {
+        "mapping": "processing_history",
+        "namespaces": "namespaces"
+      }
     }
   ],
 
@@ -4155,15 +4196,17 @@
     "assets": []
   },
   "other_metadata": {
-    "data_information": {
-      "atm_correction_type": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:atmosphericCorrectionType",
-      "measurement_accuracy": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:measurementAccuracy",
-      "accuracy_reference": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:accuracyReference",
-	  "ellipsoid_semi_major_axis": 6378137.0,
-      "ellipsoid_flattening_coef": 0.003353,
-      "lrm_mode_percentage": 0,
-      "sar_mode_percentage": 100
-
+    "data_information":
+    {
+      "ellipsoid_semi_major_axis": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:ellipsoidSemiMajorAxis",
+      "ellipsoid_flattening_coef": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:ellipsoidFlattening",
+      "lrm_mode_percentage": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:lrmModePercentage",
+      "sar_mode_percentage": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:sarModePercentage",
+      "land_percentage": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:landPercentage",
+      "closed_sea_percentage": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:closedSeaPercentage",
+      "continental_ice_percentage": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:continentalIcePercentage",
+      "open_ocean_percentage": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:openOceanPercentage",
+      "land_water_mask_flag": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:landWaterMaskFlag"
     },
     "orbit_reference": {
       "absolute_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:passNumber)",
@@ -4206,16 +4249,30 @@
     },
     "product_unit": {
       "type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:type",
-      "duration": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:duration)",
-      "alongtrack_coordinate": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:alongtrackCoordinate)"
+      "duration": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:duration)"
     },
     "meteo": {
-      "source": "Text(ECMWF)",
-      "type": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:ecmwfType",
-      "time_relevance": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:ecmwfType/@timeRelevance)"
+      "source": "Text(ECMWF)"
     },
     "platform": {
       "nssdc_identifier": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier"
     }
+  },
+
+  "processing_history":
+  {
+    "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
+    "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)"
+  },
+
+  "namespaces": {
+    "xfdu": "urn:ccsds:schema:xfdu:1",
+    "gml": "http://www.opengis.net/gml",
+    "safe": "http://www.esa.int/safe/sentinel/1.1",
+    "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
+    "sentinel3": "http://www.esa.int/safe/sentinel/sentinel-3/1.0",
+    "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/User_Product_Level-1C.xsd",
+    "xsi": "http://www.w3.org/2001/XMLSchema-instance",
+    "sral":"http://www.esa.int/safe/sentinel/sentinel-3/sral/1.0"
   }
 }

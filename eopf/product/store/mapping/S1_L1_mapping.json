@@ -8242,6 +8242,7 @@
     },
     "processing_history":{
        "id":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productClassDescription",
+       "safe_namespace": "safe",
        "history":"to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)"
     },
     "namespaces":{

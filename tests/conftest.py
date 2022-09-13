@@ -85,6 +85,12 @@ def EMBEDED_TEST_DATA_FOLDER():
 
 
 @pytest.fixture
+def S1_L1_MAPPING(MAPPING_FOLDER: str):
+    """Path to a S1 LEVEL 1 mapping"""
+    return os.path.join(MAPPING_FOLDER, "S1_L1_mapping.json")
+
+
+@pytest.fixture
 def S1_L0_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 RAW IW Level 0 mapping"""
     return os.path.join(MAPPING_FOLDER, "S1_L0_mapping.json")
@@ -252,6 +258,21 @@ def S3_L0_ZARR(request):
 
 
 # ############# S1 ##############
+
+
+@glob_fixture("S1?*_1*.SAFE")
+def S1_L1(request):
+    """Path to a S1 LEVEL 1 product"""
+    return request.param
+
+
+@glob_fixture("S1?*_1*[!.zarr][!.SAFE].zip", protocols=["zip"])
+# @glob_fixture("S1A_IW_SLC__1SDV_20180308T161930_20180308T161957_020926_023E81_214F.zip", protocols=["zip"])
+def S1_L1_ZIP(request):
+    """Path to a S1 LEVEL 1 product in zip format"""
+    return request.param
+
+
 @glob_fixture("S1*_IW_OCN*[!.zarr]")
 def S1_IW_OCN(request):
     """Path to a S1 OCN LEVEL 1 product"""

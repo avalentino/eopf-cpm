@@ -26,6 +26,11 @@ from tests.utils import assert_eoobject_equal
     [
         # fmt: off
         # At least One test per each product type and accessor used in the mapping file
+
+        # "item_format": "xmlmultisource",
+        (lazy_fixture("S1_L1"), "/coordinates/images/polarisation"),
+        # (lazy_fixture("S1_L1_ZIP"), "/coordinates/images/polarisation"),
+
         # "item_format": "netcdf"
         (lazy_fixture("S1_IW_OCN_ZIP"), "/measurements/osw/ambiguity_factor"),
         # "item_format": "attribute_element_to_flag_variable",
@@ -186,18 +191,9 @@ def test_convert_test_mapping(
         # Target: convert safe to zarr for all level , netcdf (for L1/L2 ), cog(for L1/L2 )
         # S1 (L0 / L1 / OCN L2), S2 L1C / L2, S3 (L0, OLCI L1/L2, SLSTR L1/L2, SRAL L1/L2 , SYN L2 )
         # ####################### S1 product type conversions ########################
-        # ---> S1/Level 0 - tests
+        # ---> S1/Level 0 and Level 1 - tests
         # tested with manual conversion test function (next)
         # (lazy_fixture("S1_L0"), lazy_fixture("S1_L0_MAPPING"), ".zarr", EOZarrStore, 0,),
-
-        # ---> S1/Level 1 - tests -> MAPPING not available
-        # (lazy_fixture("S1_IW_SLC_ZIP"), lazy_fixture("S1_IW_SLC_MAPPING"), ".zarr", EOZarrStore, 0,),
-        # (lazy_fixture("S1_IW_SLC_ZIP"), lazy_fixture("S1_IW_SLC_MAPPING"), ".cog", EOCogStore, 0,),
-        # (lazy_fixture("S1_IW_SLC_ZIP"), lazy_fixture("S1_IW_SLC_MAPPING"), ".nc", EONetCDFStore, 0,),
-        # (lazy_fixture("S1_IW_GRD_ZIP"), lazy_fixture("S1_IW_GRD_MAPPING"), ".zarr", EOZarrStore, 0,),
-        # (lazy_fixture("S1_IW_GRD_ZIP"), lazy_fixture("S1_IW_GRD_MAPPING"), ".cog", EOCogStore, 0,),
-        # (lazy_fixture("S1_IW_GRD_ZIP"), lazy_fixture("S1_IW_GRD_MAPPING"), ".nc", EONetCDFStore, 0,),
-
         # ---> S1/Level 2 - tests
         (
             lazy_fixture("S1_IW_OCN_ZIP"), lazy_fixture("S1_IW_OCN_MAPPING"), ".zarr", EOZarrStore, 0,
@@ -295,11 +291,7 @@ def test_convert_test_mapping(
         (lazy_fixture("S3_SR_1_SRA_ZIP"), lazy_fixture("S3_SR_1_SRA_MAPPING"), ".cog", EOCogStore, 0, {}),
         (lazy_fixture("S3_SR_1_SRA_ZIP"), lazy_fixture("S3_SR_1_SRA_MAPPING"), ".nc", EONetCDFStore, 0, {}),
         # S3_SR_2_LAN product type conversions
-        # see test_compare_products, moved tests there due to high memory usage of pytest
-        # (lazy_fixture("S3_SR_2_LAN_ZIP"), lazy_fixture("S3_SR_2_LAN_MAPPING"), ".zarr", EOZarrStore, 1,
-        #             {"delayed_writing": False},),
-        # (lazy_fixture("S3_SR_2_LAN_ZIP"), lazy_fixture("S3_SR_2_LAN_MAPPING"), ".cog", EOCogStore, 1,{}),
-        # (lazy_fixture("S3_SR_2_LAN_ZIP"), lazy_fixture("S3_SR_2_LAN_MAPPING"), ".nc", EONetCDFStore, 1,{}),
+        # see test_compare products (next)
         # TODO: ?? OL_1_ERR, OL_2_LRR,
         # not neccesary for project : S3_SY_2_V10, S3_SY_2_VGP, S3_SY_2_VG1, S3_SY_2_AOD
         # fmt: on
@@ -390,6 +382,7 @@ def impl_test_convert_safe_mapping(
     [
         # fmt: off
         (lazy_fixture("S1_L0"), lazy_fixture("S1_L0_MAPPING"), ".zarr", EOZarrStore, 116),
+        (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".zarr", EOZarrStore, 116),
         # (lazy_fixture("S2_L0"), lazy_fixture("S2_L0_MAPPING"), ".zarr", EOZarrStore, 0,),
         (lazy_fixture("S3_L0"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".zarr", EOZarrStore, 0),
@@ -460,6 +453,7 @@ def test_compare_products(
 @pytest.mark.parametrize(
     "mapping_filename",
     [
+        lazy_fixture("S1_L1_MAPPING"),
         lazy_fixture("S1_IW_OCN_MAPPING"),
         lazy_fixture("S1_WV_OCN_MAPPING"),
         lazy_fixture("S1_SM_OCN_MAPPING"),

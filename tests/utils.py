@@ -140,7 +140,11 @@ def assert_eovariable_equal(variable1: EOVariable, variable2: EOVariable):
             if np.issubdtype(source_data.dtype, np.inexact):
                 compResult = np.allclose(source_data, target_data, equal_nan=True, atol=atol)
             else:
-                compResult = np.array_equal(source_data, target_data, equal_nan=(source_data.dtype != np.dtype("S1")))
+                compResult = np.array_equal(
+                    source_data,
+                    target_data,
+                    equal_nan=(source_data.dtype.type is not np.string_),
+                )
         if isinstance(compResult, dask.array.Array):
             compResult = compResult.compute()
         assert compResult

@@ -1,14 +1,19 @@
+import glob
 import warnings
+from datetime import datetime
 from pathlib import Path
 from typing import (
     TYPE_CHECKING,
     Any,
+    Callable,
     Dict,
     Iterator,
     List,
     MutableMapping,
     Optional,
+    Sequence,
     TextIO,
+    Tuple,
     Union,
 )
 from weakref import WeakValueDictionary
@@ -735,3 +740,333 @@ class PatternWriter:
         # we need to know when all Accessors using this Writter are closed.
         # not sure why relying on GC ref count + weakref fail.
         return new_obj
+
+
+class NDimensionalXPath:
+    """Representation of an N-dimensional data structure containing XML elements.
+    These elements are derived applying multiple xpath expressions on multiple XML files having the same structure.
+
+    Parameters
+    ----------
+    xml_etree_roots: list[lxml.etree._ElementTree]
+        list of XML roots
+    xpath_list: list[str]
+        list of xpath strings to be applied on each XML tree root
+    """
+
+    def __init__(self, xml_etree_roots: List[lxml.etree._ElementTree], xpath_list: List[str]):
+        self._list = self._recursive_xpath(xml_etree_roots, xpath_list)
+        self._expand_array_nodes()
+        self._gen: Iterator[Tuple[Any, lxml.etree._ElementTree]] = iter(())
+
+    def _recursive_xpath(
+        self,
+        elem_list: List[lxml.etree._ElementTree],
+        xpath_list: List[str],
+    ) -> List[lxml.etree._ElementTree]:
+        """Recursively apply a list of xpaths on a list of XML elements.
+
+        Parameters
+        ----------
+        elem_list: list[lxml.etree._ElementTree]
+            list of XML elements
+        xpath_list: list[str]
+            list of xpath strings to be applied on each XML element
+
+        Return
+        ----------
+        list[lxml.etree._ElementTree]
+        """
+        if len(xpath_list) == 1:
+            # return [elem.xpath(xpath_list[0]) for elem in elem_list]
+            return [
+                extracted[0] if len(extracted := elem.xpath(xpath_list[0])) == 1 else extracted for elem in elem_list
+            ]
+        else:
+            return [self._recursive_xpath(elem.xpath(xpath_list[0]), xpath_list[1:]) for elem in elem_list]
+
+    def _expand_array_nodes(self, sep: str = None) -> None:
+        """Expand each XML element having a 'count' attribute to a list of values.
+
+        Parameters
+        ----------
+        sep: str, optional
+            Separator used to expand the textual content of each XML element
+        """
+        for idx, elem in self.enumerate():
+            if "count" in elem.attrib:
+                split_array = elem.text.split(sep)
+                self[idx] = []
+                for value in split_array:
+                    new_el = lxml.etree.Element(elem.tag)
+                    new_el.text = value
+                    self[idx].append(new_el)
+
+    def __getitem__(self, key: Sequence[int]) -> lxml.etree._ElementTree:
+        to_ret = self._list[key[0]]
+        for idx in key[1:]:
+            to_ret = to_ret[idx]
+        return to_ret
+
+    def __setitem__(self, key: Sequence[int], value: lxml.etree._ElementTree) -> None:
+        last_list = self._list
+        while len(key) > 1:
+            last_list = last_list[key[0]]
+            key = key[1:]
+        last_list[key[0]] = value
+
+    def __iter__(self) -> Iterator[Tuple[Any, lxml.etree._ElementTree]]:
+        self._gen = self.enumerate()
+        return self
+
+    def __next__(self) -> lxml.etree._ElementTree:
+        next_idx, next_val = next(self._gen)
+        return next_val
+
+    def __len__(self) -> int:
+        num_elems = 0
+        for v in self:
+            num_elems += 1
+        return num_elems
+
+    def enumerate(self) -> Iterator[Tuple[Any, lxml.etree._ElementTree]]:
+        """Generator yielding tuples in the form (index, value), where index is a tuple that can be used as an index,
+        and value is an XML Element.
+
+        Yields
+        ----------
+        (index, lxml._Element)
+        """
+        yield from self._enumerate(self._list, None)
+
+    @staticmethod
+    def _enumerate(lst: Any, index: Any) -> Iterator[Tuple[Any, lxml.etree._ElementTree]]:
+        if isinstance(lst, lxml.etree._Element):
+            yield (index,), lst
+        else:
+            for my_index, my_value in enumerate(lst):
+                for sub_index, sub_value in NDimensionalXPath._enumerate(my_value, my_index):
+                    if index is None:
+                        yield sub_index, sub_value
+                    else:
+                        yield (index, *sub_index), sub_value
+
+    def get_ndarray_shape(self) -> List[int]:
+        """Compute the shape of the N-dimensional array obtained from a list-of-list of depth N containing XML elements.
+        Also computes the amount of padding necessary in each dimension so that the N-dimensional array
+        is not ragged.
+
+        Return
+        ----------
+        list[int]
+        """
+        if len(self) == 0:
+            return []
+        return self._get_ndarray_shape(self._list)
+
+    @staticmethod
+    def _get_ndarray_shape(lst: Any) -> List[int]:
+        """Compute the shape of the N-dimensional array obtained from a list-of-list of depth N containing XML elements.
+        The function computes also the amount of padding necessary in each dimension so that the N-dimensional array
+        is not ragged.
+        Attention: the function assumes the tree representing the list-of-list is balanced, i.e. evey node has the same
+        depth.
+
+        Parameters
+        ----------
+        lst: list
+            list of lists of depth N corresponding to an N-dimensional array
+        Return
+        ----------
+        list[int]
+        """
+        if isinstance(lst, lxml.etree._Element):
+            return []
+
+        max_sublist_shape = NDimensionalXPath._get_ndarray_shape(lst[0])
+        if not max_sublist_shape:
+            return [len(lst)]
+
+        for list_elem in lst[1:]:
+            sublist_shape = NDimensionalXPath._get_ndarray_shape(list_elem)
+            max_sublist_shape = [max(a, b) for a, b in zip(max_sublist_shape, sublist_shape)]
+        return [len(lst), *max_sublist_shape]
+
+    def to_ndarray(
+        self,
+        decode_function: Callable[[lxml.etree._Element], Any],
+        type_str: str,
+        default_value: Any,
+    ) -> np.typing.NDArray[Any]:
+        """Creates a Numpy ndarray representation of the N-dimensional structure of XML elements generated by the xpath
+
+        Parameters
+        ----------
+        decode_function: function
+            function used to decode the xpath elements
+        type_str: str
+            string representation of the type of the output ndarray
+        default_value: Any
+            default value of the output ndarray. This is used only in case padding is necessary.
+        Return
+        ----------
+        numpy.ndarray
+        """
+        shape = self.get_ndarray_shape()
+        array = np.full(shape, default_value, dtype=type_str)
+        for index, value in self.enumerate():
+            array_index = np.pad(index, (0, len(shape) - len(index)))
+            array[tuple(array_index)] = decode_function(value)
+        return array
+
+
+class XMLMultiSourceAccessor(EOProductStore):
+    """Store representation to access multiple XML files and convert their fields in N-dimensional variables
+
+    Inherits from EOProductStore
+
+    Parameters
+    ----------
+    url: str
+        path url or the target store
+
+    Attributes
+    ----------
+    url: str
+        url to the target store
+    """
+
+    def __init__(self, url: str, **kwargs: Any) -> None:
+        super().__init__("")
+        self._root: List[lxml.etree._ElementTree] = []
+        self.urls: List[str] = [p for p in glob.iglob(url)]
+        self._source_order: List[str] = []
+        self._target_type: Dict[str, Any] = {}
+        self._is_array = False
+
+    def open(self, mode: str = "r", **kwargs: Any) -> None:
+        """Open the store in the given mode
+
+        Parameters
+        ----------
+        mode: str, optional
+            mode to open the store
+        **kwargs: Any
+            extra kwargs of open on library used
+        """
+        if mode != "r":
+            raise NotImplementedError()
+
+        super().open()
+
+        try:
+            self._source_order = kwargs["source_order"]
+            self._target_type = kwargs["target_type"]
+        except KeyError as e:
+            raise TypeError(f"Missing configuration parameter: {e}")
+
+        self._sort_source_urls()
+        self._root = [lxml.etree.parse(url) for url in self.urls]
+
+    def _sort_source_urls(self) -> None:
+        """
+        Sort the URLS contained in self.urls according to the priority given in self._source_order
+        """
+        sorted_urls = []
+        for src_id in self._source_order:
+            sorted_urls += [matching_url for matching_url in self.urls if src_id in matching_url]
+        self.urls = sorted_urls
+
+    def _decode_function_from_target_type(self) -> Callable[[lxml.etree._Element], Any]:
+        """
+        This method is used to map a decode function to each target type
+
+        Return
+        ----------
+        function
+        """
+        if "enumeration" in self._target_type:
+
+            def to_ret(x: lxml.etree._Element) -> Any:
+                return self._target_type["enumeration"][x.text]
+
+            return to_ret
+            # return lambda x, dic=self._target_type["enumeration"]: dic[x.text] #mypy did not like this
+
+        elif self._target_type["name"] == "datetime64[us]":
+            return lambda x: np.datetime64(datetime.fromisoformat(x.text))
+
+        elif self._target_type["name"] == "float32":
+            return lambda x: np.float32(x.text)
+
+        elif self._target_type["name"] == "int32":
+            return lambda x: np.int32(x.text)
+
+        elif self._target_type["name"] == "bool":
+            return lambda x: x.text == "true" or x.text == "True"
+
+        elif self._target_type["name"] == "complex64":
+            return lambda x: float(x.find("re").text) + 1j * float(x.find("im").text)
+
+        elif self._target_type["name"] == "|S128":
+            return lambda x: x.text
+
+        else:
+            raise NotImplementedError
+
+    def __getitem__(self, key: str) -> "EOObject":
+        """
+        This method is used to return eo_variables if parameters value match
+
+        Parameters
+        ----------
+        key: str
+            String containing multiple xpath expressions separated by the '#' character.
+            For each source file in self._root, all the xpath expressions are executed sequentially to create
+            different dimensions of the output variable.
+            corresponds to a different
+
+        Return
+        ----------
+        EOVariable
+        """
+        from eopf.product.core import EOVariable
+
+        nd_xml_elem = NDimensionalXPath(self._root, key.split("#"))
+        decode_function = self._decode_function_from_target_type()
+        ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type["name"], self._target_type["default_value"])
+        if len(ndarray.shape) == 0:
+            raise KeyError
+        return EOVariable(data=ndarray)
+
+    def __iter__(self) -> Iterator[str]:
+        """Has no functionality within this store"""
+        yield from ()
+
+    def __len__(self) -> int:
+        """Has no functionality within this accessor"""
+        return 0
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        """Has no functionality within this store"""
+        raise NotImplementedError()
+
+    # docstr-coverage: inherited
+    def is_group(self, path: str) -> bool:
+        return False
+
+    # docstr-coverage: inherited
+    def is_variable(self, path: str) -> bool:
+        nd_xml_elem = NDimensionalXPath(self._root, path.split("#"))
+        if not nd_xml_elem:
+            return False
+        return True
+
+    def iter(self, path: str) -> Iterator[str]:
+        """Has no functionality within this store"""
+        if not self.is_variable(path):
+            raise KeyError
+        yield from ()
+
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+        raise NotImplementedError()

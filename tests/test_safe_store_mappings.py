@@ -30,10 +30,6 @@ from tests.utils import assert_eoobject_equal
         # "item_format": "xmlmultisource",
         (lazy_fixture("S1_L1"), "/coordinates/images/polarisation"),
         # (lazy_fixture("S1_L1_ZIP"), "/coordinates/images/polarisation"),
-        # "item_format": "folded_multi_source_raster",
-        (lazy_fixture("S1_L1"), "/measurements/s1_iw/slc_iw1"),
-        # (lazy_fixture("S1_L1"), "/measurements/s1_iw/slc_iw1"),
-        # "item_format": "filename_to_subswath",
 
         # "item_format": "netcdf"
         (lazy_fixture("S1_IW_OCN_ZIP"), "/measurements/osw/ambiguity_factor"),

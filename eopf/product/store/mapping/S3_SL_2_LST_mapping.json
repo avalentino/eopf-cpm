@@ -2089,6 +2089,17 @@
         "namespaces": "namespaces",
         "path_template": "manifest_template_path"
       }
+    },
+    {
+      "short_name": "processing_history",
+      "target_path": "conditions",
+      "source_path": "xfdumanifest.xml",
+      "item_format": "xmlmetadata",
+      "accessor_config": {
+        "mapping": "processing_history",
+        "namespaces": "namespaces",
+        "path_template": "manifest_template_path"
+      }
     }
   ],
   "stac_discovery": {
@@ -2285,6 +2296,11 @@
     "platform": {
       "nssdc_identifier": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier"
     }
+  },
+  "processing_history":
+  {
+    "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
+    "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)"
   },
   "manifest_template_path": {
     "template_folder": "$EOPF_ROOT/product/store/templates",

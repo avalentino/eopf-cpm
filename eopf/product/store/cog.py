@@ -300,7 +300,6 @@ class EOCogStoreLOCAL(EOProductStore):
     """
 
     sep = "/"
-    expected_raster_dims = [("band", "x", "y"), ("band", "y", "x"), ("x", "y"), ("y", "x"), ("rows", "columns")]
     attributes_file_name = "attrs.json"
 
     def __init__(self, url: str, **kwargs: Any) -> None:
@@ -565,7 +564,12 @@ class EOCogStoreLOCAL(EOProductStore):
         value: Any
             rasterIO dataset
         """
-        return value.dims in self.expected_raster_dims
+        if len(value.dims) == 2:
+           return True
+        elif len(value.dims) == 3 and value.dims[0] == "band":
+           return True
+        else:
+           return False
 
     def _write_eov(self, value: "EOVariable", output_dir: pathlib.Path, var_name: str) -> None:
         """

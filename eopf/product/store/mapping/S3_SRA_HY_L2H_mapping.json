@@ -7,7 +7,7 @@
   "data_mapping": [
     {
       "short_name": "num_20hz_meas_01_c",
-      "target_path": "/coordinates/num_20hz_meas_01",
+      "target_path": "/coordinates/num_20hz_meas_01_c",
       "source_path": "enhanced_measurement.nc:num_20hz_meas_01_c",
       "item_format": "netcdf",
       "attributes": {
@@ -31,7 +31,7 @@
     },
     {
       "short_name": "alt_20_c",
-      "target_path": "/coordinates/location/alt_20_c",
+      "target_path": "/conditions/geometry/alt_20_c",
       "source_path": "enhanced_measurement.nc:alt_20_c",
       "item_format": "netcdf",
       "attributes": {
@@ -46,7 +46,7 @@
     },
     {
       "short_name": "orb_alt_rate_20_c",
-      "target_path": "/coordinates/location/orb_alt_rate_20_c",
+      "target_path": "/conditions/geometry/orb_alt_rate_20_c",
       "source_path": "enhanced_measurement.nc:orb_alt_rate_20_c",
       "item_format": "netcdf",
       "attributes": {
@@ -60,7 +60,7 @@
     },
     {
       "short_name": "alt_20_ku",
-      "target_path": "/coordinates/location/alt_20_ku",
+      "target_path": "/conditions/geometry/alt_20_ku",
       "source_path": "enhanced_measurement.nc:alt_20_ku",
       "item_format": "netcdf",
       "attributes": {
@@ -75,7 +75,7 @@
     },
     {
       "short_name": "orb_alt_rate_20_ku",
-      "target_path": "/coordinates/location/orb_alt_rate_20_ku",
+      "target_path": "/conditions/geometry/orb_alt_rate_20_ku",
       "source_path": "enhanced_measurement.nc:orb_alt_rate_20_ku",
       "item_format": "netcdf",
       "attributes": {
@@ -126,7 +126,7 @@
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": 32767,
-        "long_name": "Index of the 1Hz measurement in 20Hz C band",
+        "long_name": "index of the 1Hz measurement in 20Hz C band",
         "units": "count",
         "comment": "index of the 1Hz measurement associated to the 20Hz measurement, zero index corresponding to the first 1Hz measurement of the dataset"
       }
@@ -1845,7 +1845,7 @@
     },
     {
       "short_name": "echo_sample_ind",
-      "target_path": "/measurements/echo_sample_ind",
+      "target_path": "/conditions/altimeter/echo_sample_ind",
       "source_path": "enhanced_measurement.nc:echo_sample_ind",
       "item_format": "netcdf",
       "attributes": {
@@ -1972,7 +1972,7 @@
     },
     {
       "short_name": "wf_sample_ind",
-      "target_path": "/measurements/waveforms/wf_sample_ind",
+      "target_path": "/conditions/altimeter/wf_sample_ind",
       "source_path": "enhanced_measurement.nc:wf_sample_ind",
       "item_format": "netcdf",
       "attributes": {

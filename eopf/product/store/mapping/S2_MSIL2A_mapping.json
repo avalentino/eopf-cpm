@@ -977,6 +977,30 @@
             }
         },
         {
+            "short_name": "b03_10",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*_B03_.*.jp2:value",
+            "target_path": "/measurements/reflectances_10m/b03_10",
+            "item_format": "jp2",
+            "parameters": {
+                "sub_array": {
+                    "dim_0": 0
+                },
+                "dimensions": [
+                    "y_10m",
+                    "x_10m"
+                ],
+                "attributes": {
+                    "long_name": "BOA reflectance from MSI acquisition at spectral band 03 560 nm",
+                    "units": "digital_counts",
+                    "_FillValue": 0,
+                    "scale_factor": 1e-4,
+                    "add_offset": 0,
+                    "valid_min": 1,
+                    "valid_max": 65535
+                }
+            }
+        },
+        {
             "short_name": "b02_10",
             "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*_B02_.*.jp2:value",
             "target_path": "/measurements/reflectances_10m/b02_10",

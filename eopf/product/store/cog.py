@@ -524,6 +524,13 @@ class EOCogStoreLOCAL(EOProductStore):
         from eopf.product import EOVariable
 
         value = EOVariable(data=value)
+
+        # COG does not support int8 so we have to convert to int16
+        import numpy as np
+
+        if value._data.dtype == np.int8:
+            value._data = value._data.astype(np.int16)
+
         # if the dimension names are not x,y we need to let
         # rioxarray know which dimension is x and y
         if len(value.dims) == 2 and (value.dims[0] != "y" or value.dims[1] != "x"):

@@ -395,11 +395,16 @@ class XMLManifestAccessor(EOProductStore):
         internal_dict: dict
             dictionary containing converted values (using apply_xpath or conversion functions)
         """
+        # Recover and remove safe namespace for processing history (if mentioned)
+        self._safe_ns = attributes_dict.get("safe_namespace", None)
+        if self._safe_ns:
+            attributes_dict.pop("safe_namespace")
         # This function is used to parse an convert each value from attributes dictionary
         internal_dict = dict()
         for key, value in attributes_dict.items():
             if key == "id":
                 self._product_name = apply_xpath(self._parsed_xml, value, self._namespaces)
+                continue
             # Recursive call for nested dictionaries
             if isinstance(value, dict):
                 internal_dict[key] = self.translate_attributes(value)
@@ -571,7 +576,9 @@ class XMLManifestAccessor(EOProductStore):
             # Handle special formatters parameters (text, netcdf)
             # Use match from 3.10
             if formatter_name == procesing_history_name:
-                return formatter.format((self._get_xml_raw_data(xpath), self._namespaces, self._product_name))
+                return formatter.format(
+                    (self._get_xml_raw_data(xpath), self._namespaces, self._product_name, self._safe_ns),
+                )
             if formatter_name == text_formatter_name:
                 return formatter.format(xpath)
             elif formatter_name == optional_formatter_name:

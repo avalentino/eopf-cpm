@@ -211,8 +211,6 @@ class EOCogStore(EOProductStore):
         raise KeyError(f"{key} not found!")
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
-        if key == "/conditions/osw/land_flag":
-            breakpoint()
         if self.status == StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
         if key.startswith("/"):

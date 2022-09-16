@@ -84,9 +84,9 @@ from tests.utils import assert_eoobject_equal
         (lazy_fixture("S3_SL_2_LST_ZIP"), "/measurements/in/LST"),
 
         # "item_format": "netcdf"
-        (lazy_fixture("S3_SR_1_SRA_ZIP"), "/coordinates/attitude/plrm/alt"),
+        (lazy_fixture("S3_SR_1_SRA_ZIP"), "/conditions/geometry/plrm/alt"),
         (lazy_fixture("S3_SR_1_SRA_ZIP"), "/measurements/plmr/agc_c"),
-        (lazy_fixture("S3_SR_1_SRA_ZIP"), "/quality/sar_ku/beam_form"),
+        (lazy_fixture("S3_SR_1_SRA_ZIP"), "/quality/beam_form_sar_ku"),
         # "item_format": "netcdf"
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), "/coordinates/location/lat_01"),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), "/measurements/tracker/c/agc_20"),

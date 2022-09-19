@@ -19,8 +19,9 @@ classifiers = [
 ]
 requires-python = ">=3.9"
 dependencies = [
-    "dask ==2022.5.2",
-    "distributed ==2022.5.2",
+    "dask ==2022.6.1",
+    "distributed ==2022.6.1",
+    "dask-gateway ==2022.6.1",
     "xarray ==2022.6.0",
     "netcdf4 ==1.5.8",
     "numpy ==1.23.2",
@@ -54,9 +55,9 @@ license = {file = "LICENSE"}
 
 [project.optional-dependencies]
 cluster-plugin = [
-    "dask-kubernetes >=2021.1.0",
+    "dask-kubernetes >=2022.6.1",
     "dask-jobqueue >=0.7.4",
-    "dask-gateway >=2021.1.0",
+    "dask-gateway ==2022.6.1",
     "dask-yarn >=0.9"
 ]
 tests = [

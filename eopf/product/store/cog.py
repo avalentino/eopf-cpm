@@ -504,6 +504,29 @@ class EOCogStoreLOCAL(EOProductStore):
             with open(attrs_file_path, "w") as fp:
                 dump(attrs, fp)
 
+    def _dtype_convert(self, value: "EOVariable") -> "EOVariable":
+        """
+        COG does not support many data types, thus conversions have to be carried to supported data types
+
+        Parameters
+        ----------
+        value: EOVariable
+
+        Returns
+        ---------
+        EOVariable
+        """
+        import numpy as np
+        
+        # convert bool and int8 to int16
+        if value.dtype in [np.int8, np.bool]:
+            return value.astype(np.int16)
+        # convert datetime into unix time float32   
+        elif value.dtype == np.dtype("datetime64[us]"):
+            return value.astype("datetime64[s]").astype(np.int32)
+        else:
+            return value
+
     def _write_cog(self, value: "EOVariable", file_path: pathlib.Path) -> None:
         """
         This method is used to write rasters to .cog files
@@ -520,16 +543,10 @@ class EOCogStoreLOCAL(EOProductStore):
         abs_cog_path = cog_path.resolve()
 
         from eopf.product import EOVariable
+        
+        # dtype conversions to COG supported dtypes
+        value = EOVariable(data=self._dtype_convert(value))
 
-        value = EOVariable(data=value)
-
-        # COG does not support int8 so we have to convert to int16
-        import numpy as np
-
-        if value._data.dtype == np.int8:
-            value._data = value._data.astype(np.int16)
-
-        # if the dimension names are not x,y we need to let
         # rioxarray know which dimension is x and y
         if len(value.dims) == 2 and (value.dims[0] != "y" or value.dims[1] != "x"):
             value._data.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0], inplace=True)
@@ -537,7 +554,15 @@ class EOCogStoreLOCAL(EOProductStore):
         value.attrs.update(encode_all_attrs(value.attrs, value.dtype))  # break eovariable internals like dims.
         # write the COG file
         # EOVariable
-        value._data.rio.to_raster(abs_cog_path, tiled=True, lock=self._lock, driver="COG", dtype=value._data.dtype)
+        #if value.attrs["long_name"] == "Radiance from cold BB":
+        #    #breakpoint()
+        #    pass
+        #print(value.attrs)
+        try:
+            value._data.rio.to_raster(abs_cog_path, tiled=True, lock=self._lock, driver="COG", dtype=value._data.dtype)
+        except Exception as e:
+           print(e)
+           breakpoint()
 
     def _write_netCDF4(self, value: "EOObject", file_path: pathlib.Path, var_name: str) -> None:
         """
@@ -555,7 +580,7 @@ class EOCogStoreLOCAL(EOProductStore):
         # set suffix .nc and transfrom to absolute path (path-like string)
         nc_path = file_path.with_suffix(".nc")
         abs_nc_path = str(nc_path.resolve())
-
+        
         # write the netCDF4 file
         nc = EONetCDFStore(abs_nc_path)
         nc.open(mode="w")

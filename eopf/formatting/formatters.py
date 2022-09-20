@@ -7,7 +7,7 @@ import numpy
 from pandas import Timedelta, to_datetime
 from pytz import UTC
 
-from eopf.exceptions import FormattingError
+from eopf.exceptions import FormattingError, IncorrectLegacyProductStructurer
 
 from .utils import detect_pole_or_antemeridian, poly_coords_parsing, split_poly
 
@@ -430,7 +430,11 @@ class ToProcessingHistory(EOAbstractFormatter):
     name = "to_processing_history"
 
     def get_attr(self, node: Any, path: str) -> Any:
-        childs = node.xpath(path, namespaces=self.namespaces)
+        try:
+            childs= node.xpath(path, namespaces=self.namespaces)
+        except lxml.etree.XPathEvalError:
+            childs = []
+            raise IncorrectLegacyProductStructure("XML path is not correct") 
         if len(childs) > 0:
             return str(childs[0])
         else:
@@ -444,7 +448,12 @@ class ToProcessingHistory(EOAbstractFormatter):
             facility_organisation = self.get_attr(node, f"{self.safe_namespace}:facility/@organisation")
             processing_time = self.get_attr(node, "@stop")
             inputs: Any = dict()
-            for child in node.xpath(f"{self.safe_namespace}:resource", namespaces=self.namespaces):
+            try:
+                childs = node.xpath(f"{self.safe_namespace}:resource", namespaces=self.namespaces)
+            except lxml.etree.XPathEvalError:
+                childs = []
+                raise IncorrectLegacyProductStructure("XML path is not correct")
+            for child in childs:
                 role = self.get_attr(child, "@role")
                 input = self.transform(
                     self.get_attr(child, "@name"),

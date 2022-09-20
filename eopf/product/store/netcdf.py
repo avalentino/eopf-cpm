@@ -251,8 +251,9 @@ class EONetCDFStoreNCpy(EOProductStore):
              else:
                  mask = False
              data = np.array([np.real(data_computed.data), np.imag(data_computed.data)])
-             val = EOVariable(data=np.ma.masked_array(data=data, mask=mask))
-             #val.attrs = value.attrs
+             attrs = value.attrs
+             attrs["_ARRAY_DIMENSIONS"] =  attrs["_ARRAY_DIMENSIONS"] + ("real_imag",)
+             val = EOVariable(data=np.ma.masked_array(data=data, mask=mask), attrs=attrs)
              return val 
         else:
             return value

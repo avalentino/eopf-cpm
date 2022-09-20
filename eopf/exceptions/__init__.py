@@ -23,6 +23,10 @@ from .errors import (
     XmlParsingError,
 )
 
+from .exceptions import (
+    IncorrectLegacyProductStructure,
+)
+
 __all__ = [
     "EOObjectExistError",
     "EOObjectMultipleParentError",

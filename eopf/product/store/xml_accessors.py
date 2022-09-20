@@ -1044,7 +1044,7 @@ class XMLMultiSourceAccessor(EOProductStore):
         ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type["name"], self._target_type["default_value"])
         if len(ndarray.shape) == 0:
             breakpoint()
-            #raise KeyError
+            # raise KeyError
         return EOVariable(data=ndarray)
 
     def __iter__(self) -> Iterator[str]:

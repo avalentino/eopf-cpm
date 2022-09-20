@@ -517,11 +517,11 @@ class EOCogStoreLOCAL(EOProductStore):
         EOVariable
         """
         import numpy as np
-        
+
         # convert bool and int8 to int16
-        if value.dtype in [np.int8, np.bool]:
+        if value.dtype in [np.dtype("bool"), np.dtype("int8")]:
             return value.astype(np.int16)
-        # convert datetime into unix time float32   
+        # convert datetime into unix time float32
         elif value.dtype == np.dtype("datetime64[us]"):
             return value.astype("datetime64[s]").astype(np.int32)
         else:
@@ -543,7 +543,7 @@ class EOCogStoreLOCAL(EOProductStore):
         abs_cog_path = cog_path.resolve()
 
         from eopf.product import EOVariable
-        
+
         # dtype conversions to COG supported dtypes
         value = EOVariable(data=self._dtype_convert(value))
 
@@ -554,15 +554,15 @@ class EOCogStoreLOCAL(EOProductStore):
         value.attrs.update(encode_all_attrs(value.attrs, value.dtype))  # break eovariable internals like dims.
         # write the COG file
         # EOVariable
-        #if value.attrs["long_name"] == "Radiance from cold BB":
+        # if value.attrs["long_name"] == "Radiance from cold BB":
         #    #breakpoint()
         #    pass
-        #print(value.attrs)
+        # print(value.attrs)
         try:
             value._data.rio.to_raster(abs_cog_path, tiled=True, lock=self._lock, driver="COG", dtype=value._data.dtype)
         except Exception as e:
-           print(e)
-           breakpoint()
+            print(e)
+            breakpoint()
 
     def _write_netCDF4(self, value: "EOObject", file_path: pathlib.Path, var_name: str) -> None:
         """
@@ -580,7 +580,7 @@ class EOCogStoreLOCAL(EOProductStore):
         # set suffix .nc and transfrom to absolute path (path-like string)
         nc_path = file_path.with_suffix(".nc")
         abs_nc_path = str(nc_path.resolve())
-        
+
         # write the netCDF4 file
         nc = EONetCDFStore(abs_nc_path)
         nc.open(mode="w")

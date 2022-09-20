@@ -22,10 +22,7 @@ from .errors import (
     XmlManifestNetCDFError,
     XmlParsingError,
 )
-
-from .exceptions import (
-    IncorrectLegacyProductStructure,
-)
+from .warnings import IncorrectLegacyProductStructure
 
 __all__ = [
     "EOObjectExistError",

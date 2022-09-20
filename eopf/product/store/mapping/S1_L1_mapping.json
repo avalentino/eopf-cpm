@@ -2,7 +2,6 @@
     "recognition":{
        "filename_pattern":"S1._.{2,}_.{4,}_1.*SAFE",
        "product_type":"S1_L1",
-       "product_type_pattern":"S1_L1",
        "version":"003.51"
     },
     "data_mapping":[

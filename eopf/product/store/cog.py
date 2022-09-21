@@ -554,15 +554,7 @@ class EOCogStoreLOCAL(EOProductStore):
         value.attrs.update(encode_all_attrs(value.attrs, value.dtype))  # break eovariable internals like dims.
         # write the COG file
         # EOVariable
-        # if value.attrs["long_name"] == "Radiance from cold BB":
-        #    #breakpoint()
-        #    pass
-        # print(value.attrs)
-        try:
-            value._data.rio.to_raster(abs_cog_path, tiled=True, lock=self._lock, driver="COG", dtype=value._data.dtype)
-        except Exception as e:
-            print(e)
-            breakpoint()
+        value._data.rio.to_raster(abs_cog_path, tiled=True, lock=self._lock, driver="COG", dtype=value._data.dtype)
 
     def _write_netCDF4(self, value: "EOObject", file_path: pathlib.Path, var_name: str) -> None:
         """

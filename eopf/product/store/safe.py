@@ -25,7 +25,7 @@ from ..utils import (
     env_context_eopf,
     fs_match_path,
     join_eo_path_optional,
-    mask_scalled,
+    mask_scaled,
     nested_apply,
     partition_eo_path,
     regex_path_append,
@@ -202,6 +202,7 @@ class EOSafeStore(EOProductStore):
         super().__init__(url)
         self._accessor_manager = SafeMappingManager(url, store_factory, mapping_factory)
         self._fs_map_access: Optional[fsspec.FSMap] = None
+        self._scale_and_mask = True
 
     def __delitem__(self, key: str) -> None:
         if self.status is StorageStatus.CLOSE:
@@ -246,7 +247,7 @@ class EOSafeStore(EOProductStore):
         try:
             eo_obj = self._eo_object_merge(*eo_obj_list)
             if isinstance(eo_obj, EOVariable):
-                eo_obj = mask_scalled(eo_obj)
+                eo_obj = mask_scaled(eo_obj, scale_and_mask=self._scale_and_mask)
             return eo_obj
         except NotImplementedError as e:
             raise NotImplementedError("failed accessing key " + key + ": " + str(e)) from e
@@ -329,6 +330,7 @@ class EOSafeStore(EOProductStore):
         self._accessor_manager.open_all(mode, fsspec_kwargs=storage_options, **kwargs)
         self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
         self._open_kwargs = kwargs
+        self._scale_and_mask = kwargs.get("mask_and_scale", True)
         if mode == "w":
             if fsspec.utils.infer_compression(self.url):
                 raise NotImplementedError()

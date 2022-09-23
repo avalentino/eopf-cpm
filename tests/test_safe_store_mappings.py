@@ -289,7 +289,7 @@ def test_convert_test_mapping(
             {"delayed_writing": False},
         ),
         (lazy_fixture("S3_SR_1_SRA_ZIP"), lazy_fixture("S3_SR_1_SRA_MAPPING"), ".cog", EOCogStore, 0, {}),
-        (lazy_fixture("S3_SR_1_SRA_ZIP"), lazy_fixture("S3_SR_1_SRA_MAPPING"), ".nc", EONetCDFStore, 0, {}),
+        (lazy_fixture("S3_SR_1_SRA_ZIP"), lazy_fixture("S3_SR_1_SRA_MAPPING"), ".net", EONetCDFStore, 0, {}),
         # S3_SR_2_LAN product type conversions
         # see test_compare products (next)
         # TODO: ?? OL_1_ERR, OL_2_LRR,

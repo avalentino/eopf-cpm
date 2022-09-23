@@ -10,7 +10,7 @@ from zarr.hierarchy import Group
 from zarr.storage import FSStore, contains_array, contains_group
 
 from eopf.exceptions import StoreNotOpenError
-from eopf.product.utils import conv, scale_and_mask, unscale_and_fill
+from eopf.product.utils import apply_mask_and_scale, conv, unscale_and_fill
 
 from .abstract import EOProductStore
 
@@ -89,8 +89,9 @@ class EOZarrStore(EOProductStore):
         self._delayed_list: list[Delayed] = []
         self._zarr_kwargs: dict[str, Any] = dict()
         self._dask_kwargs: dict[str, Any] = dict()
+        self._scale_and_mask = True
+        # docstr-coverage: inherited
 
-    # docstr-coverage: inherited
     def open(
         self,
         mode: str = "r",
@@ -98,6 +99,7 @@ class EOZarrStore(EOProductStore):
         delayed_writing: bool = True,
         zarr_kwargs: dict[str, Any] = None,
         dask_kwargs: dict[str, Any] = None,
+        mask_and_scale: bool = True,
         **kwargs: Any,
     ) -> None:
         """Open the store in the given mode
@@ -117,6 +119,8 @@ class EOZarrStore(EOProductStore):
             kwargs for zarr librabry
         dask_kwargs: dict
             kwargs for dask
+        mask_and_scale: bool
+           toggle scaling and masking of read data.
         **kwargs: Any
             extra kwargs of open on librairy used.
         """
@@ -140,6 +144,7 @@ class EOZarrStore(EOProductStore):
         self._dask_kwargs = dask_kwargs
         self._zarr_kwargs.update(**kwargs)
         self._dask_kwargs.update(**kwargs)
+        self._scale_and_mask = mask_and_scale
 
         if mode == "r" and consolidated:
             self._root: Group = zarr.open_consolidated(store=self.url, mode=mode, **self._zarr_kwargs)
@@ -206,7 +211,7 @@ class EOZarrStore(EOProductStore):
         # - read in parallel
         var_data = da.from_zarr(self.url, component=key, storage_options=self._dask_kwargs["storage_options"])
         raw_variable = EOVariable(data=var_data, attrs=obj.attrs)
-        return scale_and_mask(raw_variable)
+        return apply_mask_and_scale(raw_variable, scale_and_mask=self._scale_and_mask)
 
     def _delayed_write_attrs(self, key: str, attrs: MutableMapping[str, Any] = {}) -> Delayed:
         return dask.delayed(self.write_attrs)(key, attrs)
@@ -222,7 +227,7 @@ class EOZarrStore(EOProductStore):
         elif isinstance(value, EOVariable):
 
             # apply scale and offset, convert masked into filled array
-            value = unscale_and_fill(value)
+            value = unscale_and_fill(value, trim_private=True)
 
             dask_array = da.asarray(value.data, dtype=value.dtype)  # .data is generally already a dask array.
             if dask_array.size > 0:

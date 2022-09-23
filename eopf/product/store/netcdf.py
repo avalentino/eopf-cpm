@@ -16,6 +16,7 @@ from eopf.product.store import EOProductStore
 from eopf.product.store.zarr import EOZarrStore
 from eopf.product.utils import (
     EOVarScaleMaskConfig,
+    apply_mask_and_scale,
     decode_all_attrs,
     encode_all_attrs,
     unscale_and_fill,
@@ -190,6 +191,7 @@ class EONetCDFStoreNCpy(EOProductStore):
         self.zlib: bool = True
         self.complevel: int = 4
         self.shuffle: bool = True
+        self._scale_and_mask = True
 
     @formatable_method()
     def __getitem__(self, key: str) -> "EOObject":
@@ -209,7 +211,7 @@ class EONetCDFStoreNCpy(EOProductStore):
         raw_eovar = EOVariable(data=obj[:], attrs=attrs, dims=obj.dimensions)
         # manually apply msk and scalling
         # is equivalent to netcdf default mask_and_scale behaviour.
-        return unscale_and_fill(raw_eovar)
+        return apply_mask_and_scale(raw_eovar, scale_and_mask=self._scale_and_mask)
 
     def __iter__(self) -> Iterator[str]:
         if self._root is None:
@@ -242,7 +244,7 @@ class EONetCDFStoreNCpy(EOProductStore):
             # Manually apply scaling and filling for cross compatibility
             # as while very close there are some subtle difference
             # to default behaviours when writing.
-            value = unscale_and_fill(value)
+            value = unscale_and_fill(value, trim_private=True)
             data = value.data
             dtype = value.dtype
             if np.issubdtype(value.dtype, np.character):
@@ -313,7 +315,7 @@ class EONetCDFStoreNCpy(EOProductStore):
         return it.chain(iter(current_node.groups), iter(current_node.variables))
 
     # docstr-coverage: inherited
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
+    def open(self, mode: str = "r", mask_and_scale: bool = True, **kwargs: Any) -> None:
 
         super().open()
         if self.url.startswith("s3:"):
@@ -334,6 +336,7 @@ class EONetCDFStoreNCpy(EOProductStore):
 
         self._root = Dataset(self.url, mode, **kwargs)
         self._root.set_auto_maskandscale(False)
+        self._scale_and_mask = mask_and_scale
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}, data_type: Any = int) -> None:
         """

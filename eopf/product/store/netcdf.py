@@ -262,7 +262,10 @@ class EONetCDFStoreNCpy(EOProductStore):
     @reverse_formatable_method()
     def __setitem__(self, key: str, value: "EOObject") -> None:
         from eopf.product.core import EOGroup, EOVariable
-
+         
+        print()
+        if key == "application_lut_id":
+            breakpoint()
         if self._root is None:
             raise StoreNotOpenError("Store must be open before access to it")
         if isinstance(value, EOGroup):

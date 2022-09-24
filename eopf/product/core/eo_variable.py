@@ -62,7 +62,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         attrs = dict(attrs) if attrs is not None else {}
 
         from .eo_object import _DIMENSIONS_NAME
-        
+
         existing_dims = attrs.pop(_DIMENSIONS_NAME, None)  # ignore data.attrs as if it exists we prefer data.dims
         if isinstance(data, EOVariable):
             data = data._data  # xarray.DataArray
@@ -89,6 +89,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             dims = existing_dims or xda_data.dims  # type: ignore[assignment]
         if isinstance(dims, str):
             import ast
+
             dims = ast.literal_eval(dims)
         self._data: xarray.DataArray = xda_data
         EOObject.__init__(self, name, parent, dims=tuple(dims))

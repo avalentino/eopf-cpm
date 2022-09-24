@@ -588,12 +588,18 @@ class EOCogStoreLOCAL(EOProductStore):
         value: Any
             rasterIO dataset
         """
-        if len(value.dims) == 2:
-            return True
-        elif len(value.dims) == 3 and value.dims[0] == "band":
-            return True
-        else:
-            return False
+
+        is_raster: bool = False
+        if len(value.dims) == 2 or (len(value.dims) == 3 and value.dims[0] == "band"):
+            is_raster = True
+            # due to https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/117
+            # related to issue https://github.com/corteva/rioxarray/issues/402
+            for shp in value.shape:
+                if shp < 8:
+                    is_raster = False
+                    break
+
+        return is_raster
 
     def _write_eov(self, value: "EOVariable", output_dir: pathlib.Path, var_name: str) -> None:
         """

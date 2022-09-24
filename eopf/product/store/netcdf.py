@@ -244,6 +244,9 @@ class EONetCDFStoreNCpy(EOProductStore):
         # convert datetime to unix time float 32
         elif value.dtype == np.dtype("datetime64[us]"):
             return value.astype("datetime64[s]").astype(np.uint32)
+        # see https://github.com/pydata/xarray/issues/2059
+        # elif value.dtype == np.dtype("S128"):
+        #    return value.astype(str)
         # convert complex numbers to real and imaginary parts
         elif value.dtype == np.dtype("complex64"):
             data_computed = value.data.compute()
@@ -262,10 +265,7 @@ class EONetCDFStoreNCpy(EOProductStore):
     @reverse_formatable_method()
     def __setitem__(self, key: str, value: "EOObject") -> None:
         from eopf.product.core import EOGroup, EOVariable
-         
-        print()
-        if key == "application_lut_id":
-            breakpoint()
+
         if self._root is None:
             raise StoreNotOpenError("Store must be open before access to it")
         if isinstance(value, EOGroup):

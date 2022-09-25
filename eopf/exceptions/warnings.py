@@ -20,7 +20,3 @@ class LoggingLevelIsNoneStandard(Warning):
 
 class FormatterAlreadyRegistered(Warning):
     """When a formatter with the same name was already registered"""
-
-
-class IncorrectLegacyProductStructure(Warning):
-    """When the manifest xml has an incorrect structure, possible due to missing namespace"""

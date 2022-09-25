@@ -1,3 +1,4 @@
+import warnings
 from abc import ABC, abstractmethod
 from datetime import datetime
 from typing import TYPE_CHECKING, Any, Dict, List, Union
@@ -8,7 +9,6 @@ from pandas import Timedelta, to_datetime
 from pytz import UTC
 
 from eopf.exceptions import FormattingError
-from eopf.exceptions.warnings import IncorrectLegacyProductStructure
 
 from .utils import detect_pole_or_antemeridian, poly_coords_parsing, split_poly
 
@@ -435,7 +435,7 @@ class ToProcessingHistory(EOAbstractFormatter):
             childs = node.xpath(path, namespaces=self.namespaces)
         except lxml.etree.XPathEvalError:
             childs = []
-            raise IncorrectLegacyProductStructure("XML path is not correct")
+            warnings.warn("The product history is probaly missing namespaces.")
         if len(childs) > 0:
             return str(childs[0])
         else:
@@ -453,7 +453,7 @@ class ToProcessingHistory(EOAbstractFormatter):
                 childs = node.xpath(f"{self.safe_namespace}:resource", namespaces=self.namespaces)
             except lxml.etree.XPathEvalError:
                 childs = []
-                raise IncorrectLegacyProductStructure("XML path is not correct")
+                warnings.warn("The product history is probaly missing namespaces.")
             for child in childs:
                 role = self.get_attr(child, "@role")
                 input = self.transform(

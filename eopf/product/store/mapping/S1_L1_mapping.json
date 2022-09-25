@@ -668,7 +668,7 @@
        {
           "short_name":"swath_bounds_swath",
           "source_path":"annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swath",
-          "target_path":"/coordinates/swath_merge/swath",
+          "target_path":"/coordinates/swath_merge/swath_bounds",
           "item_format":"xmlmultisource",
           "is_optional":true,
           "accessor_config":{

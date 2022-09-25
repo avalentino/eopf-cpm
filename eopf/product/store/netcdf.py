@@ -244,17 +244,14 @@ class EONetCDFStoreNCpy(EOProductStore):
         # convert datetime to unix time float 32
         elif value.dtype == np.dtype("datetime64[us]"):
             return value.astype("datetime64[s]").astype(np.uint32)
-        # see https://github.com/pydata/xarray/issues/2059
-        # elif value.dtype == np.dtype("S128"):
-        #    return value.astype(str)
         # convert complex numbers to real and imaginary parts
         elif value.dtype == np.dtype("complex64"):
             data_computed = value.data.compute()
+            data = np.array([np.real(data_computed.data), np.imag(data_computed.data)])
             if hasattr(data_computed, "mask"):
-                mask = [[True, True] if i else [False, False] for i in data_computed.mask]
+                mask = np.resize(data_computed.mask, data.shape)
             else:
                 mask = None
-            data = np.array([np.real(data_computed.data), np.imag(data_computed.data)])
             attrs = value.attrs
             attrs["_ARRAY_DIMENSIONS"] = attrs["_ARRAY_DIMENSIONS"] + ("real_imag",)
             val = EOVariable(data=np.ma.masked_array(data=data, mask=mask), attrs=attrs)

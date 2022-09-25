@@ -114,13 +114,6 @@ def assert_eoobject_equal(obj1: "EOObject", obj2: "EOObject", compare_privates_a
     """Check both objects have the same attributes, and if existing the same data.
     Does not check childs of containers.
     """
-    attrs1 = obj1.attrs.copy()
-    attrs2 = obj2.attrs.copy()
-    if not compare_privates_attr:
-        for restrict_attr in EOVarScaleMaskConfig.restricted_attributes():
-            attrs1.pop(restrict_attr, None)
-            attrs2.pop(restrict_attr, None)
-    np.testing.assert_equal(attrs1, attrs2)
 
     if isinstance(obj1, EOVariable):
         if obj1.dtype == np.dtype("complex64"):

@@ -24,6 +24,7 @@ from eopf.product.utils import (
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.core.eo_object import EOObject
+    from eopf.product.core.eo_variable import EOVariable
 
 
 class EONetCDFStore(EOProductStore):
@@ -223,6 +224,41 @@ class EONetCDFStoreNCpy(EOProductStore):
             raise StoreNotOpenError("Store must be open before access to it")
         return len(self._root.groups) + len(self._root.variables)
 
+    def _dtype_convert(self, value: "EOVariable") -> "EOVariable":
+        """
+        NetCDF4 does not support many data types, this conversions have to be carried to supported data types
+
+        Parameters
+        ----------
+        value: EOVariable
+
+        Returns
+        ---------
+        EOVariable
+        """
+        from eopf.product.core import EOVariable
+
+        # convert bool to uint8
+        if value.dtype == np.dtype("bool"):
+            return value.astype(np.uint8)
+        # convert datetime to unix time float 32
+        elif value.dtype == np.dtype("datetime64[us]"):
+            return value.astype("datetime64[s]").astype(np.uint32)
+        # convert complex numbers to real and imaginary parts
+        elif value.dtype == np.dtype("complex64"):
+            data_computed = value.data.compute()
+            data = np.array([np.real(data_computed.data), np.imag(data_computed.data)])
+            if hasattr(data_computed, "mask"):
+                mask = np.resize(data_computed.mask, data.shape)
+            else:
+                mask = None
+            attrs = value.attrs
+            attrs["_ARRAY_DIMENSIONS"] = attrs["_ARRAY_DIMENSIONS"] + ("real_imag",)
+            val = EOVariable(data=np.ma.masked_array(data=data, mask=mask), attrs=attrs)
+            return val
+        else:
+            return value
+
     @reverse_formatable_method()
     def __setitem__(self, key: str, value: "EOObject") -> None:
         from eopf.product.core import EOGroup, EOVariable
@@ -233,6 +269,8 @@ class EONetCDFStoreNCpy(EOProductStore):
             self._root.createGroup(key)
             self.write_attrs(key, value.attrs)
         elif isinstance(value, EOVariable):
+            # Convert to supported data type
+            value = self._dtype_convert(value)
             # Recover / create dimensions from target product
             for idx, dim in enumerate(value.dims):
                 if dim not in self._root.dimensions:

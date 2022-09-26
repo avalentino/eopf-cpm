@@ -637,10 +637,10 @@ def test_patch_cog_store(store_cls: type[EOCogStore], format_file: str):
     with pytest.raises(ValueError):
         cog.open(mode="r+")
 
-    data_val = [[1, 2, 3], [3, 4, 5], [6, 7, 8]]
+    data_val = np.zeros((8, 8))
     complex_data_val = [[[1, 2, 3], [3, 4, 5], [6, 7, 8]], [[1, 2, 3], [3, 4, 5], [6, 7, 8]]]
-    coord_a = [1, 2, 4]
-    coord_b = [5, 6, 7]
+    coord_a = [1, 2, 4, 6, 8, 10, 12, 14]
+    coord_b = [5, 6, 7, 8, 9, 10, 11, 12]
 
     with (
         patch("xarray.DataArray.rio.to_raster") as mock_raster,

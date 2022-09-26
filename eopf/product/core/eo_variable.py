@@ -87,6 +87,11 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         if not dims:
             dims = existing_dims or xda_data.dims  # type: ignore[assignment]
+        if isinstance(dims, str):
+            import ast
+
+            # in some cases, e.g. S1 L1, the dims can be a list written as a string
+            dims = ast.literal_eval(dims)
         self._data: xarray.DataArray = xda_data
         EOObject.__init__(self, name, parent, dims=tuple(dims))
 

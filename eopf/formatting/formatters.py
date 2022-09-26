@@ -1,3 +1,4 @@
+import warnings
 from abc import ABC, abstractmethod
 from datetime import datetime
 from typing import TYPE_CHECKING, Any, Dict, List, Union
@@ -430,7 +431,11 @@ class ToProcessingHistory(EOAbstractFormatter):
     name = "to_processing_history"
 
     def get_attr(self, node: Any, path: str) -> Any:
-        childs = node.xpath(path, namespaces=self.namespaces)
+        try:
+            childs = node.xpath(path, namespaces=self.namespaces)
+        except lxml.etree.XPathEvalError:
+            childs = []
+            warnings.warn("The product history is probaly missing namespaces.")
         if len(childs) > 0:
             return str(childs[0])
         else:
@@ -444,7 +449,12 @@ class ToProcessingHistory(EOAbstractFormatter):
             facility_organisation = self.get_attr(node, f"{self.safe_namespace}:facility/@organisation")
             processing_time = self.get_attr(node, "@stop")
             inputs: Any = dict()
-            for child in node.xpath(f"{self.safe_namespace}:resource", namespaces=self.namespaces):
+            try:
+                childs = node.xpath(f"{self.safe_namespace}:resource", namespaces=self.namespaces)
+            except lxml.etree.XPathEvalError:
+                childs = []
+                warnings.warn("The product history is probaly missing namespaces.")
+            for child in childs:
                 role = self.get_attr(child, "@role")
                 input = self.transform(
                     self.get_attr(child, "@name"),

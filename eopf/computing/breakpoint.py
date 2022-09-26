@@ -33,7 +33,7 @@ def _retrieve_product(storage: str, **store_params: Any) -> Optional[EOProduct]:
     storage: str
         uri to the zarr product
     store_params: Any
-        parameters to access to the product
+        parameters to access to the product , if breakpoints are stored in a s3 cloud don't forget to provide storage_options within store_params
 
     Returns
     -------
@@ -42,7 +42,7 @@ def _retrieve_product(storage: str, **store_params: Any) -> Optional[EOProduct]:
     store = EOZarrStore(storage)
 
     proto, name = fsspec.core.split_protocol(storage)
-    filesystem = fsspec.get_filesystem_class(proto)(**store_params)
+    filesystem = fsspec.get_filesystem_class(proto)(**store_params["storage_options"])
     if filesystem.exists(storage):
         return EOProduct(name, store).open(mode="r", **store_params)
     return None

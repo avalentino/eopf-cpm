@@ -203,14 +203,17 @@ class XMLTPAccessor(EOProductStore):
     def open(self, mode: str = "r", **kwargs: Any) -> None:
         # Assure that given url is path to legacy product or path to MTD_TL.xml file
 
-        try:
-            self._xmltp_step: Any = kwargs["step_path"]  # replace Any with actual type (typing issue)
-            self._xmltp_value: Any = kwargs["values_path"]
-            self._namespaces: Any = kwargs["namespace"]
-        except KeyError as e:
-            raise TypeError(f"Missing configuration parameter: {e}")
-        self._root = lxml.etree.parse(self.url)
-        super().open()
+        if mode == "r":
+            try:
+                self._xmltp_step: Any = kwargs["step_path"]  # replace Any with actual type (typing issue)
+                self._xmltp_value: Any = kwargs["values_path"]
+                self._namespaces: Any = kwargs["namespace"]
+            except KeyError as e:
+                raise TypeError(f"Missing configuration parameter: {e}")
+            self._root = lxml.etree.parse(self.url)
+            super().open()
+        if mode == "w":
+            pass
 
     def get_shape(self, xpath: str) -> list[int]:
         """
@@ -280,7 +283,7 @@ class XMLTPAccessor(EOProductStore):
 
     def __setitem__(self, key: str, value: Any) -> None:
         """Has no functionality within this store"""
-        raise NotImplementedError()
+        pass
 
     def is_group(self, path: str) -> bool:
         if self.status != StorageStatus.OPEN:

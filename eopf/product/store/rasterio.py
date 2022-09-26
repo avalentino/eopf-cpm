@@ -67,16 +67,36 @@ class EORasterIOAccessor(EOProductStore):
             raise KeyError("This is only available in writing mode")
         if self._ref is None:
             raise StoreNotOpenError("Store must be open before accessing it")
-        
-        import xarray
-        da = xarray.DataArray(value)
-        da.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0])
 
-        da.rio.to_raster(
-            key,
-            lock = True,
-            compute = True
-        )
+        if "[^/]STAR" in self.url:
+            import re
+            from pathlib import Path
+            r = re.search(r"S2[A-D]_MSI(L1C|L2A)_(\d{8}T\d{6})_.*_(T\d{2}[A-Z]{3})_.*", self.url)
+            if r:
+                breakpoint()
+                abs_orbit = "A026231"
+                tile_name = r[1] + "_" + r[3] + "_"+ abs_orbit + "_" + r[2]
+                url = Path(self.url.replace("[^/]STAR", tile_name))
+                breakpoint()
+        else:
+            url = Path(self.url)
+
+        if len(value.dims) == 2:
+            print(self.url, key, value.dims)
+            import xarray
+            import numpy as np
+            if value.dtype == np.dtype("float64"):
+               value = value.astype(np.uint8)
+            da = xarray.DataArray(value)
+            da.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0])
+ 
+            da.rio.to_raster(
+                url,
+                lock = True,
+                compute = True
+            ) 
+        else:
+            print(f">>>>>>>>>> no {self.url}, {key}, {value.dims}")
 
     # docstr-coverage: inherited
     def close(self) -> None:

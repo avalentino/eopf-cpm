@@ -606,14 +606,13 @@ class SafeMappingManager:
                         )
                         if match:
                             if self._reconversion_attrs and isinstance(self._reconversion_attrs, dict):
-                                abs_orbit_number = "A" + self._reconversion_attrs["absolute_o    rbit_number"]
+                                abs_orbit_number = "A" + self._reconversion_attrs["absolute_orbit_number"]
                             else:
                                 abs_orbit_number = "UNKNOWN"
                             tile_name = match[1] + "_" + match[3] + "_" + abs_orbit_number + "_" + match[2]
                             file_path = file_path.replace("PATTERNSTAR", tile_name)
                             tile_date = match[3] + "_" + match[2] + "_"
                             file_path = file_path.replace("FILL", tile_date)
-                        print(file_path)
                     accessor_file = self._fs_map_access.fs.sep.join([self._fs_map_access.root, file_path])
                 if self._mode[0] not in ["r", "R", "c", "C"]:
                     # We are writing

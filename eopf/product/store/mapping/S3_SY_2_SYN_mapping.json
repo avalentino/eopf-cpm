@@ -4,6 +4,10 @@
     "product_type": "S3_SY_2_SYN",
     "version": "TODO"
   },
+  "chunk_sizes" : {
+    "rows": 1024,
+    "columns": 1024
+  },
   "data_mapping": [
     {
       "short_name": "lat",

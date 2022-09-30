@@ -4,6 +4,14 @@
         "product_type": "S2_MSIL2A",
         "version": "04.00"
     },
+    "chunk_sizes" : {
+        "y_10m": 1830,
+        "x_10m": 1830,
+        "y_20m": 915,
+        "x_20m": 915,
+        "y_60m": 305,
+        "x_60m": 305
+    },
     "data_mapping": [
         {
             "short_name": "y_10m",

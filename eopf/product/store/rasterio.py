@@ -13,6 +13,7 @@ from eopf.product.store.abstract import EOProductStore
 if TYPE_CHECKING:  # pragma: no cover
 
     from eopf.product.core.eo_object import EOObject
+    from eopf.product.core.eo_variable import EOVariable
 
 
 class EORasterIOAccessor(EOProductStore):
@@ -68,37 +69,21 @@ class EORasterIOAccessor(EOProductStore):
         if self._ref is None:
             raise StoreNotOpenError("Store must be open before accessing it")
 
-        if "[^/]STAR" in self.url:
-            import re
-            from pathlib import Path
-            r = re.search(r"S2[A-D]_MSI(L1C|L2A)_(\d{8}T\d{6})_.*_(T\d{2}[A-Z]{3})_.*", self.url)
-            if r:
-                breakpoint()
-                abs_orbit = "A026231"
-                tile_name = r[1] + "_" + r[3] + "_"+ abs_orbit + "_" + r[2]
-                url = Path(self.url.replace("[^/]STAR", tile_name))
-                breakpoint()
-        else:
-            url = Path(self.url)
+        # only rasters should be written
+        if isinstance(value, EOVariable) and len(value.dims) == 2:
 
-        if len(value.dims) == 2:
-            print(self.url, key, value.dims)
             import xarray
-            import numpy as np
-            if value.dtype == np.dtype("float64"):
-               value = value.astype(np.uint8)
+
+            from eopf.product.utils import unscale_and_fill
+
+            # unscale values if they were scaled
+            value = unscale_and_fill(value, default_scaled=False, trim_private=True)
+
             da = xarray.DataArray(value)
             da.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0])
- 
-            da.rio.to_raster(
-                url,
-                lock = True,
-                compute = True
-            ) 
-        else:
-            print(f">>>>>>>>>> no {self.url}, {key}, {value.dims}")
+            da.rio.to_raster(self.url, lock=True, compute=True)
 
-    # docstr-coverage: inherited
+    # do    cstr-coverage: inherited
     def close(self) -> None:
         if self._ref is None:
             raise StoreNotOpenError("Store must be open before access to it")

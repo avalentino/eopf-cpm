@@ -36,6 +36,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
     """
 
     sep: str = "/"
+    _reconversion_attrs: Any = None
 
     def __init__(self, url: str) -> None:
         self.url = url

@@ -200,7 +200,7 @@ class EOSafeStore(EOProductStore):
             self._parameters_transformations = parameters_transformations
         # FIXME Need to think of a way to manage urlak ospath on windows. Especially with the path in the json.
         super().__init__(url)
-        self._accessor_manager = SafeMappingManager(url, store_factory, mapping_factory)
+        self._accessor_manager = SafeMappingManager(url, store_factory, mapping_factory, self._reconversion_attrs)
         self._fs_map_access: Optional[fsspec.FSMap] = None
         self._scale_and_mask = True
 
@@ -269,6 +269,8 @@ class EOSafeStore(EOProductStore):
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
                 # We should catch Key Error, and throw if the object isn't set in any of the accessors
+                if (accessor._reconversion_attrs is None) and (self._reconversion_attrs is not None):
+                    accessor._reconversion_attrs = self._reconversion_attrs
                 accessor[config_accessor_path] = value  # I hope we don't need to reverse apply_properties.
 
     # docstr-coverage: inherited
@@ -328,9 +330,10 @@ class EOSafeStore(EOProductStore):
         # Otherwise Hierachy accessor are opened twice.
         super().open()
         self._accessor_manager.open_all(mode, fsspec_kwargs=storage_options, **kwargs)
-        self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
         self._open_kwargs = kwargs
+        self.mode = mode
         self._scale_and_mask = kwargs.get("mask_and_scale", True)
+        self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
         if mode == "w":
             if fsspec.utils.infer_compression(self.url):
                 raise NotImplementedError()
@@ -436,11 +439,14 @@ class SafeMappingManager:
         url: str,
         store_factory: EOStoreFactory,
         mapping_factory: EOMappingFactory,
+        reconversion_attrs: Any = None,
     ) -> None:
         # FIXME Need to think of a way to manage urlak ospath on windows. Especially with the path in the json.
         self._url = url
         self._store_factory = store_factory
         self._mapping_factory = mapping_factory
+        # attrs used for converting zarr back to safe
+        self._reconversion_attrs = reconversion_attrs
         # _accesor_map map the open accessor by file and accessor type and by config id
         # to avoid reopening them in case of reuse.
         # The value is the product store and it's config (to allow reopening)
@@ -583,7 +589,6 @@ class SafeMappingManager:
         accessor_id = f"{item_format}:{file_path}"
         if accessor_id not in self._accessor_map:
             self._accessor_map[accessor_id] = dict()
-
         try:
             if item_format == "SafeHierarchy":
                 mapped_store = SafeHierarchy()
@@ -595,6 +600,20 @@ class SafeMappingManager:
                         file_path = self.REGEX_PATTERN.sub("PATTERN", file_path)
                         file_path = file_path.replace(".*", "FILL")
                         file_path = file_path.replace("*", "STAR")
+                        match = re.search(
+                            r"S2[A-D]_MSI(L1C|L2A)_(\d{8}T\d{6})_.*_(T\d{2}[A-Z]{3})_.*",
+                            self._fs_map_access.root,
+                        )
+                        if match:
+                            if self._reconversion_attrs and isinstance(self._reconversion_attrs, dict):
+                                abs_orbit_number = "A" + self._reconversion_attrs["absolute_o    rbit_number"]
+                            else:
+                                abs_orbit_number = "UNKNOWN"
+                            tile_name = match[1] + "_" + match[3] + "_" + abs_orbit_number + "_" + match[2]
+                            file_path = file_path.replace("PATTERNSTAR", tile_name)
+                            tile_date = match[3] + "_" + match[2] + "_"
+                            file_path = file_path.replace("FILL", tile_date)
+                        print(file_path)
                     accessor_file = self._fs_map_access.fs.sep.join([self._fs_map_access.root, file_path])
                 if self._mode[0] not in ["r", "R", "c", "C"]:
                     # We are writing

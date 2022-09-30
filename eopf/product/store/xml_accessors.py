@@ -48,7 +48,6 @@ class XMLAnglesAccessor(EOProductStore):
     def open(self, mode: str = "r", **kwargs: Any) -> None:
         if mode != "r":
             raise NotImplementedError()
-
         super().open()
 
         # Recover configuration
@@ -213,6 +212,7 @@ class XMLTPAccessor(EOProductStore):
             self._root = lxml.etree.parse(self.url)
             super().open()
         if mode == "w":
+            # do nothing
             pass
 
     def get_shape(self, xpath: str) -> list[int]:
@@ -283,6 +283,7 @@ class XMLTPAccessor(EOProductStore):
 
     def __setitem__(self, key: str, value: Any) -> None:
         """Has no functionality within this store"""
+        # do nothing
         pass
 
     def is_group(self, path: str) -> bool:
@@ -353,7 +354,8 @@ class XMLManifestAccessor(EOProductStore):
         super().close()
         self._xml_fobj = None
         if self._pattern_writer:
-            self._pattern_writer.close()
+            # self._pattern_writer.close()
+            pass
         self._pattern_writer = None
 
     def __getitem__(self, key: str) -> "EOObject":

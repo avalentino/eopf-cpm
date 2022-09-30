@@ -5,6 +5,7 @@ from typing import (
     Hashable,
     Iterable,
     Iterator,
+    Literal,
     Mapping,
     MutableMapping,
     Optional,
@@ -191,10 +192,11 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     def chunk(
         self,
         chunks: Union[
-            Mapping[Any, Optional[Union[int, tuple[int, ...]]]],
             int,
+            Literal["auto"],
             tuple[int, ...],
             tuple[tuple[int, ...], ...],
+            Mapping[Any, Union[None, int, tuple[int, ...]]],
         ] = {},
         name_prefix: str = "eopf-",
         token: Optional[str] = None,

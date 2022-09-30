@@ -9,11 +9,14 @@ from typing import (
     TYPE_CHECKING,
     Any,
     Callable,
+    Hashable,
     Iterator,
+    Literal,
     MutableMapping,
     Optional,
     Sequence,
     Tuple,
+    Union,
 )
 
 import fsspec
@@ -37,6 +40,7 @@ from .mapping_factory import EOMappingFactory
 from .store_factory import EOStoreFactory
 
 if TYPE_CHECKING:  # pragma: no cover
+    from eopf.product.core import EOVariable
     from eopf.product.core.eo_object import EOObject
 
 
@@ -202,6 +206,7 @@ class EOSafeStore(EOProductStore):
         super().__init__(url)
         self._accessor_manager = SafeMappingManager(url, store_factory, mapping_factory)
         self._fs_map_access: Optional[fsspec.FSMap] = None
+        self._custom_chunk_size: Optional[dict[str, int]] = None
         self._scale_and_mask = True
 
     def __delitem__(self, key: str) -> None:
@@ -248,6 +253,7 @@ class EOSafeStore(EOProductStore):
             eo_obj = self._eo_object_merge(*eo_obj_list)
             if isinstance(eo_obj, EOVariable):
                 eo_obj = mask_scaled(eo_obj, scale_and_mask=self._scale_and_mask)
+                eo_obj = self._accessor_manager.rechunk(eo_obj, self._custom_chunk_size)
             return eo_obj
         except NotImplementedError as e:
             raise NotImplementedError("failed accessing key " + key + ": " + str(e)) from e
@@ -323,12 +329,19 @@ class EOSafeStore(EOProductStore):
         return self._accessor_manager.product_type
 
     # docstr-coverage: inherited
-    def open(self, mode: str = "r", storage_options: dict[str, Any] = {}, **kwargs: Any) -> None:
+    def open(
+        self,
+        mode: str = "r",
+        storage_options: dict[str, Any] = {},
+        chunk_sizes: Optional[dict[str, int]] = None,
+        **kwargs: Any,
+    ) -> None:
         # Must not read the product mapping between  super.open and accessor.open
         # Otherwise Hierachy accessor are opened twice.
         super().open()
         self._accessor_manager.open_all(mode, fsspec_kwargs=storage_options, **kwargs)
         self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
+        self._custom_chunk_size = chunk_sizes
         self._open_kwargs = kwargs
         self._scale_and_mask = kwargs.get("mask_and_scale", True)
         if mode == "w":
@@ -430,6 +443,7 @@ class SafeMappingManager:
     CONFIG_TARGET = "target_path"
     SAFE_HIERARCHY_FORMAT = "SafeHierarchy"
     REGEX_PATTERN = re.compile(r"\[.*?[^\\]\]")
+    CHUNKING_PART = "chunk_sizes"
 
     def __init__(
         self,
@@ -457,6 +471,7 @@ class SafeMappingManager:
         self._top_level: Optional[str] = None
         self._fs_map_access: Optional[fsspec.FSMap] = None
         self._product_type = ""
+        self._chunk_sizes: Optional[dict[Hashable, int]] = None
 
     def __iter__(self) -> Iterator[tuple[EOProductStore, dict[str, Any]]]:
         for accessor_map_2 in self._accessor_map.values():
@@ -543,6 +558,25 @@ class SafeMappingManager:
     @property
     def product_type(self) -> str:
         return self._product_type
+
+    def rechunk(
+        self,
+        var: "EOVariable",
+        chunk_sizes: Union[None, dict[str, int], Literal["auto"]] = None,
+    ) -> "EOVariable":
+        if not self._chunk_sizes:
+            return var
+        if chunk_sizes is None:
+            chunk_sizes = dict()
+        if not isinstance(chunk_sizes, dict):
+            return var.chunk(chunk_sizes)
+        chunk_size_by_dim: dict[Hashable, int] = dict()
+        for dim, size in var.sizes.items():
+            if dim in chunk_sizes:
+                chunk_size_by_dim[dim] = chunk_sizes[str(dim)]
+            else:
+                chunk_size_by_dim[dim] = self._chunk_sizes.get(dim, size)
+        return var.chunk(chunk_size_by_dim)
 
     def split_target_path(self, target_path: str) -> Sequence[tuple[str, Optional[str]]]:
         """Split target_path between a path where a mapping is registered, and a local path."""
@@ -735,6 +769,7 @@ class SafeMappingManager:
             if config[self.CONFIG_FORMAT] != "misc":
                 self._add_data_mapping(config[self.CONFIG_TARGET], config, json_data)
         self._product_type = json_data[self._mapping_factory.RECO][self._mapping_factory.TYPE_RECO]
+        self._chunk_sizes = json_data.get(self.CHUNKING_PART, None)
 
     def _uncompress_file(self, file_path: str) -> str:
         """Uncompress a file form a zip safe into a temporary folder, and return the uncompressed local path.

@@ -34,7 +34,7 @@ def convert(
 
     def _pass_reconversion_attrs() -> None:
 
-        if target.product_type == "S2_MSIL1C":  # type: ignore
+        if target.product_type in ["S2_MSIL1C", "S2_MSIL2A"]:  # type: ignore
             # pass to the store so that it can pass it to the accessors
             target._reconversion_attrs = source[""].attrs
             # pass to mapping manager to handle regex urls

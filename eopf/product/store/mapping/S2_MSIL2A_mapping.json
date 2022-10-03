@@ -7,7 +7,7 @@
     "data_mapping": [
         {
             "short_name": "y_10m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*_B02_.*.jp2:coordinates/y",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*B02_10m.jp2:coordinates/y",
             "target_path": "/coordinates/image_grid_10m/y_10m",
             "item_format": "jp2",
             "parameters": {
@@ -23,7 +23,7 @@
         },
         {
             "short_name": "x_10m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*_B02_.*.jp2:coordinates/x",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*B02_10m.jp2:coordinates/x",
             "target_path": "/coordinates/image_grid_10m/x_10m",
             "item_format": "jp2",
             "parameters": {
@@ -39,13 +39,13 @@
         },
         {
             "short_name": "spatialref_10m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*_B02_.*.jp2:coordinates/spatial_ref",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*B02_10m.jp2:coordinates/spatial_ref",
             "target_path": "/coordinates/image_grid_10m/spatialref_10m",
             "item_format": "jp2"
         },
         {
             "short_name": "y_20m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*_B05_.*.jp2:coordinates/y",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B05_20m.jp2:coordinates/y",
             "target_path": "/coordinates/image_grid_20m/y_20m",
             "item_format": "jp2",
             "parameters": {
@@ -61,7 +61,7 @@
         },
         {
             "short_name": "x_20m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*_B05_.*.jp2:coordinates/x",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B05_20m.jp2:coordinates/x",
             "target_path": "/coordinates/image_grid_20m/x_20m",
             "item_format": "jp2",
             "parameters": {
@@ -77,13 +77,13 @@
         },
         {
             "short_name": "spatialref_20m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*_B05_.*.jp2:coordinates/spatial_ref",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B05_20m.jp2:coordinates/spatial_ref",
             "target_path": "/coordinates/image_grid_20m/spatialref_20m",
             "item_format": "jp2"
         },
         {
             "short_name": "y_60m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B09_.*.jp2:coordinates/y",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B09_60m.jp2:coordinates/y",
             "target_path": "/coordinates/image_grid_60m/y_60m",
             "item_format": "jp2",
             "parameters": {
@@ -99,7 +99,7 @@
         },
         {
             "short_name": "x_60m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B09_.*.jp2:coordinates/x",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B09_60m.jp2:coordinates/x",
             "target_path": "/coordinates/image_grid_60m/x_60m",
             "item_format": "jp2",
             "parameters": {
@@ -115,7 +115,7 @@
         },
         {
             "short_name": "spatialref_60m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B09_.*.jp2:coordinates/spatial_ref",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B09_60m.jp2:coordinates/spatial_ref",
             "target_path": "/coordinates/image_grid_60m/spatialref_60m",
             "item_format": "jp2"
         },
@@ -233,7 +233,7 @@
         },
         {
             "short_name": "b01_60",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B01_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B01_60m.jp2:value",
             "target_path": "/measurements/reflectances_60m/b01_60",
             "item_format": "jp2",
             "parameters": {
@@ -258,7 +258,7 @@
         },
         {
             "short_name": "b02_60",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B02_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B02_60m.jp2:value",
             "target_path": "/measurements/reflectances_60m/b02_60",
             "item_format": "jp2",
             "parameters": {
@@ -283,7 +283,7 @@
         },
         {
             "short_name": "b03_60",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B03_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B03_60m.jp2:value",
             "target_path": "/measurements/reflectances_60m/b03_60",
             "item_format": "jp2",
             "parameters": {
@@ -308,7 +308,7 @@
         },
         {
             "short_name": "b04_60",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B04_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B04_60m.jp2:value",
             "target_path": "/measurements/reflectances_60m/b04_60",
             "item_format": "jp2",
             "parameters": {
@@ -333,7 +333,7 @@
         },
         {
             "short_name": "b05_60",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B05_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B05_60m.jp2:value",
             "target_path": "/measurements/reflectances_60m/b05_60",
             "item_format": "jp2",
             "parameters": {
@@ -358,7 +358,7 @@
         },
         {
             "short_name": "b06_60",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B06_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B06_60m.jp2:value",
             "target_path": "/measurements/reflectances_60m/b06_60",
             "item_format": "jp2",
             "parameters": {
@@ -383,7 +383,7 @@
         },
         {
             "short_name": "b07_60",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B07_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B07_60m.jp2:value",
             "target_path": "/measurements/reflectances_60m/b07_60",
             "item_format": "jp2",
             "parameters": {
@@ -408,7 +408,7 @@
         },
         {
             "short_name": "b8a_60",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B8A_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B8A_60m.jp2:value",
             "target_path": "/measurements/reflectances_60m/b8a_60",
             "item_format": "jp2",
             "parameters": {
@@ -433,7 +433,7 @@
         },
         {
             "short_name": "b09_60",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B09_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B09_60m.jp2:value",
             "target_path": "/measurements/reflectances_60m/b09_60",
             "item_format": "jp2",
             "parameters": {
@@ -458,7 +458,7 @@
         },
         {
             "short_name": "b11_60",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B11_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B11_60m.jp2:value",
             "target_path": "/measurements/reflectances_60m/b11_60",
             "item_format": "jp2",
             "parameters": {
@@ -483,7 +483,7 @@
         },
         {
             "short_name": "b12_60",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_B12_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B12_60m.jp2:value",
             "target_path": "/measurements/reflectances_60m/b12_60",
             "item_format": "jp2",
             "parameters": {
@@ -508,7 +508,7 @@
         },
 	    {
             "short_name": "aot_60",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_AOT_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*AOT_60m.jp2:value",
             "target_path": "/measurements/reflectances_60m/aot_60",
             "item_format": "jp2",
             "parameters": {
@@ -533,7 +533,7 @@
         },
 	    {
             "short_name": "wvc_60",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_WVP_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*WVP_60m.jp2:value",
             "target_path": "/measurements/reflectances_60m/wvc_60",
             "item_format": "jp2",
             "parameters": {
@@ -558,7 +558,7 @@
         },
 	    {
             "short_name": "scl_60",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*_SCL_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*SCL_60m.jp2:value",
             "target_path": "/measurements/reflectances_60m/scl_60",
             "item_format": "jp2",
             "parameters": {
@@ -583,7 +583,7 @@
         },
         {
             "short_name": "b01_20",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*_B01_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B01_20m.jp2:value",
             "target_path": "/measurements/reflectances_20m/b01_20",
             "item_format": "jp2",
             "parameters": {
@@ -608,7 +608,7 @@
         },
         {
             "short_name": "b02_20",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*_B02_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B02_20m.jp2:value",
             "target_path": "/measurements/reflectances_20m/b02_20",
             "item_format": "jp2",
             "parameters": {
@@ -633,7 +633,7 @@
         },
         {
             "short_name": "b03_20",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*_B03_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B03_20m.jp2:value",
             "target_path": "/measurements/reflectances_20m/b03_20",
             "item_format": "jp2",
             "parameters": {
@@ -658,7 +658,7 @@
         },
         {
             "short_name": "b04_20",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*_B04_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B04_20m.jp2:value",
             "target_path": "/measurements/reflectances_20m/b04_20",
             "item_format": "jp2",
             "parameters": {
@@ -683,7 +683,7 @@
         },
        {
             "short_name": "b05_20",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*_B05_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B05_20m.jp2:value",
             "target_path": "/measurements/reflectances_20m/b05_20",
             "item_format": "jp2",
             "parameters": {
@@ -708,7 +708,7 @@
         },
         {
             "short_name": "b06_20",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*_B06_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B06_20m.jp2:value",
             "target_path": "/measurements/reflectances_20m/b06_20",
             "item_format": "jp2",
             "parameters": {
@@ -734,7 +734,7 @@
         },
         {
             "short_name": "b07_20",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*_B07_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B07_20m.jp2:value",
             "target_path": "/measurements/reflectances_20m/b07_20",
             "item_format": "jp2",
             "parameters": {
@@ -759,7 +759,7 @@
         },
 		        {
             "short_name": "b8a_20",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*_B8A_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B8A_20m.jp2:value",
             "target_path": "/measurements/reflectances_20m/b8a_20",
             "item_format": "jp2",
             "parameters": {
@@ -784,7 +784,7 @@
         },
         {
             "short_name": "b11_20",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*_B11_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B11_20m.jp2:value",
             "target_path": "/measurements/reflectances_20m/b11_20",
             "item_format": "jp2",
             "parameters": {
@@ -809,7 +809,7 @@
         },
         {
             "short_name": "b12_20",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*_B12_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B12_20m.jp2:value",
             "target_path": "/measurements/reflectances_20m/b12_20",
             "item_format": "jp2",
             "parameters": {
@@ -834,7 +834,7 @@
         },
 	    {
             "short_name": "aot_20",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*_AOT_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*AOT_20m.jp2:value",
             "target_path": "/measurements/reflectances_20m/aot_20",
             "item_format": "jp2",
             "parameters": {
@@ -859,7 +859,7 @@
         },
 	    {
             "short_name": "wvc_20",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*_WVP_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*WVP_20m.jp2:value",
             "target_path": "/measurements/reflectances_20m/wvc_20",
             "item_format": "jp2",
             "parameters": {
@@ -884,7 +884,7 @@
         },
 	    {
             "short_name": "scl_20",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*_SCL_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*SCL_20m.jp2:value",
             "target_path": "/measurements/reflectances_20m/scl_20",
             "item_format": "jp2",
             "parameters": {
@@ -909,7 +909,7 @@
         },
         {
             "short_name": "aot_10",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*_AOT_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*AOT_10m.jp2:value",
             "target_path": "/measurements/reflectances_10m/aot_10",
             "item_format": "jp2",
             "parameters": {
@@ -934,7 +934,7 @@
         },
         {
             "short_name": "wvc_10",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*_WVP_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*WVP_10m.jp2:value",
             "target_path": "/measurements/reflectances_10m/wvc_10",
             "item_format": "jp2",
             "parameters": {
@@ -959,7 +959,7 @@
         },
         {
             "short_name": "b08_10",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*_B08_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*B08_10m.jp2:value",
             "target_path": "/measurements/reflectances_10m/b08_10",
             "item_format": "jp2",
             "parameters": {
@@ -984,7 +984,7 @@
         },
         {
             "short_name": "b04_10",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*_B04_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*B04_10m.jp2:value",
             "target_path": "/measurements/reflectances_10m/b04_10",
             "item_format": "jp2",
             "parameters": {
@@ -1009,7 +1009,7 @@
         },
         {
             "short_name": "b03_10",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*_B03_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*B03_10m.jp2:value",
             "target_path": "/measurements/reflectances_10m/b03_10",
             "item_format": "jp2",
             "parameters": {
@@ -1034,7 +1034,7 @@
         },
         {
             "short_name": "b02_10",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*_B02_.*.jp2:value",
+            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*B02_10m.jp2:value",
             "target_path": "/measurements/reflectances_10m/b02_10",
             "item_format": "jp2",
             "parameters": {

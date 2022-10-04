@@ -668,7 +668,7 @@
        {
           "short_name":"swath_bounds_swath",
           "source_path":"annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swath",
-          "target_path":"/coordinates/swath_merge/swath",
+          "target_path":"/coordinates/swath_merge/swath_bounds",
           "item_format":"xmlmultisource",
           "is_optional":true,
           "accessor_config":{
@@ -5295,8 +5295,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"Name of the application scaling LUT applied to compensate for the range spreading loss. Set to None if no scaling was applied.",
-                "_FillValue":""
+                "long_name":"Name of the application scaling LUT applied to compensate for the range spreading loss. Set to None if no scaling was applied."
              },
              "dimensions":[
                 "sub_image"
@@ -5334,8 +5333,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"Name of the reference ellipsoid used when processing this product.",
-                "_FillValue":""
+                "long_name":"Name of the reference ellipsoid used when processing this product."
              },
              "dimensions":[
                 "sub_image"

@@ -300,7 +300,6 @@ class EOCogStoreLOCAL(EOProductStore):
     """
 
     sep = "/"
-    expected_raster_dims = [("band", "x", "y"), ("band", "y", "x"), ("x", "y"), ("y", "x"), ("rows", "columns")]
     attributes_file_name = "attrs.json"
 
     def __init__(self, url: str, **kwargs: Any) -> None:
@@ -505,6 +504,29 @@ class EOCogStoreLOCAL(EOProductStore):
             with open(attrs_file_path, "w") as fp:
                 dump(attrs, fp)
 
+    def _dtype_convert(self, value: "EOVariable") -> "EOVariable":
+        """
+        COG does not support many data types, thus conversions have to be carried to supported data types
+
+        Parameters
+        ----------
+        value: EOVariable
+
+        Returns
+        ---------
+        EOVariable
+        """
+        import numpy as np
+
+        # convert bool and int8 to int16
+        if value.dtype in [np.dtype("bool"), np.dtype("int8")]:
+            return value.astype(np.int16)
+        # convert datetime into unix time float32
+        elif value.dtype == np.dtype("datetime64[us]"):
+            return value.astype("datetime64[s]").astype(np.int32)
+        else:
+            return value
+
     def _write_cog(self, value: "EOVariable", file_path: pathlib.Path) -> None:
         """
         This method is used to write rasters to .cog files
@@ -522,8 +544,9 @@ class EOCogStoreLOCAL(EOProductStore):
 
         from eopf.product import EOVariable
 
-        value = EOVariable(data=value)
-        # if the dimension names are not x,y we need to let
+        # dtype conversions to COG supported dtypes
+        value = EOVariable(data=self._dtype_convert(value))
+
         # rioxarray know which dimension is x and y
         if len(value.dims) == 2 and (value.dims[0] != "y" or value.dims[1] != "x"):
             value._data.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0], inplace=True)
@@ -531,7 +554,7 @@ class EOCogStoreLOCAL(EOProductStore):
         value.attrs.update(encode_all_attrs(value.attrs, value.dtype))  # break eovariable internals like dims.
         # write the COG file
         # EOVariable
-        value._data.rio.to_raster(abs_cog_path, tiled=True, lock=self._lock, driver="COG")
+        value._data.rio.to_raster(abs_cog_path, tiled=True, lock=self._lock, driver="COG", dtype=value._data.dtype)
 
     def _write_netCDF4(self, value: "EOObject", file_path: pathlib.Path, var_name: str) -> None:
         """
@@ -565,7 +588,18 @@ class EOCogStoreLOCAL(EOProductStore):
         value: Any
             rasterIO dataset
         """
-        return value.dims in self.expected_raster_dims
+
+        is_raster: bool = False
+        if len(value.dims) == 2 or (len(value.dims) == 3 and value.dims[0] == "band"):
+            is_raster = True
+            # due to https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/117
+            # related to issue https://github.com/corteva/rioxarray/issues/402
+            for shp in value.shape:
+                if shp < 8:
+                    is_raster = False
+                    break
+
+        return is_raster
 
     def _write_eov(self, value: "EOVariable", output_dir: pathlib.Path, var_name: str) -> None:
         """

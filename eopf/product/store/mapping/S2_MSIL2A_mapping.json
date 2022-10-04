@@ -4,6 +4,14 @@
         "product_type": "S2_MSIL2A",
         "version": "04.00"
     },
+    "chunk_sizes" : {
+        "y_10m": 1830,
+        "x_10m": 1830,
+        "y_20m": 915,
+        "x_20m": 915,
+        "y_60m": 305,
+        "x_60m": 305
+    },
     "data_mapping": [
         {
             "short_name": "y_10m",
@@ -2820,29 +2828,29 @@
             {
                 "X":
                 {
-                    "degree": "n1:Image_Data_Info/Geometric_Info/Refined_Corrections_List/Refined_Corrections/MSI_State/Rotation/X/DEGREE",
-                    "coefficients": "n1:Image_Data_Info/Geometric_Info/Refined_Corrections_List/Refined_Corrections/MSI_State/Rotation/X/COEFFICIENTS"
+                    "degree": "is_optional(n1:Image_Data_Info/Geometric_Info/Refined_Corrections_List/Refined_Corrections/MSI_State/Rotation/X/DEGREE)",
+                    "coefficients": "is_optional(n1:Image_Data_Info/Geometric_Info/Refined_Corrections_List/Refined_Corrections/MSI_State/Rotation/X/COEFFICIENTS)"
                 },
                 "Y":
                 {
-                    "degree": "n1:Image_Data_Info/Geometric_Info/Refined_Corrections_List/Refined_Corrections/MSI_State/Rotation/Y/DEGREE",
-                    "coefficients": "n1:Image_Data_Info/Geometric_Info/Refined_Corrections_List/Refined_Corrections/MSI_State/Rotation/Y/COEFFICIENTS"
+                    "degree": "is_optional(n1:Image_Data_Info/Geometric_Info/Refined_Corrections_List/Refined_Corrections/MSI_State/Rotation/Y/DEGREE)",
+                    "coefficients": "is_optional(n1:Image_Data_Info/Geometric_Info/Refined_Corrections_List/Refined_Corrections/MSI_State/Rotation/Y/COEFFICIENTS)"
                 },
                 "Z":
                 {
-                    "degree": "n1:Image_Data_Info/Geometric_Info/Refined_Corrections_List/Refined_Corrections/MSI_State/Rotation/Z/DEGREE",
-                    "coefficients": "n1:Image_Data_Info/Geometric_Info/Refined_Corrections_List/Refined_Corrections/MSI_State/Rotation/Z/COEFFICIENTS"
+                    "degree": "is_optional(n1:Image_Data_Info/Geometric_Info/Refined_Corrections_List/Refined_Corrections/MSI_State/Rotation/Z/DEGREE)",
+                    "coefficients": "is_optional(n1:Image_Data_Info/Geometric_Info/Refined_Corrections_List/Refined_Corrections/MSI_State/Rotation/Z/COEFFICIENTS)"
                 }
             },
             "mean_value_of_residual_displacements_at_all_tie_points_after_refinement_m":
             {
-                "x_mean": "n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/X_MEAN",
-                "y_mean": "n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/Y_MEAN"
+                "x_mean": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/X_MEAN)",
+                "y_mean": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/Y_MEAN)"
             },
             "standard_deviation_of_residual_displacements_at_all_tie_points_after_refinement_m":
             {
-                "x_stdv": "n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/X_STDV",
-                "y_stdv": "n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/Y_STDV"
+                "x_stdv": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/X_STDV)",
+                "y_stdv": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/Y_STDV)"
             },
             "band_descriptions":
             {

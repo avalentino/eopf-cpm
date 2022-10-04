@@ -3,6 +3,10 @@
     "filename_pattern": "S3._OL_1_E[FR]R.*SEN3",
     "product_type": "S3_OL_1_EFR"
   },
+  "chunk_sizes" : {
+    "rows": 1024,
+    "columns": 1024
+  },
   "data_mapping": [
     {
       "short_name": "latitude",

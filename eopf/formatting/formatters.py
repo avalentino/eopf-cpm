@@ -267,6 +267,15 @@ class ToBbox(EOAbstractFormatter):
         FormattingError
             When formatting can not be carried
         """
+        import ast
+
+        # when reconverting back to safe the input can be directly evaluated as a list
+        try:
+            return ast.literal_eval(input)
+        except ValueError:
+            pass
+
+        # when converting from safe we need to parse the input
         try:
             poly_coords = poly_coords_parsing(a_string=input)
 
@@ -305,6 +314,15 @@ class ToGeoJson(EOAbstractFormatter):
         FormattingError
             When formatting can not be carried
         """
+        import ast
+
+        # when reconverting back to safe the input can be directly evaluated as a list
+        try:
+            return ast.literal_eval(input)
+        except ValueError:
+            pass
+
+        # when converting from safe we need to parse the input
         try:
             poly_coords_str = input
             poly_coords = poly_coords_parsing(poly_coords_str)

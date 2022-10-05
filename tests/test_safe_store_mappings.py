@@ -247,7 +247,10 @@ def test_convert_test_mapping(
 
 
         # zarr to zip tests
-       (lazy_fixture("S2_MSIL1C_ZARR_ZIP"), lazy_fixture("S2_MSIL1C_MAPPING"), ".zarr", EOZarrStore, 156),
+       (
+            lazy_fixture("S2_MSIL1C_ZARR_ZIP"), lazy_fixture("S2_MSIL1C_MAPPING"), ".zarr", EOZarrStore, 156, 
+            {"delayed_writing": True},
+       ),
  
         # ####################### S3 product type conversions ########################
         # ---> S3/Level 0 - tests
@@ -370,7 +373,7 @@ def impl_test_convert_safe_mapping(
                 target_object = target_product
             assert type(source_object) == type(target_object)
 
-            if output_store != EOSafeStore or item["item_format"] not in read_only_format:
+            if target_product != EOSafeStore or item["item_format"] not in read_only_format:
                 # 1.Not testing top level attributes
                 if item["item_format"] != "xmlmetadata":
                     assert_eoobject_equal(source_object, target_object)

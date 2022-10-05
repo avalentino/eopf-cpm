@@ -271,8 +271,9 @@ class ToBbox(EOAbstractFormatter):
 
         # when reconverting back to safe the input can be directly evaluated as a list
         try:
-            return ast.literal_eval(input)
-        except ValueError:
+            x = ast.literal_eval(input)
+            return x
+        except (ValueError, SyntaxError):
             pass
 
         # when converting from safe we need to parse the input
@@ -319,7 +320,7 @@ class ToGeoJson(EOAbstractFormatter):
         # when reconverting back to safe the input can be directly evaluated as a list
         try:
             return ast.literal_eval(input)
-        except ValueError:
+        except (ValueError, SyntaxError):
             pass
 
         # when converting from safe we need to parse the input

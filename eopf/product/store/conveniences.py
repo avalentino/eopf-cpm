@@ -32,6 +32,17 @@ def convert(
     """
     from eopf.product import open_store
 
+    def _pass_reconversion_attrs() -> None:
+
+        if target.product_type in ["S2_MSIL1C", "S2_MSIL2A"]:  # type: ignore
+            # pass to the store so that it can pass it to the accessors
+            target._reconversion_attrs = source[""].attrs
+            # pass to mapping manager to handle regex urls
+            target._accessor_manager._reconversion_attrs = source[""].attrs  # type: ignore
+        elif target.product_type == "S3_L0":  # type: ignore
+            # pass to the store so that it can pass it to the accessors
+            target._reconversion_attrs = source["conditions/packet_data_length"].data
+
     def _convert(level: list[str]) -> None:
         if len(level) == 1:
             node_path = ""
@@ -45,6 +56,11 @@ def convert(
 
     source_kwargs.setdefault("mode", "r")
     target_kwargs.setdefault("mode", "w")
+
+    from eopf.product.store import EOSafeStore
+
     with (open_store(source, **source_kwargs), open_store(target, **target_kwargs)):
+        if isinstance(target, EOSafeStore):
+            _pass_reconversion_attrs()
         _convert([""])
     return target

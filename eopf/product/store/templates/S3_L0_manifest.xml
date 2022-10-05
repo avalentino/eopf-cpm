@@ -117,7 +117,7 @@
       <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Platform Description">
         <xmlData>
           <sentinel-safe:platform>
-            <sentinel-safe:nssdcIdentifier>{{ PRODUCT['platform']['nssdc_identifier'] }}</sentinel-safe:nssdcIdentifier>
+            <sentinel-safe:nssdcIdentifier>{{ PRODUCT['properties']['platform'][-1] }}</sentinel-safe:nssdcIdentifier>
             <sentinel-safe:familyName>Sentinel-3</sentinel-safe:familyName>
             <sentinel-safe:number>A</sentinel-safe:number>
             <sentinel-safe:instrument>
@@ -139,17 +139,17 @@
             <sentinel3:creationTime>{{ PRODUCT['properties']['created'][:-1].replace('-','').replace(':','') }}</sentinel3:creationTime>
             <sentinel3:productSize>{{ PRODUCT['properties']['eopf:product']['size'] }}</sentinel3:productSize>
             <sentinel3:dumpInformation>
-              <sentinel3:granuleNumber>{{ PRODUCT['dump']['granule_number'] }}</sentinel3:granuleNumber>
-              <sentinel3:granulePosition>{{ PRODUCT['dump']['granule_position'] }}</sentinel3:granulePosition>
-              <sentinel3:dumpStart>{{ PRODUCT['dump']['dump_start'] }}</sentinel3:dumpStart>
-              <sentinel3:receivingGroundStation>{{ PRODUCT['dump']['receiving_ground_station'] }}</sentinel3:receivingGroundStation>
-              <sentinel3:receivingStartTime>{{ PRODUCT['dump']['receiving_start_time'] }}</sentinel3:receivingStartTime>
-              <sentinel3:receivingStopTime>{{ PRODUCT['dump']['receiving_stop_time'] }}</sentinel3:receivingStopTime>
+              <sentinel3:granuleNumber>{{ conditions['dump']['granule_number'] }}</sentinel3:granuleNumber>
+              <sentinel3:granulePosition>{{ conditions['dump']['granule_position'] }}</sentinel3:granulePosition>
+              <sentinel3:dumpStart>{{ conditions['dump']['dump_start'] }}</sentinel3:dumpStart>
+              <sentinel3:receivingGroundStation>{{ conditions['dump']['receiving_ground_station'] }}</sentinel3:receivingGroundStation>
+              <sentinel3:receivingStartTime>{{ conditions['dump']['receiving_start_time'] }}</sentinel3:receivingStartTime>
+              <sentinel3:receivingStopTime>{{ conditions['dump']['receiving_stop_time'] }}</sentinel3:receivingStopTime>
             </sentinel3:dumpInformation>
             <sentinel3:dispositionMode>{{ PRODUCT['properties']['eopf:product']['disposition_mode'] }}</sentinel3:dispositionMode>
             <sentinel3:productUnit>
-              <sentinel3:type>{{ PRODUCT['product_unit']['type'] }}</sentinel3:type>
-              <sentinel3:duration>{{ PRODUCT['product_unit']['duration'] }}</sentinel3:duration>
+              <sentinel3:type>{{ conditions['product_unit']['type'] }}</sentinel3:type>
+              <sentinel3:duration>{{ conditions['product_unit']['duration'] }}</sentinel3:duration>
             </sentinel3:productUnit>
             <s3-level0:packetCount>{{ PRODUCT['properties']['eopf:product']['packet_count'] }}</s3-level0:packetCount>
           </sentinel3:generalProductInformation>
@@ -160,41 +160,41 @@
       <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Orbit Reference">
         <xmlData>
           <sentinel-safe:orbitReference>
-            <sentinel-safe:orbitNumber groundTrackDirection="{{ PRODUCT['properties']['eopf:product']['ground_track_direction'] }}" type="{{ PRODUCT['orbit_reference']['type'] }}">{{ PRODUCT['properties']['eopf:product']['absolute_orbit_number'] }}</sentinel-safe:orbitNumber>
+            <sentinel-safe:orbitNumber groundTrackDirection="{{ PRODUCT['properties']['eopf:product']['ground_track_direction'] }}" type="{{ conditions['orbit_reference']['type'] }}">{{ PRODUCT['properties']['eopf:product']['absolute_orbit_number'] }}</sentinel-safe:orbitNumber>
             <sentinel-safe:relativeOrbitNumber groundTrackDirection="descending" type="start">{{ PRODUCT['properties']['eopf:product']['relative_orbit_number'] }}</sentinel-safe:relativeOrbitNumber>
-            <sentinel-safe:passNumber groundTrackDirection="descending" type="start">{{ PRODUCT['orbit_reference']['absolute_pass_number'] }}</sentinel-safe:passNumber>
-            <sentinel-safe:relativePassNumber groundTrackDirection="descending" type="start">{{ PRODUCT['orbit_reference']['relative_pass_number'] }}</sentinel-safe:relativePassNumber>
-            <sentinel-safe:cycleNumber>{{ PRODUCT['orbit_reference']['cycle_number'] }}</sentinel-safe:cycleNumber>
-            <sentinel-safe:phaseIdentifier>{{ PRODUCT['orbit_reference']['phase_identifier'] }}</sentinel-safe:phaseIdentifier>
+            <sentinel-safe:passNumber groundTrackDirection="descending" type="start">{{ conditions['orbit_reference']['absolute_pass_number'] }}</sentinel-safe:passNumber>
+            <sentinel-safe:relativePassNumber groundTrackDirection="descending" type="start">{{ conditions['orbit_reference']['relative_pass_number'] }}</sentinel-safe:relativePassNumber>
+            <sentinel-safe:cycleNumber>{{ conditions['orbit_reference']['cycle_number'] }}</sentinel-safe:cycleNumber>
+            <sentinel-safe:phaseIdentifier>{{ conditions['orbit_reference']['phase_identifier'] }}</sentinel-safe:phaseIdentifier>
             <sentinel-safe:elementSet>
               <sentinel-safe:ephemeris>
-                <sentinel-safe:epoch type="UTC">{{ PRODUCT['orbit_reference']['ephemeris']['start']['UTC'] }}</sentinel-safe:epoch>
-                <sentinel-safe:epoch type="UT1">{{ PRODUCT['orbit_reference']['ephemeris']['start']['UT1'] }}</sentinel-safe:epoch>
-                <sentinel-safe:epoch type="TAI">{{ PRODUCT['orbit_reference']['ephemeris']['start']['TAI'] }}</sentinel-safe:epoch>
+                <sentinel-safe:epoch type="UTC">{{ conditions['orbit_reference']['ephemeris']['start']['UTC'] }}</sentinel-safe:epoch>
+                <sentinel-safe:epoch type="UT1">{{ conditions['orbit_reference']['ephemeris']['start']['UT1'] }}</sentinel-safe:epoch>
+                <sentinel-safe:epoch type="TAI">{{ conditions['orbit_reference']['ephemeris']['start']['TAI'] }}</sentinel-safe:epoch>
                 <sentinel-safe:position>
-                  <sentinel-safe:x>{{ PRODUCT['orbit_reference']['ephemeris']['start']['position']['x'] }}</sentinel-safe:x>
-                  <sentinel-safe:y>{{ PRODUCT['orbit_reference']['ephemeris']['start']['position']['y'] }}</sentinel-safe:y>
-                  <sentinel-safe:z>{{ PRODUCT['orbit_reference']['ephemeris']['start']['position']['z'] }}</sentinel-safe:z>
+                  <sentinel-safe:x>{{ conditions['orbit_reference']['ephemeris']['start']['position']['x'] }}</sentinel-safe:x>
+                  <sentinel-safe:y>{{ conditions['orbit_reference']['ephemeris']['start']['position']['y'] }}</sentinel-safe:y>
+                  <sentinel-safe:z>{{ conditions['orbit_reference']['ephemeris']['start']['position']['z'] }}</sentinel-safe:z>
                 </sentinel-safe:position>
                 <sentinel-safe:velocity>
-                  <sentinel-safe:x>{{ PRODUCT['orbit_reference']['ephemeris']['start']['velocity']['x'] }}</sentinel-safe:x>
-                  <sentinel-safe:y>{{ PRODUCT['orbit_reference']['ephemeris']['start']['velocity']['y'] }}</sentinel-safe:y>
-                  <sentinel-safe:z>{{ PRODUCT['orbit_reference']['ephemeris']['start']['velocity']['z'] }}</sentinel-safe:z>
+                  <sentinel-safe:x>{{ conditions['orbit_reference']['ephemeris']['start']['velocity']['x'] }}</sentinel-safe:x>
+                  <sentinel-safe:y>{{ conditions['orbit_reference']['ephemeris']['start']['velocity']['y'] }}</sentinel-safe:y>
+                  <sentinel-safe:z>{{ conditions['orbit_reference']['ephemeris']['start']['velocity']['z'] }}</sentinel-safe:z>
                 </sentinel-safe:velocity>
               </sentinel-safe:ephemeris>
               <sentinel-safe:ephemeris>
-                <sentinel-safe:epoch type="UTC">{{ PRODUCT['orbit_reference']['ephemeris']['stop']['UTC'] }}</sentinel-safe:epoch>
-                <sentinel-safe:epoch type="UT1">{{ PRODUCT['orbit_reference']['ephemeris']['stop']['UT1'] }}</sentinel-safe:epoch>
-                <sentinel-safe:epoch type="TAI">{{ PRODUCT['orbit_reference']['ephemeris']['stop']['TAI'] }}</sentinel-safe:epoch>
+                <sentinel-safe:epoch type="UTC">{{ conditions['orbit_reference']['ephemeris']['stop']['UTC'] }}</sentinel-safe:epoch>
+                <sentinel-safe:epoch type="UT1">{{ conditions['orbit_reference']['ephemeris']['stop']['UT1'] }}</sentinel-safe:epoch>
+                <sentinel-safe:epoch type="TAI">{{ conditions['orbit_reference']['ephemeris']['stop']['TAI'] }}</sentinel-safe:epoch>
                 <sentinel-safe:position>
-                  <sentinel-safe:x>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['position']['x'] }}</sentinel-safe:x>
-                  <sentinel-safe:y>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['position']['y'] }}</sentinel-safe:y>
-                  <sentinel-safe:z>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['position']['z'] }}</sentinel-safe:z>
+                  <sentinel-safe:x>{{ conditions['orbit_reference']['ephemeris']['stop']['position']['x'] }}</sentinel-safe:x>
+                  <sentinel-safe:y>{{ conditions['orbit_reference']['ephemeris']['stop']['position']['y'] }}</sentinel-safe:y>
+                  <sentinel-safe:z>{{ conditions['orbit_reference']['ephemeris']['stop']['position']['z'] }}</sentinel-safe:z>
                 </sentinel-safe:position>
                 <sentinel-safe:velocity>
-                  <sentinel-safe:x>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['velocity']['x'] }}</sentinel-safe:x>
-                  <sentinel-safe:y>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['velocity']['y'] }}</sentinel-safe:y>
-                  <sentinel-safe:z>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['velocity']['z'] }}</sentinel-safe:z>
+                  <sentinel-safe:x>{{ conditions['orbit_reference']['ephemeris']['stop']['velocity']['x'] }}</sentinel-safe:x>
+                  <sentinel-safe:y>{{ conditions['orbit_reference']['ephemeris']['stop']['velocity']['y'] }}</sentinel-safe:y>
+                  <sentinel-safe:z>{{ conditions['orbit_reference']['ephemeris']['stop']['velocity']['z'] }}</sentinel-safe:z>
                 </sentinel-safe:velocity>
               </sentinel-safe:ephemeris>
             </sentinel-safe:elementSet>

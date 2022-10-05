@@ -377,7 +377,7 @@ class MemMapAccessor(EOProductStore):
             self._memmap._packet_length = self._reconversion_attrs + self._memmap._primary_header + 1
             self._memmap._n_packets = self._reconversion_attrs.size
             self._memmap._size = np.sum(self._memmap._packet_length)
-            self._memmap._packet_offset = np.insert(np.cumsum(self._memmap._packet_length[0:-1]), 0, 0)
+            self._memmap._packet_offset = np.insert(np.cumsum(self._memmap._packet_length[0:-1]), 0, 0, axis=0)
             self._memmap._buffer = np.zeros(self._memmap._size, dtype="uint8")
 
         self._memmap.writekey(offset_in_bits, length_in_bits, np.asarray(value), self._target_type)

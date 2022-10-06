@@ -487,6 +487,8 @@ def test_compare_products(
         (lazy_fixture("S3_OL_2_ZARR"), lazy_fixture("S3_OL_2_LFR_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
         (lazy_fixture("S3_SL_1_ZARR"), lazy_fixture("S3_SL_1_RBT_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
         (lazy_fixture("S3_SL_2_ZARR"), lazy_fixture("S3_SL_2_LST_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
+        (lazy_fixture("S3_SR_1_ZARR"), lazy_fixture("S3_SR_1_SRA_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
+        (lazy_fixture("S3_SR_2_ZARR"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
         (lazy_fixture("S3_SY_2_ZARR"), lazy_fixture("S3_SY_2_SYN_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
         
 

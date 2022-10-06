@@ -1077,28 +1077,31 @@
             "source_path": "xfdumanifest.xml",
             "item_format": "xmlmetadata",
             "accessor_config": {
-            "mapping": "stac_discovery",
-            "namespaces": "namespaces"
+                "mapping": "stac_discovery",
+                "namespaces": "namespaces",
+                "path_template": "manifest_template_path"
             }
         },
         {
-            "short_name": "metadata",
-            "target_path": "",
-            "source_path": "xfdumanifest.xml",
+            "short_name": "conditions_metadata",
+            "target_path": "conditions",
+            "source_path": "xfdumanifest.xml:conditions",
             "item_format": "xmlmetadata",
             "accessor_config": {
-            "mapping": "other_metadata",
-            "namespaces": "namespaces"
+                "mapping": "other_metadata",
+                "namespaces": "namespaces",
+                "path_template": "manifest_template_path"
             }
         },
         {
             "short_name": "processing_history",
             "target_path": "conditions",
-            "source_path": "xfdumanifest.xml",
+            "source_path": "xfdumanifest.xml:conditions",
             "item_format": "xmlmetadata",
             "accessor_config": {
-            "mapping": "processing_history",
-            "namespaces": "namespaces"
+                "mapping": "processing_history",
+                "namespaces": "namespaces",
+                "path_template": "manifest_template_path"
             }
         }
     ],
@@ -1210,7 +1213,10 @@
         "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
         "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)"
       },
-
+     "manifest_template_path": {
+        "template_folder": "$EOPF_ROOT/product/store/templates",
+        "template_name": "S3_SR_1_SRA_BS_manifest.xml"
+      },
       "namespaces": {
         "xfdu": "urn:ccsds:schema:xfdu:1",
         "gml": "http://www.opengis.net/gml",

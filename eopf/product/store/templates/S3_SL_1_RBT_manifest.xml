@@ -310,8 +310,8 @@
         <xmlData>
           <sentinel-safe:platform>
             <sentinel-safe:nssdcIdentifier>{{ conditions['platform']['nssdc_identifier'] }}</sentinel-safe:nssdcIdentifier>
-            <sentinel-safe:familyName>{{ PRODUCT.properties.platform[-1] }}</sentinel-safe:familyName>
-            <sentinel-safe:number>{{ PRODUCT.properties.platform[:-1] }}</sentinel-safe:number>
+            <sentinel-safe:familyName>Sentinel-3</sentinel-safe:familyName>
+            <sentinel-safe:number>A</sentinel-safe:number>
             <sentinel-safe:instrument>
               <sentinel-safe:familyName abbreviation="{{ PRODUCT['properties']['instrument'] }}">Sea and Land Surface Temperature Radiometer</sentinel-safe:familyName>
               <sentinel-safe:mode identifier="EO">{{ PRODUCT['properties']['eopf:product']['instrument_mode'] }}</sentinel-safe:mode>
@@ -325,7 +325,7 @@
         <xmlData>
           <sentinel-safe:frameSet>
             <sentinel-safe:footPrint srsName="http://www.opengis.net/def/crs/EPSG/0/4326">
-              <gml:posList>{% for coord in PRODUCT['geometry'] %}{{ coord [1] }} {{ coord [0] }} {% endfor %}</gml:posList>
+              <gml:posList>{% for coord in PRODUCT['geometry']['coordinates'] %}{{ coord }} {% endfor %}</gml:posList>
             </sentinel-safe:footPrint>
           </sentinel-safe:frameSet>
         </xmlData>

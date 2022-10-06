@@ -2312,27 +2312,30 @@
           "item_format":"xmlmetadata",
           "accessor_config":{
              "mapping":"stac_discovery",
-             "namespaces":"namespaces"
+             "namespaces":"namespaces",
+             "path_template": "manifest_template_path"
           }
        },
        {
           "short_name":"metadata",
           "target_path":"conditions",
-          "source_path":"manifest.safe",
+          "source_path":"manifest.safe:conditions",
           "item_format":"xmlmetadata",
           "accessor_config":{
              "mapping":"conditions_metadata",
-             "namespaces":"namespaces"
+             "namespaces":"namespaces",
+             "path_template": "manifest_template_path"
           }
        },
        {
           "short_name":"processing_history",
           "target_path":"conditions",
-          "source_path":"manifest.safe",
+          "source_path":"manifest.safe:conditions",
           "item_format":"xmlmetadata",
           "accessor_config":{
              "mapping":"processing_history",
-             "namespaces":"namespaces"
+             "namespaces":"namespaces",
+             "path_template": "manifest_template_path"
           }
        }
     ],
@@ -2443,6 +2446,10 @@
     "processing_history":{
        "id":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productClassDescription",
        "history":"to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing)"
+    },
+    "manifest_template_path": {
+       "template_folder": "$EOPF_ROOT/product/store/templates",
+       "template_name": "S1_L0_manifest.xml"
     },
     "namespaces":{
        "xfdu":"urn:ccsds:schema:xfdu:1",

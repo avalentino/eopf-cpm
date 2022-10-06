@@ -302,7 +302,7 @@ class MemMapAccessor(EOProductStore):
     def __init__(self, url: str, **kwargs: Any) -> None:
         url = next(glob.iglob(url), url)
 
-        self._memmap = MemMap(url)
+        self._memmap: Any = MemMap(url)
         self.url = url
         self._target_type = None
         super().__init__(url)
@@ -367,7 +367,7 @@ class MemMapAccessor(EOProductStore):
         """Has no functionality within this accessor"""
         return 0
 
-    def __setitem__(self, key: slice, value: Any) -> None:
+    def __setitem__(self, key: Any, value: Any) -> None:
         """Has no functionality within this store"""
 
         offset_in_bits = key.start
@@ -403,7 +403,7 @@ class FixedMemMapAccessor(EOProductStore):
             return
         url = next(glob.iglob(url), url)
 
-        self._memmap = FixedMemMap(url)
+        self._memmap: Any = FixedMemMap(url)
         self.url = url
         self._target_type = None
         super().__init__(url)
@@ -469,7 +469,7 @@ class FixedMemMapAccessor(EOProductStore):
         """Has no functionality within this accessor"""
         return 0
 
-    def __setitem__(self, key: str, value: Any) -> None:
+    def __setitem__(self, key: Any, value: Any) -> None:
         """Has no functionality within this store"""
 
         offset_in_bits = key.start

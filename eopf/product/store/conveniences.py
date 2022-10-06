@@ -41,7 +41,8 @@ def convert(
             target._accessor_manager._reconversion_attrs = source[""].attrs  # type: ignore
         elif target.product_type == "S3_L0":  # type: ignore
             # pass to the store so that it can pass it to the accessors
-            target._reconversion_attrs = source["conditions/packet_data_length"].data
+            import numpy as np
+            target._reconversion_attrs = np.asarray(source["conditions/packet_data_length"].data)
 
     def _convert(level: list[str]) -> None:
         if len(level) == 1:

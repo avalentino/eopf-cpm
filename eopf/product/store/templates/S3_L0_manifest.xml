@@ -132,7 +132,7 @@
       <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="General Product Information">
         <xmlData>
           <sentinel3:generalProductInformation>
-            <sentinel3:productName>{{ PRODUCT['id'] }}</sentinel3:productName>
+            <sentinel3:productName>{{ PRODUCT['properties']['eopf:product']['name'] }}</sentinel3:productName>
             <sentinel3:productType>{{ PRODUCT['properties']['eopf:product']['type'] }}</sentinel3:productType>
             <sentinel3:timeliness>{{ PRODUCT['properties']['eopf:product']['timeliness'] }}</sentinel3:timeliness>
             <sentinel3:baselineCollection>{{ PRODUCT['properties']['eopf:product']['collection'] }}</sentinel3:baselineCollection>
@@ -226,7 +226,7 @@
         <xmlData>
           <sentinel-safe:frameSet>
             <sentinel-safe:footPrint srsName="http://www.opengis.net/def/crs/EPSG/0/4326">
-              <gml:posList>{% for coord in PRODUCT['geometry'] %}{{ coord [1] }} {{ coord [0] }} {% endfor %}</gml:posList>
+              <gml:posList>{% for coord in PRODUCT['geometry']['coordinates'] %}{{ coord }} {% endfor %}</gml:posList>
             </sentinel-safe:footPrint>
           </sentinel-safe:frameSet>
         </xmlData>

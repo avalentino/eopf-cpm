@@ -67,7 +67,7 @@ class EOWebTrigger(EOTrigger, FastAPI, EOPFPluginCommandCLI):
         return JSONResponse(content={}, status_code=200)
 
     @staticmethod
-    def callback_function(host: str, port: int, log_level: str) -> None:
+    def callback_function(host: str, port: int, log_level: str) -> None:  # type: ignore
         """Start a web server with the given information
 
         Parameters
@@ -81,5 +81,5 @@ class EOWebTrigger(EOTrigger, FastAPI, EOPFPluginCommandCLI):
         """
         uvicorn.run(EOWebTrigger(), host=host, port=port, log_level=log_level)
 
-    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:  # type: ignore
         await FastAPI.__call__(self, scope, receive, send)

@@ -144,7 +144,7 @@ class MemMap:
                 end_byte = int(self._packet_length[k])
                 offset = int(self._packet_offset[k]) + start_byte
                 count = end_byte - start_byte
-                self._buffer[offset:offset+count] = parameter[k, 0:count]
+                self._buffer[offset : offset + count] = parameter[k, 0:count]  # noqa
             return
 
         elif output_type == "bytearray":
@@ -153,7 +153,7 @@ class MemMap:
             count = end_byte - start_byte
             for k in range(self._n_packets):
                 offset = int(self._packet_offset[k]) + start_byte
-                self._buffer[offset:offset + count] = parameter[k, 0:count]
+                self._buffer[offset : offset + count] = parameter[k, 0:count]  # noqa
             return
 
         else:
@@ -167,14 +167,19 @@ class MemMap:
             count = end_byte - start_byte
 
             if output_packets == 1:
-                param = np.frombuffer(int(parameter[0] << shift).to_bytes(count, "big"),'uint8', count, 0)
+                param = np.frombuffer(int(parameter[0] << shift).to_bytes(count, "big"), "uint8", count, 0)
                 for k in range(self._n_packets):
                     offset = int(self._packet_offset[k]) + start_byte
-                    self._buffer[offset:offset+count] |= param
+                    self._buffer[offset : offset + count] |= param  # noqa
             else:
                 for k in range(self._n_packets):
                     offset = int(self._packet_offset[k]) + start_byte
-                    self._buffer[offset:offset + count] |= np.frombuffer(int(parameter[k] << shift).to_bytes(count, "big"),'uint8', count, 0)
+                    self._buffer[offset : offset + count] |= np.frombuffer(  # noqa
+                        int(parameter[k] << shift).to_bytes(count, "big"),
+                        "uint8",
+                        count,
+                        0,
+                    )
 
             return parameter
 
@@ -265,14 +270,21 @@ class FixedMemMap:
 
             return parameter
 
-    def writekey(self, offset_in_bits: int, length_in_bits: int, packet_len: int, parameter: Any, output_type: Any) -> None:
+    def writekey(
+        self,
+        offset_in_bits: int,
+        length_in_bits: int,
+        packet_len: int,
+        parameter: Any,
+        output_type: Any,
+    ) -> None:
         if output_type == "bytearray":
             start_byte = offset_in_bits // 8
             end_byte = length_in_bits // 8 + start_byte
             count = end_byte - start_byte
             for k in range(self._n_packets):
                 offset = packet_len * k + start_byte
-                self._buffer[offset:offset + count] = parameter[k, 0:count]
+                self._buffer[offset : offset + count] = parameter[k, 0:count]  # noqa
             return
 
         else:
@@ -286,19 +298,23 @@ class FixedMemMap:
             count = end_byte - start_byte
 
             if output_packets == 1:
-                param = np.frombuffer(int(parameter[0] << shift).to_bytes(count, "big"), 'uint8', count, 0)
+                param = np.frombuffer(int(parameter[0] << shift).to_bytes(count, "big"), "uint8", count, 0)
                 for k in range(self._n_packets):
                     offset = packet_len * k + start_byte
-                    self._buffer[offset:offset+count] |= param
+                    self._buffer[offset : offset + count] |= param  # noqa
             else:
                 for k in range(self._n_packets):
                     offset = packet_len * k + start_byte
-                    self._buffer[offset:offset + count] |= np.frombuffer(int(parameter[k] << shift).to_bytes(count, "big"),'uint8', count, 0)
+                    self._buffer[offset : offset + count] |= np.frombuffer(  # noqa
+                        int(parameter[k] << shift).to_bytes(count, "big"),
+                        "uint8",
+                        count,
+                        0,
+                    )
             return
 
 
 class MemMapAccessor(EOProductStore):
-
     def __init__(self, url: str, **kwargs: Any) -> None:
         url = next(glob.iglob(url), url)
 
@@ -474,7 +490,7 @@ class FixedMemMapAccessor(EOProductStore):
 
         offset_in_bits = key.start
         length_in_bits = key.stop - offset_in_bits
-        packet_length =  key.step
+        packet_length = key.step
 
         if self._memmap._buffer is None:
             self._memmap._packet_length = key.step

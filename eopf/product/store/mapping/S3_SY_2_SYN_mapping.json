@@ -2348,7 +2348,7 @@
     },
     {
       "short_name": "conditions_metadata",
-      "source_path": "xfdumanifest.xml",
+      "source_path": "xfdumanifest.xml:conditions",
       "target_path": "conditions",
       "item_format": "xmlmetadata",
       "accessor_config": {
@@ -2360,7 +2360,7 @@
     {
       "short_name": "processing_history",
       "target_path": "conditions",
-      "source_path": "xfdumanifest.xml",
+      "source_path": "xfdumanifest.xml:conditions",
       "item_format": "xmlmetadata",
       "accessor_config": {
         "mapping": "processing_history",

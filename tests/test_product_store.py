@@ -798,7 +798,7 @@ def test_write_cog(OUTPUT_DIR):
 @pytest.mark.parametrize(
     "store_cls, target, store_params",
     [
-        (EOSafeStore, lazy_fixture("S3_OL_1_ZIP"), {}),
+        (EOSafeStore, lazy_fixture("S3_OL_1_EFR_ZIP"), {}),
         (EOZarrStore, lazy_fixture("S3_OL_1_ZARR"), {}),
     ],
 )

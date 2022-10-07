@@ -1933,7 +1933,7 @@
             "item_format": "xmlmetadata",
             "accessor_config": {
                 "mapping": "top_attributes_metadata",
-                "namespaces": "top_attrs_namespaces",
+                "namespaces": "metadata_namespaces",
                 "path_template": "MTD_TL_template_path"
             }
         },

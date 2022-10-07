@@ -335,6 +335,7 @@ def impl_test_convert_safe_mapping(
     target_kwargs: dict = {},
     mapping_factory=None,
 ):
+    read_only_format = ("xmlmetadata",)
 
     source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
     output_name = os.path.basename(input_path)
@@ -410,7 +411,6 @@ def test_compare_products(
 ):
     from .utils import TEST_DATA_PATH
 
-    read_only_format = ("xmlmetadata",)
     source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
     output_name = os.path.basename(input_path)
     # switch extension of output_name

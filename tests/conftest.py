@@ -481,6 +481,7 @@ def S3_OL_0_ZARR(request):
     """Path to a S3 OL LEVEL 1 product"""
     return request.param
 
+
 @glob_fixture("S3*_OL_1_E*R*.zarr")
 def S3_OL_1_ZARR(request):
     """Path to a S3 OL LEVEL 1 product"""

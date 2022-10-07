@@ -628,7 +628,7 @@ class SafeMappingManager:
                 if self._is_compressed:
                     accessor_file = self._uncompress_file(file_path)
                 else:
-                    if self._mode[0] in ["w", "W"]:
+                    if self._mode[0] in ["w", "W", "a", "A"]:
                         file_path = self.REGEX_PATTERN.sub("PATTERN", file_path)
                         file_path = file_path.replace(".*", "FILL")
                         file_path = file_path.replace("*", "STAR")

@@ -91,7 +91,15 @@ class FromAttributesToVariableAccessor(EOProductStore):
             else:
                 base_ = value._data
         else:
-            base_ = self.store[key].attrs[self.attr_name].append(value._data)
+            # Added handling when value.data is xarray and should be converted to list
+            if isinstance(value._data, xarray.DataArray):
+                data = value._data.to_numpy().tolist()
+            else:
+                data = value._data
+
+            tmp = [self.store[key].attrs[self.attr_name]]
+            tmp.append(data)
+            base_ = tmp
 
         self.store.write_attrs(key, {self.attr_name: base_})
 

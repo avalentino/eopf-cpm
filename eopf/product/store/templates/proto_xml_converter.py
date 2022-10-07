@@ -14,7 +14,7 @@ from eopf.product.store.mapping_factory import EOMappingFactory
 source_product_name = (
     "S3A_OL_0_EFR____20210629T044945_20210629T045145_20210629T061945_0119_073_247______LN1_O_NR_002.SEN3/"
 )
-source_safe_folder = f"absolute_path_to_the_product"
+source_safe_folder = "absolute_path_to_the_product"
 manifest_local_path = "xfdumanifest.xml"
 
 # generated config

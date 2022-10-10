@@ -278,7 +278,6 @@ class ToBbox(EOAbstractFormatter):
         # when converting from safe we need to parse the input
         try:
             poly_coords = poly_coords_parsing(a_string=input)
-
             # Maybe use to_geojson to get coordiates
             max_lon = max(poly_coords, key=lambda x: x[0])[0]  # Return tuple with biggest value on index 0
             min_lon = min(poly_coords, key=lambda x: x[0])[0]  # Return tuple with smallest value on index 0
@@ -537,3 +536,77 @@ class ToProcessingHistory(EOAbstractFormatter):
             accu,
         )
         return accu
+
+
+class ToSlicedGeoJson(EOAbstractFormatter):
+
+    name = "to_sliced_geoJson"
+
+    def format(self, xpath_input: List[lxml.etree._Element]) -> Any:
+        # when reconverting back to safe the input can be directly evaluated as a list
+        try:
+            import ast
+
+            return ast.literal_eval(input)  # type: ignore
+        except (ValueError, SyntaxError):
+            pass
+
+        coordinates_list, *_ = xpath_input
+        ful_coordinates_list = []
+        for coordinate in coordinates_list:
+            # frame, footprint, coordinates
+            _, _, coordinate = coordinate.getiterator()
+            ful_coordinates_list.append(poly_coords_parsing(coordinate.text))
+        return ful_coordinates_list
+
+
+class ToSlicedBbox(EOAbstractFormatter):
+    """Formatter for computing coordinates of a polygon bounding box"""
+
+    # docstr-coverage: inherited
+    name = "to_sliced_bbox"
+
+    # docstr-coverage: inherited
+    def format(self, xpath_input: Any) -> List[List[float]]:
+        """Computes coordinates of a polygon bounding box
+
+        Parameters
+        ----------
+        path: str
+            xpath
+
+        Returns
+        ----------
+        List[float]:
+            Returns a list with coordinates, longitude, latitude for SW/NE points
+
+        Raises
+        ----------
+        FormattingError
+            When formatting can not be carried
+        """
+        # when reconverting back to safe the input can be directly evaluated as a list
+        try:
+            import ast
+
+            return ast.literal_eval(input)  # type: ignore
+        except (ValueError, SyntaxError):
+            pass
+
+        # when converting from safe we need to parse the input
+        try:
+            coordinates_list, *_ = xpath_input
+            ful_coordinates_list = []
+            for coordinate in coordinates_list:
+                # frame, footprint, coordinates
+                _, _, coordinate = coordinate.getiterator()
+                ful_coordinates_list.append(poly_coords_parsing(coordinate.text))
+            # Remove STAC-coordinates nesting, and flatten list
+            ful_coordinates_list = [item for sublist in ful_coordinates_list for item in sublist]
+            max_lon = max(ful_coordinates_list, key=lambda x: x[0])[0]  # Return tuple with biggest value on index 0
+            min_lon = min(ful_coordinates_list, key=lambda x: x[0])[0]  # Return tuple with smallest value on index 0
+            max_lat = max(ful_coordinates_list, key=lambda x: x[1])[1]  # Return tuple with biggest value on index 1
+            min_lat = min(ful_coordinates_list, key=lambda x: x[1])[1]  # Return tuple with smallest value on index 1
+            return [max_lon, min_lat, min_lon, max_lat]  # Order to be reviewed
+        except Exception as e:
+            raise FormattingError(f"{e}")

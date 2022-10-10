@@ -334,6 +334,13 @@ def S2_MSIL2A_ZIP(request):
     return request.param
 
 
+# zarr products
+@glob_fixture("S2*_MSIL1C_*.zarr.zip", protocols=["zip"])
+def S2_MSIL1C_ZARR_ZIP(request):
+    """Path to a S2 MSIL1C LEVEL 2 product in zarr zip format"""
+    return request.param
+
+
 @glob_fixture("S2*_MSIL2A*[!.SAFE].zarr.zip", protocols=["zip"])
 def S2_MSIL2A_ZARR_ZIP(request):
     """Path to a S2 MSIL2A LEVEL 2 product in zarr zip format"""
@@ -476,9 +483,21 @@ def S2_MSIL2A_ZARR(request):
     return request.param
 
 
-@glob_fixture("S3*_OL_0_E*R*.zarr")
+@glob_fixture("S3*_SR_1*.zarr")
+def S3_SR_1_ZARR(request):
+    """Path to a S3 SR LEVEL 1 zarr product"""
+    return request.param
+
+
+@glob_fixture("S3*_SR_2*.zarr")
+def S3_SR_2_ZARR(request):
+    """Path to a S3 SR LEVEL 2 zarr product"""
+    return request.param
+
+
+@glob_fixture("S3*_OL_0_EFR*.zarr")
 def S3_OL_0_ZARR(request):
-    """Path to a S3 OL LEVEL 1 product"""
+    """Path to a S3 OL LEVEL 0 product"""
     return request.param
 
 
@@ -508,7 +527,7 @@ def S3_OL_2_ZARR_ZIPP(request):
 
 @glob_fixture("S3*_SL_0_SLT*.zarr")
 def S3_SL_0_ZARR(request):
-    """Path to a S3 SL LEVEL 1 product"""
+    """Path to a S3 SL LEVEL 0 product"""
     return request.param
 
 

@@ -335,7 +335,6 @@ def impl_test_convert_safe_mapping(
     target_kwargs: dict = {},
     mapping_factory=None,
 ):
-    read_only_format = ("xmlmetadata",)
 
     source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
     output_name = os.path.basename(input_path)
@@ -346,6 +345,17 @@ def impl_test_convert_safe_mapping(
     convert(source_store, target_store, target_kwargs=target_kwargs)
     source_product = EOProduct("", storage=source_store, mapping_factory=mapping_factory)
     target_product = EOProduct("", storage=target_store, mapping_factory=mapping_factory)
+
+    compare_values_in_stores(mapping_filename, source_product, target_product, max_optional_miss)
+
+
+def compare_values_in_stores(
+    mapping_filename: str,
+    source_product: EOProduct,
+    target_product: EOProduct,
+    max_optional_miss: int,
+):
+    read_only_format = ("xmlmetadata",)
 
     with open(mapping_filename) as f:
         mappin_data = json.load(f)
@@ -486,6 +496,8 @@ def compare_values_in_stores(
         (lazy_fixture("S3_SL_0_ZARR"), lazy_fixture("S3_L0_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
         (lazy_fixture("S3_SL_1_ZARR"), lazy_fixture("S3_SL_1_RBT_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
         (lazy_fixture("S3_SL_2_ZARR"), lazy_fixture("S3_SL_2_LST_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
+        (lazy_fixture("S3_SR_1_ZARR"), lazy_fixture("S3_SR_1_SRA_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
+        (lazy_fixture("S3_SR_2_ZARR"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
         (lazy_fixture("S3_SY_2_ZARR"), lazy_fixture("S3_SY_2_SYN_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
         # fmt: on
     ],
@@ -501,6 +513,7 @@ def test_convert_any_mapping(
 ):
     source_store = input_store(input_path)
     output_name = os.path.basename(input_path)
+    
     # switch extension of output_name
     output_name, _ = os.path.splitext(output_name)
     output_name += output_extension

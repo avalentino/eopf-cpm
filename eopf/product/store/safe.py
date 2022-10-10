@@ -274,6 +274,9 @@ class EOSafeStore(EOProductStore):
             for accessor, config_accessor_path, _ in mapping_match_list:
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
+                # pass attrs usefull in converting from zarr to safe
+                if (accessor._reconversion_attrs is None) and (self._reconversion_attrs is not None):
+                    accessor._reconversion_attrs = self._reconversion_attrs
                 # We should catch Key Error, and throw if the object isn't set in any of the accessors
                 accessor[config_accessor_path] = value  # I hope we don't need to reverse apply_properties.
 

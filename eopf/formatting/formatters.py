@@ -271,8 +271,7 @@ class ToBbox(EOAbstractFormatter):
 
         # when reconverting back to safe the input can be directly evaluated as a list
         try:
-            x = ast.literal_eval(input)
-            return x
+            return ast.literal_eval(input)
         except (ValueError, SyntaxError):
             pass
 

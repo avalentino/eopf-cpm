@@ -11,15 +11,16 @@ from eopf.formatting import EOFormatterFactory
 # main config
 from eopf.product.store.mapping_factory import EOMappingFactory
 
-source_safe_folder = (
-    "/home/gbeaucha/CSC-DPR/xml_datas/S2A_MSIL2A_20220614T081611_N0400_R121_T36RVP_20220614T120009.SAFE"
+source_product_name = (
+    "S3A_OL_0_EFR____20210629T044945_20210629T045145_20210629T061945_0119_073_247______LN1_O_NR_002.SEN3/"
 )
-manifest_local_path = "GRANULE/L2A_T36RVP_A036440_20220614T082301/MTD_TL.xml"
+source_safe_folder = "absolute_path_to_the_product"
+manifest_local_path = "xfdumanifest.xml"
 
 # generated config
 mapping_dict = EOMappingFactory().get_mapping(file_path=Path(source_safe_folder).name)
 level = mapping_dict["recognition"]["product_type"]
-destination_file = f"{level}_MTD_TL.xml"
+destination_file = f"{level}_manifest.xml"
 
 
 def set_xml_by_xpath(tree: Any, namespaces: dict[str, str], xpath: str, data: str) -> None:

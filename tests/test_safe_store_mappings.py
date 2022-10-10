@@ -421,7 +421,6 @@ def test_compare_products(
 ):
     from .utils import TEST_DATA_PATH
 
-    read_only_format = ("xmlmetadata",)
     source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
     output_name = os.path.basename(input_path)
     # switch extension of output_name
@@ -434,37 +433,7 @@ def test_compare_products(
     source_product = EOProduct("", storage=source_store, mapping_factory=mapping_factory)
     target_product = EOProduct("", storage=target_store, mapping_factory=mapping_factory)
 
-    with open(mapping_filename) as f:
-        mappin_data = json.load(f)
-    optional_miss = 0
-    with (open_store(source_product), open_store(target_product)):
-        assert source_product.product_type == mappin_data["recognition"]["product_type"]
-        assert target_product.product_type == mappin_data["recognition"]["product_type"]
-
-        for item in mappin_data["data_mapping"]:
-            # TODO: should be removed after that misc was removed from mappings
-            if item["item_format"] == "misc":
-                continue
-            data_path = item["target_path"]
-            if data_path not in ["", "/"]:
-                try:
-                    source_object = source_product[data_path]
-                except KeyError as error:
-                    if not item.get("is_optional", False):
-                        raise error
-                    optional_miss += 1
-                    continue
-                target_object = target_product[data_path]
-            else:
-                source_object = source_product
-                target_object = target_product
-            assert type(source_object) == type(target_object)
-
-            if isinstance(target_product._store, EOSafeStore) or item["item_format"] not in read_only_format:
-                # 1.Not testing top level attributes
-                if item["item_format"] != "xmlmetadata":
-                    assert_eoobject_equal(source_object, target_object)
-    assert max_optional_miss >= optional_miss
+    compare_values_in_stores(mapping_filename, source_product, target_product, max_optional_miss)
 
 
 @pytest.mark.need_files
@@ -480,8 +449,10 @@ def test_compare_products(
         (lazy_fixture("S2_MSIL1C_ZARR"), lazy_fixture("S2_MSIL1C_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 0),
         (lazy_fixture("S2_MSIL2A_ZARR"), lazy_fixture("S2_MSIL2A_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 0),
 
+        (lazy_fixture("S3_OL_0_ZARR"), lazy_fixture("S3_L0_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
         (lazy_fixture("S3_OL_1_ZARR"), lazy_fixture("S3_OL_1_EFR_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
         (lazy_fixture("S3_OL_2_ZARR"), lazy_fixture("S3_OL_2_LFR_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
+        (lazy_fixture("S3_SL_0_ZARR"), lazy_fixture("S3_L0_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
         (lazy_fixture("S3_SL_1_ZARR"), lazy_fixture("S3_SL_1_RBT_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
         (lazy_fixture("S3_SL_2_ZARR"), lazy_fixture("S3_SL_2_LST_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
         (lazy_fixture("S3_SR_1_ZARR"), lazy_fixture("S3_SR_1_SRA_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
@@ -501,6 +472,7 @@ def test_convert_any_mapping(
 ):
     source_store = input_store(input_path)
     output_name = os.path.basename(input_path)
+
     # switch extension of output_name
     output_name, _ = os.path.splitext(output_name)
     output_name += output_extension

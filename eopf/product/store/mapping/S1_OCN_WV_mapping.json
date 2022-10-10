@@ -2073,7 +2073,7 @@
      {
         "short_name":"metadata",
         "target_path":"conditions",
-        "source_path":"manifest.safe",
+        "source_path":"manifest.safe:conditions",
         "item_format":"xmlmetadata",
         "accessor_config":{
            "mapping":"conditions_metadata",

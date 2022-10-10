@@ -132,7 +132,7 @@
             <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Platform Description">
                <xmlData>
                   <sentinel-safe:platform>
-                     <sentinel-safe:nssdcIdentifier>{{ PRODUCT['platform']['nssdc_identifier'] }}</sentinel-safe:nssdcIdentifier>
+                     <sentinel-safe:nssdcIdentifier>{{ PRODUCT['properties']['platform'][:-1] }}</sentinel-safe:nssdcIdentifier>
                      <sentinel-safe:familyName>{{ PRODUCT['properties']['platform'][:-1] }}</sentinel-safe:familyName>
                      <sentinel-safe:number>{{ PRODUCT['properties']['platform'][-1] }}</sentinel-safe:number>
                      <sentinel-safe:instrument>
@@ -148,7 +148,7 @@
                <xmlData>
                   <sentinel-safe:frameSet>
                      <sentinel-safe:footPrint srsName="http://www.opengis.net/def/crs/EPSG/0/4326">
-                        <gml:posList>{% for coord in PRODUCT['geometry'] %}{{ coord [1] }} {{ coord [0] }} {% endfor %}</gml:posList>
+                        <gml:posList>{% for coord in PRODUCT['geometry']['coordinates'] %}{{ coord }} {% endfor %}</gml:posList>
                      </sentinel-safe:footPrint>
                   </sentinel-safe:frameSet>
                </xmlData>
@@ -175,9 +175,9 @@
                      </sentinel3:dumpInformation>
                      <sentinel3:dispositionMode>Operational</sentinel3:dispositionMode>
                      <sentinel3:productUnit>
-                        <sentinel3:type>{{ PRODUCT['product_unit']['type'] }}</sentinel3:type>
-                        <sentinel3:duration>{{ PRODUCT['product_unit']['duration'] }}</sentinel3:duration>
-                        <sentinel3:alongtrackCoordinate>{{ PRODUCT['product_unit']['alongtrack_coordinate'] }}</sentinel3:alongtrackCoordinate>
+                        <sentinel3:type>{{ conditions['product_unit']['type'] }}</sentinel3:type>
+                        <sentinel3:duration>{{ conditions['product_unit']['duration'] }}</sentinel3:duration>
+                        <sentinel3:alongtrackCoordinate>{{ conditions['product_unit']['alongtrack_coordinate'] }}</sentinel3:alongtrackCoordinate>
                      </sentinel3:productUnit>
                   </sentinel3:generalProductInformation>
                </xmlData>
@@ -197,183 +197,183 @@
                      </syn:classificationSummary>
                      <syn:bandDescriptions bands="26">
                         <sentinel3:band name="SYN01">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN01']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN01']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN01']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN01']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>Oa01</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>-</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>-</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN02">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN02']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN02']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN02']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN02']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>Oa02</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>-</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>-</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN03">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN03']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN03']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN03']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN03']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>Oa03</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>-</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>-</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN04">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN04']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN04']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN04']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN04']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>Oa04</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>-</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>-</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN05">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN05']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN05']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN05']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN05']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>Oa05</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>-</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>-</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN06">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN06']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN06']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN06']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN06']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>Oa06</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>-</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>-</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN07">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN07']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN07']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN07']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN07']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>Oa07</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>-</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>-</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN08">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN08']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN08']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN08']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN08']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>Oa08</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>-</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>-</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN09">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN09']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN09']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN09']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN09']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>Oa09</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>-</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>-</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN10">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN10']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN10']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN10']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN10']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>Oa10</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>-</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>-</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN11">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN11']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN11']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN11']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN11']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>Oa11</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>-</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>-</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN12">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN12']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN12']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN12']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN12']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>Oa12</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>-</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>-</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN13">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN13']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN13']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN13']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN13']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>Oa16</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>-</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>-</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN14">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN14']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN14']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN14']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN14']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>Oa17</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>-</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>-</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN15">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN15']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN15']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN15']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN15']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>Oa18</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>-</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>-</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN16">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN16']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN16']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN16']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN16']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>Oa21</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>-</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>-</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN17">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN17']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN17']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN17']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN17']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>-</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>S1</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>-</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN18">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN18']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN18']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN18']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN18']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>-</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>S2</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>-</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN19">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN19']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN19']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN19']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN19']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>-</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>S3</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>-</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN20">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN20']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN20']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN20']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN20']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>-</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>S5</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>-</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN21">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN21']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN21']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN21']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN21']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>-</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>S6</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>-</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN22">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN22']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN22']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN22']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN22']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>-</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>-</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>S1</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN23">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN23']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN23']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN23']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN23']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>-</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>-</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>S2</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN24">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN24']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN24']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN24']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN24']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>-</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>-</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>S3</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN25">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN25']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN25']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN25']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN25']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>-</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>-</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>S5</sentinel3:slstrObliqueChannels>
                         </sentinel3:band>
                         <sentinel3:band name="SYN26">
-                           <sentinel3:centralWavelength>{{ PRODUCT['band_descriptions']['SYN26']['central_wavelength'] }}</sentinel3:centralWavelength>
-                           <sentinel3:bandwidth>{{ PRODUCT['band_descriptions']['SYN26']['bandwidth'] }}</sentinel3:bandwidth>
+                           <sentinel3:centralWavelength>{{ conditions['band_descriptions']['SYN26']['central_wavelength'] }}</sentinel3:centralWavelength>
+                           <sentinel3:bandwidth>{{ conditions['band_descriptions']['SYN26']['bandwidth'] }}</sentinel3:bandwidth>
                            <sentinel3:olciChannels>-</sentinel3:olciChannels>
                            <sentinel3:slstrNadirChannels>-</sentinel3:slstrNadirChannels>
                            <sentinel3:slstrObliqueChannels>S6</sentinel3:slstrObliqueChannels>
@@ -389,7 +389,7 @@
                   <olci:olciProductInformation>
                      <olci:measurementAccuracy>2.000000</olci:measurementAccuracy>
                      <olci:accuracyReference>0</olci:accuracyReference>
-                     <olci:ecmwfType timeRelevance="{{ PRODUCT['meteo']['time_relevance'] }}">{{ PRODUCT['meteo']['type'] }}</olci:ecmwfType>
+                     <olci:ecmwfType timeRelevance="{{ conditions['meteo']['time_relevance'] }}">{{ conditions['meteo']['type'] }}</olci:ecmwfType>
                      <olci:oclStatus>true</olci:oclStatus>
                      <olci:samplingParameters>
                         <olci:alTimeSampling>44001</olci:alTimeSampling>
@@ -602,41 +602,41 @@
             <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Orbit Reference">
                <xmlData>
                   <sentinel-safe:orbitReference>
-                     <sentinel-safe:orbitNumber type="{{ PRODUCT['orbit_reference']['type'] }}" groundTrackDirection="{{ PRODUCT['properties']['eopf:product']['ground_track_direction'] }}">{{ PRODUCT['properties']['eopf:product']['absolute_orbit_number'] }}</sentinel-safe:orbitNumber>
+                     <sentinel-safe:orbitNumber type="{{ conditions['orbit_reference']['type'] }}" groundTrackDirection="{{ PRODUCT['properties']['eopf:product']['ground_track_direction'] }}">{{ PRODUCT['properties']['eopf:product']['absolute_orbit_number'] }}</sentinel-safe:orbitNumber>
                      <sentinel-safe:relativeOrbitNumber type="start" groundTrackDirection="descending">{{ PRODUCT['properties']['eopf:product']['relative_orbit_number'] }}</sentinel-safe:relativeOrbitNumber>
-                     <sentinel-safe:passNumber type="start" groundTrackDirection="descending">{{ PRODUCT['orbit_reference']['absolute_pass_number'] }}</sentinel-safe:passNumber>
-                     <sentinel-safe:relativePassNumber type="start" groundTrackDirection="descending">{{ PRODUCT['orbit_reference']['relative_pass_number'] }}</sentinel-safe:relativePassNumber>
-                     <sentinel-safe:cycleNumber>{{ PRODUCT['orbit_reference']['cycle_number'] }}</sentinel-safe:cycleNumber>
-                     <sentinel-safe:phaseIdentifier>{{ PRODUCT['orbit_reference']['phase_identifier'] }}</sentinel-safe:phaseIdentifier>
+                     <sentinel-safe:passNumber type="start" groundTrackDirection="descending">{{ conditions['orbit_reference']['absolute_pass_number'] }}</sentinel-safe:passNumber>
+                     <sentinel-safe:relativePassNumber type="start" groundTrackDirection="descending">{{ conditions['orbit_reference']['relative_pass_number'] }}</sentinel-safe:relativePassNumber>
+                     <sentinel-safe:cycleNumber>{{ conditions['orbit_reference']['cycle_number'] }}</sentinel-safe:cycleNumber>
+                     <sentinel-safe:phaseIdentifier>{{ conditions['orbit_reference']['phase_identifier'] }}</sentinel-safe:phaseIdentifier>
                      <sentinel-safe:elementSet>
                         <sentinel-safe:ephemeris>
-                           <sentinel-safe:epoch type="TAI">{{ PRODUCT['orbit_reference']['ephemeris']['start']['TAI'] }}</sentinel-safe:epoch>
-                           <sentinel-safe:epoch type="UTC">{{ PRODUCT['orbit_reference']['ephemeris']['start']['UTC'] }}</sentinel-safe:epoch>
-                           <sentinel-safe:epoch type="UT1">{{ PRODUCT['orbit_reference']['ephemeris']['start']['UT1'] }}</sentinel-safe:epoch>
+                           <sentinel-safe:epoch type="TAI">{{ conditions['orbit_reference']['ephemeris']['start']['TAI'] }}</sentinel-safe:epoch>
+                           <sentinel-safe:epoch type="UTC">{{ conditions['orbit_reference']['ephemeris']['start']['UTC'] }}</sentinel-safe:epoch>
+                           <sentinel-safe:epoch type="UT1">{{ conditions['orbit_reference']['ephemeris']['start']['UT1'] }}</sentinel-safe:epoch>
                            <sentinel-safe:position>
-                              <sentinel-safe:x>{{ PRODUCT['orbit_reference']['ephemeris']['start']['position']['x'] }}</sentinel-safe:x>
-                              <sentinel-safe:y>{{ PRODUCT['orbit_reference']['ephemeris']['start']['position']['y'] }}</sentinel-safe:y>
-                              <sentinel-safe:z>{{ PRODUCT['orbit_reference']['ephemeris']['start']['position']['z'] }}</sentinel-safe:z>
+                              <sentinel-safe:x>{{ conditions['orbit_reference']['ephemeris']['start']['position']['x'] }}</sentinel-safe:x>
+                              <sentinel-safe:y>{{ conditions['orbit_reference']['ephemeris']['start']['position']['y'] }}</sentinel-safe:y>
+                              <sentinel-safe:z>{{ conditions['orbit_reference']['ephemeris']['start']['position']['z'] }}</sentinel-safe:z>
                            </sentinel-safe:position>
                            <sentinel-safe:velocity>
-                              <sentinel-safe:x>{{ PRODUCT['orbit_reference']['ephemeris']['start']['velocity']['x'] }}</sentinel-safe:x>
-                              <sentinel-safe:y>{{ PRODUCT['orbit_reference']['ephemeris']['start']['velocity']['y'] }}</sentinel-safe:y>
-                              <sentinel-safe:z>{{ PRODUCT['orbit_reference']['ephemeris']['start']['velocity']['z'] }}</sentinel-safe:z>
+                              <sentinel-safe:x>{{ conditions['orbit_reference']['ephemeris']['start']['velocity']['x'] }}</sentinel-safe:x>
+                              <sentinel-safe:y>{{ conditions['orbit_reference']['ephemeris']['start']['velocity']['y'] }}</sentinel-safe:y>
+                              <sentinel-safe:z>{{ conditions['orbit_reference']['ephemeris']['start']['velocity']['z'] }}</sentinel-safe:z>
                            </sentinel-safe:velocity>
                         </sentinel-safe:ephemeris>
                         <sentinel-safe:ephemeris>
-                           <sentinel-safe:epoch type="TAI">{{ PRODUCT['orbit_reference']['ephemeris']['stop']['TAI'] }}</sentinel-safe:epoch>
-                           <sentinel-safe:epoch type="UTC">{{ PRODUCT['orbit_reference']['ephemeris']['stop']['UTC'] }}</sentinel-safe:epoch>
-                           <sentinel-safe:epoch type="UT1">{{ PRODUCT['orbit_reference']['ephemeris']['stop']['UT1'] }}</sentinel-safe:epoch>
+                           <sentinel-safe:epoch type="TAI">{{ conditions['orbit_reference']['ephemeris']['stop']['TAI'] }}</sentinel-safe:epoch>
+                           <sentinel-safe:epoch type="UTC">{{ conditions['orbit_reference']['ephemeris']['stop']['UTC'] }}</sentinel-safe:epoch>
+                           <sentinel-safe:epoch type="UT1">{{ conditions['orbit_reference']['ephemeris']['stop']['UT1'] }}</sentinel-safe:epoch>
                            <sentinel-safe:position>
-                              <sentinel-safe:x>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['position']['x'] }}</sentinel-safe:x>
-                              <sentinel-safe:y>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['position']['y'] }}</sentinel-safe:y>
-                              <sentinel-safe:z>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['position']['z'] }}</sentinel-safe:z>
+                              <sentinel-safe:x>{{ conditions['orbit_reference']['ephemeris']['stop']['position']['x'] }}</sentinel-safe:x>
+                              <sentinel-safe:y>{{ conditions['orbit_reference']['ephemeris']['stop']['position']['y'] }}</sentinel-safe:y>
+                              <sentinel-safe:z>{{ conditions['orbit_reference']['ephemeris']['stop']['position']['z'] }}</sentinel-safe:z>
                            </sentinel-safe:position>
                            <sentinel-safe:velocity>
-                              <sentinel-safe:x>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['velocity']['x'] }}</sentinel-safe:x>
-                              <sentinel-safe:y>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['velocity']['y'] }}</sentinel-safe:y>
-                              <sentinel-safe:z>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['velocity']['z'] }}</sentinel-safe:z>
+                              <sentinel-safe:x>{{ conditions['orbit_reference']['ephemeris']['stop']['velocity']['x'] }}</sentinel-safe:x>
+                              <sentinel-safe:y>{{ conditions['orbit_reference']['ephemeris']['stop']['velocity']['y'] }}</sentinel-safe:y>
+                              <sentinel-safe:z>{{ conditions['orbit_reference']['ephemeris']['stop']['velocity']['z'] }}</sentinel-safe:z>
                            </sentinel-safe:velocity>
                         </sentinel-safe:ephemeris>
                      </sentinel-safe:elementSet>

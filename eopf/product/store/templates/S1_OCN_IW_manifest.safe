@@ -155,7 +155,7 @@
           <safe:frameSet>
             <safe:frame>
               <safe:footPrint srsName="http://www.opengis.net/gml/srs/epsg.xml#4326">
-                <gml:coordinates>{% for coord in PRODUCT['geometry'] %}{{ coord [1] }} {{ coord [0] }} {% endfor %}</gml:coordinates>
+                <gml:coordinates>{% for coord in PRODUCT['geometry']['coordinates'] %}{{ coord }} {% endfor %}</gml:coordinates>
               </safe:footPrint>
             </safe:frame>
           </safe:frameSet>

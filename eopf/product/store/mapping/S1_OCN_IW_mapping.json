@@ -13,16 +13,7 @@
          "target_attributes":{
             "units":"degrees",
             "long_name":"ECMWF Wind direction (meteorological convention=clockwise direction from where the wind comes respect to North)"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"osw_auxiliary_wind_speed",
@@ -32,16 +23,7 @@
          "target_attributes":{
             "units":"m/s",
             "long_name":"ECMWF Wind speed"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"osw_azimuth_size",
@@ -51,16 +33,7 @@
          "target_attributes":{
             "units":"m",
             "long_name":"azimuth size of the estimation area"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"osw_depth",
@@ -70,16 +43,7 @@
          "target_attributes":{
             "units":"m",
             "long_name":"water depth from GEBCO data set"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"osw_ground_range_size",
@@ -89,16 +53,7 @@
          "target_attributes":{
             "units":"m",
             "long_name":"ground range size of the estimation area"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"osw_heading",
@@ -108,16 +63,7 @@
          "target_attributes":{
             "units":"degrees",
             "long_name":"Platform heading (azimuth from North)"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"osw_incidence_angle",
@@ -127,16 +73,7 @@
          "target_attributes":{
             "units":"degrees",
             "long_name":"Incidence angle at cell center"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"osw_land_coverage",
@@ -148,16 +85,7 @@
             "long_name":"percentage of land coverage within the cell",
             "valid_min":"0.0",
             "valid_max":"100.0"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"osw_land_flag",
@@ -170,16 +98,7 @@
             "valid_max":"1",
             "flag_values":"[0 1]",
             "flag_meanings":"no_land land"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"owi_auxiliary_wind_direction",
@@ -190,16 +109,7 @@
             "units":"degrees",
             "long_name":"ECMWF Wind direction (meteorological convention= clockwise direction from where the wind comes respect to North)",
             "standard_name":"wind_direction"
-         },
-         "source_dimensions":[
-            "owiAzSize",
-            "owiRaSize"
-         ],
-         "target_dimensions":[
-            "owi_sub_image",
-            "owi_azimuth",
-            "owi_range"
-         ]
+         }
       },
       {
          "short_name":"owi_auxiliary_wind_speed",
@@ -210,16 +120,7 @@
             "units":"m/s",
             "long_name":"ECMWF Wind speed",
             "standard_name":"wind_speed"
-         },
-         "source_dimensions":[
-            "owiAzSize",
-            "owiRaSize"
-         ],
-         "target_dimensions":[
-            "owi_sub_image",
-            "owi_azimuth",
-            "owi_range"
-         ]
+         }
       },
       {
          "short_name":"owi_elevation_angle",
@@ -229,16 +130,7 @@
          "target_attributes":{
             "units":"degrees",
             "long_name":"Elevation Angle at wind cell center"
-         },
-         "source_dimensions":[
-            "owiAzSize",
-            "owiRaSize"
-         ],
-         "target_dimensions":[
-            "owi_sub_image",
-            "owi_azimuth",
-            "owi_range"
-         ]
+         }
       },
       {
          "short_name":"owi_heading",
@@ -249,16 +141,7 @@
             "_FillValue":"-999.0",
             "units":"degrees",
             "long_name":"Platform heading (azimuth from North)"
-         },
-         "source_dimensions":[
-            "owiAzSize",
-            "owiRaSize"
-         ],
-         "target_dimensions":[
-            "owi_sub_image",
-            "owi_azimuth",
-            "owi_range"
-         ]
+         }
       },
       {
          "short_name":"owi_mask",
@@ -271,16 +154,7 @@
             "valid_max":"8",
             "flag_values":"[0, 1, 2]",
             "flag_meanings":"valid land ice"
-         },
-         "source_dimensions":[
-            "owiAzSize",
-            "owiRaSize"
-         ],
-         "target_dimensions":[
-            "owi_sub_image",
-            "owi_azimuth",
-            "owi_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_azimuth_size",
@@ -291,17 +165,7 @@
             "_FillValue":"-999.0",
             "units":"m",
             "long_name":"azimuth size of estimation area"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_dc_geo",
@@ -312,17 +176,7 @@
             "_FillValue":"-999.0",
             "units":"Hz",
             "long_name":"predicted (geometric) doppler frequency"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_dc_miss",
@@ -333,17 +187,7 @@
             "_FillValue":"-999.0",
             "units":"Hz",
             "long_name":"doppler frequency from antenna mispointing at cell centre"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_ground_range_size",
@@ -354,17 +198,7 @@
             "_FillValue":"-999.0",
             "units":"m",
             "long_name":"Ground range size of estimation area"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_heading",
@@ -375,17 +209,7 @@
             "_FillValue":"-999.0",
             "units":"degrees",
             "long_name":"Platform heading (azimuth from North)"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_land_coverage",
@@ -398,17 +222,7 @@
             "long_name":"percentage of land coverage within a cell",
             "valid_min":"0.0",
             "valid_max":"100.0"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_land_flag",
@@ -422,17 +236,7 @@
             "valid_max":"1",
             "flag_values":"[0 1]",
             "flag_meanings":"no_land land"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_pitch",
@@ -443,17 +247,7 @@
             "_FillValue":"-999.0",
             "units":"degrees",
             "long_name":"satellite pitch at zero Doppler time"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_range",
@@ -464,17 +258,7 @@
             "_FillValue":"-999.0",
             "units":"degrees",
             "long_name":"Incidence angle at cell center"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_roll",
@@ -485,17 +269,7 @@
             "_FillValue":"-999.0",
             "units":"degrees",
             "long_name":"satellite roll at zero Doppler time"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_slant_range_time",
@@ -506,17 +280,7 @@
             "_FillValue":"-999.0",
             "units":"s",
             "long_name":"two way slant range time to cell center"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_stokes_drift_x",
@@ -527,17 +291,7 @@
             "_FillValue":"-999.0",
             "units":"m/s",
             "long_name":"Longitudinal component of surface stokes drift from Wavewatch III model"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_stokes_drift_y",
@@ -548,17 +302,7 @@
             "_FillValue":"-999.0",
             "units":"m/s",
             "long_name":"Meridional component of surface stokes drift from Wavewatch III model"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_sweep_angle",
@@ -569,17 +313,7 @@
             "_FillValue":"-999.0",
             "units":"degrees",
             "long_name":"sweep angle of antenna"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_yaw",
@@ -590,17 +324,7 @@
             "_FillValue":"-999.0",
             "units":"degrees",
             "long_name":"satellite yaw at zero Doppler time"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_zero_doppler_time",
@@ -611,18 +335,7 @@
             "_FillValue":"-1",
             "long_name":"zero Doppler time at cell center",
             "units":"seconds since 2000-1-1 0:0:0"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "length",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"osw_Jx",
@@ -633,14 +346,7 @@
             "_FillValue":"-999.0",
             "units":"m/m",
             "long_name":"Jacobian of the non linear resampling on Range direction of the cartesian CrossSpectra (Half corresponding to positive frequencies)"
-         },
-         "source_dimensions":[
-            "oswKxBinSize"
-         ],
-         "target_dimensions":[
-            "osw_sub_image",
-            "osw_kx_bin"
-         ]
+         }
       },
       {
          "short_name":"osw_Jy",
@@ -651,14 +357,7 @@
             "_FillValue":"-999.0",
             "units":"m/m",
             "long_name":"Jacobian of the non linear resampling on Azimuth direction of the cartesian CrossSpectra"
-         },
-         "source_dimensions":[
-            "oswKyBinSize"
-         ],
-         "target_dimensions":[
-            "osw_sub_image",
-            "osw_ky_bin"
-         ]
+         }
       },
       {
          "short_name":"osw_K",
@@ -668,14 +367,7 @@
          "target_attributes":{
             "units":"rad/m",
             "long_name":"array of the wavenumbers for polar spectra"
-         },
-         "source_dimensions":[
-            "oswWavenumberBinSize"
-         ],
-         "target_dimensions":[
-            "osw_sub_image",
-            "osw_wave_number_bin"
-         ]
+         }
       },
       {
          "short_name":"osw_Kx",
@@ -686,14 +378,7 @@
             "_FillValue":"-999.0",
             "units":"m/m",
             "long_name":"Positive frequencies array of the Cartesian crossSpectra on Range direction"
-         },
-         "source_dimensions":[
-            "oswKxBinSize"
-         ],
-         "target_dimensions":[
-            "osw_sub_image",
-            "osw_kx_bin"
-         ]
+         }
       },
       {
          "short_name":"osw_Ky",
@@ -704,14 +389,7 @@
             "_FillValue":"-999.0",
             "units":"m/m",
             "long_name":"frequencies array of the Cartesian crossSpectra on Azimuth direction"
-         },
-         "source_dimensions":[
-            "oswKyBinSize"
-         ],
-         "target_dimensions":[
-            "osw_sub_image",
-            "osw_ky_bin"
-         ]
+         }
       },
       {
          "short_name":"osw_Phi",
@@ -721,14 +399,7 @@
          "target_attributes":{
             "units":"degrees",
             "long_name":"array of angular values for polar spectra"
-         },
-         "source_dimensions":[
-            "oswAngularBinSize"
-         ],
-         "target_dimensions":[
-            "osw_sub_image",
-            "osw_angular_bin"
-         ]
+         }
       },
       {
          "short_name":"osw_latitude",
@@ -739,16 +410,7 @@
             "units":"degrees_north",
             "long_name":"Latitude at cell center",
             "standard_name":"latitude"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"osw_longitude",
@@ -759,16 +421,7 @@
             "units":"degrees_east",
             "long_name":"Longitude at cell center",
             "standard_name":"longitude"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"owi_incidence_angle",
@@ -778,16 +431,7 @@
          "target_attributes":{
             "units":"degrees",
             "long_name":"Incidence angle at wind cell center"
-         },
-         "source_dimensions":[
-            "owiAzSize",
-            "owiRaSize"
-         ],
-         "target_dimensions":[
-            "owi_sub_image",
-            "owi_azimuth",
-            "owi_range"
-         ]
+         }
       },
       {
          "short_name":"owi_latitude",
@@ -798,16 +442,7 @@
             "units":"degrees_north",
             "long_name":"Latitude at wind cell center",
             "standard_name":"latitude"
-         },
-         "source_dimensions":[
-            "owiAzSize",
-            "owiRaSize"
-         ],
-         "target_dimensions":[
-            "owi_sub_image",
-            "owi_azimuth",
-            "owi_range"
-         ]
+         }
       },
       {
          "short_name":"owi_longitude",
@@ -818,16 +453,7 @@
             "units":"degrees_east",
             "long_name":"Longitude at wind cell center",
             "standard_name":"longitude"
-         },
-         "source_dimensions":[
-            "owiAzSize",
-            "owiRaSize"
-         ],
-         "target_dimensions":[
-            "owi_sub_image",
-            "owi_azimuth",
-            "owi_range"
-         ]
+         }
       },
       {
          "short_name":"owi_polarisation",
@@ -839,13 +465,7 @@
             "long_name":"Polarisation name",
             "flag_values":"[0 1 2 3 4 5]",
             "flag_meanings":"VV VH HH HV DH DV"
-         },
-         "source_dimensions":[
-            "owiPolarisation"
-         ],
-         "target_dimensions":[
-            "owi_polarisation"
-         ]
+         }
       },
       {
          "short_name":"rvl_latitude",
@@ -857,17 +477,7 @@
             "units":"degrees_north",
             "long_name":"Latitude at cell center",
             "standard_name":"latitude"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_longitude",
@@ -879,17 +489,7 @@
             "units":"degrees_east",
             "long_name":"Longitude at cell center",
             "standard_name":"longitude"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"osw_ambiguity_factor",
@@ -901,19 +501,7 @@
             "units":"1",
             "long_name":"ambiguity factor for wave propagation direction",
             "coordinates":"polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize",
-            "oswPartitions"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range",
-            "osw_partition"
-         ]
+         }
       },
       {
          "short_name":"osw_azimuth_cutoff",
@@ -924,17 +512,7 @@
             "units":"m",
             "long_name":"azimuth cut-off wavelength",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"osw_cartesian_spectra_imaginary",
@@ -946,23 +524,7 @@
             "units":"m^4",
             "long_name":"Imaginary part of half Cartesian cross spectra between the different sub view: zero time lag; 1rst time lag; 2nd time lag",
             "coordinates":"polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize",
-            "oswKyBinSize",
-            "oswKxBinSize",
-            "oswLag"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range",
-            "osw_kx_bin",
-            "osw_ky_bin",
-            "osw_Lags"
-         ]
+         }
       },
       {
          "short_name":"osw_cartesian_spectra_real",
@@ -974,23 +536,7 @@
             "units":"m^4",
             "long_name":"Real part of half Cartesian cross spectra between the different sub view: zero time lag; 1rst time lag; 2nd time lag",
             "coordinates":"polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize",
-            "oswKyBinSize",
-            "oswKxBinSize",
-            "oswLag"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range",
-            "osw_kx_bin",
-            "osw_ky_bin",
-            "osw_Lags"
-         ]
+         }
       },
       {
          "short_name":"osw_hs",
@@ -1002,19 +548,7 @@
             "units":"m",
             "long_name":"Significant waveheight for each partition",
             "coordinates":"polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize",
-            "oswPartitions"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range",
-            "osw_partition"
-         ]
+         }
       },
       {
          "short_name":"osw_hs_normalised_variance",
@@ -1026,19 +560,7 @@
             "units":"m",
             "long_name":"Significant waveheight for each partition NV mean (new definition)",
             "coordinates":"polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize",
-            "oswPartitions"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range",
-            "osw_partition"
-         ]
+         }
       },
       {
          "short_name":"osw_intensity",
@@ -1049,17 +571,7 @@
             "units":"1",
             "long_name":"input SLC image intensity estimated within each cell",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"osw_kurtosis",
@@ -1070,17 +582,7 @@
             "units":"1",
             "long_name":"kurtosis of the input SLC image estimated within each cell",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"osw_look_separation_time",
@@ -1091,17 +593,7 @@
             "units":"s",
             "long_name":"Separation time between inner and outer look",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"osw_non_linear_width",
@@ -1112,17 +604,7 @@
             "units":"m",
             "long_name":"non linear inverse spectral width",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"osw_normalised_variance",
@@ -1133,17 +615,7 @@
             "units":"1",
             "long_name":"Normalised variance of the input SLC image estimated within each cell",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"osw_nrcs",
@@ -1154,17 +626,7 @@
             "units":"dB",
             "long_name":"Normalized Radar Cross Section",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"osw_partition",
@@ -1177,21 +639,7 @@
             "units":"1",
             "long_name":"wave partition numbers",
             "coordinates":"polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize",
-            "oswAngularBinSize",
-            "oswWavenumberBinSize"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range",
-            "osw_wave_number_bin",
-            "osw_angular_bin"
-         ]
+         }
       },
       {
          "short_name":"osw_polar_spectrum",
@@ -1202,21 +650,7 @@
             "units":"m^4",
             "long_name":"estimated swell spectrum on log-polar grid",
             "coordinates":"polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize",
-            "oswAngularBinSize",
-            "oswWavenumberBinSize"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range",
-            "osw_wave_number_bin",
-            "osw_angular_bin"
-         ]
+         }
       },
       {
          "short_name":"osw_polar_spectrum_normalised_variance",
@@ -1227,21 +661,7 @@
             "units":"1",
             "long_name":"estimated swell spectrum Normalized Variance on log-polar grid",
             "coordinates":"polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize",
-            "oswAngularBinSize",
-            "oswWavenumberBinSize"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range",
-            "osw_wave_number_bin",
-            "osw_angular_bin"
-         ]
+         }
       },
       {
          "short_name":"osw_range_cutoff",
@@ -1252,17 +672,7 @@
             "units":"m",
             "long_name":"range cut-off wavelength",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"osw_skewness",
@@ -1273,17 +683,7 @@
             "units":"1",
             "long_name":"skewness of the input SLC image estimated within each cell",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"osw_spectrum_resolution",
@@ -1294,19 +694,7 @@
             "units":"m",
             "long_name":"azimuth cut-off wavelength as function of wave direction",
             "coordinates":"polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize",
-            "oswAngularBinSize"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range",
-            "osw_angular_bin"
-         ]
+         }
       },
       {
          "short_name":"osw_total_hs",
@@ -1318,17 +706,7 @@
             "units":"m",
             "long_name":"Total significant wave height",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"osw_wave_age",
@@ -1339,17 +717,7 @@
             "units":"1",
             "long_name":"describe the state of dev. of the wind sea component of the wave spectra",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"osw_wave_direction",
@@ -1361,19 +729,7 @@
             "units":"degrees",
             "long_name":"Dominant wave direction for each partition (with respect to North)",
             "coordinates":"polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize",
-            "oswPartitions"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range",
-            "osw_partition"
-         ]
+         }
       },
       {
          "short_name":"osw_wave_length",
@@ -1385,19 +741,7 @@
             "units":"m",
             "long_name":"Dominant wave length for each partition",
             "coordinates":"polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize",
-            "oswPartitions"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range",
-            "osw_partition"
-         ]
+         }
       },
       {
          "short_name":"osw_wind_direction",
@@ -1408,17 +752,7 @@
             "units":"degrees",
             "long_name":"SAR Wind direction (meteorological convention=clockwise direction from where the wind comes respect to North)",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"osw_wind_sea_hs",
@@ -1429,17 +763,7 @@
             "units":"m",
             "long_name":"Significant waveheight for the wind sea part of the total wave height",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"osw_wind_speed",
@@ -1450,17 +774,7 @@
             "units":"m/s",
             "long_name":"SAR Wind speed",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"owi_nesz",
@@ -1472,18 +786,7 @@
             "units":"m^2/m^2",
             "long_name":"Noise Equivalent SigmaNaught",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "owiAzSize",
-            "owiRaSize",
-            "owiPolarisation"
-         ],
-         "target_dimensions":[
-            "owi_polarisation",
-            "owi_sub_image",
-            "owi_azimuth",
-            "owi_range"
-         ]
+         }
       },
       {
          "short_name":"owi_nrcs",
@@ -1495,18 +798,7 @@
             "units":"m^2/m^2",
             "long_name":"Normalized Radar Cross Section",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "owiAzSize",
-            "owiRaSize",
-            "owiPolarisation"
-         ],
-         "target_dimensions":[
-            "owi_polarisation",
-            "owi_sub_image",
-            "owi_azimuth",
-            "owi_range"
-         ]
+         }
       },
       {
          "short_name":"owi_nrcs_noise_corrected",
@@ -1517,17 +809,7 @@
             "_FillValue":"-999.0",
             "units":"m^2/m^2",
             "long_name":"Noise Corrected Nrcs averaged on the owi grid"
-         },
-         "source_dimensions":[
-            "owiAzSize",
-            "owiRaSize",
-            "owiPolarisation"
-         ],
-         "target_dimensions":[
-            "owi_sub_image",
-            "owi_azimuth",
-            "owi_range"
-         ]
+         }
       },
       {
          "short_name":"owi_nrcs_wind_gmf",
@@ -1539,17 +821,7 @@
             "units":"m^2/m^2",
             "long_name":"predicted Normalized Radar Cross Section from CMOD and ECMWF",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "owiAzSize",
-            "owiRaSize"
-         ],
-         "target_dimensions":[
-            "owi_polarisation",
-            "owi_sub_image",
-            "owi_azimuth",
-            "owi_range"
-         ]
+         }
       },
       {
          "short_name":"owi_wind_direction",
@@ -1562,17 +834,7 @@
             "long_name":"SAR Wind direction (meteorological convention= clockwise direction from where the wind comes respect to North)",
             "standard_name":"wind_direction",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "owiAzSize",
-            "owiRaSize"
-         ],
-         "target_dimensions":[
-            "owi_polarisation",
-            "owi_sub_image",
-            "owi_azimuth",
-            "owi_range"
-         ]
+         }
       },
       {
          "short_name":"owi_wind_speed",
@@ -1585,17 +847,7 @@
             "long_name":"SAR Wind speed",
             "standard_name":"wind_speed",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "owiAzSize",
-            "owiRaSize"
-         ],
-         "target_dimensions":[
-            "owi_polarisation",
-            "owi_sub_image",
-            "owi_azimuth",
-            "owi_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_dc_obs",
@@ -1607,18 +859,7 @@
             "units":"Hz",
             "long_name":"Estimated doppler centroid frequency",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_polarisation",
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_nrcs",
@@ -1630,18 +871,7 @@
             "units":"m^2/m^2",
             "long_name":"Normalized Radar Cross-Section",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_polarisation",
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_radial_velocity",
@@ -1653,18 +883,7 @@
             "units":"m/s",
             "long_name":"radial velocity",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_polarisation",
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"osw_i_confidence",
@@ -1679,19 +898,7 @@
             "flag_values":"[0 1]",
             "flag_meanings":"resolved not_resolved",
             "coordinates":"polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize",
-            "oswPartitions"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range",
-            "osw_partition"
-         ]
+         }
       },
       {
          "short_name":"osw_partition_quality_flag",
@@ -1706,19 +913,7 @@
             "flag_values":"[0 1 2 3 4]",
             "flag_meanings":"very_good good medium low poor",
             "coordinates":"polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize",
-            "oswPartitions"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range",
-            "osw_partition"
-         ]
+         }
       },
       {
          "short_name":"osw_quality_cross_spectra_imaginary_part",
@@ -1729,21 +924,7 @@
             "units":"(m/rad)^2",
             "long_name":"imaginary part of cross spectra log-polar grid",
             "coordinates":"polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize",
-            "oswAngularBinSize",
-            "oswWavenumberBinSize"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range",
-            "osw_wave_number_bin",
-            "osw_angular_bin"
-         ]
+         }
       },
       {
          "short_name":"osw_quality_cross_spectra_real_part",
@@ -1754,21 +935,7 @@
             "units":"(m/rad)^2",
             "long_name":"real part of cross spectra log-polar grid",
             "coordinates":"polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize",
-            "oswAngularBinSize",
-            "oswWavenumberBinSize"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range",
-            "osw_wave_number_bin",
-            "osw_angular_bin"
-         ]
+         }
       },
       {
          "short_name":"osw_quality_flag",
@@ -1783,17 +950,7 @@
             "flag_values":"[0 1 2 3]",
             "flag_meanings":"good medium low poor",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"osw_snr",
@@ -1804,17 +961,7 @@
             "units":"dB",
             "long_name":"signal to noise ratio of cross spectra",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "oswAzSize",
-            "oswRaSize"
-         ],
-         "target_dimensions":[
-            "osw_polarisation",
-            "osw_sub_image",
-            "osw_azimuth",
-            "osw_range"
-         ]
+         }
       },
       {
          "short_name":"owi_calibration_constant",
@@ -1825,15 +972,7 @@
             "_FillValue":"-999.0",
             "long_name":"geophysical calibration constant estimated from ECMWF and CMOD GMF",
             "coordinates":"polarisation"
-         },
-         "source_dimensions":[
-            "owiIncSize"
-         ],
-         "target_dimensions":[
-            "owi_polarisation",
-            "owi_sub_image",
-            "owi_incidence_angles"
-         ]
+         }
       },
       {
          "short_name":"owi_inversion_quality",
@@ -1848,17 +987,7 @@
             "flag_values":"[0 1 2]",
             "flag_meanings":"good medium poor",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "owiAzSize",
-            "owiRaSize"
-         ],
-         "target_dimensions":[
-            "owi_polarisation",
-            "owi_sub_image",
-            "owi_azimuth",
-            "owi_range"
-         ]
+         }
       },
       {
          "short_name":"owi_percentage_bright_points",
@@ -1872,17 +1001,7 @@
             "valid_min":"0.0",
             "valid_max":"100.0",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "owiAzSize",
-            "owiRaSize"
-         ],
-         "target_dimensions":[
-            "owi_polarisation",
-            "owi_sub_image",
-            "owi_azimuth",
-            "owi_range"
-         ]
+         }
       },
       {
          "short_name":"owi_wind_quality",
@@ -1897,17 +1016,7 @@
             "flag_values":"[0 1 2 3]",
             "flag_meanings":"good medium low poor",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "owiAzSize",
-            "owiRaSize"
-         ],
-         "target_dimensions":[
-            "owi_polarisation",
-            "owi_sub_image",
-            "owi_azimuth",
-            "owi_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_dc_obs_confidence",
@@ -1922,18 +1031,7 @@
             "flag_values":"[0 1]",
             "flag_meanings":"confident not_confident",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_polarisation",
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_dc_obs_std",
@@ -1945,18 +1043,7 @@
             "units":"Hz",
             "long_name":"Estimated doppler centroid frequency std",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_polarisation",
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_radial_velocity_std",
@@ -1968,18 +1055,7 @@
             "units":"m/s",
             "long_name":"radial velocity std",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_polarisation",
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"rvl_snr",
@@ -1991,18 +1067,7 @@
             "units":"1",
             "long_name":"signal to noise ratio",
             "coordinates":"latitude longitude polarisation"
-         },
-         "source_dimensions":[
-            "rvlAzSize",
-            "rvlRaSize",
-            "rvlSwath"
-         ],
-         "target_dimensions":[
-            "rvl_polarisation",
-            "rvl_sub_image",
-            "rvl_azimuth",
-            "rvl_range"
-         ]
+         }
       },
       {
          "short_name":"stac_discovery",
@@ -2089,6 +1154,8 @@
             "transmitterReceiverPolarisation_1":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:transmitterReceiverPolarisation[1]",
             "transmitterReceiverPolarisation_2":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:transmitterReceiverPolarisation[2]",
             "slice_product_flag":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:sliceProductFlag",
+            "slice_number": "is_optional(to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:sliceNumber))",
+            "total_slices": "is_optional(to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:totalSlices))",
             "absolute_orbit_number_start":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='start'])",
             "absolute_orbit_number_stop":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='stop'])",
             "relative_orbit_number_start":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='start'])",

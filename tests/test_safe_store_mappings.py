@@ -34,13 +34,13 @@ from tests.utils import assert_eoobject_equal
         # "item_format": "netcdf"
         (lazy_fixture("S1_IW_OCN_ZIP"), "/measurements/osw/ambiguity_factor"),
         # "item_format": "attribute_element_to_flag_variable",
-        (lazy_fixture("S1_IW_OCN_ZIP"), "/conditions/osw/polarisation"),
+        # (lazy_fixture("S1_IW_OCN_ZIP"), "/conditions/osw/polarisation"),
 
         # "item_format": "attribute_element_to_flag_variable", "netcdf"
         (lazy_fixture("S1_SM_OCN_ZIP"), "/coordinates/owi/longitude"),
-        (lazy_fixture("S1_SM_OCN_ZIP"), "/conditions/osw/polarisation"),
+        # (lazy_fixture("S1_SM_OCN_ZIP"), "/conditions/osw/polarisation"),
         (lazy_fixture("S1_WV_OCN_ZIP"), "/coordinates/owi/longitude"),
-        (lazy_fixture("S1_WV_OCN_ZIP"), "/conditions/osw/polarisation"),
+        # (lazy_fixture("S1_WV_OCN_ZIP"), "/conditions/osw/polarisation"),
 
         # "item_format": "xmlangles",
         (lazy_fixture("S2_MSIL1C_ZIP"), "/conditions/geometry/saa"),

@@ -483,3 +483,32 @@ def test_short_name_conflict(mapping_filename):
                 assert mapping["target_path"] == short_names_dict[short_name]
             else:
                 short_names_dict[short_name] = mapping["target_path"]
+
+
+@pytest.mark.need_files
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "input_path, mapping_filename",
+    [
+        # fmt: off
+        (lazy_fixture("S2_MSIL1C_ZARR"), lazy_fixture("S2_MSIL1C_MAPPING")),
+        # fmt: on
+    ],
+)
+def test_subset_of_product(
+    client,  # dask client
+    input_path: str,
+    mapping_filename: str,
+):
+    source_store = EOZarrStore(input_path)
+    print(">>>>>>>>"* 10, input_path, mapping_filename)
+
+    safe_product_name = os.path.basename(input_path).replace("zarr", "SAFE")
+    safe_product_path = os.path.join("/tmp/wrk/eopf-cpm/out", safe_product_name)
+    print(">>>>>>>>"* 10, safe_product_path, )
+    
+    target_store = EOSafeStore(safe_product_path)
+    convert(source_store, target_store)
+    source_store.close()
+    target_store.close()
+    assert True

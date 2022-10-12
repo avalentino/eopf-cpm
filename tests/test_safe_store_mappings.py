@@ -442,9 +442,9 @@ def test_compare_products(
     "input_path, mapping_filename, input_store, output_extension, output_store, max_optional_miss",
     [
         # fmt: off
-        (lazy_fixture("S1_IW_OCN_ZARR"), lazy_fixture("S1_IW_OCN_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 0),
-        (lazy_fixture("S1_SM_OCN_ZARR"), lazy_fixture("S1_SM_OCN_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 0),
-        (lazy_fixture("S1_WV_OCN_ZARR"), lazy_fixture("S1_WV_OCN_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 0),
+        (lazy_fixture("S1_IW_OCN_ZARR"), lazy_fixture("S1_IW_OCN_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 1),
+        (lazy_fixture("S1_SM_OCN_ZARR"), lazy_fixture("S1_SM_OCN_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 1),
+        (lazy_fixture("S1_WV_OCN_ZARR"), lazy_fixture("S1_WV_OCN_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 1),
 
         (lazy_fixture("S2_MSIL1C_ZARR"), lazy_fixture("S2_MSIL1C_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 0),
         (lazy_fixture("S2_MSIL2A_ZARR"), lazy_fixture("S2_MSIL2A_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 0),

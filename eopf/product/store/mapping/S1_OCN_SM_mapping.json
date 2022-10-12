@@ -182,24 +182,6 @@
         ]
      },
      {
-        "short_name":"osw_polarisation",
-        "target_path":"/conditions/osw/polarisation",
-        "source_path":"measurement/.*nc",
-        "item_format":"attribute_element_to_flag_variable",
-        "target_dimensions":"polarisation",
-        "parameters":{
-           "dimensions":[
-              "sub_image"
-           ]
-        },
-        "accessor_config":{
-           "flag_values":"flags_polarisation/flag_values",
-           "flag_meanings":"flags_polarisation/flag_meanings",
-           "store_cls":"store_cls/netcdf",
-           "attr_name":"attr_name/polarisation"
-        }
-     },
-     {
         "short_name":"owi_auxiliary_wind_direction",
         "target_path":"/conditions/owi/auxiliary_wind_direction",
         "source_path":"measurement/.*nc:owiEcmwfWindDirection",
@@ -464,24 +446,6 @@
            "rvl_azimuth",
            "rvl_range"
         ]
-     },
-     {
-        "short_name":"rvl_polarisation",
-        "target_path":"/conditions/rvl/polarisation",
-        "source_path":"measurement/.*nc",
-        "item_format":"attribute_element_to_flag_variable",
-        "target_dimensions":"polarisation",
-        "parameters":{
-           "dimensions":[
-              "sub_image"
-           ]
-        },
-        "accessor_config":{
-           "flag_values":"flags_polarisation/flag_values",
-           "flag_meanings":"flags_polarisation/flag_meanings",
-           "store_cls":"store_cls/netcdf",
-           "attr_name":"attr_name/polarisation"
-        }
      },
      {
         "short_name":"rvl_range",
@@ -1209,6 +1173,7 @@
         "short_name":"osw_partition",
         "target_path":"/measurements/osw/partition",
         "source_path":"measurement/.*nc:oswPartitions",
+        "is_optional": true,
         "item_format":"netcdf",
         "target_attributes":{
            "_FillValue":"-128",

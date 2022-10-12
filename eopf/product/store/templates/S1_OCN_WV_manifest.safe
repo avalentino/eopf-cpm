@@ -122,7 +122,6 @@
             <s1sarl2:instrumentConfigurationID>{{ PRODUCT['properties']['eopf:product']['instrument_configuration_id'] }}</s1sarl2:instrumentConfigurationID>
             <s1sarl2:missionDataTakeID>{{ PRODUCT['properties']['eopf:product']['mission_data_take_id'] }}</s1sarl2:missionDataTakeID>
             <s1sarl2:transmitterReceiverPolarisation>{{ PRODUCT['properties']['eopf:product']['transmitterReceiverPolarisation_1'] }}</s1sarl2:transmitterReceiverPolarisation>
-            <s1sarl2:transmitterReceiverPolarisation>{{ PRODUCT['properties']['eopf:product']['transmitterReceiverPolarisation_2'] }}</s1sarl2:transmitterReceiverPolarisation>
             <s1sarl2:productClass>{{ PRODUCT['properties']['eopf:product']['class'] }}</s1sarl2:productClass>
             <s1sarl2:productClassDescription>{{ PRODUCT['properties']['eopf:product']['name'] }}</s1sarl2:productClassDescription>
             <s1sarl2:productComposition>{{ PRODUCT['properties']['eopf:product']['composition'] }}</s1sarl2:productComposition>
@@ -155,7 +154,7 @@
           <safe:frameSet>
             <safe:frame>
               <safe:footPrint srsName="http://www.opengis.net/gml/srs/epsg.xml#4326">
-                <gml:coordinates>{% for coord in PRODUCT['geometry']['coordinates'] %}{{ coord }} {% endfor %}</gml:coordinates>
+                <gml:coordinates>{{ PRODUCT['geometry'][:] | list }}</gml:coordinates>
               </safe:footPrint>
             </safe:frame>
           </safe:frameSet>

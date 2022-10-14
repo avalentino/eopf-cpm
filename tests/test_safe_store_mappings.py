@@ -500,15 +500,36 @@ def test_subset_of_product(
     input_path: str,
     mapping_filename: str,
 ):
+    def sub_store_iterator(store, sub_store, path):
+        
+        def eo_obj_exists(store, path):
+            try:
+                store[path]
+                return True
+            except KeyError:
+                return False
+
+        from eopf.product.core import EOGroup, EOVariable
+        from tests.utils import assert_eoobject_equal
+
+        for eo_obj_name in sub_store.iter(path):
+            sub_path = path + sub_store.sep + eo_obj_name
+            if eo_obj_exists(sub_store, sub_path):
+                assert eo_obj_exists(store, sub_path)
+                assert_eoobject_equal(store[sub_path], sub_store[sub_path])
+                if isinstance(sub_store[sub_path], EOGroup):
+                    sub_store_iterator(store, sub_store, sub_path)
+
+        
     source_store = EOZarrStore(input_path)
-    print(">>>>>>>>"* 10, input_path, mapping_filename)
 
     safe_product_name = os.path.basename(input_path).replace("zarr", "SAFE")
     safe_product_path = os.path.join("/tmp/wrk/eopf-cpm/out", safe_product_name)
-    print(">>>>>>>>"* 10, safe_product_path, )
     
     target_store = EOSafeStore(safe_product_path)
     convert(source_store, target_store)
+    source_store.open()
+    target_store.open()
+    sub_store_iterator(source_store, target_store, "")
     source_store.close()
     target_store.close()
-    assert True

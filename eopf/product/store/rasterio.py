@@ -69,6 +69,9 @@ class EORasterIOAccessor(EOProductStore):
             raise KeyError("This is only available in writing mode")
         if self._ref is None:
             raise StoreNotOpenError("Store must be open before accessing it")
+        
+        if "MSK_QUALIT_B12" in self.url:
+            breakpoint()
 
         # only rasters should be written
         if isinstance(value, EOVariable) and len(value.dims) == 2:
@@ -78,9 +81,7 @@ class EORasterIOAccessor(EOProductStore):
             from eopf.product.utils import unscale_and_fill
 
             # unscale values if they were scaled
-            # breakpoint()
             value = unscale_and_fill(value, default_scaled=False, trim_private=True)
-            # breakpoint()
 
             da = xarray.DataArray(value)
             da.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0])

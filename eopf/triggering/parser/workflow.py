@@ -114,7 +114,7 @@ class EOProcessorWorkFlow(EOProcessor):
     ) -> None:
         super().__init__(identifier)
         # reorder units
-        products_name = [workflow_unit.identifier for workflow_unit in workflow_units]
+        processing_units_names = [workflow_unit.identifier for workflow_unit in workflow_units]
 
         index = 0
         punits_indices = {}

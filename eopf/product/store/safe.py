@@ -606,6 +606,56 @@ class SafeMappingManager:
                 raise KeyError("Path not found in the configuration")
             local_path.insert(0, name)
 
+    def _manage_regex_path(self, file_path: str) -> str:
+        """Replaces regex pattern in file paths with product specific information"""
+
+        # replace regex symbols with patterns to avoid breaking paths when passed if none
+        # of the below specific replacement are matched
+        file_path = self.REGEX_PATTERN.sub("PATTERN", file_path)
+        file_path = file_path.replace(".*", "FILL")
+        file_path = file_path.replace("*", "STAR")
+
+        # S2 regex 
+        match = re.search(
+            r"S2[A-D]_MSI(L1C|L2A)_(\d{8}T\d{6})_.*_(T\d{2}[A-Z]{3})_.*",
+            self._fs_map_access.root,
+        )
+            if match:
+                # get the absolute orbit from the reconversion_attrs
+                if self._reconversion_attrs and isinstance(self._reconversion_attrs, dict):
+                    abs_orbit_number = "A" + self._reconversion_attrs["absolute_orbit_number"]
+                else:
+                    abs_orbit_number = "UNKNOWN"
+                # compute tile name
+                tile_name = match[1] + "_" + match[3] + "_" + abs_orbit_number + "_" + match[2]
+                file_path = file_path.replace("PATTERNSTAR", tile_name)
+                # compute tile date
+                tile_date = match[3] + "_" + match[2] + "_"
+                file_path = file_path.replace("FILL", tile_date)
+                return file_path
+
+        # S1 L2
+        match = re.search(
+            r"(S1[A-D])_(IW|WV|S.)_OCN_.*(\d{8}T\d{6})_(\d{8}T\d{6})_(\d{6})_([\dA-F]{6}).*\.SAFE",
+            self._fs_map_access.root,
+        )
+        if match:
+            polarisation = "TBD"
+            image_number = "TBD"
+            file_name = 
+                match[1].lower() +        # mission id
+                "-" + match[2].lower() +  # swath id
+                "-" + "ocn" +             # product type
+                "-" + polarisation +      # polarisation
+                "-" + match[3].lower() +          # start date
+                "-" + match[4].lower() +          # stop date
+                "-" + match[5].lower() +          # abs orbit number
+                "-" + match[6].lower() +          # mission take id
+                "-" + image_number + 
+                "."
+            file_path = file_path.replace("FILL", )
+            return file_path
+
     def _add_accessor(
         self,
         file_path: str,
@@ -632,22 +682,7 @@ class SafeMappingManager:
                     accessor_file = self._uncompress_file(file_path)
                 else:
                     if self._mode[0] in ["w", "W"]:
-                        file_path = self.REGEX_PATTERN.sub("PATTERN", file_path)
-                        file_path = file_path.replace(".*", "FILL")
-                        file_path = file_path.replace("*", "STAR")
-                        match = re.search(
-                            r"S2[A-D]_MSI(L1C|L2A)_(\d{8}T\d{6})_.*_(T\d{2}[A-Z]{3})_.*",
-                            self._fs_map_access.root,
-                        )
-                        if match:
-                            if self._reconversion_attrs and isinstance(self._reconversion_attrs, dict):
-                                abs_orbit_number = "A" + self._reconversion_attrs["absolute_orbit_number"]
-                            else:
-                                abs_orbit_number = "UNKNOWN"
-                            tile_name = match[1] + "_" + match[3] + "_" + abs_orbit_number + "_" + match[2]
-                            file_path = file_path.replace("PATTERNSTAR", tile_name)
-                            tile_date = match[3] + "_" + match[2] + "_"
-                            file_path = file_path.replace("FILL", tile_date)
+                        file_path = self._manage_regex_path(file_path)
                     accessor_file = self._fs_map_access.fs.sep.join([self._fs_map_access.root, file_path])
                 if self._mode[0] not in ["r", "R", "c", "C"]:
                     # We are writing

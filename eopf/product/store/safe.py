@@ -615,11 +615,12 @@ class SafeMappingManager:
         file_path = file_path.replace(".*", "FILL")
         file_path = file_path.replace("*", "STAR")
 
-        # S2 regex 
-        match = re.search(
-            r"S2[A-D]_MSI(L1C|L2A)_(\d{8}T\d{6})_.*_(T\d{2}[A-Z]{3})_.*",
-            self._fs_map_access.root,
-        )
+        # S2 regex
+        if self._fs_map_access and hasattr(self._fs_map_access, "root"):
+            match = re.search(
+                r"S2[A-D]_MSI(L1C|L2A)_(\d{8}T\d{6})_.*_(T\d{2}[A-Z]{3})_.*",
+                self._fs_map_access.root,
+            )
             if match:
                 # get the absolute orbit from the reconversion_attrs
                 if self._reconversion_attrs and isinstance(self._reconversion_attrs, dict):
@@ -634,27 +635,7 @@ class SafeMappingManager:
                 file_path = file_path.replace("FILL", tile_date)
                 return file_path
 
-        # S1 L2
-        match = re.search(
-            r"(S1[A-D])_(IW|WV|S.)_OCN_.*(\d{8}T\d{6})_(\d{8}T\d{6})_(\d{6})_([\dA-F]{6}).*\.SAFE",
-            self._fs_map_access.root,
-        )
-        if match:
-            polarisation = "TBD"
-            image_number = "TBD"
-            file_name = 
-                match[1].lower() +        # mission id
-                "-" + match[2].lower() +  # swath id
-                "-" + "ocn" +             # product type
-                "-" + polarisation +      # polarisation
-                "-" + match[3].lower() +          # start date
-                "-" + match[4].lower() +          # stop date
-                "-" + match[5].lower() +          # abs orbit number
-                "-" + match[6].lower() +          # mission take id
-                "-" + image_number + 
-                "."
-            file_path = file_path.replace("FILL", )
-            return file_path
+        return file_path
 
     def _add_accessor(
         self,

@@ -321,6 +321,7 @@ def S2_MSIL1C_ZIP(request):
     """Path to a S2 MSIL1C LEVEL 1 product in zip format"""
     return request.param
 
+
 @glob_fixture("S2*_MSIL1C*.zarr")
 def S2_MSIL1C_ZARR(request):
     """Path to a S2 MSIL1C LEVEL 1 zarr product"""
@@ -337,6 +338,7 @@ def S2_MSIL2A(request):
 def S2_MSIL2A_ZIP(request):
     """Path to a S2 MSIL2A LEVEL 2 product in zip format"""
     return request.param
+
 
 @glob_fixture("S2*_MSIL2A*.zarr")
 def S2_MSIL2A_ZARR(request):

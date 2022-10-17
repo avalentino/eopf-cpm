@@ -69,11 +69,12 @@ class EORasterIOAccessor(EOProductStore):
             raise KeyError("This is only available in writing mode")
         if self._ref is None:
             raise StoreNotOpenError("Store must be open before accessing it")
-        
+
         # only rasters should be written
         if isinstance(value, EOVariable) and len(value.dims) == 2:
 
             import xarray
+
             from eopf.product.utils import unscale_and_fill
 
             # unscale values if they were scaled

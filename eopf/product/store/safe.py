@@ -640,9 +640,9 @@ class SafeMappingManager:
         )
         if match:
             polarisation = "TBD"
-            image_number = "TBD"
             # apply lower() to each matched item
             match = list(map(str.lower, list(match.groups())))  # type: ignore
+            image_number = "001" if match[1] in ["IW", "EW", "SM"] else "TBD"
             file_name = (
                 match[0]
                 + "-"

@@ -1071,8 +1071,11 @@
             "target_path": "/conditions/msk_snwprb_20m",
             "item_format": "jp2",
             "parameters": {
+                "sub_array": {
+                    "dim_0": 0
+                },
                 "attributes": {
-                    "long_name": "snow probability mask"
+                    "long_name": "snow probability mask at 20m"
                 },
                 "dimensions": [
                     "y_20m",
@@ -1086,8 +1089,11 @@
             "target_path": "/conditions/msk_snwprb_60m",
             "item_format": "jp2",
             "parameters": {
+                "sub_array": {
+                    "dim_0": 0
+                },
                 "attributes": {
-                    "long_name": "snow probability mask"
+                    "long_name": "snow probability mask at 60m"
                 },
                 "dimensions": [
                     "y_60m",
@@ -1101,8 +1107,11 @@
             "target_path": "/conditions/msk_cldprb_20m",
             "item_format": "jp2",
             "parameters": {
+                "sub_array": {
+                    "dim_0": 0
+                },
                 "attributes": {
-                    "long_name": "cloud probability mask"
+                    "long_name": "cloud probability mask at 20m"
                 },
                 "dimensions": [
                     "y_20m",
@@ -1116,8 +1125,11 @@
             "target_path": "/conditions/msk_cldprb_60m",
             "item_format": "jp2",
             "parameters": {
+                "sub_array": {
+                    "dim_0": 0
+                },
                 "attributes": {
-                    "long_name": "cloud probability mask"
+                    "long_name": "cloud probability mask at 60m"
                 },
                 "dimensions": [
                     "y_60m",

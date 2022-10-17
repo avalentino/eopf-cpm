@@ -492,6 +492,7 @@ def test_short_name_conflict(mapping_filename):
     [
         # fmt: off
         (lazy_fixture("S2_MSIL1C_ZARR"), lazy_fixture("S2_MSIL1C_MAPPING")),
+        (lazy_fixture("S2_MSIL2A_ZARR"), lazy_fixture("S2_MSIL2A_MAPPING")),
         # fmt: on
     ],
 )

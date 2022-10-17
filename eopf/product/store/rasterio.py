@@ -70,14 +70,10 @@ class EORasterIOAccessor(EOProductStore):
         if self._ref is None:
             raise StoreNotOpenError("Store must be open before accessing it")
         
-        if "MSK_QUALIT_B12" in self.url:
-            breakpoint()
-
         # only rasters should be written
         if isinstance(value, EOVariable) and len(value.dims) == 2:
 
             import xarray
-
             from eopf.product.utils import unscale_and_fill
 
             # unscale values if they were scaled
@@ -86,6 +82,7 @@ class EORasterIOAccessor(EOProductStore):
             da = xarray.DataArray(value)
             da.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0])
             da.rio.to_raster(self.url, lock=True, compute=True, QUALITY="100", REVERSIBLE="YES")
+            da.close()
 
     # do    cstr-coverage: inherited
     def close(self) -> None:

@@ -1066,6 +1066,66 @@
             }
         },
         {
+            "short_name": "msk_snwprb_20m",
+            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_SNWPRB_20m.jp2:value",
+            "target_path": "/conditions/msk_snwprb_20m",
+            "item_format": "jp2",
+            "parameters": {
+                "attributes": {
+                    "long_name": "snow probability mask"
+                },
+                "dimensions": [
+                    "y_20m",
+                    "x_20m"
+                ]
+            }
+        },
+        {
+            "short_name": "msk_snwprb_60m",
+            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_SNWPRB_60m.jp2:value",
+            "target_path": "/conditions/msk_snwprb_60m",
+            "item_format": "jp2",
+            "parameters": {
+                "attributes": {
+                    "long_name": "snow probability mask"
+                },
+                "dimensions": [
+                    "y_60m",
+                    "x_60m"
+                ]
+            }
+        },
+        {
+            "short_name": "msk_cldprb_20m",
+            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_CLDPRB_20m.jp2:value",
+            "target_path": "/conditions/msk_cldprb_20m",
+            "item_format": "jp2",
+            "parameters": {
+                "attributes": {
+                    "long_name": "cloud probability mask"
+                },
+                "dimensions": [
+                    "y_20m",
+                    "x_20m"
+                ]
+            }
+        },
+        {
+            "short_name": "msk_cldprb_60m",
+            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_CLDPRB_60m.jp2:value",
+            "target_path": "/conditions/msk_cldprb_60m",
+            "item_format": "jp2",
+            "parameters": {
+                "attributes": {
+                    "long_name": "cloud probability mask"
+                },
+                "dimensions": [
+                    "y_60m",
+                    "x_60m"
+                ]
+            }
+        },
+        {
             "short_name": "msk_classif",
             "source_path": "GRANULE/[^/]*/QI_DATA/MSK_CLASSI_B00.jp2:value",
             "target_path": "/conditions/msk_classif",

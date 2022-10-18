@@ -3,7 +3,6 @@ import os
 import pathlib
 import re
 import tempfile
-import warnings
 from functools import reduce
 from typing import (
     TYPE_CHECKING,
@@ -616,7 +615,7 @@ class SafeMappingManager:
         file_path = file_path.replace("*", "STAR")
 
         # S2 regex
-        if self._fs_map_access and hasattr(self._fs_map_access, "root"):
+        if (self._fs_map_access is not None) and hasattr(self._fs_map_access, "root"):
             match = re.search(
                 r"S2[A-D]_MSI(L1C|L2A)_(\d{8}T\d{6})_.*_(T\d{2}[A-Z]{3})_.*",
                 self._fs_map_access.root,
@@ -678,7 +677,6 @@ class SafeMappingManager:
             mapped_store.open(mode=self._mode, **accessor_config, **self._open_kwargs)
         except NotImplementedError:
             mapped_store = None
-            warnings.warn("Unimplemented store mode")
         except FileNotFoundError as fnf_error:
             mapped_store = None
             if not accessor_optional:

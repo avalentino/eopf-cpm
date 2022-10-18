@@ -1075,7 +1075,10 @@
                     "dim_0": 0
                 },
                 "attributes": {
-                    "long_name": "snow probability mask at 20m"
+                    "long_name": "snow probability mask at 20m",
+                    "units": "percentage",
+                    "valid_min": 0,
+                    "valid_max": 100
                 },
                 "dimensions": [
                     "y_20m",
@@ -1093,7 +1096,10 @@
                     "dim_0": 0
                 },
                 "attributes": {
-                    "long_name": "snow probability mask at 60m"
+                    "long_name": "snow probability mask at 60m",
+                    "units": "percentage",
+                    "valid_min": 0,
+                    "valid_max": 100
                 },
                 "dimensions": [
                     "y_60m",
@@ -1111,7 +1117,10 @@
                     "dim_0": 0
                 },
                 "attributes": {
-                    "long_name": "cloud probability mask at 20m"
+                    "long_name": "cloud probability mask at 20m",
+                    "units": "percentage",
+                    "valid_min": 0,
+                    "valid_max": 100
                 },
                 "dimensions": [
                     "y_20m",
@@ -1129,7 +1138,10 @@
                     "dim_0": 0
                 },
                 "attributes": {
-                    "long_name": "cloud probability mask at 60m"
+                    "long_name": "cloud probability mask at 60m",
+                    "units": "percentage",
+                    "valid_min": 0,
+                    "valid_max": 100
                 },
                 "dimensions": [
                     "y_60m",
@@ -2155,7 +2167,7 @@
             "parameters": {
                 "dimensions": [
                     "band",
-                    "detector_tbd1",
+                    "detector_vaa",
                     "y_a",
                     "x_a"
                 ],
@@ -2177,7 +2189,7 @@
             "parameters": {
                 "dimensions": [
                     "band",
-                    "detector_tbd2",
+                    "detector_vza",
                     "y_a",
                     "x_a"
                 ],

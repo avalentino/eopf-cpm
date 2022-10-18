@@ -1094,6 +1094,40 @@
         }
      },
      {
+      "short_name":"rvl_polarisation",
+      "target_path":"/conditions/rvl/polarisation",
+      "source_path":"measurement/.*nc",
+      "item_format":"attribute_element_to_flag_variable",
+      "parameters":{
+         "dimensions":[
+            "sub_image"
+         ]
+      },
+      "accessor_config":{
+         "flag_values":"flags_polarisation/flag_values",
+         "flag_meanings":"flags_polarisation/flag_meanings",
+         "store_cls":"store_cls/netcdf",
+         "attr_name":"attr_name/polarisation"
+      }
+   },
+   {
+      "short_name":"osw_polarisation",
+      "target_path":"/conditions/osw/polarisation",
+      "source_path":"measurement/.*nc",
+      "item_format":"attribute_element_to_flag_variable",
+      "parameters":{
+         "dimensions":[
+            "sub_image"
+         ]
+      },
+      "accessor_config":{
+         "flag_values":"flags_polarisation/flag_values",
+         "flag_meanings":"flags_polarisation/flag_meanings",
+         "store_cls":"store_cls/netcdf",
+         "attr_name":"attr_name/polarisation"
+      }
+   },
+     {
         "short_name":"stac_discovery",
         "target_path":"",
         "source_path":"manifest.safe",

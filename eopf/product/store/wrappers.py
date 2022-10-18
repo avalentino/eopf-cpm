@@ -98,7 +98,7 @@ class FromAttributesToVariableAccessor(EOProductStore):
                 data = value._data
 
             tmp = [self.store[key].attrs[self.attr_name]]
-            tmp.append(data)
+            tmp.append(*data)
             base_ = tmp
 
         self.store.write_attrs(key, {self.attr_name: base_})
@@ -240,4 +240,10 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
         -------
         mapped list
         """
-        return [self.flag_values[self.flag_meanings.index(str(d))] for d in data]
+        if all(isinstance(index, str) for index in data):
+            # Nominal case, reading global attributes from nc as strings and apply values
+            return [self.flag_values[self.flag_meanings.index(str(d))] for d in data]
+        else:
+            # Reconversion case, global attributes are already stored as integers, apply them to flag meanings
+            # Note: flag mappings start from 1
+            return [self.flag_meanings[index - 1] for index in data]

@@ -489,12 +489,6 @@ def S3_SR_2_ZARR(request):
     return request.param
 
 
-@glob_fixture("S1*_IW_RAW_*.zarr")
-def S1_L0_ZARR(request):
-    """Path to a S1 LEVEL 0 product"""
-    return request.param
-
-
 @glob_fixture("S3*_OL_0_EFR*.zarr")
 def S3_OL_0_ZARR(request):
     """Path to a S3 OL LEVEL 0 product"""

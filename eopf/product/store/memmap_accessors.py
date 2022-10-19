@@ -587,28 +587,36 @@ class L0Writers:
 
         out_dir = Path(url)
         out_dir.mkdir(parents=True, exist_ok=True)
-        
+
         # file name reconstruction based on the name of the output file
         import re
+
         match = re.search(r"(S1[ABCD])_(..)_RAW__0S.._(\d{8}T\d{6})_(\d{8}T\d{6})_(\d{6})_(\w{6})", url)
         if match:
             file_name_pattern = (
-                match[1].lower() + # mission
-                "-" +  match[2].lower() + # mode
-                "-" + "raw" + 
-                "-" + "s-{polarisation}" + 
-                "-" + match[3] +  # start time
-                "-" + match[4] + # stop time
-                "-" + match[5] + # abs orbit number 
-                "-" + match[6].lower() # data take
+                match[1].lower()
+                + "-"  # mission
+                + match[2].lower()
+                + "-"  # mode
+                + "raw"
+                + "-"
+                + "s-{polarisation}"
+                + "-"
+                + match[3]
+                + "-"  # start time
+                + match[4]
+                + "-"  # stop time
+                + match[5]
+                + "-"  # abs orbit number
+                + match[6].lower()  # data take
             )
         else:
             file_name_pattern = "ISP-{polarisation}"
-        
+
         if L0Writers.exists(source, "/conditions/hh/packet_sequence_count"):
 
-            file_name = file_name_pattern.replace("{polarisation}","hh") + ".dat"
-            ispdat_hh = MemMap(out_dir.joinpath(file_name))
+            file_name = file_name_pattern.replace("{polarisation}", "hh") + ".dat"
+            ispdat_hh = MemMap(str(out_dir.joinpath(file_name)))
             ispdat_hh.buildbuffer(np.asarray(source["/conditions/hh/packet_data_length"].data))
 
             ispdat_hh.writekey(0, 3, np.asarray(source["/conditions/packet_version"].data), "s_uint8")
@@ -650,8 +658,8 @@ class L0Writers:
             ispdat_hh.savebuffer()
             ispdat_hh.reset()
 
-            file_name = file_name_pattern.replace("{polarisation}","hh") + "-annot.dat"
-            ispann_hh = FixedMemMap(out_dir.joinpath(file_name))
+            file_name = file_name_pattern.replace("{polarisation}", "hh") + "-annot.dat"
+            ispann_hh = FixedMemMap(str(out_dir.joinpath(file_name)))
             ispann_hh.buildbuffer(26, np.asarray(source["/conditions/hh/packet_data_length"].data).size)
 
             ispann_hh.writekey(0, 16, 26, np.asarray(source["/coordinates/sensing_time/hh/days"].data), "unit16")
@@ -673,9 +681,9 @@ class L0Writers:
             ispann_hh.reset()
 
         if L0Writers.exists(source, "/conditions/hv/packet_sequence_count"):
-            
-            file_name = file_name_pattern.replace("{polarisation}","hv") + ".dat"
-            ispdat_hv = MemMap(out_dir.joinpath(file_name))
+
+            file_name = file_name_pattern.replace("{polarisation}", "hv") + ".dat"
+            ispdat_hv = MemMap(str(out_dir.joinpath(file_name)))
             ispdat_hv.buildbuffer(np.asarray(source["/conditions/hv/packet_data_length"].data))
 
             ispdat_hv.writekey(0, 3, np.asarray(source["/conditions/packet_version"].data), "s_uint8")
@@ -716,9 +724,9 @@ class L0Writers:
 
             ispdat_hv.savebuffer()
             ispdat_hv.reset()
-            
-            file_name = file_name_pattern.replace("{polarisation}","hv") + "-annot.dat"
-            ispann_hv = FixedMemMap(out_dir.joinpath(file_name))
+
+            file_name = file_name_pattern.replace("{polarisation}", "hv") + "-annot.dat"
+            ispann_hv = FixedMemMap(str(out_dir.joinpath(file_name)))
             ispann_hv.buildbuffer(26, np.asarray(source["/conditions/hv/packet_data_length"].data).size)
 
             ispann_hv.writekey(0, 16, 26, np.asarray(source["/coordinates/sensing_time/hv/days"].data), "unit16")
@@ -740,9 +748,9 @@ class L0Writers:
             ispann_hv.reset()
 
         if L0Writers.exists(source, "/conditions/vv/packet_sequence_count"):
-            
-            file_name = file_name_pattern.replace("{polarisation}","vv") + ".dat"
-            ispdat_vv = MemMap(out_dir.joinpath(file_name))
+
+            file_name = file_name_pattern.replace("{polarisation}", "vv") + ".dat"
+            ispdat_vv = MemMap(str(out_dir.joinpath(file_name)))
             ispdat_vv.buildbuffer(np.asarray(source["/conditions/vv/packet_data_length"].data))
 
             ispdat_vv.writekey(0, 3, np.asarray(source["/conditions/packet_version"].data), "s_uint8")
@@ -783,9 +791,9 @@ class L0Writers:
 
             ispdat_vv.savebuffer()
             ispdat_vv.reset()
-            
-            file_name = file_name_pattern.replace("{polarisation}","vv") + "-annot.dat"
-            ispann_vv = FixedMemMap(out_dir.joinpath(file_name))
+
+            file_name = file_name_pattern.replace("{polarisation}", "vv") + "-annot.dat"
+            ispann_vv = FixedMemMap(str(out_dir.joinpath(file_name)))
             ispann_vv.buildbuffer(26, np.asarray(source["/conditions/vv/packet_data_length"].data).size)
 
             ispann_vv.writekey(0, 16, 26, np.asarray(source["/coordinates/sensing_time/vv/days"].data), "unit16")
@@ -807,9 +815,9 @@ class L0Writers:
             ispann_vv.reset()
 
         if L0Writers.exists(source, "/conditions/vh/packet_sequence_count"):
-            
-            file_name = file_name_pattern.replace("{polarisation}","vh") + ".dat"
-            ispdat_vh = MemMap(out_dir.joinpath(file_name))
+
+            file_name = file_name_pattern.replace("{polarisation}", "vh") + ".dat"
+            ispdat_vh = MemMap(str(out_dir.joinpath(file_name)))
             ispdat_vh.buildbuffer(np.asarray(source["/conditions/vh/packet_data_length"].data))
 
             ispdat_vh.writekey(0, 3, np.asarray(source["/conditions/packet_version"].data), "s_uint8")
@@ -851,8 +859,8 @@ class L0Writers:
             ispdat_vh.savebuffer()
             ispdat_vh.reset()
 
-            file_name = file_name_pattern.replace("{polarisation}","vh") + "-annot.dat"
-            ispann_vh = FixedMemMap(out_dir.joinpath(file_name))
+            file_name = file_name_pattern.replace("{polarisation}", "vh") + "-annot.dat"
+            ispann_vh = FixedMemMap(str(out_dir.joinpath(file_name)))
             ispann_vh.buildbuffer(26, np.asarray(source["/conditions/vh/packet_data_length"].data).size)
 
             ispann_vh.writekey(0, 16, 26, np.asarray(source["/coordinates/sensing_time/vh/days"].data), "unit16")
@@ -878,7 +886,7 @@ class L0Writers:
         attrs = {"PRODUCT": source.attrs, "conditions": source["conditions"].attrs}
         output = templateS1L0.render(attrs)
 
-        with open(out_dir.joinpath("manifest.safe"), "w") as f:
+        with open(str(out_dir.joinpath("manifest.safe")), "w") as f:
             f.write(output)
 
     @staticmethod

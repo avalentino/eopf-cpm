@@ -529,7 +529,11 @@ class ToProcessingHistory(EOAbstractFormatter):
         xml_node, self.namespaces, product_name, safe_namespace = packed_data
         self.safe_namespace = "sentinel-safe" if safe_namespace is None else safe_namespace
         accu: List[Any] = list()
-        level = "L1" if product_name[2:].rfind("1") < product_name[2:].rfind("2") else "L2"
+        # FIXME: the level has to be determined in a more elegant way, this is just a patch
+        if product_name is not None:
+            level = "L1" if product_name[2:].rfind("1") < product_name[2:].rfind("2") else "L2"
+        else:
+            level = "L0"
         self.transform(
             product_name,
             level,

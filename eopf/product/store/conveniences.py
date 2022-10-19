@@ -56,8 +56,8 @@ def convert(
             for sublevel in source.iter(join_path(*level, sep=source.sep)):
                 _convert([*level, sublevel])
 
-    def _specific_convert() -> None:
-        """Convert that can not follow standard conversion mechanism"""
+    def _reconvert() -> None:
+        """Conversion from zarr to safe"""
 
         # S1 L0 conversion
         if target.product_type == "S1_L0":  # type: ignore
@@ -68,6 +68,8 @@ def convert(
             source_eop.open()
             source_eop.load()
             L0Writers.S1L0Writer(source_eop, target.url)
+        else:
+            _convert([""])
 
     source_kwargs.setdefault("mode", "r")
     target_kwargs.setdefault("mode", "w")
@@ -77,7 +79,7 @@ def convert(
     with (open_store(source, **source_kwargs), open_store(target, **target_kwargs)):
         if isinstance(target, EOSafeStore):
             _pass_reconversion_attrs()
-            _specific_convert()
+            _reconvert()
         else:
             _convert([""])
     return target

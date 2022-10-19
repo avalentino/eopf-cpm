@@ -93,7 +93,7 @@ class EOBlockProcessingStep(EOProcessingStep):
         -------
         dask.array.Array
         """
-        self.log.info("applying {} to {}".format(self.func, inputs[0] if inputs else "none"))
+        self.log.debug("applying {} to {}".format(self.func, inputs[0] if inputs else "none"))
         return da.map_blocks(self.func, *inputs, dtype=dtype, meta=np.array((), dtype=dtype), **kwargs)
 
     @abstractmethod
@@ -157,7 +157,7 @@ class EOOverlapProcessingStep(EOProcessingStep):
         -------
         dask.array.Array
         """
-        self.log.info("applying {} to {}".format(self.func, inputs[0] if inputs else "none"))
+        self.log.debug("applying {} to {}".format(self.func, inputs[0] if inputs else "none"))
         return da.map_overlap(self.func, *inputs, depth=depth, dtype=dtype, meta=np.array((), dtype=dtype), **kwargs)
 
     @abstractmethod

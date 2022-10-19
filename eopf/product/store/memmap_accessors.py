@@ -30,6 +30,7 @@ class MemMap:
 
     def reset(self) -> None:
         self._loaded: bool = False
+        self._tobesaved: bool = False
         self._n_packets: int = 0
         self._buffer: Any = None
         self._packet_length: Any = None
@@ -38,6 +39,10 @@ class MemMap:
     @property
     def loaded(self) -> bool:
         return self._loaded
+
+    @property
+    def need_save(self) -> bool:
+        return self._tobesaved
 
     def loadbuffer(self) -> None:
         if self._loaded:
@@ -71,6 +76,13 @@ class MemMap:
         self._buffer = None
         self._loaded = True
 
+    def savebuffer(self) -> None:
+        try:
+            with open(self.url, "wb") as f:
+                self._buffer.tofile(f)
+        except IOError as e:
+            raise IOError(f"Error While Opening {self.url}, {e}!")
+
     def parsekey(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Any:
 
         if output_type == "var_bytearray":
@@ -79,25 +91,28 @@ class MemMap:
                 (self._n_packets, int(np.max(self._packet_length) - start_byte)),
                 dtype="uint8",
             )
-            for k in range(int(self._n_packets)):
-                end_byte = int(self._packet_length[k])
-                offset = int(self._packet_offset[k]) + start_byte
-                count = end_byte - start_byte
-                with open(self.url, "rb") as f:
+            with open(self.url, "rb") as f:
+                for k in range(int(self._n_packets)):
+                    end_byte = int(self._packet_length[k])
+                    offset = int(self._packet_offset[k]) + start_byte
+                    count = end_byte - start_byte
+                    f.seek(0)
                     parameter[k, 0:count] = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
             return parameter
 
         elif output_type == "bytearray":
             start_byte = offset_in_bits // 8
             parameter = np.zeros((self._n_packets, length_in_bits // 8), dtype="uint8")
-            for k in range(self._n_packets):
-                end_byte = length_in_bits // 8 + start_byte
-                offset = int(self._packet_offset[k]) + start_byte
-                count = end_byte - start_byte
-                with open(self.url, "rb") as f:
+            end_byte = length_in_bits // 8 + start_byte
+            offset = start_byte
+            count = end_byte - start_byte
+
+            with open(self.url, "rb") as f:
+                for k in range(self._n_packets):
                     parameter[
                         k,
                     ] = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
+                    offset = int(self._packet_length[k]) - count
             return parameter
 
         else:
@@ -110,13 +125,61 @@ class MemMap:
             end_byte = (offset_in_bits + length_in_bits - 1) // 8 + 1
             shift = end_byte * 8 - (offset_in_bits + length_in_bits)
             mask = np.sum(2 ** np.arange(length_in_bits))
+            offset = start_byte
+            count = end_byte - start_byte
 
-            for k in range(output_packets):
+            with open(self.url, "rb") as f:
+                for k in range(output_packets):
+                    data = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
+                    parameter[k] = (int.from_bytes(data, "big") >> shift) & mask
+                    offset = int(self._packet_length[k]) - count
+
+            return parameter
+
+    def writekey(self, offset_in_bits: int, length_in_bits: int, parameter: Any, output_type: Any) -> None:
+
+        if output_type == "var_bytearray":
+            start_byte = int(offset_in_bits // 8)
+            for k in range(int(self._n_packets)):
+                end_byte = int(self._packet_length[k])
                 offset = int(self._packet_offset[k]) + start_byte
                 count = end_byte - start_byte
-                with open(self.url, "rb") as f:
-                    data = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset) >> shift
-                parameter[k] = (int.from_bytes(data, "big")) & mask
+                self._buffer[offset : offset + count] = parameter[k, 0:count]  # noqa
+            return
+
+        elif output_type == "bytearray":
+            start_byte = offset_in_bits // 8
+            end_byte = length_in_bits // 8 + start_byte
+            count = end_byte - start_byte
+            for k in range(self._n_packets):
+                offset = int(self._packet_offset[k]) + start_byte
+                self._buffer[offset : offset + count] = parameter[k, 0:count]  # noqa
+            return
+
+        else:
+            output_packets = self._n_packets
+            if output_type[:2] == "s_":
+                output_packets = 1
+                output_type = output_type[2:]
+            start_byte = offset_in_bits // 8
+            end_byte = (offset_in_bits + length_in_bits - 1) // 8 + 1
+            shift = end_byte * 8 - (offset_in_bits + length_in_bits)
+            count = end_byte - start_byte
+
+            if output_packets == 1:
+                param = np.frombuffer(int(parameter[0] << shift).to_bytes(count, "big"), "uint8", count, 0)
+                for k in range(self._n_packets):
+                    offset = int(self._packet_offset[k]) + start_byte
+                    self._buffer[offset : offset + count] |= param  # noqa
+            else:
+                for k in range(self._n_packets):
+                    offset = int(self._packet_offset[k]) + start_byte
+                    self._buffer[offset : offset + count] |= np.frombuffer(  # noqa
+                        int(parameter[k] << shift).to_bytes(count, "big"),
+                        "uint8",
+                        count,
+                        0,
+                    )
 
             return parameter
 
@@ -140,10 +203,16 @@ class FixedMemMap:
     def loaded(self) -> bool:
         return self._loaded
 
+    @property
+    def need_save(self) -> bool:
+        return self._tobesaved
+
     def reset(self) -> None:
         self._loaded: bool = False
+        self._tobesaved: bool = False
         self._n_packets: int = 0
         self._size: Any = None
+        self._buffer: Any = None
 
     def loadbuffer(self) -> None:
         if self._loaded:
@@ -155,19 +224,29 @@ class FixedMemMap:
             raise IOError(f"Error While Opening {self.url}")
         self._loaded = True
 
+    def savebuffer(self) -> None:
+        try:
+            with open(self.url, "wb") as f:
+                self._buffer.tofile(f)
+        except IOError as e:
+            raise IOError(f"Error While Opening {self.url}, {e}!")
+
     def parsekey(self, offset_in_bits: int, length_in_bits: int, packet_len: int, output_type: Any) -> Any:
         n_packets = self._size // packet_len
         if output_type == "bytearray":
             start_byte = offset_in_bits // 8
             parameter = np.zeros((n_packets, length_in_bits // 8), dtype="uint8")
-            for k in range(n_packets):
-                end_byte = length_in_bits // 8 + start_byte
-                offset = packet_len * k + start_byte
-                count = end_byte - start_byte
-                with open(self.url, "rb") as f:
+            end_byte = length_in_bits // 8 + start_byte
+            offset = start_byte
+            count = end_byte - start_byte
+
+            with open(self.url, "rb") as f:
+                for k in range(n_packets):
                     parameter[
                         k,
                     ] = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
+                    offset = packet_len - count
+
             return parameter
 
         else:
@@ -180,22 +259,66 @@ class FixedMemMap:
             end_byte = (offset_in_bits + length_in_bits - 1) // 8 + 1
             shift = end_byte * 8 - (offset_in_bits + length_in_bits)
             mask = np.sum(2 ** np.arange(length_in_bits))
+            offset = start_byte
+            count = end_byte - start_byte
 
-            for k in range(output_packets):
-                offset = packet_len * k + start_byte
-                count = end_byte - start_byte
-                with open(self.url, "rb") as f:
-                    data = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset) >> shift
-                parameter[k] = (int.from_bytes(data, "big")) & mask
+            with open(self.url, "rb") as f:
+                for k in range(output_packets):
+                    data = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
+                    parameter[k] = (int.from_bytes(data, "big") >> shift) & mask
+                    offset = packet_len - count
 
             return parameter
+
+    def writekey(
+        self,
+        offset_in_bits: int,
+        length_in_bits: int,
+        packet_len: int,
+        parameter: Any,
+        output_type: Any,
+    ) -> None:
+        if output_type == "bytearray":
+            start_byte = offset_in_bits // 8
+            end_byte = length_in_bits // 8 + start_byte
+            count = end_byte - start_byte
+            for k in range(self._n_packets):
+                offset = packet_len * k + start_byte
+                self._buffer[offset : offset + count] = parameter[k, 0:count]  # noqa
+            return
+
+        else:
+            output_packets = self._n_packets
+            if output_type[:2] == "s_":
+                output_packets = 1
+                output_type = output_type[2:]
+            start_byte = offset_in_bits // 8
+            end_byte = (offset_in_bits + length_in_bits - 1) // 8 + 1
+            shift = end_byte * 8 - (offset_in_bits + length_in_bits)
+            count = end_byte - start_byte
+
+            if output_packets == 1:
+                param = np.frombuffer(int(parameter[0] << shift).to_bytes(count, "big"), "uint8", count, 0)
+                for k in range(self._n_packets):
+                    offset = packet_len * k + start_byte
+                    self._buffer[offset : offset + count] |= param  # noqa
+            else:
+                for k in range(self._n_packets):
+                    offset = packet_len * k + start_byte
+                    self._buffer[offset : offset + count] |= np.frombuffer(  # noqa
+                        int(parameter[k] << shift).to_bytes(count, "big"),
+                        "uint8",
+                        count,
+                        0,
+                    )
+            return
 
 
 class MemMapAccessor(EOProductStore):
     def __init__(self, url: str, **kwargs: Any) -> None:
-        url = next(glob.iglob(url), "")
+        url = next(glob.iglob(url), url)
 
-        self._memmap = MemMap(url)
+        self._memmap: Any = MemMap(url)
         self.url = url
         self._target_type = None
         super().__init__(url)
@@ -214,10 +337,14 @@ class MemMapAccessor(EOProductStore):
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
         super().open(mode=mode)
-
-        self._memmap.loadbuffer()
+        if mode == "r":
+            self._memmap.loadbuffer()
+        elif mode == "w":
+            self._memmap._tobesaved = True
 
     def close(self) -> None:
+        if self._memmap._tobesaved is True:
+            self._memmap.savebuffer()
         self._memmap.reset()
         return super().close()
 
@@ -256,9 +383,20 @@ class MemMapAccessor(EOProductStore):
         """Has no functionality within this accessor"""
         return 0
 
-    def __setitem__(self, key: str, value: Any) -> None:
+    def __setitem__(self, key: Any, value: Any) -> None:
         """Has no functionality within this store"""
-        raise NotImplementedError()
+
+        offset_in_bits = key.start
+        length_in_bits = key.step
+
+        if self._memmap._buffer is None:
+            self._memmap._packet_length = self._reconversion_attrs + self._memmap._primary_header + 1
+            self._memmap._n_packets = self._reconversion_attrs.size
+            self._memmap._size = np.sum(self._memmap._packet_length)
+            self._memmap._packet_offset = np.insert(np.cumsum(self._memmap._packet_length[0:-1]), 0, 0, axis=0)
+            self._memmap._buffer = np.zeros(self._memmap._size, dtype="uint8")
+
+        self._memmap.writekey(offset_in_bits, length_in_bits, np.asarray(value), self._target_type)
 
     def is_group(self, path: str) -> bool:
         return False
@@ -279,9 +417,9 @@ class FixedMemMapAccessor(EOProductStore):
 
         if hasattr(self, "url"):
             return
-        url = next(glob.iglob(url), "")
+        url = next(glob.iglob(url), url)
 
-        self._memmap = FixedMemMap(url)
+        self._memmap: Any = FixedMemMap(url)
         self.url = url
         self._target_type = None
         super().__init__(url)
@@ -300,10 +438,14 @@ class FixedMemMapAccessor(EOProductStore):
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
         super().open(mode=mode)
-
-        self._memmap.loadbuffer()
+        if mode == "r":
+            self._memmap.loadbuffer()
+        elif mode == "w":
+            self._memmap._tobesaved = True
 
     def close(self) -> None:
+        if self._memmap._tobesaved is True:
+            self._memmap.savebuffer()
         self._memmap.reset()
         return super().close()
 
@@ -343,9 +485,20 @@ class FixedMemMapAccessor(EOProductStore):
         """Has no functionality within this accessor"""
         return 0
 
-    def __setitem__(self, key: str, value: Any) -> None:
+    def __setitem__(self, key: Any, value: Any) -> None:
         """Has no functionality within this store"""
-        raise NotImplementedError()
+
+        offset_in_bits = key.start
+        length_in_bits = key.stop - offset_in_bits
+        packet_length = key.step
+
+        if self._memmap._buffer is None:
+            self._memmap._packet_length = key.step
+            self._memmap._n_packets = self._reconversion_attrs.size
+            self._memmap._size = self._memmap._n_packets * self._memmap._packet_length
+            self._memmap._buffer = np.zeros(self._memmap._size, dtype="byte")
+
+        self._memmap.writekey(offset_in_bits, length_in_bits, packet_length, np.asarray(value), self._target_type)
 
     def is_group(self, path: str) -> bool:
         return False

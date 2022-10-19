@@ -39,8 +39,11 @@ def convert(
             target._reconversion_attrs = source[""].attrs
             # pass to mapping manager to handle regex urls
             target._accessor_manager._reconversion_attrs = source[""].attrs  # type: ignore
-        elif target.product_type == "S1_L0":  # type: ignore
-            target._reconversion_attrs = None
+        elif target.product_type == "S3_L0":  # type: ignore
+            # pass to the store so that it can pass it to the accessors
+            import numpy as np
+
+            target._reconversion_attrs = np.asarray(source["conditions/packet_data_length"].data)
 
     def _convert(level: list[str]) -> None:
         if len(level) == 1:

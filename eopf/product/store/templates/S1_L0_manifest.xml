@@ -151,7 +151,7 @@
                   <frameSet xmlns="http://www.esa.int/safe/sentinel-1.0">
                      <frame>
                         <footPrint srsName="http:/www.opengis.net/gml/srs/epsg.xml#4326">
-                           <coordinates xmlns="http://www.opengis.net/gml">{% for coord in PRODUCT['geometry'] %}{{ coord [1] }} {{ coord [0] }} {% endfor %}</coordinates>
+                           <coordinates xmlns="http://www.opengis.net/gml">{% for coord in PRODUCT['geometry']['coordinates'] %}{{ coord }} {% endfor %}</coordinates>
                         </footPrint>
                      </frame>
                   </frameSet>

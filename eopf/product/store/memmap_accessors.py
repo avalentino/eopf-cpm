@@ -574,9 +574,9 @@ class L0Writers:
 
         ispann.savebuffer()
         ispann.reset()
-        
+
         cur_file_path = Path(__file__).absolute()
-        templates_folder_path = cur_file_path.parent().joinpath("templates")
+        templates_folder_path = cur_file_path.parent.joinpath("templates")
         env = Environment(loader=FileSystemLoader(templates_folder_path), autoescape=True)
         templateS3L0 = env.get_template("S3_L0_manifest.xml")
         output = templateS3L0.render(source.product.attributes)
@@ -882,7 +882,6 @@ class L0Writers:
 
             ispann_vh.savebuffer()
             ispann_vh.reset()
-
 
         cur_file_path = Path(__file__).absolute()
         templates_folder_path = cur_file_path.parent.joinpath("templates")

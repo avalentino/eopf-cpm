@@ -574,8 +574,10 @@ class L0Writers:
 
         ispann.savebuffer()
         ispann.reset()
-
-        env = Environment(loader=FileSystemLoader("eopf/product/store/templates"), autoescape=True)
+        
+        cur_file_path = Path(__file__).absolute()
+        templates_folder_path = cur_file_path.parent().joinpath("templates")
+        env = Environment(loader=FileSystemLoader(templates_folder_path), autoescape=True)
         templateS3L0 = env.get_template("S3_L0_manifest.xml")
         output = templateS3L0.render(source.product.attributes)
 
@@ -881,7 +883,10 @@ class L0Writers:
             ispann_vh.savebuffer()
             ispann_vh.reset()
 
-        env = Environment(loader=FileSystemLoader("eopf/product/store/templates"), autoescape=True)
+
+        cur_file_path = Path(__file__).absolute()
+        templates_folder_path = cur_file_path.parent.joinpath("templates")
+        env = Environment(loader=FileSystemLoader(templates_folder_path), autoescape=True)
         templateS1L0 = env.get_template("S1_L0_manifest.xml")
         attrs = {"PRODUCT": source.attrs, "conditions": source["conditions"].attrs}
         output = templateS1L0.render(attrs)

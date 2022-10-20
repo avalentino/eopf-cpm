@@ -4,6 +4,23 @@ from eopf.product.store.abstract import EOProductStore
 from eopf.product.utils import join_path
 
 
+def check_kwargs(connection_kwargs: dict[str, Any]) -> dict[str, Any]:
+    mandatory_storage_keys = ["key", "secret", "client_kwargs"]
+    mandatory_client_keys = ["endpoint_url", "region_name"]
+    if not connection_kwargs:
+        # if kwargs are not defined
+        return {}
+
+    # check storage keys
+    if not all([key in connection_kwargs.keys() for key in mandatory_storage_keys]):
+        raise ValueError("S3 credentials dict must contain key, secret, client_kwargs at top level")
+    # check client keys
+    if not all([key in connection_kwargs["client_kwargs"].keys() for key in mandatory_client_keys]):
+        raise ValueError("S3 credentials dict must contain endpoint_url and region name in client kwargs")
+    # place credentials into another container with "storage_options", used by s3fs connector.
+    return dict(storage_options=connection_kwargs)
+
+
 def convert(
     source: EOProductStore,
     target: EOProductStore,
@@ -56,6 +73,8 @@ def convert(
             for sublevel in source.iter(join_path(*level, sep=source.sep)):
                 _convert([*level, sublevel])
 
+    source_kwargs = check_kwargs(source_kwargs)
+    target_kwargs = check_kwargs(target_kwargs)
     source_kwargs.setdefault("mode", "r")
     target_kwargs.setdefault("mode", "w")
 

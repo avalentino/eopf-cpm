@@ -577,7 +577,7 @@ class XMLManifestAccessor(EOProductStore):
             # Use match from 3.10
             if formatter_name == procesing_history_name:
                 return formatter.format(
-                    (self._get_xml_raw_data(xpath), self._namespaces, self._product_name, self._safe_ns),
+                    (self._get_xml_raw_data(xpath), self._namespaces, self._product_name, self._safe_ns, self.url),
                 )
             if formatter_name == text_formatter_name:
                 return formatter.format(xpath)

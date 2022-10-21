@@ -371,9 +371,8 @@ class EONetCDFStoreNCpy(EOProductStore):
         self.zlib = bool(kwargs.pop("zlib", True))
         self.complevel = int(kwargs.pop("complevel", 4))
         self.shuffle = bool(kwargs.pop("shuffle", True))
-        if os.path.exists(self.url):
+        if pathlib.Path.exists(pathlib.Path(self.url)):
             mode = "a"
-        # breakpoint()
         self._root = Dataset(self.url, mode, **kwargs)
         self._root.set_auto_maskandscale(False)
         self._scale_and_mask = mask_and_scale

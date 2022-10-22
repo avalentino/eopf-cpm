@@ -525,10 +525,33 @@ class ToProcessingHistory(EOAbstractFormatter):
         Any:
             Returns the input
         """
-        xml_node, self.namespaces, product_name, safe_namespace = packed_data
+        xml_node, self.namespaces, product_name, safe_namespace, url = packed_data
         self.safe_namespace = "sentinel-safe" if safe_namespace is None else safe_namespace
         accu: List[Any] = list()
-        level = "L1" if product_name[2:].rfind("1") < product_name[2:].rfind("2") else "L2"
+
+        # determine the product level based on the url of the product
+        level = ""
+        if url is not None:
+            import re
+
+            # Sentinels 1, 2, 3 regexes to retrieve the level
+            sentinels_rex = [
+                r"S1[ABCD]_.{2}_.{4}_(\d).{3}_.*",
+                r"S2[ABCD]_MSI(\w{3})_.*",
+                r"S3[ABCD]_\w{2}_(.)_.*",
+            ]
+            i = 0
+            while level == "" and i < len(sentinels_rex):
+                match = re.search(sentinels_rex[i], url)
+                if match and match[1]:
+                    if match[1][0] != "L":
+                        level = "L" + match[1]
+                    else:
+                        level = match[1]
+                else:
+                    # in case of no match proceed to the following regex
+                    i += 1
+
         self.transform(
             product_name,
             level,

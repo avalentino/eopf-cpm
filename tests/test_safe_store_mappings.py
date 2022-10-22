@@ -442,12 +442,11 @@ def test_compare_products(
     "input_path, mapping_filename, input_store, output_extension, output_store, max_optional_miss",
     [
         # fmt: off
-        (lazy_fixture("S1_IW_OCN_ZARR"), lazy_fixture("S1_IW_OCN_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 1),
-        (lazy_fixture("S1_SM_OCN_ZARR"), lazy_fixture("S1_SM_OCN_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 1),
-        (lazy_fixture("S1_WV_OCN_ZARR"), lazy_fixture("S1_WV_OCN_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 1),
+        (lazy_fixture("S1_L0_ZARR"), lazy_fixture("S1_L0_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 116),
+        (lazy_fixture("S1_IW_OCN_ZARR"), lazy_fixture("S1_IW_OCN_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 0),
+        (lazy_fixture("S1_SM_OCN_ZARR"), lazy_fixture("S1_SM_OCN_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 0),
+        (lazy_fixture("S1_WV_OCN_ZARR"), lazy_fixture("S1_WV_OCN_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 0),
 
-        (lazy_fixture("S2_MSIL1C_ZARR"), lazy_fixture("S2_MSIL1C_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 0),
-        (lazy_fixture("S2_MSIL2A_ZARR"), lazy_fixture("S2_MSIL2A_MAPPING"), EOZarrStore, ".SAFE", EOSafeStore, 0),
 
         (lazy_fixture("S3_OL_0_ZARR"), lazy_fixture("S3_L0_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
         (lazy_fixture("S3_OL_1_ZARR"), lazy_fixture("S3_OL_1_EFR_MAPPING"), EOZarrStore, ".SEN3", EOSafeStore, 0),
@@ -517,3 +516,52 @@ def test_short_name_conflict(mapping_filename):
                 assert mapping["target_path"] == short_names_dict[short_name]
             else:
                 short_names_dict[short_name] = mapping["target_path"]
+
+
+@pytest.mark.need_files
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "input_path, mapping_filename",
+    [
+        # fmt: off
+        (lazy_fixture("S2_MSIL1C_ZARR"), lazy_fixture("S2_MSIL1C_MAPPING")),
+        (lazy_fixture("S2_MSIL2A_ZARR"), lazy_fixture("S2_MSIL2A_MAPPING")),
+        # fmt: on
+    ],
+)
+def test_subset_of_product(
+    client,  # dask client
+    input_path: str,
+    mapping_filename: str,
+):
+    def sub_store_iterator(store, sub_store, path):
+        def eo_obj_exists(store, path):
+            try:
+                store[path]
+                return True
+            except KeyError:
+                return False
+
+        from eopf.product.core import EOGroup
+        from tests.utils import assert_eoobject_equal
+
+        for eo_obj_name in sub_store.iter(path):
+            sub_path = path + sub_store.sep + eo_obj_name
+            if eo_obj_exists(sub_store, sub_path):
+                assert eo_obj_exists(store, sub_path)
+                assert_eoobject_equal(store[sub_path], sub_store[sub_path])
+                if isinstance(sub_store[sub_path], EOGroup):
+                    sub_store_iterator(store, sub_store, sub_path)
+
+    source_store = EOZarrStore(input_path)
+
+    safe_product_name = os.path.basename(input_path).replace("zarr", "SAFE")
+    safe_product_path = os.path.join("/tmp/wrk/eopf-cpm/out", safe_product_name)
+
+    target_store = EOSafeStore(safe_product_path)
+    convert(source_store, target_store)
+    source_store.open()
+    target_store.open()
+    sub_store_iterator(source_store, target_store, "")
+    source_store.close()
+    target_store.close()

@@ -1582,7 +1582,7 @@
             "parameters": {
                 "dimensions": [
                     "band",
-                    "detector_tbd1",
+                    "detector_vaa",
                     "y_a",
                     "x_a"
                 ],
@@ -1604,7 +1604,7 @@
             "parameters": {
                 "dimensions": [
                     "band",
-                    "detector_tbd2",
+                    "detector_vza",
                     "y_a",
                     "x_a"
                 ],
@@ -1916,144 +1916,6 @@
             }
         },
         {
-            "short_name": "manifest",
-            "source_path": "manifest.safe",
-            "target_path": "/misc/manifest.safe",
-            "item_format": "misc"
-        },
-        {
-            "short_name": "mtd_msil1c",
-            "source_path": "MTD_MSIL1C.xml",
-            "target_path": "/misc/MTD_MSIL1C.xml",
-            "item_format": "misc"
-        },
-        {
-            "short_name": "mtd_tl",
-            "source_path": "/GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/misc/MTD_TL.xml",
-            "item_format": "misc"
-        },
-        {
-            "short_name": "inspire",
-            "source_path": "/INSPIRE.xml",
-            "target_path": "/misc/INSPIRE.xml",
-            "item_format": "misc"
-        },
-        {
-            "short_name": "format_correctness_report",
-            "source_path": "/GRANULE/[^/]*/QI_DATA/FORMAT_CORRECTNESS.xml",
-            "target_path": "/misc/FORMAT_CORRECTNESS.xml",
-            "item_format": "misc"
-        },
-        {
-            "short_name": "general_quality_report",
-            "source_path": "/GRANULE/[^/]*/QI_DATA/GENERAL_QUALITY.xml",
-            "target_path": "/misc/GENERAL_QUALITY.xml",
-            "item_format": "misc"
-        },
-        {
-            "short_name": "geometric_quality_report",
-            "source_path": "/GRANULE/[^/]*/QI_DATA/GEOMETRIC_QUALITY.xml",
-            "target_path": "/misc/GEOMETRIC_QUALITY.xml",
-            "item_format": "misc"
-        },
-        {
-            "short_name": "sensor_quality_report",
-            "source_path": "/GRANULE/[^/]*/QI_DATA/SENSOR_QUALITY.xml",
-            "target_path": "/misc/SENSOR_QUALITY.xml",
-            "item_format": "misc"
-        },
-        {
-            "short_name": "datastrip_format_correctness_report",
-            "source_path": "/DATASTRIP/[^/]*/QI_DATA/FORMAT_CORRECTNESS.xml",
-            "target_path": "/misc/DATASTRIP_FORMAT_CORRECTNESS.xml",
-            "item_format": "misc"
-        },
-        {
-            "short_name": "datastrip_general_quality_report",
-            "source_path": "/DATASTRIP/[^/]*/QI_DATA/GENERAL_QUALITY.xml",
-            "target_path": "/misc/DATASTRIP_GENERAL_QUALITY.xml",
-            "item_format": "misc"
-        },
-        {
-            "short_name": "datastrip_geometric_quality_report",
-            "source_path": "/DATASTRIP/[^/]*/QI_DATA/GEOMETRIC_QUALITY.xml",
-            "target_path": "/misc/DATASTRIP_GEOMETRIC_QUALITY.xml",
-            "item_format": "misc"
-        },
-        {
-            "short_name": "datastrip_radiometric_quality_report",
-            "source_path": "/DATASTRIP/[^/]*/QI_DATA/RADIOMETRIC_QUALITY.xml",
-            "target_path": "/misc/DATASTRIP_RADIOMETRIC_QUALITY.xml",
-            "item_format": "misc"
-        },
-        {
-            "short_name": "datastrip_sensor_quality_report",
-            "source_path": "/DATASTRIP/[^/]*/QI_DATA/SENSOR_QUALITY.xml",
-            "target_path": "/misc/DATASTRIP_SENSOR_QUALITY.xml",
-            "item_format": "misc"
-        },
-        {
-            "short_name": "datastrip_metadata",
-            "source_path": "/DATASTRIP/[^/]*/MTD_DS.xml",
-            "target_path": "/misc/MTD_DS.xml",
-            "item_format": "misc"
-        },
-        {
-            "short_name": "banner_1",
-            "source_path": "HTML/banner_1.png",
-            "target_path": "/misc/banner_1.png",
-            "item_format": "misc"
-        },
-        {
-            "short_name": "banner_2",
-            "source_path": "HTML/banner_2.png",
-            "target_path": "/misc/banner_2.png",
-            "item_format": "misc"
-        },
-        {
-            "short_name": "banner_3",
-            "source_path": "HTML/banner_3.png",
-            "target_path": "/misc/banner_3.png",
-            "item_format": "misc"
-        },
-        {
-            "short_name": "star_bg",
-            "source_path": "HTML/star_bg.jpg",
-            "target_path": "/misc/star_bg.jpg",
-            "item_format": "misc"
-        },
-        {
-            "short_name": "mtd_msil1c_xsd",
-            "source_path": "rep_info/S2_User_Product_Level-1C_Metadata.xsd",
-            "target_path": "/misc/S2_User_Product_Level-1C_Metadata.xsd",
-            "item_format": "misc"
-        },
-        {
-            "short_name": "userproduct_index_xsl",
-            "source_path": "HTML/UserProduct_index.xsl",
-            "target_path": "/misc/UserProduct_index.xsl",
-            "item_format": "misc"
-        },
-        {
-            "short_name": "user_product_index",
-            "source_path": "HTML/UserProduct_index.html",
-            "target_path": "/misc/S2_User_Product_index.html",
-            "item_format": "misc"
-        },
-        {
-            "short_name": "ql",
-            "source_path": "HTML/(S2.*)_ql.jpg",
-            "target_path": "/misc/$1_ql.jpg",
-            "item_format": "misc"
-        },
-        {
-            "short_name": "pvi",
-            "source_path": "GRANULE/L1C_T33UUA_A034625_20220207T101202/QI_DATA/(.*)_PVI.jp2",
-            "target_path": "/misc/$1_PVI.jp2",
-            "item_format": "misc"
-        },
-        {
             "short_name": "metadata",
             "source_path": "MTD_MSIL1C.xml",
             "target_path": "",
@@ -2071,7 +1933,7 @@
             "item_format": "xmlmetadata",
             "accessor_config": {
                 "mapping": "top_attributes_metadata",
-                "namespaces": "top_attrs_namespaces",
+                "namespaces": "metadata_namespaces",
                 "path_template": "MTD_TL_template_path"
             }
         },
@@ -2607,6 +2469,11 @@
         "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1C_Datastrip_Metadata.xsd",
         "xsi": "http://www.w3.org/2001/XMLSchema-instance"
     },
+    "metadata_namespaces":{
+        "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1C_Tile_Metadata.xsd",
+        "xsi": "http://www.w3.org/2001/XMLSchema-instance"
+    },
+
   "manifest_template_path": {
     "template_folder": "$EOPF_ROOT/product/store/templates",
     "template_name": "S2_MSIL1C_manifest.xml"

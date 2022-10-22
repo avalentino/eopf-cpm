@@ -215,7 +215,7 @@ def test_load_product_from_zarr(dask_client_all, zarr_file: str):
     [
         (EOZarrStore(zarr.MemoryStore()), True, True, True, True),
         (EONetCDFStore(_FILES["netcdf"]), True, True, True, True),
-        (EORasterIOAccessor("a.jp2"), True, False, True, False),
+        (EORasterIOAccessor("a.jp2"), True, True, True, False),
     ],
 )
 def test_check_capabilities(store, readable, writable, listable, erasable):

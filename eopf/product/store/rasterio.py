@@ -63,9 +63,29 @@ class EORasterIOAccessor(EOProductStore):
         return 2
 
     def __setitem__(self, key: str, value: "EOObject") -> None:  # pragma: no cover
-        raise NotImplementedError
+        from eopf.product.core.eo_variable import EOVariable
 
-    # docstr-coverage: inherited
+        if self._mode == "r":
+            raise KeyError("This is only available in writing mode")
+        if self._ref is None:
+            raise StoreNotOpenError("Store must be open before accessing it")
+
+        # only rasters should be written
+        if isinstance(value, EOVariable) and len(value.dims) == 2:
+
+            import xarray
+
+            from eopf.product.utils import unscale_and_fill
+
+            # unscale values if they were scaled
+            value = unscale_and_fill(value, default_scaled=False, trim_private=True)
+
+            da = xarray.DataArray(value)
+            da.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0])
+            da.rio.to_raster(self.url, lock=True, compute=True, QUALITY="100", REVERSIBLE="YES")
+            da.close()
+
+    # do    cstr-coverage: inherited
     def close(self) -> None:
         if self._ref is None:
             raise StoreNotOpenError("Store must be open before access to it")
@@ -97,7 +117,7 @@ class EORasterIOAccessor(EOProductStore):
     # docstr-coverage: inherited
     @property
     def is_writeable(self) -> bool:
-        return False
+        return True
 
     # docstr-coverage: inherited
     def iter(self, path: str) -> Iterator[str]:
@@ -118,7 +138,7 @@ class EORasterIOAccessor(EOProductStore):
         if mode == "r":
             self._ref = rioxarray.open_rasterio(self.url, **kwargs)
         else:
-            raise NotImplementedError
+            self._ref = True
         self._mode = mode
 
     # docstr-coverage: inherited

@@ -268,6 +268,8 @@ def encode_attr(attr: Any) -> Any:
     attr = conv(attr)
     if isinstance(attr, str) or isinstance(attr, Number):
         return attr
+    if isinstance(attr, xarray.DataArray):
+        return attr.to_numpy()
     return dumps(attr)
 
 

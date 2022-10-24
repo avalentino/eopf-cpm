@@ -273,9 +273,6 @@ class EOSafeStore(EOProductStore):
             for accessor, config_accessor_path, _ in mapping_match_list:
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
-                # pass attrs usefull in converting from zarr to safe
-                if (accessor._reconversion_attrs is None) and (self._reconversion_attrs is not None):
-                    accessor._reconversion_attrs = self._reconversion_attrs
                 # We should catch Key Error, and throw if the object isn't set in any of the accessors
                 if (accessor._reconversion_attrs is None) and (self._reconversion_attrs is not None):
                     accessor._reconversion_attrs = self._reconversion_attrs
@@ -617,7 +614,6 @@ class SafeMappingManager:
         file_path = file_path.replace(".*", "FILL")
         file_path = file_path.replace("*", "STAR")
 
-        # S2 regex
         if (self._fs_map_access is not None) and hasattr(self._fs_map_access, "root"):
             match = re.search(
                 r"S2[A-D]_MSI(L1C|L2A)_(\d{8}T\d{6})_.*_(T\d{2}[A-Z]{3})_.*",
@@ -635,8 +631,36 @@ class SafeMappingManager:
                 # compute tile date
                 tile_date = match[3] + "_" + match[2] + "_"
                 file_path = file_path.replace("FILL", tile_date)
-                return file_path
 
+            # S1 L2
+            match = re.search(
+                r"(S1[A-D])_(IW|WV|S.)_OCN_.*(\d{8}T\d{6})_(\d{8}T\d{6})_(\d{6})_([\dA-F]{6}).*\.SAFE",
+                self._fs_map_access.root,
+            )
+            if match:
+                polarisation = "TBD"
+                # apply lower() to each matched item
+                match = list(map(str.lower, list(match.groups())))  # type: ignore
+                image_number = "001" if match[1] in ["iw", "ew", "sm"] else "TBD"
+                file_name = (
+                    match[0]
+                    + "-"
+                    + match[1]
+                    + "-ocn-"
+                    + polarisation
+                    + "-"
+                    + match[2]
+                    + "-"
+                    + match[3]
+                    + "-"
+                    + match[4]
+                    + "-"
+                    + match[5]
+                    + "-"
+                    + image_number
+                    + "."
+                )
+                file_path = file_path.replace("FILL", file_name)
         return file_path
 
     def _add_accessor(
@@ -664,7 +688,7 @@ class SafeMappingManager:
                 if self._is_compressed:
                     accessor_file = self._uncompress_file(file_path)
                 else:
-                    if self._mode[0] in ["w", "W"]:
+                    if self._mode[0] in ["w", "W", "a", "A"]:
                         file_path = self._manage_regex_path(file_path)
                     accessor_file = self._fs_map_access.fs.sep.join([self._fs_map_access.root, file_path])
                 if self._mode[0] not in ["r", "R", "c", "C"]:

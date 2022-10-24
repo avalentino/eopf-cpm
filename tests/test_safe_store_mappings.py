@@ -39,8 +39,6 @@ from tests.utils import assert_eoobject_equal
         # "item_format": "attribute_element_to_flag_variable", "netcdf"
         (lazy_fixture("S1_SM_OCN_ZIP"), "/coordinates/owi/longitude"),
         # (lazy_fixture("S1_SM_OCN_ZIP"), "/conditions/osw/polarisation"),
-        (lazy_fixture("S1_WV_OCN_ZIP"), "/coordinates/owi/longitude"),
-        # (lazy_fixture("S1_WV_OCN_ZIP"), "/conditions/osw/polarisation"),
 
         # "item_format": "xmlangles",
         (lazy_fixture("S2_MSIL1C_ZIP"), "/conditions/geometry/saa"),
@@ -122,7 +120,6 @@ def test_read_product(dask_client_all, input_path, key_path):
         lazy_fixture("S2_MSIL1C"),
         lazy_fixture("S1_IW_OCN_ZIP"),
         lazy_fixture("S1_SM_OCN_ZIP"),
-        lazy_fixture("S1_WV_OCN_ZIP"),
     ],
 )
 def test_load_product(dask_client_all, input_path):
@@ -209,12 +206,6 @@ def test_convert_test_mapping(
         (lazy_fixture("S1_SM_OCN_ZIP"), lazy_fixture("S1_SM_OCN_MAPPING"), ".cog", EOCogStore, 0, {}),
         (lazy_fixture("S1_SM_OCN_ZIP"), lazy_fixture("S1_SM_OCN_MAPPING"), ".nc", EONetCDFStore, 0, {}),
 
-        (
-            lazy_fixture("S1_WV_OCN_ZIP"), lazy_fixture("S1_WV_OCN_MAPPING"), ".zarr", EOZarrStore, 0,
-            {"delayed_writing": False},
-        ),
-        (lazy_fixture("S1_WV_OCN_ZIP"), lazy_fixture("S1_WV_OCN_MAPPING"), ".cog", EOCogStore, 0, {}),
-        (lazy_fixture("S1_WV_OCN_ZIP"), lazy_fixture("S1_WV_OCN_MAPPING"), ".nc", EONetCDFStore, 0, {}),
         # ####################### S2 product type conversions ########################
         # ---> S2/Level 0 - tests
         # Current mapping not match product format in the test
@@ -445,7 +436,6 @@ def test_compare_products(
         (lazy_fixture("S1_L0_ZARR"), lazy_fixture("S1_L0_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 116), # noqa
         (lazy_fixture("S1_IW_OCN_ZARR"), lazy_fixture("S1_IW_OCN_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 1),  # noqa
         (lazy_fixture("S1_SM_OCN_ZARR"), lazy_fixture("S1_SM_OCN_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 1),  # noqa
-        (lazy_fixture("S1_WV_OCN_ZARR"), lazy_fixture("S1_WV_OCN_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 1),  # noqa
 
 
         (lazy_fixture("S3_OL_0_ZARR"), lazy_fixture("S3_L0_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0),  # noqa
@@ -489,7 +479,6 @@ def test_convert_any_mapping(
     [
         lazy_fixture("S1_L1_MAPPING"),
         lazy_fixture("S1_IW_OCN_MAPPING"),
-        lazy_fixture("S1_WV_OCN_MAPPING"),
         lazy_fixture("S1_SM_OCN_MAPPING"),
         lazy_fixture("S2_MSIL1C_MAPPING"),
         lazy_fixture("S2_MSIL2A_MAPPING"),

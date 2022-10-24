@@ -12,6 +12,10 @@ def check_kwargs(connection_kwargs: dict[str, Any]) -> dict[str, Any]:
         # if kwargs are not defined
         return {}
 
+    # Check for nesting:
+    if "storage_options" in connection_kwargs.keys():
+        return check_kwargs(connection_kwargs["storage_options"])
+
     # Do not modify if kwargs contains any other arguments different that connection's one.
     if any([other_key in connection_kwargs.keys() for other_key in other_accepted_kwargs]):
         return connection_kwargs

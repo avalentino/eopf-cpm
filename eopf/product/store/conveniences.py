@@ -5,11 +5,16 @@ from eopf.product.utils import join_path
 
 
 def check_kwargs(connection_kwargs: dict[str, Any]) -> dict[str, Any]:
+    other_accepted_kwargs = ["delayed_writing"]
     mandatory_storage_keys = ["key", "secret", "client_kwargs"]
     mandatory_client_keys = ["endpoint_url", "region_name"]
     if not connection_kwargs:
         # if kwargs are not defined
         return {}
+
+    # Do not modify if kwargs contains any other arguments different that connection's one.
+    if any([other_key in connection_kwargs.keys() for other_key in other_accepted_kwargs]):
+        return connection_kwargs
 
     # check storage keys
     if not all([key in connection_kwargs.keys() for key in mandatory_storage_keys]):

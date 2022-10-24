@@ -2,8 +2,11 @@
   "recognition": {
     "filename_pattern": "S3._SY_2_SYN.*SEN3",
     "product_type": "S3_SY_2_SYN",
-    "product_type_pattern": "SY_2_SYN___",
     "version": "TODO"
+  },
+  "chunk_sizes" : {
+    "rows": 1024,
+    "columns": 1024
   },
   "data_mapping": [
     {
@@ -2339,17 +2342,30 @@
       "item_format": "xmlmetadata",
       "accessor_config": {
         "mapping": "stac_discovery",
-        "namespaces": "namespaces"
+        "namespaces": "namespaces",
+        "path_template": "manifest_template_path"
       }
     },
     {
       "short_name": "conditions_metadata",
-      "source_path": "xfdumanifest.xml",
+      "source_path": "xfdumanifest.xml:conditions",
       "target_path": "conditions",
       "item_format": "xmlmetadata",
       "accessor_config": {
         "mapping": "conditions_metadata",
-        "namespaces": "namespaces"
+        "namespaces": "namespaces",
+        "path_template": "manifest_template_path"
+      }
+    },
+    {
+      "short_name": "processing_history",
+      "target_path": "conditions",
+      "source_path": "xfdumanifest.xml:conditions",
+      "item_format": "xmlmetadata",
+      "accessor_config": {
+        "mapping": "processing_history",
+        "namespaces": "namespaces",
+        "path_template": "manifest_template_path"
       }
     }
   ],
@@ -2605,6 +2621,15 @@
     "platform": {
       "nssdc_identifier": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier"
     }
+  },
+  "processing_history":
+  {
+    "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
+    "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)"
+  },
+  "manifest_template_path": {
+    "template_folder": "$EOPF_ROOT/product/store/templates",
+    "template_name": "S3_SY_2_SYN_manifest.xml"
   },
   "namespaces": {
     "xfdu": "urn:ccsds:schema:xfdu:1",

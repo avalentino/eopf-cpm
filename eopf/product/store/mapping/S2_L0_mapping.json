@@ -1,7 +1,7 @@
 {
     "recognition": {
-        "filename_pattern": "S2.?_.+_0_.*SEN3",
-        "product_type_pattern": "S2_L0",
+        "filename_pattern": "S2A_OPER_PRD_.*SAFE",
+        "product_type": "S2_L0",
         "version": "TODO"
     },
     "data_mapping": [

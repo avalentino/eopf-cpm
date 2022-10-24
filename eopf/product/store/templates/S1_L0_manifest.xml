@@ -1,0 +1,247 @@
+<xfdu:XFDU xmlns:s1="http://www.esa.int/safe/sentinel-1.0/sentinel-1" xmlns:s1sar="http://www.esa.int/safe/sentinel-1.0/sentinel-1/sar" xmlns:xfdu="urn:ccsds:schema:xfdu:1" version="esa/safe/sentinel-1.0/sentinel-1/sar/level-0/standard/iwdp">
+      <informationPackageMap>
+         <xfdu:contentUnit unitType="SAFE Archive Information Package" textInfo="Sentinel-1 Level 0 Package" dmdID="acquisitionPeriod platform generalProductInformation" pdiID="processing">
+            <xfdu:contentUnit unitType="Metadata Unit" textInfo="Annotation for Measurement Data 1" repID="measurementAnnotationSchema">
+               <dataObjectPointer dataObjectID="measurementAnnotData1"/>
+            </xfdu:contentUnit>
+            <xfdu:contentUnit unitType="Metadata Unit" textInfo="Annotation for Measurement Data 2" repID="measurementAnnotationSchema">
+               <dataObjectPointer dataObjectID="measurementAnnotData2"/>
+            </xfdu:contentUnit>
+            <xfdu:contentUnit unitType="Measurement Data Unit" textInfo="Measurement Data Unit 1" repID="measurementSchema" dmdID="measurementOrbitReference measurementFrameSet measurementQualityInformation measurement1IndexAnnotation measurement1Annotation">
+               <dataObjectPointer dataObjectID="measurementData1"/>
+            </xfdu:contentUnit>
+            <xfdu:contentUnit unitType="Measurement Data Unit" textInfo="Measurement Data Unit 2" repID="measurementSchema" dmdID="measurementOrbitReference measurementFrameSet measurementQualityInformation measurement2IndexAnnotation measurement2Annotation">
+               <dataObjectPointer dataObjectID="measurementData2"/>
+            </xfdu:contentUnit>
+            <xfdu:contentUnit unitType="Metadata Unit" textInfo="Index for Measurement Data 1" repID="measurementIndexAnnotationSchema">
+               <dataObjectPointer dataObjectID="measurementIndexData1"/>
+            </xfdu:contentUnit>
+            <xfdu:contentUnit unitType="Metadata Unit" textInfo="Index for Measurement Data 2" repID="measurementIndexAnnotationSchema">
+               <dataObjectPointer dataObjectID="measurementIndexData2"/>
+            </xfdu:contentUnit>
+         </xfdu:contentUnit>
+      </informationPackageMap>
+      <metadataSection>
+         <metadataObject ID="acquisitionPeriod" classification="DESCRIPTION" category="DMD">
+            <metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Acquisition Period">
+               <xmlData>
+                  <acquisitionPeriod xmlns="http://www.esa.int/safe/sentinel-1.0">
+                     <startTime>{{ PRODUCT['properties']['start_datetime'] }}</startTime>
+                     <stopTime>{{ PRODUCT['properties']['end_datetime'] }}</stopTime>
+                     <extension>
+                        <s1:timeANX>
+                           <s1:startTimeANX>{{ PRODUCT['properties']['start_datetime_anx'] }}</s1:startTimeANX>
+                           <s1:stopTimeANX>{{ PRODUCT['properties']['stop_datetime_anx'] }}</s1:stopTimeANX>
+                        </s1:timeANX>
+                     </extension>
+                  </acquisitionPeriod>
+               </xmlData>
+            </metadataWrap>
+         </metadataObject>
+         <metadataObject ID="platform" classification="DESCRIPTION" category="DMD">
+            <metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Platform Description">
+               <xmlData>
+                  <platform xmlns="http://www.esa.int/safe/sentinel-1.0">
+                     <nssdcIdentifier>{{ conditions['platform']['nssdc_identifier'] }}</nssdcIdentifier>
+                     <familyName>{{ PRODUCT['properties']['platform'][:-1] }}</familyName>
+                     <number>{{ PRODUCT['properties']['platform'][-1] }}</number>
+                     <instrument>
+                        <familyName abbreviation="SAR">{{ PRODUCT['properties']['instrument'] }}</familyName>
+                        <extension>
+                           <s1sar:instrumentMode>
+                              <s1sar:mode>{{ PRODUCT['properties']['instrument_mode'] }}</s1sar:mode>
+                           </s1sar:instrumentMode>
+                        </extension>
+                     </instrument>
+                  </platform>
+               </xmlData>
+            </metadataWrap>
+         </metadataObject>
+         <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">
+            <metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="General Product Information">
+               <xmlData>
+                  <standAloneProductInformation xmlns="http://www.esa.int/safe/sentinel-1.0/sentinel-1/sar">
+                     <productClass>{{ PRODUCT['properties']['eopf:product']['class'] }}</productClass>
+                     <productClassDescription>{{ conditions['id'] }}</productClassDescription>
+                     <productConsolidation>{{ PRODUCT['properties']['eopf:product']['consolidation'] }}</productConsolidation>
+                     <calISPPresent>{{ PRODUCT['properties']['eopf:product']['cal_isp_present'] }}</calISPPresent>
+                     <noiseISPPresent>{{ PRODUCT['properties']['eopf:product']['noise_isp_present'] }}</noiseISPPresent>
+                     <instrumentConfigurationID>{{ PRODUCT['properties']['eopf:product']['instrument_configuration_id'] }}</instrumentConfigurationID>
+                     <missionDataTakeID>{{ PRODUCT['properties']['eopf:product']['mission_data_take_id'] }}</missionDataTakeID>
+                     <circulationFlag>{{ PRODUCT['properties']['eopf:product']['circulation_flag'] }}</circulationFlag>
+                     <sliceProductFlag>{{ PRODUCT['properties']['eopf:product']['slice_product_flag'] }}</sliceProductFlag>
+                     <sliceNumber>{{ PRODUCT['properties']['eopf:product']['slice_number'] }}</sliceNumber>
+                     <theoreticalSliceLength>{{ PRODUCT['properties']['eopf:product']['theoretical_slice_len'] }}</theoreticalSliceLength>
+                     <sliceOverlap>{{ PRODUCT['properties']['eopf:product']['slice_overlap'] }}</sliceOverlap>
+                     <echoCompressionType>{{ PRODUCT['properties']['eopf:product']['echo_compression_Type'] }}</echoCompressionType>
+                     <noiseCompressionType>{{ PRODUCT['properties']['eopf:product']['noise_compression_Type'] }}</noiseCompressionType>
+                     <calCompressionType>{{ PRODUCT['properties']['eopf:product']['cal_compression_Type'] }}</calCompressionType>
+                     <transmitterReceiverPolarisation dataObjectID="measurementData1">HH</transmitterReceiverPolarisation>
+                     <transmitterReceiverPolarisation dataObjectID="measurementData2">HV</transmitterReceiverPolarisation>
+                     <packetStoreID dataObjectID="measurementData1">23</packetStoreID>
+                     <packetStoreID dataObjectID="measurementData2">24</packetStoreID>
+                     <byteOrder dataObjectID="measurementData1">BIG_ENDIAN</byteOrder>
+                     <byteOrder dataObjectID="measurementData2">BIG_ENDIAN</byteOrder>
+                     <averageBitRate dataObjectID="measurementData1">189467160</averageBitRate>
+                     <averageBitRate dataObjectID="measurementData2">204454491</averageBitRate>
+                  </standAloneProductInformation>
+               </xmlData>
+            </metadataWrap>
+         </metadataObject>
+         <metadataObject ID="measurementOrbitReference" classification="DESCRIPTION" category="DMD">
+            <metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Orbit Reference">
+               <xmlData>
+                  <orbitReference xmlns="http://www.esa.int/safe/sentinel-1.0">
+                     <orbitNumber type="start">{{ PRODUCT['properties']['eopf:product']['absolute_orbit_number_start'] }}</orbitNumber>
+                     <orbitNumber type="stop">{{ PRODUCT['properties']['eopf:product']['absolute_orbit_number_stop'] }}</orbitNumber>
+                     <relativeOrbitNumber type="start">{{ PRODUCT['properties']['eopf:product']['relative_orbit_number_start'] }}</relativeOrbitNumber>
+                     <relativeOrbitNumber type="stop">{{ PRODUCT['properties']['eopf:product']['relative_orbit_number_stop'] }}</relativeOrbitNumber>
+                     <cycleNumber>{{ conditions['orbit_reference']['cycle_number'] }}</cycleNumber>
+                     <phaseIdentifier>{{ conditions['orbit_reference']['phase_identifier'] }}</phaseIdentifier>
+                     <extension>
+                        <s1:orbitProperties>
+                           <s1:pass>{{ conditions['orbit_reference']['orbit_pass'] }}</s1:pass>
+                           <s1:ascendingNodeTime>{{ conditions['orbit_reference']['ascending_node_time'] }}</s1:ascendingNodeTime>
+                        </s1:orbitProperties>
+                     </extension>
+                  </orbitReference>
+               </xmlData>
+            </metadataWrap>
+         </metadataObject>
+         <metadataObject ID="processing" classification="PROVENANCE" category="PDI">
+            <metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Processing">
+               <xmlData>
+                  <processing xmlns="http://www.esa.int/safe/sentinel-1.0" name="Generation of Sentinel-1 L0 SAR Product, dual polarisation" start="2022-04-06T14:21:56.622406" stop="2022-04-06T14:21:56.748083">
+                     <facility country="France" name="UPA_" organisation="ESA" site="Airbus Defence and Space-Toulouse"/>
+                     <resource name="S-1 Core PDGS S-1 Level-0 Product Format Specifications S1PD.SP.00110.ASTR" role="Applicable Document">
+                     </resource>
+                     <resource name="Sentinel-1 SAR Space Packet Protocol Data Unit S1-IF-ASD-PL-0007" version="13.0" role="Applicable Document">
+                     </resource>
+                     <resource name="Unknown" role="Raw Data">
+                        <processing xmlns="http://www.esa.int/safe/sentinel-1.0" name="Generation of Sentinel-1 SAR Slice L0 product single polarisation" start="2022-04-06T14:19:27.090161" stop="2022-04-06T14:19:28.522404">
+                           <resource name="S-1 Core PDGS S-1 Level-0 Product Format Specifications S1PD.SP.00110.ASTR" role="Applicable Document">
+                           </resource>
+                           <resource name="Sentinel-1 SAR Space Packet Protocol Data Unit S1-IF-ASD-PL-0007" version="13.0" role="Applicable Document">
+                           </resource>
+                           <resource name="Downlinked Stream" role="Raw Data">
+                              <processing xmlns="http://www.esa.int/safe/sentinel-1.0" name="Raw Data Downlink Channel1 1" start="2022-04-06T13:51:00.239890" stop="2022-04-06T13:51:06.605341">
+                              </processing>
+                           </resource>
+                        </processing>
+                     </resource>
+                     <resource name="Unknown" role="Raw Data">
+                        <processing xmlns="http://www.esa.int/safe/sentinel-1.0" name="Generation of Sentinel-1 SAR Slice L0 product single polarisation" start="2022-04-06T14:21:23.435568" stop="2022-04-06T14:21:24.817727">
+                           <resource name="S-1 Core PDGS S-1 Level-0 Product Format Specifications S1PD.SP.00110.ASTR" role="Applicable Document">
+                           </resource>
+                           <resource name="Sentinel-1 SAR Space Packet Protocol Data Unit S1-IF-ASD-PL-0007" version="13.0" role="Applicable Document">
+                           </resource>
+                           <resource name="Downlinked Stream" role="Raw Data">
+                              <processing xmlns="http://www.esa.int/safe/sentinel-1.0" name="Raw Data Downlink Channel2 2" start="2022-04-06T13:50:58.734411" stop="2022-04-06T13:51:04.869552">
+                              </processing>
+                           </resource>
+                        </processing>
+                     </resource>
+                  </processing>
+               </xmlData>
+            </metadataWrap>
+         </metadataObject>
+         <metadataObject ID="measurementFrameSet" classification="DESCRIPTION" category="DMD">
+            <metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Frame Set">
+               <xmlData>
+                  <frameSet xmlns="http://www.esa.int/safe/sentinel-1.0">
+                     <frame>
+                        <footPrint srsName="http:/www.opengis.net/gml/srs/epsg.xml#4326">
+                           <coordinates xmlns="http://www.opengis.net/gml">{% for coord in PRODUCT['geometry']['coordinates'] %}{{ coord }} {% endfor %}</coordinates>
+                        </footPrint>
+                     </frame>
+                  </frameSet>
+               </xmlData>
+            </metadataWrap>
+         </metadataObject>
+         <metadataObject ID="measurementQualityInformation" classification="DESCRIPTION" category="DMD">
+            <metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Quality Information">
+               <xmlData>
+                  <qualityInformation xmlns="http://www.esa.int/safe/sentinel-1.0">
+                     <extension>
+                        <s1:qualityProperties>
+                           <s1:dataObjectID>measurementData1</s1:dataObjectID>
+                           <s1:numOfElements>51926</s1:numOfElements>
+                           <s1:numOfMissingElements>0</s1:numOfMissingElements>
+                           <s1:numOfCorruptedElements>0</s1:numOfCorruptedElements>
+                        </s1:qualityProperties>
+                     </extension>
+                  </qualityInformation>
+                  <qualityInformation xmlns="http://www.esa.int/safe/sentinel-1.0">
+                     <extension>
+                        <s1:qualityProperties>
+                           <s1:dataObjectID>measurementData2</s1:dataObjectID>
+                           <s1:numOfElements>51926</s1:numOfElements>
+                           <s1:numOfMissingElements>0</s1:numOfMissingElements>
+                           <s1:numOfCorruptedElements>0</s1:numOfCorruptedElements>
+                        </s1:qualityProperties>
+                     </extension>
+                  </qualityInformation>
+               </xmlData>
+            </metadataWrap>
+         </metadataObject>
+         <metadataObject ID="measurement1Annotation" classification="DESCRIPTION" category="DMD">
+            <dataObjectPointer dataObjectID="measurementAnnotData1"/>
+         </metadataObject>
+         <metadataObject ID="measurement1IndexAnnotation" classification="DESCRIPTION" category="DMD">
+            <dataObjectPointer dataObjectID="measurementIndexData1"/>
+         </metadataObject>
+         <metadataObject ID="measurement2Annotation" classification="DESCRIPTION" category="DMD">
+            <dataObjectPointer dataObjectID="measurementAnnotData2"/>
+         </metadataObject>
+         <metadataObject ID="measurement2IndexAnnotation" classification="DESCRIPTION" category="DMD">
+            <dataObjectPointer dataObjectID="measurementIndexData2"/>
+         </metadataObject>
+         <metadataObject ID="measurementAnnotationSchema" classification="SYNTAX" category="REP">
+            <metadataReference mimeType="text/xml" vocabularyName="SDF" locatorType="URL" href="./support/s1-level-0-annot.xsd"/>
+         </metadataObject>
+         <metadataObject ID="measurementIndexAnnotationSchema" classification="SYNTAX" category="REP">
+            <metadataReference mimeType="text/xml" vocabularyName="SDF" locatorType="URL" href="./support/s1-level-0-index.xsd"/>
+         </metadataObject>
+         <metadataObject ID="measurementSchema" classification="SYNTAX" category="REP">
+            <metadataReference mimeType="text/xml" vocabularyName="SDF" locatorType="URL" href="./support/s1-level-0.xsd"/>
+         </metadataObject>
+      </metadataSection>
+      <dataObjectSection>
+         <dataObject ID="measurementAnnotData1" repID="measurementAnnotationSchema">
+            <byteStream mimeType="application/octet-stream" size="1350076">
+               <fileLocation locatorType="URL" textInfo="Annotation for Measurement Data" href="./s1a-iw-raw-s-hh-20220406t130116-20220406t130148-042653-0516c6-annot.dat"/>
+               <checksum checksumName="MD5">0a1a1e3565c2ae926a8ac69bafc59159</checksum>
+            </byteStream>
+         </dataObject>
+         <dataObject ID="measurementAnnotData2" repID="measurementAnnotationSchema">
+            <byteStream mimeType="application/octet-stream" size="1350076">
+               <fileLocation locatorType="URL" textInfo="Annotation for Measurement Data" href="./s1a-iw-raw-s-hv-20220406t130116-20220406t130148-042653-0516c6-annot.dat"/>
+               <checksum checksumName="MD5">a7fb2a35362d4505987bd4d557b36d9f</checksum>
+            </byteStream>
+         </dataObject>
+         <dataObject ID="measurementData1" repID="measurementSchema">
+            <byteStream mimeType="application/octet-stream" size="767335344">
+               <fileLocation locatorType="URL" textInfo="Measurement Data Unit" href="./s1a-iw-raw-s-hh-20220406t130116-20220406t130148-042653-0516c6.dat"/>
+               <checksum checksumName="MD5">80137fecb232e1474e3abc3a7c7a65b4</checksum>
+            </byteStream>
+         </dataObject>
+         <dataObject ID="measurementData2" repID="measurementSchema">
+            <byteStream mimeType="application/octet-stream" size="828033508">
+               <fileLocation locatorType="URL" textInfo="Measurement Data Unit" href="./s1a-iw-raw-s-hv-20220406t130116-20220406t130148-042653-0516c6.dat"/>
+               <checksum checksumName="MD5">cfcf1cc55ec576da0f2e42d86eb6a332</checksum>
+            </byteStream>
+         </dataObject>
+         <dataObject ID="measurementIndexData1" repID="measurementIndexAnnotationSchema">
+            <byteStream mimeType="application/octet-stream" size="1908">
+               <fileLocation locatorType="URL" textInfo="Index for Measurement Data" href="./s1a-iw-raw-s-hh-20220406t130116-20220406t130148-042653-0516c6-index.dat"/>
+               <checksum checksumName="MD5">687508bb0c62cd095355cf1554486e79</checksum>
+            </byteStream>
+         </dataObject>
+         <dataObject ID="measurementIndexData2" repID="measurementIndexAnnotationSchema">
+            <byteStream mimeType="application/octet-stream" size="1908">
+               <fileLocation locatorType="URL" textInfo="Index for Measurement Data" href="./s1a-iw-raw-s-hv-20220406t130116-20220406t130148-042653-0516c6-index.dat"/>
+               <checksum checksumName="MD5">ea1fd699b96766d9b0cf4f12180d7620</checksum>
+            </byteStream>
+         </dataObject>
+      </dataObjectSection>
+   </xfdu:XFDU>

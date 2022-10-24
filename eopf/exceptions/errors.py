@@ -31,10 +31,6 @@ class LoggingConfigurationDirDoesNotExist(Exception):
     """When the preset or given logging directory does not exist"""
 
 
-class LoggingConfigurationAlreadyExists(Exception):
-    """When a logging configuration with the same name is already registered"""
-
-
 class LoggingConfigurationFileTypeNotSupported(Exception):
     """When the logging file name does not have a .conf or .yaml extension"""
 

@@ -12,10 +12,11 @@ from eopf.product.core import EOProduct
 from eopf.product.store import EOSafeStore
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "legacy_product_path, numerical_func",
     [
-        (lazy_fixture("S3_OL_1_EFR"), [fft, ifft, fft2d, ifft2d]),
+        (lazy_fixture("S3_OL_1_EFR_ZIP"), [fft, ifft, fft2d, ifft2d]),
     ],
 )
 def test_fourier_transform(legacy_product_path, numerical_func):
@@ -40,9 +41,10 @@ def test_fourier_transform(legacy_product_path, numerical_func):
                 transform(conv_data)
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "legacy_product_path, unidiminterpolation",
-    [(lazy_fixture("S3_OL_1_EFR"), [nearest1d, linear1d])],
+    [(lazy_fixture("S3_OL_1_EFR_ZIP"), [nearest1d, linear1d])],
 )
 def test_interpolation(legacy_product_path, unidiminterpolation):
     product = EOProduct("S3_OLCI", storage=EOSafeStore(legacy_product_path))
@@ -59,6 +61,10 @@ def test_interpolation(legacy_product_path, unidiminterpolation):
             random_point = random.choice(interpolate_func.x)
             random_scalar = random.uniform(0, 1)
 
+            while random_scalar + random_point > max(interpolate_func.y):
+                random_point = random.choice(interpolate_func.x)
+                random_scalar = random.uniform(0, 1)
+
             val = interpolate_func(random_point + random_scalar)
             assert val > min(interpolate_func.x)
             assert val < max(interpolate_func.x)
@@ -69,10 +75,11 @@ def test_filtering():
     ...
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "legacy_product_path",
     [
-        (lazy_fixture("S3_OL_1_EFR")),
+        (lazy_fixture("S3_OL_1_EFR_ZIP")),
     ],
 )
 def test_fitting(legacy_product_path):
@@ -95,10 +102,11 @@ def test_fitting(legacy_product_path):
         assert len(computed_chunked_fit[0]) == degree + 1
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "legacy_product_path",
     [
-        (lazy_fixture("S3_OL_1_EFR")),
+        (lazy_fixture("S3_OL_1_EFR_ZIP")),
     ],
 )
 def test_numerical_wrap(legacy_product_path):
@@ -127,10 +135,11 @@ def test_numerical_wrap(legacy_product_path):
         assert numerical_out.chunks[0] != variable1.chunks[0]
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "legacy_product_path",
     [
-        (lazy_fixture("S3_OL_1_EFR")),
+        (lazy_fixture("S3_OL_1_EFR_ZIP")),
     ],
 )
 def test_numerical_rechunking(legacy_product_path):

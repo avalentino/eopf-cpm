@@ -1,0 +1,1658 @@
+<xfdu:XFDU xmlns:xfdu="urn:ccsds:schema:xfdu:1" xmlns:sentinel-safe="http://www.esa.int/safe/sentinel/1.1" xmlns:gml="http://www.opengis.net/gml" xmlns:sentinel3="http://www.esa.int/safe/sentinel/sentinel-3/1.0" xmlns:olci="http://www.esa.int/safe/sentinel/sentinel-3/olci/1.0" version="esa/safe/sentinel/sentinel-3/olci/level-1/1.0">
+  <informationPackageMap>
+    <xfdu:contentUnit ID="packageUnit" unitType="Information Package" textInfo="SENTINEL-3 OLCI Level 1 Earth Observation Full Resolution Product" dmdID="acquisitionPeriod platform measurementOrbitReference measurementQualityInformation processing measurementFrameSet generalProductInformation olciProductInformation" pdiID="processing">
+      <xfdu:contentUnit ID="Oa01_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa01" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">
+        <dataObjectPointer dataObjectID="Oa01_radianceData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="Oa02_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa02" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">
+        <dataObjectPointer dataObjectID="Oa02_radianceData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="Oa03_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa03" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">
+        <dataObjectPointer dataObjectID="Oa03_radianceData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="Oa04_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa04" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">
+        <dataObjectPointer dataObjectID="Oa04_radianceData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="Oa05_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa05" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">
+        <dataObjectPointer dataObjectID="Oa05_radianceData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="Oa06_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa06" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">
+        <dataObjectPointer dataObjectID="Oa06_radianceData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="Oa07_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa07" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">
+        <dataObjectPointer dataObjectID="Oa07_radianceData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="Oa08_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa08" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">
+        <dataObjectPointer dataObjectID="Oa08_radianceData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="Oa09_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa09" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">
+        <dataObjectPointer dataObjectID="Oa09_radianceData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="Oa10_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa10" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">
+        <dataObjectPointer dataObjectID="Oa10_radianceData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="Oa11_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa11" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">
+        <dataObjectPointer dataObjectID="Oa11_radianceData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="Oa12_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa12" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">
+        <dataObjectPointer dataObjectID="Oa12_radianceData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="Oa13_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa13" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">
+        <dataObjectPointer dataObjectID="Oa13_radianceData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="Oa14_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa14" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">
+        <dataObjectPointer dataObjectID="Oa14_radianceData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="Oa15_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa15" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">
+        <dataObjectPointer dataObjectID="Oa15_radianceData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="Oa16_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa16" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">
+        <dataObjectPointer dataObjectID="Oa16_radianceData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="Oa17_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa17" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">
+        <dataObjectPointer dataObjectID="Oa17_radianceData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="Oa18_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa18" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">
+        <dataObjectPointer dataObjectID="Oa18_radianceData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="Oa19_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa19" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">
+        <dataObjectPointer dataObjectID="Oa19_radianceData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="Oa20_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa20" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">
+        <dataObjectPointer dataObjectID="Oa20_radianceData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="Oa21_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa21" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">
+        <dataObjectPointer dataObjectID="Oa21_radianceData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="geoCoordinatesUnit" unitType="Annotation Data Unit" textInfo="Geo Coordinates Annotations" dmdID="timeCoordinatesAnnotation">
+        <dataObjectPointer dataObjectID="geoCoordinatesData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="instrumentDataUnit" unitType="Annotation Data Unit" textInfo="Instrument Annotation" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsData">
+        <dataObjectPointer dataObjectID="instrumentDataData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="qualityFlagsUnit" unitType="Annotation Data Unit" textInfo="Quality flags" dmdID="timeCoordinatesAnnotation geoCoordinatesAnnotation">
+        <dataObjectPointer dataObjectID="qualityFlagsData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="removedPixelsUnit" unitType="Measurement Data Unit" textInfo="Removed Pixels information used for SYN L1c reconstruction" dmdID="timeCoordinatesAnnotation">
+        <dataObjectPointer dataObjectID="removedPixelsData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="tieGeoCoordinatesUnit" unitType="Annotation Data Unit" textInfo="Tie-Point Geo Coordinate Annotations" dmdID="timeCoordinatesAnnotation">
+        <dataObjectPointer dataObjectID="tieGeoCoordinatesData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="tieGeometriesUnit" unitType="Annotation Data Unit" textInfo="Tie-Point Geometries Annotations" dmdID="tieGeoCoordinatesAnnotation timeCoordinatesAnnotation">
+        <dataObjectPointer dataObjectID="tieGeometriesData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="tieMeteoUnit" unitType="Annotation Data Unit" textInfo="Tie-Point Meteo Annotations" dmdID="timeCoordinatesAnnotation tieGeoCoordinatesAnnotation">
+        <dataObjectPointer dataObjectID="tieMeteoData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="timeCoordinatesUnit" unitType="Annotation Data Unit" textInfo="Time Coordinates Annotations">
+        <dataObjectPointer dataObjectID="timeCoordinatesData"/>
+      </xfdu:contentUnit>
+    </xfdu:contentUnit>
+  </informationPackageMap>
+  <metadataSection>
+    <metadataObject ID="acquisitionPeriod" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Acquisition Period">
+        <xmlData>
+          <sentinel-safe:acquisitionPeriod>
+            <sentinel-safe:startTime>{{ PRODUCT['properties']['start_datetime'] }}</sentinel-safe:startTime>
+            <sentinel-safe:stopTime>{{ PRODUCT['properties']['end_datetime'] }}</sentinel-safe:stopTime>
+          </sentinel-safe:acquisitionPeriod>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+    <metadataObject ID="platform" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Platform Description">
+        <xmlData>
+          <sentinel-safe:platform>
+            <sentinel-safe:nssdcIdentifier>{{ PRODUCT['properties']['platform'][:-1] }}</sentinel-safe:nssdcIdentifier>
+            <sentinel-safe:familyName>Sentinel-3</sentinel-safe:familyName>
+            <sentinel-safe:number>A</sentinel-safe:number>
+            <sentinel-safe:instrument>
+              <sentinel-safe:familyName abbreviation="{{ PRODUCT['properties']['instrument'] }}">Ocean Land Colour Instrument</sentinel-safe:familyName>
+              <sentinel-safe:mode identifier="EO">{{ PRODUCT['properties']['eopf:product']['instrument_mode'] }}</sentinel-safe:mode>
+            </sentinel-safe:instrument>
+          </sentinel-safe:platform>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+    <metadataObject ID="measurementFrameSet" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Frame Set">
+        <xmlData>
+          <sentinel-safe:frameSet>
+            <sentinel-safe:footPrint srsName="http://www.opengis.net/def/crs/EPSG/0/4326">
+              <gml:posList>{% for coord in PRODUCT['geometry']['coordinates'] %}{{ coord }} {% endfor %}</gml:posList>
+            </sentinel-safe:footPrint>
+          </sentinel-safe:frameSet>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+    <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="General Product Information">
+        <xmlData>
+          <sentinel3:generalProductInformation>
+            <sentinel3:productName>{{ PRODUCT['properties']['eopf:product']['name'] }}</sentinel3:productName>
+            <sentinel3:productType>{{ PRODUCT['properties']['eopf:product']['type'] }}</sentinel3:productType>
+            <sentinel3:timeliness>{{ PRODUCT['properties']['eopf:product']['timeliness'] }}</sentinel3:timeliness>
+            <sentinel3:baselineCollection>{{ PRODUCT['properties']['eopf:product']['collection'] }}</sentinel3:baselineCollection>
+            <sentinel3:creationTime>{{ PRODUCT['properties']['created'][:-1].replace('-','').replace(':','') }}</sentinel3:creationTime>
+            <sentinel3:productSize>648032246</sentinel3:productSize>
+            <sentinel3:dumpInformation>
+              <sentinel3:granuleNumber>1</sentinel3:granuleNumber>
+              <sentinel3:granulePosition>FIRST</sentinel3:granulePosition>
+              <sentinel3:dumpStart>2022-01-16T09:26:14.094825Z</sentinel3:dumpStart>
+              <sentinel3:receivingGroundStation>CGS</sentinel3:receivingGroundStation>
+              <sentinel3:receivingStartTime>2022-01-16T10:57:55.701258Z</sentinel3:receivingStartTime>
+              <sentinel3:receivingStopTime>2022-01-16T10:58:16.767081Z</sentinel3:receivingStopTime>
+            </sentinel3:dumpInformation>
+            <sentinel3:dispositionMode>Operational</sentinel3:dispositionMode>
+            <sentinel3:productUnit>
+              <sentinel3:type>{{ conditions['product_unit']['type'] }}</sentinel3:type>
+              <sentinel3:duration>{{ conditions['product_unit']['duration'] }}</sentinel3:duration>
+              <sentinel3:alongtrackCoordinate>{{ conditions['product_unit']['alongtrack_coordinate'] }}</sentinel3:alongtrackCoordinate>
+            </sentinel3:productUnit>
+          </sentinel3:generalProductInformation>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+    <metadataObject ID="olciProductInformation" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Olci Product Information">
+        <xmlData>
+          <olci:olciProductInformation>
+            <olci:classificationSummary>
+              <sentinel3:salineWaterPixels percentage="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['saline_water']['percent'] }}"/>
+              <sentinel3:coastalPixels percentage="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['coastal']['percent'] }}"/>
+              <sentinel3:freshInlandWaterPixels percentage="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['inland_water']['percent'] }}"/>
+              <sentinel3:tidalRegionPixels percentage="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['tidal']['percent'] }}"/>
+              <sentinel3:brightPixels percentage="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['bright']['percent'] }}"/>
+            </olci:classificationSummary>
+            <olci:measurementAccuracy>{{ conditions['data_information']['measurement_accuracy'] }}</olci:measurementAccuracy>
+            <olci:accuracyReference>{{ conditions['data_information']['accuracy_reference'] }}</olci:accuracyReference>
+            <olci:imageSize>
+              <sentinel3:rows>{{ PRODUCT['properties']['eopf:product']['image_size']['rows'] }}</sentinel3:rows>
+              <sentinel3:columns>{{ PRODUCT['properties']['eopf:product']['image_size']['columns'] }}</sentinel3:columns>
+            </olci:imageSize>
+            <olci:pixelQualitySummary>
+              <olci:invalidPixels value="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['invalid']['count'] }}" percentage="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['invalid']['percent'] }}"/>
+              <olci:cosmeticPixels value="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['cosmetic']['count'] }}" percentage="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['cosmetic']['percent'] }}"/>
+              <olci:duplicatedPixels value="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['duplicated']['count'] }}" percentage="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['duplicated']['percent'] }}"/>
+              <olci:saturatedPixels value="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['saturated']['count'] }}" percentage="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['saturated']['percent'] }}"/>
+              <olci:dubiousSamples value="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['dubious']['count'] }}" percentage="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['dubious']['percent'] }}"/>
+            </olci:pixelQualitySummary>
+            <olci:ecmwfType timeRelevance="{{ conditions['meteo']['time_relevance'] }}">{{ conditions['meteo']['type'] }}</olci:ecmwfType>
+            <olci:earthSunDistance>{{ conditions['data_information']['earth_sun_distance'] }}</olci:earthSunDistance>
+            <olci:oclStatus>{{ conditions['data_information']['ocl_status'] }}</olci:oclStatus>
+            <olci:samplingParameters>
+              <olci:alTimeSampling>{{ conditions['data_information']['sampling']['along_track_time'] }}</olci:alTimeSampling>
+              <olci:alSpatialSampling>{{ conditions['data_information']['sampling']['along_track_spatial'] }}</olci:alSpatialSampling>
+              <olci:acSpatialSampling>{{ conditions['data_information']['sampling']['across_track_spatial'] }}</olci:acSpatialSampling>
+              <olci:rowsPerTiePoint>{{ conditions['data_information']['sampling']['rows_per_tiepoint'] }}</olci:rowsPerTiePoint>
+              <olci:columnsPerTiePoint>{{ conditions['data_information']['sampling']['cols_per_tiepoint'] }}</olci:columnsPerTiePoint>
+            </olci:samplingParameters>
+            <olci:bandDescriptions bands="21">
+              <sentinel3:band name="Oa01">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['Oa01']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['Oa01']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="Oa02">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['Oa02']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['Oa02']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="Oa03">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['Oa03']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['Oa03']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="Oa04">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['Oa04']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['Oa04']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="Oa05">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['Oa05']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['Oa05']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="Oa06">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['Oa06']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['Oa06']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="Oa07">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['Oa07']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['Oa07']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="Oa08">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['Oa08']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['Oa08']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="Oa09">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['Oa09']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['Oa09']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="Oa10">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['Oa10']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['Oa10']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="Oa11">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['Oa11']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['Oa11']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="Oa12">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['Oa12']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['Oa12']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="Oa13">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['Oa13']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['Oa13']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="Oa14">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['Oa14']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['Oa14']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="Oa15">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['Oa15']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['Oa15']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="Oa16">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['Oa16']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['Oa16']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="Oa17">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['Oa17']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['Oa17']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="Oa18">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['Oa18']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['Oa18']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="Oa19">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['Oa19']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['Oa19']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="Oa20">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['Oa20']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['Oa20']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+              <sentinel3:band name="Oa21">
+                <sentinel3:centralWavelength>{{ conditions['band_descriptions']['Oa21']['central_wavelength'] }}</sentinel3:centralWavelength>
+                <sentinel3:bandwidth>{{ conditions['band_descriptions']['Oa21']['bandwidth'] }}</sentinel3:bandwidth>
+              </sentinel3:band>
+            </olci:bandDescriptions>
+          </olci:olciProductInformation>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+    <metadataObject ID="measurementOrbitReference" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Orbit Reference">
+        <xmlData>
+          <sentinel-safe:orbitReference>
+            <sentinel-safe:orbitNumber type="{{ conditions['orbit_reference']['type'] }}" groundTrackDirection="{{ PRODUCT['properties']['eopf:product']['ground_track_direction'] }}">{{ PRODUCT['properties']['eopf:product']['absolute_orbit_number'] }}</sentinel-safe:orbitNumber>
+            <sentinel-safe:relativeOrbitNumber type="start" groundTrackDirection="descending">{{ PRODUCT['properties']['eopf:product']['relative_orbit_number'] }}</sentinel-safe:relativeOrbitNumber>
+            <sentinel-safe:passNumber type="start" groundTrackDirection="descending">{{ conditions['orbit_reference']['absolute_pass_number'] }}</sentinel-safe:passNumber>
+            <sentinel-safe:relativePassNumber type="start" groundTrackDirection="descending">{{ conditions['orbit_reference']['relative_pass_number'] }}</sentinel-safe:relativePassNumber>
+            <sentinel-safe:cycleNumber>{{ conditions['orbit_reference']['cycle_number'] }}</sentinel-safe:cycleNumber>
+            <sentinel-safe:phaseIdentifier>{{ conditions['orbit_reference']['phase_identifier'] }}</sentinel-safe:phaseIdentifier>
+            <sentinel-safe:elementSet>
+              <sentinel-safe:ephemeris>
+                <sentinel-safe:epoch type="TAI">{{ conditions['orbit_reference']['ephemeris']['start']['TAI'] }}</sentinel-safe:epoch>
+                <sentinel-safe:epoch type="UTC">{{ conditions['orbit_reference']['ephemeris']['start']['UTC'] }}</sentinel-safe:epoch>
+                <sentinel-safe:epoch type="UT1">{{ conditions['orbit_reference']['ephemeris']['start']['UT1'] }}</sentinel-safe:epoch>
+                <sentinel-safe:position>
+                  <sentinel-safe:x>{{ conditions['orbit_reference']['ephemeris']['start']['position']['x'] }}</sentinel-safe:x>
+                  <sentinel-safe:y>{{ conditions['orbit_reference']['ephemeris']['start']['position']['y'] }}</sentinel-safe:y>
+                  <sentinel-safe:z>{{ conditions['orbit_reference']['ephemeris']['start']['position']['z'] }}</sentinel-safe:z>
+                </sentinel-safe:position>
+                <sentinel-safe:velocity>
+                  <sentinel-safe:x>{{ conditions['orbit_reference']['ephemeris']['start']['velocity']['x'] }}</sentinel-safe:x>
+                  <sentinel-safe:y>{{ conditions['orbit_reference']['ephemeris']['start']['velocity']['y'] }}</sentinel-safe:y>
+                  <sentinel-safe:z>{{ conditions['orbit_reference']['ephemeris']['start']['velocity']['z'] }}</sentinel-safe:z>
+                </sentinel-safe:velocity>
+              </sentinel-safe:ephemeris>
+              <sentinel-safe:ephemeris>
+                <sentinel-safe:epoch type="TAI">{{ conditions['orbit_reference']['ephemeris']['stop']['TAI'] }}</sentinel-safe:epoch>
+                <sentinel-safe:epoch type="UTC">{{ conditions['orbit_reference']['ephemeris']['stop']['UTC'] }}</sentinel-safe:epoch>
+                <sentinel-safe:epoch type="UT1">{{ conditions['orbit_reference']['ephemeris']['stop']['UT1'] }}</sentinel-safe:epoch>
+                <sentinel-safe:position>
+                  <sentinel-safe:x>{{ conditions['orbit_reference']['ephemeris']['stop']['position']['x'] }}</sentinel-safe:x>
+                  <sentinel-safe:y>{{ conditions['orbit_reference']['ephemeris']['stop']['position']['y'] }}</sentinel-safe:y>
+                  <sentinel-safe:z>{{ conditions['orbit_reference']['ephemeris']['stop']['position']['z'] }}</sentinel-safe:z>
+                </sentinel-safe:position>
+                <sentinel-safe:velocity>
+                  <sentinel-safe:x>{{ conditions['orbit_reference']['ephemeris']['stop']['velocity']['x'] }}</sentinel-safe:x>
+                  <sentinel-safe:y>{{ conditions['orbit_reference']['ephemeris']['stop']['velocity']['y'] }}</sentinel-safe:y>
+                  <sentinel-safe:z>{{ conditions['orbit_reference']['ephemeris']['stop']['velocity']['z'] }}</sentinel-safe:z>
+                </sentinel-safe:velocity>
+              </sentinel-safe:ephemeris>
+            </sentinel-safe:elementSet>
+          </sentinel-safe:orbitReference>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+    <metadataObject ID="measurementQualityInformation" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Quality Information">
+        <xmlData>
+          <sentinel-safe:qualityInformation>
+            <sentinel-safe:extension>
+              <sentinel3:productQuality>
+                <sentinel3:onlineQualityCheck>PASSED</sentinel3:onlineQualityCheck>
+                <sentinel3:degradationFlags>NON_NOMINAL_INPUT INPUT_GAPS</sentinel3:degradationFlags>
+              </sentinel3:productQuality>
+            </sentinel-safe:extension>
+          </sentinel-safe:qualityInformation>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+    <metadataObject ID="processing" classification="PROVENANCE" category="PDI">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Processing">
+        <xmlData>
+          <sentinel-safe:processing name="DataProcessing" outputLevel="1" start="2022-01-17T13:53:45.000000" stop="2022-01-17T13:53:47.648154">
+            <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+              <sentinel-safe:hardware name="OPE"/>
+              <sentinel-safe:software name="PUG" version="03.39"/>
+            </sentinel-safe:facility>
+            <sentinel-safe:resource name="S3IPF PDS 004.1 - Product Data Format Specification - OLCI Level 1" role="Product Data Format Specification" version="2.4"/>
+            <sentinel-safe:resource name="Metadata Specification, Excel document S3IPF.PDS.008" role="Metadata Specification" version="3.7"/>
+            <sentinel-safe:resource name="S3A_OL_1_EFR____20220116T092616_20220116T101009_20220117T100024_2633_081_036______LN1_O_NT_002.SEN3" role="L1 Product">
+              <sentinel-safe:processing name="DataProcessing" outputLevel="1" start="2022-01-17T10:00:13.478440" stop="2022-01-17T12:04:08.662465">
+                <sentinel-safe:facility name="{{ PRODUCT['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">
+                  <sentinel-safe:hardware name="OPE"/>
+                  <sentinel-safe:software name="IPF-OL-1-EO" version="06.11"/>
+                </sentinel-safe:facility>
+                <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product;Orbit File">
+                  <sentinel-safe:processing name="DataProcessing" outputLevel="0" start="2022-01-16T11:01:11.702968" stop="2022-01-16T11:01:22.049029">
+                    <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="IPF-0" version="06.13"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                      <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                        <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="ADC" version="2.0"/>
+                        </sentinel-safe:facility>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                      <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                        <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="ADC" version="2.0"/>
+                        </sentinel-safe:facility>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                      <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                        <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="ADC" version="2.0"/>
+                        </sentinel-safe:facility>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product;Orbit File">
+                  <sentinel-safe:processing name="DataProcessing" outputLevel="0" start="2022-01-16T11:08:11.839736" stop="2022-01-16T11:08:21.215166">
+                    <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="IPF-0" version="06.13"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                      <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                        <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="ADC" version="2.0"/>
+                        </sentinel-safe:facility>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                      <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                        <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="ADC" version="2.0"/>
+                        </sentinel-safe:facility>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                      <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                        <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="ADC" version="2.0"/>
+                        </sentinel-safe:facility>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_OL_0_EFR____20220116T092616_20220116T101009_20220116T111542_2633_081_036______LN1_O_NT_002.SEN3" role="L0 Product">
+                  <sentinel-safe:processing name="DataProcessing" outputLevel="0" start="2022-01-16T11:13:28.555998" stop="2022-01-16T11:16:27.342443">
+                    <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="PUG" version="03.39"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="S3IPF PDS 001 - i1r1 - Product Data Format Specification - Level 0" role="Applicable Document" version="1.6">
+                                 </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_0_EFR____20220116T092616_20220116T092814_20220116T110931_0118_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">
+                      <sentinel-safe:processing name="DataProcessing" start="2022-01-16T11:09:29.483934" stop="2022-01-16T11:09:39.849356">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_OL_0_EFR__G_20220116T092632_20220116T092832_20220116T110845_0120______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_0_EFR____20220116T092814_20220116T093014_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">
+                      <sentinel-safe:processing name="DataProcessing" start="2022-01-16T11:09:29.176697" stop="2022-01-16T11:09:39.911405">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_OL_0_EFR__G_20220116T092832_20220116T093032_20220116T110748_0120______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_0_EFR____20220116T093014_20220116T093214_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">
+                      <sentinel-safe:processing name="DataProcessing" start="2022-01-16T11:09:29.699428" stop="2022-01-16T11:09:41.225610">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_OL_0_EFR__G_20220116T093032_20220116T093232_20220116T110751_0120______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_0_EFR____20220116T093214_20220116T093414_20220116T110951_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">
+                      <sentinel-safe:processing name="DataProcessing" start="2022-01-16T11:09:49.118588" stop="2022-01-16T11:10:00.371589">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_OL_0_EFR__G_20220116T093232_20220116T093432_20220116T110753_0120______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_0_EFR____20220116T093414_20220116T093614_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">
+                      <sentinel-safe:processing name="DataProcessing" start="2022-01-16T11:09:29.582299" stop="2022-01-16T11:09:40.671375">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_OL_0_EFR__G_20220116T093432_20220116T093632_20220116T110755_0120______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_0_EFR____20220116T093614_20220116T093814_20220116T110932_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">
+                      <sentinel-safe:processing name="DataProcessing" start="2022-01-16T11:09:29.982499" stop="2022-01-16T11:09:40.640501">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_OL_0_EFR__G_20220116T093632_20220116T093832_20220116T110802_0120______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_0_EFR____20220116T093814_20220116T094014_20220116T110937_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">
+                      <sentinel-safe:processing name="DataProcessing" start="2022-01-16T11:09:34.950714" stop="2022-01-16T11:09:50.243658">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_OL_0_EFR__G_20220116T093832_20220116T094032_20220116T110803_0120______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_0_EFR____20220116T094014_20220116T094214_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">
+                      <sentinel-safe:processing name="DataProcessing" start="2022-01-16T11:09:53.578632" stop="2022-01-16T11:10:03.895859">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_OL_0_EFR__G_20220116T094032_20220116T094232_20220116T110805_0120______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_0_EFR____20220116T094214_20220116T094414_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">
+                      <sentinel-safe:processing name="DataProcessing" start="2022-01-16T11:09:29.880416" stop="2022-01-16T11:09:40.488681">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_OL_0_EFR__G_20220116T094232_20220116T094432_20220116T110807_0120______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_0_EFR____20220116T094414_20220116T094614_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">
+                      <sentinel-safe:processing name="DataProcessing" start="2022-01-16T11:09:53.402931" stop="2022-01-16T11:10:03.657455">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_OL_0_EFR__G_20220116T094432_20220116T094632_20220116T110809_0120______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_0_EFR____20220116T094614_20220116T094814_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">
+                      <sentinel-safe:processing name="DataProcessing" start="2022-01-16T11:09:53.518732" stop="2022-01-16T11:10:03.646587">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_OL_0_EFR__G_20220116T094632_20220116T094832_20220116T110817_0120______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_0_EFR____20220116T094814_20220116T095014_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">
+                      <sentinel-safe:processing name="DataProcessing" start="2022-01-16T11:09:53.370422" stop="2022-01-16T11:10:04.468429">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_OL_0_EFR__G_20220116T094832_20220116T095032_20220116T110818_0120______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_0_EFR____20220116T095014_20220116T095214_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">
+                      <sentinel-safe:processing name="DataProcessing" start="2022-01-16T11:09:29.256422" stop="2022-01-16T11:09:40.229621">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_OL_0_EFR__G_20220116T095032_20220116T095232_20220116T110820_0120______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_0_EFR____20220116T095214_20220116T095414_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">
+                      <sentinel-safe:processing name="DataProcessing" start="2022-01-16T11:09:29.734669" stop="2022-01-16T11:09:40.430511">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_OL_0_EFR__G_20220116T095232_20220116T095432_20220116T110822_0120______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_0_EFR____20220116T095414_20220116T095614_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">
+                      <sentinel-safe:processing name="DataProcessing" start="2022-01-16T11:09:29.455991" stop="2022-01-16T11:09:40.833321">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_OL_0_EFR__G_20220116T095432_20220116T095632_20220116T110824_0120______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_0_EFR____20220116T095614_20220116T095814_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">
+                      <sentinel-safe:processing name="DataProcessing" start="2022-01-16T11:09:53.448802" stop="2022-01-16T11:10:03.662667">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_OL_0_EFR__G_20220116T095632_20220116T095832_20220116T110827_0120______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_0_EFR____20220116T095814_20220116T100014_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">
+                      <sentinel-safe:processing name="DataProcessing" start="2022-01-16T11:09:29.710816" stop="2022-01-16T11:09:40.281046">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_OL_0_EFR__G_20220116T095832_20220116T100032_20220116T110834_0120______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_0_EFR____20220116T100014_20220116T100214_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">
+                      <sentinel-safe:processing name="DataProcessing" start="2022-01-16T11:09:53.216659" stop="2022-01-16T11:10:03.496314">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_OL_0_EFR__G_20220116T100032_20220116T100232_20220116T110835_0120______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_0_EFR____20220116T100214_20220116T100414_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">
+                      <sentinel-safe:processing name="DataProcessing" start="2022-01-16T11:09:53.280570" stop="2022-01-16T11:10:03.652461">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_OL_0_EFR__G_20220116T100232_20220116T100432_20220116T110837_0120______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_0_EFR____20220116T100414_20220116T100614_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">
+                      <sentinel-safe:processing name="DataProcessing" start="2022-01-16T11:09:53.393670" stop="2022-01-16T11:10:04.497980">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_OL_0_EFR__G_20220116T100432_20220116T100632_20220116T110838_0120______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_0_EFR____20220116T100614_20220116T100814_20220116T110932_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">
+                      <sentinel-safe:processing name="DataProcessing" start="2022-01-16T11:09:30.094104" stop="2022-01-16T11:09:42.036280">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_OL_0_EFR__G_20220116T100632_20220116T100832_20220116T110840_0120______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_0_EFR____20220116T100814_20220116T101009_20220116T110954_0115_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">
+                      <sentinel-safe:processing name="DataProcessing" start="2022-01-16T11:09:52.644211" stop="2022-01-16T11:10:03.449458">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_OL_0_EFR__G_20220116T100832_20220116T101027_20220116T110842_0115______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Orbit File" version="1.6">
+                      <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                        <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="ADC" version="2.0"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_OPER_MPL_ORBRES_20220113T000000_20220123T000000_0001.EOF" role="Raw Data" version="0001">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File" version="1.6">
+                      <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                        <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="ADC" version="2.0"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_OPER_MPL_ORBSCT_20160216T192404_99999999T999999_0005.TGZ" role="Raw Data" version="0005">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_OL_1_RAC____20220114T192834_20220114T192920_20220114T201911_0045_081_013______LN1_O_NR_002.SEN3" role="L1 Product;OLCI calibration product containing dark offset and gain coefficients from radiometric calibration">
+                  <sentinel-safe:processing name="DataProcessing" outputLevel="1" start="2022-01-14T20:18:59.828708" stop="2022-01-14T20:19:11.957322">
+                    <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="IPF-OL-1-RAC" version="06.11"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="S3A_TM_0_NAT____20220114T182855_20220114T200911_20220114T201141_6016_081_013______LN1_O_AL_002.SEN3" role="L0 Product">
+                      <sentinel-safe:processing name="DataProcessing" outputLevel="0" start="2022-01-14T20:11:40.404179" stop="2022-01-14T20:11:52.734201">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                          <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                            <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                              <sentinel-safe:hardware name="OPE"/>
+                              <sentinel-safe:software name="ADC" version="2.0"/>
+                            </sentinel-safe:facility>
+                          </sentinel-safe:processing>
+                        </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                          <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                            <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                              <sentinel-safe:hardware name="OPE"/>
+                              <sentinel-safe:software name="ADC" version="2.0"/>
+                            </sentinel-safe:facility>
+                          </sentinel-safe:processing>
+                        </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                          <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                            <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                              <sentinel-safe:hardware name="OPE"/>
+                              <sentinel-safe:software name="ADC" version="2.0"/>
+                            </sentinel-safe:facility>
+                          </sentinel-safe:processing>
+                        </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220114T182913_20220114T200929_20220114T201126_6016______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_TM_0_NAT____20220114T182855_20220114T200916_20220114T201841_6021_081_013______LN1_O_AL_002.SEN3" role="L0 Product">
+                      <sentinel-safe:processing name="DataProcessing" outputLevel="0" start="2022-01-14T20:18:40.573596" stop="2022-01-14T20:18:49.929957">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                          <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                            <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                              <sentinel-safe:hardware name="OPE"/>
+                              <sentinel-safe:software name="ADC" version="2.0"/>
+                            </sentinel-safe:facility>
+                          </sentinel-safe:processing>
+                        </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                          <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                            <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                              <sentinel-safe:hardware name="OPE"/>
+                              <sentinel-safe:software name="ADC" version="2.0"/>
+                            </sentinel-safe:facility>
+                          </sentinel-safe:processing>
+                        </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                          <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                            <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                              <sentinel-safe:hardware name="OPE"/>
+                              <sentinel-safe:software name="ADC" version="2.0"/>
+                            </sentinel-safe:facility>
+                          </sentinel-safe:processing>
+                        </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220114T182913_20220114T200934_20220114T201818_6021______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_0_CR0____20220114T192834_20220114T192920_20220114T201842_0045_081_013______LN1_O_NR_002.SEN3" role="L0 Product">
+                      <sentinel-safe:processing name="DataProcessing" outputLevel="0" start="2022-01-14T20:18:41.133042" stop="2022-01-14T20:18:51.313145">
+                        <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="IPF-0" version="06.13"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                          <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                            <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                              <sentinel-safe:hardware name="OPE"/>
+                              <sentinel-safe:software name="ADC" version="2.0"/>
+                            </sentinel-safe:facility>
+                          </sentinel-safe:processing>
+                        </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                          <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                            <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                              <sentinel-safe:hardware name="OPE"/>
+                              <sentinel-safe:software name="ADC" version="2.0"/>
+                            </sentinel-safe:facility>
+                          </sentinel-safe:processing>
+                        </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_OL_0_CR___G_20220114T184355_20220114T192938_20220114T201820_2742______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220114T182855_20220114T200911_20220114T201141_6016_081_013______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220114T182855_20220114T200911_20220114T201141_6016_081_013______LN1_O_AL_002.SEN3" role="L0 Product">
+                          <sentinel-safe:processing name="DataProcessing" outputLevel="0" start="2022-01-14T20:11:40.404179" stop="2022-01-14T20:11:52.734201">
+                            <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                              <sentinel-safe:hardware name="OPE"/>
+                              <sentinel-safe:software name="IPF-0" version="06.13"/>
+                            </sentinel-safe:facility>
+                            <sentinel-safe:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                             </sentinel-safe:resource>
+                            <sentinel-safe:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                             </sentinel-safe:resource>
+                            <sentinel-safe:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                             </sentinel-safe:resource>
+                            <sentinel-safe:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                             </sentinel-safe:resource>
+                            <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                             </sentinel-safe:resource>
+                            <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220114T182913_20220114T200929_20220114T201126_6016______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                             </sentinel-safe:resource>
+                            <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                             </sentinel-safe:resource>
+                          </sentinel-safe:processing>
+                        </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220114T182855_20220114T200911_20220114T201141_6016_081_013______LN1_O_AL_002.SEN3" role="Orbit File">
+                                       </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3A_TM_0_NAT____20220114T182855_20220114T200911_20220114T201141_6016_081_013______LN1_O_AL_002.SEN3" role="L0 Product">
+                          <sentinel-safe:processing name="DataProcessing" outputLevel="0" start="2022-01-14T20:11:40.404179" stop="2022-01-14T20:11:52.734201">
+                            <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                              <sentinel-safe:hardware name="OPE"/>
+                              <sentinel-safe:software name="IPF-0" version="06.13"/>
+                            </sentinel-safe:facility>
+                            <sentinel-safe:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                             </sentinel-safe:resource>
+                            <sentinel-safe:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                             </sentinel-safe:resource>
+                            <sentinel-safe:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="Time Correlation File">
+                                             </sentinel-safe:resource>
+                            <sentinel-safe:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+                                             </sentinel-safe:resource>
+                            <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                                             </sentinel-safe:resource>
+                            <sentinel-safe:resource name="S3A_TM_0_NAT__G_20220114T182913_20220114T200929_20220114T201126_6016______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">
+                                             </sentinel-safe:resource>
+                            <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                             </sentinel-safe:resource>
+                          </sentinel-safe:processing>
+                        </sentinel-safe:resource>
+                        <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_1_RAC_AX_20160425T103700_20991231T235959_20210309T120000___________________MPC_O_AL_006.SEN3" role="OLCI L1 Processing Control Parameter file in RC mode">
+                      <sentinel-safe:processing name="AdfProcessing">
+                        <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="ADC" version="1.0"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="" role="Auxiliary Data Format Specification" version="2.11">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_1_INS_AX_20201030T120000_20991231T235959_20201030T120000___________________MPC_O_AL_008.SEN3" role="OLCI Characterisation and Models Data file">
+                      <sentinel-safe:processing name="AdfProcessing">
+                        <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="ADC" version="1.0"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="" role="Auxiliary Data Format Specification" version="2.11">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_1_CAL_AX_20211027T000000_20991231T235959_20211029T120000___________________MPC_O_AL_025.SEN3" role="OLCI Calibration Data file">
+                      <sentinel-safe:processing name="AdfProcessing">
+                        <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="ADC" version="1.0"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="" role="Auxiliary Data Format Specification" version="2.12">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_OL_1_PRG_AX_20160425T095210_20991231T235959_20210309T120000___________________MPC_O_AL_004.SEN3" role="OLCI Programmation Data file">
+                      <sentinel-safe:processing name="AdfProcessing">
+                        <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="ADC" version="1.0"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="" role="Auxiliary Data Format Specification" version="2.11">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted);Time Correlation File">
+                      <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                        <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="ADC" version="2.0"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_OPER_MPL_ORBRES_20220111T000000_20220121T000000_0001.EOF" role="Raw Data" version="0001">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                      <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                        <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                          <sentinel-safe:hardware name="OPE"/>
+                          <sentinel-safe:software name="ADC" version="2.0"/>
+                        </sentinel-safe:facility>
+                        <sentinel-safe:resource name="S3A_OPER_MPL_ORBSCT_20160216T192404_99999999T999999_0005.TGZ" role="Raw Data" version="0005">
+                                       </sentinel-safe:resource>
+                      </sentinel-safe:processing>
+                    </sentinel-safe:resource>
+                    <sentinel-safe:resource name="S3IPF PDS 004.1 - i2r4 - Product Data Format Specification - OLCI Level 1" role="Product Data Format Specification - OLCI">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_OL_1_EO__AX_20160425T103700_20991231T235959_20210309T120000___________________MPC_O_AL_010.SEN3" role="OLCI L1 Processing Control Parameter file in EO mode">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="" role="Auxiliary Data Format Specification" version="2.11">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3__AX___MA1_AX_20220116T030000_20220116T150000_20220116T174556___________________ECW_O_SN_001.SEN3" role="ECMWF Meteorological Data (Analysis) AN SFC + PL">
+                  <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                    <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="2.0"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="T1D01160600011606001" role="Raw Data" version="0001">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3__AX___MA1_AX_20220116T090000_20220116T210000_20220116T174555___________________ECW_O_SN_001.SEN3" role="ECMWF Meteorological Data (Analysis) AN SFC + PL">
+                  <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                    <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="2.0"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="T1D01161200011612001" role="Raw Data" version="0001">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3__AX___DEM_AX_20000101T000000_20991231T235959_20151214T120000___________________MPC_O_AL_001.SEN3" role="Digital Elevation Model GETASSE30V2">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="S3IPF.PDS.007 - i1r13 - Auxiliary Data Format Specification" role="Product Data Specification Document - ADFs" version="1.13">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_OL_1_CLUTAX_20160425T095210_20991231T235959_20160525T120000___________________MPC_O_AL_003.SEN3" role="OLCI Classification thresholds LUTs file">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="S3IPF.PDS.007 - i1r13 - Auxiliary Data Format Specification" role="Product Data Specification Document - ADFs" version="1.13">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_OL_1_INS_AX_20201030T120000_20991231T235959_20201030T120000___________________MPC_O_AL_008.SEN3" role="OLCI Characterisation and Models Data file">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="" role="Auxiliary Data Format Specification" version="2.11">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_OL_1_CAL_AX_20211027T000000_20991231T235959_20211029T120000___________________MPC_O_AL_025.SEN3" role="OLCI Calibration Data file">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="" role="Auxiliary Data Format Specification" version="2.12">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_OL_1_PRG_AX_20160425T095210_20991231T235959_20210309T120000___________________MPC_O_AL_004.SEN3" role="OLCI Programmation Data file">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="" role="Auxiliary Data Format Specification" version="2.11">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3__AX___LWM_AX_20000101T000000_20991231T235959_20151214T120000___________________MPC_O_AL_001.SEN3" role="Land/Water Mask file">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="S3IPF.PDS.007 - i1r13 - Auxiliary Data Format Specification" role="Product Data Specification Document - ADFs" version="1.13">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3__AX___OOM_AX_20000101T000000_20991231T235959_20151214T120000___________________MPC_O_AL_001.SEN3" role="Open Ocean Mask file">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="S3IPF.PDS.007 - i1r13 - Auxiliary Data Format Specification" role="Product Data Specification Document - ADFs" version="1.13">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3__AX___CLM_AX_20000101T000000_20991231T235959_20151214T120000___________________MPC_O_AL_001.SEN3" role="Coastline Mask file">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="S3IPF.PDS.007 - i1r13 - Auxiliary Data Format Specification" role="Product Data Specification Document - ADFs" version="1.13">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3__AX___TRM_AX_20000101T000000_20991231T235959_20151214T120000___________________MPC_O_AL_001.SEN3" role="Tidal Regions Mask file">
+                  <sentinel-safe:processing name="AdfProcessing">
+                    <sentinel-safe:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="1.0"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="S3IPF.PDS.007 - i1r13 - Auxiliary Data Format Specification" role="Product Data Specification Document - ADFs" version="1.13">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_AX___FRO_AX_20220114T000000_20220124T000000_20220117T065253___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted);Time Correlation File">
+                  <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                    <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="2.0"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="S3A_OPER_MPL_ORBRES_20220114T000000_20220124T000000_0001.EOF" role="Raw Data" version="0001">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+                  <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                    <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                      <sentinel-safe:hardware name="OPE"/>
+                      <sentinel-safe:software name="ADC" version="2.0"/>
+                    </sentinel-safe:facility>
+                    <sentinel-safe:resource name="S3A_OPER_MPL_ORBSCT_20160216T192404_99999999T999999_0005.TGZ" role="Raw Data" version="0005">
+                                 </sentinel-safe:resource>
+                  </sentinel-safe:processing>
+                </sentinel-safe:resource>
+                <sentinel-safe:resource name="S3IPF PDS 004.1 - i2r4 - Product Data Format Specification - OLCI Level 1" role="Product Data Format Specification - OLCI">
+                           </sentinel-safe:resource>
+              </sentinel-safe:processing>
+            </sentinel-safe:resource>
+          </sentinel-safe:processing>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+    <metadataObject ID="geoCoordinatesAnnotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="geoCoordinatesData"/>
+    </metadataObject>
+    <metadataObject ID="instrumentDataAnnotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="instrumentDataData"/>
+    </metadataObject>
+    <metadataObject ID="qualityFlagsAnnotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="qualityFlagsData"/>
+    </metadataObject>
+    <metadataObject ID="tieGeoCoordinatesAnnotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="tieGeoCoordinatesData"/>
+    </metadataObject>
+    <metadataObject ID="tieGeometriesAnnotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="tieGeometriesData"/>
+    </metadataObject>
+    <metadataObject ID="tieMeteoAnnotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="tieMeteoData"/>
+    </metadataObject>
+    <metadataObject ID="timeCoordinatesAnnotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="timeCoordinatesData"/>
+    </metadataObject>
+  </metadataSection>
+  <dataObjectSection>
+    <dataObject ID="Oa01_radianceData">
+      <byteStream mimeType="application/x-netcdf" size="22441699">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa01" href="./Oa01_radiance.nc"/>
+        <checksum checksumName="MD5">ad0f783b1d922be22bf552b1e8a3bdbf</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="Oa02_radianceData">
+      <byteStream mimeType="application/x-netcdf" size="23105591">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa02" href="./Oa02_radiance.nc"/>
+        <checksum checksumName="MD5">ddb45b45fc1764ba5d5f3839bd1adb10</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="Oa03_radianceData">
+      <byteStream mimeType="application/x-netcdf" size="24112580">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa03" href="./Oa03_radiance.nc"/>
+        <checksum checksumName="MD5">57d859c9c80ca912f4c93296b8ef8452</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="Oa04_radianceData">
+      <byteStream mimeType="application/x-netcdf" size="24809663">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa04" href="./Oa04_radiance.nc"/>
+        <checksum checksumName="MD5">c9beafbb9ace5cf7220b4e82fb37d547</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="Oa05_radianceData">
+      <byteStream mimeType="application/x-netcdf" size="25237080">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa05" href="./Oa05_radiance.nc"/>
+        <checksum checksumName="MD5">e978f20af723b56f4449ea21c3e35283</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="Oa06_radianceData">
+      <byteStream mimeType="application/x-netcdf" size="24606966">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa06" href="./Oa06_radiance.nc"/>
+        <checksum checksumName="MD5">5a95f6188bf3739cb894559e713c61c3</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="Oa07_radianceData">
+      <byteStream mimeType="application/x-netcdf" size="25595902">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa07" href="./Oa07_radiance.nc"/>
+        <checksum checksumName="MD5">fea4d742c83b4a2567694f29291adef2</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="Oa08_radianceData">
+      <byteStream mimeType="application/x-netcdf" size="25765350">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa08" href="./Oa08_radiance.nc"/>
+        <checksum checksumName="MD5">c6b0e5ea22895d9892722b1b074290e2</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="Oa09_radianceData">
+      <byteStream mimeType="application/x-netcdf" size="25524567">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa09" href="./Oa09_radiance.nc"/>
+        <checksum checksumName="MD5">32cb27d5e1f0ea436494f1d5aaa4e5f9</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="Oa10_radianceData">
+      <byteStream mimeType="application/x-netcdf" size="26188121">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa10" href="./Oa10_radiance.nc"/>
+        <checksum checksumName="MD5">16a6d336995d988a5590824cb8619998</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="Oa11_radianceData">
+      <byteStream mimeType="application/x-netcdf" size="26670034">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa11" href="./Oa11_radiance.nc"/>
+        <checksum checksumName="MD5">3eb07a0b80955adad436870639b61a0a</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="Oa12_radianceData">
+      <byteStream mimeType="application/x-netcdf" size="26809329">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa12" href="./Oa12_radiance.nc"/>
+        <checksum checksumName="MD5">14b1de66826e24efc101a080dda15e32</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="Oa13_radianceData">
+      <byteStream mimeType="application/x-netcdf" size="22588446">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa13" href="./Oa13_radiance.nc"/>
+        <checksum checksumName="MD5">995bf6f5926d21ddab4213d55e9ee67a</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="Oa14_radianceData">
+      <byteStream mimeType="application/x-netcdf" size="23860526">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa14" href="./Oa14_radiance.nc"/>
+        <checksum checksumName="MD5">b9c4e190e2bc472e2825de79df9c295f</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="Oa15_radianceData">
+      <byteStream mimeType="application/x-netcdf" size="27440569">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa15" href="./Oa15_radiance.nc"/>
+        <checksum checksumName="MD5">d2472038af16b24797cb74932ffc45a6</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="Oa16_radianceData">
+      <byteStream mimeType="application/x-netcdf" size="27523369">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa16" href="./Oa16_radiance.nc"/>
+        <checksum checksumName="MD5">8ad9221fd776ec8648d1d2a014533b84</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="Oa17_radianceData">
+      <byteStream mimeType="application/x-netcdf" size="27331634">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa17" href="./Oa17_radiance.nc"/>
+        <checksum checksumName="MD5">442da1896d1326a410bf272efcfb7e9d</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="Oa18_radianceData">
+      <byteStream mimeType="application/x-netcdf" size="26939754">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa18" href="./Oa18_radiance.nc"/>
+        <checksum checksumName="MD5">0006c656fe9d6f5d8991cfb6d79f975f</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="Oa19_radianceData">
+      <byteStream mimeType="application/x-netcdf" size="26487333">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa19" href="./Oa19_radiance.nc"/>
+        <checksum checksumName="MD5">265ebde4b4eaaab73ac6e459ab6003da</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="Oa20_radianceData">
+      <byteStream mimeType="application/x-netcdf" size="25698081">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa20" href="./Oa20_radiance.nc"/>
+        <checksum checksumName="MD5">729789a76643cdcb13262caa1aca8457</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="Oa21_radianceData">
+      <byteStream mimeType="application/x-netcdf" size="27957283">
+        <fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa21" href="./Oa21_radiance.nc"/>
+        <checksum checksumName="MD5">d3b243b0a1afd21ff35588ceb78950ba</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="geoCoordinatesData">
+      <byteStream mimeType="application/x-netcdf" size="66538908">
+        <fileLocation locatorType="URL" textInfo="Geo Coordinates Annotations" href="./geo_coordinates.nc"/>
+        <checksum checksumName="MD5">30dc7d7bb191560e80d870f779fee297</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="instrumentDataData">
+      <byteStream mimeType="application/x-netcdf" size="1059141">
+        <fileLocation locatorType="URL" textInfo="Instrument Annotation" href="./instrument_data.nc"/>
+        <checksum checksumName="MD5">c714de9b91e493b063e74b1287b87020</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="qualityFlagsData">
+      <byteStream mimeType="application/x-netcdf" size="2510980">
+        <fileLocation locatorType="URL" textInfo="Quality flags" href="./qualityFlags.nc"/>
+        <checksum checksumName="MD5">f99fe23a15b2adbfddf18aab5b92cfe4</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="removedPixelsData">
+      <byteStream mimeType="application/x-netcdf" size="18164161">
+        <fileLocation locatorType="URL" textInfo="Removed Pixels information used for SYN L1c reconstruction" href="./removed_pixels.nc"/>
+        <checksum checksumName="MD5">5192f6e00f44c80cfdc8ab0441feb342</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="tieGeoCoordinatesData">
+      <byteStream mimeType="application/x-netcdf" size="1232277">
+        <fileLocation locatorType="URL" textInfo="Tie-Point Geo Coordinate Annotations" href="./tie_geo_coordinates.nc"/>
+        <checksum checksumName="MD5">46ffcb74de3486e669d6faec232c64a6</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="tieGeometriesData">
+      <byteStream mimeType="application/x-netcdf" size="2109542">
+        <fileLocation locatorType="URL" textInfo="Tie-Point Geometries Annotations" href="./tie_geometries.nc"/>
+        <checksum checksumName="MD5">fcf06b1ec1816b475ed0679939791c2c</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="tieMeteoData">
+      <byteStream mimeType="application/x-netcdf" size="19707919">
+        <fileLocation locatorType="URL" textInfo="Tie-Point Meteo Annotations" href="./tie_meteo.nc"/>
+        <checksum checksumName="MD5">4fc50c8b7ada65f0826d7a0dc8d78163</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="timeCoordinatesData">
+      <byteStream mimeType="application/x-netcdf" size="15441">
+        <fileLocation locatorType="URL" textInfo="Time Coordinates Annotations" href="./time_coordinates.nc"/>
+        <checksum checksumName="MD5">3a9d9033689363dfd37b255ccdc9cb96</checksum>
+      </byteStream>
+    </dataObject>
+  </dataObjectSection>
+</xfdu:XFDU>

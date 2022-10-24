@@ -219,6 +219,7 @@ def test_binary_ops_scalar_mixin(dask_client_all, a, b, ops_name):
     assert np.array_equal(ops_eo, ops_xr, equal_nan=True)
 
 
+@pytest.mark.unit
 @given(
     a=eovariable_strategie(
         data=xps.arrays(

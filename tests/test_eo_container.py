@@ -715,7 +715,7 @@ def test_determine_pixel_region(testdata_lat, testdata_lon, geo_region, expected
 @pytest.mark.integration
 @pytest.mark.parametrize(
     "input_data, geo_region, expected",
-    [(lazy_fixture("S3_OL_1_EFR_ZARR"), (12.2, 45.25, 0.3, 0.3), (2420, 2314, 110, 128))],
+    [(lazy_fixture("S3_OL_1_ZARR"), (12.2, 45.25, 0.3, 0.3), (2420, 2314, 110, 128))],
 )
 def test_determine_pixel_region_venice(input_data, geo_region, expected):
     input_store = EOZarrStore(input_data)
@@ -739,7 +739,7 @@ def test_determine_pixel_region_venice(input_data, geo_region, expected):
 @pytest.mark.parametrize(
     "input_data, region",
     [
-        (lazy_fixture("S3_OL_1_EFR_ZARR"), (2420, 2314, 110, 128)),
+        (lazy_fixture("S3_OL_1_ZARR"), (2420, 2314, 110, 128)),
     ],
 )
 def test_subset_product(input_data, region):
@@ -755,7 +755,7 @@ def test_subset_product(input_data, region):
 
 @pytest.mark.need_files
 @pytest.mark.integration
-@pytest.mark.parametrize("input_data, geo_region", [(lazy_fixture("S3_OL_1_EFR_ZARR"), (12.2, 45.5, 0.3, 0.3))])
+@pytest.mark.parametrize("input_data, geo_region", [(lazy_fixture("S3_OL_1_ZARR"), (12.2, 45.5, 0.3, 0.3))])
 def test_subset_geo(input_data, geo_region):
     """
     Unit test that calls the subset processor prototype.
@@ -794,7 +794,7 @@ def S3_VARIABLES():
 @pytest.mark.integration
 @pytest.mark.parametrize(
     "input_data, geo_region, variables",
-    [(lazy_fixture("S3_OL_1_EFR_ZARR"), (12.2, 45.25, 0.3, 0.3), lazy_fixture("S3_VARIABLES"))],
+    [(lazy_fixture("S3_OL_1_ZARR"), (12.2, 45.25, 0.3, 0.3), lazy_fixture("S3_VARIABLES"))],
 )
 def test_subset_variables(input_data, geo_region, variables):
     input_store = EOZarrStore(input_data)

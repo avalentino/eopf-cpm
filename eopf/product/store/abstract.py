@@ -36,6 +36,8 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
     """
 
     sep: str = "/"
+    # attrs used for conveting form zarr to safe
+    _reconversion_attrs: Any = None
 
     def __init__(self, url: str) -> None:
         self.url = url

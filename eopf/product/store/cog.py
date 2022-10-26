@@ -554,7 +554,16 @@ class EOCogStoreLOCAL(EOProductStore):
         value.attrs.update(encode_all_attrs(value.attrs, value.dtype))  # break eovariable internals like dims.
         # write the COG file
         # EOVariable
-        value._data.rio.to_raster(abs_cog_path, tiled=True, lock=self._lock, driver="COG", dtype=value._data.dtype, COMPRESS="DEFLATE", NUM_THREADS="ALL_CPUS", PREDICTOR="YES")
+        value._data.rio.to_raster(
+            abs_cog_path,
+            tiled=True,
+            lock=self._lock,
+            driver="COG",
+            dtype=value._data.dtype,
+            COMPRESS="DEFLATE",
+            NUM_THREADS="ALL_CPUS",
+            PREDICTOR="YES",
+        )
 
     def _write_netCDF4(self, value: "EOObject", file_path: pathlib.Path, var_name: str) -> None:
         """

@@ -538,9 +538,6 @@ class EOCogStoreLOCAL(EOProductStore):
         file_path: pathlib.Path
             Path to .cog file
         """
-        # set suffix .cog and transfrom to absolute path
-        cog_path = file_path.with_suffix(".cog")
-        abs_cog_path = cog_path.resolve()
 
         from eopf.product import EOVariable
 
@@ -549,12 +546,27 @@ class EOCogStoreLOCAL(EOProductStore):
 
         # rioxarray know which dimension is x and y
         if len(value.dims) == 2 and (value.dims[0] != "y" or value.dims[1] != "x"):
+            # set suffix .cog and transfrom to absolute path
+            cog_path = file_path.with_suffix(".cog")
+            abs_cog_path = cog_path.resolve()
             value._data.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0], inplace=True)
+            value.attrs.update(encode_all_attrs(value.attrs, value.dtype))  # break eovariable internals like dims.
+            # write the COG file
+            value._data.rio.to_raster(abs_cog_path, tiled=True, lock=self._lock, driver="COG", dtype=value._data.dtype, PREDICTOR="YES", COMPRESS="DEFLATE", NUM_THREADS="ALL_CPUS")
+        if len(value.dims) == 3:
+            for raster_id in range(value.shape[0]):
+                raster = value._data[raster_id]
+                raster.rio.set_spatial_dims(x_dim=value.dims[2], y_dim=value.dims[1], inplace=True)
+                
+                # set the new name
+                new_file_name = file_path.name + "_" + value.dims[0] + "_" + str(raster_id)
+                new_path = file_path.parent.joinpath(new_file_name)
+                cog_path = new_path.with_suffix(".cog")
+                abs_cog_path = cog_path.resolve()
 
-        value.attrs.update(encode_all_attrs(value.attrs, value.dtype))  # break eovariable internals like dims.
-        # write the COG file
-        # EOVariable
-        value._data.rio.to_raster(abs_cog_path, tiled=True, lock=self._lock, driver="COG", dtype=value._data.dtype)
+                #write the COG file
+                raster.rio.to_raster(abs_cog_path, tiled=True, lock=self._lock, driver="COG", dtype=value._data.dtype, PREDICTOR="YES", COMPRESS="DEFLATE", NUM_THREADS="ALL_CPUS")
+                
 
     def _write_netCDF4(self, value: "EOObject", file_path: pathlib.Path, var_name: str) -> None:
         """
@@ -590,11 +602,15 @@ class EOCogStoreLOCAL(EOProductStore):
         """
 
         is_raster: bool = False
-        if len(value.dims) == 2 or (len(value.dims) == 3 and value.dims[0] == "band"):
+        if len(value.dims) == 2 or (len(value.dims) == 3):
             is_raster = True
             # due to https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/117
             # related to issue https://github.com/corteva/rioxarray/issues/402
-            for shp in value.shape:
+            start = 0
+            if len(value.dims) == 3:
+                # dimension 0 not used to write cog
+                start = 1
+            for shp in value.shape[start:]:
                 if shp < 8:
                     is_raster = False
                     break

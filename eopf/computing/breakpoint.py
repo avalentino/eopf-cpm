@@ -33,7 +33,8 @@ def _retrieve_product(storage: str, **store_params: Any) -> Optional[EOProduct]:
     storage: str
         uri to the zarr product
     store_params: Any
-        parameters to access to the product , if breakpoints are stored in a s3 cloud don't forget to provide storage_options within store_params
+        parameters to access to the product , if breakpoints are stored in a s3 cloud
+        don't forget to provide storage_options within store_params
 
     Returns
     -------

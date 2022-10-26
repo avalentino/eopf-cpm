@@ -25,7 +25,7 @@ then
 fi
 mkdir "test_out"
 
-S1_Tests="S1_L0 S1_L1 S1_IW_OCN S1_SM_OCN S1_WV_OCN"
+S1_Tests="S1_L0 S1_L1 S1_IW_OCN S1_SM_OCN"
 S2_Tests="S2_L0 S2_MSIL1C S2_MSIL2A"
 S3_Tests="S3_L0 S3_OL_1 S3_OL_2 S3_SL_1 S3_SL_2 S3_SY_2 S3_SR_1 S3_SR_2"
 All_Tests="$S1_Tests $S2_Tests $S3_Tests"

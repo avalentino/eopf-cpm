@@ -182,7 +182,7 @@ build-doc:
         sphinx-build docs/source ../docs/build/html
         mv docs/source/_redirects ../docs/build/html
       else
-        sphinx-multiversion docs/source ../docs/build/html
+        sphinx-build docs/source ../docs/build/html
         mv docs/source/_redirects ../docs/build/html
       fi
   artifacts:

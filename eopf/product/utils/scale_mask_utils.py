@@ -344,12 +344,12 @@ class EOVarScaleMaskConfig:
 
     @staticmethod
     def _to_number(string: Union[int, float, str, None]) -> Union[int, float, None]:
-        if string is None:
+        if string in [None, "-", "", " "]:
             return None
         try:
-            return int(string)
+            return int(string)  # type: ignore
         except ValueError:
-            return float(string)
+            return float(string)  # type: ignore
 
     def _scale_attr(self, val: Union[int, float, None]) -> Union[int, float, None]:
         """If we need to work on already scaled variables, we need to scale the valiid_min/max."""

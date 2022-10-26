@@ -31,6 +31,8 @@ from eopf.formatting.formatters import (
     Text,
     ToImageSize,
     ToProcessingHistory,
+    ToSlicedBbox,
+    ToSlicedGeoJson,
 )
 from eopf.product.core.eo_variable import EOVariable
 from eopf.product.store import EONetCDFStore, EOProductStore, StorageStatus
@@ -48,7 +50,6 @@ class XMLAnglesAccessor(EOProductStore):
     def open(self, mode: str = "r", **kwargs: Any) -> None:
         if mode != "r":
             raise NotImplementedError()
-
         super().open()
 
         # Recover configuration
@@ -203,14 +204,18 @@ class XMLTPAccessor(EOProductStore):
     def open(self, mode: str = "r", **kwargs: Any) -> None:
         # Assure that given url is path to legacy product or path to MTD_TL.xml file
 
-        try:
-            self._xmltp_step: Any = kwargs["step_path"]  # replace Any with actual type (typing issue)
-            self._xmltp_value: Any = kwargs["values_path"]
-            self._namespaces: Any = kwargs["namespace"]
-        except KeyError as e:
-            raise TypeError(f"Missing configuration parameter: {e}")
-        self._root = lxml.etree.parse(self.url)
-        super().open()
+        if mode == "r":
+            try:
+                self._xmltp_step: Any = kwargs["step_path"]  # replace Any with actual type (typing issue)
+                self._xmltp_value: Any = kwargs["values_path"]
+                self._namespaces: Any = kwargs["namespace"]
+            except KeyError as e:
+                raise TypeError(f"Missing configuration parameter: {e}")
+            self._root = lxml.etree.parse(self.url)
+            super().open()
+        if mode == "w":
+            # do nothing
+            pass
 
     def get_shape(self, xpath: str) -> list[int]:
         """
@@ -280,7 +285,8 @@ class XMLTPAccessor(EOProductStore):
 
     def __setitem__(self, key: str, value: Any) -> None:
         """Has no functionality within this store"""
-        raise NotImplementedError()
+        # do nothing
+        pass
 
     def is_group(self, path: str) -> bool:
         if self.status != StorageStatus.OPEN:
@@ -350,7 +356,8 @@ class XMLManifestAccessor(EOProductStore):
         super().close()
         self._xml_fobj = None
         if self._pattern_writer:
-            self._pattern_writer.close()
+            # self._pattern_writer.close()
+            pass
         self._pattern_writer = None
 
     def __getitem__(self, key: str) -> "EOObject":
@@ -569,15 +576,17 @@ class XMLManifestAccessor(EOProductStore):
         text_formatter_name = Text.name
         optional_formatter_name = IsOptional.name
         procesing_history_name = ToProcessingHistory.name
+        sliced_geojson = ToSlicedGeoJson.name
+        sliced_bbox = ToSlicedBbox.name
         # parse the path
         formatter_name, formatter, xpath = EOFormatterFactory().get_formatter(path)
 
         if formatter_name is not None and formatter is not None:
             # Handle special formatters parameters (text, netcdf)
             # Use match from 3.10
-            if formatter_name == procesing_history_name:
+            if formatter_name in [procesing_history_name, sliced_geojson, sliced_bbox]:
                 return formatter.format(
-                    (self._get_xml_raw_data(xpath), self._namespaces, self._product_name, self._safe_ns),
+                    (self._get_xml_raw_data(xpath), self._namespaces, self._product_name, self._safe_ns, self.url),
                 )
             if formatter_name == text_formatter_name:
                 return formatter.format(xpath)

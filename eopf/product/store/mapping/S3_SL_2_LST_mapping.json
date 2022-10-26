@@ -4,6 +4,10 @@
     "product_type": "S3_SL_2_LST",
     "version": "004"
   },
+  "chunk_sizes" : {
+    "rows_in": 601,
+    "columns_in": 750
+  },
   "data_mapping": [
     {
       "short_name": "x_in",
@@ -2081,7 +2085,7 @@
     {
       "short_name": "conditions_metadata",
       "target_path": "conditions",
-      "source_path": "xfdumanifest.xml",
+      "source_path": "xfdumanifest.xml:conditions",
       "item_format": "xmlmetadata",
       "accessor_config": {
         "mapping": "conditions_metadata",
@@ -2092,7 +2096,7 @@
     {
       "short_name": "processing_history",
       "target_path": "conditions",
-      "source_path": "xfdumanifest.xml",
+      "source_path": "xfdumanifest.xml:conditions",
       "item_format": "xmlmetadata",
       "accessor_config": {
         "mapping": "processing_history",

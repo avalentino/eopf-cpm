@@ -4,6 +4,10 @@
     "product_type": "S3_SY_2_SYN",
     "version": "TODO"
   },
+  "chunk_sizes" : {
+    "rows": 1024,
+    "columns": 1024
+  },
   "data_mapping": [
     {
       "short_name": "lat",
@@ -2344,7 +2348,7 @@
     },
     {
       "short_name": "conditions_metadata",
-      "source_path": "xfdumanifest.xml",
+      "source_path": "xfdumanifest.xml:conditions",
       "target_path": "conditions",
       "item_format": "xmlmetadata",
       "accessor_config": {
@@ -2356,7 +2360,7 @@
     {
       "short_name": "processing_history",
       "target_path": "conditions",
-      "source_path": "xfdumanifest.xml",
+      "source_path": "xfdumanifest.xml:conditions",
       "item_format": "xmlmetadata",
       "accessor_config": {
         "mapping": "processing_history",

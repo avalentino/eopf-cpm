@@ -89,6 +89,7 @@ class EOZarrStore(EOProductStore):
         self._delayed_list: list[Delayed] = []
         self._zarr_kwargs: dict[str, Any] = dict()
         self._dask_kwargs: dict[str, Any] = dict()
+        self._waiting_attrs: dict[str, Any] = dict()
         self._scale_and_mask = True
         # docstr-coverage: inherited
 
@@ -155,16 +156,17 @@ class EOZarrStore(EOProductStore):
     def _compute(self) -> None:
         if len(self._delayed_list) > 0:
             dask.compute(self._delayed_list)
+        for group_path, attrs in self._waiting_attrs.items():
+            self._root[group_path].attrs.update(conv(attrs))  # type: ignore[index]
         self._delayed_list = []
+        self._waiting_attrs = {}
 
     # docstr-coverage: inherited
     def close(self) -> None:
-        super().close()
-
         if not isinstance(self._root, Group):
             raise StoreNotOpenError("Store must be open before close it")
-
         self._compute()
+        super().close()
 
         # only if we write
         if any(self._mode.startswith(mode) for mode in ("w", "a")) or "+" in self._mode:
@@ -189,7 +191,7 @@ class EOZarrStore(EOProductStore):
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
         if self._root is None:
             raise StoreNotOpenError("Store must be open before access to it")
-        self._root[group_path].attrs.update(conv(attrs))
+        self._waiting_attrs[group_path] = attrs
 
     # docstr-coverage: inherited
     def iter(self, path: str) -> Iterator[str]:
@@ -213,9 +215,6 @@ class EOZarrStore(EOProductStore):
         raw_variable = EOVariable(data=var_data, attrs=obj.attrs)
         return apply_mask_and_scale(raw_variable, scale_and_mask=self._scale_and_mask)
 
-    def _delayed_write_attrs(self, key: str, attrs: MutableMapping[str, Any] = {}) -> Delayed:
-        return dask.delayed(self.write_attrs)(key, attrs)
-
     def __setitem__(self, key: str, value: "EOObject") -> None:
         from eopf.product.core import EOGroup, EOVariable
 
@@ -233,12 +232,11 @@ class EOZarrStore(EOProductStore):
             if dask_array.size > 0:
                 # We must use to_zarr for writing on a distributed cluster,
                 # but to_zarr fail to write array with a 0 dim (divide by zero Exception)
+                self.write_attrs(key, value.attrs)
                 delayed_val = dask_array.to_zarr(self.url, component=key, **self._dask_kwargs)
-                delayed_attrs = self._delayed_write_attrs(key, value.attrs)
 
                 if delayed_val is not None:
                     self._delayed_list.append(delayed_val)
-                    self._delayed_list.append(delayed_attrs)
             else:
                 self._root.create(key, shape=dask_array.shape)
                 self.write_attrs(key, value.attrs)

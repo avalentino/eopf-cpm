@@ -3,17 +3,19 @@ import os
 import pathlib
 import re
 import tempfile
-import warnings
 from functools import reduce
 from typing import (
     TYPE_CHECKING,
     Any,
     Callable,
+    Hashable,
     Iterator,
+    Literal,
     MutableMapping,
     Optional,
     Sequence,
     Tuple,
+    Union,
 )
 
 import fsspec
@@ -37,6 +39,7 @@ from .mapping_factory import EOMappingFactory
 from .store_factory import EOStoreFactory
 
 if TYPE_CHECKING:  # pragma: no cover
+    from eopf.product.core import EOVariable
     from eopf.product.core.eo_object import EOObject
 
 
@@ -200,8 +203,9 @@ class EOSafeStore(EOProductStore):
             self._parameters_transformations = parameters_transformations
         # FIXME Need to think of a way to manage urlak ospath on windows. Especially with the path in the json.
         super().__init__(url)
-        self._accessor_manager = SafeMappingManager(url, store_factory, mapping_factory)
+        self._accessor_manager = SafeMappingManager(url, store_factory, mapping_factory, self._reconversion_attrs)
         self._fs_map_access: Optional[fsspec.FSMap] = None
+        self._custom_chunk_size: Optional[dict[str, int]] = None
         self._scale_and_mask = True
 
     def __delitem__(self, key: str) -> None:
@@ -248,6 +252,7 @@ class EOSafeStore(EOProductStore):
             eo_obj = self._eo_object_merge(*eo_obj_list)
             if isinstance(eo_obj, EOVariable):
                 eo_obj = mask_scaled(eo_obj, scale_and_mask=self._scale_and_mask)
+                eo_obj = self._accessor_manager.rechunk(eo_obj, self._custom_chunk_size)
             return eo_obj
         except NotImplementedError as e:
             raise NotImplementedError("failed accessing key " + key + ": " + str(e)) from e
@@ -269,6 +274,8 @@ class EOSafeStore(EOProductStore):
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
                 # We should catch Key Error, and throw if the object isn't set in any of the accessors
+                if (accessor._reconversion_attrs is None) and (self._reconversion_attrs is not None):
+                    accessor._reconversion_attrs = self._reconversion_attrs
                 accessor[config_accessor_path] = value  # I hope we don't need to reverse apply_properties.
 
     # docstr-coverage: inherited
@@ -323,14 +330,23 @@ class EOSafeStore(EOProductStore):
         return self._accessor_manager.product_type
 
     # docstr-coverage: inherited
-    def open(self, mode: str = "r", storage_options: dict[str, Any] = {}, **kwargs: Any) -> None:
+    def open(
+        self,
+        mode: str = "r",
+        storage_options: dict[str, Any] = {},
+        chunk_sizes: Optional[dict[str, int]] = None,
+        **kwargs: Any,
+    ) -> None:
         # Must not read the product mapping between  super.open and accessor.open
         # Otherwise Hierachy accessor are opened twice.
         super().open()
         self._accessor_manager.open_all(mode, fsspec_kwargs=storage_options, **kwargs)
         self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
+        self._custom_chunk_size = chunk_sizes
         self._open_kwargs = kwargs
+        self.mode = mode
         self._scale_and_mask = kwargs.get("mask_and_scale", True)
+        self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
         if mode == "w":
             if fsspec.utils.infer_compression(self.url):
                 raise NotImplementedError()
@@ -430,17 +446,21 @@ class SafeMappingManager:
     CONFIG_TARGET = "target_path"
     SAFE_HIERARCHY_FORMAT = "SafeHierarchy"
     REGEX_PATTERN = re.compile(r"\[.*?[^\\]\]")
+    CHUNKING_PART = "chunk_sizes"
 
     def __init__(
         self,
         url: str,
         store_factory: EOStoreFactory,
         mapping_factory: EOMappingFactory,
+        reconversion_attrs: Any = None,
     ) -> None:
         # FIXME Need to think of a way to manage urlak ospath on windows. Especially with the path in the json.
         self._url = url
         self._store_factory = store_factory
         self._mapping_factory = mapping_factory
+        # attrs used for converting zarr back to safe
+        self._reconversion_attrs = reconversion_attrs
         # _accesor_map map the open accessor by file and accessor type and by config id
         # to avoid reopening them in case of reuse.
         # The value is the product store and it's config (to allow reopening)
@@ -457,6 +477,7 @@ class SafeMappingManager:
         self._top_level: Optional[str] = None
         self._fs_map_access: Optional[fsspec.FSMap] = None
         self._product_type = ""
+        self._chunk_sizes: Optional[dict[Hashable, int]] = None
 
     def __iter__(self) -> Iterator[tuple[EOProductStore, dict[str, Any]]]:
         for accessor_map_2 in self._accessor_map.values():
@@ -544,6 +565,25 @@ class SafeMappingManager:
     def product_type(self) -> str:
         return self._product_type
 
+    def rechunk(
+        self,
+        var: "EOVariable",
+        chunk_sizes: Union[None, dict[str, int], Literal["auto"]] = None,
+    ) -> "EOVariable":
+        if not self._chunk_sizes:
+            return var
+        if chunk_sizes is None:
+            chunk_sizes = dict()
+        if not isinstance(chunk_sizes, dict):
+            return var.chunk(chunk_sizes)
+        chunk_size_by_dim: dict[Hashable, int] = dict()
+        for dim, size in var.sizes.items():
+            if dim in chunk_sizes:
+                chunk_size_by_dim[dim] = chunk_sizes[str(dim)]
+            else:
+                chunk_size_by_dim[dim] = self._chunk_sizes.get(dim, size)
+        return var.chunk(chunk_size_by_dim)
+
     def split_target_path(self, target_path: str) -> Sequence[tuple[str, Optional[str]]]:
         """Split target_path between a path where a mapping is registered, and a local path."""
         if target_path and target_path[0] == "/":
@@ -565,6 +605,64 @@ class SafeMappingManager:
                 raise KeyError("Path not found in the configuration")
             local_path.insert(0, name)
 
+    def _manage_regex_path(self, file_path: str) -> str:
+        """Replaces regex pattern in file paths with product specific information"""
+
+        # replace regex symbols with patterns to avoid breaking paths when passed if none
+        # of the below specific replacement are matched
+        file_path = self.REGEX_PATTERN.sub("PATTERN", file_path)
+        file_path = file_path.replace(".*", "FILL")
+        file_path = file_path.replace("*", "STAR")
+
+        if (self._fs_map_access is not None) and hasattr(self._fs_map_access, "root"):
+            match = re.search(
+                r"S2[A-D]_MSI(L1C|L2A)_(\d{8}T\d{6})_.*_(T\d{2}[A-Z]{3})_.*",
+                self._fs_map_access.root,
+            )
+            if match:
+                # get the absolute orbit from the reconversion_attrs
+                if self._reconversion_attrs and isinstance(self._reconversion_attrs, dict):
+                    abs_orbit_number = "A" + self._reconversion_attrs["absolute_orbit_number"]
+                else:
+                    abs_orbit_number = "UNKNOWN"
+                # compute tile name
+                tile_name = match[1] + "_" + match[3] + "_" + abs_orbit_number + "_" + match[2]
+                file_path = file_path.replace("PATTERNSTAR", tile_name)
+                # compute tile date
+                tile_date = match[3] + "_" + match[2] + "_"
+                file_path = file_path.replace("FILL", tile_date)
+
+            # S1 L2
+            match = re.search(
+                r"(S1[A-D])_(IW|WV|S.)_OCN_.*(\d{8}T\d{6})_(\d{8}T\d{6})_(\d{6})_([\dA-F]{6}).*\.SAFE",
+                self._fs_map_access.root,
+            )
+            if match:
+                polarisation = "TBD"
+                # apply lower() to each matched item
+                match = list(map(str.lower, list(match.groups())))  # type: ignore
+                image_number = "001" if match[1] in ["iw", "ew", "sm"] else "TBD"
+                file_name = (
+                    match[0]
+                    + "-"
+                    + match[1]
+                    + "-ocn-"
+                    + polarisation
+                    + "-"
+                    + match[2]
+                    + "-"
+                    + match[3]
+                    + "-"
+                    + match[4]
+                    + "-"
+                    + match[5]
+                    + "-"
+                    + image_number
+                    + "."
+                )
+                file_path = file_path.replace("FILL", file_name)
+        return file_path
+
     def _add_accessor(
         self,
         file_path: str,
@@ -583,7 +681,6 @@ class SafeMappingManager:
         accessor_id = f"{item_format}:{file_path}"
         if accessor_id not in self._accessor_map:
             self._accessor_map[accessor_id] = dict()
-
         try:
             if item_format == "SafeHierarchy":
                 mapped_store = SafeHierarchy()
@@ -591,10 +688,8 @@ class SafeMappingManager:
                 if self._is_compressed:
                     accessor_file = self._uncompress_file(file_path)
                 else:
-                    if self._mode[0] in ["w", "W"]:
-                        file_path = self.REGEX_PATTERN.sub("PATTERN", file_path)
-                        file_path = file_path.replace(".*", "FILL")
-                        file_path = file_path.replace("*", "STAR")
+                    if self._mode[0] in ["w", "W", "a", "A"]:
+                        file_path = self._manage_regex_path(file_path)
                     accessor_file = self._fs_map_access.fs.sep.join([self._fs_map_access.root, file_path])
                 if self._mode[0] not in ["r", "R", "c", "C"]:
                     # We are writing
@@ -609,7 +704,6 @@ class SafeMappingManager:
             mapped_store.open(mode=self._mode, **accessor_config, **self._open_kwargs)
         except NotImplementedError:
             mapped_store = None
-            warnings.warn("Unimplemented store mode")
         except FileNotFoundError as fnf_error:
             mapped_store = None
             if not accessor_optional:
@@ -735,6 +829,7 @@ class SafeMappingManager:
             if config[self.CONFIG_FORMAT] != "misc":
                 self._add_data_mapping(config[self.CONFIG_TARGET], config, json_data)
         self._product_type = json_data[self._mapping_factory.RECO][self._mapping_factory.TYPE_RECO]
+        self._chunk_sizes = json_data.get(self.CHUNKING_PART, None)
 
     def _uncompress_file(self, file_path: str) -> str:
         """Uncompress a file form a zip safe into a temporary folder, and return the uncompressed local path.

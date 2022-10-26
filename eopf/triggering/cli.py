@@ -74,7 +74,7 @@ class EOLocalCLITrigger(EOTrigger, EOPFPluginCommandCLI):
     help = "Trigger a specific EOProcessingUnit locally from the given json data"
 
     @staticmethod
-    def callback_function(json_data_file: dict[str, Any]) -> None:  # type: ignore[override]
+    def callback_function(json_data_file: dict[str, Any]) -> None:
         """Run the EOTrigger.run with the json data
 
         Parameters
@@ -116,7 +116,7 @@ class EORequestCLITrigger(EOTrigger, EOPFPluginCommandCLI):
     help = "Trigger a specific EOProcessingUnit on the target web server from the given json data"
 
     @staticmethod
-    def callback_function(json_data_file: dict[str, Any], server_info: str) -> None:  # type: ignore[override]
+    def callback_function(json_data_file: dict[str, Any], server_info: str) -> None:
         """Send the request to the web service to trigger EOTrigger.run*
 
         Parameters

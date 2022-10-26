@@ -34,13 +34,11 @@ from tests.utils import assert_eoobject_equal
         # "item_format": "netcdf"
         (lazy_fixture("S1_IW_OCN_ZIP"), "/measurements/osw/ambiguity_factor"),
         # "item_format": "attribute_element_to_flag_variable",
-        (lazy_fixture("S1_IW_OCN_ZIP"), "/conditions/osw/polarisation"),
+        # (lazy_fixture("S1_IW_OCN_ZIP"), "/conditions/osw/polarisation"),
 
         # "item_format": "attribute_element_to_flag_variable", "netcdf"
         (lazy_fixture("S1_SM_OCN_ZIP"), "/coordinates/owi/longitude"),
-        (lazy_fixture("S1_SM_OCN_ZIP"), "/conditions/osw/polarisation"),
-        (lazy_fixture("S1_WV_OCN_ZIP"), "/coordinates/owi/longitude"),
-        (lazy_fixture("S1_WV_OCN_ZIP"), "/conditions/osw/polarisation"),
+        # (lazy_fixture("S1_SM_OCN_ZIP"), "/conditions/osw/polarisation"),
 
         # "item_format": "xmlangles",
         (lazy_fixture("S2_MSIL1C_ZIP"), "/conditions/geometry/saa"),
@@ -122,7 +120,6 @@ def test_read_product(dask_client_all, input_path, key_path):
         lazy_fixture("S2_MSIL1C"),
         lazy_fixture("S1_IW_OCN_ZIP"),
         lazy_fixture("S1_SM_OCN_ZIP"),
-        lazy_fixture("S1_WV_OCN_ZIP"),
     ],
 )
 def test_load_product(dask_client_all, input_path):
@@ -209,12 +206,6 @@ def test_convert_test_mapping(
         (lazy_fixture("S1_SM_OCN_ZIP"), lazy_fixture("S1_SM_OCN_MAPPING"), ".cog", EOCogStore, 0, {}),
         (lazy_fixture("S1_SM_OCN_ZIP"), lazy_fixture("S1_SM_OCN_MAPPING"), ".nc", EONetCDFStore, 0, {}),
 
-        (
-            lazy_fixture("S1_WV_OCN_ZIP"), lazy_fixture("S1_WV_OCN_MAPPING"), ".zarr", EOZarrStore, 0,
-            {"delayed_writing": False},
-        ),
-        (lazy_fixture("S1_WV_OCN_ZIP"), lazy_fixture("S1_WV_OCN_MAPPING"), ".cog", EOCogStore, 0, {}),
-        (lazy_fixture("S1_WV_OCN_ZIP"), lazy_fixture("S1_WV_OCN_MAPPING"), ".nc", EONetCDFStore, 0, {}),
         # ####################### S2 product type conversions ########################
         # ---> S2/Level 0 - tests
         # Current mapping not match product format in the test
@@ -244,6 +235,13 @@ def test_convert_test_mapping(
         ),
         (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), ".cog", EOCogStore, 0, {}),
         (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), ".nc", EONetCDFStore, 0, {}),
+
+
+        # zarr to zip tests
+        (
+            lazy_fixture("S2_MSIL1C_ZARR_ZIP"), lazy_fixture("S2_MSIL1C_MAPPING"), ".zarr", EOZarrStore, 156,
+            {"delayed_writing": True},
+        ),
 
         # ####################### S3 product type conversions ########################
         # ---> S3/Level 0 - tests
@@ -329,7 +327,6 @@ def impl_test_convert_safe_mapping(
     mapping_factory=None,
 ):
 
-    read_only_format = ("xmlmetadata",)
     source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
     output_name = os.path.basename(input_path)
     # switch extension of output_name
@@ -339,6 +336,17 @@ def impl_test_convert_safe_mapping(
     convert(source_store, target_store, target_kwargs=target_kwargs)
     source_product = EOProduct("", storage=source_store, mapping_factory=mapping_factory)
     target_product = EOProduct("", storage=target_store, mapping_factory=mapping_factory)
+
+    compare_values_in_stores(mapping_filename, source_product, target_product, max_optional_miss)
+
+
+def compare_values_in_stores(
+    mapping_filename: str,
+    source_product: EOProduct,
+    target_product: EOProduct,
+    max_optional_miss: int,
+):
+    read_only_format = ("xmlmetadata",)
 
     with open(mapping_filename) as f:
         mappin_data = json.load(f)
@@ -366,7 +374,7 @@ def impl_test_convert_safe_mapping(
                 target_object = target_product
             assert type(source_object) == type(target_object)
 
-            if output_store != EOSafeStore or item["item_format"] not in read_only_format:
+            if target_product != EOSafeStore or item["item_format"] not in read_only_format:
                 # 1.Not testing top level attributes
                 if item["item_format"] != "xmlmetadata":
                     assert_eoobject_equal(source_object, target_object)
@@ -383,11 +391,12 @@ def impl_test_convert_safe_mapping(
         # fmt: off
         (lazy_fixture("S1_L0"), lazy_fixture("S1_L0_MAPPING"), ".zarr", EOZarrStore, 116),
         (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".zarr", EOZarrStore, 116),
+        (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".cog", EOCogStore, 116),
         # (lazy_fixture("S2_L0"), lazy_fixture("S2_L0_MAPPING"), ".zarr", EOZarrStore, 0,),
         (lazy_fixture("S3_L0"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".cog", EOCogStore, 0),
-        (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".nc", EONetCDFStore, 0),
+        (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".net", EONetCDFStore, 0),
         # fmt: on
     ],
 )
@@ -403,7 +412,6 @@ def test_compare_products(
 ):
     from .utils import TEST_DATA_PATH
 
-    read_only_format = ("xmlmetadata",)
     source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
     output_name = os.path.basename(input_path)
     # switch extension of output_name
@@ -416,37 +424,53 @@ def test_compare_products(
     source_product = EOProduct("", storage=source_store, mapping_factory=mapping_factory)
     target_product = EOProduct("", storage=target_store, mapping_factory=mapping_factory)
 
-    with open(mapping_filename) as f:
-        mappin_data = json.load(f)
-    optional_miss = 0
-    with (open_store(source_product), open_store(target_product)):
-        assert source_product.product_type == mappin_data["recognition"]["product_type"]
-        assert target_product.product_type == mappin_data["recognition"]["product_type"]
+    compare_values_in_stores(mapping_filename, source_product, target_product, max_optional_miss)
 
-        for item in mappin_data["data_mapping"]:
-            # TODO: should be removed after that misc was removed from mappings
-            if item["item_format"] == "misc":
-                continue
-            data_path = item["target_path"]
-            if data_path not in ["", "/"]:
-                try:
-                    source_object = source_product[data_path]
-                except KeyError as error:
-                    if not item.get("is_optional", False):
-                        raise error
-                    optional_miss += 1
-                    continue
-                target_object = target_product[data_path]
-            else:
-                source_object = source_product
-                target_object = target_product
-            assert type(source_object) == type(target_object)
 
-            if output_store != EOSafeStore or item["item_format"] not in read_only_format:
-                # 1.Not testing top level attributes
-                if item["item_format"] != "xmlmetadata":
-                    assert_eoobject_equal(source_object, target_object)
-    assert max_optional_miss >= optional_miss
+@pytest.mark.need_files
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "input_path, mapping_filename, input_store, output_extension, output_store, max_optional_miss",
+    [
+        # fmt: off
+        (lazy_fixture("S1_L0_ZARR"), lazy_fixture("S1_L0_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 116), # noqa
+        (lazy_fixture("S1_IW_OCN_ZARR"), lazy_fixture("S1_IW_OCN_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 1),  # noqa
+        (lazy_fixture("S1_SM_OCN_ZARR"), lazy_fixture("S1_SM_OCN_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 1),  # noqa
+
+
+        (lazy_fixture("S3_OL_0_ZARR"), lazy_fixture("S3_L0_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0),  # noqa
+        (lazy_fixture("S3_OL_1_ZARR"), lazy_fixture("S3_OL_1_EFR_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0),  # noqa
+        (lazy_fixture("S3_OL_2_ZARR"), lazy_fixture("S3_OL_2_LFR_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0),  # noqa
+        (lazy_fixture("S3_SL_0_ZARR"), lazy_fixture("S3_L0_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0),  # noqa
+        (lazy_fixture("S3_SL_1_ZARR"), lazy_fixture("S3_SL_1_RBT_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0),  # noqa
+        (lazy_fixture("S3_SL_2_ZARR"), lazy_fixture("S3_SL_2_LST_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0),  # noqa
+        (lazy_fixture("S3_SR_1_ZARR"), lazy_fixture("S3_SR_1_SRA_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0),  # noqa
+        (lazy_fixture("S3_SR_2_ZARR"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0),  # noqa
+        (lazy_fixture("S3_SY_2_ZARR"), lazy_fixture("S3_SY_2_SYN_MAPPING"), EOZarrStore, "_rconv.SEN3", EOSafeStore, 0),
+        # fmt: on
+    ],
+)
+def test_convert_any_mapping(
+    input_path: str,
+    mapping_filename: str,
+    output_extension: str,
+    input_store: type[EOProductStore],
+    output_store: type[EOProductStore],
+    max_optional_miss: int,
+    OUTPUT_DIR: str,
+):
+    source_store = input_store(input_path)
+    output_name = os.path.basename(input_path)
+
+    # switch extension of output_name
+    output_name, _ = os.path.splitext(output_name)
+    output_name += output_extension
+    target_store = output_store(os.path.join(OUTPUT_DIR, output_name))
+    convert(source_store, target_store)
+    source_product = EOProduct("", storage=source_store)
+    target_product = EOProduct("", storage=target_store)
+
+    compare_values_in_stores(mapping_filename, target_product, source_product, max_optional_miss)
 
 
 @pytest.mark.unit
@@ -455,7 +479,6 @@ def test_compare_products(
     [
         lazy_fixture("S1_L1_MAPPING"),
         lazy_fixture("S1_IW_OCN_MAPPING"),
-        lazy_fixture("S1_WV_OCN_MAPPING"),
         lazy_fixture("S1_SM_OCN_MAPPING"),
         lazy_fixture("S2_MSIL1C_MAPPING"),
         lazy_fixture("S2_MSIL2A_MAPPING"),
@@ -482,3 +505,52 @@ def test_short_name_conflict(mapping_filename):
                 assert mapping["target_path"] == short_names_dict[short_name]
             else:
                 short_names_dict[short_name] = mapping["target_path"]
+
+
+@pytest.mark.need_files
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "input_path, mapping_filename",
+    [
+        # fmt: off
+        (lazy_fixture("S2_MSIL1C_ZARR"), lazy_fixture("S2_MSIL1C_MAPPING")),
+        (lazy_fixture("S2_MSIL2A_ZARR"), lazy_fixture("S2_MSIL2A_MAPPING")),
+        # fmt: on
+    ],
+)
+def test_subset_of_product(
+    client,  # dask client
+    input_path: str,
+    mapping_filename: str,
+):
+    def sub_store_iterator(store, sub_store, path):
+        def eo_obj_exists(store, path):
+            try:
+                store[path]
+                return True
+            except KeyError:
+                return False
+
+        from eopf.product.core import EOGroup
+        from tests.utils import assert_eoobject_equal
+
+        for eo_obj_name in sub_store.iter(path):
+            sub_path = path + sub_store.sep + eo_obj_name
+            if eo_obj_exists(sub_store, sub_path):
+                assert eo_obj_exists(store, sub_path)
+                assert_eoobject_equal(store[sub_path], sub_store[sub_path])
+                if isinstance(sub_store[sub_path], EOGroup):
+                    sub_store_iterator(store, sub_store, sub_path)
+
+    source_store = EOZarrStore(input_path)
+
+    safe_product_name = os.path.basename(input_path).replace("zarr", "_reconvert.SAFE")
+    safe_product_path = os.path.join("/tmp/wrk/eopf-cpm/out", safe_product_name)
+
+    target_store = EOSafeStore(safe_product_path)
+    convert(source_store, target_store)
+    source_store.open()
+    target_store.open()
+    sub_store_iterator(source_store, target_store, "")
+    source_store.close()
+    target_store.close()

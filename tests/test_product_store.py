@@ -215,7 +215,7 @@ def test_load_product_from_zarr(dask_client_all, zarr_file: str):
     [
         (EOZarrStore(zarr.MemoryStore()), True, True, True, True),
         (EONetCDFStore(_FILES["netcdf"]), True, True, True, True),
-        (EORasterIOAccessor("a.jp2"), True, False, True, False),
+        (EORasterIOAccessor("a.jp2"), True, True, True, False),
     ],
 )
 def test_check_capabilities(store, readable, writable, listable, erasable):
@@ -637,10 +637,10 @@ def test_patch_cog_store(store_cls: type[EOCogStore], format_file: str):
     with pytest.raises(ValueError):
         cog.open(mode="r+")
 
-    data_val = [[1, 2, 3], [3, 4, 5], [6, 7, 8]]
+    data_val = np.zeros((8, 8))
     complex_data_val = [[[1, 2, 3], [3, 4, 5], [6, 7, 8]], [[1, 2, 3], [3, 4, 5], [6, 7, 8]]]
-    coord_a = [1, 2, 4]
-    coord_b = [5, 6, 7]
+    coord_a = [1, 2, 4, 6, 8, 10, 12, 14]
+    coord_b = [5, 6, 7, 8, 9, 10, 11, 12]
 
     with (
         patch("xarray.DataArray.rio.to_raster") as mock_raster,
@@ -799,7 +799,7 @@ def test_write_cog(OUTPUT_DIR):
     "store_cls, target, store_params",
     [
         (EOSafeStore, lazy_fixture("S3_OL_1_EFR_ZIP"), {}),
-        (EOZarrStore, lazy_fixture("S3_OL_1_EFR_ZARR"), {}),
+        (EOZarrStore, lazy_fixture("S3_OL_1_ZARR"), {}),
     ],
 )
 def test_iterate_variables_and_groups(store_cls, target, store_params):

@@ -319,21 +319,21 @@ class FixedMemMap:
             if output_packets == 1:
                 if output_type == "float":
                     param = np.frombuffer(
-                        int(np.frombuffer(ctypes.c_float(parameter[0]), "uint32") << shift).to_bytes(count, "big"),
+                        int(np.frombuffer(ctypes.c_float(parameter[0]), "uint32") << shift).to_bytes(count, "big"),  # type: ignore # noqa: E501
                         "uint8",
                         count,
                         0,
                     )
                 elif output_type == "double":
                     param = np.frombuffer(
-                        int(np.frombuffer(ctypes.c_double(parameter[0]), "uint64") << shift).to_bytes(count, "big"),
+                        int(np.frombuffer(ctypes.c_double(parameter[0]), "uint64") << shift).to_bytes(count, "big"),  # type: ignore # noqa: E501
                         "uint8",
                         count,
                         0,
                     )
                 elif output_type == "uint64":
                     param = np.frombuffer(
-                        int(np.frombuffer(ctypes.c_uint64(parameter[0]), "uint64") << shift).to_bytes(count, "big"),
+                        int(np.frombuffer(ctypes.c_uint64(parameter[0]), "uint64") << shift).to_bytes(count, "big"),  # type: ignore # noqa: E501
                         "uint8",
                         count,
                         0,
@@ -349,21 +349,21 @@ class FixedMemMap:
                     offset = packet_len * k + start_byte
                     if output_type == "float":
                         self._buffer[offset : offset + count] |= np.frombuffer(  # noqa
-                            int(np.frombuffer(ctypes.c_float(parameter[k]), "uint32") << shift).to_bytes(count, "big"),
+                            int(np.frombuffer(ctypes.c_float(parameter[k]), "uint32") << shift).to_bytes(count, "big"),  # type: ignore # noqa: E501
                             "uint8",
                             count,
                             0,
                         )
                     elif output_type == "double":
                         self._buffer[offset : offset + count] |= np.frombuffer(  # noqa
-                            int(np.frombuffer(ctypes.c_double(parameter[k]), "uint64") << shift).to_bytes(count, "big"),
+                            int(np.frombuffer(ctypes.c_double(parameter[k]), "uint64") << shift).to_bytes(count, "big"),  # type: ignore # noqa: E501
                             "uint8",
                             count,
                             0,
                         )
                     elif output_type == "uint64":
                         self._buffer[offset : offset + count] |= np.frombuffer(  # noqa
-                            int(np.frombuffer(ctypes.c_uint64(parameter[k]), "uint64") << shift).to_bytes(count, "big"),
+                            int(np.frombuffer(ctypes.c_uint64(parameter[k]), "uint64") << shift).to_bytes(count, "big"),  # type: ignore # noqa: E501
                             "uint8",
                             count,
                             0,

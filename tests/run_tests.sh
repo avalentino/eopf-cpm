@@ -32,6 +32,6 @@ All_Tests="$S1_Tests $S2_Tests $S3_Tests"
 
 for ctest in $All_Tests; do
     echo "-> $ctest"
-    python3.9 -m pytest test_safe_store_mappings.py::test_convert_safe_mapping $pytest_out  -k "$ctest $xtr_filter" > test_out/$ctest.txt
+    python3.10 -m pytest test_safe_store_mappings.py::test_convert_safe_mapping $pytest_out  -k "$ctest $xtr_filter" > test_out/$ctest.txt
     echo `tail -1 test_out/$ctest.txt`
 done

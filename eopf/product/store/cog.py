@@ -216,6 +216,8 @@ class EOCogStore(EOProductStore):
         if key.startswith("/"):
             key = key[1:]
         if self._sub_store is not None:
+            if not self._sub_store._reconversion_attrs and self._reconversion_attrs:
+                self._sub_store._reconversion_attrs = self._reconversion_attrs
             self._sub_store[key] = value
 
     # docstr-coverage: inherited
@@ -556,10 +558,23 @@ class EOCogStoreLOCAL(EOProductStore):
         if len(value.dims) == 3:
             for raster_id in range(value.shape[0]):
                 raster = value._data[raster_id]
-                raster.rio.set_spatial_dims(x_dim=value.dims[2], y_dim=value.dims[1], inplace=True)
+                
+                # set spatial dims
+                raster.rio.set_spatial_dims(
+                    x_dim=value.dims[2], 
+                    y_dim=value.dims[1], 
+                    inplace=True
+                )
                 
                 # set the new name
-                new_file_name = file_path.name + "_" + value.dims[0] + "_" + str(raster_id)
+                if raster_id in self._reconversion_attrs["values"]:           
+                    # retrieve the meaning of the dimenions value from polarisation         
+                    flag_value = self._reconversion_attrs["values"][raster_id]
+                    sub_image_meaning = self._reconversion_attrs["flag_meanings"][flag_value]
+                    new_file_name = file_path.name + "_" + sub_image_meaning
+                else:
+                    # non-nominal case, probably the input product is corrupted
+                    new_file_name = file_path.name + "_" + value.dims[0] + "_" + str(raster_id)
                 new_path = file_path.parent.joinpath(new_file_name)
                 cog_path = new_path.with_suffix(".cog")
                 abs_cog_path = cog_path.resolve()

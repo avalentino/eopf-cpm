@@ -237,10 +237,7 @@ class XMLTPAccessor(EOProductStore):
         dom = self._root
         shape_y_x = self.get_shape(self._xmltp_value)
         resolution = float(dom.xpath(path, namespaces=self._namespaces)[0].text)
-        try:
-            step = float(dom.xpath(self._xmltp_step, namespaces=self._namespaces)[0].text)
-        except:
-            breakpoint()
+        step = float(dom.xpath(self._xmltp_step, namespaces=self._namespaces)[0].text)
         if path[-1] == "Y":
             data = [resolution - i * step - step / 2 for i in range(shape_y_x[0])]
         elif path[-1] == "X":

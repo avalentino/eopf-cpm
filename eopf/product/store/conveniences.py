@@ -45,19 +45,14 @@ def convert(
 
             target._reconversion_attrs = np.asarray(source["conditions/packet_data_length"].data)
 
-
     def _pass_cog_attrs() -> None:
-   
-        if source.product_type == "S1_L1":
+
+        if source.product_type == "S1_L1":  # type: ignore
             # for s1 l1 cog store needs the sub_image values
             flag_values = source["coordinates/images/polarisation"].attrs["flag_values"]
             flag_meanings = source["coordinates/images/polarisation"].attrs["flag_meanings"]
             values = source["coordinates/images/polarisation"].data
-            dict_polarisation = {
-                "flag_values": flag_values,
-                "flag_meanings": flag_meanings,
-                "values": values
-            }
+            dict_polarisation = {"flag_values": flag_values, "flag_meanings": flag_meanings, "values": values}
             target._reconversion_attrs = dict_polarisation
 
     def _convert(level: list[str]) -> None:
@@ -89,7 +84,7 @@ def convert(
     source_kwargs.setdefault("mode", "r")
     target_kwargs.setdefault("mode", "w")
 
-    from eopf.product.store import EOSafeStore, EOCogStore
+    from eopf.product.store import EOCogStore, EOSafeStore
 
     with (open_store(source, **source_kwargs), open_store(target, **target_kwargs)):
         if isinstance(target, EOSafeStore):
@@ -99,7 +94,7 @@ def convert(
         elif isinstance(source, EOSafeStore) and isinstance(target, EOCogStore):
             # S1 L1 needs addionat attrs for conversion to cog format
             _pass_cog_attrs()
-            _convert([""]) 
+            _convert([""])
         else:
             _convert([""])
     return target

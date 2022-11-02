@@ -68,6 +68,15 @@ def test_interpolation(legacy_product_path, unidiminterpolation):
             val = interpolate_func(random_point + random_scalar)
             assert val > min(interpolate_func.x)
             assert val < max(interpolate_func.x)
+            with pytest.raises(TypeError):
+                # Call function with numpy array instead of dask array
+                dummy_data1, dummy_data2 = numpy.ones(10), numpy.ones(20)
+                interpolate_func = function(dummy_data1, dummy_data2)
+            with pytest.raises(ValueError):
+                # Create two variables with different len
+                x = dask.array.random.random((10000, 10000), chunks=(1000, 1000))
+                y = dask.array.random.random((1000, 1000), chunks=(100, 100))
+                interpolate_func = function(x, y)
 
 
 @pytest.mark.unit
@@ -111,6 +120,9 @@ def test_filtering():
     filt = apply_iir_filter(c, d, xn)
     assert isinstance(filt, numpy.ndarray)
     assert len(filt) > 0
+    with pytest.raises(TypeError):
+        low_pass_filter("wrong_data_type", "wrong_data_type", analog=True)
+        high_pass_filter("wrong_data_type", "wrong_data_type", analog=True)
 
 
 @pytest.mark.unit

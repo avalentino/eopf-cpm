@@ -310,6 +310,8 @@ def test_extended_xml_manifest_accessor(path: str, mapping: str, tmp_path: pathl
             conditions_metadata["orbit_reference"]["ephemeris"]["start"]["TAI"],
             "%Y-%m-%dT%H:%M:%S.%f",
         )
+    with pytest.raises(NotImplementedError):
+        manifest_accessor.open(mode="wrong_mode")
 
 
 @pytest.mark.unit

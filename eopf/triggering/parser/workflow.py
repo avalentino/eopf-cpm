@@ -5,7 +5,6 @@ from typing import Any, Sequence, Union
 
 from eopf.computing import EOProcessingUnit, EOProcessor
 from eopf.computing.breakpoint import BreakMode, eopf_class_breakpoint
-from eopf.exceptions import EOTriggeringConfigurationError
 from eopf.product import EOProduct
 
 from .general import EOTriggeringKeyParser
@@ -114,17 +113,26 @@ class EOProcessorWorkFlow(EOProcessor):
     ) -> None:
         super().__init__(identifier)
         # reorder units
-        products_name = [workflow_unit.identifier for workflow_unit in workflow_units]
-        order = []
-        while len(products_name) == len(workflow_units):
-            for workflow_unit in filter(lambda x: x.identifier in products_name, workflow_units):
-                if not any(input_product_name in products_name for input_product_name in workflow_unit.inputs):
-                    products_name.remove(workflow_unit.identifier)
-                    order.append(workflow_unit.identifier)
-            if len(order) == 0 and len(workflow_units) > 0:
-                raise EOTriggeringConfigurationError(
-                    "workflow miss configured: inputs for unit never match inputs product.",
-                )
+        processing_units_names = [workflow_unit.identifier for workflow_unit in workflow_units]
+
+        index = 0
+        punits_indices = {}
+        for workflow_unit in workflow_units:
+            punits_indices[workflow_unit.identifier] = index
+            index += 1
+
+        for workflow_unit in workflow_units:
+            if any(input_product_name in processing_units_names for input_product_name in workflow_unit.inputs):
+                for pu_id in workflow_unit.inputs:
+                    if (
+                        pu_id in processing_units_names
+                        and punits_indices[pu_id] >= punits_indices[workflow_unit.identifier]
+                    ):
+                        current_index = punits_indices[workflow_unit.identifier]
+                        punits_indices[workflow_unit.identifier] = punits_indices[pu_id]
+                        punits_indices[pu_id] = current_index
+
+        order = sorted(processing_units_names, key=lambda x: (punits_indices[x]))
         self.workflow = sorted(workflow_units, key=lambda x: order.index(x.identifier))
 
     def run(self, *inputs: EOProduct, **kwargs: Any) -> EOProduct:

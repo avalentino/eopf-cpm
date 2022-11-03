@@ -665,6 +665,18 @@ def test_patch_cog_store(store_cls: type[EOCogStore], format_file: str):
     with pytest.raises(NotImplementedError):
         cog.open(mode="r")
         cog.write_attrs("", {})
+        cog.open(mode="w")
+        cog.is_group("some_group")
+
+    # Check that methods doesn't work after store was closed.
+    with pytest.raises(StoreNotOpenError):
+        cog.close()
+        cog["some_key"]
+        len(cog)
+        cog["key"] = "value"
+        cog.is_group("some_group")
+        cog.is_variable("some_variable")
+        cog.write_attrs("some_path", {})
 
 
 @pytest.mark.real_s3

@@ -44,7 +44,7 @@ class EOExtractRoiUnit(EOProcessingUnit):
 
 
 class EORechunkingUnit(EOProcessingUnit):
-    """Processing unit responsible of extracting of the region of interest to be processed"""
+    """Processing unit responsible of re-chunking all EOProduct variables """
 
     def run(self, eoproduct: EOProduct, *, chunks : Dict) -> EOProduct:  # type: ignore
         """

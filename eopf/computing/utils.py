@@ -74,7 +74,6 @@ class EORechunkingUnit(EOProcessingUnit):
         """
         # loop over all groups of the eocontainer
         for _,group in eocontainer.groups:
-
             #do the same thing for all sub-groups
             self.rechunk_all_variables(group,chunks)
             # re-chunk all concerned variables
@@ -85,6 +84,6 @@ class EORechunkingUnit(EOProcessingUnit):
                         new_chunks[dim] = chunk
                 # re-chunk the variable 
                 if len(new_chunks) > 0:
-                        var.chunk(new_chunks)
+                    var.chunk(new_chunks)
 
         return eocontainer

@@ -208,9 +208,7 @@ def test_convert_test_mapping(
 
         # ####################### S2 product type conversions ########################
         # ---> S2/Level 0 - tests
-        # Current mapping not match product format in the test
-        #      data: S2A_OPER_PRD_MSIL0P_PDMC_20220803T144026_R123_V20220803T113642_20220803T113704.SAFE
-        # (lazy_fixture("S2_L0"), lazy_fixture("S2_L0_MAPPING"), ".zarr", EOZarrStore, 0, {"delayed_writing": False}),
+        (lazy_fixture("S2_L0"), lazy_fixture("S2_L0_MAPPING"), ".zarr", EOZarrStore, 0, {"delayed_writing": False}),
 
         # ---> S2/Level 1 - tests
         # S2_MSIL1C - UNZIP Format -  product type conversions

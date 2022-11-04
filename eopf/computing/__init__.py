@@ -9,7 +9,7 @@ from .abstract import (
     EOProcessor,
 )
 from .breakpoint import eopf_breakpoint, eopf_class_breakpoint
-from .utils import EOExtractRoiUnit,EORechunkingUnit
+from .utils import EOExtractRoiUnit, EORechunkingUnit
 
 __all__ = [
     "EOProcessingStep",

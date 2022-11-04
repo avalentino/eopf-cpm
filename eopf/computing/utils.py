@@ -34,13 +34,14 @@ class EOExtractRoiUnit(EOProcessingUnit):
         EOContainer
             containing the ROI to be processed
         """
+        import ast
 
         # return the ROI
 
         if type == "slice":
-            return eoproduct.subset(region=eval(region), reference=ref_variable)
+            return eoproduct.subset(region=ast.literal_eval(region), reference=ref_variable)
         else:
-            return eoproduct.subset(geo_region=eval(region), reference=ref_variable)
+            return eoproduct.subset(geo_region=ast.literal_eval(region), reference=ref_variable)
 
 
 class EORechunkingUnit(EOProcessingUnit):

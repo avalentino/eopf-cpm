@@ -5,16 +5,12 @@ from eopf.product.utils import join_path
 
 
 def check_kwargs(connection_kwargs: dict[str, Any]) -> dict[str, Any]:
-    other_accepted_kwargs = ["delayed_writing", "s3"]
+    other_accepted_kwargs = ["delayed_writing", "s3", "storage_options"]
     mandatory_storage_keys = ["key", "secret", "client_kwargs"]
     mandatory_client_keys = ["endpoint_url", "region_name"]
     if not connection_kwargs:
         # if kwargs are not defined
         return {}
-
-    # Check for nesting:
-    if "storage_options" in connection_kwargs.keys():
-        return check_kwargs(connection_kwargs["storage_options"])
 
     # Do not modify if kwargs contains any other arguments different that connection's one.
     if any([other_key in connection_kwargs.keys() for other_key in other_accepted_kwargs]):

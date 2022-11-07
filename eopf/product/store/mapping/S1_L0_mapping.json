@@ -464,16 +464,71 @@
           }
        },
        {
-          "short_name":"rx_channel_id",
-          "source_path":"s1*-??-*[!annot|index].dat:(172,176,4)",
-          "target_path":"/conditions/rx_channel_id",
+          "short_name":"rx_channel_hh",
+          "source_path":"s1*-hh-*[!annot|index].dat:(172,176,4)",
+          "target_path":"/conditions/hh/rx_channel",
+          "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
              "target_type":"l0_mapping/types/scalar_uint8"
           },
           "parameters":{
              "attributes":{
-                "long_name":"rxchannel id"
+                "long_name":"rxchannel id hh"
+             },
+             "dimensions":[
+                "one"
+             ]
+          }
+       },
+       {
+          "short_name":"rx_channel_hv",
+          "source_path":"s1*-hv-*[!annot|index].dat:(172,176,4)",
+          "target_path":"/conditions/hv/rx_channel",
+          "is_optional":true,
+          "item_format":"L0packetlist",
+          "accessor_config":{
+             "target_type":"l0_mapping/types/scalar_uint8"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"rxchannel id hv"
+             },
+             "dimensions":[
+                "one"
+             ]
+          }
+       },
+       {
+          "short_name":"rx_channel_vv",
+          "source_path":"s1*-vv-*[!annot|index].dat:(172,176,4)",
+          "target_path":"/conditions/vv/rx_channel",
+          "is_optional":true,
+          "item_format":"L0packetlist",
+          "accessor_config":{
+             "target_type":"l0_mapping/types/scalar_uint8"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"rxchannel id vv"
+             },
+             "dimensions":[
+                "one"
+             ]
+          }
+       },
+       {
+          "short_name":"rx_channel_vh",
+          "source_path":"s1*-??-*[!annot|index].dat:(172,176,4)",
+          "target_path":"/conditions/vh/rx_channel",
+          "item_format":"L0packetlist",
+          "is_optional":true,
+          "accessor_config":{
+             "target_type":"l0_mapping/types/scalar_uint8"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"rxchannel id vh"
              },
              "dimensions":[
                 "one"
@@ -2306,33 +2361,902 @@
           }
        },
        {
+          "short_name":"frames_hh",
+          "source_path":"s1*-hh-*-annot.dat:(144,160,26)",
+          "target_path":"/conditions/hh/frames",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint16"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"frames hh"
+             },
+             "dimensions":[
+                "packet_number_hh"
+             ]
+          }
+       },
+       {
+          "short_name":"frames_hv",
+          "source_path":"s1*-hv-*-annot.dat:(144,160,26)",
+          "target_path":"/conditions/hv/frames",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint16"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"frames hv"
+             },
+             "dimensions":[
+                "packet_number_hv"
+             ]
+          }
+       },
+       {
+          "short_name":"frames_vv",
+          "source_path":"s1*-vv-*-annot.dat:(144,160,26)",
+          "target_path":"/conditions/vv/frames",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint16"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"frames vv"
+             },
+             "dimensions":[
+                "packet_number_vv"
+             ]
+          }
+       },
+       {
+          "short_name":"frames_vh",
+          "source_path":"s1*-vh-*-annot.dat:(144,160,26)",
+          "target_path":"/conditions/vh/frames",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint16"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"frames vh"
+             },
+             "dimensions":[
+                "packet_number_vh"
+             ]
+          }
+       },
+       {
+          "short_name":"missing_frames_hh",
+          "source_path":"s1*-hh-*-annot.dat:(160,176,26)",
+          "target_path":"/conditions/hh/missing_frames",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint16"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"missing frames hh"
+             },
+             "dimensions":[
+                "packet_number_hh"
+             ]
+          }
+       },
+       {
+          "short_name":"missing_frames_hv",
+          "source_path":"s1*-hv-*-annot.dat:(160,176,26)",
+          "target_path":"/conditions/hv/missing_frames",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint16"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"missing frames hv"
+             },
+             "dimensions":[
+                "packet_number_hv"
+             ]
+          }
+       },
+       {
+          "short_name":"missing_frames_vv",
+          "source_path":"s1*-vv-*-annot.dat:(160,176,26)",
+          "target_path":"/conditions/vv/missing_frames",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint16"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"missing frames vv"
+             },
+             "dimensions":[
+                "packet_number_vv"
+             ]
+          }
+       },
+       {
+          "short_name":"missing_frames_vh",
+          "source_path":"s1*-vh-*-annot.dat:(160,176,26)",
+          "target_path":"/conditions/vh/missing_frames",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint16"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"missing frames vh"
+             },
+             "dimensions":[
+                "packet_number_vh"
+             ]
+          }
+       },
+       {
+          "short_name":"crc_flag_hh",
+          "source_path":"s1*-hh-*-annot.dat:(176,184,26)",
+          "target_path":"/conditions/hh/crc_flag",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/bool"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"crc flag hh"
+             },
+             "dimensions":[
+                "packet_number_hh"
+             ]
+          }
+       },
+       {
+          "short_name":"crc_flag_hv",
+          "source_path":"s1*-hv-*-annot.dat:(176,184,26)",
+          "target_path":"/conditions/hv/crc_flag",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/bool"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"crc flag hv"
+             },
+             "dimensions":[
+                "packet_number_hv"
+             ]
+          }
+       },
+       {
+          "short_name":"crc_flag_vv",
+          "source_path":"s1*-vv-*-annot.dat:(176,184,26)",
+          "target_path":"/conditions/vv/crc_flag",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/bool"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"crc flag vv"
+             },
+             "dimensions":[
+                "packet_number_vv"
+             ]
+          }
+       },       {
+          "short_name":"crc_flag_vh",
+          "source_path":"s1*-vh-*-annot.dat:(176,184,26)",
+          "target_path":"/conditions/vh/crc_flag",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/bool"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"crc flag vh"
+             },
+             "dimensions":[
+                "packet_number_vh"
+             ]
+          }
+       },
+       {
+          "short_name":"vcid_present_flag_hh",
+          "source_path":"s1*-hh-*-annot.dat:(184,185,26)",
+          "target_path":"/conditions/hh/vcid_present_flag",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/bool"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"vcid present flag hh"
+             },
+             "dimensions":[
+                "packet_number_hh"
+             ]
+          }
+       },
+             {
+          "short_name":"vcid_present_flag_hv",
+          "source_path":"s1*-hv-*-annot.dat:(184,185,26)",
+          "target_path":"/conditions/hv/vcid_present_flag",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/bool"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"vcid present flag hv"
+             },
+             "dimensions":[
+                "packet_number_hv"
+             ]
+          }
+       },      {
+          "short_name":"vcid_present_flag_vv",
+          "source_path":"s1*-vv-*-annot.dat:(184,185,26)",
+          "target_path":"/conditions/vv/vcid_present_flag",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/bool"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"vcid present flag vv"
+             },
+             "dimensions":[
+                "packet_number_vv"
+             ]
+          }
+       },      {
+          "short_name":"vcid_present_flag_vh",
+          "source_path":"s1*-vh-*-annot.dat:(184,185,26)",
+          "target_path":"/conditions/vh/vcid_present_flag",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/bool"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"vcid present flag vh"
+             },
+             "dimensions":[
+                "packet_number_vh"
+             ]
+          }
+       },
+       {
+          "short_name":"vcid_hh",
+          "source_path":"s1*-hh-*-annot.dat:(186,192,26)",
+          "target_path":"/conditions/hh/vcid",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint8"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"vcid hh"
+             },
+             "dimensions":[
+                "packet_number_hh"
+             ]
+          }
+       },
+       {
+          "short_name":"vcid_hv",
+          "source_path":"s1*-hv-*-annot.dat:(186,192,26)",
+          "target_path":"/conditions/hv/vcid",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint8"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"vcid hv"
+             },
+             "dimensions":[
+                "packet_number_hv"
+             ]
+          }
+       },
+       {
+          "short_name":"vcid_vv",
+          "source_path":"s1*-vv-*-annot.dat:(186,192,26)",
+          "target_path":"/conditions/vv/vcid",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint8"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"vcid vv"
+             },
+             "dimensions":[
+                "packet_number_vv"
+             ]
+          }
+       },
+       {
+          "short_name":"vcid_vh",
+          "source_path":"s1*-vh-*-annot.dat:(186,192,26)",
+          "target_path":"/conditions/vh/vcid",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint8"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"vcid vh"
+             },
+             "dimensions":[
+                "packet_number_vh"
+             ]
+          }
+       },
+       {
+          "short_name":"channel_hh",
+          "source_path":"s1*-hh-*-annot.dat:(192,194,26)",
+          "target_path":"/conditions/hh/channel",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/scalar_uint8"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"channel hh from annotation"
+             },
+             "dimensions":[
+                "packet_number_hh"
+             ]
+          }
+       },
+{
+          "short_name":"channel_hv",
+          "source_path":"s1*-hv-*-annot.dat:(192,194,26)",
+          "target_path":"/conditions/hv/channel",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/scalar_uint8"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"channel hv from annotation"
+             },
+             "dimensions":[
+                "packet_number_hv"
+             ]
+          }
+       },
+{
+          "short_name":"channel_vv",
+          "source_path":"s1*-vv-*-annot.dat:(192,194,26)",
+          "target_path":"/conditions/vv/channel",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/scalar_uint8"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"channel vv from annotation"
+             },
+             "dimensions":[
+                "packet_number_vv"
+             ]
+          }
+       },
+{
+          "short_name":"channel_vh",
+          "source_path":"s1*-vh-*-annot.dat:(192,194,26)",
+          "target_path":"/conditions/vh/channel",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/scalar_uint8"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"channel vh from annotation"
+             },
+             "dimensions":[
+                "packet_number_vh"
+             ]
+          }
+       },
+
+       {
+          "short_name":"index_date_time_hh",
+          "source_path":"s1*-hh-*-index.dat:(0,64,36)",
+          "target_path":"/conditions/index/hh/date_time",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint64"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index date and time JDM1950 hh"
+             },
+             "dimensions":[
+                "index_number_hh"
+             ]
+          }
+       },
+       {
+          "short_name":"index_delta_time_hh",
+          "source_path":"s1*-hh-*-index.dat:(64,128,36)",
+          "target_path":"/conditions/index/hh/delta_time",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint64"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index delta time hh"
+             },
+             "dimensions":[
+                "index_number_hh"
+             ]
+          }
+       },
+       {
+          "short_name":"index_delta_size_hh",
+          "source_path":"s1*-hh-*-index.dat:(128,160,36)",
+          "target_path":"/conditions/index/hh/delta_size",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint32"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index delta size hh"
+             },
+             "dimensions":[
+                "index_number_hh"
+             ]
+          }
+       },
+       {
+          "short_name":"index_data_units_offset_hh",
+          "source_path":"s1*-hh-*-index.dat:(160,192,36)",
+          "target_path":"/conditions/index/hh/data_units_offset",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint32"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index data units offset hh"
+             },
+             "dimensions":[
+                "index_number_hh"
+             ]
+          }
+       },
+       {
+          "short_name":"index_byte_offset_hh",
+          "source_path":"s1*-hh-*-index.dat:(192,256,36)",
+          "target_path":"/conditions/index/hh/byte_offset",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint64"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index byte offset hh"
+             },
+             "dimensions":[
+                "index_number_hh"
+             ]
+          }
+       },
+       {
+          "short_name":"index_var_size_flag_hh",
+          "source_path":"s1*-hh-*-index.dat:(256,264,36)",
+          "target_path":"/conditions/index/hh/var_size_flag",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/bool"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index variable size flag hh"
+             },
+             "dimensions":[
+                "index_number_hh"
+             ]
+          }
+       },
+
+              {
+          "short_name":"index_date_time_vh",
+          "source_path":"s1*-vh-*-index.dat:(0,64,36)",
+          "target_path":"/conditions/index/vh/date_time",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint64"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index date and time JDM1950 vh"
+             },
+             "dimensions":[
+                "index_number_vh"
+             ]
+          }
+       },
+       {
+          "short_name":"index_delta_time_vh",
+          "source_path":"s1*-vh-*-index.dat:(64,128,36)",
+          "target_path":"/conditions/index/vh/delta_time",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint64"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index delta time vh"
+             },
+             "dimensions":[
+                "index_number_vh"
+             ]
+          }
+       },
+       {
+          "short_name":"index_delta_size_vh",
+          "source_path":"s1*-vh-*-index.dat:(128,160,36)",
+          "target_path":"/conditions/index/vh/delta_size",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint32"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index delta size vh"
+             },
+             "dimensions":[
+                "index_number_vh"
+             ]
+          }
+       },
+       {
+          "short_name":"index_data_units_offset_vh",
+          "source_path":"s1*-vh-*-index.dat:(160,192,36)",
+          "target_path":"/conditions/index/vh/data_units_offset",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint32"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index data units offset vh"
+             },
+             "dimensions":[
+                "index_number_vh"
+             ]
+          }
+       },
+       {
+          "short_name":"index_byte_offset_vh",
+          "source_path":"s1*-vh-*-index.dat:(192,256,36)",
+          "target_path":"/conditions/index/vh/byte_offset",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint64"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index byte offset vh"
+             },
+             "dimensions":[
+                "index_number_vh"
+             ]
+          }
+       },
+       {
+          "short_name":"index_var_size_flag_vh",
+          "source_path":"s1*-vh-*-index.dat:(256,264,36)",
+          "target_path":"/conditions/index/vh/var_size_flag",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/bool"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index variable size flag vh"
+             },
+             "dimensions":[
+                "index_number_vh"
+             ]
+          }
+       },
+
+              {
+          "short_name":"index_date_time_vv",
+          "source_path":"s1*-vv-*-index.dat:(0,64,36)",
+          "target_path":"/conditions/index/vv/date_time",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint64"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index date and time JDM1950 vv"
+             },
+             "dimensions":[
+                "index_number_vv"
+             ]
+          }
+       },
+       {
+          "short_name":"index_delta_time_vv",
+          "source_path":"s1*-vv-*-index.dat:(64,128,36)",
+          "target_path":"/conditions/index/vv/delta_time",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint64"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index delta time vv"
+             },
+             "dimensions":[
+                "index_number_vv"
+             ]
+          }
+       },
+       {
+          "short_name":"index_delta_size_vv",
+          "source_path":"s1*-vv-*-index.dat:(128,160,36)",
+          "target_path":"/conditions/index/vv/delta_size",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint32"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index delta size vv"
+             },
+             "dimensions":[
+                "index_number_vv"
+             ]
+          }
+       },
+       {
+          "short_name":"index_data_units_offset_vv",
+          "source_path":"s1*-vv-*-index.dat:(160,192,36)",
+          "target_path":"/conditions/index/vv/data_units_offset",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint32"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index data units offset vv"
+             },
+             "dimensions":[
+                "index_number_vv"
+             ]
+          }
+       },
+       {
+          "short_name":"index_byte_offset_vv",
+          "source_path":"s1*-vv-*-index.dat:(192,256,36)",
+          "target_path":"/conditions/index/vv/byte_offset",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint64"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index byte offset vv"
+             },
+             "dimensions":[
+                "index_number_vv"
+             ]
+          }
+       },
+       {
+          "short_name":"index_var_size_flag_vv",
+          "source_path":"s1*-vv-*-index.dat:(256,264,36)",
+          "target_path":"/conditions/index/vv/var_size_flag",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/bool"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index variable size flag vv"
+             },
+             "dimensions":[
+                "index_number_vv"
+             ]
+          }
+       },
+
+              {
+          "short_name":"index_date_time_hv",
+          "source_path":"s1*-hv-*-index.dat:(0,64,36)",
+          "target_path":"/conditions/index/hv/date_time",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint64"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index date and time JDM1950 hv"
+             },
+             "dimensions":[
+                "index_number_hv"
+             ]
+          }
+       },
+       {
+          "short_name":"index_delta_time_hv",
+          "source_path":"s1*-hv-*-index.dat:(64,128,36)",
+          "target_path":"/conditions/index/hv/delta_time",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint64"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index delta time hv"
+             },
+             "dimensions":[
+                "index_number_hv"
+             ]
+          }
+       },
+       {
+          "short_name":"index_delta_size_hv",
+          "source_path":"s1*-hv-*-index.dat:(128,160,36)",
+          "target_path":"/conditions/index/hv/delta_size",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint32"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index delta size hv"
+             },
+             "dimensions":[
+                "index_number_hv"
+             ]
+          }
+       },
+       {
+          "short_name":"index_data_units_offset_hv",
+          "source_path":"s1*-hv-*-index.dat:(160,192,36)",
+          "target_path":"/conditions/index/hv/data_units_offset",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint32"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index data units offset hv"
+             },
+             "dimensions":[
+                "index_number_hv"
+             ]
+          }
+       },
+       {
+          "short_name":"index_byte_offset_hv",
+          "source_path":"s1*-hv-*-index.dat:(192,256,36)",
+          "target_path":"/conditions/index/hv/byte_offset",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/uint64"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index byte offset hv"
+             },
+             "dimensions":[
+                "index_number_hv"
+             ]
+          }
+       },
+       {
+          "short_name":"index_var_size_flag_hv",
+          "source_path":"s1*-hv-*-index.dat:(256,264,36)",
+          "target_path":"/conditions/index/hv/var_size_flag",
+          "is_optional":true,
+          "item_format":"L0annotationlist",
+          "accessor_config":{
+             "target_type":"annotation_mapping/types/bool"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"index variable size flag hv"
+             },
+             "dimensions":[
+                "index_number_hv"
+             ]
+          }
+       },
+
+       {
           "short_name":"stac_discovery",
           "target_path":"",
           "source_path":"manifest.safe",
           "item_format":"xmlmetadata",
           "accessor_config":{
              "mapping":"stac_discovery",
-             "namespaces":"namespaces"
+             "namespaces":"namespaces",
+             "path_template": "manifest_template_path"
           }
        },
        {
           "short_name":"metadata",
           "target_path":"conditions",
-          "source_path":"manifest.safe",
+          "source_path":"manifest.safe:conditions",
           "item_format":"xmlmetadata",
           "accessor_config":{
              "mapping":"conditions_metadata",
-             "namespaces":"namespaces"
+             "namespaces":"namespaces",
+             "path_template": "manifest_template_path"
           }
        },
        {
           "short_name":"processing_history",
           "target_path":"conditions",
-          "source_path":"manifest.safe",
+          "source_path":"manifest.safe:conditions",
           "item_format":"xmlmetadata",
           "accessor_config":{
              "mapping":"processing_history",
-             "namespaces":"namespaces"
+             "namespaces":"namespaces",
+             "path_template": "manifest_template_path"
           }
        }
     ],
@@ -2360,6 +3284,9 @@
           "scalar_uint16":"s_uint16",
           "uint32":"uint32",
           "scalar_uint32":"s_uint32",
+          "uint64":"uint64",
+          "scalar_uint64":"s_uint64",
+          "double": "double",
           "var_bytearray":"var_bytearray",
           "bytearray":"bytearray"
        }
@@ -2443,6 +3370,10 @@
     "processing_history":{
        "id":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productClassDescription",
        "history":"to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing)"
+    },
+    "manifest_template_path": {
+       "template_folder": "$EOPF_ROOT/product/store/templates",
+       "template_name": "S1_L0_manifest.xml"
     },
     "namespaces":{
        "xfdu":"urn:ccsds:schema:xfdu:1",

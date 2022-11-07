@@ -109,12 +109,6 @@ def S1_SM_OCN_MAPPING(MAPPING_FOLDER: str):
 
 
 @pytest.fixture
-def S1_WV_OCN_MAPPING(MAPPING_FOLDER: str):
-    """Path to a S1 OCN WV 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S1_OCN_WV_mapping.json")
-
-
-@pytest.fixture
 def S2_L0_MAPPING(MAPPING_FOLDER: str):
     """Path to a S2 Level 0 mapping"""
     return os.path.join(MAPPING_FOLDER, "S2_L0_mapping.json")
@@ -297,18 +291,6 @@ def S1_SM_OCN_ZIP(request):
     return request.param
 
 
-@glob_fixture("S1*_WV_OCN*[!.zarr]")
-def S1_WV_OCN(request):
-    """Path to a S1 OCN LEVEL 1 product"""
-    return request.param
-
-
-@glob_fixture("S1*_WV_OCN*[!.zarr][!.SAFE].zip", protocols=["zip"])
-def S1_WV_OCN_ZIP(request):
-    """Path to a S1 OCN LEVEL 1 product"""
-    return request.param
-
-
 # ############# S2 ##############
 @glob_fixture("S2*_MSIL1C*.SAFE")
 def S2_MSIL1C(request):
@@ -455,12 +437,6 @@ def S1_SM_OCN_ZARR(request):
 
 @glob_fixture("S1*_S[1-6]_OCN*.zarr.zip", protocols=["zip"])
 def S1_SM_OCN_ZARR_ZIP(request):
-    """Path to a S1 OCN LEVEL 1 product"""
-    return request.param
-
-
-@glob_fixture("S1*_WV_OCN*.zarr")
-def S1_WV_OCN_ZARR(request):
     """Path to a S1 OCN LEVEL 1 product"""
     return request.param
 

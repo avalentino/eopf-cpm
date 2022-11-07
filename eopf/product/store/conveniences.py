@@ -82,6 +82,21 @@ def convert(
             for sublevel in source.iter(join_path(*level, sep=source.sep)):
                 _convert([*level, sublevel])
 
+    def _reconvert() -> None:
+        """Conversion from zarr to safe"""
+
+        # S1 L0 conversion
+        if target.product_type == "S1_L0":  # type: ignore
+            from eopf.product.core import EOProduct
+            from eopf.product.store.memmap_accessors import L0Writers
+
+            source_eop = EOProduct("source_product", storage=source)
+            source_eop.open()
+            source_eop.load()
+            L0Writers.S1L0Writer(source_eop, target.url)
+        else:
+            _convert([""])
+
     source_kwargs = check_kwargs(source_kwargs)
     target_kwargs = check_kwargs(target_kwargs)
     source_kwargs.setdefault("mode", "r")
@@ -92,5 +107,7 @@ def convert(
     with (open_store(source, **source_kwargs), open_store(target, **target_kwargs)):
         if isinstance(target, EOSafeStore):
             _pass_reconversion_attrs()
-        _convert([""])
+            _reconvert()
+        else:
+            _convert([""])
     return target

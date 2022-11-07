@@ -1,10 +1,14 @@
+import ctypes
 import errno
 import glob
 import os
+from pathlib import Path
 from typing import TYPE_CHECKING, Any, Iterator, MutableMapping
 
 import numpy as np
+from jinja2 import Environment, FileSystemLoader
 
+from eopf.product.core import EOProduct
 from eopf.product.store.abstract import EOProductStore, StorageStatus
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -44,6 +48,15 @@ class MemMap:
     def need_save(self) -> bool:
         return self._tobesaved
 
+    def buildbuffer(self, packet_len: Any) -> None:
+
+        if self._buffer is None:
+            self._packet_length = packet_len + self._primary_header + 1
+            self._n_packets = packet_len.size
+            self._size = np.sum(self._packet_length)
+            self._packet_offset = np.insert(np.cumsum(self._packet_length[0:-1]), 0, 0, axis=0)
+            self._buffer = np.zeros(self._size, dtype="uint8")
+
     def loadbuffer(self) -> None:
         if self._loaded:
             return
@@ -59,8 +72,6 @@ class MemMap:
 
         k = 0
         while k < len(self._buffer):
-            if self._buffer[k] != 12:
-                raise ValueError(f"Buffered value {self._buffer[k]} != 12.")
 
             if self._n_packets == self._packet_length.shape[0]:
                 self._packet_length.resize(self._n_packets + self._incr_step, refcheck=False)
@@ -69,6 +80,190 @@ class MemMap:
             self._packet_offset[self._n_packets] = k
             self._packet_length[self._n_packets] = (
                 int.from_bytes(self._buffer[k + 4 : k + self._primary_header], "big") + self._primary_header + 1  # noqa
+            )
+
+            k += int(self._packet_length[self._n_packets])
+            self._n_packets += 1
+        self._buffer = None
+        self._loaded = True
+
+    def savebuffer(self) -> None:
+        try:
+            with open(self.url, "wb") as f:
+                self._buffer.tofile(f)
+        except IOError as e:
+            raise IOError(f"Error While Opening {self.url}, {e}!")
+
+    def parsekey(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Any:
+
+        if output_type == "var_bytearray":
+            start_byte = int(offset_in_bits // 8)
+            parameter = np.zeros(
+                (self._n_packets, int(np.max(self._packet_length) - start_byte)),
+                dtype="uint8",
+            )
+            with open(self.url, "rb") as f:
+                for k in range(int(self._n_packets)):
+                    end_byte = int(self._packet_length[k])
+                    offset = int(self._packet_offset[k]) + start_byte
+                    count = end_byte - start_byte
+                    f.seek(0)
+                    parameter[k, 0:count] = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
+            return parameter
+
+        elif output_type == "bytearray":
+            start_byte = offset_in_bits // 8
+            parameter = np.zeros((self._n_packets, length_in_bits // 8), dtype="uint8")
+            end_byte = length_in_bits // 8 + start_byte
+            offset = start_byte
+            count = end_byte - start_byte
+
+            with open(self.url, "rb") as f:
+                for k in range(self._n_packets):
+                    parameter[
+                        k,
+                    ] = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
+                    offset = int(self._packet_length[k]) - count
+            return parameter
+
+        else:
+            output_packets = self._n_packets
+            if output_type[:2] == "s_":
+                output_packets = 1
+                output_type = output_type[2:]
+            parameter = np.zeros(output_packets, dtype=output_type)
+            start_byte = offset_in_bits // 8
+            end_byte = (offset_in_bits + length_in_bits - 1) // 8 + 1
+            shift = end_byte * 8 - (offset_in_bits + length_in_bits)
+            mask = np.sum(2 ** np.arange(length_in_bits))
+            offset = start_byte
+            count = end_byte - start_byte
+
+            with open(self.url, "rb") as f:
+                for k in range(output_packets):
+                    data = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
+                    parameter[k] = (int.from_bytes(data, "big") >> shift) & mask
+                    offset = int(self._packet_length[k]) - count
+
+            return parameter
+
+    def writekey(self, offset_in_bits: int, length_in_bits: int, parameter: Any, output_type: Any) -> None:
+
+        if output_type == "var_bytearray":
+            start_byte = int(offset_in_bits // 8)
+            for k in range(int(self._n_packets)):
+                end_byte = int(self._packet_length[k])
+                offset = int(self._packet_offset[k]) + start_byte
+                count = end_byte - start_byte
+                self._buffer[offset : offset + count] = parameter[k, 0:count]  # noqa
+            return
+
+        elif output_type == "bytearray":
+            start_byte = offset_in_bits // 8
+            end_byte = length_in_bits // 8 + start_byte
+            count = end_byte - start_byte
+            for k in range(self._n_packets):
+                offset = int(self._packet_offset[k]) + start_byte
+                self._buffer[offset : offset + count] = parameter[k, 0:count]  # noqa
+            return
+
+        else:
+            output_packets = self._n_packets
+            if output_type[:2] == "s_":
+                output_packets = 1
+                output_type = output_type[2:]
+            start_byte = offset_in_bits // 8
+            end_byte = (offset_in_bits + length_in_bits - 1) // 8 + 1
+            shift = end_byte * 8 - (offset_in_bits + length_in_bits)
+            count = end_byte - start_byte
+
+            if output_packets == 1:
+                param = np.frombuffer(int(parameter[0] << shift).to_bytes(count, "big"), "uint8", count, 0)
+                for k in range(self._n_packets):
+                    offset = int(self._packet_offset[k]) + start_byte
+                    self._buffer[offset : offset + count] |= param  # noqa
+            else:
+                for k in range(self._n_packets):
+                    offset = int(self._packet_offset[k]) + start_byte
+                    self._buffer[offset : offset + count] |= np.frombuffer(  # noqa
+                        int(parameter[k] << shift).to_bytes(count, "big"),
+                        "uint8",
+                        count,
+                        0,
+                    )
+
+            return parameter
+
+
+class S2MemMap:
+    _items: dict[str, Any] = {}
+
+    def __new__(cls: type["S2MemMap"], url: str) -> "S2MemMap":
+
+        if url not in cls._items:
+            cls._items[url] = super().__new__(cls)
+        return cls._items[url]
+
+    def __init__(self, url: str):
+        if hasattr(self, "url"):
+            return
+        self.url = url
+        self._incr_step = 10000
+        self._ancillary_header = 20
+        self._primary_header = 6
+        self.reset()
+
+    def reset(self) -> None:
+        self._loaded: bool = False
+        self._tobesaved: bool = False
+        self._n_packets: int = 0
+        self._buffer: Any = None
+        self._packet_length: Any = None
+        self._packet_offset: Any = None
+
+    @property
+    def loaded(self) -> bool:
+        return self._loaded
+
+    @property
+    def need_save(self) -> bool:
+        return self._tobesaved
+
+    def buildbuffer(self, packet_len: Any) -> None:
+
+        if self._buffer is None:
+            self._packet_length = packet_len + self._primary_header + self._ancillary_header + 1
+            self._n_packets = packet_len.size
+            self._size = np.sum(self._packet_length)
+            self._packet_offset = np.insert(np.cumsum(self._packet_length[0:-1]), 0, 0, axis=0)
+            self._buffer = np.zeros(self._size, dtype="uint8")
+
+    def loadbuffer(self) -> None:
+        if self._loaded:
+            return
+
+        try:
+            with open(self.url, "rb") as f:
+                self._buffer = np.fromfile(f, np.dtype("B"))
+        except IOError as e:
+            raise IOError(f"Error While Opening {self.url}, {e}!")
+
+        self._packet_length = np.zeros((self._incr_step), dtype="uint")
+        self._packet_offset = np.zeros((self._incr_step), dtype="uint")
+
+        k = 0
+        while k < len(self._buffer):
+
+            if self._n_packets == self._packet_length.shape[0]:
+                self._packet_length.resize(self._n_packets + self._incr_step, refcheck=False)
+                self._packet_offset.resize(self._n_packets + self._incr_step, refcheck=False)
+
+            self._packet_offset[self._n_packets] = k
+            self._packet_length[self._n_packets] = (
+                int.from_bytes(self._buffer[k + 10 : k + 12], "big")  # noqa
+                + +self._ancillary_header
+                + self._primary_header
+                + 1  # noqa
             )
 
             k += int(self._packet_length[self._n_packets])
@@ -214,6 +409,14 @@ class FixedMemMap:
         self._size: Any = None
         self._buffer: Any = None
 
+    def buildbuffer(self, packet_len: int, packet_number: int) -> None:
+
+        if self._buffer is None:
+            self._packet_length = packet_len
+            self._n_packets = packet_number
+            self._size = self._packet_length * self._n_packets
+            self._buffer = np.zeros(self._size, dtype="uint8")
+
     def loadbuffer(self) -> None:
         if self._loaded:
             return
@@ -298,19 +501,67 @@ class FixedMemMap:
             count = end_byte - start_byte
 
             if output_packets == 1:
-                param = np.frombuffer(int(parameter[0] << shift).to_bytes(count, "big"), "uint8", count, 0)
+                if output_type == "float":
+                    param = np.frombuffer(
+                        int(np.frombuffer(ctypes.c_float(parameter[0]), "uint32") << shift).to_bytes(  # type: ignore
+                            count,
+                            "big",
+                        ),
+                        "uint8",
+                        count,
+                        0,
+                    )
+                elif output_type == "double":
+                    param = np.frombuffer(
+                        int(np.frombuffer(ctypes.c_double(parameter[0]), "uint64") << shift).to_bytes(count, "big"),  # type: ignore # noqa
+                        "uint8",
+                        count,
+                        0,
+                    )
+                elif output_type == "uint64":
+                    param = np.frombuffer(
+                        int(np.frombuffer(ctypes.c_uint64(parameter[0]), "uint64") << shift).to_bytes(count, "big"),  # type: ignore # noqa
+                        "uint8",
+                        count,
+                        0,
+                    )
+                else:
+                    param = np.frombuffer(int(parameter[0] << shift).to_bytes(count, "big"), "uint8", count, 0)
+
                 for k in range(self._n_packets):
                     offset = packet_len * k + start_byte
                     self._buffer[offset : offset + count] |= param  # noqa
             else:
                 for k in range(self._n_packets):
                     offset = packet_len * k + start_byte
-                    self._buffer[offset : offset + count] |= np.frombuffer(  # noqa
-                        int(parameter[k] << shift).to_bytes(count, "big"),
-                        "uint8",
-                        count,
-                        0,
-                    )
+                    if output_type == "float":
+                        self._buffer[offset : offset + count] |= np.frombuffer(  # noqa
+                            int(np.frombuffer(ctypes.c_float(parameter[k]), "uint32") << shift).to_bytes(count, "big"),  # type: ignore # noqa
+                            "uint8",
+                            count,
+                            0,
+                        )
+                    elif output_type == "double":
+                        self._buffer[offset : offset + count] |= np.frombuffer(  # noqa
+                            int(np.frombuffer(ctypes.c_double(parameter[k]), "uint64") << shift).to_bytes(count, "big"),  # type: ignore # noqa
+                            "uint8",
+                            count,
+                            0,
+                        )
+                    elif output_type == "uint64":
+                        self._buffer[offset : offset + count] |= np.frombuffer(  # noqa
+                            int(np.frombuffer(ctypes.c_uint64(parameter[k]), "uint64") << shift).to_bytes(count, "big"),  # type: ignore # noqa
+                            "uint8",
+                            count,
+                            0,
+                        )
+                    else:
+                        self._buffer[offset : offset + count] |= np.frombuffer(  # noqa
+                            int(parameter[k] << shift).to_bytes(count, "big"),
+                            "uint8",
+                            count,
+                            0,
+                        )
             return
 
 
@@ -333,7 +584,7 @@ class MemMapAccessor(EOProductStore):
         if self._status == StorageStatus.OPEN:
             return
 
-        if self.url == "":
+        if mode == "r" and not os.path.isfile(self.url):
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
         super().open(mode=mode)
@@ -412,6 +663,106 @@ class MemMapAccessor(EOProductStore):
         raise NotImplementedError()
 
 
+class S2MemMapAccessor(EOProductStore):
+    def __init__(self, url: str, **kwargs: Any) -> None:
+        url = next(glob.iglob(url), url)
+
+        self._memmap: Any = S2MemMap(url)
+        self.url = url
+        self._target_type = None
+        super().__init__(url)
+
+    def open(self, mode: str = "r", **kwargs: Any) -> None:
+
+        try:
+            self._target_type = kwargs["target_type"]
+        except KeyError as e:
+            raise TypeError(f"Missing configuration parameter: {e}")
+
+        if self._status == StorageStatus.OPEN:
+            return
+
+        if mode == "r" and not os.path.isfile(self.url):
+            raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
+
+        super().open(mode=mode)
+        if mode == "r":
+            self._memmap.loadbuffer()
+        elif mode == "w":
+            self._memmap._tobesaved = True
+
+    def close(self) -> None:
+        if self._memmap._tobesaved is True:
+            self._memmap.savebuffer()
+        self._memmap.reset()
+        return super().close()
+
+    def __getitem__(self, key: slice) -> "EOObject":  # type: ignore
+        """
+        This method is used to return eo_variables if parameters value match
+
+        Parameters
+        ----------
+        key: str
+            xpath
+
+        Raise
+        ----------
+        AttributeError, it the given key doesn't match
+
+        Return
+        ----------
+        EOVariable
+        """
+        from eopf.product.core import EOVariable
+
+        offset_in_bits = key.start
+        length_in_bits = key.step
+
+        ndarray = self._memmap.parsekey(offset_in_bits, length_in_bits, self._target_type)
+        if len(ndarray.shape) == 0:
+            raise KeyError
+        return EOVariable(data=ndarray)
+
+    def __iter__(self) -> Iterator[str]:
+        """Has no functionality within this store"""
+        yield from ()
+
+    def __len__(self) -> int:
+        """Has no functionality within this accessor"""
+        return 0
+
+    def __setitem__(self, key: Any, value: Any) -> None:
+        """Has no functionality within this store"""
+
+        offset_in_bits = key.start
+        length_in_bits = key.step
+
+        if self._memmap._buffer is None:
+            self._memmap._packet_length = (
+                self._reconversion_attrs + self._memmap._primary_header + self._memmap._ancillary_header + 1
+            )
+            self._memmap._n_packets = self._reconversion_attrs.size
+            self._memmap._size = np.sum(self._memmap._packet_length)
+            self._memmap._packet_offset = np.insert(np.cumsum(self._memmap._packet_length[0:-1]), 0, 0, axis=0)
+            self._memmap._buffer = np.zeros(self._memmap._size, dtype="uint8")
+
+        self._memmap.writekey(offset_in_bits, length_in_bits, np.asarray(value), self._target_type)
+
+    def is_group(self, path: str) -> bool:
+        return False
+
+    def is_variable(self, path: str) -> bool:
+        return True
+
+    def iter(self, path: str) -> Iterator[str]:
+        """Has no functionality within this store"""
+        yield from ()
+
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+        raise NotImplementedError()
+
+
 class FixedMemMapAccessor(EOProductStore):
     def __init__(self, url: str, **kwargs: Any) -> None:
 
@@ -434,7 +785,7 @@ class FixedMemMapAccessor(EOProductStore):
         if self._status == StorageStatus.OPEN:
             return
 
-        if self.url == "":
+        if mode == "r" and not os.path.isfile(self.url):
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
         super().open(mode=mode)
@@ -512,3 +863,428 @@ class FixedMemMapAccessor(EOProductStore):
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
         raise NotImplementedError()
+
+
+class L0Writers:
+    @staticmethod
+    def S3L0Writer(source: EOProduct, url: str) -> None:
+
+        filename = Path(url)
+        filename.mkdir(parents=True, exist_ok=True)
+
+        ispdat = MemMap(url + "/ISPData.dat")
+        ispdat.buildbuffer(np.asarray(source["conditions/packet_data_length"].data))
+
+        ispdat.writekey(0, 3, np.asarray(source["/conditions/packet_version"].data), "s_uint8")
+        ispdat.writekey(3, 1, np.asarray(source["/conditions/packet_type"].data), "s_bool")
+        ispdat.writekey(4, 1, np.asarray(source["/conditions/datafield_header_flag"].data), "s_bool")
+        ispdat.writekey(5, 7, np.asarray(source["/conditions/PID"].data), "uint8")
+        ispdat.writekey(12, 4, np.asarray(source["/conditions/pcat"].data), "uint8")
+        ispdat.writekey(16, 2, np.asarray(source["/conditions/grouping_flags"].data), "s_uint8")
+        ispdat.writekey(18, 14, np.asarray(source["/conditions/packet_sequence_count"].data), "uint16")
+        ispdat.writekey(32, 16, np.asarray(source["/conditions/packet_data_length"].data), "uint8")
+        ispdat.writekey(49, 3, np.asarray(source["/conditions/pus_version"].data), "s_uint8")
+        ispdat.writekey(56, 8, np.asarray(source["/conditions/service_packet_type"].data), "uint8")
+        ispdat.writekey(64, 8, np.asarray(source["/conditions/service_packet_subtype"].data), "uint8")
+        ispdat.writekey(72, 8, np.asarray(source["/conditions/destination_id"].data), "uint8")
+        ispdat.writekey(80, 32, np.asarray(source["/coordinates/coarse_time"].data), "uint32")
+        ispdat.writekey(112, 24, np.asarray(source["/coordinates/fine_time"].data), "uint32")
+        ispdat.writekey(136, 1, np.asarray(source["/conditions/time_status"].data), "bool")
+        ispdat.writekey(144, -1, np.asarray(source["/measurements/user_data"].data), "var_bytearray")
+
+        ispdat.savebuffer()
+        ispdat.reset()
+
+        ispann = FixedMemMap(url + "/ISPAnnotation.dat")
+        ispann.buildbuffer(30, np.asarray(source["conditions/packet_data_length"].data).size)
+
+        ispann.writekey(0, 144, 30, np.asarray(source["/conditions/fep"].data), "bytearray")
+        ispann.writekey(144, 32, 30, np.asarray(source["/coordinates/gps_time/days"].data), "uint32")
+        ispann.writekey(176, 32, 30, np.asarray(source["/coordinates/gps_time/seconds"].data), "uint32")
+        ispann.writekey(208, 32, 30, np.asarray(source["/coordinates/gps_time/microseconds"].data), "uint32")
+
+        ispann.savebuffer()
+        ispann.reset()
+
+        cur_file_path = Path(__file__).absolute()
+        templates_folder_path = cur_file_path.parent.joinpath("templates")
+        env = Environment(loader=FileSystemLoader(templates_folder_path), autoescape=True)
+        templateS3L0 = env.get_template("S3_L0_manifest.xml")
+        output = templateS3L0.render(source.product.attributes)
+
+        with open(url + "/xfdumanifest.xml", "w") as f:
+            f.write(output)
+
+    @staticmethod
+    def S1L0Writer(source: EOProduct, url: str) -> None:
+
+        out_dir = Path(url)
+        out_dir.mkdir(parents=True, exist_ok=True)
+
+        # file name reconstruction based on the name of the output file
+        import re
+
+        match = re.search(r"(S1[ABCD])_(..)_RAW__0S.._(\d{8}T\d{6})_(\d{8}T\d{6})_(\d{6})_(\w{6})", url)
+        if match:
+            file_name_pattern = (
+                match[1].lower()
+                + "-"  # mission
+                + match[2].lower()
+                + "-"  # mode
+                + "raw"
+                + "-"
+                + "s-{polarisation}"
+                + "-"
+                + match[3]
+                + "-"  # start time
+                + match[4]
+                + "-"  # stop time
+                + match[5]
+                + "-"  # abs orbit number
+                + match[6].lower()  # data take
+            )
+        else:
+            file_name_pattern = "ISP-{polarisation}"
+
+        if L0Writers.exists(source, "/conditions/hh/packet_sequence_count"):
+
+            file_name = file_name_pattern.replace("{polarisation}", "hh") + ".dat"
+            ispdat_hh = MemMap(str(out_dir.joinpath(file_name)))
+            ispdat_hh.buildbuffer(np.asarray(source["/conditions/hh/packet_data_length"].data))
+
+            ispdat_hh.writekey(0, 3, np.asarray(source["/conditions/packet_version"].data), "s_uint8")
+            ispdat_hh.writekey(3, 1, np.asarray(source["/conditions/packet_type"].data), "s_bool")
+            ispdat_hh.writekey(4, 1, np.asarray(source["/conditions/secondary_header_flag"].data), "s_bool")
+            ispdat_hh.writekey(5, 7, np.asarray(source["/conditions/PID"].data), "s_uint8")
+            ispdat_hh.writekey(12, 4, np.asarray(source["/conditions/pcat"].data), "s_uint8")
+            ispdat_hh.writekey(16, 2, np.asarray(source["/conditions/sequence_flag"].data), "s_uint8")
+            ispdat_hh.writekey(18, 14, np.asarray(source["/conditions/hh/packet_sequence_count"].data), "uint16")
+            ispdat_hh.writekey(32, 16, np.asarray(source["/conditions/hh/packet_data_length"].data), "uint8")
+            ispdat_hh.writekey(48, 32, np.asarray(source["/coordinates/hh/coarse_time"].data), "uint32")
+            ispdat_hh.writekey(80, 16, np.asarray(source["/coordinates/hh/fine_time"].data), "uint16")
+            ispdat_hh.writekey(96, 32, np.asarray(source["/conditions/sync_marker"].data), "s_uint32")
+            ispdat_hh.writekey(128, 32, np.asarray(source["/conditions/datatake_id"].data), "s_uint32")
+            ispdat_hh.writekey(160, 8, np.asarray(source["/conditions/ecc_number"].data), "s_uint8")
+            ispdat_hh.writekey(169, 3, np.asarray(source["/conditions/test_mode"].data), "s_uint8")
+            ispdat_hh.writekey(172, 4, np.asarray(source["/conditions/hh/rx_channel"].data), "s_uint8")
+            ispdat_hh.writekey(176, 32, np.asarray(source["/conditions/instrument_configuration_id"].data), "s_uint32")
+            ispdat_hh.writekey(208, 8, np.asarray(source["/coordinates/hh/dataword_index"].data), "uint8")
+            ispdat_hh.writekey(216, 16, np.asarray(source["/coordinates/hh/dataword"].data), "uint16")
+            ispdat_hh.writekey(232, 32, np.asarray(source["/conditions/hh/space_packet_count"].data), "uint32")
+            ispdat_hh.writekey(264, 32, np.asarray(source["/conditions/hh/pri_count"].data), "uint32")
+            ispdat_hh.writekey(296, 1, np.asarray(source["/conditions/hh/error_flag"].data), "bool")
+            ispdat_hh.writekey(299, 5, np.asarray(source["/conditions/hh/baq_mode"].data), "uint8")
+            ispdat_hh.writekey(304, 8, np.asarray(source["/conditions/hh/baq_length"].data), "uint8")
+            ispdat_hh.writekey(320, 8, np.asarray(source["/conditions/hh/range_decimation"].data), "uint8")
+            ispdat_hh.writekey(328, 8, np.asarray(source["/conditions/hh/rx_gain"].data), "uint8")
+            ispdat_hh.writekey(336, 16, np.asarray(source["/conditions/hh/tx_ramp_rate"].data), "uint16")
+            ispdat_hh.writekey(352, 16, np.asarray(source["/conditions/hh/tx_pulse_start_freq"].data), "uint16")
+            ispdat_hh.writekey(368, 24, np.asarray(source["/conditions/hh/tx_pulse_length"].data), "uint32")
+            ispdat_hh.writekey(395, 5, np.asarray(source["/conditions/hh/rank"].data), "uint8")
+            ispdat_hh.writekey(400, 24, np.asarray(source["/conditions/hh/pri"].data), "uint32")
+            ispdat_hh.writekey(424, 24, np.asarray(source["/conditions/hh/swst"].data), "uint32")
+            ispdat_hh.writekey(448, 24, np.asarray(source["/conditions/hh/swl"].data), "uint32")
+            ispdat_hh.writekey(472, 48, np.asarray(source["/conditions/hh/ssb_message"].data), "bytearray")
+            ispdat_hh.writekey(520, 16, np.asarray(source["/conditions/hh/number_of_quads"].data), "uint16")
+            ispdat_hh.writekey(544, -1, np.asarray(source["/measurements/hh/user_data"].data), "var_bytearray")
+
+            ispdat_hh.savebuffer()
+            ispdat_hh.reset()
+
+            file_name = file_name_pattern.replace("{polarisation}", "hh") + "-annot.dat"
+            ispann_hh = FixedMemMap(str(out_dir.joinpath(file_name)))
+            ispann_hh.buildbuffer(26, np.asarray(source["/conditions/hh/packet_data_length"].data).size)
+
+            ispann_hh.writekey(0, 16, 26, np.asarray(source["/coordinates/sensing_time/hh/days"].data), "uint16")
+            ispann_hh.writekey(16, 32, 26, np.asarray(source["/coordinates/sensing_time/hh/millisec"].data), "uint32")
+            ispann_hh.writekey(48, 16, 26, np.asarray(source["/coordinates/sensing_time/hh/microsec"].data), "uint16")
+            ispann_hh.writekey(48, 16, 26, np.asarray(source["/coordinates/sensing_time/hh/microsec"].data), "uint16")
+            ispann_hh.writekey(64, 16, 26, np.asarray(source["/coordinates/downlink_time/hh/days"].data), "uint16")
+            ispann_hh.writekey(80, 32, 26, np.asarray(source["/coordinates/downlink_time/hh/millisec"].data), "uint32")
+            ispann_hh.writekey(112, 16, 26, np.asarray(source["/coordinates/downlink_time/hh/microsec"].data), "uint16")
+            ispann_hh.writekey(128, 16, 26, np.asarray(source["/conditions/hh/packet_data_length"].data), "uint16")
+            ispann_hh.writekey(144, 16, 26, np.asarray(source["/conditions/hh/frames"].data), "uint16")
+            ispann_hh.writekey(160, 16, 26, np.asarray(source["/conditions/hh/missing_frames"].data), "uint16")
+            ispann_hh.writekey(176, 8, 26, np.asarray(source["/conditions/hh/crc_flag"].data), "bool")
+            ispann_hh.writekey(184, 1, 26, np.asarray(source["/conditions/hh/vcid_present_flag"].data), "bool")
+            ispann_hh.writekey(186, 6, 26, np.asarray(source["/conditions/hh/vcid"].data), "uint8")
+            ispann_hh.writekey(192, 2, 26, np.asarray(source["/conditions/hh/channel"].data), "s_uint8")
+
+            ispann_hh.savebuffer()
+            ispann_hh.reset()
+
+            file_name = file_name_pattern.replace("{polarisation}", "hh") + "-index.dat"
+            ispidx_hh = FixedMemMap(str(out_dir.joinpath(file_name)))
+            ispidx_hh.buildbuffer(36, np.asarray(source["/conditions/index/hh/date_time"].data).size)
+
+            ispidx_hh.writekey(0, 64, 36, np.asarray(source["/conditions/index/hh/date_time"].data), "uint64")
+            ispidx_hh.writekey(64, 64, 36, np.asarray(source["/conditions/index/hh/delta_time"].data), "uint64")
+            ispidx_hh.writekey(128, 32, 36, np.asarray(source["/conditions/index/hh/delta_size"].data), "uint32")
+            ispidx_hh.writekey(160, 32, 36, np.asarray(source["/conditions/index/hh/data_units_offset"].data), "uint32")
+            ispidx_hh.writekey(192, 64, 36, np.asarray(source["/conditions/index/hh/byte_offset"].data), "uint64")
+            ispidx_hh.writekey(256, 8, 36, np.asarray(source["/conditions/index/hh/var_size_flag"].data), "bool")
+
+            ispidx_hh.savebuffer()
+            ispidx_hh.reset()
+
+        if L0Writers.exists(source, "/conditions/hv/packet_sequence_count"):
+
+            file_name = file_name_pattern.replace("{polarisation}", "hv") + ".dat"
+            ispdat_hv = MemMap(str(out_dir.joinpath(file_name)))
+            ispdat_hv.buildbuffer(np.asarray(source["/conditions/hv/packet_data_length"].data))
+
+            ispdat_hv.writekey(0, 3, np.asarray(source["/conditions/packet_version"].data), "s_uint8")
+            ispdat_hv.writekey(3, 1, np.asarray(source["/conditions/packet_type"].data), "s_bool")
+            ispdat_hv.writekey(4, 1, np.asarray(source["/conditions/secondary_header_flag"].data), "s_bool")
+            ispdat_hv.writekey(5, 7, np.asarray(source["/conditions/PID"].data), "s_uint8")
+            ispdat_hv.writekey(12, 4, np.asarray(source["/conditions/pcat"].data), "s_uint8")
+            ispdat_hv.writekey(16, 2, np.asarray(source["/conditions/sequence_flag"].data), "s_uint8")
+            ispdat_hv.writekey(18, 14, np.asarray(source["/conditions/hv/packet_sequence_count"].data), "uint16")
+            ispdat_hv.writekey(32, 16, np.asarray(source["/conditions/hv/packet_data_length"].data), "uint8")
+            ispdat_hv.writekey(48, 32, np.asarray(source["/coordinates/hv/coarse_time"].data), "uint32")
+            ispdat_hv.writekey(80, 16, np.asarray(source["/coordinates/hv/fine_time"].data), "uint16")
+            ispdat_hv.writekey(96, 32, np.asarray(source["/conditions/sync_marker"].data), "s_uint32")
+            ispdat_hv.writekey(128, 32, np.asarray(source["/conditions/datatake_id"].data), "s_uint32")
+            ispdat_hv.writekey(160, 8, np.asarray(source["/conditions/ecc_number"].data), "s_uint8")
+            ispdat_hv.writekey(169, 3, np.asarray(source["/conditions/test_mode"].data), "s_uint8")
+            ispdat_hv.writekey(172, 4, np.asarray(source["/conditions/hv/rx_channel"].data), "s_uint8")
+            ispdat_hv.writekey(176, 32, np.asarray(source["/conditions/instrument_configuration_id"].data), "s_uint32")
+            ispdat_hv.writekey(208, 8, np.asarray(source["/coordinates/hv/dataword_index"].data), "uint8")
+            ispdat_hv.writekey(216, 16, np.asarray(source["/coordinates/hv/dataword"].data), "uint16")
+            ispdat_hv.writekey(232, 32, np.asarray(source["/conditions/hv/space_packet_count"].data), "uint32")
+            ispdat_hv.writekey(264, 32, np.asarray(source["/conditions/hv/pri_count"].data), "uint32")
+            ispdat_hv.writekey(296, 1, np.asarray(source["/conditions/hv/error_flag"].data), "bool")
+            ispdat_hv.writekey(299, 5, np.asarray(source["/conditions/hv/baq_mode"].data), "uint8")
+            ispdat_hv.writekey(304, 8, np.asarray(source["/conditions/hv/baq_length"].data), "uint8")
+            ispdat_hv.writekey(320, 8, np.asarray(source["/conditions/hv/range_decimation"].data), "uint8")
+            ispdat_hv.writekey(328, 8, np.asarray(source["/conditions/hv/rx_gain"].data), "uint8")
+            ispdat_hv.writekey(336, 16, np.asarray(source["/conditions/hv/tx_ramp_rate"].data), "uint16")
+            ispdat_hv.writekey(352, 16, np.asarray(source["/conditions/hv/tx_pulse_start_freq"].data), "uint16")
+            ispdat_hv.writekey(368, 24, np.asarray(source["/conditions/hv/tx_pulse_length"].data), "uint32")
+            ispdat_hv.writekey(395, 5, np.asarray(source["/conditions/hv/rank"].data), "uint8")
+            ispdat_hv.writekey(400, 24, np.asarray(source["/conditions/hv/pri"].data), "uint32")
+            ispdat_hv.writekey(424, 24, np.asarray(source["/conditions/hv/swst"].data), "uint32")
+            ispdat_hv.writekey(448, 24, np.asarray(source["/conditions/hv/swl"].data), "uint32")
+            ispdat_hv.writekey(472, 48, np.asarray(source["/conditions/hv/ssb_message"].data), "bytearray")
+            ispdat_hv.writekey(520, 16, np.asarray(source["/conditions/hv/number_of_quads"].data), "uint16")
+            ispdat_hv.writekey(544, -1, np.asarray(source["/measurements/hv/user_data"].data), "var_bytearray")
+
+            ispdat_hv.savebuffer()
+            ispdat_hv.reset()
+
+            file_name = file_name_pattern.replace("{polarisation}", "hv") + "-annot.dat"
+            ispann_hv = FixedMemMap(str(out_dir.joinpath(file_name)))
+            ispann_hv.buildbuffer(26, np.asarray(source["/conditions/hv/packet_data_length"].data).size)
+
+            ispann_hv.writekey(0, 16, 26, np.asarray(source["/coordinates/sensing_time/hv/days"].data), "uint16")
+            ispann_hv.writekey(16, 32, 26, np.asarray(source["/coordinates/sensing_time/hv/millisec"].data), "uint32")
+            ispann_hv.writekey(48, 16, 26, np.asarray(source["/coordinates/sensing_time/hv/microsec"].data), "uint16")
+            ispann_hv.writekey(48, 16, 26, np.asarray(source["/coordinates/sensing_time/hv/microsec"].data), "uint16")
+            ispann_hv.writekey(64, 16, 26, np.asarray(source["/coordinates/downlink_time/hv/days"].data), "uint16")
+            ispann_hv.writekey(80, 32, 26, np.asarray(source["/coordinates/downlink_time/hv/millisec"].data), "uint32")
+            ispann_hv.writekey(112, 16, 26, np.asarray(source["/coordinates/downlink_time/hv/microsec"].data), "uint16")
+            ispann_hv.writekey(128, 16, 26, np.asarray(source["/conditions/hv/packet_data_length"].data), "uint16")
+            ispann_hv.writekey(144, 16, 26, np.asarray(source["/conditions/hv/frames"].data), "uint16")
+            ispann_hv.writekey(160, 16, 26, np.asarray(source["/conditions/hv/missing_frames"].data), "uint16")
+            ispann_hv.writekey(176, 8, 26, np.asarray(source["/conditions/hv/crc_flag"].data), "bool")
+            ispann_hv.writekey(184, 1, 26, np.asarray(source["/conditions/hv/vcid_present_flag"].data), "bool")
+            ispann_hv.writekey(186, 6, 26, np.asarray(source["/conditions/hv/vcid"].data), "unit8")
+            ispann_hv.writekey(192, 2, 26, np.asarray(source["/conditions/hv/channel"].data), "s_unit8")
+
+            ispann_hv.savebuffer()
+            ispann_hv.reset()
+
+            file_name = file_name_pattern.replace("{polarisation}", "hv") + "-index.dat"
+            ispidx_hv = FixedMemMap(str(out_dir.joinpath(file_name)))
+            ispidx_hv.buildbuffer(36, np.asarray(source["/conditions/index/hv/date_time"].data).size)
+
+            ispidx_hv.writekey(0, 64, 36, np.asarray(source["/conditions/index/hv/date_time"].data), "uint64")
+            ispidx_hv.writekey(64, 64, 36, np.asarray(source["/conditions/index/hv/delta_time"].data), "uint64")
+            ispidx_hv.writekey(128, 32, 36, np.asarray(source["/conditions/index/hv/delta_size"].data), "uint32")
+            ispidx_hv.writekey(160, 32, 36, np.asarray(source["/conditions/index/hv/data_units_offset"].data), "uint32")
+            ispidx_hv.writekey(192, 64, 36, np.asarray(source["/conditions/index/hv/byte_offset"].data), "uint64")
+            ispidx_hv.writekey(256, 8, 36, np.asarray(source["/conditions/index/hv/var_size_flag"].data), "bool")
+
+            ispidx_hv.savebuffer()
+            ispidx_hv.reset()
+
+        if L0Writers.exists(source, "/conditions/vv/packet_sequence_count"):
+
+            file_name = file_name_pattern.replace("{polarisation}", "vv") + ".dat"
+            ispdat_vv = MemMap(str(out_dir.joinpath(file_name)))
+            ispdat_vv.buildbuffer(np.asarray(source["/conditions/vv/packet_data_length"].data))
+
+            ispdat_vv.writekey(0, 3, np.asarray(source["/conditions/packet_version"].data), "s_uint8")
+            ispdat_vv.writekey(3, 1, np.asarray(source["/conditions/packet_type"].data), "s_bool")
+            ispdat_vv.writekey(4, 1, np.asarray(source["/conditions/secondary_header_flag"].data), "s_bool")
+            ispdat_vv.writekey(5, 7, np.asarray(source["/conditions/PID"].data), "s_uint8")
+            ispdat_vv.writekey(12, 4, np.asarray(source["/conditions/pcat"].data), "s_uint8")
+            ispdat_vv.writekey(16, 2, np.asarray(source["/conditions/sequence_flag"].data), "s_uint8")
+            ispdat_vv.writekey(18, 14, np.asarray(source["/conditions/vv/packet_sequence_count"].data), "uint16")
+            ispdat_vv.writekey(32, 16, np.asarray(source["/conditions/vv/packet_data_length"].data), "uint8")
+            ispdat_vv.writekey(48, 32, np.asarray(source["/coordinates/vv/coarse_time"].data), "uint32")
+            ispdat_vv.writekey(80, 16, np.asarray(source["/coordinates/vv/fine_time"].data), "uint16")
+            ispdat_vv.writekey(96, 32, np.asarray(source["/conditions/sync_marker"].data), "s_uint32")
+            ispdat_vv.writekey(128, 32, np.asarray(source["/conditions/datatake_id"].data), "s_uint32")
+            ispdat_vv.writekey(160, 8, np.asarray(source["/conditions/ecc_number"].data), "s_uint8")
+            ispdat_vv.writekey(169, 3, np.asarray(source["/conditions/test_mode"].data), "s_uint8")
+            ispdat_vv.writekey(172, 4, np.asarray(source["/conditions/vv/rx_channel"].data), "s_uint8")
+            ispdat_vv.writekey(176, 32, np.asarray(source["/conditions/instrument_configuration_id"].data), "s_uint32")
+            ispdat_vv.writekey(208, 8, np.asarray(source["/coordinates/vv/dataword_index"].data), "uint8")
+            ispdat_vv.writekey(216, 16, np.asarray(source["/coordinates/vv/dataword"].data), "uint16")
+            ispdat_vv.writekey(232, 32, np.asarray(source["/conditions/vv/space_packet_count"].data), "uint32")
+            ispdat_vv.writekey(264, 32, np.asarray(source["/conditions/vv/pri_count"].data), "uint32")
+            ispdat_vv.writekey(296, 1, np.asarray(source["/conditions/vv/error_flag"].data), "bool")
+            ispdat_vv.writekey(299, 5, np.asarray(source["/conditions/vv/baq_mode"].data), "uint8")
+            ispdat_vv.writekey(304, 8, np.asarray(source["/conditions/vv/baq_length"].data), "uint8")
+            ispdat_vv.writekey(320, 8, np.asarray(source["/conditions/vv/range_decimation"].data), "uint8")
+            ispdat_vv.writekey(328, 8, np.asarray(source["/conditions/vv/rx_gain"].data), "uint8")
+            ispdat_vv.writekey(336, 16, np.asarray(source["/conditions/vv/tx_ramp_rate"].data), "uint16")
+            ispdat_vv.writekey(352, 16, np.asarray(source["/conditions/vv/tx_pulse_start_freq"].data), "uint16")
+            ispdat_vv.writekey(368, 24, np.asarray(source["/conditions/vv/tx_pulse_length"].data), "uint32")
+            ispdat_vv.writekey(395, 5, np.asarray(source["/conditions/vv/rank"].data), "uint8")
+            ispdat_vv.writekey(400, 24, np.asarray(source["/conditions/vv/pri"].data), "uint32")
+            ispdat_vv.writekey(424, 24, np.asarray(source["/conditions/vv/swst"].data), "uint32")
+            ispdat_vv.writekey(448, 24, np.asarray(source["/conditions/vv/swl"].data), "uint32")
+            ispdat_vv.writekey(472, 48, np.asarray(source["/conditions/vv/ssb_message"].data), "bytearray")
+            ispdat_vv.writekey(520, 16, np.asarray(source["/conditions/vv/number_of_quads"].data), "uint16")
+            ispdat_vv.writekey(544, -1, np.asarray(source["/measurements/vv/user_data"].data), "var_bytearray")
+
+            ispdat_vv.savebuffer()
+            ispdat_vv.reset()
+
+            file_name = file_name_pattern.replace("{polarisation}", "vv") + "-annot.dat"
+            ispann_vv = FixedMemMap(str(out_dir.joinpath(file_name)))
+            ispann_vv.buildbuffer(26, np.asarray(source["/conditions/vv/packet_data_length"].data).size)
+
+            ispann_vv.writekey(0, 16, 26, np.asarray(source["/coordinates/sensing_time/vv/days"].data), "uint16")
+            ispann_vv.writekey(16, 32, 26, np.asarray(source["/coordinates/sensing_time/vv/millisec"].data), "uint32")
+            ispann_vv.writekey(48, 16, 26, np.asarray(source["/coordinates/sensing_time/vv/microsec"].data), "uint16")
+            ispann_vv.writekey(48, 16, 26, np.asarray(source["/coordinates/sensing_time/vv/microsec"].data), "uint16")
+            ispann_vv.writekey(64, 16, 26, np.asarray(source["/coordinates/downlink_time/vv/days"].data), "uint16")
+            ispann_vv.writekey(80, 32, 26, np.asarray(source["/coordinates/downlink_time/vv/millisec"].data), "uint32")
+            ispann_vv.writekey(112, 16, 26, np.asarray(source["/coordinates/downlink_time/vv/microsec"].data), "uint16")
+            ispann_vv.writekey(128, 16, 26, np.asarray(source["/conditions/vv/packet_data_length"].data), "uint16")
+            ispann_vv.writekey(144, 16, 26, np.asarray(source["/conditions/vv/frames"].data), "uint16")
+            ispann_vv.writekey(160, 16, 26, np.asarray(source["/conditions/vv/missing_frames"].data), "uint16")
+            ispann_vv.writekey(176, 8, 26, np.asarray(source["/conditions/vv/crc_flag"].data), "bool")
+            ispann_vv.writekey(184, 1, 26, np.asarray(source["/conditions/vv/vcid_present_flag"].data), "bool")
+            ispann_vv.writekey(186, 6, 26, np.asarray(source["/conditions/vv/vcid"].data), "unit8")
+            ispann_vv.writekey(192, 2, 26, np.asarray(source["/conditions/vv/channel"].data), "s_unit8")
+
+            ispann_vv.savebuffer()
+            ispann_vv.reset()
+
+            file_name = file_name_pattern.replace("{polarisation}", "vv") + "-index.dat"
+            ispidx_vv = FixedMemMap(str(out_dir.joinpath(file_name)))
+            ispidx_vv.buildbuffer(36, np.asarray(source["/conditions/index/vv/date_time"].data).size)
+
+            ispidx_vv.writekey(0, 64, 36, np.asarray(source["/conditions/index/vv/date_time"].data), "uint64")
+            ispidx_vv.writekey(64, 64, 36, np.asarray(source["/conditions/index/vv/delta_time"].data), "uint64")
+            ispidx_vv.writekey(128, 32, 36, np.asarray(source["/conditions/index/vv/delta_size"].data), "uint32")
+            ispidx_vv.writekey(160, 32, 36, np.asarray(source["/conditions/index/vv/data_units_offset"].data), "uint32")
+            ispidx_vv.writekey(192, 64, 36, np.asarray(source["/conditions/index/vv/byte_offset"].data), "uint64")
+            ispidx_vv.writekey(256, 8, 36, np.asarray(source["/conditions/index/vv/var_size_flag"].data), "bool")
+
+            ispidx_vv.savebuffer()
+            ispidx_vv.reset()
+
+        if L0Writers.exists(source, "/conditions/vh/packet_sequence_count"):
+
+            file_name = file_name_pattern.replace("{polarisation}", "vh") + ".dat"
+            ispdat_vh = MemMap(str(out_dir.joinpath(file_name)))
+            ispdat_vh.buildbuffer(np.asarray(source["/conditions/vh/packet_data_length"].data))
+
+            ispdat_vh.writekey(0, 3, np.asarray(source["/conditions/packet_version"].data), "s_uint8")
+            ispdat_vh.writekey(3, 1, np.asarray(source["/conditions/packet_type"].data), "s_bool")
+            ispdat_vh.writekey(4, 1, np.asarray(source["/conditions/secondary_header_flag"].data), "s_bool")
+            ispdat_vh.writekey(5, 7, np.asarray(source["/conditions/PID"].data), "s_uint8")
+            ispdat_vh.writekey(12, 4, np.asarray(source["/conditions/pcat"].data), "s_uint8")
+            ispdat_vh.writekey(16, 2, np.asarray(source["/conditions/sequence_flag"].data), "s_uint8")
+            ispdat_vh.writekey(18, 14, np.asarray(source["/conditions/vh/packet_sequence_count"].data), "uint16")
+            ispdat_vh.writekey(32, 16, np.asarray(source["/conditions/vh/packet_data_length"].data), "uint8")
+            ispdat_vh.writekey(48, 32, np.asarray(source["/coordinates/vh/coarse_time"].data), "uint32")
+            ispdat_vh.writekey(80, 16, np.asarray(source["/coordinates/vh/fine_time"].data), "uint16")
+            ispdat_vh.writekey(96, 32, np.asarray(source["/conditions/sync_marker"].data), "s_uint32")
+            ispdat_vh.writekey(128, 32, np.asarray(source["/conditions/datatake_id"].data), "s_uint32")
+            ispdat_vh.writekey(160, 8, np.asarray(source["/conditions/ecc_number"].data), "s_uint8")
+            ispdat_vh.writekey(169, 3, np.asarray(source["/conditions/test_mode"].data), "s_uint8")
+            ispdat_vh.writekey(172, 4, np.asarray(source["/conditions/vh/rx_channel"].data), "s_uint8")
+            ispdat_vh.writekey(176, 32, np.asarray(source["/conditions/instrument_configuration_id"].data), "s_uint32")
+            ispdat_vh.writekey(208, 8, np.asarray(source["/coordinates/vh/dataword_index"].data), "uint8")
+            ispdat_vh.writekey(216, 16, np.asarray(source["/coordinates/vh/dataword"].data), "uint16")
+            ispdat_vh.writekey(232, 32, np.asarray(source["/conditions/vh/space_packet_count"].data), "uint32")
+            ispdat_vh.writekey(264, 32, np.asarray(source["/conditions/vh/pri_count"].data), "uint32")
+            ispdat_vh.writekey(296, 1, np.asarray(source["/conditions/vh/error_flag"].data), "bool")
+            ispdat_vh.writekey(299, 5, np.asarray(source["/conditions/vh/baq_mode"].data), "uint8")
+            ispdat_vh.writekey(304, 8, np.asarray(source["/conditions/vh/baq_length"].data), "uint8")
+            ispdat_vh.writekey(320, 8, np.asarray(source["/conditions/vh/range_decimation"].data), "uint8")
+            ispdat_vh.writekey(328, 8, np.asarray(source["/conditions/vh/rx_gain"].data), "uint8")
+            ispdat_vh.writekey(336, 16, np.asarray(source["/conditions/vh/tx_ramp_rate"].data), "uint16")
+            ispdat_vh.writekey(352, 16, np.asarray(source["/conditions/vh/tx_pulse_start_freq"].data), "uint16")
+            ispdat_vh.writekey(368, 24, np.asarray(source["/conditions/vh/tx_pulse_length"].data), "uint32")
+            ispdat_vh.writekey(395, 5, np.asarray(source["/conditions/vh/rank"].data), "uint8")
+            ispdat_vh.writekey(400, 24, np.asarray(source["/conditions/vh/pri"].data), "uint32")
+            ispdat_vh.writekey(424, 24, np.asarray(source["/conditions/vh/swst"].data), "uint32")
+            ispdat_vh.writekey(448, 24, np.asarray(source["/conditions/vh/swl"].data), "uint32")
+            ispdat_vh.writekey(472, 48, np.asarray(source["/conditions/vh/ssb_message"].data), "bytearray")
+            ispdat_vh.writekey(520, 16, np.asarray(source["/conditions/vh/number_of_quads"].data), "uint16")
+            ispdat_vh.writekey(544, -1, np.asarray(source["/measurements/vh/user_data"].data), "var_bytearray")
+
+            ispdat_vh.savebuffer()
+            ispdat_vh.reset()
+
+            file_name = file_name_pattern.replace("{polarisation}", "vh") + "-annot.dat"
+            ispann_vh = FixedMemMap(str(out_dir.joinpath(file_name)))
+            ispann_vh.buildbuffer(26, np.asarray(source["/conditions/vh/packet_data_length"].data).size)
+
+            ispann_vh.writekey(0, 16, 26, np.asarray(source["/coordinates/sensing_time/vh/days"].data), "uint16")
+            ispann_vh.writekey(16, 32, 26, np.asarray(source["/coordinates/sensing_time/vh/millisec"].data), "uint32")
+            ispann_vh.writekey(48, 16, 26, np.asarray(source["/coordinates/sensing_time/vh/microsec"].data), "uint16")
+            ispann_vh.writekey(48, 16, 26, np.asarray(source["/coordinates/sensing_time/vh/microsec"].data), "uint16")
+            ispann_vh.writekey(64, 16, 26, np.asarray(source["/coordinates/downlink_time/vh/days"].data), "uint16")
+            ispann_vh.writekey(80, 32, 26, np.asarray(source["/coordinates/downlink_time/vh/millisec"].data), "uint32")
+            ispann_vh.writekey(112, 16, 26, np.asarray(source["/coordinates/downlink_time/vh/microsec"].data), "uint16")
+            ispann_vh.writekey(128, 16, 26, np.asarray(source["/conditions/vh/packet_data_length"].data), "uint16")
+            ispann_vh.writekey(144, 16, 26, np.asarray(source["/conditions/vh/frames"].data), "uint16")
+            ispann_vh.writekey(160, 16, 26, np.asarray(source["/conditions/vh/missing_frames"].data), "uint16")
+            ispann_vh.writekey(176, 8, 26, np.asarray(source["/conditions/vh/crc_flag"].data), "bool")
+            ispann_vh.writekey(184, 1, 26, np.asarray(source["/conditions/vh/vcid_present_flag"].data), "bool")
+            ispann_vh.writekey(186, 6, 26, np.asarray(source["/conditions/vh/vcid"].data), "unit8")
+            ispann_vh.writekey(192, 2, 26, np.asarray(source["/conditions/vh/channel"].data), "s_unit8")
+
+            ispann_vh.savebuffer()
+            ispann_vh.reset()
+
+            file_name = file_name_pattern.replace("{polarisation}", "vh") + "-index.dat"
+            ispidx_vh = FixedMemMap(str(out_dir.joinpath(file_name)))
+            ispidx_vh.buildbuffer(36, np.asarray(source["/conditions/index/vh/date_time"].data).size)
+
+            ispidx_vh.writekey(0, 64, 36, np.asarray(source["/conditions/index/vh/date_time"].data), "unit64")
+            ispidx_vh.writekey(64, 64, 36, np.asarray(source["/conditions/index/vh/delta_time"].data), "unit64")
+            ispidx_vh.writekey(128, 32, 36, np.asarray(source["/conditions/index/vh/delta_size"].data), "uint32")
+            ispidx_vh.writekey(160, 32, 36, np.asarray(source["/conditions/index/vh/data_units_offset"].data), "uint32")
+            ispidx_vh.writekey(192, 64, 36, np.asarray(source["/conditions/index/vh/byte_offset"].data), "uint64")
+            ispidx_vh.writekey(256, 8, 36, np.asarray(source["/conditions/index/vh/var_size_flag"].data), "bool")
+
+            ispidx_vh.savebuffer()
+            ispidx_vh.reset()
+
+        cur_file_path = Path(__file__).absolute()
+        templates_folder_path = cur_file_path.parent.joinpath("templates")
+        env = Environment(loader=FileSystemLoader(templates_folder_path), autoescape=True)
+        templateS1L0 = env.get_template("S1_L0_manifest.xml")
+        attrs = {"PRODUCT": source.attrs, "conditions": source["conditions"].attrs}
+        output = templateS1L0.render(attrs)
+
+        with open(str(out_dir.joinpath("manifest.safe")), "w") as f:
+            f.write(output)
+
+    @staticmethod
+    def exists(product: EOProduct, the_path: str) -> bool:
+
+        try:
+            product[the_path]
+            return True
+        except KeyError:
+            return False

@@ -30,7 +30,8 @@ def renderer(template_name: str, **parameters: Any) -> str:
         # Create a copy of dictionary to be printed, but remove keys that should not be displayed.
         # Do not modify directly on <<value>> since it's used for eo_variable.attrs.
         printable_dict = copy.deepcopy(value)
-        printable_dict.pop("_ARRAY_DIMENSIONS", None)
+        [printable_dict.pop(attr, None) for attr in value.keys() if attr.startswith("_")]
+        # printable_dict.pop("_ARRAY_DIMENSIONS", None)
         return pprint.pformat(conv(printable_dict), indent=4)
 
     dir_path = Path(__file__).resolve().parent

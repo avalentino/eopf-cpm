@@ -918,14 +918,13 @@ class L0Writers:
     @staticmethod
     def S2L0Writer(source: EOProduct, url: str) -> None:
 
-        from eopf.product.core import EOVariable
+        import re
 
         bandNames = ["01", "02", "03", "04", "05", "06", "07", "08", "08A", "09", "10", "11", "12"]
 
-        granule_var = source["/coordinates/granule"]
-        if isinstance(granule_var, EOVariable):
-            granule_name = str(source["/coordinates/granule"].data.compute())  # type: ignore
-            file_name_pattern = granule_name[:-6] + "B{idx}"
+        if "granule" in source.attrs:
+            granule_name = source.attrs["granule"]
+            file_name_pattern = re.sub("_N\d\d\.\d\d", "B{idx}", granule_name)
         else:
             granule_name = "unknown_granule"
             file_name_pattern = "ISP_B{idx}"

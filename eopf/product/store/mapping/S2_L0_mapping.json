@@ -8,7 +8,7 @@
       {
          "short_name": "granule",
          "source_path": "GRANULE/S2*",
-         "target_path": "/coordinates/granule",
+         "target_path": "",
          "item_format": "granule_to_variable"
       },
       {

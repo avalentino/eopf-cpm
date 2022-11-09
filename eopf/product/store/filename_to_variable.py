@@ -92,7 +92,7 @@ class FilenameToVariableAccessor(EOReadOnlyStore):
 
 
 class GranuleToVariableAccessor(EOReadOnlyStore):
-    """Convert Filename in measurement of legacy product to a specific variable"""
+    """Return granule name of S2 L0 products"""
 
     _fsmap: Optional[fsspec.FSMap] = None
 
@@ -110,8 +110,10 @@ class GranuleToVariableAccessor(EOReadOnlyStore):
         from glob import glob
         from pathlib import Path
 
-        granule = Path(glob(self.url)[0]).name
-        return EOVariable(data=granule)
+        from eopf.product.core import EOGroup
+
+        granule = str(Path(glob(self.url)[0]).name)
+        return EOGroup("granule", attrs={"granule": granule})
 
     def __len__(self) -> int:
         return 0

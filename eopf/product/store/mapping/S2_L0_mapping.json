@@ -6,6 +6,12 @@
     },
     "data_mapping": [
       {
+         "short_name": "granule",
+         "source_path": "GRANULE/S2*",
+         "target_path": "/coordinates/granule",
+         "item_format": "granule_to_variable"
+      },
+      {
             "short_name": "packet_version",
             "source_path": "GRANULE/S2*/IMG_DATA/S2*_B*.bin:(160,163,3)",
             "target_path": "/conditions/packet_version",

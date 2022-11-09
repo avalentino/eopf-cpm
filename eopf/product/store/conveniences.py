@@ -67,7 +67,7 @@ def convert(
             source_eop = EOProduct("source_product", storage=source)
             source_eop.open()
             source_eop.load()
-            if target.product_type == "S1_L0":
+            if target.product_type == "S1_L0":  # type: ignore
                 L0Writers.S1L0Writer(source_eop, target.url)
             else:
                 L0Writers.S2L0Writer(source_eop, target.url)

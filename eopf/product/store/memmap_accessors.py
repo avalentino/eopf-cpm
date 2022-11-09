@@ -918,10 +918,20 @@ class L0Writers:
     @staticmethod
     def S2L0Writer(source: EOProduct, url: str) -> None:
 
+        from eopf.product.core import EOVariable
+
         bandNames = ["01", "02", "03", "04", "05", "06", "07", "08", "08A", "09", "10", "11", "12"]
-        file_name_pattern = "ISP_B{idx}"
+
+        granule_var = source["/coordinates/granule"]
+        if isinstance(granule_var, EOVariable):
+            granule_name = str(source["/coordinates/granule"].data.compute())  # type: ignore
+            file_name_pattern = granule_name[:-6] + "B{idx}"
+        else:
+            granule_name = "unknown_granule"
+            file_name_pattern = "ISP_B{idx}"
+
         out_dir = Path(url)
-        out_dir = out_dir.joinpath("GRANULE/granule_name/IMG_DATA")
+        out_dir = out_dir.joinpath("GRANULE", granule_name, "IMG_DATA")
         out_dir.mkdir(parents=True, exist_ok=True)
 
         for name in bandNames:

@@ -389,8 +389,8 @@ def compare_values_in_stores(
         # fmt: off
         (lazy_fixture("S1_L0"), lazy_fixture("S1_L0_MAPPING"), ".zarr", EOZarrStore, 116),
         (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".zarr", EOZarrStore, 116),
-        (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".cog", EOCogStore, 116),
-        # (lazy_fixture("S2_L0"), lazy_fixture("S2_L0_MAPPING"), ".zarr", EOZarrStore, 0,),
+        # a manual test was conducted in SDE shared/cpm/notebooks/S1GRDH_COG.ipynb
+        # (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".cog", EOCogStore, 116),
         (lazy_fixture("S3_L0"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".cog", EOCogStore, 0),

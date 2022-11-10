@@ -4,6 +4,28 @@ from eopf.product.store.abstract import EOProductStore
 from eopf.product.utils import join_path
 
 
+def check_kwargs(connection_kwargs: dict[str, Any]) -> dict[str, Any]:
+    other_accepted_kwargs = ["delayed_writing", "s3", "storage_options"]
+    mandatory_storage_keys = ["key", "secret", "client_kwargs"]
+    mandatory_client_keys = ["endpoint_url", "region_name"]
+    if not connection_kwargs:
+        # if kwargs are not defined
+        return {}
+
+    # Do not modify if kwargs contains any other arguments different that connection's one.
+    if any([other_key in connection_kwargs.keys() for other_key in other_accepted_kwargs]):
+        return connection_kwargs
+
+    # check storage keys
+    if not all([key in connection_kwargs.keys() for key in mandatory_storage_keys]):
+        raise ValueError("S3 credentials dict must contain key, secret, client_kwargs at top level")
+    # check client keys
+    if not all([key in connection_kwargs["client_kwargs"].keys() for key in mandatory_client_keys]):
+        raise ValueError("S3 credentials dict must contain endpoint_url and region name in client kwargs")
+    # place credentials into another container with "storage_options", used by s3fs connector.
+    return dict(storage_options=connection_kwargs)
+
+
 def convert(
     source: EOProductStore,
     target: EOProductStore,
@@ -45,6 +67,16 @@ def convert(
 
             target._reconversion_attrs = np.asarray(source["conditions/packet_data_length"].data)
 
+    def _pass_cog_attrs() -> None:
+
+        if source.product_type == "S1_L1":  # type: ignore
+            # for s1 l1 cog store needs the sub_image values
+            flag_values = source["coordinates/images/polarisation"].attrs["flag_values"]
+            flag_meanings = source["coordinates/images/polarisation"].attrs["flag_meanings"]
+            values = source["coordinates/images/polarisation"].data
+            dict_polarisation = {"flag_values": flag_values, "flag_meanings": flag_meanings, "values": values}
+            target._reconversion_attrs = dict_polarisation
+
     def _convert(level: list[str]) -> None:
         if len(level) == 1:
             node_path = ""
@@ -74,15 +106,22 @@ def convert(
         else:
             _convert([""])
 
+    source_kwargs = check_kwargs(source_kwargs)
+    target_kwargs = check_kwargs(target_kwargs)
     source_kwargs.setdefault("mode", "r")
     target_kwargs.setdefault("mode", "w")
 
-    from eopf.product.store import EOSafeStore
+    from eopf.product.store import EOCogStore, EOSafeStore
 
     with (open_store(source, **source_kwargs), open_store(target, **target_kwargs)):
         if isinstance(target, EOSafeStore):
+            # reconversion from zarr may need some additional attrs
             _pass_reconversion_attrs()
             _reconvert()
+        elif isinstance(source, EOSafeStore) and isinstance(target, EOCogStore):
+            # S1 L1 needs addionat attrs for conversion to cog format
+            _pass_cog_attrs()
+            _convert([""])
         else:
             _convert([""])
     return target

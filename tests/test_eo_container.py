@@ -18,7 +18,6 @@ from eopf.exceptions import (
 from eopf.product.conveniences import init_product
 from eopf.product.core import EOGroup, EOProduct, EOVariable
 from eopf.product.core.eo_container import EOContainer
-from eopf.product.core.eo_object import _DIMENSIONS_NAME
 from eopf.product.store import EOProductStore, EOZarrStore
 from eopf.product.utils import upsplit_eo_path
 
@@ -443,28 +442,27 @@ def test_product_tree(product, capsys):
 def test_hierarchy_html(product: EOProduct):
     tree = etree.HTML(product._repr_html_())
     tree_structure = compute_tree_structure(tree)
-    dim_attr_key = _DIMENSIONS_NAME
     assert tree_structure == {
         "product_name": {
             "coordinates": {
                 "coord_a": {
                     "dims": ("c1",),
-                    "attrs": {dim_attr_key: tuple(["c1"])},
+                    "attrs": {},
                     "coords": ["/coordinates/coord_a"],
                 },
                 "coord_b": {
                     "dims": ("c3",),
-                    "attrs": {dim_attr_key: tuple(["c3"])},
+                    "attrs": {},
                     "coords": ["/coordinates/coord_b"],
                 },
                 "coord_d": {
                     "dims": ("c2",),
-                    "attrs": {dim_attr_key: tuple(["c2"])},
+                    "attrs": {},
                     "coords": ["/coordinates/g1/coord_c", "/coordinates/coord_d"],
                 },
                 "g1": {
                     "coord_c": {
-                        "attrs": {dim_attr_key: tuple(["c2"])},
+                        "attrs": {},
                         "coords": ["/coordinates/g1/coord_c", "/coordinates/coord_d"],
                         "dims": ("c2",),
                     },
@@ -482,16 +480,16 @@ def test_hierarchy_html(product: EOProduct):
                         "variable_b": {"dims": (), "attrs": {}, "coords": []},
                         "variable_c": {
                             "dims": ("c1", "c2"),
-                            "attrs": {dim_attr_key: tuple(["c1", "c2"])},
+                            "attrs": {},
                             "coords": ["/coordinates/g1/coord_c", "/coordinates/coord_a", "/coordinates/coord_d"],
                         },
                         "variable_d": {
                             "dims": ("dim_0", "dim_1"),
-                            "attrs": {dim_attr_key: tuple(["dim_0", "dim_1"])},
+                            "attrs": {},
                             "coords": [],
                         },
                         "dims": (),
-                        "attrs": {dim_attr_key: ["c1"]},
+                        "attrs": {},
                         "coords": [],
                     },
                     "group2b": {
@@ -503,7 +501,7 @@ def test_hierarchy_html(product: EOProduct):
                     },
                     "variable_a": {"dims": (), "attrs": {}, "coords": []},
                     "dims": (),
-                    "attrs": {dim_attr_key: tuple(["c1", "c2", "group2"])},
+                    "attrs": {},
                     "coords": [],
                 },
                 "group3": {

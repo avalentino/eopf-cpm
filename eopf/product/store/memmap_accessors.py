@@ -954,19 +954,19 @@ class L0Writers:
             ispdat.writekey(
                 16,
                 16,
-                np.asarray(source["/conditions/band" + name + "/dfep/downlink_time/days"].data),
+                np.asarray(source["/coordinates/band" + name + "/dfep/downlink_time/days"].data),
                 "uint16",
             )
             ispdat.writekey(
                 32,
                 32,
-                np.asarray(source["/conditions/band" + name + "/dfep/downlink_time/millisecs"].data),
+                np.asarray(source["/coordinates/band" + name + "/dfep/downlink_time/millisecs"].data),
                 "uint32",
             )
             ispdat.writekey(
                 64,
                 16,
-                np.asarray(source["/conditions/band" + name + "/dfep/downlink_time/microsecs"].data),
+                np.asarray(source["/coordinates/band" + name + "/dfep/downlink_time/microsecs"].data),
                 "uint16",
             )
             ispdat.writekey(

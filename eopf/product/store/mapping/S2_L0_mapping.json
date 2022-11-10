@@ -126,7 +126,7 @@
      {
         "short_name":"dfep_days_band01",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B01.bin:(16,32,16)",
-        "target_path":"/conditions/band01/dfep/downlink_time/days",
+        "target_path":"/coordinates/band01/dfep/downlink_time/days",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -143,7 +143,7 @@
      {
         "short_name":"dfep_millisecs_band01",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B01.bin:(32,64,32)",
-        "target_path":"/conditions/band01/dfep/downlink_time/millisecs",
+        "target_path":"/coordinates/band01/dfep/downlink_time/millisecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint32"
@@ -160,7 +160,7 @@
      {
         "short_name":"dfep_microsecs_band01",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B01.bin:(64,80,16)",
-        "target_path":"/conditions/band01/dfep/downlink_time/microsecs",
+        "target_path":"/coordinates/band01/dfep/downlink_time/microsecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -499,7 +499,7 @@
      {
         "short_name":"dfep_days_band02",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B02.bin:(16,32,16)",
-        "target_path":"/conditions/band02/dfep/downlink_time/days",
+        "target_path":"/coordinates/band02/dfep/downlink_time/days",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -516,7 +516,7 @@
      {
         "short_name":"dfep_millisecs_band02",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B02.bin:(32,64,32)",
-        "target_path":"/conditions/band02/dfep/downlink_time/millisecs",
+        "target_path":"/coordinates/band02/dfep/downlink_time/millisecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint32"
@@ -533,7 +533,7 @@
      {
         "short_name":"dfep_microsecs_band02",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B02.bin:(64,80,16)",
-        "target_path":"/conditions/band02/dfep/downlink_time/microsecs",
+        "target_path":"/coordinates/band02/dfep/downlink_time/microsecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -872,7 +872,7 @@
      {
         "short_name":"dfep_days_band03",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B03.bin:(16,32,16)",
-        "target_path":"/conditions/band03/dfep/downlink_time/days",
+        "target_path":"/coordinates/band03/dfep/downlink_time/days",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -889,7 +889,7 @@
      {
         "short_name":"dfep_millisecs_band03",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B03.bin:(32,64,32)",
-        "target_path":"/conditions/band03/dfep/downlink_time/millisecs",
+        "target_path":"/coordinates/band03/dfep/downlink_time/millisecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint32"
@@ -906,7 +906,7 @@
      {
         "short_name":"dfep_microsecs_band03",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B03.bin:(64,80,16)",
-        "target_path":"/conditions/band03/dfep/downlink_time/microsecs",
+        "target_path":"/coordinates/band03/dfep/downlink_time/microsecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -1245,7 +1245,7 @@
      {
         "short_name":"dfep_days_band04",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B04.bin:(16,32,16)",
-        "target_path":"/conditions/band04/dfep/downlink_time/days",
+        "target_path":"/coordinates/band04/dfep/downlink_time/days",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -1262,7 +1262,7 @@
      {
         "short_name":"dfep_millisecs_band04",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B04.bin:(32,64,32)",
-        "target_path":"/conditions/band04/dfep/downlink_time/millisecs",
+        "target_path":"/coordinates/band04/dfep/downlink_time/millisecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint32"
@@ -1279,7 +1279,7 @@
      {
         "short_name":"dfep_microsecs_band04",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B04.bin:(64,80,16)",
-        "target_path":"/conditions/band04/dfep/downlink_time/microsecs",
+        "target_path":"/coordinates/band04/dfep/downlink_time/microsecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -1618,7 +1618,7 @@
      {
         "short_name":"dfep_days_band05",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B05.bin:(16,32,16)",
-        "target_path":"/conditions/band05/dfep/downlink_time/days",
+        "target_path":"/coordinates/band05/dfep/downlink_time/days",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -1635,7 +1635,7 @@
      {
         "short_name":"dfep_millisecs_band05",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B05.bin:(32,64,32)",
-        "target_path":"/conditions/band05/dfep/downlink_time/millisecs",
+        "target_path":"/coordinates/band05/dfep/downlink_time/millisecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint32"
@@ -1652,7 +1652,7 @@
      {
         "short_name":"dfep_microsecs_band05",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B05.bin:(64,80,16)",
-        "target_path":"/conditions/band05/dfep/downlink_time/microsecs",
+        "target_path":"/coordinates/band05/dfep/downlink_time/microsecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -1991,7 +1991,7 @@
      {
         "short_name":"dfep_days_band06",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B06.bin:(16,32,16)",
-        "target_path":"/conditions/band06/dfep/downlink_time/days",
+        "target_path":"/coordinates/band06/dfep/downlink_time/days",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -2008,7 +2008,7 @@
      {
         "short_name":"dfep_millisecs_band06",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B06.bin:(32,64,32)",
-        "target_path":"/conditions/band06/dfep/downlink_time/millisecs",
+        "target_path":"/coordinates/band06/dfep/downlink_time/millisecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint32"
@@ -2025,7 +2025,7 @@
      {
         "short_name":"dfep_microsecs_band06",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B06.bin:(64,80,16)",
-        "target_path":"/conditions/band06/dfep/downlink_time/microsecs",
+        "target_path":"/coordinates/band06/dfep/downlink_time/microsecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -2364,7 +2364,7 @@
      {
         "short_name":"dfep_days_band07",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B07.bin:(16,32,16)",
-        "target_path":"/conditions/band07/dfep/downlink_time/days",
+        "target_path":"/coordinates/band07/dfep/downlink_time/days",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -2381,7 +2381,7 @@
      {
         "short_name":"dfep_millisecs_band07",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B07.bin:(32,64,32)",
-        "target_path":"/conditions/band07/dfep/downlink_time/millisecs",
+        "target_path":"/coordinates/band07/dfep/downlink_time/millisecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint32"
@@ -2398,7 +2398,7 @@
      {
         "short_name":"dfep_microsecs_band07",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B07.bin:(64,80,16)",
-        "target_path":"/conditions/band07/dfep/downlink_time/microsecs",
+        "target_path":"/coordinates/band07/dfep/downlink_time/microsecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -2737,7 +2737,7 @@
      {
         "short_name":"dfep_days_band08",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B08.bin:(16,32,16)",
-        "target_path":"/conditions/band08/dfep/downlink_time/days",
+        "target_path":"/coordinates/band08/dfep/downlink_time/days",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -2754,7 +2754,7 @@
      {
         "short_name":"dfep_millisecs_band08",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B08.bin:(32,64,32)",
-        "target_path":"/conditions/band08/dfep/downlink_time/millisecs",
+        "target_path":"/coordinates/band08/dfep/downlink_time/millisecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint32"
@@ -2771,7 +2771,7 @@
      {
         "short_name":"dfep_microsecs_band08",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B08.bin:(64,80,16)",
-        "target_path":"/conditions/band08/dfep/downlink_time/microsecs",
+        "target_path":"/coordinates/band08/dfep/downlink_time/microsecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -3110,7 +3110,7 @@
      {
         "short_name":"dfep_days_band08A",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(16,32,16)",
-        "target_path":"/conditions/band08A/dfep/downlink_time/days",
+        "target_path":"/coordinates/band08A/dfep/downlink_time/days",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -3127,7 +3127,7 @@
      {
         "short_name":"dfep_millisecs_band08A",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(32,64,32)",
-        "target_path":"/conditions/band08A/dfep/downlink_time/millisecs",
+        "target_path":"/coordinates/band08A/dfep/downlink_time/millisecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint32"
@@ -3144,7 +3144,7 @@
      {
         "short_name":"dfep_microsecs_band08A",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(64,80,16)",
-        "target_path":"/conditions/band08A/dfep/downlink_time/microsecs",
+        "target_path":"/coordinates/band08A/dfep/downlink_time/microsecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -3483,7 +3483,7 @@
      {
         "short_name":"dfep_days_band09",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B09.bin:(16,32,16)",
-        "target_path":"/conditions/band09/dfep/downlink_time/days",
+        "target_path":"/coordinates/band09/dfep/downlink_time/days",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -3500,7 +3500,7 @@
      {
         "short_name":"dfep_millisecs_band09",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B09.bin:(32,64,32)",
-        "target_path":"/conditions/band09/dfep/downlink_time/millisecs",
+        "target_path":"/coordinates/band09/dfep/downlink_time/millisecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint32"
@@ -3517,7 +3517,7 @@
      {
         "short_name":"dfep_microsecs_band09",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B09.bin:(64,80,16)",
-        "target_path":"/conditions/band09/dfep/downlink_time/microsecs",
+        "target_path":"/coordinates/band09/dfep/downlink_time/microsecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -3856,7 +3856,7 @@
      {
         "short_name":"dfep_days_band10",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B10.bin:(16,32,16)",
-        "target_path":"/conditions/band10/dfep/downlink_time/days",
+        "target_path":"/coordinates/band10/dfep/downlink_time/days",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -3873,7 +3873,7 @@
      {
         "short_name":"dfep_millisecs_band10",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B10.bin:(32,64,32)",
-        "target_path":"/conditions/band10/dfep/downlink_time/millisecs",
+        "target_path":"/coordinates/band10/dfep/downlink_time/millisecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint32"
@@ -3890,7 +3890,7 @@
      {
         "short_name":"dfep_microsecs_band10",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B10.bin:(64,80,16)",
-        "target_path":"/conditions/band10/dfep/downlink_time/microsecs",
+        "target_path":"/coordinates/band10/dfep/downlink_time/microsecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -4229,7 +4229,7 @@
      {
         "short_name":"dfep_days_band11",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B11.bin:(16,32,16)",
-        "target_path":"/conditions/band11/dfep/downlink_time/days",
+        "target_path":"/coordinates/band11/dfep/downlink_time/days",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -4246,7 +4246,7 @@
      {
         "short_name":"dfep_millisecs_band11",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B11.bin:(32,64,32)",
-        "target_path":"/conditions/band11/dfep/downlink_time/millisecs",
+        "target_path":"/coordinates/band11/dfep/downlink_time/millisecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint32"
@@ -4263,7 +4263,7 @@
      {
         "short_name":"dfep_microsecs_band11",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B11.bin:(64,80,16)",
-        "target_path":"/conditions/band11/dfep/downlink_time/microsecs",
+        "target_path":"/coordinates/band11/dfep/downlink_time/microsecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -4602,7 +4602,7 @@
      {
         "short_name":"dfep_days_band12",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B12.bin:(16,32,16)",
-        "target_path":"/conditions/band12/dfep/downlink_time/days",
+        "target_path":"/coordinates/band12/dfep/downlink_time/days",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
@@ -4619,7 +4619,7 @@
      {
         "short_name":"dfep_millisecs_band12",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B12.bin:(32,64,32)",
-        "target_path":"/conditions/band12/dfep/downlink_time/millisecs",
+        "target_path":"/coordinates/band12/dfep/downlink_time/millisecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint32"
@@ -4636,7 +4636,7 @@
      {
         "short_name":"dfep_microsecs_band12",
         "source_path":"GRANULE/S2*/IMG_DATA/S2*_B12.bin:(64,80,16)",
-        "target_path":"/conditions/band12/dfep/downlink_time/microsecs",
+        "target_path":"/coordinates/band12/dfep/downlink_time/microsecs",
         "item_format":"S2L0packetlist",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"

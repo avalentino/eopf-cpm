@@ -55,7 +55,7 @@ class EOProduct(EOContainer):
         storage: Optional[Union[str, EOProductStore]] = None,
         attrs: Optional[MutableMapping[str, Any]] = None,
         type: str = "",
-        strict: bool = True,
+        strict: bool = False,
         store_factory: Optional[EOStoreFactory] = None,
         mapping_factory: Optional[EOMappingFactory] = None,
     ) -> None:

@@ -920,11 +920,11 @@ class L0Writers:
 
         import re
 
-        bandNames = ["01", "02", "03", "04", "05", "06", "07", "08", "08A", "09", "10", "11", "12"]
+        bandNames = ["01", "02", "03", "04", "05", "06", "07", "08", "8A", "09", "10", "11", "12"]
 
         if "granule" in source.attrs:
             granule_name = source.attrs["granule"]
-            file_name_pattern = re.sub("_N\d\d\.\d\d", "B{idx}", granule_name)
+            file_name_pattern = re.sub("_N\d\d\.\d\d", "_B{idx}", granule_name)
         else:
             granule_name = "unknown_granule"
             file_name_pattern = "ISP_B{idx}"

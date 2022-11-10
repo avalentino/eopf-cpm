@@ -157,8 +157,6 @@ def test_invalids_add(product):
         product.add_group("measurements/group1/group2b")
     with pytest.raises(EOObjectExistError):
         product.measurements["group1"].add_group("group2b")
-    with pytest.raises(InvalidProductError):
-        product.add_variable("direct_var")
     with pytest.raises(KeyError):
         product.add_variable("")
     with pytest.raises(KeyError):

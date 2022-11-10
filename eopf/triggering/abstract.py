@@ -1,9 +1,12 @@
+from eopf.product.store.abstract import EOProductStore
+import os
 import contextlib
 from abc import ABC
 from typing import Any
 
 from eopf.computing.abstract import EOProcessingUnit, EOProcessor
 from eopf.product.core.eo_product import EOProduct
+from eopf.conf import conf_loader
 
 from .conf.dask_configuration import DaskContext
 from .conf.logging import configure_dask_logging
@@ -46,7 +49,8 @@ class EOTrigger(ABC):
             configure_dask_logging(dask_context.cluster, logging_config)
             products: list[EOProduct] = []
             for input_product in inputs_products:
-                product = input_product["instance"].open(mode=mode, **input_product["parameters"])
+                store_params = EOTrigger.parse_store_params(input_product["parameters"])
+                product = input_product["instance"].open(mode=mode, **store_params)
                 stack.enter_context(product)
                 products.append(product)
 
@@ -56,8 +60,12 @@ class EOTrigger(ABC):
                 output = processing_unit.run(*products)
             if modif_mode == ModificationMode.NEWPRODUCT:
                 output_store = io_config["output"]
+                #setting the right name for the output product by updating the store url
+                store = output_store["instance"]
+                store.url = os.path.join(store.url, output.name )
+                store_params = EOTrigger.parse_store_params(output_store["parameters"])
                 stack.enter_context(
-                    output.open(mode="w", storage=output_store["instance"], **output_store["parameters"]),
+                    output.open(mode="w", storage=store, **store_params),
                 )
             if modif_mode in [ModificationMode.INPLACE, ModificationMode.NEWPRODUCT]:
                 output.write()
@@ -99,3 +107,36 @@ class EOTrigger(ABC):
             dask_context,
             logging_config,
         )
+
+    @staticmethod
+    def parse_store_params( store_params: dict[str, Any]) -> dict[str, Any]:
+        """Retrieve store parameters depending on the used secrets_type"""
+
+        secrets_type = store_params.pop("secrets_type",None)
+        
+        if secrets_type :
+            # TODO manage mandatory keys
+            if secrets_type == "config":
+                conf = conf_loader()
+                #TODO raise an exception if the s3_alias is not available
+                s3_alias = store_params.pop("s3_alias","")
+                s3_cloud = conf.secrets[s3_alias]
+
+                return { "storage_options" : {"key" : s3_cloud["key"],"secret":s3_cloud["secret"],"client_kwargs" : {"endpoint_url" : s3_cloud["endpoint_url"],"region_name":s3_cloud["region_name"]}}}
+
+            elif secrets_type == "env_vars":
+
+                env_vars = store_params.pop("storage_options",{})
+                key = os.environ.get(env_vars['key'],"")
+                secret = os.environ.get(env_vars['secret'],"")
+                endpoint_url = os.environ.get(env_vars['client_kwargs']['endpoint_url'],"")
+                region_name = os.environ.get(env_vars['client_kwargs']['region_name'],"")
+
+                return { "storage_options" : {"key" : key,"secret":secret,"client_kwargs" : {"endpoint_url" : endpoint_url,"region_name":region_name}}}
+                #get envs 
+
+            else: # clear mode
+                return { "storage_options" : store_params.pop("storage_options",{})}
+
+        else:
+            return {}

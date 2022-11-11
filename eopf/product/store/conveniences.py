@@ -106,8 +106,8 @@ def convert(
         else:
             _convert([""])
 
-    source_kwargs = check_kwargs(source_kwargs)
-    target_kwargs = check_kwargs(target_kwargs)
+    source_kwargs = check_kwargs(source_kwargs.copy())
+    target_kwargs = check_kwargs(target_kwargs.copy())
     source_kwargs.setdefault("mode", "r")
     target_kwargs.setdefault("mode", "w")
 

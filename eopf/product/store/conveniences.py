@@ -47,8 +47,9 @@ def convert(
         specific arguments to open the source store
     target_kwargs: dict, optional
         specific arguments to open the write store
-    
-    source_kwargs and target_kwargs are dictionaries with the following information needed to be connected to the s3 cloud : 
+
+    source_kwargs and target_kwargs are dictionaries with the following information
+    needed to be connected to the s3 cloud :
         source_kwargs = {
         "key": "xxxxxxxxxxxxxxxxxx",
         "secret": "xxxxxxxxxxxxxxxxxxxxx",

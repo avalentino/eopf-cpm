@@ -20,7 +20,7 @@ variables:
   SQ_ENCODING: UTF-8
   SQ_PROJECTBASE: .
   SQ_LANGUAGE: py
-  SQ_EXCLUSIONS: "./eopf/product/store/templates/*"
+  SQ_EXCLUSIONS: "eopf/product/**/*.xml"
 
 
 workflow:

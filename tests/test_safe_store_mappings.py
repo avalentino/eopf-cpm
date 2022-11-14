@@ -382,16 +382,53 @@ def compare_values_in_stores(
 
 
 @pytest.mark.need_files
-@pytest.mark.integration
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "input_path, mapping_filename, output_extension, output_store, max_optional_miss",
     [
         # fmt: off
         (lazy_fixture("S1_L0"), lazy_fixture("S1_L0_MAPPING"), ".zarr", EOZarrStore, 116),
+        (lazy_fixture("S2_L0"), lazy_fixture("S2_L0_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S3_L0"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0),
+        # fmt: on
+    ],
+)
+def test_compare_l0_products(
+    client,  # dask client
+    input_path: str,
+    mapping_filename: str,
+    output_extension: str,
+    output_store: type[EOProductStore],
+    max_optional_miss: int,
+    OUTPUT_DIR: str,
+    mapping_factory=None,
+):
+    from .utils import TEST_DATA_PATH
+
+    source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
+    output_name = os.path.basename(input_path)
+    # switch extension of output_name
+    output_name, _ = os.path.splitext(output_name)
+    output_name += output_extension
+    output_name = os.path.join(TEST_DATA_PATH, output_name)
+    assert os.path.exists(output_name)
+    target_store = output_store(output_name)
+
+    source_product = EOProduct("", storage=source_store, mapping_factory=mapping_factory)
+    target_product = EOProduct("", storage=target_store, mapping_factory=mapping_factory)
+
+    compare_values_in_stores(mapping_filename, source_product, target_product, max_optional_miss)
+
+
+@pytest.mark.need_files
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "input_path, mapping_filename, output_extension, output_store, max_optional_miss",
+    [
+        # fmt: off
         (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".zarr", EOZarrStore, 116),
         # a manual test was conducted in SDE shared/cpm/notebooks/S1GRDH_COG.ipynb
         # (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".cog", EOCogStore, 116),
-        (lazy_fixture("S3_L0"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".cog", EOCogStore, 0),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".net", EONetCDFStore, 0),

@@ -81,3 +81,11 @@ class EOProgressConfigurationError(Exception):
 
 class EOProgressStepProgress(Exception):
     """When the sum of each progress step is not sum _max_progress"""
+
+
+class ProductNotLoaded(Exception):
+    """Raised when compute is called on an EOProduct that was not loaded"""
+
+
+class StoreMissingAttr(Exception):
+    """Raised when a store does not have defined an attribute"""

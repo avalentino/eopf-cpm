@@ -16,7 +16,9 @@ from .errors import (
     LoggingConfigurationFileTypeNotSupported,
     LoggingConfigurationNotRegistered,
     MissingConfigurationParameter,
+    ProductNotLoaded,
     SingleThreadProfilerError,
+    StoreMissingAttr,
     StoreNotDefinedError,
     StoreNotOpenError,
     XmlManifestNetCDFError,
@@ -45,4 +47,6 @@ __all__ = [
     "EOTriggeringConfigurationError",
     "EOProgressConfigurationError",
     "EOProgressStepProgress",
+    "ProductNotLoaded",
+    "StoreMissingAttr",
 ]

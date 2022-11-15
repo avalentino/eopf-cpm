@@ -665,7 +665,7 @@ class MemMapAccessor(EOProductStore):
 
 class S2MemMapAccessor(EOProductStore):
     def __init__(self, url: str, **kwargs: Any) -> None:
-        url = next(glob.iglob(url), url)
+        url = sorted(glob.glob(url))[0]
 
         self._memmap: Any = S2MemMap(url)
         self.url = url

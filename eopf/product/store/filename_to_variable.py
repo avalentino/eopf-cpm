@@ -112,7 +112,7 @@ class GranuleToVariableAccessor(EOReadOnlyStore):
 
         from eopf.product.core import EOGroup
 
-        granule = str(Path(glob(self.url)[0]).name)
+        granule = str(Path(sorted(glob(self.url))[0]).name)
         return EOGroup("granule", attrs={"granule": granule})
 
     def __len__(self) -> int:

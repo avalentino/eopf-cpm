@@ -1,11 +1,12 @@
 import configparser
 import enum
+import json
 import os
 from functools import cache
-from typing import Any, Mapping,Dict
+from typing import Any, Dict, Mapping
 
 import toml
-import json
+
 
 class ConfigFileType(enum.Enum):
     TOML = "toml"
@@ -75,14 +76,13 @@ class EOPFConfiguration:
         """path of the folder to configure qualitycontrol"""
         return os.path.join(self.configuration_folder, "qualitycontrol")
 
-
     @property
-    def secrets(self) -> Dict:
+    def secrets(self) -> Dict[Any, Any]:
         """load the secrets json file"""
-        fid = open(self.secrets_file,'r')
+        fid = open(self.secrets_file, "r")
         secrets = json.load(fid)
         fid.close()
-        
+
         return secrets
 
     def load(self, config_file: str = "") -> None:
@@ -146,12 +146,12 @@ class EOPFConfiguration:
         per module
         """
         os.makedirs(self.configuration_folder)
-        
+
         for module in self.configurable_modules:
             os.mkdir(module)
-        #create an empty file for secrets or use the old one
-        open(self.secrtes_file,'a').close()
-            
+        # create an empty file for secrets or use the old one
+        open(self.secrets_file, "a").close()
+
 
 @cache
 def conf_loader(config_file: str = "") -> EOPFConfiguration:

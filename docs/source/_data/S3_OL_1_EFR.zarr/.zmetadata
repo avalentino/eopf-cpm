@@ -211,7 +211,7 @@
                     "type": "application/json"
                 }
             ],
-            "product_type": "S3_OL_1_EFR",
+            "product_type": "S3_OL_1",
             "properties": {
                 "created": 1577974262000000,
                 "datetime": "null",

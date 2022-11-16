@@ -1,7 +1,7 @@
 {
   "recognition": {
     "filename_pattern": "S3._OL_1_E[FR]R.*SEN3",
-    "product_type": "S3_OL_1_EFR"
+    "product_type": "S3_OL_1"
   },
   "chunk_sizes" : {
     "rows": 1024,
@@ -1563,7 +1563,7 @@
 
   "manifest_template_path": {
     "template_folder": "$EOPF_ROOT/product/store/templates",
-    "template_name": "S3_OL_1_EFR_manifest.xml"
+    "template_name": "S3_OL_1_manifest.xml"
   },
   "namespaces": {
     "xfdu": "urn:ccsds:schema:xfdu:1",

@@ -16,7 +16,7 @@ from eopf.product.store import EOSafeStore
 @pytest.mark.parametrize(
     "legacy_product_path, numerical_func",
     [
-        (lazy_fixture("S3_OL_1_EFR_ZIP"), [fft, ifft, fft2d, ifft2d]),
+        (lazy_fixture("S3_OL_1_ZIP"), [fft, ifft, fft2d, ifft2d]),
     ],
 )
 def test_fourier_transform(legacy_product_path, numerical_func):
@@ -44,7 +44,7 @@ def test_fourier_transform(legacy_product_path, numerical_func):
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "legacy_product_path, unidiminterpolation",
-    [(lazy_fixture("S3_OL_1_EFR_ZIP"), [nearest1d, linear1d])],
+    [(lazy_fixture("S3_OL_1_ZIP"), [nearest1d, linear1d])],
 )
 def test_interpolation(legacy_product_path, unidiminterpolation):
     product = EOProduct("S3_OLCI", storage=EOSafeStore(legacy_product_path))
@@ -129,7 +129,7 @@ def test_filtering():
 @pytest.mark.parametrize(
     "legacy_product_path",
     [
-        (lazy_fixture("S3_OL_1_EFR_ZIP")),
+        (lazy_fixture("S3_OL_1_ZIP")),
     ],
 )
 def test_fitting(legacy_product_path):
@@ -156,7 +156,7 @@ def test_fitting(legacy_product_path):
 @pytest.mark.parametrize(
     "legacy_product_path",
     [
-        (lazy_fixture("S3_OL_1_EFR_ZIP")),
+        (lazy_fixture("S3_OL_1_ZIP")),
     ],
 )
 def test_numerical_wrap(legacy_product_path):
@@ -189,7 +189,7 @@ def test_numerical_wrap(legacy_product_path):
 @pytest.mark.parametrize(
     "legacy_product_path",
     [
-        (lazy_fixture("S3_OL_1_EFR_ZIP")),
+        (lazy_fixture("S3_OL_1_ZIP")),
     ],
 )
 def test_numerical_rechunking(legacy_product_path):

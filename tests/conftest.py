@@ -135,15 +135,15 @@ def S3_L0_MAPPING(MAPPING_FOLDER: str):
 
 
 @pytest.fixture
-def S3_OL_1_EFR_MAPPING(MAPPING_FOLDER: str):
+def S3_OL_1_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 OL LEVEL 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S3_OL_1_EFR_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S3_OL_1_mapping.json")
 
 
 @pytest.fixture
-def S3_OL_2_LFR_MAPPING(MAPPING_FOLDER: str):
+def S3_OL_2_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 OL LEVEL 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S3_OL_2_LFR_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S3_OL_2_mapping.json")
 
 
 @pytest.fixture
@@ -331,25 +331,25 @@ def S2_MSIL2A_ZARR_ZIP(request):
 
 # ############# S3 ##############
 @glob_fixture("S3*_OL_1_E*R*[!.zarr][!.SAFE].zip", protocols=["zip"])
-def S3_OL_1_EFR_ZIP(request):
+def S3_OL_1_ZIP(request):
     """Path to a S3 OL LEVEL 1 product"""
     return request.param
 
 
 @glob_fixture("S3*_OL_1_E*R*.SEN3")
-def S3_OL_1_EFR(request):
+def S3_OL_1(request):
     """Path to a S3 OL LEVEL 1 product"""
     return request.param
 
 
 @glob_fixture("S3*_OL_2_L*R*[!.zarr][!.SAFE].zip", protocols=["zip"])
-def S3_OL_2_LFR_ZIP(request):
+def S3_OL_2_ZIP(request):
     """Path to a S3 OL LEVEL 2 product"""
     return request.param
 
 
 @glob_fixture("S3*_OL_2_LFR*.SEN3")
-def S3_OL_2_LFR(request):
+def S3_OL_2(request):
     """Path to a S3 OL LEVEL 2 product"""
     return request.param
 
@@ -576,12 +576,12 @@ settings.load_profile("function_fixture_fast")
 
 
 @pytest.fixture
-def TRIGGER_JSON_FILE(dask_client_all, EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR, S3_OL_1_EFR):
+def TRIGGER_JSON_FILE(dask_client_all, EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR, S3_OL_1):
     trigger_filename = "trigger.json"
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, trigger_filename)
     with open(filepath) as f:
         data = json.load(f)
-    data["I/O"]["inputs_products"][0]["path"] = S3_OL_1_EFR
+    data["I/O"]["inputs_products"][0]["path"] = S3_OL_1
     data["I/O"]["output_product"]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_product"]["path"])
     if dask_client_all:
         data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}

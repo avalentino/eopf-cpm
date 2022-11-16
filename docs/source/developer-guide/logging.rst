@@ -41,12 +41,23 @@ The *file* configuration can be used both for production and
 developping purposes.
 
 
+Creating your own logging configurations
+---------------------------------------
+
+In order to create your own logging configurations please visit https://docs.python.org/3/library/logging.config.html .Only *.json* format is supported.
+
 Creating loggers with EOLogFactory
 ----------------------------------
 
-Loggers can be created by either providing the *name* of the
-logger and/or configuration name (*cfg_name*). If they are
-omitted the *default* value will be used.
+Loggers can be created by providing the *name* of the
+logger. If omitted the *default* value will be used.
+The EOLogFactory will first look if there is already
+a Logger created with the same *name*, and return it if True.
+Otherwise, it look to see if any log configurations are
+registered with the given *name* and create a new logger
+based on that configuration file.
+
+
 
     .. code-block:: python
 
@@ -60,7 +71,7 @@ omitted the *default* value will be used.
 
     .. code-block:: python
 
-        logger = EOLogFactory().get_log(name="SecondLogger", cfg_name='file')
+        logger = EOLogFactory().get_log(name="SecondLogger")
 
 
 Using loggers created with EOLogFactory
@@ -132,24 +143,8 @@ request the same name. This helps avoid creating many objects of the same type.
 
     .. jupyter-execute::
 
-        log1 = EOLogFactory().get_log(cfg_name="default", name="root")
-        log2 = EOLogFactory().get_log(cfg_name="default", name="root")
-        print(id(log1))
-        print(id(log2))
-
-
-Unwanted practice
------------------
-
-Avoind using different names for the same log configuration. We recommend using one
-log name per configuration, otherwise you would create unnecesary loggers; as
-depicted below.
-
-
-    .. jupyter-execute::
-
-        log1 = EOLogFactory().get_log(cfg_name="default", name="same name")
-        log2 = EOLogFactory().get_log(cfg_name="default", name="different name")
+        log1 = EOLogFactory().get_log(name="file")
+        log2 = EOLogFactory().get_log(name="file")
         print(id(log1))
         print(id(log2))
 

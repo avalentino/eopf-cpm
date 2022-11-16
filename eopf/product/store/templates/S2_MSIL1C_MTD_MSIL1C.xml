@@ -1,0 +1,381 @@
+<ns0:Level-1C_User_Product xmlns:ns0="https://psd-14.sentinel2.eo.esa.int/PSD/User_Product_Level-1C.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://psd-14.sentinel2.eo.esa.int/PSD/User_Product_Level-1C.xsd">Not Available<ns0:General_Info>Not Available<Product_Info>Not Available<PRODUCT_START_TIME>{{ PRODUCT['properties']['start_datetime'] }}</PRODUCT_START_TIME>
+            <PRODUCT_STOP_TIME>{{ PRODUCT['properties']['end_datetime'] }}</PRODUCT_STOP_TIME>
+            <PRODUCT_URI>{{ PRODUCT['properties']['eopf:product']['name'] }}</PRODUCT_URI>
+            <PROCESSING_LEVEL>{{ PRODUCT['processing_level'] }}</PROCESSING_LEVEL>
+            <PRODUCT_TYPE>Not Available</PRODUCT_TYPE>
+            <PROCESSING_BASELINE>{{ PRODUCT['processing_baseline'] }}</PROCESSING_BASELINE>
+            <PRODUCT_DOI>Not Available</PRODUCT_DOI>
+            <GENERATION_TIME>{{ PRODUCT['properties']['created'] }}</GENERATION_TIME>
+            <PREVIEW_IMAGE_URL>Not Available</PREVIEW_IMAGE_URL>
+            <PREVIEW_GEO_INFO>Not Available</PREVIEW_GEO_INFO>
+            <Datatake datatakeIdentifier="{{ PRODUCT['properties']['eopf:product']['data_take_ID'] }}">Not Available<SPACECRAFT_NAME>{{ PRODUCT['properties']['platform'] }}</SPACECRAFT_NAME>
+      <DATATAKE_TYPE>{{ PRODUCT['properties']['eopf:product']['instrument_mode'] }}</DATATAKE_TYPE>
+      <DATATAKE_SENSING_START>Not Available</DATATAKE_SENSING_START>
+      <SENSING_ORBIT_NUMBER>{{ PRODUCT['properties']['eopf:product']['relative_orbit_number'] }}</SENSING_ORBIT_NUMBER>
+      <SENSING_ORBIT_DIRECTION>{{ PRODUCT['properties']['eopf:product']['ground_track_direction'] }}</SENSING_ORBIT_DIRECTION>
+    </Datatake>
+<Query_Options completeSingleTile="true">Not Available<PRODUCT_FORMAT>Not Available</PRODUCT_FORMAT>
+</Query_Options>
+
+<Product_Organisation>Not Available<Granule_List>Not Available<Granule datastripIdentifier="S2A_OPER_MSI_L1C_DS_VGS2_20220314T093837_S20220314T092032_N04.00" granuleIdentifier="S2A_OPER_MSI_L1C_TL_VGS2_20220314T093837_A035125_T35VPH_N04.00" imageFormat="JPEG2000">Not Available<IMAGE_FILE>Not Available</IMAGE_FILE>
+            <IMAGE_FILE>Not Available</IMAGE_FILE>
+            <IMAGE_FILE>Not Available</IMAGE_FILE>
+            <IMAGE_FILE>Not Available</IMAGE_FILE>
+            <IMAGE_FILE>Not Available</IMAGE_FILE>
+            <IMAGE_FILE>Not Available</IMAGE_FILE>
+            <IMAGE_FILE>Not Available</IMAGE_FILE>
+            <IMAGE_FILE>Not Available</IMAGE_FILE>
+            <IMAGE_FILE>Not Available</IMAGE_FILE>
+            <IMAGE_FILE>Not Available</IMAGE_FILE>
+            <IMAGE_FILE>Not Available</IMAGE_FILE>
+            <IMAGE_FILE>Not Available</IMAGE_FILE>
+            <IMAGE_FILE>Not Available</IMAGE_FILE>
+            <IMAGE_FILE>Not Available</IMAGE_FILE>
+        </Granule>
+    </Granule_List>
+</Product_Organisation>
+</Product_Info>
+        <Product_Image_Characteristics>Not Available<Special_Values>Not Available<SPECIAL_VALUE_TEXT>Not Available</SPECIAL_VALUE_TEXT>
+                <SPECIAL_VALUE_INDEX>Not Available</SPECIAL_VALUE_INDEX>
+            </Special_Values>
+            <Special_Values>Not Available<SPECIAL_VALUE_TEXT>Not Available</SPECIAL_VALUE_TEXT>
+                <SPECIAL_VALUE_INDEX>Not Available</SPECIAL_VALUE_INDEX>
+            </Special_Values>
+            <Image_Display_Order>Not Available<RED_CHANNEL>Not Available</RED_CHANNEL>
+                <GREEN_CHANNEL>Not Available</GREEN_CHANNEL>
+                <BLUE_CHANNEL>Not Available</BLUE_CHANNEL>
+            </Image_Display_Order>
+            <QUANTIFICATION_VALUE unit="none">Not Available</QUANTIFICATION_VALUE>
+            <Radiometric_Offset_List>Not Available<RADIO_ADD_OFFSET band_id="0">Not Available</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="1">Not Available</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="2">Not Available</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="3">Not Available</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="4">Not Available</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="5">Not Available</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="6">Not Available</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="7">Not Available</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="8">Not Available</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="9">Not Available</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="10">Not Available</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="11">Not Available</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="12">Not Available</RADIO_ADD_OFFSET>
+      </Radiometric_Offset_List>
+            <Reflectance_Conversion>Not Available<U>{{ PRODUCT['reflectance_correction_factor_from_the_Sun-Earth_distance_variation_computed_using_the_acquisition_date'] }}</U>
+        <Solar_Irradiance_List>Not Available<SOLAR_IRRADIANCE bandId="0" unit="W/m&#178;/&#181;m">{{ PRODUCT['band_descriptions']['b01']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="1" unit="W/m&#178;/&#181;m">{{ PRODUCT['band_descriptions']['b02']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="2" unit="W/m&#178;/&#181;m">{{ PRODUCT['band_descriptions']['b03']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="3" unit="W/m&#178;/&#181;m">{{ PRODUCT['band_descriptions']['b04']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="4" unit="W/m&#178;/&#181;m">{{ PRODUCT['band_descriptions']['b05']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="5" unit="W/m&#178;/&#181;m">{{ PRODUCT['band_descriptions']['b06']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="6" unit="W/m&#178;/&#181;m">{{ PRODUCT['band_descriptions']['b07']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="7" unit="W/m&#178;/&#181;m">{{ PRODUCT['band_descriptions']['b08']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="8" unit="W/m&#178;/&#181;m">{{ PRODUCT['band_descriptions']['b8a']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="9" unit="W/m&#178;/&#181;m">{{ PRODUCT['band_descriptions']['b09']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="10" unit="W/m&#178;/&#181;m">{{ PRODUCT['band_descriptions']['b10']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="11" unit="W/m&#178;/&#181;m">{{ PRODUCT['band_descriptions']['b11']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="12" unit="W/m&#178;/&#181;m">{{ PRODUCT['band_descriptions']['b12']['solar_irradiance_W/m2/microm'] }}</SOLAR_IRRADIANCE>
+        </Solar_Irradiance_List>
+      </Reflectance_Conversion>
+            <Spectral_Information_List>Not Available<Spectral_Information bandId="0" physicalBand="B1">Not Available<RESOLUTION>{{ PRODUCT['band_descriptions']['b01']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>Not Available<MIN unit="nm">{{ PRODUCT['band_descriptions']['b01']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b01']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b01']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>Not Available<STEP unit="nm">{{ PRODUCT['band_descriptions']['b01']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b01']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="1" physicalBand="B2">Not Available<RESOLUTION>{{ PRODUCT['band_descriptions']['b02']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>Not Available<MIN unit="nm">{{ PRODUCT['band_descriptions']['b02']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b02']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b02']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>Not Available<STEP unit="nm">{{ PRODUCT['band_descriptions']['b02']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b02']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="2" physicalBand="B3">Not Available<RESOLUTION>{{ PRODUCT['band_descriptions']['b03']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>Not Available<MIN unit="nm">{{ PRODUCT['band_descriptions']['b03']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b03']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b03']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>Not Available<STEP unit="nm">{{ PRODUCT['band_descriptions']['b03']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b03']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="3" physicalBand="B4">Not Available<RESOLUTION>{{ PRODUCT['band_descriptions']['b04']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>Not Available<MIN unit="nm">{{ PRODUCT['band_descriptions']['b04']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b04']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b04']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>Not Available<STEP unit="nm">{{ PRODUCT['band_descriptions']['b04']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b04']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="4" physicalBand="B5">Not Available<RESOLUTION>{{ PRODUCT['band_descriptions']['b05']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>Not Available<MIN unit="nm">{{ PRODUCT['band_descriptions']['b05']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b05']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b05']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>Not Available<STEP unit="nm">{{ PRODUCT['band_descriptions']['b05']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b05']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="5" physicalBand="B6">Not Available<RESOLUTION>{{ PRODUCT['band_descriptions']['b06']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>Not Available<MIN unit="nm">{{ PRODUCT['band_descriptions']['b06']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b06']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b06']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>Not Available<STEP unit="nm">{{ PRODUCT['band_descriptions']['b06']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b06']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="6" physicalBand="B7">Not Available<RESOLUTION>{{ PRODUCT['band_descriptions']['b07']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>Not Available<MIN unit="nm">{{ PRODUCT['band_descriptions']['b07']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b07']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b07']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>Not Available<STEP unit="nm">{{ PRODUCT['band_descriptions']['b07']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b07']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="7" physicalBand="B8">Not Available<RESOLUTION>{{ PRODUCT['band_descriptions']['b08']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>Not Available<MIN unit="nm">{{ PRODUCT['band_descriptions']['b08']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b08']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b08']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>Not Available<STEP unit="nm">{{ PRODUCT['band_descriptions']['b08']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b08']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="8" physicalBand="B8A">Not Available<RESOLUTION>{{ PRODUCT['band_descriptions']['b8a']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>Not Available<MIN unit="nm">{{ PRODUCT['band_descriptions']['b8a']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b8a']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b8a']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>Not Available<STEP unit="nm">{{ PRODUCT['band_descriptions']['b8a']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b8a']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="9" physicalBand="B9">Not Available<RESOLUTION>{{ PRODUCT['band_descriptions']['b09']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>Not Available<MIN unit="nm">{{ PRODUCT['band_descriptions']['b09']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b09']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b09']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>Not Available<STEP unit="nm">{{ PRODUCT['band_descriptions']['b09']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b09']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="10" physicalBand="B10">Not Available<RESOLUTION>{{ PRODUCT['band_descriptions']['b10']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>Not Available<MIN unit="nm">{{ PRODUCT['band_descriptions']['b10']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b10']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b10']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>Not Available<STEP unit="nm">{{ PRODUCT['band_descriptions']['b10']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b10']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="11" physicalBand="B11">Not Available<RESOLUTION>{{ PRODUCT['band_descriptions']['b11']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>Not Available<MIN unit="nm">{{ PRODUCT['band_descriptions']['b11']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b11']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b11']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>Not Available<STEP unit="nm">{{ PRODUCT['band_descriptions']['b11']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b11']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information bandId="12" physicalBand="B12">Not Available<RESOLUTION>{{ PRODUCT['band_descriptions']['b12']['spatial_resolution_m'] }}</RESOLUTION>
+          <Wavelength>Not Available<MIN unit="nm">{{ PRODUCT['band_descriptions']['b12']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT['band_descriptions']['b12']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT['band_descriptions']['b12']['central_wavelength'] }}</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>Not Available<STEP unit="nm">{{ PRODUCT['band_descriptions']['b12']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT['band_descriptions']['b12']['spectral_response_values'] }}</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+      </Spectral_Information_List>
+            <PHYSICAL_GAINS bandId="0">{{ PRODUCT['band_descriptions']['b01']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="1">{{ PRODUCT['band_descriptions']['b02']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="2">{{ PRODUCT['band_descriptions']['b03']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="3">{{ PRODUCT['band_descriptions']['b04']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="4">{{ PRODUCT['band_descriptions']['b05']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="5">{{ PRODUCT['band_descriptions']['b06']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="6">{{ PRODUCT['band_descriptions']['b07']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="7">{{ PRODUCT['band_descriptions']['b08']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="8">{{ PRODUCT['band_descriptions']['b8a']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="9">{{ PRODUCT['band_descriptions']['b09']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="10">{{ PRODUCT['band_descriptions']['b10']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="11">{{ PRODUCT['band_descriptions']['b11']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="12">{{ PRODUCT['band_descriptions']['b12']['physical_gain'] }}</PHYSICAL_GAINS>
+            <REFERENCE_BAND>{{ PRODUCT['spectral_band_of_reference'] }}</REFERENCE_BAND>
+        </Product_Image_Characteristics>
+    </ns0:General_Info>
+    <ns0:Geometric_Info>Not Available<Product_Footprint>Not Available<Product_Footprint>Not Available<Global_Footprint>Not Available<EXT_POS_LIST>Not Available</EXT_POS_LIST>
+                </Global_Footprint>
+            </Product_Footprint>
+            <RASTER_CS_TYPE>Not Available</RASTER_CS_TYPE>
+            <PIXEL_ORIGIN>Not Available</PIXEL_ORIGIN>
+        </Product_Footprint>
+        <Coordinate_Reference_System>Not Available<GEO_TABLES version="1">Not Available</GEO_TABLES>
+            <HORIZONTAL_CS_TYPE>Not Available</HORIZONTAL_CS_TYPE>
+        </Coordinate_Reference_System>
+    </ns0:Geometric_Info>
+    <ns0:Auxiliary_Data_Info>Not Available<GIPP_List>Not Available<GIPP_FILENAME type="GIP_ATMIMA" version="0002">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_ATMSAD" version="0005">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_LREXTR" version="0001">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_INVLOC" version="0006">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_BLINDP" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_CLOINV" version="0005">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_CLOPAR" version="0001">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_CONVER" version="999">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_DATATI" version="0007">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_DECOMP" version="0000">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_EARMOD" version="0001">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_ECMWFP" version="0002">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_G2PARA" version="0024">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_G2PARE" version="0002">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_GEOPAR" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_INTDET" version="0010">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_JP2KPA" version="0006">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_MASPAR" version="0009">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_OLQCPA" version="0000">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_PRDLOC" version="0012">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_PROBAS" version="0400">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2ABCA" version="0219">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2BINN" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2CRCO" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DECT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DENT" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2DEPI" version="0022">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EOB2" version="0014">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0188">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0188">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0188">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0188">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0188">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0188">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0188">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0188">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0188">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0188">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0188">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0188">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2EQOG" version="0188">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2L2NC" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2NOMO" version="0004">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2PARA" version="0008">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2SWIR" version="0021">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_R2WAFI" version="0003">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_RESPAR" version="0001">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_SPAMOD" version="0025">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_TILPAR" version="0007">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">Not Available</GIPP_FILENAME>
+      <GIPP_FILENAME type="GIP_VIEDIR" version="0005">Not Available</GIPP_FILENAME>
+
+</GIPP_List>
+        <PRODUCTION_DEM_TYPE>Not Available</PRODUCTION_DEM_TYPE>
+        <IERS_BULLETIN_FILENAME>Not Available</IERS_BULLETIN_FILENAME>
+        <GRI_List>Not Available<GRI_FILENAME>Not Available</GRI_FILENAME>
+            <GRI_FILENAME>Not Available</GRI_FILENAME>
+        </GRI_List>
+        <ECMWF_DATA_REF>Not Available</ECMWF_DATA_REF>
+    </ns0:Auxiliary_Data_Info>
+    <ns0:Quality_Indicators_Info>Not Available<Cloud_Coverage_Assessment>Not Available</Cloud_Coverage_Assessment>
+        <Snow_Coverage_Assessment>Not Available</Snow_Coverage_Assessment>
+        <Technical_Quality_Assessment>Not Available<DEGRADED_ANC_DATA_PERCENTAGE>Not Available</DEGRADED_ANC_DATA_PERCENTAGE>
+            <DEGRADED_MSI_DATA_PERCENTAGE>{{ PRODUCT['percentage_of_degraded_MSI_data'] }}</DEGRADED_MSI_DATA_PERCENTAGE>
+        </Technical_Quality_Assessment>
+        <Quality_Control_Checks>Not Available<Quality_Inspections>Not Available<quality_check checkType="FORMAT_CORRECTNESS">Not Available</quality_check>
+                <quality_check checkType="GENERAL_QUALITY">Not Available</quality_check>
+                <quality_check checkType="GEOMETRIC_QUALITY">Not Available</quality_check>
+                <quality_check checkType="RADIOMETRIC_QUALITY">Not Available</quality_check>
+                <quality_check checkType="SENSOR_QUALITY">Not Available</quality_check>
+            </Quality_Inspections>
+            <Failed_Inspections />
+        </Quality_Control_Checks>
+    </ns0:Quality_Indicators_Info>
+</ns0:Level-1C_User_Product>

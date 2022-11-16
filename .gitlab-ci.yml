@@ -20,6 +20,7 @@ variables:
   SQ_ENCODING: UTF-8
   SQ_PROJECTBASE: .
   SQ_LANGUAGE: py
+  SQ_EXCLUSIONS: "eopf/product/**/*.xml"
 
 
 workflow:
@@ -182,7 +183,7 @@ build-doc:
         sphinx-build docs/source ../docs/build/html
         mv docs/source/_redirects ../docs/build/html
       else
-        sphinx-multiversion docs/source ../docs/build/html
+        sphinx-build docs/source ../docs/build/html
         mv docs/source/_redirects ../docs/build/html
       fi
   artifacts:
@@ -263,6 +264,7 @@ sonar-job:
       -Dsonar.branch.name=${BRANCH_NAME}
       -Dsonar.sources=${SOURCES}
       -Dsonar.tests=${TESTS}
+      -Dsonar.exclusions=${SQ_EXCLUSIONS}
       -Dsonar.sourceEncoding=${SQ_ENCODING}
       -Dsonar.language=${SQ_LANGUAGE}
       -Dsonar.python.version=3.9

@@ -20,3 +20,4 @@ cpm framework.
    How to provide new cli command <extend_cli>
    Tracing <tracing>
    Logging <logging>
+   Progress <progress>

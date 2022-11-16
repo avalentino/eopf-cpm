@@ -19,6 +19,8 @@ def poly_coords_parsing(a_string: str) -> List[List[float]]:
     """
     # remove begining and ending spaces
     a_string.strip()
+    # remove comma for coordinates pairs (S1-specific)
+    a_string = a_string.replace(",", " ")
     # remove inner empty spaces
     clean_string = filter(None, a_string.split(" "))
     iter_string = iter(clean_string)

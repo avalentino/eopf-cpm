@@ -16,6 +16,7 @@ from eopf.product.store import EOProductStore
 from eopf.product.store.zarr import EOZarrStore
 from eopf.product.utils import (
     EOVarScaleMaskConfig,
+    apply_mask_and_scale,
     decode_all_attrs,
     encode_all_attrs,
     unscale_and_fill,
@@ -23,6 +24,7 @@ from eopf.product.utils import (
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.core.eo_object import EOObject
+    from eopf.product.core.eo_variable import EOVariable
 
 
 class EONetCDFStore(EOProductStore):
@@ -190,6 +192,7 @@ class EONetCDFStoreNCpy(EOProductStore):
         self.zlib: bool = True
         self.complevel: int = 4
         self.shuffle: bool = True
+        self._scale_and_mask = True
 
     @formatable_method()
     def __getitem__(self, key: str) -> "EOObject":
@@ -209,7 +212,7 @@ class EONetCDFStoreNCpy(EOProductStore):
         raw_eovar = EOVariable(data=obj[:], attrs=attrs, dims=obj.dimensions)
         # manually apply msk and scalling
         # is equivalent to netcdf default mask_and_scale behaviour.
-        return unscale_and_fill(raw_eovar)
+        return apply_mask_and_scale(raw_eovar, scale_and_mask=self._scale_and_mask)
 
     def __iter__(self) -> Iterator[str]:
         if self._root is None:
@@ -221,6 +224,41 @@ class EONetCDFStoreNCpy(EOProductStore):
             raise StoreNotOpenError("Store must be open before access to it")
         return len(self._root.groups) + len(self._root.variables)
 
+    def _dtype_convert(self, value: "EOVariable") -> "EOVariable":
+        """
+        NetCDF4 does not support many data types, this conversions have to be carried to supported data types
+
+        Parameters
+        ----------
+        value: EOVariable
+
+        Returns
+        ---------
+        EOVariable
+        """
+        from eopf.product.core import EOVariable
+
+        # convert bool to uint8
+        if value.dtype == np.dtype("bool"):
+            return value.astype(np.uint8)
+        # convert datetime to unix time float 32
+        elif value.dtype == np.dtype("datetime64[us]"):
+            return value.astype("datetime64[s]").astype(np.uint32)
+        # convert complex numbers to real and imaginary parts
+        elif value.dtype == np.dtype("complex64"):
+            data_computed = value.data.compute()
+            data = np.array([np.real(data_computed.data), np.imag(data_computed.data)])
+            if hasattr(data_computed, "mask"):
+                mask = np.resize(data_computed.mask, data.shape)
+            else:
+                mask = None
+            attrs = value.attrs
+            attrs["_ARRAY_DIMENSIONS"] = attrs["_ARRAY_DIMENSIONS"] + ("real_imag",)
+            val = EOVariable(data=np.ma.masked_array(data=data, mask=mask), attrs=attrs)
+            return val
+        else:
+            return value
+
     @reverse_formatable_method()
     def __setitem__(self, key: str, value: "EOObject") -> None:
         from eopf.product.core import EOGroup, EOVariable
@@ -231,6 +269,8 @@ class EONetCDFStoreNCpy(EOProductStore):
             self._root.createGroup(key)
             self.write_attrs(key, value.attrs)
         elif isinstance(value, EOVariable):
+            # Convert to supported data type
+            value = self._dtype_convert(value)
             # Recover / create dimensions from target product
             for idx, dim in enumerate(value.dims):
                 if dim not in self._root.dimensions:
@@ -242,7 +282,7 @@ class EONetCDFStoreNCpy(EOProductStore):
             # Manually apply scaling and filling for cross compatibility
             # as while very close there are some subtle difference
             # to default behaviours when writing.
-            value = unscale_and_fill(value)
+            value = unscale_and_fill(value, trim_private=True)
             data = value.data
             dtype = value.dtype
             if np.issubdtype(value.dtype, np.character):
@@ -313,7 +353,7 @@ class EONetCDFStoreNCpy(EOProductStore):
         return it.chain(iter(current_node.groups), iter(current_node.variables))
 
     # docstr-coverage: inherited
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
+    def open(self, mode: str = "r", mask_and_scale: bool = True, **kwargs: Any) -> None:
 
         super().open()
         if self.url.startswith("s3:"):
@@ -331,9 +371,11 @@ class EONetCDFStoreNCpy(EOProductStore):
         self.zlib = bool(kwargs.pop("zlib", True))
         self.complevel = int(kwargs.pop("complevel", 4))
         self.shuffle = bool(kwargs.pop("shuffle", True))
-
+        if pathlib.Path.exists(pathlib.Path(self.url)):
+            mode = "a"
         self._root = Dataset(self.url, mode, **kwargs)
         self._root.set_auto_maskandscale(False)
+        self._scale_and_mask = mask_and_scale
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}, data_type: Any = int) -> None:
         """

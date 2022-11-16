@@ -12,6 +12,7 @@ import xarray
 import zarr
 from fsspec.implementations.local import LocalFileSystem
 from hypothesis import given
+from netCDF4 import Dataset
 from pytest_lazyfixture import lazy_fixture
 
 from eopf.exceptions import StoreNotOpenError
@@ -45,6 +46,7 @@ from .utils import (
     assert_contain,
     assert_has_coords,
     couple_combinaison_from,
+    glob_fixture,
 )
 
 _FILES = {
@@ -213,7 +215,7 @@ def test_load_product_from_zarr(dask_client_all, zarr_file: str):
     [
         (EOZarrStore(zarr.MemoryStore()), True, True, True, True),
         (EONetCDFStore(_FILES["netcdf"]), True, True, True, True),
-        (EORasterIOAccessor("a.jp2"), True, False, True, False),
+        (EORasterIOAccessor("a.jp2"), True, True, True, False),
     ],
 )
 def test_check_capabilities(store, readable, writable, listable, erasable):
@@ -635,10 +637,10 @@ def test_patch_cog_store(store_cls: type[EOCogStore], format_file: str):
     with pytest.raises(ValueError):
         cog.open(mode="r+")
 
-    data_val = [[1, 2, 3], [3, 4, 5], [6, 7, 8]]
+    data_val = np.zeros((8, 8))
     complex_data_val = [[[1, 2, 3], [3, 4, 5], [6, 7, 8]], [[1, 2, 3], [3, 4, 5], [6, 7, 8]]]
-    coord_a = [1, 2, 4]
-    coord_b = [5, 6, 7]
+    coord_a = [1, 2, 4, 6, 8, 10, 12, 14]
+    coord_b = [5, 6, 7, 8, 9, 10, 11, 12]
 
     with (
         patch("xarray.DataArray.rio.to_raster") as mock_raster,
@@ -663,6 +665,18 @@ def test_patch_cog_store(store_cls: type[EOCogStore], format_file: str):
     with pytest.raises(NotImplementedError):
         cog.open(mode="r")
         cog.write_attrs("", {})
+        cog.open(mode="w")
+        cog.is_group("some_group")
+
+    # Check that methods doesn't work after store was closed.
+    with pytest.raises(StoreNotOpenError):
+        cog.close()
+        cog["some_key"]
+        len(cog)
+        cog["key"] = "value"
+        cog.is_group("some_group")
+        cog.is_variable("some_variable")
+        cog.write_attrs("some_path", {})
 
 
 @pytest.mark.real_s3
@@ -677,7 +691,6 @@ def test_s3_reading_cog_store(dask_client_all, store: type, path: str, storage_o
     cog_store = store(path)
     product = EOProduct("s3_test_product", storage=cog_store)
     with product.open(storage_options=storage_options):
-        product.load()
         # Test getitem
         assert isinstance(product["conditions/geometry/altitude"], EOVariable)
         assert isinstance(product["conditions/geometry"], EOGroup)
@@ -692,128 +705,104 @@ def test_s3_reading_cog_store(dask_client_all, store: type, path: str, storage_o
         assert len(product) == len(expected_top_level_groups)
 
 
+@glob_fixture(
+    "FAKE_S3A_OL_1_EFR____20220116T092821_20220116T093121_20220117T134858_0179_081_036_2160_LN1_O_NT_002.cogs",
+    with_protocol=False,
+)
+def FAKE_S3_OL_1_COG(request):
+    return request.param
+
+
 @pytest.mark.need_files
-@pytest.mark.integration
+@pytest.mark.unit
 @pytest.mark.parametrize(
-    "store, legacy_product_path, write_target",
+    "legacy_product_path",
     [
-        (
-            EOCogStore,
-            lazy_fixture("S3_OL_1_EFR_ZIP"),
-            "data/test_cog",
-        ),
+        lazy_fixture("FAKE_S3_OL_1_COG"),
     ],
 )
-def test_convert_cog_store(store, legacy_product_path, write_target):
-    safe_store = EOSafeStore(legacy_product_path)
-    cog_store = store(write_target)
-    # Convert legacy product stored in safe_store to cog_store
-    convert(safe_store, cog_store)
+def test_access_cog_store(legacy_product_path):
 
-    product = EOProduct("cog_product", storage=cog_store)
-    with product.open():
-        product.load()
-
+    cog_store = EOCogStore(legacy_product_path)
     with pytest.raises(ValueError):
         cog_store.open(mode="incorrect_mode")
 
-    # Test is group, is variable
-    with product.open(mode="r"):
-        assert cog_store.is_group("conditions/geometry")
-        assert not cog_store.is_variable("conditions/geometry")
-        assert cog_store.is_variable("conditions/geometry/altitude.cog")
-        assert not cog_store.is_group("conditions/geometry/altitude.cog")
-
     # Test getitem
     # Try to get an item when mode is set to write
-    with pytest.raises(NotImplementedError):
-        cog_store.open(mode="w")
-        data = cog_store[""]  # noqa
+    with (open_store(cog_store, mode="w"), pytest.raises(NotImplementedError)):
+        cog_store[""]  # noqa
 
     # Test if returned output of getitem is EOGroup or EOVariable
-    cog_store.open(mode="r")
-    assert isinstance(cog_store[""], EOGroup)
-    assert isinstance(cog_store["conditions/geometry/altitude"], EOVariable)
+    with open_store(cog_store, mode="r"):
+        assert isinstance(cog_store[""], EOGroup)
+        assert isinstance(cog_store["conditions/geometry/altitude"], EOVariable)
 
-    # Try to get an item with an incorrect key
-    with pytest.raises(KeyError):
-        cog_store["some_incorrect_path"]
+        # Try to get an item with an incorrect key
+        with pytest.raises(KeyError):
+            cog_store["some_incorrect_path"]
 
-    # Test iter, iterate over top level and check results
-    expected_top_level_groups = ["conditions", "measurements", "coordinates", "quality"]
-    actual_top_level_groups = [group_name for group_name in cog_store.iter("")]
-    assert set(expected_top_level_groups).issubset(actual_top_level_groups)
-    # Test iter, iterate over an directory, and check variables
-    expected_geometry_variables = ["saa", "oaa", "oza", "altitude", "sza"]
-    actual_geometry_variables = [variable for variable in cog_store.iter("conditions/geometry")]
-    assert set(expected_geometry_variables).issubset(actual_geometry_variables)
-    # Try to iterate over an incorrect path
-    with pytest.raises(FileNotFoundError):
-        incorrect_variables = [idx for idx in cog_store.iter("some_incorrect_path")]  # noqa
+        # Test iter, iterate over top level and check results
+        expected_top_level_groups = ["conditions", "measurements", "coordinates", "quality"]
+        actual_top_level_groups = [group_name for group_name in cog_store.iter("")]
+        assert set(expected_top_level_groups).issubset(actual_top_level_groups)
+        # Test iter, iterate over an directory, and check variables
+        expected_geometry_variables = ["saa", "oaa", "oza", "altitude", "sza"]
+        actual_geometry_variables = [variable for variable in cog_store.iter("conditions/geometry")]
+        assert set(expected_geometry_variables).issubset(actual_geometry_variables)
+        # Try to iterate over an incorrect path
+        with pytest.raises(FileNotFoundError):
+            [idx for idx in cog_store.iter("some_incorrect_path")]  # noqa
 
-    cog_store.close()
     # Test len, when store is opened in writing mode
-    with pytest.raises(NotImplementedError):
-        cog_store.open(mode="w")
-        top_level_len = len(cog_store)  # noqa
-        cog_store.close()
+    with (pytest.raises(NotImplementedError), open_store(cog_store, mode="w")):
+        len(cog_store)  # noqa
 
-    cog_store.open(mode="r")
-    assert len(cog_store) == len(expected_top_level_groups)
-    cog_store.close()
+    with open_store(cog_store, mode="r"):
+        assert len(cog_store) == len(expected_top_level_groups)
+
+
+@pytest.mark.unit
+def test_write_cog(OUTPUT_DIR):
+    target_dir = os.path.join(OUTPUT_DIR, "writted_cog.cogs")
+    cog_store = EOCogStore(target_dir)
 
     # Test setitem
 
     # Try to set an item when open mode is reading
-    with pytest.raises(NotImplementedError):
-        cog_store.open(mode="r")
+    with (pytest.raises(NotImplementedError), open_store(cog_store, mode="r")):
         cog_store["name"] = EOVariable("name", data=[])
-        cog_store.close()
 
     # Try to set an item when item type is not EOV, EOG, DataArray
-    with pytest.raises(NotImplementedError):
-        cog_store.open(mode="w")
+    with (pytest.raises(NotImplementedError), open_store(cog_store, mode="w")):
         cog_store["name"] = "incorrect_data_type"
 
-    # Set an empty EOGroup and verify on disk
-    import os
-
-    cog_store.open(mode="w")
-    cog_store["empty_group"] = EOGroup("empty_group")
-    assert os.path.isdir(f"{write_target}/empty_group")
-    cog_store.close()
-
-    cog_store.open(mode="r")
-    assert cog_store.is_group("empty_group")
-    cog_store.close()
+    with open_store(cog_store, mode="w"):
+        cog_store["empty_group"] = EOGroup("empty_group")
+        assert os.path.isdir(os.path.join(target_dir, "empty_group"))
+    with open_store(cog_store, mode="r"):
+        assert cog_store.is_group("empty_group")
     # Set EOV with data, open in write mode and use setitem to write them
-    cog_store.open(mode="w")
-    a_var, a_data = "a", EOVariable(data=[1, 2, 3])
-    b_var, b_data = "b", EOVariable(data=[4, 5, 6])
-    c_var, c_data = "c", EOVariable(data=[7, 8, 9])
-    cog_store["full_group"] = EOGroup("full_group", variables={a_var: a_data, b_var: b_data, c_var: c_data})
-    cog_store.close()
-    # Reopen in reading mode and check if groups are correctly written using os.path
-    cog_store.open(mode="r")
-    assert os.path.isdir(f"{write_target}/full_group")
-    assert cog_store.is_group("full_group")
-    # Check if variables are written as netcdf files on disk, and stored EOVariable(s)
-    for target in ["a", "b", "c"]:
-        path = f"full_group/{target}"
-        assert isinstance(cog_store[path], EOVariable)
-        assert os.path.isfile(f"{write_target}/{path}.nc")
-    # Check variables data using standard netcdf4 module, dataset["variable"][:] outputs variable dataarray
-    from netCDF4 import Dataset
+    with open_store(cog_store, mode="w"):
+        a_var, a_data = "a", EOVariable(data=[1, 2, 3])
+        b_var, b_data = "b", EOVariable(data=[4, 5, 6])
+        c_var, c_data = "c", EOVariable(data=[7, 8, 9])
+        cog_store["full_group"] = EOGroup("full_group", variables={a_var: a_data, b_var: b_data, c_var: c_data})
 
-    var_a_ds = Dataset(f"{write_target}/full_group/a.nc")
-    assert (var_a_ds[a_var][:] == a_data._data).all()
-    var_b_ds = Dataset(f"{write_target}/full_group/b.nc")
-    assert (var_b_ds[b_var][:] == b_data._data).all()
-    var_c_ds = Dataset(f"{write_target}/full_group/c.nc")
-    assert (var_c_ds[c_var][:] == c_data._data).all()
-    cog_store.close()
-
-    # $write_target should be removed
+    with open_store(cog_store, mode="r"):
+        assert os.path.isdir(os.path.join(target_dir, "full_group"))
+        assert cog_store.is_group("full_group")
+        # Check if variables are written as netcdf files on disk, and stored EOVariable(s)
+        for target in ["a", "b", "c"]:
+            path = f"full_group/{target}"
+            assert isinstance(cog_store[path], EOVariable)
+            assert os.path.isfile(os.path.join(target_dir, f"{path}.nc"))
+        # Check variables data using standard netcdf4 module, dataset["variable"][:] outputs variable dataarray
+        var_a_ds = Dataset(os.path.join(target_dir, "full_group", "a.nc"))
+        assert (var_a_ds[a_var][:] == a_data._data).all()
+        var_b_ds = Dataset(os.path.join(target_dir, "full_group", "b.nc"))
+        assert (var_b_ds[b_var][:] == b_data._data).all()
+        var_c_ds = Dataset(os.path.join(target_dir, "full_group", "c.nc"))
+        assert (var_c_ds[c_var][:] == c_data._data).all()
 
 
 @pytest.mark.need_files
@@ -822,7 +811,7 @@ def test_convert_cog_store(store, legacy_product_path, write_target):
     "store_cls, target, store_params",
     [
         (EOSafeStore, lazy_fixture("S3_OL_1_EFR_ZIP"), {}),
-        (EOZarrStore, lazy_fixture("S3_OL_1_EFR_ZARR"), {}),
+        (EOZarrStore, lazy_fixture("S3_OL_1_ZARR"), {}),
     ],
 )
 def test_iterate_variables_and_groups(store_cls, target, store_params):

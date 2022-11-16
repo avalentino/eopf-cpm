@@ -5,6 +5,7 @@ import numpy as np
 from dask import array as da
 from numpy.typing import DTypeLike
 
+from eopf.logging import EOLogFactory
 from eopf.product import EOProduct
 
 
@@ -36,6 +37,7 @@ class EOProcessingStep(ABC):
 
     def __init__(self, identifier: Any = ""):
         self._identifier = identifier or str(id(self))
+        self.log = EOLogFactory().get_log()
 
     @abstractmethod
     def apply(self, *inputs: da.Array, dtype: DTypeLike = float, **kwargs: Any) -> da.Array:  # pragma: no cover
@@ -91,6 +93,7 @@ class EOBlockProcessingStep(EOProcessingStep):
         -------
         dask.array.Array
         """
+        self.log.debug("applying {} to {}".format(self.func, inputs[0] if inputs else "none"))
         return da.map_blocks(self.func, *inputs, dtype=dtype, meta=np.array((), dtype=dtype), **kwargs)
 
     @abstractmethod
@@ -154,6 +157,7 @@ class EOOverlapProcessingStep(EOProcessingStep):
         -------
         dask.array.Array
         """
+        self.log.debug("applying {} to {}".format(self.func, inputs[0] if inputs else "none"))
         return da.map_overlap(self.func, *inputs, depth=depth, dtype=dtype, meta=np.array((), dtype=dtype), **kwargs)
 
     @abstractmethod
@@ -201,6 +205,7 @@ class EOProcessingUnit(ABC):
 
     def __init__(self, identifier: Any = "") -> None:
         self._identifier = identifier or str(id(self))
+        self.log = EOLogFactory().get_log()
 
     @abstractmethod
     def run(self, *inputs: EOProduct, **kwargs: Any) -> EOProduct:  # pragma: no cover

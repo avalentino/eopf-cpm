@@ -89,3 +89,49 @@ class FilenameToVariableAccessor(EOReadOnlyStore):
             raise StoreNotOpenError()
         if path not in ["", self._fsmap.fs.sep]:
             raise KeyError
+
+
+class GranuleToVariableAccessor(EOReadOnlyStore):
+    """Return granule name of S2 L0 products"""
+
+    _fsmap: Optional[fsspec.FSMap] = None
+
+    def open(self, mode: str = "r", storage_options: dict[str, Any] = {}, **kwargs: Any) -> None:
+        super().open(mode, **kwargs)
+        self._fsmap = fsspec.get_mapper(self.url, **storage_options)
+
+    def close(self) -> None:
+        super().close()
+        self._fsmap = None
+
+    def __getitem__(self, key: str) -> "EOObject":
+        self.check_node(key)
+
+        from glob import glob
+        from pathlib import Path
+
+        from eopf.product.core import EOGroup
+
+        granule = str(Path(sorted(glob(self.url))[0]).name)
+        return EOGroup("granule", attrs={"granule": granule})
+
+    def __len__(self) -> int:
+        return 0
+
+    def iter(self, path: str) -> Iterator[str]:
+        self.check_node(path)
+        return iter([])
+
+    def is_group(self, path: str) -> bool:
+        self.check_node(path)
+        return False
+
+    def is_variable(self, path: str) -> bool:
+        self.check_node(path)
+        return True
+
+    def check_node(self, path: str) -> None:
+        if self._fsmap is None:
+            raise StoreNotOpenError()
+        if path not in ["", self._fsmap.fs.sep]:
+            raise KeyError

@@ -18,7 +18,6 @@ from eopf.exceptions import (
 from eopf.product.conveniences import init_product
 from eopf.product.core import EOGroup, EOProduct, EOVariable
 from eopf.product.core.eo_container import EOContainer
-from eopf.product.core.eo_object import _DIMENSIONS_NAME
 from eopf.product.store import EOProductStore, EOZarrStore
 from eopf.product.utils import upsplit_eo_path
 
@@ -158,8 +157,6 @@ def test_invalids_add(product):
         product.add_group("measurements/group1/group2b")
     with pytest.raises(EOObjectExistError):
         product.measurements["group1"].add_group("group2b")
-    with pytest.raises(InvalidProductError):
-        product.add_variable("direct_var")
     with pytest.raises(KeyError):
         product.add_variable("")
     with pytest.raises(KeyError):
@@ -443,28 +440,27 @@ def test_product_tree(product, capsys):
 def test_hierarchy_html(product: EOProduct):
     tree = etree.HTML(product._repr_html_())
     tree_structure = compute_tree_structure(tree)
-    dim_attr_key = _DIMENSIONS_NAME
     assert tree_structure == {
         "product_name": {
             "coordinates": {
                 "coord_a": {
                     "dims": ("c1",),
-                    "attrs": {dim_attr_key: tuple(["c1"])},
+                    "attrs": {},
                     "coords": ["/coordinates/coord_a"],
                 },
                 "coord_b": {
                     "dims": ("c3",),
-                    "attrs": {dim_attr_key: tuple(["c3"])},
+                    "attrs": {},
                     "coords": ["/coordinates/coord_b"],
                 },
                 "coord_d": {
                     "dims": ("c2",),
-                    "attrs": {dim_attr_key: tuple(["c2"])},
+                    "attrs": {},
                     "coords": ["/coordinates/g1/coord_c", "/coordinates/coord_d"],
                 },
                 "g1": {
                     "coord_c": {
-                        "attrs": {dim_attr_key: tuple(["c2"])},
+                        "attrs": {},
                         "coords": ["/coordinates/g1/coord_c", "/coordinates/coord_d"],
                         "dims": ("c2",),
                     },
@@ -482,16 +478,16 @@ def test_hierarchy_html(product: EOProduct):
                         "variable_b": {"dims": (), "attrs": {}, "coords": []},
                         "variable_c": {
                             "dims": ("c1", "c2"),
-                            "attrs": {dim_attr_key: tuple(["c1", "c2"])},
+                            "attrs": {},
                             "coords": ["/coordinates/g1/coord_c", "/coordinates/coord_a", "/coordinates/coord_d"],
                         },
                         "variable_d": {
                             "dims": ("dim_0", "dim_1"),
-                            "attrs": {dim_attr_key: tuple(["dim_0", "dim_1"])},
+                            "attrs": {},
                             "coords": [],
                         },
                         "dims": (),
-                        "attrs": {dim_attr_key: ["c1"]},
+                        "attrs": {},
                         "coords": [],
                     },
                     "group2b": {
@@ -503,7 +499,7 @@ def test_hierarchy_html(product: EOProduct):
                     },
                     "variable_a": {"dims": (), "attrs": {}, "coords": []},
                     "dims": (),
-                    "attrs": {dim_attr_key: tuple(["c1", "c2", "group2"])},
+                    "attrs": {},
                     "coords": [],
                 },
                 "group3": {
@@ -715,7 +711,7 @@ def test_determine_pixel_region(testdata_lat, testdata_lon, geo_region, expected
 @pytest.mark.integration
 @pytest.mark.parametrize(
     "input_data, geo_region, expected",
-    [(lazy_fixture("S3_OL_1_EFR_ZARR"), (12.2, 45.25, 0.3, 0.3), (2420, 2314, 110, 128))],
+    [(lazy_fixture("S3_OL_1_ZARR"), (12.2, 45.25, 0.3, 0.3), (2420, 2314, 110, 128))],
 )
 def test_determine_pixel_region_venice(input_data, geo_region, expected):
     input_store = EOZarrStore(input_data)
@@ -739,7 +735,7 @@ def test_determine_pixel_region_venice(input_data, geo_region, expected):
 @pytest.mark.parametrize(
     "input_data, region",
     [
-        (lazy_fixture("S3_OL_1_EFR_ZARR"), (2420, 2314, 110, 128)),
+        (lazy_fixture("S3_OL_1_ZARR"), (2420, 2314, 110, 128)),
     ],
 )
 def test_subset_product(input_data, region):
@@ -755,7 +751,7 @@ def test_subset_product(input_data, region):
 
 @pytest.mark.need_files
 @pytest.mark.integration
-@pytest.mark.parametrize("input_data, geo_region", [(lazy_fixture("S3_OL_1_EFR_ZARR"), (12.2, 45.5, 0.3, 0.3))])
+@pytest.mark.parametrize("input_data, geo_region", [(lazy_fixture("S3_OL_1_ZARR"), (12.2, 45.5, 0.3, 0.3))])
 def test_subset_geo(input_data, geo_region):
     """
     Unit test that calls the subset processor prototype.
@@ -794,7 +790,7 @@ def S3_VARIABLES():
 @pytest.mark.integration
 @pytest.mark.parametrize(
     "input_data, geo_region, variables",
-    [(lazy_fixture("S3_OL_1_EFR_ZARR"), (12.2, 45.25, 0.3, 0.3), lazy_fixture("S3_VARIABLES"))],
+    [(lazy_fixture("S3_OL_1_ZARR"), (12.2, 45.25, 0.3, 0.3), lazy_fixture("S3_VARIABLES"))],
 )
 def test_subset_variables(input_data, geo_region, variables):
     input_store = EOZarrStore(input_data)

@@ -5,6 +5,7 @@ from typing import (
     Hashable,
     Iterable,
     Iterator,
+    Literal,
     Mapping,
     MutableMapping,
     Optional,
@@ -17,6 +18,7 @@ import numpy as np
 import xarray
 from dask import array as da
 from numpy.typing import DTypeLike
+from xarray.core.types import ErrorOptionsWithWarn
 
 from eopf.product.core.eo_mixins import EOVariableOperatorsMixin
 from eopf.product.core.eo_object import _DIMENSIONS_NAME, EOObject
@@ -86,6 +88,11 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         if not dims:
             dims = existing_dims or xda_data.dims  # type: ignore[assignment]
+        if isinstance(dims, str):
+            import ast
+
+            # in some cases, e.g. S1 L1, the dims can be a list written as a string
+            dims = ast.literal_eval(dims)
         self._data: xarray.DataArray = xda_data
         EOObject.__init__(self, name, parent, dims=tuple(dims))
 
@@ -185,10 +192,11 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     def chunk(
         self,
         chunks: Union[
-            Mapping[Any, Optional[Union[int, tuple[int, ...]]]],
             int,
+            Literal["auto"],
             tuple[int, ...],
             tuple[tuple[int, ...], ...],
+            Mapping[Any, Union[None, int, tuple[int, ...]]],
         ] = {},
         name_prefix: str = "eopf-",
         token: Optional[str] = None,
@@ -294,7 +302,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         self,
         indexers: Optional[Mapping[Any, Any]] = None,
         drop: bool = False,
-        missing_dims: str = "raise",
+        missing_dims: ErrorOptionsWithWarn = "raise",
         **indexers_kwargs: Any,
     ) -> "EOVariable":
         """Return a new EOVariable whose data is given by integer indexing

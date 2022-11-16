@@ -10,7 +10,7 @@ from zarr.hierarchy import Group
 from zarr.storage import FSStore, contains_array, contains_group
 
 from eopf.exceptions import StoreNotOpenError
-from eopf.product.utils import conv, scale_and_mask, unscale_and_fill
+from eopf.product.utils import apply_mask_and_scale, conv, unscale_and_fill
 
 from .abstract import EOProductStore
 
@@ -89,9 +89,20 @@ class EOZarrStore(EOProductStore):
         self._delayed_list: list[Delayed] = []
         self._zarr_kwargs: dict[str, Any] = dict()
         self._dask_kwargs: dict[str, Any] = dict()
+        self._waiting_attrs: dict[str, Any] = dict()
+        self._scale_and_mask = True
+        # docstr-coverage: inherited
 
-    # docstr-coverage: inherited
-    def open(self, mode: str = "r", consolidated: bool = True, **kwargs: Any) -> None:
+    def open(
+        self,
+        mode: str = "r",
+        consolidated: bool = True,
+        delayed_writing: bool = True,
+        zarr_kwargs: dict[str, Any] = None,
+        dask_kwargs: dict[str, Any] = None,
+        mask_and_scale: bool = True,
+        **kwargs: Any,
+    ) -> None:
         """Open the store in the given mode
 
         library specifics parameters :
@@ -103,25 +114,38 @@ class EOZarrStore(EOProductStore):
             mode to open the store
         consolidated: bool
             in reading mode, indicate if consolidate metadata file should be use or not
+        delayed_writing: bool
+            writing should be made when closing or when setting an item
+        zarr_kwargs: dict
+            kwargs for zarr librabry
+        dask_kwargs: dict
+            kwargs for dask
+        mask_and_scale: bool
+           toggle scaling and masking of read data.
         **kwargs: Any
             extra kwargs of open on librairy used.
         """
         super().open()
         self._mode = mode
         # dask can take specific kwargs (and probably zarr too).
-        kwargs.setdefault("zarr_kwargs", dict())
-        kwargs.setdefault("dask_kwargs", dict())
-        dask_kwargs = kwargs["dask_kwargs"]
+
+        if zarr_kwargs is None:
+            zarr_kwargs = {}
+
+        if dask_kwargs is None:
+            dask_kwargs = {}
+
         dask_kwargs.setdefault("storage_options", dict())
         if not mode.startswith("r") or "+" in mode:
             dask_kwargs.setdefault("compressor", self.DEFAULT_COMPRESSOR)
             dask_kwargs.setdefault("compute", False)
             dask_kwargs.setdefault("overwrite", True)
-
-        self._zarr_kwargs = kwargs.pop("zarr_kwargs")
-        self._dask_kwargs = kwargs.pop("dask_kwargs")
+        self._delayed_writing = delayed_writing
+        self._zarr_kwargs = zarr_kwargs
+        self._dask_kwargs = dask_kwargs
         self._zarr_kwargs.update(**kwargs)
         self._dask_kwargs.update(**kwargs)
+        self._scale_and_mask = mask_and_scale
 
         if mode == "r" and consolidated:
             self._root: Group = zarr.open_consolidated(store=self.url, mode=mode, **self._zarr_kwargs)
@@ -129,16 +153,20 @@ class EOZarrStore(EOProductStore):
             self._root: Group = zarr.open(store=self.url, mode=mode, **self._zarr_kwargs)
         self._fs = self._root.store
 
-    # docstr-coverage: inherited
-    def close(self) -> None:
-        super().close()
-
-        if not isinstance(self._root, Group):
-            raise StoreNotOpenError("Store must be open before close it")
-
+    def _compute(self) -> None:
         if len(self._delayed_list) > 0:
             dask.compute(self._delayed_list)
+        for group_path, attrs in self._waiting_attrs.items():
+            self._root[group_path].attrs.update(conv(attrs))  # type: ignore[index]
         self._delayed_list = []
+        self._waiting_attrs = {}
+
+    # docstr-coverage: inherited
+    def close(self) -> None:
+        if not isinstance(self._root, Group):
+            raise StoreNotOpenError("Store must be open before close it")
+        self._compute()
+        super().close()
 
         # only if we write
         if any(self._mode.startswith(mode) for mode in ("w", "a")) or "+" in self._mode:
@@ -163,7 +191,7 @@ class EOZarrStore(EOProductStore):
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
         if self._root is None:
             raise StoreNotOpenError("Store must be open before access to it")
-        self._root[group_path].attrs.update(conv(attrs))
+        self._waiting_attrs[group_path] = attrs
 
     # docstr-coverage: inherited
     def iter(self, path: str) -> Iterator[str]:
@@ -185,7 +213,7 @@ class EOZarrStore(EOProductStore):
         # - read in parallel
         var_data = da.from_zarr(self.url, component=key, storage_options=self._dask_kwargs["storage_options"])
         raw_variable = EOVariable(data=var_data, attrs=obj.attrs)
-        return scale_and_mask(raw_variable)
+        return apply_mask_and_scale(raw_variable, scale_and_mask=self._scale_and_mask)
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
         from eopf.product.core import EOGroup, EOVariable
@@ -194,23 +222,28 @@ class EOZarrStore(EOProductStore):
             raise StoreNotOpenError("Store must be open before access to it")
         if isinstance(value, EOGroup):
             self._root.create_group(key, overwrite=True)
+            self.write_attrs(key, value.attrs)
         elif isinstance(value, EOVariable):
 
             # apply scale and offset, convert masked into filled array
-            value = unscale_and_fill(value)
+            value = unscale_and_fill(value, trim_private=True)
 
             dask_array = da.asarray(value.data, dtype=value.dtype)  # .data is generally already a dask array.
             if dask_array.size > 0:
                 # We must use to_zarr for writing on a distributed cluster,
                 # but to_zarr fail to write array with a 0 dim (divide by zero Exception)
-                delayed = dask_array.to_zarr(self.url, component=key, **self._dask_kwargs)
-                if delayed is not None:
-                    self._delayed_list.append(delayed)
+                self.write_attrs(key, value.attrs)
+                delayed_val = dask_array.to_zarr(self.url, component=key, **self._dask_kwargs)
+
+                if delayed_val is not None:
+                    self._delayed_list.append(delayed_val)
             else:
                 self._root.create(key, shape=dask_array.shape)
+                self.write_attrs(key, value.attrs)
         else:
             raise TypeError("Only EOGroup and EOVariable can be set")
-        self.write_attrs(key, value.attrs)
+        if not self._delayed_writing:
+            self._compute()
 
     def __delitem__(self, key: str) -> None:
         if self._root is None:

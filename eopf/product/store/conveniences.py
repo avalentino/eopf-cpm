@@ -48,6 +48,15 @@ def convert(
     target_kwargs: dict, optional
         specific arguments to open the write store
 
+    source_kwargs and target_kwargs are dictionaries with the following information
+    needed to be connected to the s3 cloud :
+        source_kwargs = {
+        "key": "xxxxxxxxxxxxxxxxxx",
+        "secret": "xxxxxxxxxxxxxxxxxxxxx",
+        "client_kwargs": {
+            "endpoint_url": "http://s3.eu-central-2.url.com",
+            "region_name": "eu-central-2" }}
+
     Returns
     -------
     EOProductStore
@@ -106,8 +115,8 @@ def convert(
         else:
             _convert([""])
 
-    source_kwargs = check_kwargs(source_kwargs)
-    target_kwargs = check_kwargs(target_kwargs)
+    source_kwargs = check_kwargs(source_kwargs.copy())
+    target_kwargs = check_kwargs(target_kwargs.copy())
     source_kwargs.setdefault("mode", "r")
     target_kwargs.setdefault("mode", "w")
 

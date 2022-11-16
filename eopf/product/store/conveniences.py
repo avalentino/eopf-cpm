@@ -1,4 +1,5 @@
-from typing import Any
+from functools import wraps
+from typing import Any, Callable
 
 from eopf.product.store.abstract import EOProductStore
 from eopf.product.utils import join_path
@@ -125,3 +126,34 @@ def convert(
         else:
             _convert([""])
     return target
+
+
+def dask_gateway(config: dict[Any, Any]) -> Any:
+    def wrap_outer(fn: Callable[[Any, Any], Any]) -> Any:
+        @wraps(fn)
+        def wrap_inner(*args: Any, **kwargs: Any) -> Any:
+            if config:
+                from dask_gateway import Gateway
+                from dask_gateway.auth import JupyterHubAuth
+
+                gateway_api_token = config["cluster_config"]["auth"]["api_token"]
+                gateway_url = config["cluster_config"]["address"]
+                processor_image = config["cluster_config"]["image"]
+
+                auth = JupyterHubAuth(api_token=gateway_api_token)
+                gateway = Gateway(address=gateway_url, auth=auth)
+                if len(gateway.list_clusters()) > 0:
+                    cluster = gateway.connect(gateway.list_clusters()[0].name)
+                    print("re-using existing cluster " + gateway.list_clusters()[0].name)
+                else:
+                    cluster = gateway.new_cluster(image=processor_image, worker_memory=4)
+                    print("creating cluster in SDE")
+                cluster.scale(6)
+                client = cluster.get_client()
+                client.__enter__()
+            result = fn(*args, **kwargs)
+            return result
+
+        return wrap_inner
+
+    return wrap_outer

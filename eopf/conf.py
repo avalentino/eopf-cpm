@@ -1,8 +1,9 @@
 import configparser
 import enum
+import json
 import os
 from functools import cache
-from typing import Any, Mapping
+from typing import Any, Dict, Mapping
 
 import toml
 
@@ -36,6 +37,7 @@ class EOPFConfiguration:
 
     def __init__(self, config_file: str = "") -> None:
         self.configuration_folder = os.path.expanduser(os.path.join("~", ".eopf"))
+        self.secrets_file = os.path.join(self.configuration_folder, ".secrets.json")
         self.load(config_file=config_file)
         if not os.path.isdir(self.configuration_folder):
             self.setup()
@@ -73,6 +75,15 @@ class EOPFConfiguration:
     def qualitycontrol(self) -> str:
         """path of the folder to configure qualitycontrol"""
         return os.path.join(self.configuration_folder, "qualitycontrol")
+
+    @property
+    def secrets(self) -> Dict[Any, Any]:
+        """load the secrets json file"""
+        fid = open(self.secrets_file, "r")
+        secrets = json.load(fid)
+        fid.close()
+
+        return secrets
 
     def load(self, config_file: str = "") -> None:
         """Parse and load the given ``.ini`` configuration file.
@@ -135,8 +146,11 @@ class EOPFConfiguration:
         per module
         """
         os.makedirs(self.configuration_folder)
+
         for module in self.configurable_modules:
             os.mkdir(module)
+        # create an empty file for secrets or use the old one
+        open(self.secrets_file, "a").close()
 
 
 @cache

@@ -11,6 +11,7 @@ import rasterio
 import rio_cogeo
 import rioxarray
 import xarray
+import warnings
 from rasterio.session import AWSSession
 
 from eopf.exceptions import StoreNotOpenError
@@ -25,6 +26,9 @@ if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.core import EOVariable
     from eopf.product.core.eo_object import EOObject
 
+#since the cog store is non product specific, many variable do not have a geo-reference
+#hence we filter out NotGeoreferencedWarning warnings
+warnings.filterwarnings("ignore", category=rasterio.errors.NotGeoreferencedWarning)
 
 class EOCogStore(EOProductStore):
     # Wrapper class

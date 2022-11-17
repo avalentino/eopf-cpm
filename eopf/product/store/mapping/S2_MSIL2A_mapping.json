@@ -14,6 +14,12 @@
     },
     "data_mapping": [
         {
+            "short_name": "granule",
+            "source_path": "GRANULE/L2A*",
+            "target_path": "",
+            "item_format": "granule_to_variable"
+        },
+        {
             "short_name": "y_10m",
             "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*B02_10m.jp2:coordinates/y",
             "target_path": "/coordinates/image_grid_10m/y_10m",

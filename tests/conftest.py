@@ -348,7 +348,7 @@ def S3_OL_2_ZIP(request):
     return request.param
 
 
-@glob_fixture("S3*_OL_2_LFR*.SEN3")
+@glob_fixture("S3*_OL_2_L*R*.SEN3")
 def S3_OL_2(request):
     """Path to a S3 OL LEVEL 2 product"""
     return request.param

@@ -138,6 +138,43 @@ def convert(
 
 
 def remote_dask_cluster(config: dict[Any, Any]) -> Any:
+    """Wrapper function used to setup a remote dask cluster and run the wrapped function on it
+
+    Parameters
+    ----------
+    config: Dict
+        dictionary with dask cluster configuration parameters
+
+    Returns
+    ----------
+    Any: the return of the wrapped function
+
+    Examples
+    --------
+    >>> dask_context = {
+    ...    "cluster_type": "gateway",
+    ...    "cluster_config": {
+    ...        "address": "http://xxx.xxx.xxx.xxx/services/dask-gateway",
+    ...        "auth": {
+    ...            "auth": "jupyterhub",
+    ...            "api_token": "xxxxxxxxxxxxxx"
+    ...        },
+    ...        "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:feat-create-docker-image",
+    ...        "worker_memory": 4,
+    ...        "workers" : 8
+    ...    },
+    ...    "client_config": {
+    ...        "timeout" : "320s"
+    ...    }
+    ... }
+    ...
+    >>> @remote_dask_cluster(dask_context)
+    >>> def conv():
+    ...     safe_store = EOSafeStore("data/olci.SEN3")
+    ...     nc_store = EONetCDFStore("data/olci.nc")
+    ...     convert(safe_store, nc_store)
+    """
+
     def wrap_outer(fn: Callable[[Any, Any], Any]) -> Any:
         @wraps(fn)
         def wrap_inner(*args: Any, **kwargs: Any) -> Any:

@@ -137,7 +137,7 @@ def convert(
     return target
 
 
-def dask_gateway(config: dict[Any, Any]) -> Any:
+def remote_dask_cluster(config: dict[Any, Any]) -> Any:
     def wrap_outer(fn: Callable[[Any, Any], Any]) -> Any:
         @wraps(fn)
         def wrap_inner(*args: Any, **kwargs: Any) -> Any:
@@ -148,16 +148,20 @@ def dask_gateway(config: dict[Any, Any]) -> Any:
                 gateway_api_token = config["cluster_config"]["auth"]["api_token"]
                 gateway_url = config["cluster_config"]["address"]
                 processor_image = config["cluster_config"]["image"]
+                workers = config["cluster_config"].get("workers", 2)
+                worker_mem = config["cluster_config"].get("worker_memory", 4)
 
                 auth = JupyterHubAuth(api_token=gateway_api_token)
                 gateway = Gateway(address=gateway_url, auth=auth)
                 if len(gateway.list_clusters()) > 0:
                     cluster = gateway.connect(gateway.list_clusters()[0].name)
-                    print("re-using existing cluster " + gateway.list_clusters()[0].name)
+                    cluster_addr = f"{gateway_url}/clusters/{gateway.list_clusters()[0].name}/status"
+                    print(f"A cluster was found, reusing, open dashboard at: {cluster_addr}")
                 else:
-                    cluster = gateway.new_cluster(image=processor_image, worker_memory=4)
-                    print("creating cluster in SDE")
-                cluster.scale(6)
+                    cluster = gateway.new_cluster(image=processor_image, worker_memory=worker_mem)
+                    cluster_addr = f"{gateway_url}/clusters/{gateway.list_clusters()[0].name}/status"
+                    print(f"Cluster created, open dashboard at: {cluster_addr}")
+                cluster.scale(workers)
                 client = cluster.get_client()
                 client.__enter__()
             result = fn(*args, **kwargs)

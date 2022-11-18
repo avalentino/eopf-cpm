@@ -204,7 +204,7 @@ Attibutes
 
         product.attrs["bbox"] = [52.455, 3.16201, 39.5462, 23.1664]
         product.attrs["id"] = "S3A_OL_1_EFR____20220116T092821_20220116T093121_20220117T134858_0179_081_036_2160_LN1_O_NT_002.SEN3"
-        product.attrs["product_type"] = "S3_OL_1_EFR"
+        product.attrs["product_type"] = "S3_OL_1"
         product.attrs
 
     .. jupyter-execute::
@@ -321,7 +321,7 @@ Writting Products
     .. jupyter-execute::
 
         output_folder = "output"
-        output_filename = "S3_OL_1_EFR.zarr"
+        output_filename = "S3_OL_1.zarr"
         with product.open(mode="w", storage=EOZarrStore(f"{output_folder}/{output_filename}")):
             product.write()
 

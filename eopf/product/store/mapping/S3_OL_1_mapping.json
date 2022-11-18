@@ -1,7 +1,7 @@
 {
   "recognition": {
     "filename_pattern": "S3._OL_1_E[FR]R.*SEN3",
-    "product_type": "S3_OL_1_EFR"
+    "product_type": "S3_OL_1"
   },
   "chunk_sizes" : {
     "rows": 1024,
@@ -97,6 +97,7 @@
       "short_name": "orphans_latitude",
       "target_path": "/coordinates/orphans/latitude",
       "source_path": "removed_pixels.nc:latitude",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": -2147483648,
@@ -112,6 +113,7 @@
       "short_name": "orphans_longitude",
       "target_path": "/coordinates/orphans/longitude",
       "source_path": "removed_pixels.nc:longitude",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": -2147483648,
@@ -127,6 +129,7 @@
       "short_name": "orphans_detector_index",
       "target_path": "/coordinates/orphans/detector_index",
       "source_path": "removed_pixels.nc:detector_index",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": -1,
@@ -497,6 +500,7 @@
       "short_name": "orphans_oa01_radiance",
       "target_path": "/measurements/orphans/oa01_radiance",
       "source_path": "removed_pixels.nc:Oa01_radiance",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": 65535,
@@ -514,6 +518,7 @@
       "short_name": "orphans_oa02_radiance",
       "target_path": "/measurements/orphans/oa02_radiance",
       "source_path": "removed_pixels.nc:Oa02_radiance",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": 65535,
@@ -531,6 +536,7 @@
       "short_name": "orphans_oa03_radiance",
       "target_path": "/measurements/orphans/oa03_radiance",
       "source_path": "removed_pixels.nc:Oa03_radiance",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": 65535,
@@ -548,6 +554,7 @@
       "short_name": "orphans_oa04_radiance",
       "target_path": "/measurements/orphans/oa04_radiance",
       "source_path": "removed_pixels.nc:Oa04_radiance",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": 65535,
@@ -565,6 +572,7 @@
       "short_name": "orphans_oa05_radiance",
       "target_path": "/measurements/orphans/oa05_radiance",
       "source_path": "removed_pixels.nc:Oa05_radiance",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": 65535,
@@ -582,6 +590,7 @@
       "short_name": "orphans_oa06_radiance",
       "target_path": "/measurements/orphans/oa06_radiance",
       "source_path": "removed_pixels.nc:Oa06_radiance",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": 65535,
@@ -599,6 +608,7 @@
       "short_name": "orphans_oa07_radiance",
       "target_path": "/measurements/orphans/oa07_radiance",
       "source_path": "removed_pixels.nc:Oa07_radiance",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": 65535,
@@ -616,6 +626,7 @@
       "short_name": "orphans_oa08_radiance",
       "target_path": "/measurements/orphans/oa08_radiance",
       "source_path": "removed_pixels.nc:Oa08_radiance",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": 65535,
@@ -633,6 +644,7 @@
       "short_name": "orphans_oa09_radiance",
       "target_path": "/measurements/orphans/oa09_radiance",
       "source_path": "removed_pixels.nc:Oa09_radiance",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": 65535,
@@ -650,6 +662,7 @@
       "short_name": "orphans_oa10_radiance",
       "target_path": "/measurements/orphans/oa10_radiance",
       "source_path": "removed_pixels.nc:Oa10_radiance",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": 65535,
@@ -667,6 +680,7 @@
       "short_name": "orphans_oa11_radiance",
       "target_path": "/measurements/orphans/oa11_radiance",
       "source_path": "removed_pixels.nc:Oa11_radiance",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": 65535,
@@ -684,6 +698,7 @@
       "short_name": "orphans_oa12_radiance",
       "target_path": "/measurements/orphans/oa12_radiance",
       "source_path": "removed_pixels.nc:Oa12_radiance",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": 65535,
@@ -701,6 +716,7 @@
       "short_name": "orphans_oa13_radiance",
       "target_path": "/measurements/orphans/oa13_radiance",
       "source_path": "removed_pixels.nc:Oa13_radiance",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": 65535,
@@ -718,6 +734,7 @@
       "short_name": "orphans_oa14_radiance",
       "target_path": "/measurements/orphans/oa14_radiance",
       "source_path": "removed_pixels.nc:Oa14_radiance",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": 65535,
@@ -735,6 +752,7 @@
       "short_name": "orphans_oa15_radiance",
       "target_path": "/measurements/orphans/oa15_radiance",
       "source_path": "removed_pixels.nc:Oa15_radiance",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": 65535,
@@ -752,6 +770,7 @@
       "short_name": "orphans_oa16_radiance",
       "target_path": "/measurements/orphans/oa16_radiance",
       "source_path": "removed_pixels.nc:Oa16_radiance",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": 65535,
@@ -769,6 +788,7 @@
       "short_name": "orphans_oa17_radiance",
       "target_path": "/measurements/orphans/oa17_radiance",
       "source_path": "removed_pixels.nc:Oa17_radiance",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": 65535,
@@ -786,6 +806,7 @@
       "short_name": "orphans_oa18_radiance",
       "target_path": "/measurements/orphans/oa18_radiance",
       "source_path": "removed_pixels.nc:Oa18_radiance",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": 65535,
@@ -803,6 +824,7 @@
       "short_name": "orphans_oa19_radiance",
       "target_path": "/measurements/orphans/oa19_radiance",
       "source_path": "removed_pixels.nc:Oa19_radiance",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": 65535,
@@ -820,6 +842,7 @@
       "short_name": "orphans_oa20_radiance",
       "target_path": "/measurements/orphans/oa20_radiance",
       "source_path": "removed_pixels.nc:Oa20_radiance",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": 65535,
@@ -837,6 +860,7 @@
       "short_name": "orphans_oa21_radiance",
       "target_path": "/measurements/orphans/oa21_radiance",
       "source_path": "removed_pixels.nc:Oa21_radiance",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": 65535,
@@ -899,6 +923,7 @@
       "short_name": "orphans_quality_flags",
       "target_path": "/quality/orphans/quality_flags",
       "source_path": "removed_pixels.nc:quality_flags",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "coordinates": "time_stamp altitude latitude longitude",
@@ -1189,6 +1214,7 @@
       "short_name": "orphans_sza",
       "target_path": "/conditions/orphans/sza",
       "source_path": "removed_pixels.nc:SZA",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": 4294967295,
@@ -1204,6 +1230,7 @@
       "short_name": "orphans_altitude",
       "target_path": "/conditions/orphans/altitude",
       "source_path": "removed_pixels.nc:altitude",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "_FillValue": -32768,
@@ -1218,6 +1245,7 @@
       "short_name": "orphans_nb_removed_pixels",
       "target_path": "/conditions/orphans/nb_removed_pixels",
       "source_path": "removed_pixels.nc:nb_removed_pixels",
+      "is_optional": true,
       "item_format": "netcdf",
       "attributes": {
         "long_name": "Number removed pixels per frame"
@@ -1515,7 +1543,7 @@
     "product_unit": {
       "type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:type",
       "duration": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:duration)",
-      "alongtrack_coordinate": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:alongtrackCoordinate)"
+      "alongtrack_coordinate": "is_optional(to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:alongtrackCoordinate))"
     },
     "meteo": {
       "source": "Text(ECMWF)",
@@ -1535,7 +1563,7 @@
 
   "manifest_template_path": {
     "template_folder": "$EOPF_ROOT/product/store/templates",
-    "template_name": "S3_OL_1_EFR_manifest.xml"
+    "template_name": "S3_OL_1_manifest.xml"
   },
   "namespaces": {
     "xfdu": "urn:ccsds:schema:xfdu:1",

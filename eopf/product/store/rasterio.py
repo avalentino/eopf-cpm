@@ -1,12 +1,13 @@
 import glob
+import os
 import pathlib
+import warnings
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Iterator, List, Optional, Union
-import warnings
 
 import numpy as np
-import rioxarray
 import rasterio
+import rioxarray
 import xarray
 
 from eopf.exceptions import StoreNotOpenError
@@ -19,6 +20,9 @@ if TYPE_CHECKING:  # pragma: no cover
 # since the cog store is non product specific, many variable do not have a geo-reference
 # hence we filter out NotGeoreferencedWarning warnings
 warnings.filterwarnings("ignore", category=rasterio.errors.NotGeoreferencedWarning)
+
+# avoid creating aux.xml files for jp2 rasters
+os.environ["GDAL_PAM_ENABLED"] = "NO"
 
 
 class EORasterIOAccessor(EOProductStore):
@@ -88,7 +92,7 @@ class EORasterIOAccessor(EOProductStore):
 
             da = xarray.DataArray(value)
             da.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0])
-            da.rio.to_raster(self.url, lock=True, compute=True, QUALITY="100", REVERSIBLE="YES", GDAL_PAM_ENABLED="NO")
+            da.rio.to_raster(self.url, lock=True, compute=True, QUALITY="100", REVERSIBLE="YES")
             da.close()
 
     # do    cstr-coverage: inherited

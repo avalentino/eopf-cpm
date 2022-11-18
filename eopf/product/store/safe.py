@@ -614,7 +614,10 @@ class SafeMappingManager:
         file_path = file_path.replace(".*", "FILL")
         file_path = file_path.replace("*", "STAR")
         if self.product_type in ["S2_MSIL1C", "S2_MSIL2A"]:
-            product_name = self._reconversion_attrs['properties']['eopf:product']['name']
+            try:
+                product_name = self._reconversion_attrs["properties"]["eopf:product"]["name"]  # type: ignore
+            except KeyError:
+                product_name = ""
 
             match = re.search(
                 r"S2[A-D]_MSI(L1C|L2A)_(\d{8}T\d{6})_.*_(T\d{2}[A-Z]{3})_.*",

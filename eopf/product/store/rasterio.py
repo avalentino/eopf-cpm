@@ -1,13 +1,13 @@
 import glob
+import os
 import pathlib
+import warnings
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Iterator, List, Optional, Union
-import warnings
-import os
 
 import numpy as np
-import rioxarray
 import rasterio
+import rioxarray
 import xarray
 
 from eopf.exceptions import StoreNotOpenError
@@ -22,7 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover
 warnings.filterwarnings("ignore", category=rasterio.errors.NotGeoreferencedWarning)
 
 # avoid creating aux.xml files for jp2 rastersmyp
-os.environ['GDAL_PAM_ENABLED'] = 'NO'
+os.environ["GDAL_PAM_ENABLED"] = "NO"
 
 
 class EORasterIOAccessor(EOProductStore):

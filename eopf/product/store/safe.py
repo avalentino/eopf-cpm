@@ -642,7 +642,6 @@ class SafeMappingManager:
                 file_name = "UNKNOWN"
             file_path = file_path.replace("FILL", file_name)
 
-
         return file_path
 
     def _add_accessor(

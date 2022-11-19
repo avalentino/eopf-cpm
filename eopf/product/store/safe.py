@@ -635,6 +635,13 @@ class SafeMappingManager:
                 # compute tile date
                 tile_date = match[3] + "_" + match[2] + "_"
                 file_path = file_path.replace("FILL", tile_date)
+        elif self.product_type in ["S1_OCN_SM", "S1_OCN_IW"]:
+            try:
+                file_name = self._reconversion_attrs["granule"][:-2]  # type: ignore
+            except KeyError:
+                file_name = "UNKNOWN"
+            file_path = file_path.replace("FILL", file_name)
+
 
         return file_path
 

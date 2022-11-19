@@ -6,6 +6,12 @@
    },
    "data_mapping":[
       {
+         "short_name": "granule",
+         "source_path": "measurement/s1*",
+         "target_path": "",
+         "item_format": "granule_to_variable"
+      },
+      {
          "short_name":"osw_auxiliary_wind_direction",
          "target_path":"/conditions/osw/auxiliary_wind_direction",
          "source_path":"measurement/.*nc:oswEcmwfWindDirection",

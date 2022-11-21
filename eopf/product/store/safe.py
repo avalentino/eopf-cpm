@@ -614,30 +614,37 @@ class SafeMappingManager:
         file_path = file_path.replace(".*", "FILL")
         file_path = file_path.replace("*", "STAR")
         if self.product_type in ["S2_MSIL1C", "S2_MSIL2A"]:
-            try:
-                product_name = self._reconversion_attrs["properties"]["eopf:product"]["name"]  # type: ignore
-            except KeyError:
-                product_name = ""
+            if "GRANULE" in file_path:
+                try:
+                    product_name = self._reconversion_attrs["properties"]["eopf:product"]["name"]  # type: ignore
+                except KeyError:
+                    product_name = ""
 
-            match = re.search(
-                r"S2[A-D]_MSI(L1C|L2A)_(\d{8}T\d{6})_.*_(T\d{2}[A-Z]{3})_.*",
-                product_name,
-            )
-            if match:
-                # get the absolute orbit from the reconversion_attrs
-                if self._reconversion_attrs and isinstance(self._reconversion_attrs, dict):
-                    abs_orbit_number = "A" + self._reconversion_attrs["absolute_orbit_number"]
-                else:
-                    abs_orbit_number = "UNKNOWN"
-                # compute tile name
-                tile_name = match[1] + "_" + match[3] + "_" + abs_orbit_number + "_" + match[2]
-                file_path = file_path.replace("PATTERNSTAR", tile_name)
-                # compute tile date
-                tile_date = match[3] + "_" + match[2] + "_"
-                file_path = file_path.replace("FILL", tile_date)
+                match = re.search(
+                    r"S2[A-D]_MSI(L1C|L2A)_(\d{8}T\d{6})_.*_(T\d{2}[A-Z]{3})_.*",
+                    product_name,
+                )
+                if match:
+                    # get the absolute orbit from the reconversion_attrs
+                    if self._reconversion_attrs and isinstance(self._reconversion_attrs, dict):
+                        abs_orbit_number = "A" + self._reconversion_attrs["absolute_orbit_number"]
+                    else:
+                        abs_orbit_number = "UNKNOWN"
+                    # compute tile name
+                    tile_name = match[1] + "_" + match[3] + "_" + abs_orbit_number + "_" + match[2]
+                    file_path = file_path.replace("PATTERNSTAR", tile_name)
+                    # compute tile date
+                    tile_date = match[3] + "_" + match[2] + "_"
+                    file_path = file_path.replace("FILL", tile_date)
+            if "DATASTRIP" in file_path:
+                try:
+                    datastrip = self._reconversion_attrs["datastrip"]  # type: ignore
+                except KeyError:
+                    datastrip = "UNKNOWN"
+                file_path = file_path.replace("PATTERNSTAR", datastrip)
         elif self.product_type in ["S1_OCN_SM", "S1_OCN_IW"]:
             try:
-                file_name = self._reconversion_attrs["granule"][:-2]  # type: ignore
+                file_name = self._reconversion_attrs["dataset"][:-2]  # type: ignore
             except KeyError:
                 file_name = "UNKNOWN"
             file_path = file_path.replace("FILL", file_name)

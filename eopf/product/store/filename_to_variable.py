@@ -91,7 +91,7 @@ class FilenameToVariableAccessor(EOReadOnlyStore):
             raise KeyError
 
 
-class GranuleToVariableAccessor(EOReadOnlyStore):
+class PathToAttrAccessor(EOReadOnlyStore):
     """Return granule name of S2 L0 products"""
 
     _fsmap: Optional[fsspec.FSMap] = None
@@ -112,8 +112,18 @@ class GranuleToVariableAccessor(EOReadOnlyStore):
 
         from eopf.product.core import EOGroup
 
-        granule = str(Path(sorted(glob(self.url))[0]).name)
-        return EOGroup("granule", attrs={"granule": granule})
+        if "GRANULE" in self.url:
+            # sentinel 2 granule folder
+            group_name = "granule"
+        elif "DATASTRIP" in self.url:
+            # sentinel 2 datastrip folder
+            group_name = "datastrip"
+        elif "measurement" in self.url:
+            # sentinel 1 level 2 measurement dataset
+            group_name = "dataset"
+
+        path_name = str(Path(sorted(glob(self.url))[0]).name)
+        return EOGroup(group_name, attrs={group_name: path_name})
 
     def __len__(self) -> int:
         return 0

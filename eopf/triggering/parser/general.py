@@ -186,7 +186,7 @@ def parse_store_params( store_params: dict[str, Any]) -> dict[str, Any]:
             s3_alias = store_params.pop("s3_alias","")
             s3_cloud = conf.secrets[s3_alias]
 
-            if ("key" not in s3_cloud) or ("secret" not in s3_cloud) or ("client_kwargs" not in s3_cloud):
+            if ("key" not in s3_cloud) or ("secret" not in s3_cloud) or ("endpoint_url" not in s3_cloud) or ("region_name" not in s3_cloud):
                 raise MissingConfigurationParameter 
 
             return { "storage_options" : {"key" : s3_cloud["key"],"secret":s3_cloud["secret"],"client_kwargs" : {"endpoint_url" : s3_cloud["endpoint_url"],"region_name":s3_cloud["region_name"]}}}

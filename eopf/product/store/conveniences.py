@@ -5,13 +5,17 @@ from eopf.product.store.abstract import EOProductStore
 from eopf.product.utils import join_path
 
 
-def check_kwargs(connection_kwargs: dict[str, Any]) -> dict[str, Any]:
+def check_kwargs(connection_kwargs: dict[str, Any], source: Any = None) -> dict[str, Any]:
     other_accepted_kwargs = ["delayed_writing", "s3", "storage_options"]
     mandatory_storage_keys = ["key", "secret", "client_kwargs"]
     mandatory_client_keys = ["endpoint_url", "region_name"]
     if not connection_kwargs:
         # if kwargs are not defined
         return {}
+    # handle new f.s. for zipped sources
+    if hasattr(source, "url"):
+        if source.url.startswith("zip"):  # type: ignore
+            return dict(storage_options=dict(s3=connection_kwargs))
 
     # Do not modify if kwargs contains any other arguments different that connection's one.
     if any([other_key in connection_kwargs.keys() for other_key in other_accepted_kwargs]):
@@ -116,7 +120,7 @@ def convert(
         else:
             _convert([""])
 
-    source_kwargs = check_kwargs(source_kwargs.copy())
+    source_kwargs = check_kwargs(source_kwargs.copy(), source)
     target_kwargs = check_kwargs(target_kwargs.copy())
     source_kwargs.setdefault("mode", "r")
     target_kwargs.setdefault("mode", "w")

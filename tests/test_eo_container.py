@@ -410,6 +410,7 @@ def test_product_must_have_mandatory_group():
 
 @pytest.mark.unit
 def test_product_tree(product, capsys):
+    product.open()
     product.tree()
     captured = capsys.readouterr()
     assert captured.out == (

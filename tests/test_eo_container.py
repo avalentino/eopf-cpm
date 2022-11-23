@@ -33,6 +33,7 @@ class EmptyTestStore(EOProductStore):
         return iter()
 
     def __getitem__(self, k: Any) -> Any:
+        #return EOVariable("test", data = [], attrs = {})
         raise KeyError()
 
     def __len__(self) -> int:
@@ -61,6 +62,7 @@ class EmptyTestStore(EOProductStore):
 @pytest.fixture
 def product() -> EOProduct:
     product: EOProduct = init_product("product_name", storage=EmptyTestStore(""))
+    product._is_loaded = True
     with product.open(mode="w"):
         product.add_group(
             "measurements/group1",
@@ -410,7 +412,6 @@ def test_product_must_have_mandatory_group():
 
 @pytest.mark.unit
 def test_product_tree(product, capsys):
-    product.open()
     product.tree()
     captured = capsys.readouterr()
     assert captured.out == (

@@ -79,7 +79,7 @@ class EOProduct(EOContainer):
         self._strict = strict
         self.__short_names: dict[str, str] = dict()
         self.set_type(type)
-        self.is_loaded = False
+        self._is_loaded = False
 
     def __contains__(self, key: Any) -> bool:
         key = self.short_names.get(key, key)
@@ -293,6 +293,10 @@ class EOProduct(EOContainer):
         interactive: bool, optional
             prefer an interactive html representation to a console print.
         """
+        # the tree function requires loading of the entire structure
+        if not self._is_loaded:
+            self.load()
+
         try:  # pragma: no cover
             from IPython import display, get_ipython
             from IPython.terminal.interactiveshell import TerminalInteractiveShell

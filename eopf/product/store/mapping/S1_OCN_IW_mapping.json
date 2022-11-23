@@ -9,7 +9,7 @@
          "short_name": "granule",
          "source_path": "measurement/s1*",
          "target_path": "",
-         "item_format": "granule_to_variable"
+         "item_format": "path_to_attr"
       },
       {
          "short_name":"osw_auxiliary_wind_direction",

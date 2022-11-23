@@ -129,7 +129,8 @@ def assert_eoobject_equal(obj1: "EOObject", obj2: "EOObject", compare_privates_a
         for restrict_attr in EOVarScaleMaskConfig.restricted_attributes():
             attrs1.pop(restrict_attr, None)
             attrs2.pop(restrict_attr, None)
-        np.testing.assert_equal(attrs1, attrs2)
+
+        np.testing.assert_equal(attrs1, attrs2, verbose=True)
 
         if isinstance(obj1, EOVariable):
             assert isinstance(obj1, EOVariable)

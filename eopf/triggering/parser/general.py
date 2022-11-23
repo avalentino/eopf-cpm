@@ -1,10 +1,14 @@
 import json
+import os
 from abc import ABC, abstractmethod
 from typing import Any, Iterator, Sequence
 
-from eopf.exceptions import EOTriggeringConfigurationError, MissingConfigurationParameter
-import os
 from eopf.conf import conf_loader
+from eopf.exceptions import (
+    EOTriggeringConfigurationError,
+    MissingConfigurationParameter,
+)
+
 
 class ParseLoader(ABC):
     """Abstract calss to Parse triggering payload data"""
@@ -171,37 +175,53 @@ class EOProcessParser(ParseLoader):
         return result
 
 
-
-def parse_store_params( store_params: dict[str, Any]) -> dict[str, Any]:
+def parse_store_params(store_params: dict[str, Any]) -> dict[str, Any]:
     """Retrieve store parameters depending on the used secrets_type"""
 
-    secrets_type = store_params.pop("secrets_type",None)
-    
-    if secrets_type :
+    secrets_type = store_params.pop("secrets_type", None)
+
+    if secrets_type:
         if secrets_type == "config":
             conf = conf_loader()
             if "s3_alias" not in store_params:
-                raise MissingConfigurationParameter 
+                raise MissingConfigurationParameter
 
-            s3_alias = store_params.pop("s3_alias","")
+            s3_alias = store_params.pop("s3_alias", "")
             s3_cloud = conf.secrets[s3_alias]
 
-            if ("key" not in s3_cloud) or ("secret" not in s3_cloud) or ("endpoint_url" not in s3_cloud) or ("region_name" not in s3_cloud):
-                raise MissingConfigurationParameter 
+            if (
+                ("key" not in s3_cloud)
+                or ("secret" not in s3_cloud)
+                or ("endpoint_url" not in s3_cloud)
+                or ("region_name" not in s3_cloud)
+            ):
+                raise MissingConfigurationParameter
 
-            return { "storage_options" : {"key" : s3_cloud["key"],"secret":s3_cloud["secret"],"client_kwargs" : {"endpoint_url" : s3_cloud["endpoint_url"],"region_name":s3_cloud["region_name"]}}}
+            return {
+                "storage_options": {
+                    "key": s3_cloud["key"],
+                    "secret": s3_cloud["secret"],
+                    "client_kwargs": {"endpoint_url": s3_cloud["endpoint_url"], "region_name": s3_cloud["region_name"]},
+                },
+            }
 
         elif secrets_type == "env_vars":
-            env_vars = store_params.pop("storage_options",{})
-            key = os.environ.get(env_vars['key'],"")
-            secret = os.environ.get(env_vars['secret'],"")
-            endpoint_url = os.environ.get(env_vars['client_kwargs']['endpoint_url'],"")
-            region_name = os.environ.get(env_vars['client_kwargs']['region_name'],"")
+            env_vars = store_params.pop("storage_options", {})
+            key = os.environ.get(env_vars["key"], "")
+            secret = os.environ.get(env_vars["secret"], "")
+            endpoint_url = os.environ.get(env_vars["client_kwargs"]["endpoint_url"], "")
+            region_name = os.environ.get(env_vars["client_kwargs"]["region_name"], "")
 
-            return { "storage_options" : {"key" : key,"secret":secret,"client_kwargs" : {"endpoint_url" : endpoint_url,"region_name":region_name}}}
+            return {
+                "storage_options": {
+                    "key": key,
+                    "secret": secret,
+                    "client_kwargs": {"endpoint_url": endpoint_url, "region_name": region_name},
+                },
+            }
 
-        else: # clear mode
-            return { "storage_options" : store_params.pop("storage_options",{})}
+        else:  # clear mode
+            return {"storage_options": store_params.pop("storage_options", {})}
 
     else:
         return {}

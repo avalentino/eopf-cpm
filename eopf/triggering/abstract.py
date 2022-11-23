@@ -1,17 +1,15 @@
-from eopf.product.store.abstract import EOProductStore
-import os
 import contextlib
+import os
 from abc import ABC
 from typing import Any
 
 from eopf.computing.abstract import EOProcessingUnit, EOProcessor
 from eopf.product.core.eo_product import EOProduct
-from eopf.conf import conf_loader
 
 from .conf.dask_configuration import DaskContext
 from .conf.logging import configure_dask_logging
 from .parser.dask_context import EODaskContextParser
-from .parser.general import EOProcessParser , parse_store_params
+from .parser.general import EOProcessParser, parse_store_params
 from .parser.io import EOIOParser, ModificationMode
 from .parser.logging import EOLoggingConfParser
 from .parser.workflow import EOBreakPointParser, EOTriggerWorkflowParser
@@ -60,9 +58,9 @@ class EOTrigger(ABC):
                 output = processing_unit.run(*products)
             if modif_mode == ModificationMode.NEWPRODUCT:
                 output_store = io_config["output"]
-                #setting the right name for the output product by updating the store url
+                # setting the right name for the output product by updating the store url
                 store = output_store["instance"]
-                store.url = os.path.join(store.url, output.name )
+                store.url = os.path.join(store.url, output.name)
                 store_params = parse_store_params(output_store["parameters"])
                 stack.enter_context(
                     output.open(mode="w", storage=store, **store_params),

@@ -1,60 +1,61 @@
 import importlib
 import logging
+from collections import defaultdict
 from dataclasses import dataclass
-from typing import Any, Sequence, Union
+from typing import Any, List, Sequence, Union
 
 from eopf.computing import EOProcessingUnit, EOProcessor
 from eopf.computing.breakpoint import BreakMode, eopf_class_breakpoint
 from eopf.product import EOProduct
 
-from .general import EOTriggeringKeyParser
-from .general import parse_store_params
+from .general import EOTriggeringKeyParser, parse_store_params
 
 logger = logging.getLogger("eopf")
 
 
-from collections import defaultdict
- 
-#Class to represent a graph of Processing units
 class Graph:
-    def __init__(self,nb_vertices):
-        self._graph = defaultdict(list) #dictionary containing adjacency List
-        self.V = nb_vertices #Number of vertices
- 
-    # function to add an edge to graph
-    def add_edge(self,u,v):
+    """Class to represent a graph of Processing units"""
+
+    def __init__(self, nb_vertices: int) -> None:
+        self._graph: defaultdict[Any, Any] = defaultdict(list)  # dictionary containing adjacency List
+        self.V = nb_vertices  # Number of vertices
+
+    def add_edge(self, u: Any, v: Any) -> None:
+        """Function to add an edge to graph"""
+
         self._graph[u].append(v)
- 
-    # A recursive function used by topological sort
-    def topological_sort_util(self,v,visited,stack):
- 
+
+    def topological_sort_util(self, v: int, visited: List[Any], stack: List[Any]) -> None:
+        """A recursive function used by topological sort"""
+
         # Mark the current node as visited.
         visited[v] = True
- 
+
         # Recur for all the vertices adjacent to this vertex
         for i in self._graph[v]:
-            if visited[i] == False:
-                self.topological_sort_util(i,visited,stack)
- 
+            if visited[i] is False:
+                self.topological_sort_util(i, visited, stack)
+
         # Push current vertex to stack which stores result
-        stack.insert(0,v)
- 
-    # The function to do Topological Sort. It uses recursive
-    # topologicalSortUtil()
-    def topological_sort(self):
+        stack.insert(0, v)
+
+    def topological_sort(self) -> List[Any]:
+        """The function to do Topological Sort. It uses recursive togopologicalSortUtil()"""
+
         # Mark all the vertices as not visited
-        visited = [False]*self.V
-        stack =[]
- 
+        visited = [False] * self.V
+        stack: List[Any] = []
+
         # Call the recursive helper function to store Topological
         # Sort starting from all vertices one by one
         for i in range(self.V):
-            if visited[i] == False:
-                self.topological_sort_util(i,visited,stack)
- 
-        # reverse the order to get the processing units righ execution order 
+            if visited[i] is False:
+                self.topological_sort_util(i, visited, stack)
+
+        # reverse the order to get the processing units righ execution order
         stack.reverse()
         return stack
+
 
 class EOBreakPointParser(EOTriggeringKeyParser):
     """breakpoints section Parser"""
@@ -69,11 +70,12 @@ class EOBreakPointParser(EOTriggeringKeyParser):
         errors = self.check_mandatory(data_to_parse) + self.check_unknown(data_to_parse)
         if errors:
             return None, errors
-        
+
         store_params = data_to_parse.get("store_params", {})
-        # Breakpoint parser is called twice ( NEEDS of workflow parser ), so to be able get the same result we have to keep
+        # Breakpoint parser is called twice ( NEEDS of workflow parser ),
+        # so to be able get the same result we have to keep
         # the input store_params in the result of parse_store_params
-        store_params |= parse_store_params(store_params) 
+        store_params |= parse_store_params(store_params)
 
         return {
             "related_unit": data_to_parse.get("related_unit", ""),
@@ -175,17 +177,16 @@ class EOProcessorWorkFlow(EOProcessor):
             indexed_workflow[index] = workflow_unit
             index += 1
 
-        processing_units_graph  = Graph(len(punits_indices))
-        # create vertices of the processing_units_graph 
+        processing_units_graph = Graph(len(punits_indices))
+        # create vertices of the processing_units_graph
         for workflow_unit in workflow_units:
             if any(input_product_name in processing_units_names for input_product_name in workflow_unit.inputs):
                 for pu_id in workflow_unit.inputs:
-                    if pu_id in processing_units_names :
-                        processing_units_graph.add_edge(punits_indices[workflow_unit.identifier],punits_indices[pu_id])
-        
+                    if pu_id in processing_units_names:
+                        processing_units_graph.add_edge(punits_indices[workflow_unit.identifier], punits_indices[pu_id])
+
         order = processing_units_graph.topological_sort()
         self.workflow = [indexed_workflow[o] for o in order]
-
 
     def run(self, *inputs: EOProduct, **kwargs: Any) -> EOProduct:
         available_products = {product.name: product for product in inputs}
@@ -194,6 +195,3 @@ class EOProcessorWorkFlow(EOProcessor):
             prod = unit_description.run(*(available_products[prod_name] for prod_name in unit_description.inputs))
             available_products[unit_description.identifier] = prod
         return prod
-
-
-

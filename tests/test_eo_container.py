@@ -33,7 +33,7 @@ class EmptyTestStore(EOProductStore):
         return iter()
 
     def __getitem__(self, k: Any) -> Any:
-        #return EOVariable("test", data = [], attrs = {})
+        # return EOVariable("test", data = [], attrs = {})
         raise KeyError()
 
     def __len__(self) -> int:

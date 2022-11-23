@@ -12,7 +12,7 @@ from logging import (
 )
 from logging.config import dictConfig
 from pathlib import Path
-from typing import Optional, Union
+from typing import Any, Optional, Union
 
 from eopf.conf import conf_loader
 from eopf.exceptions import (
@@ -111,7 +111,7 @@ class EOLogFactory(object):
 
     def get_log(
         self,
-        name: str = "default",
+        cfg: Union[str, dict[Any, Any]] = "default",
         level: int = None,
     ) -> Logger:
         """Retrieve a logger by specifyng the name of the configuration
@@ -119,8 +119,8 @@ class EOLogFactory(object):
 
         Parameters
         ----------
-        name: str
-            name of the logger
+        conf: Union[str, Dict[str, str]
+            name of the logger or actual configuration dictionary
 
         level: int
             logger level
@@ -131,23 +131,34 @@ class EOLogFactory(object):
             When a given logging configuration file .conf/.yaml can applyed
         """
 
-        # get all current defined loggers
-        current_loggers = [getLogger(name).name for name in root.manager.loggerDict]
-
-        # check wether the log was already created
-        if name not in current_loggers:
-            # retrive  the cfg file path based on the name
-            cfg_path = self.get_cfg_path(name)
-
-            # load json configuration file
+        if isinstance(cfg, dict):
+            # configuration given through a dictionary
             try:
-                with open(cfg_path, "r") as f:
-                    json_cfg = load(f)
-                    dictConfig(json_cfg)
+                dictConfig(cfg)
             except Exception as e:
                 raise LoggingConfigurationFileIsNotValid(f"Invalid configuration file, reason: {e}")
 
-        logger = getLogger(name)
+            logger = getLogger("user_defined")
+        else:
+            # configuration given through a path
+
+            # get all current defined loggers
+            current_loggers = [getLogger(name).name for name in root.manager.loggerDict]
+
+            # check wether the log was already created
+            if cfg not in current_loggers:
+                # retrive  the cfg file path based on the name
+                cfg_path = self.get_cfg_path(cfg)
+
+                # load json configuration file
+                try:
+                    with open(cfg_path, "r") as f:
+                        json_cfg = load(f)
+                        dictConfig(json_cfg)
+                except Exception as e:
+                    raise LoggingConfigurationFileIsNotValid(f"Invalid configuration file, reason: {e}")
+
+            logger = getLogger(cfg)
 
         # override the logging level from the cfg file
         if level and level != NOTSET:

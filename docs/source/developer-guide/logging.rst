@@ -50,7 +50,8 @@ Creating loggers with EOLogFactory
 ----------------------------------
 
 Loggers can be created by providing the *name* of the
-logger. If omitted the *default* value will be used.
+logger or by providing a configuration dictionary.
+If omitted the *default* value will be used.
 The EOLogFactory will first look if there is already
 a Logger created with the same *name*, and return it if True.
 Otherwise, it look to see if any log configurations are
@@ -66,12 +67,12 @@ based on that configuration file.
 
     .. code-block:: python
 
-        logger = EOLogFactory().get_log(name="FirstLogger")
+        logger = EOLogFactory().get_log(cfg="FirstLogger")
 
 
     .. code-block:: python
 
-        logger = EOLogFactory().get_log(name="SecondLogger")
+        logger = EOLogFactory().get_log(cfg="SecondLogger")
 
 
 Using loggers created with EOLogFactory
@@ -143,8 +144,8 @@ request the same name. This helps avoid creating many objects of the same type.
 
     .. jupyter-execute::
 
-        log1 = EOLogFactory().get_log(name="file")
-        log2 = EOLogFactory().get_log(name="file")
+        log1 = EOLogFactory().get_log(cfg="file")
+        log2 = EOLogFactory().get_log(cfg="file")
         print(id(log1))
         print(id(log2))
 

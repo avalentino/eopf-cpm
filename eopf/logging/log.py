@@ -131,8 +131,6 @@ class EOLogFactory(object):
             When a given logging configuration file .conf/.yaml can applyed
         """
 
-        breakpoint()
-
         if isinstance(cfg, dict):
             # configuration given through a dictionary
             try:

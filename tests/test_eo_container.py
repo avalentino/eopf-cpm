@@ -446,22 +446,22 @@ def test_hierarchy_html(product: EOProduct):
                 "coord_a": {
                     "dims": ("c1",),
                     "attrs": {},
-                    "coords": ["/coordinates/coord_a"],
+                    "coords": [],
                 },
                 "coord_b": {
                     "dims": ("c3",),
                     "attrs": {},
-                    "coords": ["/coordinates/coord_b"],
+                    "coords": [],
                 },
                 "coord_d": {
                     "dims": ("c2",),
                     "attrs": {},
-                    "coords": ["/coordinates/g1/coord_c", "/coordinates/coord_d"],
+                    "coords": [],
                 },
                 "g1": {
                     "coord_c": {
                         "attrs": {},
-                        "coords": ["/coordinates/g1/coord_c", "/coordinates/coord_d"],
+                        "coords": [],
                         "dims": ("c2",),
                     },
                     "dims": (),
@@ -479,7 +479,7 @@ def test_hierarchy_html(product: EOProduct):
                         "variable_c": {
                             "dims": ("c1", "c2"),
                             "attrs": {},
-                            "coords": ["/coordinates/g1/coord_c", "/coordinates/coord_a", "/coordinates/coord_d"],
+                            "coords": [],
                         },
                         "variable_d": {
                             "dims": ("dim_0", "dim_1"),

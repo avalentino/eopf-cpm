@@ -249,7 +249,7 @@ Tree of the product
 
     :py:class:`~eopf.product.core.eo_product.EOProduct` have a tree function that can be used to display a tree.
     If you are in a :obj:`jupyter` environment, an interactive version is displayed.
-    
+
     .. jupyter-execute::
         :hide-output:
         :hide-code:

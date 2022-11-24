@@ -43,8 +43,13 @@ class EOTrigger(ABC):
         inputs_products = io_config["inputs"]
         mode = io_config["file_mode"]
         modif_mode = io_config["modification_mode"]
+
+        logging = EOLogFactory().get_log("eopf")
+
         with (dask_context, contextlib.ExitStack() as stack):
-            configure_dask_logging(dask_context.cluster, logging_config)
+            #configure_dask_logging(dask_context.cluster, logging_config)
+            logging.info(f"Dask dashboard : {dask_context.client.dashboard_link}")
+            
             products: list[EOProduct] = []
             for input_product in inputs_products:
                 store_params = parse_store_params(input_product["parameters"])

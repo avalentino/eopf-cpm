@@ -45,8 +45,8 @@
       </metadataWrap>
     </metadataObject>
     <metadataObject ID="platform" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Platform Description">Not Available<xmlData>Not Available<ns1:platform>Not Available<ns1:nssdcIdentifier>{{ conditions['platform']['nssdc_identifier'] }}</ns1:nssdcIdentifier>
-            <ns1:familyName>Not Available</ns1:familyName>
-            <ns1:number>Not Available</ns1:number>
+            <ns1:familyName>{{ PRODUCT['properties']['platform'][:-1]}}</ns1:familyName>
+            <ns1:number>{{ PRODUCT['properties']['platform'][-1]  }}</ns1:number>
             <ns1:instrument>Not Available<ns1:familyName abbreviation="{{ PRODUCT['properties']['instrument'] }}">Not Available</ns1:familyName>
               <ns1:extension>Not Available<ns2:instrumentMode>Not Available<ns2:mode>{{ PRODUCT['properties']['instrument_mode'] }}</ns2:mode>
                   <ns2:swath>{{ PRODUCT['properties']['instrument_swath'] }}</ns2:swath>

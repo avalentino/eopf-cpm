@@ -613,54 +613,42 @@ class SafeMappingManager:
         file_path = self.REGEX_PATTERN.sub("PATTERN", file_path)
         file_path = file_path.replace(".*", "FILL")
         file_path = file_path.replace("*", "STAR")
+        if self.product_type in ["S2_MSIL1C", "S2_MSIL2A"]:
+            if "GRANULE" in file_path:
+                try:
+                    product_name = self._reconversion_attrs["properties"]["eopf:product"]["name"]  # type: ignore
+                except KeyError:
+                    product_name = ""
 
-        if (self._fs_map_access is not None) and hasattr(self._fs_map_access, "root"):
-            match = re.search(
-                r"S2[A-D]_MSI(L1C|L2A)_(\d{8}T\d{6})_.*_(T\d{2}[A-Z]{3})_.*",
-                self._fs_map_access.root,
-            )
-            if match:
-                # get the absolute orbit from the reconversion_attrs
-                if self._reconversion_attrs and isinstance(self._reconversion_attrs, dict):
-                    abs_orbit_number = "A" + self._reconversion_attrs["absolute_orbit_number"]
-                else:
-                    abs_orbit_number = "UNKNOWN"
-                # compute tile name
-                tile_name = match[1] + "_" + match[3] + "_" + abs_orbit_number + "_" + match[2]
-                file_path = file_path.replace("PATTERNSTAR", tile_name)
-                # compute tile date
-                tile_date = match[3] + "_" + match[2] + "_"
-                file_path = file_path.replace("FILL", tile_date)
-
-            # S1 L2
-            match = re.search(
-                r"(S1[A-D])_(IW|WV|S.)_OCN_.*(\d{8}T\d{6})_(\d{8}T\d{6})_(\d{6})_([\dA-F]{6}).*\.SAFE",
-                self._fs_map_access.root,
-            )
-            if match:
-                polarisation = "TBD"
-                # apply lower() to each matched item
-                match = list(map(str.lower, list(match.groups())))  # type: ignore
-                image_number = "001" if match[1] in ["iw", "ew", "sm"] else "TBD"
-                file_name = (
-                    match[0]
-                    + "-"
-                    + match[1]
-                    + "-ocn-"
-                    + polarisation
-                    + "-"
-                    + match[2]
-                    + "-"
-                    + match[3]
-                    + "-"
-                    + match[4]
-                    + "-"
-                    + match[5]
-                    + "-"
-                    + image_number
-                    + "."
+                match = re.search(
+                    r"S2[A-D]_MSI(L1C|L2A)_(\d{8}T\d{6})_.*_(T\d{2}[A-Z]{3})_.*",
+                    product_name,
                 )
-                file_path = file_path.replace("FILL", file_name)
+                if match:
+                    # get the absolute orbit from the reconversion_attrs
+                    if self._reconversion_attrs and isinstance(self._reconversion_attrs, dict):
+                        abs_orbit_number = "A" + self._reconversion_attrs["absolute_orbit_number"]
+                    else:
+                        abs_orbit_number = "UNKNOWN"
+                    # compute tile name
+                    tile_name = match[1] + "_" + match[3] + "_" + abs_orbit_number + "_" + match[2]
+                    file_path = file_path.replace("PATTERNSTAR", tile_name)
+                    # compute tile date
+                    tile_date = match[3] + "_" + match[2] + "_"
+                    file_path = file_path.replace("FILL", tile_date)
+            if "DATASTRIP" in file_path:
+                try:
+                    datastrip = self._reconversion_attrs["datastrip"]  # type: ignore
+                except KeyError:
+                    datastrip = "UNKNOWN"
+                file_path = file_path.replace("PATTERNSTAR", datastrip)
+        elif self.product_type in ["S1_OCN_SM", "S1_OCN_IW"]:
+            try:
+                file_name = self._reconversion_attrs["dataset"][:-2]  # type: ignore
+            except KeyError:
+                file_name = "UNKNOWN"
+            file_path = file_path.replace("FILL", file_name)
+
         return file_path
 
     def _add_accessor(

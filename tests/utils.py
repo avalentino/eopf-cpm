@@ -129,7 +129,14 @@ def assert_eoobject_equal(obj1: "EOObject", obj2: "EOObject", compare_privates_a
         for restrict_attr in EOVarScaleMaskConfig.restricted_attributes():
             attrs1.pop(restrict_attr, None)
             attrs2.pop(restrict_attr, None)
-        np.testing.assert_equal(attrs1, attrs2)
+
+        # the dataset is an attribute used in the conversion process,
+        # not an actual attr of the product, case specific for S1 L2
+        if "dataset" in attrs2:
+            attrs2.pop("dataset")
+        if "dataset" in attrs1:
+            attrs1.pop("dataset")
+        np.testing.assert_equal(attrs1, attrs2, verbose=True)
 
         if isinstance(obj1, EOVariable):
             assert isinstance(obj1, EOVariable)

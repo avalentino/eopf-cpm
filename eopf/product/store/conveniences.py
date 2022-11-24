@@ -70,9 +70,7 @@ def convert(
 
     def _pass_reconversion_attrs() -> None:
 
-        if target.product_type in ["S2_MSIL1C", "S2_MSIL2A"]:  # type: ignore
-            # pass to the store so that it can pass it to the accessors
-            target._reconversion_attrs = source[""].attrs
+        if target.product_type in ["S2_MSIL1C", "S2_MSIL2A", "S1_OCN_SM", "S1_OCN_IW"]:  # type: ignore
             # pass to mapping manager to handle regex urls
             target._accessor_manager._reconversion_attrs = source[""].attrs  # type: ignore
         elif target.product_type == "S3_L0":  # type: ignore

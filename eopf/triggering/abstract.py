@@ -5,6 +5,7 @@ from typing import Any
 
 from eopf.computing.abstract import EOProcessingUnit, EOProcessor
 from eopf.product.core.eo_product import EOProduct
+from eopf.logging import EOLogFactory
 
 from .conf.dask_configuration import DaskContext
 from .conf.logging import configure_dask_logging
@@ -13,7 +14,6 @@ from .parser.general import EOProcessParser, parse_store_params
 from .parser.io import EOIOParser, ModificationMode
 from .parser.logging import EOLoggingConfParser
 from .parser.workflow import EOBreakPointParser, EOTriggerWorkflowParser
-
 
 class EOTrigger(ABC):
     """Abstract base class provide to implement trigger interface"""

@@ -322,7 +322,7 @@ class ToGeoJson(EOAbstractFormatter):
 
         # when reconverting back to safe the input can be directly evaluated as a list
         try:
-            return dict(type="Polygon", coordinates=ast.literal_eval(input))
+            return dict(type="Polygon", coordinates=[ast.literal_eval(input)])
         except (ValueError, SyntaxError):
             pass
 

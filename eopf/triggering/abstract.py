@@ -4,16 +4,16 @@ from abc import ABC
 from typing import Any
 
 from eopf.computing.abstract import EOProcessingUnit, EOProcessor
-from eopf.product.core.eo_product import EOProduct
 from eopf.logging import EOLogFactory
+from eopf.product.core.eo_product import EOProduct
 
 from .conf.dask_configuration import DaskContext
-from .conf.logging import configure_dask_logging
 from .parser.dask_context import EODaskContextParser
 from .parser.general import EOProcessParser, parse_store_params
 from .parser.io import EOIOParser, ModificationMode
 from .parser.logging import EOLoggingConfParser
 from .parser.workflow import EOBreakPointParser, EOTriggerWorkflowParser
+
 
 class EOTrigger(ABC):
     """Abstract base class provide to implement trigger interface"""
@@ -44,12 +44,19 @@ class EOTrigger(ABC):
         mode = io_config["file_mode"]
         modif_mode = io_config["modification_mode"]
 
-        logging = EOLogFactory().get_log("eopf")
+        if logging_config:
+            logging = EOLogFactory().get_log(logging_config)
+        else:
+            logging = EOLogFactory().get_log()
 
         with (dask_context, contextlib.ExitStack() as stack):
-            #configure_dask_logging(dask_context.cluster, logging_config)
-            logging.info(f"Dask dashboard : {dask_context.client.dashboard_link}")
-            
+            if (
+                dask_context is not None
+                and hasattr(dask_context, "client")
+                and hasattr(dask_context.client, "dashboard_link")
+            ):
+                logging.info(f"Dask dashboard : {dask_context.client.dashboard_link}")  # type: ignore
+
             products: list[EOProduct] = []
             for input_product in inputs_products:
                 store_params = parse_store_params(input_product["parameters"])

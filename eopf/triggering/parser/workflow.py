@@ -1,15 +1,14 @@
 import importlib
-import logging
 from collections import defaultdict
 from dataclasses import dataclass
 from typing import Any, List, Sequence, Union
 
 from eopf.computing import EOProcessingUnit, EOProcessor
 from eopf.computing.breakpoint import BreakMode, eopf_class_breakpoint
+from eopf.logging import EOLogFactory
 from eopf.product import EOProduct
 
 from .general import EOTriggeringKeyParser, parse_store_params
-from eopf.logging import EOLogFactory
 
 logger = EOLogFactory().get_log()
 

@@ -16,6 +16,7 @@ from .parser.workflow import EOBreakPointParser, EOTriggerWorkflowParser
 
 logger = EOLogFactory().get_log()
 
+
 class EOTrigger(ABC):
     """Abstract base class provide to implement trigger interface"""
 
@@ -40,7 +41,7 @@ class EOTrigger(ABC):
             dict of metadata to find and run the processing unit, create the ouput product
             and write it.
         """
-        
+
         logger.debug(f" >> {EOTrigger.run.__qualname__}")
 
         (processing_unit, io_config, dask_context, logging_config) = EOTrigger.extract_from_payload(payload)
@@ -53,7 +54,7 @@ class EOTrigger(ABC):
                 dask_context is not None
                 and hasattr(dask_context, "client")
                 and hasattr(dask_context.client, "dashboard_link")
-            ):    
+            ):
                 logger.info(f"Dask dashboard : {dask_context.client.dashboard_link}")  # type: ignore
             products: list[EOProduct] = []
             for input_product in inputs_products:

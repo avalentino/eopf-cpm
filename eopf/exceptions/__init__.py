@@ -15,6 +15,7 @@ from .errors import (
     LoggingConfigurationFileIsNotValid,
     LoggingConfigurationFileTypeNotSupported,
     LoggingConfigurationNotRegistered,
+    LoggingDictConfigurationInvalid,
     MissingConfigurationParameter,
     ProductNotLoaded,
     SingleThreadProfilerError,
@@ -49,4 +50,5 @@ __all__ = [
     "EOProgressStepProgress",
     "ProductNotLoaded",
     "StoreMissingAttr",
+    "LoggingDictConfigurationInvalid",
 ]

@@ -1,14 +1,14 @@
-from datetime import datetime
 import json
 import urllib.parse as urlparser
 from typing import Any
-from eopf.logging import EOLogFactory
 
 import click
 import requests
 
 from eopf.cli import EOPFPluginCommandCLI, EOPFPluginGroupCLI, async_cmd, click_callback
+from eopf.logging import EOLogFactory
 from eopf.triggering.abstract import EOTrigger
+
 
 @click_callback
 def load_json_file(file_name: str) -> dict[str, Any]:
@@ -83,10 +83,10 @@ class EOLocalCLITrigger(EOTrigger, EOPFPluginCommandCLI):
         json_data_file: dict
             json data used as payload
         """
-        # setting the logging configuration in the starting point of the triggering 
+        # setting the logging configuration in the starting point of the triggering
         if "logging" in json_data_file and json_data_file["logging"]:
             EOLogFactory().dict_cfg(json_data_file["logging"])
-            
+
         logging = EOLogFactory().get_log()
         logging.debug(f"RUN with {json_data_file}")
 

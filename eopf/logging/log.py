@@ -20,12 +20,12 @@ from eopf.exceptions import (
     LoggingConfigurationFileIsNotValid,
     LoggingConfigurationFileTypeNotSupported,
     LoggingConfigurationNotRegistered,
+    LoggingDictConfigurationInvalid,
 )
 from eopf.exceptions.warnings import (
+    LoggingDictConfigurationIsNotValid,
     LoggingLevelIsNoneStandard,
     NoLoggingConfigurationFile,
-    LoggingDictConfigurationIsNotValid
-
 )
 
 
@@ -74,13 +74,13 @@ class EOLogFactory(object):
             cls.instance.set_default_cfg_dir()
             cls.instance.register_cfg_dir()
             cfg_path = cls.instance.get_cfg_path("eopf")
-            # load the default json configuration 
+            # load the default json configuration
             try:
                 with open(cfg_path, "r") as f:
                     json_cfg = load(f)
                     dictConfig(json_cfg)
             except Exception as e:
-                pass
+                raise LoggingDictConfigurationInvalid(f"Can not setup dict given logging configuration due to: {e}")
 
         return cls.instance
 
@@ -224,7 +224,7 @@ class EOLogFactory(object):
         if not configuration_present:
             raise NoLoggingConfigurationFile(f"No logging configuration file .json is present in {self.cfg_dir}")
 
-    def dict_cfg(self,cfg : dict) -> None:
+    def dict_cfg(self, cfg: dict[Any, Any]) -> None:
         """Setting a logger configuration by providing a config dict
 
         Parameters
@@ -242,4 +242,3 @@ class EOLogFactory(object):
             dictConfig(cfg)
         except Exception as e:
             raise LoggingDictConfigurationIsNotValid(f"Invalid configuration, reason: {e}")
-            

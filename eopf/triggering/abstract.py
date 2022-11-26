@@ -14,6 +14,7 @@ from .parser.io import EOIOParser, ModificationMode
 from .parser.logging import EOLoggingConfParser
 from .parser.workflow import EOBreakPointParser, EOTriggerWorkflowParser
 
+logger = EOLogFactory().get_log()
 
 class EOTrigger(ABC):
     """Abstract base class provide to implement trigger interface"""
@@ -39,24 +40,21 @@ class EOTrigger(ABC):
             dict of metadata to find and run the processing unit, create the ouput product
             and write it.
         """
+        
+        logger.debug(f" >> {EOTrigger.run.__qualname__}")
+
         (processing_unit, io_config, dask_context, logging_config) = EOTrigger.extract_from_payload(payload)
         inputs_products = io_config["inputs"]
         mode = io_config["file_mode"]
         modif_mode = io_config["modification_mode"]
-
-        if logging_config:
-            logging = EOLogFactory().get_log(logging_config)
-        else:
-            logging = EOLogFactory().get_log()
 
         with (dask_context, contextlib.ExitStack() as stack):
             if (
                 dask_context is not None
                 and hasattr(dask_context, "client")
                 and hasattr(dask_context.client, "dashboard_link")
-            ):
-                logging.info(f"Dask dashboard : {dask_context.client.dashboard_link}")  # type: ignore
-
+            ):    
+                logger.info(f"Dask dashboard : {dask_context.client.dashboard_link}")  # type: ignore
             products: list[EOProduct] = []
             for input_product in inputs_products:
                 store_params = parse_store_params(input_product["parameters"])

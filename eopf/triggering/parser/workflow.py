@@ -9,8 +9,9 @@ from eopf.computing.breakpoint import BreakMode, eopf_class_breakpoint
 from eopf.product import EOProduct
 
 from .general import EOTriggeringKeyParser, parse_store_params
+from eopf.logging import EOLogFactory
 
-logger = logging.getLogger("eopf")
+logger = EOLogFactory().get_log()
 
 
 class Graph:
@@ -125,6 +126,7 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
         return processing_unit, errors
 
     def parse(self, data_to_parse: Union[str, dict[str, Any]], **kwargs: Any) -> Any:
+        logger.debug(f" >> {EOTriggerWorkflowParser.parse.__qualname__}")
         result = super().parse(data_to_parse, **kwargs)
         if len(result) == 1:
             return result[0]

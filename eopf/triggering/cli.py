@@ -82,7 +82,7 @@ class EOLocalCLITrigger(EOTrigger, EOPFPluginCommandCLI):
         json_data_file: dict
             json data used as payload
         """
-        click.echo(f"Run with {json_data_file}")
+        #click.echo(f"Run with {json_data_file}")
         EOLocalCLITrigger.run(json_data_file)
 
 

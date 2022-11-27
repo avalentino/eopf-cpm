@@ -92,4 +92,4 @@ class StoreMissingAttr(Exception):
 
 
 class LoggingDictConfigurationInvalid(Exception):
-    """Raised when the logging configuration gigen as dict is not valid"""
+    """Raised when the logging configuration given as dict is not valid"""

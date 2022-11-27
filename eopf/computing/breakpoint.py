@@ -42,11 +42,10 @@ def _retrieve_product(storage: str, **store_params: Any) -> Optional[EOProduct]:
     """
     store = EOZarrStore(storage)
 
-    proto, name = fsspec.core.split_protocol(storage)
-    filesystem = fsspec.get_filesystem_class(proto)(**store_params)
-    if filesystem.exists(storage):
-        return EOProduct(name, store).open(mode="r", **store_params)
-    return None
+    _, name = fsspec.core.split_protocol(storage)
+    return EOProduct(name, store).open(mode="r", **store_params)
+
+
 
 
 def _write_product(product: EOProduct, storage: str, **store_params: Any) -> EOProduct:

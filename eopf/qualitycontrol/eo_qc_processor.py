@@ -1,6 +1,7 @@
 import json
 import logging
 import os
+from datetime import datetime
 from typing import Any, Optional
 
 from eopf.computing.abstract import EOProcessor
@@ -146,14 +147,28 @@ class EOQCProcessor(EOProcessor):
         report: dict[str, Any] = {}
         report["Product_name"] = eoproduct.name
         report["Product_type"] = eoproduct.product_type
-        report["Acquisition_station"] = "To be defined"
-        report["Processing_center"] = "To be defined"
-        report["Start_sensing_time"] = "To be defined"
-        report["Stop_sensing_time"] = "To be defined"
-        report["Relative_orbit_number"] = "To be defined"
-        report["Absolute_orbit_number"] = "To be defined"
-        report["Inspection_date"] = "To be defined"
-        report["Inspection_time"] = "To be defined"
+        try:
+            report["Start_sensing_time"] = eoproduct.attrs['properties']['start_datetime']
+            report["Stop_sensing_time"] = eoproduct.attrs['properties']['end_datetime']
+        except Exception as e :
+            report["Start_sensing_time"] = ""
+            report["Stop_sensing_time"] = ""
+            logger.warning(f"start_datetime or end_datetime is missing in the global attributes of {eoproduct.name}")
+
+        try:
+            report["Relative_orbit_number"] = eoproduct.attrs['properties']['eopf:product']['relative_orbit_number']
+        except Exception as e :
+            report["Relative_orbit_number"] = ""
+            logger.warning(f"relative_orbit_number is missing in the global attributes of {eoproduct.name}")
+
+        try:
+            report["Absolute_orbit_number"] = eoproduct.attrs['absolute_orbit_number']
+        except Exception as e :
+            report["Relative_orbit_number"] = ""
+            logger.warning(f"absolute_orbit_number is missing in the global attributes of {eoproduct.name}")
+
+        
+        report["Inspection_date"] = datetime.now().strftime("%Y-%m-%dT%H:%M:%SZ")
         for qc in qc_config.qclist.values():
             if qc.status:
                 report[qc.id] = {"version": qc.version, "status": qc.status, "message": qc.message_if_passed}
@@ -164,4 +179,5 @@ class EOQCProcessor(EOProcessor):
                 json.dump(report, outfile, indent=4)
                 return True
         except Exception as e:
+            logger.warning(f"An error is occured while trying to write the QC Report : {e}")
             raise e

@@ -78,7 +78,10 @@ class EOTrigger(ABC):
                 )
             if modif_mode in [ModificationMode.INPLACE, ModificationMode.NEWPRODUCT]:
                 output.write()
+                logger.info(f"Starting the computation on the cluster ...")
 
+        logger.info(f"Computation finished and the output product written! ")
+        
     @staticmethod
     def extract_from_payload(
         payload: dict[str, Any],

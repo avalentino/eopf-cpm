@@ -7,7 +7,7 @@ import pytest
 from eopf.computing import eopf_breakpoint, eopf_class_breakpoint
 from eopf.computing.breakpoint import BreakMode, _retrieve_product, _write_product
 from eopf.product import EOProduct
-from eopf.product.conveniences import init_product, open_store
+from eopf.product.conveniences import init_product
 
 
 def fake_write(*args, **kwargs):

@@ -1,7 +1,6 @@
 import datetime
 import json
 import logging
-import re
 import time
 from multiprocessing import Process
 from unittest import mock
@@ -85,8 +84,8 @@ def test_cli_trigger(server, TRIGGER_JSON_FILE, args, match_output):
     runner = CliRunner()
     with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value=init_product("")):
         r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_JSON_FILE]))
-        
-    #assert re.match(match_output, r.output) is not None, r.output
+
+    # assert re.match(match_output, r.output) is not None, r.output
     assert r.exception is None
     assert r.exit_code == 0
 

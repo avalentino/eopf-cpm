@@ -45,8 +45,10 @@ def _retrieve_product(storage: str, **store_params: Any) -> Optional[EOProduct]:
     _, name = fsspec.core.split_protocol(storage)
     try:
         return EOProduct(name, store).open(mode="r", **store_params)
-    except:
+    except Exception as e:
+        logger.debug(f"The breakpoint is not found due to: {e}")
         return None
+
 
 def _write_product(product: EOProduct, storage: str, **store_params: Any) -> EOProduct:
     """Write a product in zarr.

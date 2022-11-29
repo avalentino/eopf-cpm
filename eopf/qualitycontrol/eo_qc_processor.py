@@ -166,7 +166,7 @@ class EOQCProcessor(EOProcessor):
         try:
             report["Absolute_orbit_number"] = eoproduct.attrs["absolute_orbit_number"]
         except Exception as e:
-            report["Relative_orbit_number"] = ""
+            report["Absolute_orbit_number"] = ""
             logger.warning(f"absolute_orbit_number is missing in the global attributes of {eoproduct.name} due to: {e}")
 
         report["Inspection_date"] = datetime.now().strftime("%Y-%m-%dT%H:%M:%SZ")

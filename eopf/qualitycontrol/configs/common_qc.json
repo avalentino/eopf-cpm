@@ -8,7 +8,7 @@
                 "processing_unit": "QCAbsoluteOrbit",
                 "parameters": {
                     "v_min": 0,
-                    "v_max": 999999 
+                    "v_max": 999999
                 },
                 "aux_data": [],
                 "message_if_passed": "Check pass",
@@ -20,7 +20,7 @@
                 "processing_unit": "QC_Relative_orbit",
                 "parameters": {
                     "v_min": 0,
-                    "v_max": 999 
+                    "v_max": 999
                 },
                 "aux_data": [],
                 "message_if_passed": "Check pass",

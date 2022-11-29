@@ -46,8 +46,6 @@ def _retrieve_product(storage: str, **store_params: Any) -> Optional[EOProduct]:
     return EOProduct(name, store).open(mode="r", **store_params)
 
 
-
-
 def _write_product(product: EOProduct, storage: str, **store_params: Any) -> EOProduct:
     """Write a product in zarr.
 

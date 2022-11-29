@@ -151,7 +151,10 @@ class EOPFConfiguration:
         for module in self.configurable_modules:
             os.mkdir(module)
             if module == self.qualitycontrol:
-                shutil.copyfile(f'{os.path.dirname(__file__)}/qualitycontrol/configs/common_qc.json', f'{module}/common_qc.json')
+                shutil.copyfile(
+                    f"{os.path.dirname(__file__)}/qualitycontrol/configs/common_qc.json",
+                    f"{module}/common_qc.json",
+                )
 
         # create an empty file for secrets or use the old one
         open(self.secrets_file, "a").close()

@@ -148,26 +148,27 @@ class EOQCProcessor(EOProcessor):
         report["Product_name"] = eoproduct.name
         report["Product_type"] = eoproduct.product_type
         try:
-            report["Start_sensing_time"] = eoproduct.attrs['properties']['start_datetime']
-            report["Stop_sensing_time"] = eoproduct.attrs['properties']['end_datetime']
-        except Exception as e :
+            report["Start_sensing_time"] = eoproduct.attrs["properties"]["start_datetime"]
+            report["Stop_sensing_time"] = eoproduct.attrs["properties"]["end_datetime"]
+        except Exception as e:
             report["Start_sensing_time"] = ""
             report["Stop_sensing_time"] = ""
-            logger.warning(f"start_datetime or end_datetime is missing in the global attributes of {eoproduct.name}")
+            logger.warning(
+                f"start_datetime or end_datetime is missing in the global attributes of {eoproduct.name} due to: {e}",
+            )
 
         try:
-            report["Relative_orbit_number"] = eoproduct.attrs['properties']['eopf:product']['relative_orbit_number']
-        except Exception as e :
+            report["Relative_orbit_number"] = eoproduct.attrs["properties"]["eopf:product"]["relative_orbit_number"]
+        except Exception as e:
             report["Relative_orbit_number"] = ""
-            logger.warning(f"relative_orbit_number is missing in the global attributes of {eoproduct.name}")
+            logger.warning(f"relative_orbit_number is missing in the global attributes of {eoproduct.name} due to {e}")
 
         try:
-            report["Absolute_orbit_number"] = eoproduct.attrs['absolute_orbit_number']
-        except Exception as e :
+            report["Absolute_orbit_number"] = eoproduct.attrs["absolute_orbit_number"]
+        except Exception as e:
             report["Relative_orbit_number"] = ""
-            logger.warning(f"absolute_orbit_number is missing in the global attributes of {eoproduct.name}")
+            logger.warning(f"absolute_orbit_number is missing in the global attributes of {eoproduct.name} due to: {e}")
 
-        
         report["Inspection_date"] = datetime.now().strftime("%Y-%m-%dT%H:%M:%SZ")
         for qc in qc_config.qclist.values():
             if qc.status:

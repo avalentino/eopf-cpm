@@ -267,6 +267,6 @@ class EOQCProcessingUnit(EOQC):
         module = importlib.import_module(self.module)
         punit_class = getattr(module, self.processing_unit)
         pu = punit_class()
-        output = pu.run({"input": eoproduct, "aux_data": self.aux_data}, {"parameters": self.parameters})
+        output = pu.run( eoproduct, **{"parameters": self.parameters,"aux_data": self.aux_data})
         self._status = output.attrs[self.processing_unit]["status"]
         return self.status

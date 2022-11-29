@@ -1,12 +1,10 @@
-from typing import Any, Dict
-
-from eopf.computing import EOProcessingUnit
+from typing import Any
 from eopf.product import EOProduct
-
+from eopf.computing import EOProcessingUnit
 
 class QC_Product_Valid(EOProcessingUnit):
-    def run(self, inputs: Dict[str, EOProduct], parameters: Dict[str, Any]) -> EOProduct:
-        eoproduct = inputs["input"]
+
+    def run(self, eoproduct : EOProduct, **kwargs: Any) -> EOProduct:
 
         ret = False
 
@@ -14,6 +12,6 @@ class QC_Product_Valid(EOProcessingUnit):
             ret = True
 
         output = EOProduct(QC_Product_Valid.__name__)
-        output.attrs[QC_Product_Valid.__name__] = {"status": ret}
+        output.attrs[QC_Product_Valid.__name__] = {'status' : ret}
 
         return output

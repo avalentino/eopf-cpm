@@ -43,8 +43,10 @@ def _retrieve_product(storage: str, **store_params: Any) -> Optional[EOProduct]:
     store = EOZarrStore(storage)
 
     _, name = fsspec.core.split_protocol(storage)
-    return EOProduct(name, store).open(mode="r", **store_params)
-
+    try:
+        return EOProduct(name, store).open(mode="r", **store_params)
+    except:
+        return None
 
 def _write_product(product: EOProduct, storage: str, **store_params: Any) -> EOProduct:
     """Write a product in zarr.

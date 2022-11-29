@@ -39,9 +39,10 @@ class FakeClass:
 @pytest.fixture
 def fake_retrieve_product(OUTPUT_DIR):
     fake_retrieve_product = init_product("product", storage=os.path.join(OUTPUT_DIR, "fake_retrieve_computing.zarr"))
-    with open_store(fake_retrieve_product, mode="w"):
+    with fake_retrieve_product.open(mode="w"):
         fake_retrieve_product.write()
-    return fake_retrieve_product.store.url
+        url = fake_retrieve_product.store.url
+    return url
 
 
 @pytest.fixture

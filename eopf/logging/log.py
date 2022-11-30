@@ -20,8 +20,10 @@ from eopf.exceptions import (
     LoggingConfigurationFileIsNotValid,
     LoggingConfigurationFileTypeNotSupported,
     LoggingConfigurationNotRegistered,
+    LoggingDictConfigurationInvalid,
 )
 from eopf.exceptions.warnings import (
+    LoggingDictConfigurationIsNotValid,
     LoggingLevelIsNoneStandard,
     NoLoggingConfigurationFile,
 )
@@ -68,6 +70,18 @@ class EOLogFactory(object):
 
         if not hasattr(cls, "instance"):
             cls.instance = super(EOLogFactory, cls).__new__(cls)
+
+            cls.instance.set_default_cfg_dir()
+            cls.instance.register_cfg_dir()
+            cfg_path = cls.instance.get_cfg_path("eopf")
+            # load the default json configuration
+            try:
+                with open(cfg_path, "r") as f:
+                    json_cfg = load(f)
+                    dictConfig(json_cfg)
+            except Exception as e:
+                raise LoggingDictConfigurationInvalid(f"Can not setup dict given logging configuration due to: {e}")
+
         return cls.instance
 
     def get_cfg_path(self, cfg_name: str) -> Path:
@@ -111,7 +125,7 @@ class EOLogFactory(object):
 
     def get_log(
         self,
-        cfg: Union[str, dict[Any, Any]] = "default",
+        name: str = "eopf",
         level: int = None,
     ) -> Logger:
         """Retrieve a logger by specifyng the name of the configuration
@@ -131,34 +145,23 @@ class EOLogFactory(object):
             When a given logging configuration file .conf/.yaml can applyed
         """
 
-        if isinstance(cfg, dict):
-            # configuration given through a dictionary
+        # configuration given through a path
+
+        # get all current defined loggers
+        current_loggers = [getLogger(name).name for name in root.manager.loggerDict]
+        # check wether the log was already created
+        if name not in current_loggers:
+            # retrive  the cfg file path based on the name
+            cfg_path = self.get_cfg_path(name)
+            # load json configuration file
             try:
-                dictConfig(cfg)
+                with open(cfg_path, "r") as f:
+                    json_cfg = load(f)
+                    dictConfig(json_cfg)
             except Exception as e:
                 raise LoggingConfigurationFileIsNotValid(f"Invalid configuration file, reason: {e}")
 
-            logger = getLogger("user_defined")
-        else:
-            # configuration given through a path
-
-            # get all current defined loggers
-            current_loggers = [getLogger(name).name for name in root.manager.loggerDict]
-
-            # check wether the log was already created
-            if cfg not in current_loggers:
-                # retrive  the cfg file path based on the name
-                cfg_path = self.get_cfg_path(cfg)
-
-                # load json configuration file
-                try:
-                    with open(cfg_path, "r") as f:
-                        json_cfg = load(f)
-                        dictConfig(json_cfg)
-                except Exception as e:
-                    raise LoggingConfigurationFileIsNotValid(f"Invalid configuration file, reason: {e}")
-
-            logger = getLogger(cfg)
+        logger = getLogger(name)
 
         # override the logging level from the cfg file
         if level and level != NOTSET:
@@ -220,3 +223,22 @@ class EOLogFactory(object):
 
         if not configuration_present:
             raise NoLoggingConfigurationFile(f"No logging configuration file .json is present in {self.cfg_dir}")
+
+    def dict_cfg(self, cfg: dict[Any, Any]) -> None:
+        """Setting a logger configuration by providing a config dict
+
+        Parameters
+        ----------
+        cfg: dict
+            dictionary containing the logger configuration
+
+        Raises
+        ----------
+        LoggingDictConfigurationIsNotValid
+            When the provided configuration is not valid
+
+        """
+        try:
+            dictConfig(cfg)
+        except Exception as e:
+            raise LoggingDictConfigurationIsNotValid(f"Invalid configuration, reason: {e}")

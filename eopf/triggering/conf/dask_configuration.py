@@ -141,12 +141,12 @@ class DaskContext:
         return self
 
     def __exit__(self, *args: Any, **kwargs: Any) -> None:
-        if self._cluster is not None:
-            self._cluster.__exit__(*args, **kwargs)
-
         if self._client is not None:
             self._client.__exit__(*args, **kwargs)
             self._client = None
+
+        if self._cluster is not None:
+            self._cluster.__exit__(*args, **kwargs)
 
     @property
     def cluster(self) -> Optional[Any]:

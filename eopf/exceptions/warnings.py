@@ -20,3 +20,7 @@ class LoggingLevelIsNoneStandard(Warning):
 
 class FormatterAlreadyRegistered(Warning):
     """When a formatter with the same name was already registered"""
+
+
+class LoggingDictConfigurationIsNotValid(Warning):
+    """When a provided dict configuration is not valid"""

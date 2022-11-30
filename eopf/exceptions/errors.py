@@ -89,3 +89,7 @@ class ProductNotLoaded(Exception):
 
 class StoreMissingAttr(Exception):
     """Raised when a store does not have defined an attribute"""
+
+
+class LoggingDictConfigurationInvalid(Exception):
+    """Raised when the logging configuration given as dict is not valid"""

@@ -67,12 +67,12 @@ based on that configuration file.
 
     .. code-block:: python
 
-        logger = EOLogFactory().get_log(cfg="FirstLogger")
+        logger = EOLogFactory().get_log(name="FirstLogger")
 
 
     .. code-block:: python
 
-        logger = EOLogFactory().get_log(cfg="SecondLogger")
+        logger = EOLogFactory().get_log(name="SecondLogger")
 
 
 Using loggers created with EOLogFactory
@@ -144,8 +144,8 @@ request the same name. This helps avoid creating many objects of the same type.
 
     .. jupyter-execute::
 
-        log1 = EOLogFactory().get_log(cfg="file")
-        log2 = EOLogFactory().get_log(cfg="file")
+        log1 = EOLogFactory().get_log(name="file")
+        log2 = EOLogFactory().get_log(name="file")
         print(id(log1))
         print(id(log2))
 

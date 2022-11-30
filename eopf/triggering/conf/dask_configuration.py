@@ -148,8 +148,6 @@ class DaskContext:
         if self._cluster is not None:
             self._cluster.__exit__(*args, **kwargs)
 
-
-
     @property
     def cluster(self) -> Optional[Any]:
         return self._cluster

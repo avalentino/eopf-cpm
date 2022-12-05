@@ -480,10 +480,11 @@ class EOCogStoreLOCAL(EOProductStore):
         self._mode = mode
 
         self._lock = kwargs.get("lock")
-        self._driver = kwargs.get("driver", self._driver)
-        self._predictor = kwargs.get("predictor", self._predictor)
-        self._compress = kwargs.get("compress", self._compress)
-        self._num_threads = kwargs.get("num_threads", self._num_threads)
+        self._driver = kwargs.pop("driver", self._driver)
+        self._predictor = kwargs.pop("predictor", self._predictor)
+        self._compress = kwargs.pop("compress", self._compress)
+        self._num_threads = kwargs.pop("num_threads", self._num_threads)
+        self._ncdf_kwargs = kwargs
         if mode in ["r", "w"]:
             self._opened = True
         else:
@@ -632,7 +633,7 @@ class EOCogStoreLOCAL(EOProductStore):
 
         # write the netCDF4 file
         nc = EONetCDFStore(abs_nc_path)
-        nc.open(mode="w")
+        nc.open(mode="w", **self._ncdf_kwargs)
         nc[var_name] = value
         nc.close()
 

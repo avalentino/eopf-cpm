@@ -6,7 +6,18 @@ from eopf.product.utils import join_path
 
 
 def check_kwargs(connection_kwargs: dict[str, Any], source: Any = None) -> dict[str, Any]:
-    other_accepted_kwargs = ["delayed_writing", "s3", "storage_options"]
+    other_accepted_kwargs = [
+        "delayed_writing",
+        "s3",
+        "storage_options",
+        "driver",
+        "compress",
+        "predictor",
+        "num_threads",
+        "zlib",
+        "complevel",
+        "shuffle",
+    ]
     mandatory_storage_keys = ["key", "secret", "client_kwargs"]
     mandatory_client_keys = ["endpoint_url", "region_name"]
     if not connection_kwargs:

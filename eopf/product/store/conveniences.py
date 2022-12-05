@@ -214,6 +214,34 @@ def remote_dask_cluster(config: dict[Any, Any]) -> Any:
 
 
 def local_dask_cluster(config: dict[Any, Any]) -> Any:
+    """
+    Wrapper function used to setup a local dask cluster and run the wrapped function on it
+    This wrapper can run with / without a pre-defined configuration.
+    Parameters
+    ----------
+    config: Dict
+        dictionary with dask cluster configuration parameters
+
+    Returns
+    ----------
+    Any: the return of the wrapped function
+
+    Examples
+    --------
+    >>> dask_context = {
+    ...    "cluster_type": "gateway",
+    ...    "cluster_config": {
+    ...        "workers": 4,
+    ...        "worker_memory": 8GB,
+    ...        "threads_per_worker" : 2
+    ...    },
+    ...    "client_config": {
+    ...        "timeout" : "320s"
+    ...    }
+    ... }
+
+    """
+
     def wrap_outer(fn: Callable[[Any, Any], Any]) -> Any:
         @wraps(fn)
         def wrap_inner(*args: Any, **kwargs: Any) -> Any:

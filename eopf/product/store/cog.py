@@ -115,7 +115,7 @@ class EOCogStore(EOProductStore):
         if self._is_zip:
             # Check if (non composed) key is found inside ZIP file
             # tbd? return path in self.mapper.keys()
-            for extension in [".cog", ".nc"]:
+            for extension in [".cog", ".nc", ".tiff"]:
                 if self.mapper.fs.isfile(self.add_extension(path, extension)):
                     return True
             return False
@@ -154,7 +154,7 @@ class EOCogStore(EOProductStore):
             if self.mapper.fs.isdir(item) or self._guess_can_read_files(item):
                 item = item.removesuffix(self.sep)
                 # Remove file extension
-                for extension in [".cog", ".nc"]:
+                for extension in [".cog", ".nc", ".tiff"]:
                     item = item.removesuffix(extension)
                 yield item.split(self.sep)[-1]
 
@@ -194,7 +194,7 @@ class EOCogStore(EOProductStore):
                 return EOVariable(var_name, data=var_data)
         else:
             # If cannot be read, try to append a accepted extension, and check if file exist
-            for suffix in [".nc", ".cog"]:
+            for suffix in [".nc", ".cog", ".tiff"]:
                 if self.is_variable(key + suffix):
                     # If composed variable path is found, build data and return EOV
                     var_name, var_data = self._read_eov(key + suffix)
@@ -209,7 +209,7 @@ class EOCogStore(EOProductStore):
         if key in ["", "/"] or self.mapper.fs.isdir(key):
             return EOGroup(attrs=self._read_attrs(key))
         # if key is in mapper, build data and return EOV
-        for suffix in [".nc", ".cog"]:
+        for suffix in [".nc", ".cog", ".tiff"]:
             if key + suffix in self.mapper.keys():
                 var_name, var_data = self._read_eov(key + suffix)
                 return EOVariable(var_name, data=var_data)
@@ -233,7 +233,7 @@ class EOCogStore(EOProductStore):
 
     @staticmethod
     def _guess_can_read_files(file_path: str) -> bool:
-        return pathlib.Path(file_path).suffix in [".nc", ".cog"]
+        return pathlib.Path(file_path).suffix in [".nc", ".cog", ".tiff"]
 
     def _read_attrs(self, path: str) -> dict[str, Any]:
         if self._sub_store is not None:
@@ -255,7 +255,7 @@ class EOCogStore(EOProductStore):
             variable_name = self.remove_extension(path.split("/")[-1])
         else:
             # Check if file is cog or netcdf, raise valueError otherwise
-            for extension in [".cog", ".nc"]:
+            for extension in [".cog", ".nc", ".tiff"]:
                 if self.mapper.fs.isfile(self.add_extension(path, extension)):
                     variable_name = path.split("/")[-1]
                     path = self.add_extension(path, extension)
@@ -287,7 +287,7 @@ class EOCogStore(EOProductStore):
 
     @staticmethod
     def remove_extension(path: str) -> str:
-        for suffix in [".cog", ".nc"]:
+        for suffix in [".cog", ".nc", ".tiff"]:
             path = path.removesuffix(suffix)
         return path
 
@@ -314,6 +314,10 @@ class EOCogStoreLOCAL(EOProductStore):
         self._mode: Optional[str] = None
         self._lock: Optional[Lock] = None
         self._opened: bool = False
+        self._driver: str = "COG"
+        self._predictor: str = "YES"
+        self._compress: str = "DEFLATE"
+        self._num_threads: str = "ALL_CPUS"
 
     def __getitem__(self, key: str) -> "EOObject":
         """
@@ -349,8 +353,8 @@ class EOCogStoreLOCAL(EOProductStore):
             key_path = Path(f"{self.url}/{key}").resolve()
 
         # check if key with extension (nc or cog) is file, and return EOV
-        # Try EOV and both extensions
-        for suffix in [".nc", ".cog"]:
+        # Try EOV and all extensions
+        for suffix in [".nc", ".cog", ".tiff"]:
             if key_path.with_suffix(suffix).is_file():
                 eov_name = key_path.stem
                 eov = self._read_eov(key_path.with_suffix(suffix), eov_name)
@@ -476,6 +480,10 @@ class EOCogStoreLOCAL(EOProductStore):
         self._mode = mode
 
         self._lock = kwargs.get("lock")
+        self._driver = kwargs.get("driver", self._driver)
+        self._predictor = kwargs.get("predictor", self._predictor)
+        self._compress = kwargs.get("compress", self._compress)
+        self._num_threads = kwargs.get("num_threads", self._num_threads)
         if mode in ["r", "w"]:
             self._opened = True
         else:
@@ -536,14 +544,14 @@ class EOCogStoreLOCAL(EOProductStore):
 
     def _write_cog(self, value: "EOVariable", file_path: pathlib.Path) -> None:
         """
-        This method is used to write rasters to .cog files
+        This method is used to write rasters to COG files
 
         Parameters
         ----------
         value: Any
             rasterIO dataset
         file_path: pathlib.Path
-            Path to .cog file
+            Path to COG file
         """
 
         from eopf.product import EOVariable
@@ -562,19 +570,19 @@ class EOCogStoreLOCAL(EOProductStore):
             if general_condition and value.dims[0] != "y" or value.dims[1] != "x":
                 # set spatial coordinates
                 value._data.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0], inplace=True)
-            # set path by adding suffix .cog and transfrom to absolute path
-            cog_path = file_path.with_suffix(".cog").resolve()
+            # set path by adding suffix .tiff and transfrom to absolute path
+            cog_path = file_path.with_suffix(".tiff").resolve()
             value.attrs.update(encode_all_attrs(value.attrs, value.dtype))  # break eovariable internals like dims.
             # write the COG file
             value._data.rio.to_raster(
                 cog_path,
                 tiled=True,
                 lock=self._lock,
-                driver="COG",
+                driver=self._driver,
                 dtype=value._data.dtype,
-                PREDICTOR="YES",
-                COMPRESS="DEFLATE",
-                NUM_THREADS="ALL_CPUS",
+                PREDICTOR=self._predictor,
+                COMPRESS=self._compress,
+                NUM_THREADS=self._num_threads,
             )
 
         if s1_l1_condition:
@@ -591,7 +599,7 @@ class EOCogStoreLOCAL(EOProductStore):
                 sub_image_meaning = self._reconversion_attrs["flag_meanings"][flag_value]
                 file_name = file_path.name + "_" + sub_image_meaning
                 rel_path = file_path.parent.joinpath(file_name)
-                cog_path = rel_path.with_suffix(".cog").resolve()
+                cog_path = rel_path.with_suffix(".tiff").resolve()
 
                 # write the COG file
                 raster.rio.to_raster(
@@ -696,7 +704,7 @@ class EOCogStoreLOCAL(EOProductStore):
         Parameters
         ----------
         file: pathlib.Path
-            Path to input .cog or .nc file
+            Path to input COG or .nc file
         eov_name: str
             Name of EOVariable
 
@@ -709,7 +717,7 @@ class EOCogStoreLOCAL(EOProductStore):
         xarray.DataArray
         """
 
-        if str(file).endswith(".cog"):
+        if str(file).endswith(".cog") or str(file).endswith(".tiff"):
             from eopf.product.core.eo_object import _DIMENSIONS_NAME
 
             # Return rasterio dataset for .cog and .nc files.
@@ -786,4 +794,4 @@ class EOCogStoreLOCAL(EOProductStore):
 
     @staticmethod
     def _guess_can_read_subfile(file_path: str) -> bool:
-        return pathlib.Path(file_path).suffix in [".cog", ".nc"]
+        return pathlib.Path(file_path).suffix in [".cog", ".nc", ".tiff"]

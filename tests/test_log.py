@@ -5,9 +5,7 @@ import pytest
 
 from eopf.exceptions import (
     LoggingConfigurationDirDoesNotExist,
-    LoggingConfigurationFileIsNotValid,
     LoggingConfigurationFileTypeNotSupported,
-    LoggingConfigurationNotRegistered,
 )
 from eopf.exceptions.warnings import (
     LoggingLevelIsNoneStandard,
@@ -29,14 +27,6 @@ def test_correct_return_conf():
     test_factory = EOLogFactory()
     test_log = test_factory.get_log()
     assert isinstance(test_log, Logger)
-
-
-@pytest.mark.unit
-def test_unregistered_configuration():
-    """Test when trying to get log without a registered configuration it raises LoggingConfigurationNotRegistered"""
-    test_factory = EOLogFactory()
-    with pytest.raises(LoggingConfigurationNotRegistered):
-        _ = test_factory.get_log("default2")
 
 
 @pytest.mark.unit
@@ -89,17 +79,6 @@ def test_register_cfg_dir_with_no_log_configurations():
 
     # reset the path to avoid impacting other tests
     _ = test_factory.set_cfg_dir(initial_conf_path)
-
-
-@pytest.mark.unit
-def test_get_log_with_non_valid_configuration_file():
-    """Test that when setting the cfg dir with a non-existent dir it raises LoggingConfigurationDirDoesNotExist"""
-
-    test_factory = EOLogFactory()
-    test_file_path = Path(__file__).parent / "data" / "log_conf.json"
-    test_factory.register_cfg("invalid", cfg_path=test_file_path)
-    with pytest.raises(LoggingConfigurationFileIsNotValid):
-        _ = test_factory.get_log("invalid")
 
 
 @pytest.mark.parametrize(

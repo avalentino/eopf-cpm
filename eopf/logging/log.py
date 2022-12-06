@@ -1,15 +1,5 @@
 from json import load
-from logging import (
-    CRITICAL,
-    DEBUG,
-    ERROR,
-    INFO,
-    NOTSET,
-    WARNING,
-    Logger,
-    getLogger,
-    root,
-)
+from logging import CRITICAL, DEBUG, ERROR, INFO, NOTSET, WARNING, Logger, getLogger
 from logging.config import dictConfig
 from pathlib import Path
 from typing import Any, Optional, Union
@@ -17,7 +7,6 @@ from typing import Any, Optional, Union
 from eopf.conf import conf_loader
 from eopf.exceptions import (
     LoggingConfigurationDirDoesNotExist,
-    LoggingConfigurationFileIsNotValid,
     LoggingConfigurationFileTypeNotSupported,
     LoggingConfigurationNotRegistered,
     LoggingDictConfigurationInvalid,

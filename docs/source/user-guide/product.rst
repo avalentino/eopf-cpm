@@ -8,13 +8,13 @@ HOW TO USE AN EOPRODUCT
 
     import numpy as np
 
-The purpose of the EOProduct class is to provide a homogenous access interface 
-to the Copernicus Sentinel-1, Sentinel-2, Sentinel-3 (Land) missions products. It’s  allows, in combination with other CPM components, to load, update and 
-store in parallel Copernicus products from/to multiple storage systems (S3, POSIX …) and using different formats 
+The purpose of the EOProduct class is to provide a homogenous access interface
+to the Copernicus Sentinel-1, Sentinel-2, Sentinel-3 (Land) missions products. It’s  allows, in combination with other CPM components, to load, update and
+store in parallel Copernicus products from/to multiple storage systems (S3, POSIX …) and using different formats
 (Zarr, NetCDF4/HDF5, Cloud Optimized GeoTIFF, SAFE).
 
 .. warning::
-    The main format supported by products is the Zarr format, 
+    The main format supported by products is the Zarr format,
     for Netcdf/HDF5 and COG, it will depend on the nature of the product.
 
 
@@ -27,7 +27,7 @@ EOGroups Top level structure
 
 :py:class:`~eopf.product.core.eo_product.EOProduct` is the new harmonized data model; it is a container of EOVariables structured in a hierarchy of EOGroups and sub-groups.
 
-The following UML diagram shows the relationships between the three main components forming this new structure. 
+The following UML diagram shows the relationships between the three main components forming this new structure.
 
 .. figure:: ../_static/eopf_product_model.png
   :width: 600
@@ -47,14 +47,14 @@ Thanks to this new structure, the re-engineered Sentinel level-0/1/2 products no
 
 Each EOGroup either contains product type-specific sub-groups or product type-specific variables.
 
-*   The **coordinates** EOGroup contains coordinate variables, i.e. latitude, longitude, y, x, altitude, 
-    time if they exist. Coordinate variables are variables that provide location information to other grid variables 
-    for shared dimensions. There can be subgroups if there are grids of different dimensions, 
+*   The **coordinates** EOGroup contains coordinate variables, i.e. latitude, longitude, y, x, altitude,
+    time if they exist. Coordinate variables are variables that provide location information to other grid variables
+    for shared dimensions. There can be subgroups if there are grids of different dimensions,
     in particular for an image grid and a tie-point grid.
-*	The **measurements** EOGroup contains variables for the sensed data. There may be subgroups, in particular if there are primary measurements and orphans (e.g. data in the overlapping area of optical detectors where one is primary and the other is orphan), or if there are different grids. 
+*	The **measurements** EOGroup contains variables for the sensed data. There may be subgroups, in particular if there are primary measurements and orphans (e.g. data in the overlapping area of optical detectors where one is primary and the other is orphan), or if there are different grids.
 *	The **quality** EOGroup contains variables with flags and quality information that help to filter measurements. Again, there can be subgroups, e.g. in case of different grids.
 *	The **conditions** EOGroup contains variables that describe measurement conditions. These conditions may be geometric (angles), meteorological (pressure, wind, etc.), and instrumental (detectors, clock, …). There may be subgroups (geometry, meteo, instrument) for the different conditions.
-*	An EOProduct comes also with global **attributes** which are discovery metadata following the STAC standard. 
+*	An EOProduct comes also with global **attributes** which are discovery metadata following the STAC standard.
 
 
 Create an EOProduct
@@ -74,7 +74,7 @@ Let's create an example of an OLCI L1 product with the same top level structure 
         name = "S3OL1EFR_20221005T144345_0119_073_247_LN1_O_NR.zarr"
         olci_l1 = EOProduct(name = name)
         olci_l1
-         
+
     | **Adding Groups**
 
     .. jupyter-execute::
@@ -96,7 +96,7 @@ Let's create an example of an OLCI L1 product with the same top level structure 
         #adding a group with its subgroup at the same time by providing a path
         olci_l1.add_group('conditions/geometry')
         olci_l1
-    
+
     | **Fill groups with variables**
 
     .. jupyter-execute::
@@ -124,21 +124,21 @@ Let's create an example of an OLCI L1 product with the same top level structure 
         oa01_radiance
 
     | **EOVariable chunking**
-    
-        If no chunksize has been specified while creating the variable then the dask default one will be used. 
-    
+
+        If no chunksize has been specified while creating the variable then the dask default one will be used.
+
     .. jupyter-execute::
 
         # Set the variable's chunksize to be used while storing the product
-        chunks = (200,1024)        
+        chunks = (200,1024)
         oa01_radiance.chunk(chunks)
         oa01_radiance
 
 
     | **EOVariable coordinates**
 
-        The group coordinates is so called because all its variables can be associated to the other EOProduct variables as coordinates thus allowing a fast indexing and alignment based on the labels, this is done automatically by checking the dimension names   
-    
+        The group coordinates is so called because all its variables can be associated to the other EOProduct variables as coordinates thus allowing a fast indexing and alignment based on the labels, this is done automatically by checking the dimension names
+
     .. jupyter-execute::
 
         # Let's add some coordinate variables to be associated to our newly created oa01_radiance variable.
@@ -152,13 +152,13 @@ Let's create an example of an OLCI L1 product with the same top level structure 
         olci_l1.add_variable('coordinates/image_grid/longitude',data=lon,dims=('rows','columns'))
         # check if lat/lon coordinates are now linked to the oa01_radiance variable
         print(f"oa01_radiance.coordinates :\n\t {oa01_radiance.coordinates}" )
-        # create a new variable with the same shape as oa01_radiance but with different dimensions names 
+        # create a new variable with the same shape as oa01_radiance but with different dimensions names
         oa02_radiance = olci_l1.add_variable("measurements/image/oa02_radiance", data = data, attrs = attrs)
         print(f"\noa02_radiance.coordinates :\n\t {oa02_radiance.coordinates}" )
         # check it by exploring the olci_l1 product tree
         olci_l1
 
-    | 
+    |
 
     .. jupyter-execute::
 
@@ -170,14 +170,14 @@ Let's create an example of an OLCI L1 product with the same top level structure 
     | **Adding EOVariables using short_names**
 
         The EOPF-CPM framework has a mechanism based on short names that makes it easy to retrieve and write EOProduct variables.
-        This mechanism works thanks to the system of configuration files defining the EOProducts structures, 
-        each EOProduct tagged with its :py:attr:`~eopf.product.core.eo_product.EOProduct.product_type` has its own structure with groups, subgroups and the variables definitions, 
+        This mechanism works thanks to the system of configuration files defining the EOProducts structures,
+        each EOProduct tagged with its :py:attr:`~eopf.product.core.eo_product.EOProduct.product_type` has its own structure with groups, subgroups and the variables definitions,
         so the short names are introduced like keywords to facilitate referencing paths towards these variables.
 
     .. jupyter-execute::
 
         from eopf.product.core import EOVariable
-        # The OLCI L1 product is supported by EOPF-CPM, 
+        # The OLCI L1 product is supported by EOPF-CPM,
         # so we can provide a product type and start using the short name facility.
         olci_l1.attrs["product_type"] = "S3_OL_1_EFR"
         # adding a new variable using short_names
@@ -186,13 +186,13 @@ Let's create an example of an OLCI L1 product with the same top level structure 
 
     | **Global Attributes**
 
-        An EOProduct can have attributes, exactly as for EOVariable and EOGroup, and they can easily be 
+        An EOProduct can have attributes, exactly as for EOVariable and EOGroup, and they can easily be
         defined in a similar way as the product_type attribute defined before via the attrs dictionary.
 
     .. jupyter-execute::
 
         from eopf.product.core import EOVariable
-        # The OLCI L1 product is supported by EOPF-CPM, 
+        # The OLCI L1 product is supported by EOPF-CPM,
         olci_l1.attrs["product_type"] = "S3_OL_1_EFR"
         olci_l1.attrs["bbox"] = [52.455, 3.16201, 39.5462, 23.1664]
         olci_l1.attrs["id"] = olci_l1.name.split('.zarr')[0]

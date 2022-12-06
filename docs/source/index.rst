@@ -14,7 +14,7 @@ The **Core Python Modules ( CPM )** framework comes with the main following modu
       eopf.product module
 
 :py:mod:`eopf.computing`:
-   Provides to the re-engineered processor developers a homogenous API allowing 
+   Provides to the re-engineered processor developers a homogenous API allowing
    the implementation of the parallelism features whatever the used execution context.
 
    .. figure:: _static/eopf_computing_module.png
@@ -25,7 +25,7 @@ The **Core Python Modules ( CPM )** framework comes with the main following modu
       eopf.computing module
 
 :py:mod:`eopf.triggering`:
-   Allows the definition of the processor workflow, set of processing units to be processed, 
+   Allows the definition of the processor workflow, set of processing units to be processed,
    as well as its triggering and the configurations needed by the processing units.
 
    .. figure:: _static/eopf_triggering_module.png

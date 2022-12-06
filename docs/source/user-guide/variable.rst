@@ -1,7 +1,7 @@
 Using EOVariable
 ================
 
-The :py:class:`~eopf.product.core.eo_variable.EOVariable` represents the `CDM`_ standard’s variable serving as data container; 
+The :py:class:`~eopf.product.core.eo_variable.EOVariable` represents the `CDM`_ standard’s variable serving as data container;
 it has a data type, a set of dimensions that define its array shape, and a set of attributes.
 
 The :py:class:`~eopf.product.core.eo_variable.EOVariable` is designed to be compliant with Numpy enhancement proposals 13 and 18 making it compatible with Numpy universal functions.
@@ -11,9 +11,9 @@ The :py:class:`~eopf.product.core.eo_variable.EOVariable` is designed to be comp
 EOVariables and Dask arrays
 ---------------------------
 
-EOPF-CPM uses Dask_, a flexible library for parallel computing in Python. 
-:py:class:`~eopf.product.core.eo_variable.EOVariable` data container is also a Dask array which is organised in chunks, smaller data blocks. 
-These chunks are key to Dask parallel and distributed computing. 
+EOPF-CPM uses Dask_, a flexible library for parallel computing in Python.
+:py:class:`~eopf.product.core.eo_variable.EOVariable` data container is also a Dask array which is organised in chunks, smaller data blocks.
+These chunks are key to Dask parallel and distributed computing.
 In many cases all chunks of a Dask array can be processed concurrently, Therefore, the choice of chunk sizes for EOProduct variables is essential for performance.
 
 .. figure:: ../_static/eovariable.png
@@ -41,7 +41,7 @@ Numerical operations
         variable = variable - (variable / 2)
         variable
 
-    Since the data container of the obtained variable is a dask array, nothing is computed yet and all previous operations are delayed, 
+    Since the data container of the obtained variable is a dask array, nothing is computed yet and all previous operations are delayed,
     to actually apply the previous operations, you have to call the :py:meth:`~eopf.product.core.eo_variable.EOVariable.compute` method.
 
     .. jupyter-execute::

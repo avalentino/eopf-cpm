@@ -1,12 +1,25 @@
 from functools import wraps
 from typing import Any, Callable
 
+from dask.distributed import Client, LocalCluster
+
 from eopf.product.store.abstract import EOProductStore
 from eopf.product.utils import join_path
 
 
 def check_kwargs(connection_kwargs: dict[str, Any], source: Any = None) -> dict[str, Any]:
-    other_accepted_kwargs = ["delayed_writing", "s3", "storage_options"]
+    other_accepted_kwargs = [
+        "delayed_writing",
+        "s3",
+        "storage_options",
+        "driver",
+        "compress",
+        "predictor",
+        "num_threads",
+        "zlib",
+        "complevel",
+        "shuffle",
+    ]
     mandatory_storage_keys = ["key", "secret", "client_kwargs"]
     mandatory_client_keys = ["endpoint_url", "region_name"]
     if not connection_kwargs:
@@ -205,6 +218,55 @@ def remote_dask_cluster(config: dict[Any, Any]) -> Any:
                 client.__enter__()
             result = fn(*args, **kwargs)
             return result
+
+        return wrap_inner
+
+    return wrap_outer
+
+
+def local_dask_cluster(config: dict[Any, Any]) -> Any:
+    """
+    Wrapper function used to setup a local dask cluster and run the wrapped function on it
+    This wrapper can run with / without a pre-defined configuration.
+    Parameters
+    ----------
+    config: Dict
+        dictionary with dask cluster configuration parameters
+
+    Returns
+    ----------
+    Any: the return of the wrapped function
+
+    Examples
+    --------
+    >>> dask_context = {
+    ...    "cluster_type": "gateway",
+    ...    "cluster_config": {
+    ...        "workers": 4,
+    ...        "worker_memory": 8GB,
+    ...        "threads_per_worker" : 2
+    ...    },
+    ...    "client_config": {
+    ...        "timeout" : "320s"
+    ...    }
+    ... }
+
+    """
+
+    def wrap_outer(fn: Callable[[Any, Any], Any]) -> Any:
+        @wraps(fn)
+        def wrap_inner(*args: Any, **kwargs: Any) -> Any:
+            workers = config["cluster_config"].get("workers", 4)
+            worker_mem = config["cluster_config"].get("worker_memory", "8GB")
+            worker_threads = config["cluster_config"].get("threads_per_worker", 2)
+            with LocalCluster(
+                n_workers=workers,
+                threads_per_worker=worker_threads,
+                memory_limit=worker_mem,
+            ) as cluster, Client(
+                cluster,
+            ) as client:  # noqa
+                return fn(*args, **kwargs)
 
         return wrap_inner
 

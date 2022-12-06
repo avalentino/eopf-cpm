@@ -5,9 +5,7 @@ import pytest
 
 from eopf.exceptions import (
     LoggingConfigurationDirDoesNotExist,
-    LoggingConfigurationFileIsNotValid,
     LoggingConfigurationFileTypeNotSupported,
-    LoggingConfigurationNotRegistered,
 )
 from eopf.exceptions.warnings import (
     LoggingLevelIsNoneStandard,

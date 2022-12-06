@@ -1,37 +1,32 @@
-#!/bin/bash
+# Test L0 products
 
-# uncomment to test only one product
-# export TEST_ONLY_ONE_PRODUCT=True
-echo "using exported TEST_DATA_FOLDER and TEST_ONLY_ONE_PRODUCT"
-
-pytest_out=""
-# uncomment for screen logs
-# pytest_out=" -s "
-
-# filter target stores
-xtr_filter=""
-if [ -z "$1" ]
-then
-      echo "Testing all conversions"
-else
-      echo "Testing $1 conversions"
-      xtr_filter=" and $1 "
-fi
-
-
-if [ -d "test_out" ]
-then
-    rm -r "test_out"
-fi
+python3 convert4tests.py "S1_L0" "zarr"
+python3 convert4tests.py "S2_L0" "zarr"
+python3 convert4tests.py "S3_OL_0" "zarr"
+python3 convert4tests.py "S3_SL_0" "zarr"
 mkdir "test_out"
+python -m pytest test_safe_store_mappings.py::test_compare_l0_products $pytest_out -k "S1_L0 and zarr" > test_out/S1_L0.txt
+python -m pytest test_safe_store_mappings.py::test_compare_l0_products $pytest_out -k "S2_L0 and zarr" > test_out/S2_L0.txt
+python -m pytest test_safe_store_mappings.py::test_compare_l0_products $pytest_out -k "S3_L0 and zarr" > test_out/S3_L0.txt
+python -m pytest test_safe_store_mappings.py::test_compare_l0_products $pytest_out -k "S3_L0 and zarr" > test_out/S3_L0.txt
 
-S1_Tests="S1_L0 S1_L1 S1_IW_OCN S1_SM_OCN"
-S2_Tests="S2_L0 S2_MSIL1C S2_MSIL2A"
-S3_Tests="S3_L0 S3_OL_1 S3_OL_2 S3_SL_1 S3_SL_2 S3_SY_2 S3_SR_1 S3_SR_2"
-All_Tests="$S1_Tests $S2_Tests $S3_Tests"
+# To remove products
 
-for ctest in $All_Tests; do
-    echo "-> $ctest"
-    python3.9 -m pytest test_safe_store_mappings.py::test_convert_safe_mapping $pytest_out  -k "$ctest $xtr_filter" > test_out/$ctest.txt
-    echo `tail -1 test_out/$ctest.txt`
-done
+# S2 products
+python3 convert4tests.py "S2_L1C" "zarr"
+python3 convert4tests.py "S2_L2A" "zarr"
+
+python -m pytest test_safe_store_mappings::test_subset_of_product $pytest_out -k "S2_MSIL1C_ZARR" > test_out/S2_L1C.txt
+python -m pytest test_safe_store_mappings::test_subset_of_product $pytest_out -k "S2_MSIL2A_ZARR" > test_out/S2_L2A.txt
+
+# S3 products
+
+python3 convert4tests.py "S3_SR_2" "zarr"
+python3 convert4tests.py "S3_SR_2" "cog"
+python3 convert4tests.py "S3_SR_2" "netcdf"
+python3 convert4tests.py "S1_L1_GRDH" "zarr"
+
+python -m pytest test_safe_store_mappings::test_compare_products $pytest_out -k "S3_SR_2_LAN_HY_ZIP and zarr" > test_out/S3_SR2_zarr.txt
+python -m pytest test_safe_store_mappings::test_compare_products $pytest_out -k "S3_SR_2_LAN_HY_ZIP and cog" > test_out/S3_SR2_cog.txt
+python -m pytest test_safe_store_mappings::test_compare_products $pytest_out -k "S3_SR_2_LAN_HY_ZIP and net" > test_out/S3_SR2_ncdf.txt
+python -m pytest test_safe_store_mappings::test_compare_products $pytest_out -k "S1_L1_ZIP and zarr" > test_out/S1_L1_zarr.txt

@@ -5,22 +5,18 @@ EOPF CPM: Earth Observation Platform framework for python developers
 |coverage|
 |docstr-coverage|
 
-The **EOPF** is an ``"all included”`` framework for developing and using re-engineered as well as forthcoming processors.
-It includes DevOps tooling, extensive documentation including applicable rules, guidelines and tutorials, traceability and release management tools,
-and a software stack for development and orchestration.
 
-The **EOPF** constitutes the foundation of re-engineered processors.
-It drives how they will be implemented by software developers; how they will be used by scientists as a standalone processing solution
-or in production as a cloud-ready distributed and parallelized solution using the `dask`_ library.
+The **EOPF Core Python Modules (EOPF-CPM)** is python package gathering the best-in-class open-source python modules in
+a harmonized framework intended for the re-engineering of the operational Level-0, Level-1 and Level-2 
+processors for the instruments on-board of the Copernicus Sentinel-1, Sentinel-2, Sentinel-3 (Land) missions, 
+providing features such as:
 
-The **Core Python Modules (CPM)** is python package gathering the best-in-class open-source python modules in
-a harmonized framework providing features such as:
+   * Writing to different external representations, formats and file systems, starting from the in-memory representation.
+   * Reading from different external representations.
+   * Distributed and parallel computing based on dask.
+   * Logging and tracing.
+   * Processors triggering and workflows definition.
 
-   * data management
-   * data conversion
-   * distributed and parallel computing
-   * logs and trace
-   * processors triggering and workflows definition.
 
 .. |pipeline| image:: https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/badges/main/pipeline.svg
    :target: https://github.com/CSC-DPR/eopf-cpm/tree/main

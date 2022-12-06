@@ -144,23 +144,8 @@ class EOLogFactory(object):
         LoggingConfigurationFileIsNotValid
             When a given logging configuration file .conf/.yaml can applyed
         """
-
-        # configuration given through a path
-
-        # get all current defined loggers
-        current_loggers = [getLogger(name).name for name in root.manager.loggerDict]
-        # check wether the log was already created
-        if name not in current_loggers:
-            # retrive  the cfg file path based on the name
-            cfg_path = self.get_cfg_path(name)
-            # load json configuration file
-            try:
-                with open(cfg_path, "r") as f:
-                    json_cfg = load(f)
-                    dictConfig(json_cfg)
-            except Exception as e:
-                raise LoggingConfigurationFileIsNotValid(f"Invalid configuration file, reason: {e}")
-
+        # if the requested logger is defined in the config file it will be returened else a new one will be created with
+        # a default config
         logger = getLogger(name)
 
         # override the logging level from the cfg file

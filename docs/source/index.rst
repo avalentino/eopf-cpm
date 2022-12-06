@@ -3,25 +3,54 @@
 The **Core Python Modules ( CPM )** framework comes with the main following modules and packages:
 
 :py:mod:`eopf.product`:
-   provides a homogenous access interface to the legacy Copernicus products and
+   Provides a homogenous access interface to the legacy Copernicus products and
    convenience functions for reading and writing of new structured :py:class:`~eopf.product.core.eo_product.EOProduct`.
+
+   .. figure:: _static/eoproduct_module.png
+      :width: 700
+      :align: center
+      :alt: eopf.product module
+
+      eopf.product module
+
 :py:mod:`eopf.computing`:
-   provides to the re-engineered processor developers a homogenous API allowing
-   the implementation of the parallelism features whatever the execution context.
+   Provides to the re-engineered processor developers a homogenous API allowing 
+   the implementation of the parallelism features whatever the used execution context.
+
+   .. figure:: _static/eopf_computing_module.png
+      :width: 700
+      :align: center
+      :alt: eopf.computing module
+
+      eopf.computing module
+
 :py:mod:`eopf.triggering`:
-   allows defining a re-engineered processor’s workflow as well as its triggering and allows passing
-   the configurations needed by the processing units forming the workflow.
+   Allows the definition of the processor workflow, set of processing units to be processed, 
+   as well as its triggering and the configurations needed by the processing units.
+
+   .. figure:: _static/eopf_triggering_module.png
+      :width: 700
+      :align: center
+      :alt: eopf.triggering module
+
+      eopf.triggering module
+
 :py:mod:`eopf.logging`:
-   provides a simple and homogeneous interface to the logging system.
+   Provides a simple and consistent interface to the logging system.
 :py:mod:`eopf.tracing`:
-   provides a simple and homogeneous interface to the tracing system.
+   Provides a simple and homogeneous interface to the tracing system.
 :py:mod:`eopf.numerical`:
-   provides a set of helper functions for the image and signal processing.
-:py:mod:`eopf.auxdata`:
-   provides readers functions for the common auxiliary data files.
+   Provides a set of helper functions for the image and signal processing.
 :py:mod:`eopf.qualitycontrol`:
    Provides a generic :py:class:`~eopf.qualitycontrol.eo_qc_processor.EOQCProcessor` that allows applying a series of
    quality control checks on the re-engineered processor’s output products.
+
+   .. figure:: _static/eopf_qc_module.png
+      :width: 700
+      :align: center
+      :alt: eopf.qualitycontrol module
+
+      eopf.qualitycontrol module
 
 The :ref:`user-guide` aims to get you using eopf cpm productively as quickly as possible.
 It is designed as an entry point for new users, and it provided an introduction to eopf cpm main concepts.

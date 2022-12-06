@@ -67,7 +67,8 @@ html_theme_options = dict(
     home_page_in_toc=False,
     logo_only=True,
 )
-html_logo = "_static/logo.jpg"
+html_logo = "_static/EOPF_CPM_logo.png"
+html_favicon = "_static/EOPF_CPM_icon.png"
 html_title = "EOPF - Core Python Modules"
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,

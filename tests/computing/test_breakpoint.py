@@ -7,7 +7,7 @@ import pytest
 from eopf.computing import eopf_breakpoint, eopf_class_breakpoint
 from eopf.computing.breakpoint import BreakMode, _retrieve_product, _write_product
 from eopf.product import EOProduct
-from eopf.product.conveniences import init_product, open_store
+from eopf.product.conveniences import init_product
 
 
 def fake_write(*args, **kwargs):
@@ -39,9 +39,10 @@ class FakeClass:
 @pytest.fixture
 def fake_retrieve_product(OUTPUT_DIR):
     fake_retrieve_product = init_product("product", storage=os.path.join(OUTPUT_DIR, "fake_retrieve_computing.zarr"))
-    with open_store(fake_retrieve_product, mode="w"):
+    with fake_retrieve_product.open(mode="w"):
         fake_retrieve_product.write()
-    return fake_retrieve_product.store.url
+        url = fake_retrieve_product.store.url
+    return url
 
 
 @pytest.fixture

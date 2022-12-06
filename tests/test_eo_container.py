@@ -33,6 +33,7 @@ class EmptyTestStore(EOProductStore):
         return iter()
 
     def __getitem__(self, k: Any) -> Any:
+        # return EOVariable("test", data = [], attrs = {})
         raise KeyError()
 
     def __len__(self) -> int:
@@ -61,6 +62,7 @@ class EmptyTestStore(EOProductStore):
 @pytest.fixture
 def product() -> EOProduct:
     product: EOProduct = init_product("product_name", storage=EmptyTestStore(""))
+    product._is_loaded = True
     with product.open(mode="w"):
         product.add_group(
             "measurements/group1",
@@ -446,22 +448,22 @@ def test_hierarchy_html(product: EOProduct):
                 "coord_a": {
                     "dims": ("c1",),
                     "attrs": {},
-                    "coords": ["/coordinates/coord_a"],
+                    "coords": [],
                 },
                 "coord_b": {
                     "dims": ("c3",),
                     "attrs": {},
-                    "coords": ["/coordinates/coord_b"],
+                    "coords": [],
                 },
                 "coord_d": {
                     "dims": ("c2",),
                     "attrs": {},
-                    "coords": ["/coordinates/g1/coord_c", "/coordinates/coord_d"],
+                    "coords": [],
                 },
                 "g1": {
                     "coord_c": {
                         "attrs": {},
-                        "coords": ["/coordinates/g1/coord_c", "/coordinates/coord_d"],
+                        "coords": [],
                         "dims": ("c2",),
                     },
                     "dims": (),
@@ -479,7 +481,7 @@ def test_hierarchy_html(product: EOProduct):
                         "variable_c": {
                             "dims": ("c1", "c2"),
                             "attrs": {},
-                            "coords": ["/coordinates/g1/coord_c", "/coordinates/coord_a", "/coordinates/coord_d"],
+                            "coords": [],
                         },
                         "variable_d": {
                             "dims": ("dim_0", "dim_1"),
@@ -548,7 +550,7 @@ def test_group_to_product(product):
         #    (lazy_fixture("S1_IW_OCN_MAPPING"),2),
         # todo: temporary : until S2 mapping fix
         # (lazy_fixture("S2A_MSIL1C_MAPPING"), 3),
-        (lazy_fixture("S3_OL_1_EFR_MAPPING"), 1),  # invalid for conditions_metadata and stac_discovery
+        (lazy_fixture("S3_OL_1_MAPPING"), 1),  # invalid for conditions_metadata and stac_discovery
         #    (lazy_fixture("S3_SL_1_RBT_MAPPING"),1),
         (lazy_fixture("S3_SY_2_SYN_MAPPING"), 1),
     ],

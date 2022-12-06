@@ -14,6 +14,18 @@
     },
     "data_mapping": [
         {
+            "short_name": "granule",
+            "source_path": "GRANULE/L1C*",
+            "target_path": "",
+            "item_format": "path_to_attr"
+        },
+        {
+            "short_name": "datastrip",
+            "source_path": "DATASTRIP/DS*",
+            "target_path": "",
+            "item_format": "path_to_attr"
+        },
+        {
             "short_name": "y_10m",
             "source_path": "GRANULE/[^/]*/IMG_DATA/.*B02.jp2:coordinates/y",
             "target_path": "/coordinates/image_grid_10m/y_10m",
@@ -2009,10 +2021,10 @@
         "mean_sensing_time": "n1:General_Info/SENSING_TIME",
         "horizontal_CRS_name": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_NAME",
         "horizonatl_CRS_code": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_CODE",
-        "mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors": "n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle/AZIMUTH_ANGLE",
-        "mean_sun_zenith_angle_in_deg_for_all_bands_all_detectors": "n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle/ZENITH_ANGLE",
-        "percentage_of_cloud_coverage": "n1:Quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_PERCENTAGE",
-        "percentage_of_snow_or_ice_coverage": "n1:Quality_Indicators_Info/Image_Content_QI/SNOW_PIXEL_PERCENTAGE",
+        "mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors": "to_float(n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle/AZIMUTH_ANGLE)",
+        "mean_sun_zenith_angle_in_deg_for_all_bands_all_detectors": "to_float(n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle/ZENITH_ANGLE)",
+        "percentage_of_cloud_coverage": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_PERCENTAGE)",
+        "percentage_of_snow_or_ice_coverage": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/SNOW_PIXEL_PERCENTAGE)",
 		"L0_ephemeris_data_quality": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_QI/EPHEMERIS_QUALITY)",
         "L0_ancillary_data_quality": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_QI/ANCILLARY_QUALITY)",
         "absolute_location_assessment_from_AOCS": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_QI/Absolute_Location)",
@@ -2023,9 +2035,9 @@
     "top_attributes": {
         "processing_level": "n1:General_Info/Product_Info/PROCESSING_LEVEL",
         "processing_baseline": "n1:General_Info/Product_Info/PROCESSING_BASELINE",
-        "reflectance_correction_factor_from_the_Sun-Earth_distance_variation_computed_using_the_acquisition_date": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/U",
-        "percentage_of_degraded_MSI_data": "n1:Quality_Indicators_Info/Technical_Quality_Assessment/DEGRADED_MSI_DATA_PERCENTAGE",
-        "spectral_band_of_reference": "is_optional(n1:General_Info/Product_Image_Characteristics/REFERENCE_BAND)",
+        "reflectance_correction_factor_from_the_Sun-Earth_distance_variation_computed_using_the_acquisition_date": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/U)",
+        "percentage_of_degraded_MSI_data": "to_float(n1:Quality_Indicators_Info/Technical_Quality_Assessment/DEGRADED_MSI_DATA_PERCENTAGE)",
+        "spectral_band_of_reference": "is_optional(to_int(n1:General_Info/Product_Image_Characteristics/REFERENCE_BAND))",
 
     "band_descriptions": {
       "b01" : {
@@ -2194,7 +2206,7 @@
     "top_attributes_datastrip":
     {
 
-        "NUC_table_ID": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/NUC_TABLE_ID",
+        "NUC_table_ID": "to_int(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/NUC_TABLE_ID)",
         "flags": {
             "onboard_compression_flag": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/COMPRESS_MODE",
             "onboard_equalization_flag": "is_optional(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/EQUALIZATION_MODE)",

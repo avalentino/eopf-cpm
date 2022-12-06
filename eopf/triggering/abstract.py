@@ -1,17 +1,20 @@
 import contextlib
+import os
 from abc import ABC
 from typing import Any
 
 from eopf.computing.abstract import EOProcessingUnit, EOProcessor
+from eopf.logging import EOLogFactory
 from eopf.product.core.eo_product import EOProduct
 
 from .conf.dask_configuration import DaskContext
-from .conf.logging import configure_dask_logging
 from .parser.dask_context import EODaskContextParser
-from .parser.general import EOProcessParser
+from .parser.general import EOProcessParser, parse_store_params
 from .parser.io import EOIOParser, ModificationMode
 from .parser.logging import EOLoggingConfParser
 from .parser.workflow import EOBreakPointParser, EOTriggerWorkflowParser
+
+logger = EOLogFactory().get_log()
 
 
 class EOTrigger(ABC):
@@ -38,15 +41,25 @@ class EOTrigger(ABC):
             dict of metadata to find and run the processing unit, create the ouput product
             and write it.
         """
+
+        logger.debug(f" >> {EOTrigger.run.__qualname__}")
+
         (processing_unit, io_config, dask_context, logging_config) = EOTrigger.extract_from_payload(payload)
         inputs_products = io_config["inputs"]
         mode = io_config["file_mode"]
         modif_mode = io_config["modification_mode"]
+
         with (dask_context, contextlib.ExitStack() as stack):
-            configure_dask_logging(dask_context.cluster, logging_config)
+            if (
+                dask_context is not None
+                and hasattr(dask_context, "client")
+                and hasattr(dask_context.client, "dashboard_link")
+            ):
+                logger.info(f"Dask dashboard : {dask_context.client.dashboard_link}")  # type: ignore
             products: list[EOProduct] = []
             for input_product in inputs_products:
-                product = input_product["instance"].open(mode=mode, **input_product["parameters"])
+                store_params = parse_store_params(input_product["parameters"])
+                product = input_product["instance"].open(mode=mode, **store_params)
                 stack.enter_context(product)
                 products.append(product)
 
@@ -56,11 +69,18 @@ class EOTrigger(ABC):
                 output = processing_unit.run(*products)
             if modif_mode == ModificationMode.NEWPRODUCT:
                 output_store = io_config["output"]
+                # setting the right name for the output product by updating the store url
+                store = output_store["instance"]
+                store.url = os.path.join(store.url, output.name)
+                store_params = parse_store_params(output_store["parameters"])
                 stack.enter_context(
-                    output.open(mode="w", storage=output_store["instance"], **output_store["parameters"]),
+                    output.open(mode="w", storage=store, **store_params),
                 )
             if modif_mode in [ModificationMode.INPLACE, ModificationMode.NEWPRODUCT]:
                 output.write()
+                logger.info("Starting the computation on the cluster ...")
+
+        logger.info("Computation finished and the output product written! ")
 
     @staticmethod
     def extract_from_payload(

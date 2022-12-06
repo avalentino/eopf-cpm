@@ -50,7 +50,8 @@ Creating loggers with EOLogFactory
 ----------------------------------
 
 Loggers can be created by providing the *name* of the
-logger. If omitted the *default* value will be used.
+logger or by providing a configuration dictionary.
+If omitted the *default* value will be used.
 The EOLogFactory will first look if there is already
 a Logger created with the same *name*, and return it if True.
 Otherwise, it look to see if any log configurations are

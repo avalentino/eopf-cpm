@@ -63,16 +63,6 @@ class EOZarrStore(EOProductStore):
         ...     }
         ... )
 
-    if you read a zip on s3 storage:
-        >>> storage_options = dict(s3=dict(
-        ...     key="access_key",
-        ...     secret="secret_key",
-        ...     client_kwargs={
-        ...         "endpoint_url": "my_endpoint",
-        ...         "region_name": "region_name"
-        ...     }
-        ... ))
-
     See Also
     -------
     zarr.storage
@@ -148,6 +138,9 @@ class EOZarrStore(EOProductStore):
         self._scale_and_mask = mask_and_scale
 
         if mode == "r" and consolidated:
+            if "zip::s3" in self.url and "s3" not in zarr_kwargs["storage_options"]:
+                self._zarr_kwargs["storage_options"] = dict(s3=zarr_kwargs["storage_options"])
+                self._dask_kwargs["storage_options"] = dict(self._zarr_kwargs["storage_options"])
             self._root: Group = zarr.open_consolidated(store=self.url, mode=mode, **self._zarr_kwargs)
         else:
             self._root: Group = zarr.open(store=self.url, mode=mode, **self._zarr_kwargs)

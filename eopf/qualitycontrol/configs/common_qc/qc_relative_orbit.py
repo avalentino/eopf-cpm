@@ -8,8 +8,7 @@ logger = EOLogFactory().get_log()
 
 
 class QC_Relative_orbit(EOProcessingUnit):
-    def run(self, *eoproduct: EOProduct, **kwargs: Any) -> EOProduct:
-        parameters = kwargs["parameters"]
+    def run(self, *eoproduct: EOProduct,parameters:dict, **kwargs: Any) -> EOProduct:
         ret = False
 
         try:

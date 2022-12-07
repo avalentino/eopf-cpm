@@ -8,8 +8,7 @@ logger = EOLogFactory().get_log()
 
 
 class QCAbsoluteOrbit(EOProcessingUnit):
-    def run(self, *eoproduct: EOProduct, **kwargs: Any) -> EOProduct:
-        parameters = kwargs["parameters"]
+    def run(self, *eoproduct: EOProduct,parameters:dict, **kwargs: Any) -> EOProduct:
         ret = False
         try:
             val_absolute_orbit = int(eoproduct[0].attrs["absolute_orbit_number"])

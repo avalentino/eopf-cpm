@@ -16,8 +16,8 @@ from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 
 
 class QC01Unit(EOProcessingUnit):
-    def run(self, inputs: dict[str, EOProduct], parameters: dict[str, Any]) -> EOProduct:
-        eoproduct = inputs["input"]
+    def run(self, input: EOProduct, parameters: dict[str, Any], **kwargs) -> EOProduct:
+        eoproduct = input
         eoproduct.attrs["QC01Unit"] = {"status": True}
         return eoproduct
 

@@ -8,10 +8,13 @@ logger = EOLogFactory().get_log()
 
 
 class QC_Relative_orbit(EOProcessingUnit):
-    def run(self, *eoproduct: EOProduct,parameters:dict, **kwargs: Any) -> EOProduct:
+    def run(self, *eoproduct: EOProduct, **kwargs: Any) -> EOProduct:
         ret = False
 
         try:
+            if "parameters" in kwargs:
+                parameters = kwargs["parameters"]
+
             val_relative_orbit = int(eoproduct[0].attrs["properties"]["eopf:product"]["relative_orbit_number"])
             val_relative_orbit_min = int(parameters["v_min"])
             val_relative_orbit_max = int(parameters["v_max"])

@@ -11,4 +11,4 @@ from .product.store import (
 
 # More features to be imported and listed here
 __all__ = ["EOProduct", "EOSafeStore", "EOZarrStore", "EONetCDFStore", "EOCogStore", "convert", "remote_dask_cluster"]
-__version__ = "0.11.0"
+__version__ = "0.11.1"

@@ -104,14 +104,10 @@ def convert(
         else:
             _convert([""])
 
-    print("Formatez")
-    print(source_kwargs)
     source_kwargs = format_kwargs(source_kwargs.copy())
     target_kwargs = format_kwargs(target_kwargs.copy())
     source_kwargs.setdefault("mode", "r")
     target_kwargs.setdefault("mode", "w")
-    print(source_kwargs)
-    print("Am formatat")
     from eopf.product.store import EOCogStore, EOSafeStore
 
     with (open_store(source, **source_kwargs), open_store(target, **target_kwargs)):

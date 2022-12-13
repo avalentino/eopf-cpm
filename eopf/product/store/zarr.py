@@ -149,7 +149,6 @@ class EOZarrStore(EOProductStore):
         if mode == "r" and consolidated:
             if "zip::s3" in self.url and "s3" not in zarr_kwargs["storage_options"]:
                 self._zarr_kwargs["storage_options"] = dict(s3=zarr_kwargs["storage_options"])
-                print(self._zarr_kwargs)
                 self._dask_kwargs["storage_options"] = dict(self._zarr_kwargs["storage_options"])
             self._root: Group = zarr.open_consolidated(store=self.url, mode=mode, **self._zarr_kwargs)
         else:

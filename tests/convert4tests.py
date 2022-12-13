@@ -1,52 +1,125 @@
-from eopf.product.store import EOSafeStore, EOZarrStore, EOCogStore, EONetCDFStore, convert
 import glob
-import sys
 import os
+import sys
+from time import perf_counter
 
-legacy_data_path = f'{os.getenv("TEST_DATA_FOLDER")}/'
-supported_legacy = {
-    "S1_L0": "S1[A|B]_IW_RAW*[SAFE|zip]",
-    "S1_L1_GRDH": "S1[A|B]_IW_GRDH*[SAFE|zip]",
-    "S1_L1_SLC": "S1[A|B]_IW_SLC*[SAFE|zip]",
-    "S1_L2_OCN_SM" : "S1[A|B]_S3_OCN*[SAFE|zip]",
-    "S1_L2_OCN_IW": "S1[A|B]_IW_OCN*[SAFE|zip]",
+from eopf.product.store import (
+    EOCogStore,
+    EONetCDFStore,
+    EOSafeStore,
+    EOZarrStore,
+    convert,
+)
+
+test_data_folder = f'{os.getenv("TEST_DATA_FOLDER")}/'
+test_only_one_product = f'{os.getenv("TEST_ONLY_ONE_PRODUCT")}/'
+product_types = {
+    "S1_L0": "S1[A|B]_IW_RAW*",
+    "S1_L1_GRDH": "S1[A|B]_IW_GRDH*",
+    "S1_L1_SLC": "S1[A|B]_IW_SLC*",
+    "S1_L2_OCN_SM": "S1[A|B]_S3_OCN*",
+    "S1_L2_OCN_IW": "S1[A|B]_IW_OCN*",
     "S2_L0": "S2[A|B]_OPER_PRD_MSIL0*",
-    "S2_L1C": "S2[A|B]_MSIL1C*[SAFE|zip]",
-    "S2_L2A": "S2[A|B]_MSIL2A*[SAFE|zip]",
-    "S3_OL_0": "S3[A|B]_OL_0*[SEN3|zip]",
-    "S3_OL_1": "S3[A|B]_OL_1*[SEN3|zip]",
-    "S3_OL_2": "S3[A|B]_OL_2*[SEN3|zip]",
-    "S3_SYN" : "S3[A|B]_SY_2*[SEN3|zip]",
-    "S3_SL_0": "S3[A|B]_SL_0*[SEN3|zip]",
-    "S3_SL_1": "S3[A|B]_SL_1*[SEN3|zip]",
-    "S3_SL_2": "S3[A|B]_SL_2*[SEN3|zip]",
-    "S3_SR_1": "S3[A|B]_SR_1_SRA*[SEN3|zip]",
-    "S3_SR_2": "S3[A|B]_SR_2_LAN*[SEN3|zip]",
+    "S2_L1_C": "S2[A|B]_MSIL1C*",
+    "S2_L2_A": "S2[A|B]_MSIL2A*",
+    "S3_L0_0L": "S3[A|B]_OL_0*",
+    "S3_L1_OL": "S3[A|B]_OL_1*",
+    "S3_L2_OL": "S3[A|B]_OL_2*",
+    "S3_L2_SYN": "S3[A|B]_SY_2*",
+    "S3_L0_SL": "S3[A|B]_SL_0*",
+    "S3_L1_SL": "S3[A|B]_SL_1*",
+    "S3_L2_SL": "S3[A|B]_SL_2*",
+    "S3_L1_SR": "S3[A|B]_SR_1_SRA*",
+    "S3_L2_SR": "S3[A|B]_SR_2_LAN*",
 }
+
 supported_stores = {
+    "safe": EOSafeStore,
     "zarr": EOZarrStore,
     "cog": EOCogStore,
-    "netcdf": EONetCDFStore,
+    "nc": EONetCDFStore,
 }
 
-legacy_prod = sys.argv[1]
-target_store = sys.argv[2]
-legacy_products = glob.glob(legacy_data_path + supported_legacy[legacy_prod])
-from time import perf_counter
-if legacy_prod in ["S1_L0", "S3_SL_0", "S3_OL_0", "S2_L0"] and supported_stores[target_store] in [EOCogStore, EONetCDFStore]:
-    print(f"{legacy_prod} to {target_store} not supported")
+# get command line arguments
+input_product_type = sys.argv[1]
+source_store = sys.argv[2]
+target_store = sys.argv[3]
+
+# check command line arguments
+if input_product_type not in product_types:
+    print(f"Product type {input_product_type} is not among supported_product_type {product_types}")
+    os._exit(0)
+
+if source_store not in supported_stores:
+    print(f"Source store {source_store} is not among supported stores: {supported_stores.keys()}")
+    os._exit(0)
+
+if target_store not in supported_stores:
+    print(f"Target store {target_store} is not among supported stores: {supported_stores.keys()}")
+    os._exit(0)
+
+# check if the conversion is supported
+if input_product_type in ["S1_L0", "S3_SL_0", "S3_OL_0", "S2_L0"] and target_store in ["nc", "cog"]:
+    print(f"{input_product_type} to {supported_stores[target_store]} not supported")
+    os._exit(0)
+
+if input_product_type in ["S1_L1_SLC", "S1_L1_GRDH"] and target_store == "nc":
+    print(f"{input_product_type} to {supported_stores[target_store]} not supported")
+    os._exit(0)
+
+# compute the input product extension based on the source store
+if source_store == "safe":
+    if input_product_type.startswith("S3"):
+        input_product_regex = product_types[input_product_type] + "[SEN3|zip]"
+    else:
+        input_product_regex = product_types[input_product_type] + "[SAFE|zip]"
+elif source_store == "zarr":
+    input_product_regex = product_types[input_product_type] + "zarr"
 else:
-    for product in legacy_products:
-        if ".zip" in product:
-            product = "zip::" + product
+    print("Source store can only be the EOSafeStore or EOZarrStore, others are not supported")
+    os._exit(0)
+
+
+# remove trailing / to avoid problems when joining paths
+if test_data_folder.endswith("/"):
+    test_data_folder = test_data_folder[:-1]
+
+
+# get input products
+glob_path = os.path.join(test_data_folder, input_product_regex)
+input_products = glob.glob(glob_path)
+if len(input_products) == 0:
+    print(f"No {input_product_regex} was found in {test_data_folder}")
+if test_only_one_product:
+    print("Only one product will be tested as specifid by env var TEST_ONLY_ONE_PRODUCT")
+    input_products = input_products[0:1]
+print(f"The following {input_product_regex} where found in {test_data_folder}: {input_products}")
+
+for product in input_products:
+    if ".zip" in product:
+        input_product_path = "zip::" + product
+    else:
+        input_product_path = product
+    reading_store = supported_stores[source_store](input_product_path)
+
+    # determine output product extension
+    if input_product_path[-1] == os.sep:
+        input_product_path = input_product_path[:-1]
+    if input_product_path[-4:] in ["SAFE", "SEN3"]:
+        output_product = input_product_path[:-4] + target_store
+    elif input_product_path[-3:] == "zip":
+        output_product_path = input_product_path[:-3] + target_store
+    elif input_product_path[-4:] == "zarr":
+        if os.path.basename(input_product_path).startswith(["S1", "S2"]):
+            output_product_path = input_product_path[:-4] + "SAFE"
         else:
-            safe_store = EOSafeStore(product)
-            # Remove old extensions (.SAFE or .zip)
-            product = product.replace(".SAFE", "")
-            product = product.replace(".zip", "")
-            # Create output product name, by adding target store extension
-            out_product = f"{product.split('/')[-1]}.{target_store}"
-            print(f"{product} conversion to {target_store} started!")
-            start = perf_counter()
-            convert(safe_store, supported_stores[target_store](out_product))
-            print(f"{product} conversion to {target_store} finished!, time: {perf_counter() - start}")
+            output_product_path = input_product_path[:-4] + "SEN3"
+    else:
+        print("Unrecognised input product extension")
+        os._exit(0)
+
+    writing_store = supported_stores[target_store](output_product)
+
+    start = perf_counter()
+    convert(reading_store, writing_store)
+    print(f"{product} conversion to {writing_store} finished!, time: {perf_counter() - start}")

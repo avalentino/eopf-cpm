@@ -71,7 +71,10 @@ class EOZarrStore(EOProductStore):
     _root: Optional[Group] = None
     _fs: Optional[FSStore] = None
     sep = "/"
-    DEFAULT_COMPRESSOR = Blosc(cname="zstd", clevel=3, shuffle=Blosc.BITSHUFFLE)
+    default_alg = "zstd"
+    default_comp = 3
+    default_shuffle = Blosc.BITSHUFFLE
+    DEFAULT_COMPRESSOR = Blosc(cname=default_alg, clevel=default_comp, shuffle=default_shuffle)
 
     # docstr-coverage: inherited
     def __init__(self, url: str) -> None:
@@ -130,6 +133,12 @@ class EOZarrStore(EOProductStore):
             dask_kwargs.setdefault("compressor", self.DEFAULT_COMPRESSOR)
             dask_kwargs.setdefault("compute", False)
             dask_kwargs.setdefault("overwrite", True)
+            if all(key in kwargs.keys() for key in ["dask_compression", "dask_comp_level", "dask_shuffle"]):
+                compressor_alg = kwargs.pop("dask_compression", self.default_alg)
+                compressor_level = kwargs.pop("dask_comp_level", self.default_comp)
+                compressor_shuffle = kwargs.pop("dask_shuffle", self.default_shuffle)
+                custom_compressor = Blosc(cname=compressor_alg, clevel=compressor_level, shuffle=compressor_shuffle)
+                dask_kwargs["compressor"] = custom_compressor
         self._delayed_writing = delayed_writing
         self._zarr_kwargs = zarr_kwargs
         self._dask_kwargs = dask_kwargs
@@ -140,6 +149,7 @@ class EOZarrStore(EOProductStore):
         if mode == "r" and consolidated:
             if "zip::s3" in self.url and "s3" not in zarr_kwargs["storage_options"]:
                 self._zarr_kwargs["storage_options"] = dict(s3=zarr_kwargs["storage_options"])
+                print(self._zarr_kwargs)
                 self._dask_kwargs["storage_options"] = dict(self._zarr_kwargs["storage_options"])
             self._root: Group = zarr.open_consolidated(store=self.url, mode=mode, **self._zarr_kwargs)
         else:

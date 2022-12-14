@@ -1,32 +1,34 @@
-# Test L0 products
+#!/bin/bash
 
-python3 convert4tests.py "S1_L0" "zarr"
-python3 convert4tests.py "S2_L0" "zarr"
-python3 convert4tests.py "S3_OL_0" "zarr"
-python3 convert4tests.py "S3_SL_0" "zarr"
-mkdir "test_out"
-python -m pytest test_safe_store_mappings.py::test_compare_l0_products $pytest_out -k "S1_L0 and zarr" > test_out/S1_L0.txt
-python -m pytest test_safe_store_mappings.py::test_compare_l0_products $pytest_out -k "S2_L0 and zarr" > test_out/S2_L0.txt
-python -m pytest test_safe_store_mappings.py::test_compare_l0_products $pytest_out -k "S3_L0 and zarr" > test_out/S3_L0.txt
-python -m pytest test_safe_store_mappings.py::test_compare_l0_products $pytest_out -k "S3_L0 and zarr" > test_out/S3_L0.txt
+# Prerequisites
+results_folder=test_results
+rm -r $results_folder || true
+mkdir -m 777 $results_folder
 
-# To remove products
+# S1 products
 
-# S2 products
-python3 convert4tests.py "S2_L1C" "zarr"
-python3 convert4tests.py "S2_L2A" "zarr"
+## S1 L0
+product_type=S1_L0
+echo "Running prerequisites for ${product_type}"
+source_store=safe
+target_store=zarr
+python convert4tests.py "${product_type}" "${source_store}" "${target_store}"
 
-python -m pytest test_safe_store_mappings::test_subset_of_product $pytest_out -k "S2_MSIL1C_ZARR" > test_out/S2_L1C.txt
-python -m pytest test_safe_store_mappings::test_subset_of_product $pytest_out -k "S2_MSIL2A_ZARR" > test_out/S2_L2A.txt
+### S1 L0 safe to zarr  
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_compare_l0_products -k "S1_L0 and zarr" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}" 
 
-# S3 products
+### S1 L0 zarr to safe
+source_store=zarr
+target_store=safe
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S1_L0_ZARR" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
 
-python3 convert4tests.py "S3_SR_2" "zarr"
-python3 convert4tests.py "S3_SR_2" "cog"
-python3 convert4tests.py "S3_SR_2" "netcdf"
-python3 convert4tests.py "S1_L1_GRDH" "zarr"
 
-python -m pytest test_safe_store_mappings::test_compare_products $pytest_out -k "S3_SR_2_LAN_HY_ZIP and zarr" > test_out/S3_SR2_zarr.txt
-python -m pytest test_safe_store_mappings::test_compare_products $pytest_out -k "S3_SR_2_LAN_HY_ZIP and cog" > test_out/S3_SR2_cog.txt
-python -m pytest test_safe_store_mappings::test_compare_products $pytest_out -k "S3_SR_2_LAN_HY_ZIP and net" > test_out/S3_SR2_ncdf.txt
-python -m pytest test_safe_store_mappings::test_compare_products $pytest_out -k "S1_L1_ZIP and zarr" > test_out/S1_L1_zarr.txt
+

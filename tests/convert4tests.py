@@ -93,7 +93,6 @@ if len(input_products) == 0:
 if test_only_one_product:
     print("Only one product will be tested as specifid by env var TEST_ONLY_ONE_PRODUCT")
     input_products = input_products[0:1]
-print(f"The following {input_product_regex} where found in {test_data_folder}: {input_products}")
 
 for product in input_products:
     if ".zip" in product:
@@ -120,6 +119,7 @@ for product in input_products:
 
     writing_store = supported_stores[target_store](output_product)
 
+    print(f"{product} conversion to {writing_store} started!")
     start = perf_counter()
     convert(reading_store, writing_store)
     print(f"{product} conversion to {writing_store} finished!, time: {perf_counter() - start}")

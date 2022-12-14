@@ -1,5 +1,12 @@
 #!/bin/bash
 
+cleanup(){
+    echo "Cleaning up"
+    ls $TEST_DATA_FOLDER | egrep "*\.zarr" | xargs rm -r
+    ls $TEST_DATA_FOLDER | egrep "*\.cog" | xargs rm -r
+    ls $TEST_DATA_FOLDER | egrep "*\.nc" | xargs rm -r
+}
+
 # Prerequisites
 results_folder=test_results
 rm -r $results_folder || true
@@ -30,5 +37,20 @@ python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S1
 echo "See verbose output at ${verbose_output}"
 tail -1 "${verbose_output}"
 
+cleanup()
 
+## S2 L2 
+
+### S2 L2 IW
+
+#### S2 L2 safe to zarr
+product_type=S2_L2_IW
+echo "Running prerequisites for ${product_type}"
+source_store=safe
+target_store=zarr
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S1_L0_ZARR" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
 

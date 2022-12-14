@@ -9,7 +9,7 @@ The first level dependencies are listed in the following table.
 .. csv-table:: First level depencies
   :header: "Module", "Version", "Website"
 
-  "aiokafka", "0.7.2", `https://aiokafka.readthedocs.io/en/stable/ <https://aiokafka.readthedocs.io/en/stable/>`_ 
+  "aiokafka", "0.7.2", `https://aiokafka.readthedocs.io/en/stable/ <https://aiokafka.readthedocs.io/en/stable/>`_
   "bokeh", "2.4.3", `https://docs.bokeh.org/en/2.4.3/index.html <https://docs.bokeh.org/en/2.4.3/index.html>`_
   "boto3", "1.21.21", `https://boto3.amazonaws.com/v1/documentation/api/latest/index.html <https://boto3.amazonaws.com/v1/documentation/api/latest/index.html>`_
   "cfgrib", "0.9.10.1", `https://github.com/ecmwf/cfgrib <https://github.com/ecmwf/cfgrib>`_
@@ -20,7 +20,7 @@ The first level dependencies are listed in the following table.
   "fsspec", "2022.5.0", `https://filesystem-spec.readthedocs.io/en/latest/ <https://filesystem-spec.readthedocs.io/en/latest/)>`_
   "importlib-metadata", "4.12.0", `https://docs.python.org/3/library/importlib.metadata.html <https://docs.python.org/3/library/importlib.metadata.html>`_ |
   "Jinja2", "3.1.2", `https://jinja.palletsprojects.com/en/3.1.x/ <https://jinja.palletsprojects.com/en/3.1.x/>`_
-  "kerchunk", "0.0.7",  `https://github.com/fsspec/kerchunk <https://github.com/fsspec/kerchunk>`_ 
+  "kerchunk", "0.0.7",  `https://github.com/fsspec/kerchunk <https://github.com/fsspec/kerchunk>`_
   "lxml",  "4.9.1", `https://lxml.de/ <https://lxml.de/>`_
   "netCDF4", "1.5.8", `https://unidata.github.io/netcdf4-python/ <https://unidata.github.io/netcdf4-python/>`_
   "numcodecs",  "0.10.2", `https://numcodecs.readthedocs.io/en/stable/ <https://numcodecs.readthedocs.io/en/stable/>`_
@@ -39,8 +39,3 @@ The first level dependencies are listed in the following table.
   "zarr", "2.11.3",  `https://zarr.readthedocs.io/en/stable/ <https://zarr.readthedocs.io/en/stable/)>`_
   "requests", "2.28.1", `https://requests.readthedocs.io/en/latest/ <https://requests.readthedocs.io/en/latest/>`_
   "configparser", "5.2.0", `https://docs.python.org/3/library/configparser.html <https://docs.python.org/3/library/configparser.html>`_
-  
-  
-  
-  
-  

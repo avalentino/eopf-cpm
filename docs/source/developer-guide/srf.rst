@@ -1,30 +1,23 @@
-<!--
-  Copyright 2022 ESA
+Software Reuse File
+=======
 
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
--->
-
-# Software Reuse File
-
-This section consitutes the Software Re-use File for
+This section consitutes the Software Reuse File for
 the EOPF CPM.
 
-The first level dependencies are listed in the following sections.
+The first level dependencies are listed in the following table.
 
-| Module name | Version | Documentation |
-| -- | -- | -- |
-| aiokafka | 0.7.2 | [link](https://aiokafka.readthedocs.io/en/stable/) |
-| boto3 | 1.21.21 | [link](https://boto3.amazonaws.com/v1/documentation/api/latest/index.html) |
+.. list-table:: Software first level depencies
+        :widths: auto
+        :header-rows: 1
+        * - Module
+          - Version
+          - Website
+        * - aiokafka
+          - 0.7.2
+          - `https://aiokafka.readthedocs.io/en/stable/ <https://aiokafka.readthedocs.io/en/stable/>`_
+        * - boto3
+          - 1.21.21
+          - `https://boto3.amazonaws.com/v1/documentation/api/latest/index.html <https://boto3.amazonaws.com/v1/documentation/api/latest/index.html>`_
 | dask | 2022.6.1 | [link](https://www.dask.org/) |
 | distributed | 2022.6.1 | [link](https://pypi.org/project/distributed/) |
 | fastapi | 0.79.0 | [link](https://fastapi.tiangolo.com/) |

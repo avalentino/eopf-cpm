@@ -22,3 +22,4 @@ cpm framework.
    Logging <logging>
    Progress <progress>
    Converting <convert>
+   Software Reuse File <srf>

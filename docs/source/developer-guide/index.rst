@@ -21,3 +21,4 @@ cpm framework.
    Tracing <tracing>
    Logging <logging>
    Progress <progress>
+   Software Reuse File <srf>

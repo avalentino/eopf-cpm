@@ -340,6 +340,13 @@ class EOSafeStore(EOProductStore):
         # Must not read the product mapping between  super.open and accessor.open
         # Otherwise Hierachy accessor are opened twice.
         super().open()
+        if "s3" in self.url and "s3" not in storage_options:
+            if all(key in storage_options.keys() for key in ["key", "secret", "client_kwargs"]):
+                key = storage_options["key"]
+                secret = storage_options["secret"]
+                client = storage_options["client_kwargs"]
+                storage_options.clear()
+                storage_options = dict(s3={"key": key, "secret": secret, "client_kwargs": client})
         self._accessor_manager.open_all(mode, fsspec_kwargs=storage_options, **kwargs)
         self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
         self._custom_chunk_size = chunk_sizes

@@ -224,7 +224,6 @@ class EOZarrStore(EOProductStore):
             self._root.create_group(key, overwrite=True)
             self.write_attrs(key, value.attrs)
         elif isinstance(value, EOVariable):
-
             # apply scale and offset, convert masked into filled array
             value = unscale_and_fill(value, trim_private=True)
 

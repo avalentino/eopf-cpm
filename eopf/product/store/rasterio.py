@@ -11,7 +11,6 @@ from eopf.exceptions import StoreNotOpenError
 from eopf.product.store.abstract import EOProductStore
 
 if TYPE_CHECKING:  # pragma: no cover
-
     from eopf.product.core.eo_object import EOObject
 
 
@@ -72,7 +71,6 @@ class EORasterIOAccessor(EOProductStore):
 
         # only rasters should be written
         if isinstance(value, EOVariable) and len(value.dims) == 2:
-
             import xarray
 
             from eopf.product.utils import unscale_and_fill

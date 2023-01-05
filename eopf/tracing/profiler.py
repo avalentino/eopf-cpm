@@ -77,7 +77,6 @@ def dask_profiler(
     def wrap_outer(fn: Callable[[Any, Any], Any]) -> Any:
         @wraps(fn)
         def wrap_inner(*args: Any, **kwargs: Any) -> Any:
-
             # if not enabled just call the function as it was not wrapped
             if not enable:
                 return fn(*args, **kwargs)
@@ -182,7 +181,6 @@ def single_thread_profiler(
     def wrap_outer(fn: Callable[[Any, Any], Any]) -> Any:
         @wraps(fn)
         def wrap_inner(*args: Any, **kwargs: Any) -> Stats:
-
             # if not enabled just call the function as it was not wrapped
             if not enable:
                 return fn(*args, **kwargs)
@@ -195,7 +193,6 @@ def single_thread_profiler(
                     threads_per_worker=1,
                     memory_limit="2GB",
                 ) as cluster, Client(cluster) as client:
-
                     # wrap the actual execution of dask function with perfomance monitoring
                     profiler = Profile()
                     profiler.enable()

@@ -42,7 +42,7 @@ class EOTrigger(ABC):
         inputs_products = io_config["inputs"]
         mode = io_config["file_mode"]
         modif_mode = io_config["modification_mode"]
-        with (dask_context, contextlib.ExitStack() as stack):
+        with dask_context, contextlib.ExitStack() as stack:
             configure_dask_logging(dask_context.cluster, logging_config)
             products: list[EOProduct] = []
             for input_product in inputs_products:

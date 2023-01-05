@@ -138,7 +138,7 @@ profile = "black"
 
 [tool.black]
 line-length = 120
-target-version = ['py39']
+target-version = ['py310']
 
 [tool.pytest.ini_options]
 markers = [

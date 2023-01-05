@@ -1,6 +1,6 @@
 default:
   interruptible: true
-  image: python:3.9
+  image: python:3.10
 
 stages:
 - test
@@ -265,7 +265,7 @@ sonar-job:
       -Dsonar.tests=${TESTS}
       -Dsonar.sourceEncoding=${SQ_ENCODING}
       -Dsonar.language=${SQ_LANGUAGE}
-      -Dsonar.python.version=3.9
+      -Dsonar.python.version=3.10
       -Dsonar.python.flake8.reportPaths="linter.txt"
       -Dsonar.python.bandit.reportPaths="vulnerability.json"
       -Dsonar.python.xunit.reportPath="${REPORTS}/TEST-*.xml"

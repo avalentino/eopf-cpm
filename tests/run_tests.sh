@@ -1,10 +1,10 @@
 #!/bin/bash
 
-cleanup {
-    echo "Cleaning up"
-    ls $TEST_DATA_FOLDER | egrep "*\.zarr" | xargs rm -r
-    ls $TEST_DATA_FOLDER | egrep "*\.cog" | xargs rm -r
-    ls $TEST_DATA_FOLDER | egrep "*\.nc" | xargs rm -r
+cleanup () {
+    echo "Cleaning up";
+    (cd $TEST_DATA_FOLDER; ls | egrep "*\.zarr" | xargs -r rm -r;)
+    (cd $TEST_DATA_FOLDER; ls | egrep "*\.cog" | xargs -r rm -r;)
+    (cd $TEST_DATA_FOLDER; ls | egrep "*\.nc" | xargs -r rm -r;)
     echo "Finished cleaning up"
 }
 
@@ -68,7 +68,7 @@ echo "Running test for ${product_type} from ${source_store} to ${target_store}"
 python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S1_IW_OCN_ZIP and cog" > "${verbose_output}" 
 echo "See verbose output at ${verbose_output}"
 tail -1 "${verbose_output}"
-cleanup()
+cleanup
 
 #### S2 L2 safe to nc
 product_type=S2_L2_OCN_IW
@@ -80,4 +80,4 @@ echo "Running test for ${product_type} from ${source_store} to ${target_store}"
 python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S1_IW_OCN_ZIP and net" > "${verbose_output}" 
 echo "See verbose output at ${verbose_output}"
 tail -1 "${verbose_output}"
-cleanup()
+cleanup

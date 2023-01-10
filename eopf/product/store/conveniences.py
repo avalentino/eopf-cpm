@@ -55,7 +55,6 @@ def convert(
     from eopf.product import open_store
 
     def _pass_reconversion_attrs() -> None:
-
         if target.product_type in ["S2_MSIL1C", "S2_MSIL2A", "S1_OCN_SM", "S1_OCN_IW"]:  # type: ignore
             # pass to mapping manager to handle regex urls
             target._accessor_manager._reconversion_attrs = source[""].attrs  # type: ignore
@@ -66,7 +65,6 @@ def convert(
             target._reconversion_attrs = np.asarray(source["conditions/packet_data_length"].data)
 
     def _pass_cog_attrs() -> None:
-
         if source.product_type == "S1_L1":  # type: ignore
             # for s1 l1 cog store needs the sub_image values
             flag_values = source["coordinates/images/polarisation"].attrs["flag_values"]
@@ -110,7 +108,7 @@ def convert(
     target_kwargs.setdefault("mode", "w")
     from eopf.product.store import EOCogStore, EOSafeStore
 
-    with (open_store(source, **source_kwargs), open_store(target, **target_kwargs)):
+    with open_store(source, **source_kwargs), open_store(target, **target_kwargs):
         if isinstance(target, EOSafeStore):
             # reconversion from zarr may need some additional attrs
             _pass_reconversion_attrs()

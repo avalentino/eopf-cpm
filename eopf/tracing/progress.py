@@ -181,7 +181,6 @@ def local_progress(fn: Callable[[Any, Any], Any]) -> Any:
     """
 
     def wrap(*args: Any, **kwargs: Any) -> Any:
-
         pbar = ProgressBar()
         pbar.register()
         with ProgressBar():
@@ -216,7 +215,6 @@ def distributed_progress(fn: Callable[[Any, Any], Any]) -> Any:
     """
 
     def wrap(*args: Any, **kwargs: Any) -> Any:
-
         ret = fn(*args, **kwargs)
         progress(ret)
 

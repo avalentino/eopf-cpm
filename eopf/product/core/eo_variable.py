@@ -300,7 +300,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     def isel(
         self,
-        indexers: Optional[Mapping[Any, Any]] = None,
+        indexers: Mapping[Any, Any],
         drop: bool = False,
         missing_dims: ErrorOptionsWithWarn = "raise",
         **indexers_kwargs: Any,

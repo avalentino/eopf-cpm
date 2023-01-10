@@ -196,7 +196,6 @@ class EONetCDFStoreNCpy(EOProductStore):
 
     @formatable_method()
     def __getitem__(self, key: str) -> "EOObject":
-
         if self._root is None:
             raise StoreNotOpenError("Store must be open before access to it")
 
@@ -354,7 +353,6 @@ class EONetCDFStoreNCpy(EOProductStore):
 
     # docstr-coverage: inherited
     def open(self, mode: str = "r", mask_and_scale: bool = True, **kwargs: Any) -> None:
-
         super().open()
         if self.url.startswith("s3:"):
             # Get a local url to a read only local cache of the s3 file.

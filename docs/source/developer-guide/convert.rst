@@ -4,11 +4,11 @@ How to convert products using CPM
 
 EOPF-CPM provide a mechanism that allow users to convert legacy products to other accepted stores.
 
-* :py:class:`~eopf.product.store.convert` Function that perform product conversion  
-* :py:class:`~eopf.product.store.EOSafeStore` Class that can read legacy safe products.  
-* :py:class:`~eopf.product.store.EOZarrStore` Class that can read / write zarr products.  
-* :py:class:`~eopf.product.store.EOCogStore` Class that can read / write cog products.  
-* :py:class:`~eopf.product.store.EONetCDFStore` Class that can read / write netcdf products.  
+* :py:class:`~eopf.product.store.convert` Function that perform product conversion
+* :py:class:`~eopf.product.store.EOSafeStore` Class that can read legacy safe products.
+* :py:class:`~eopf.product.store.EOZarrStore` Class that can read / write zarr products.
+* :py:class:`~eopf.product.store.EOCogStore` Class that can read / write cog products.
+* :py:class:`~eopf.product.store.EONetCDFStore` Class that can read / write netcdf products.
 
 Converting a legacy product (safe format) into new zarr format.
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -25,7 +25,7 @@ Passing the structure to convert method is performed by source_kwargs and target
 If both source / target interact with S3 bucket, than the structure must be passed for both as in example below.
 
 .. code-block:: python
-    
+
     S3_CONFIG = dict(key='public_key', secret='secret_key', client_kwargs=dict(endpoint_url='https://endpoint.com', region_name='ragion_name'))
     from eopf.product.store import EOSafeStore, EOZarrStore, convert
     safe_store = EOSafeStore('s3::path/to/safe')
@@ -47,34 +47,34 @@ By default EOPF-CPM use the following configurations for writing stores:
 EOZarrStore
 ~~~~~~~~~~~
 
- =================== ========== ================================================================== 
-  Parameter           Default    Options                                                           
- =================== ========== ================================================================== 
-  dask_compression    ZSTD       BLOSCLZ, LZ4, LZ4HC, ZLIB, SNAPPY                                 
-  dask_comp_level     3          1-9                                                               
-  dask_shuffle        2          NOSHUFFLE (0), SHUFFLE (1), BITSHUFFLE (2) or AUTOSHUFFLE (-1)    
- =================== ========== ================================================================== 
+ =================== ========== ==================================================================
+  Parameter           Default    Options
+ =================== ========== ==================================================================
+  dask_compression    ZSTD       BLOSCLZ, LZ4, LZ4HC, ZLIB, SNAPPY
+  dask_comp_level     3          1-9
+  dask_shuffle        2          NOSHUFFLE (0), SHUFFLE (1), BITSHUFFLE (2) or AUTOSHUFFLE (-1)
+ =================== ========== ==================================================================
 
 EOCogStore
 ~~~~~~~~~~
 
- ================== ========== =================================================================== 
-  Parameter          Default    Options                                                            
- ================== ========== =================================================================== 
-  cog_lock           False      True/False                                                         
-  cog_driver         cog        cog                                                                
-  cog_predictor      YES        YES/NO                                                             
-  cog_compression    DEFLATE    NONE/LZW/JPEG/DEFLATE/ZSTD/WEBP/LERC/LERC_DEFLATE/LERC_ZSTD/LZMA   
-  cog_num_threads    ALL_CPUS   VALUE/ALL_CPUS                                                     
- ================== ========== =================================================================== 
+ ================== ========== ===================================================================
+  Parameter          Default    Options
+ ================== ========== ===================================================================
+  cog_lock           False      True/False
+  cog_driver         cog        cog
+  cog_predictor      YES        YES/NO
+  cog_compression    DEFLATE    NONE/LZW/JPEG/DEFLATE/ZSTD/WEBP/LERC/LERC_DEFLATE/LERC_ZSTD/LZMA
+  cog_num_threads    ALL_CPUS   VALUE/ALL_CPUS
+ ================== ========== ===================================================================
 
 EONetCDFStore
 ~~~~~~~~~~~~~
 
- ===================== ============= ============= 
-  Parameter             Default       Options      
- ===================== ============= ============= 
-  netcdf_compression    zlib(True)    True/False   
-  netcdf_comp_level     4             1-9          
-  netcdf_shuffle        YES           YES/NO       
- ===================== ============= ============= 
+ ===================== ============= =============
+  Parameter             Default       Options
+ ===================== ============= =============
+  netcdf_compression    zlib(True)    True/False
+  netcdf_comp_level     4             1-9
+  netcdf_shuffle        YES           YES/NO
+ ===================== ============= =============

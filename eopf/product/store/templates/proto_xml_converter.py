@@ -164,7 +164,7 @@ def convert_mapping_to_template(
     manifest_source_path: str,
     mapping: Union[str, dict[str, Any]],
     destination_file: str,
-    format_factory: EOFormatterFactory = None,
+    format_factory: Optional[EOFormatterFactory] = None,
 ) -> None:
     """Generate and write a template  xml tree correponding to a mapping from an existing filled xml file.
 

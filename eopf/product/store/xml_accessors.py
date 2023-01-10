@@ -475,7 +475,10 @@ class XMLManifestAccessor(EOProductStore):
         return local_list_of_dicts
 
     def _get_xml_raw_data(self, xpath: str) -> Any:
-        return self._parsed_xml.xpath(xpath, namespaces=self._namespaces)[0]
+        if self._parsed_xml is not None:
+            return self._parsed_xml.xpath(xpath, namespaces=self._namespaces)[0]
+        else:
+            return None
 
     def _get_xml_data(self, xpath: str) -> Any:
         """Used to get data from xml file
@@ -493,7 +496,7 @@ class XMLManifestAccessor(EOProductStore):
         if not self.is_valid_xpath(xpath):
             return None
 
-        xml_data = self._parsed_xml.xpath(xpath, namespaces=self._namespaces)[0]
+        xml_data = self._get_xml_raw_data(xpath)
         if isinstance(xml_data, _ElementUnicodeResult):
             # Convert ElementUnicodeResult to string
             return str(xml_data)

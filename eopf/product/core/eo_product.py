@@ -338,7 +338,7 @@ class EOProduct(EOContainer):
         self,
         region: tuple[int, int, int, int],
         reference: str = "",
-        variables: list[str] = None,
+        variables: Optional[List[str]] = None,
     ) -> "EOProduct":
         return cast(EOProduct, super()._subset(region, reference, variables))
 

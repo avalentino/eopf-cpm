@@ -98,8 +98,8 @@ class EOZarrStore(EOProductStore):
         mode: str = "r",
         consolidated: bool = True,
         delayed_writing: bool = True,
-        zarr_kwargs: dict[str, Any] = None,
-        dask_kwargs: dict[str, Any] = None,
+        zarr_kwargs: Optional[dict[str, Any]] = None,
+        dask_kwargs: Optional[dict[str, Any]] = None,
         mask_and_scale: bool = True,
         **kwargs: Any,
     ) -> None:

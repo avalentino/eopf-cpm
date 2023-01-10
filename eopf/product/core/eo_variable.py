@@ -364,8 +364,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     def sel(
         self,
-        indexers: Optional[Mapping[Any, Any]] = None,
-        method: Optional[str] = None,
+        indexers: Mapping[Any, Any],
+        method: str,
         tolerance: Any = None,
         drop: bool = False,
         **indexers_kwargs: Any,

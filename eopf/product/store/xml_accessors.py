@@ -315,7 +315,7 @@ class XMLManifestAccessor(EOProductStore):
     def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__(url)
         self._attrs: MutableMapping[str, Any] = {}
-        self._parsed_xml: lxml.etree._ElementTree = None
+        self._parsed_xml: Optional[lxml.etree._ElementTree] = None
         self._xml_fobj: Optional[TextIO] = None
         self._product_name = str()
         self._pattern_writer: Optional[PatternWriter] = None
@@ -436,7 +436,7 @@ class XMLManifestAccessor(EOProductStore):
                     raise KeyError(f"{value} is an invalid xpath expression!")
         return internal_dict
 
-    def translate_list_attributes(self, attributes_list: List[Any], global_key: str = None) -> Any:
+    def translate_list_attributes(self, attributes_list: List[Any], global_key: Optional[str] = None) -> Any:
         """Used to convert values from metadata mapping
 
         Parameters
@@ -801,7 +801,7 @@ class NDimensionalXPath:
         else:
             return [self._recursive_xpath(elem.xpath(xpath_list[0]), xpath_list[1:]) for elem in elem_list]
 
-    def _expand_array_nodes(self, sep: str = None) -> None:
+    def _expand_array_nodes(self, sep: Optional[str] = None) -> None:
         """Expand each XML element having a 'count' attribute to a list of values.
 
         Parameters

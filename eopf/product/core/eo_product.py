@@ -298,7 +298,7 @@ class EOProduct(EOContainer):
         super().write()
 
     def _add_local_variable(
-        self, name: str = "", data: Optional[Any] = None, new_eo: bool = True, **kwargs: Any
+        self, name: str = "", data: Any = None, new_eo: bool = True, **kwargs: Any
     ) -> "EOVariable":
         if self._strict:
             raise InvalidProductError("Products can't directly store variables.")

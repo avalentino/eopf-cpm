@@ -297,9 +297,7 @@ class EOProduct(EOContainer):
         self.store.write_attrs("", attrs=self.attrs)
         super().write()
 
-    def _add_local_variable(
-        self, name: str = "", data: Any = None, new_eo: bool = True, **kwargs: Any
-    ) -> "EOVariable":
+    def _add_local_variable(self, name: str = "", data: Any = None, new_eo: bool = True, **kwargs: Any) -> "EOVariable":
         if self._strict:
             raise InvalidProductError("Products can't directly store variables.")
         else:
@@ -338,7 +336,7 @@ class EOProduct(EOContainer):
         self,
         region: tuple[int, int, int, int],
         reference: str = "",
-        variables: Optional[List[str]] = None,
+        variables: Optional[list[str]] = None,
     ) -> "EOProduct":
         return cast(EOProduct, super()._subset(region, reference, variables))
 

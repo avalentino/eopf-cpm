@@ -384,8 +384,10 @@ class EOProduct(EOContainer):
         self,
         region: tuple[int, int, int, int],
         reference: str = "",
-        variables: list[str] = None,
+        variables: Optional[list[str]] = None,
     ) -> "EOProduct":
+        if variables is None:
+            variables = []
         return cast(EOProduct, super()._subset(region, reference, variables))
 
     def __set_store(self, storage: Optional[Union[str, EOProductStore]] = None) -> None:

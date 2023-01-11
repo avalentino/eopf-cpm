@@ -215,7 +215,7 @@ class formatable_method:
     >>> ex.get_val("to_str(a_val)")
     """
 
-    def __init__(self, decorator_factory: EOFormatterFactory = None, formatable: bool = True) -> None:
+    def __init__(self, decorator_factory: Optional[EOFormatterFactory] = None, formatable: bool = True) -> None:
         self.formatable = formatable
         if decorator_factory:
             self.decorator_factory = decorator_factory
@@ -266,7 +266,7 @@ class reverse_formatable_method:
     >>> ex.set_val("to_str(a_val)")
     """
 
-    def __init__(self, decorator_factory: EOFormatterFactory = None, formatable: bool = True) -> None:
+    def __init__(self, decorator_factory: Optional[EOFormatterFactory] = None, formatable: bool = True) -> None:
         self.formatable = formatable
         if decorator_factory:
             self.decorator_factory = decorator_factory
@@ -318,7 +318,7 @@ class unformatable_method(formatable_method):
 
     def __init__(
         self,
-        decorator_factory: EOFormatterFactory = None,
+        decorator_factory: Optional[EOFormatterFactory] = None,
         formatable: bool = False,
     ) -> None:
         super().__init__(decorator_factory, formatable)

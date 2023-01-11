@@ -300,7 +300,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     def isel(
         self,
-        indexers: Mapping[Any, Any],
+        indexers: Optional[Mapping[Any, Any]] = None,
         drop: bool = False,
         missing_dims: ErrorOptionsWithWarn = "raise",
         **indexers_kwargs: Any,
@@ -335,6 +335,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         DataArray.isel
         EOVariable.sel
         """
+        if indexers is None:
+            indexers = {}
         return self._init_similar(
             self._data.isel(
                 indexers=indexers,
@@ -440,6 +442,10 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         DataArray.sel
         EOVariable.isel
         """
+        if indexers is None:
+            indexers = {}
+        if method is None:
+            method = ""
         return self._init_similar(
             self._data.sel(
                 indexers=indexers,

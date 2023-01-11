@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Any, Callable
+from typing import Any, Callable, Optional
 
 from dask.diagnostics import ProgressBar
 from dask.distributed import progress
@@ -119,7 +119,7 @@ class EOProgress(object):
         self._cfg_set = True
         return self
 
-    def step(self, msg: str = None, step_progress: int = 1) -> None:
+    def step(self, msg: Optional[str] = None, step_progress: int = 1) -> None:
         """Function to mark the completion of one step
 
         Parameters

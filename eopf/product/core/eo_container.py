@@ -654,7 +654,7 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
         self,
         region: tuple[int, int, int, int],
         reference: str = "",
-        variables: list[str] = None,
+        variables: Optional[list[str]] = None,
     ) -> "EOContainer":
         output = self._init_similar()
         retrieved_data: EOObject

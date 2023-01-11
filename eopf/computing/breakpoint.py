@@ -163,7 +163,7 @@ def eopf_breakpoint(
 
 
 def eopf_class_breakpoint(
-    klass: type = None,
+    klass: Optional[type] = None,
     allowed_mode: list[BreakMode] = [BreakMode.FORCE_WRITE, BreakMode.RETRIEVE, BreakMode.SKIP],
     methods: list[str] = [],
     retrieve: Callable[..., Any] = _retrieve_product,

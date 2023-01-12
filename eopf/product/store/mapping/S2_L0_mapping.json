@@ -5,11 +5,17 @@
         "version": "TODO"
     },
     "data_mapping": [
-		{
+      {
+         "short_name": "granule",
+         "source_path": "GRANULE/S2*",
+         "target_path": "",
+         "item_format": "path_to_attr"
+      },
+      {
             "short_name": "packet_version",
-            "source_path": "ISPData.dat:(0,3,3)",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B*.bin:(160,163,3)",
             "target_path": "/conditions/packet_version",
-            "item_format": "L0packetlist",
+            "item_format": "S2L0packetlist",
             "accessor_config": {
                 "target_type": "l0_mapping/types/scalar_uint8"
             },
@@ -22,9 +28,9 @@
         },
         {
             "short_name": "packet_type",
-            "source_path": "ISPData.dat:(3,4,1)",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B*.bin:(163,164,1)",
             "target_path": "/conditions/packet_type",
-            "item_format": "L0packetlist",
+            "item_format": "S2L0packetlist",
             "accessor_config": {
                 "target_type": "l0_mapping/types/scalar_bool"
             },
@@ -37,9 +43,9 @@
         },
         {
             "short_name": "secondary_header_flag",
-            "source_path": "ISPData.dat:(4,5,1)",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B*.bin:(164,165,1)",
             "target_path": "/conditions/secondary_header_flag",
-            "item_format": "L0packetlist",
+            "item_format": "S2L0packetlist",
             "accessor_config": {
                 "target_type": "l0_mapping/types/scalar_bool"
             },
@@ -50,71 +56,11 @@
                 "dimensions": [ "one"]
             }
         },
-		{
-            "short_name": "vmc_board",
-            "source_path": "ISPData.dat:(7,8,1)",
-            "target_path": "/conditions/vmc_board",
-            "item_format": "L0packetlist",
-            "accessor_config": {
-                "target_type": "l0_mapping/types/bool"
-            },
-            "parameters": {
-                "attributes": {
-                    "long_name": "application process PID"
-                },
-                "dimensions": [ "vmc board number"]
-            }
-        },
-        {
-            "short_name": "wicom_number",
-            "source_path": "ISPData.dat:(9,11,2)",
-            "target_path": "/conditions/wicom_number",
-            "item_format": "L0packetlist",
-            "accessor_config": {
-                "target_type": "l0_mapping/types/uint8"
-            },
-            "parameters": {
-                "attributes": {
-                    "long_name": "wicom number"
-                },
-                "dimensions": [ "packet_number"]
-            }
-        },
-		{
-            "short_name": "detector",
-            "source_path": "ISPData.dat:(11,12,1)",
-            "target_path": "/conditions/detector",
-            "item_format": "L0packetlist",
-            "accessor_config": {
-                "target_type": "l0_mapping/types/bool"
-            },
-            "parameters": {
-                "attributes": {
-                    "long_name": "detector number"
-                },
-                "dimensions": [ "packet_number"]
-            }
-        },
-        {
-            "short_name": "band",
-            "source_path": "ISPData.dat:(12,15,3)",
-            "target_path": "/conditions/band",
-            "item_format": "L0packetlist",
-            "accessor_config": {
-                "target_type": "l0_mapping/types/uint8"
-            },
-            "parameters": {
-                "attributes": {
-                    "long_name": "band number"
-                },
-                "dimensions": [ "packet_number"]
-            }
-        },
         {
             "short_name": "sequence_flag",
-            "source_path": "ISPData.dat:(16,18,2)",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B*.bin:(176,178,2)",
             "target_path": "/conditions/sequence_flag",
-            "item_format": "L0packetlist",
+            "item_format": "S2L0packetlist",
             "accessor_config": {
                 "target_type": "l0_mapping/types/scalar_uint8"
             },
@@ -125,11 +71,294 @@
                 "dimensions": [ "one"]
             }
         },
+
+     {
+        "short_name":"dpc_packet_to_be_ignored_band01",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B01.bin:(0,1,1)",
+        "target_path":"/conditions/band01/dpc/packet_to_be_ignored",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_to_be_ignored"
+           },
+           "dimensions":[
+              "packet_number_band01"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_completeness_band01",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B01.bin:(1,2,1)",
+        "target_path":"/conditions/band01/dpc/packet_completeness",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_completeness"
+           },
+           "dimensions":[
+              "packet_number_band01"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_validity_band01",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B01.bin:(2,3,1)",
+        "target_path":"/conditions/band01/dpc/packet_validity",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_validity"
+           },
+           "dimensions":[
+              "packet_number_band01"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_days_band01",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B01.bin:(16,32,16)",
+        "target_path":"/coordinates/band01/dfep/downlink_time/days",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time days after epoch"
+           },
+           "dimensions":[
+              "packet_number_band01"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_millisecs_band01",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B01.bin:(32,64,32)",
+        "target_path":"/coordinates/band01/dfep/downlink_time/millisecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint32"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time millisecs within day"
+           },
+           "dimensions":[
+              "packet_number_band01"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_microsecs_band01",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B01.bin:(64,80,16)",
+        "target_path":"/coordinates/band01/dfep/downlink_time/microsecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time microsecs"
+           },
+           "dimensions":[
+              "packet_number_band01"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_packet_length_band01",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B01.bin:(80,96,16)",
+        "target_path":"/conditions/band01/dfep/packet_length",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep packet length"
+           },
+           "dimensions":[
+              "packet_number_band01"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_number_band01",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B01.bin:(96,112,16)",
+        "target_path":"/conditions/band01/dfep/VCDU_number",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band01"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_missing_band01",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B01.bin:(112,128,16)",
+        "target_path":"/conditions/band01/dfep/VCDU_missing",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep missing VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band01"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_crc_error_flag_band01",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B01.bin:(135,136,1)",
+        "target_path":"/conditions/band01/dfep/crc_error_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep crc error flag"
+           },
+           "dimensions":[
+              "packet_number_band01"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_flag_band01",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B01.bin:(136,137,1)",
+        "target_path":"/conditions/band01/dfep/vcid_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid presence flag"
+           },
+           "dimensions":[
+              "packet_number_band01"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_band01",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B01.bin:(138,144,6)",
+        "target_path":"/conditions/band01/dfep/vcid",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid"
+           },
+           "dimensions":[
+              "packet_number_band01"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_channel_band01",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B01.bin:(144,146,2)",
+        "target_path":"/conditions/band01/dfep/channel",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep channel"
+           },
+           "dimensions":[
+              "packet_number_band01"
+           ]
+        }
+     },
+
+		{
+            "short_name": "vmc_board_band01",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B01.bin:(167,168,1)",
+            "target_path": "/conditions/band01/vmc_board",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "vmc board number"
+                },
+                "dimensions": [ "packet_number_band01"]
+            }
+        },
         {
-            "short_name": "packet_sequence_count",
-            "source_path": "ISPData.dat:(18,32,14)",
-            "target_path": "/conditions/packet_sequence_count",
-            "item_format": "L0packetlist",
+            "short_name": "wicom_number_band01",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B01.bin:(169,171,2)",
+            "target_path": "/conditions/band01/wicom_number",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "wicom number"
+                },
+                "dimensions": [ "packet_number_band01"]
+            }
+        },
+		{
+            "short_name": "detector",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B01.bin:(171,172,1)",
+            "target_path": "/conditions/band01/detector",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "detector number"
+                },
+                "dimensions": [ "packet_number_band01"]
+            }
+        },
+        {
+            "short_name": "band_band01",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B01.bin:(172,176,4)",
+            "target_path": "/conditions/band01/band",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "band number"
+                },
+                "dimensions": [ "packet_number_band01"]
+            }
+        },
+        {
+            "short_name": "packet_sequence_count_band01",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B01.bin:(178,192,14)",
+            "target_path": "/conditions/band01/packet_sequence_count",
+            "item_format": "S2L0packetlist",
             "accessor_config": {
                 "target_type": "l0_mapping/types/uint16"
             },
@@ -137,14 +366,14 @@
                 "attributes": {
                     "long_name": "packet sequence count"
                 },
-                "dimensions": [ "packet_number"]
+                "dimensions": [ "packet_number_band01"]
             }
         },
 		{
-            "short_name": "packet_data_length",
-            "source_path": "ISPData.dat:(32,48,16)",
-            "target_path": "/conditions/packet_data_length",
-            "item_format": "L0packetlist",
+            "short_name": "packet_length_band01",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B01.bin:(192,208,16)",
+            "target_path": "/conditions/band01/packet_length",
+            "item_format": "S2L0packetlist",
             "accessor_config": {
                 "target_type": "l0_mapping/types/uint16"
             },
@@ -152,14 +381,14 @@
                 "attributes": {
                     "long_name": "packet data length"
                 },
-                "dimensions": [ "packet_number"]
+                "dimensions": [ "packet_number_band01"]
             }
         },
         {
-            "short_name": "system",
-            "source_path": "ISPData.dat:(48,128,80)",
-            "target_path": "/conditions/system",
-            "item_format": "L0packetlist",
+            "short_name": "system_band01",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B01.bin:(208,288,80)",
+            "target_path": "/conditions/band01/system",
+            "item_format": "S2L0packetlist",
             "accessor_config": {
                 "target_type": "l0_mapping/types/bytearray"
             },
@@ -167,14 +396,14 @@
                 "attributes": {
                     "long_name": "system ancillary data"
                 },
-                "dimensions": [ "packet_number" ]
+                "dimensions": [ "packet_number_band01" , "system"]
             }
         },
 		{
-            "short_name": "compression_status",
-            "source_path": "ISPData.dat:(128, 144 ,16)",
-            "target_path": "/conditions/compression_status",
-            "item_format": "L0packetlist",
+            "short_name": "compression_status_band01",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B01.bin:(288, 304, 16)",
+            "target_path": "/conditions/band01/compression_status",
+            "item_format": "S2L0packetlist",
             "accessor_config": {
                 "target_type": "l0_mapping/types/uint16"
             },
@@ -182,14 +411,14 @@
                 "attributes": {
                     "long_name": "compression status"
                 },
-                "dimensions": [ "packet_number"]
+                "dimensions": [ "packet_number_band01"]
             }
         },
         {
-            "short_name": "instrument",
-            "source_path": "ISPData.dat:(144, 912 ,768)",
-            "target_path": "/conditions/instrument",
-            "item_format": "L0packetlist",
+            "short_name": "instrument_band01",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B01.bin:(304, 1072 ,768)",
+            "target_path": "/conditions/band01/instrument",
+            "item_format": "S2L0packetlist",
             "accessor_config": {
                 "target_type": "l0_mapping/types/bytearray"
             },
@@ -197,14 +426,14 @@
                 "attributes": {
                     "long_name": "instrument ancillary data"
                 },
-                "dimensions": [ "packet_number"]
+                "dimensions": [ "packet_number_band01", "instrument"]
             }
         },
         {
-            "short_name": "user_data",
-            "source_path": "ISPData.dat:(912 ,None, -1)",
-            "target_path": "/measurements/user_data",
-            "item_format": "L0packetlist",
+            "short_name": "user_data_band01",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B01.bin:(1072 ,None, -1)",
+            "target_path": "/measurements/band01/user_data",
+            "item_format": "S2L0packetlist",
             "accessor_config": {
                 "target_type": "l0_mapping/types/var_bytearray"
             },
@@ -212,30 +441,4499 @@
                 "attributes": {
                     "long_name": "user data packet"
                 },
-                "dimensions": [ "packet_number", "max_data_length"]
+                "dimensions": [ "packet_number_band01", "max_data_length_band01"]
+            }
+        },
+
+           {
+        "short_name":"dpc_packet_to_be_ignored_band02",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B02.bin:(0,1,1)",
+        "target_path":"/conditions/band02/dpc/packet_to_be_ignored",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_to_be_ignored"
+           },
+           "dimensions":[
+              "packet_number_band02"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_completeness_band02",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B02.bin:(1,2,1)",
+        "target_path":"/conditions/band02/dpc/packet_completeness",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_completeness"
+           },
+           "dimensions":[
+              "packet_number_band02"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_validity_band02",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B02.bin:(2,3,1)",
+        "target_path":"/conditions/band02/dpc/packet_validity",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_validity"
+           },
+           "dimensions":[
+              "packet_number_band02"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_days_band02",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B02.bin:(16,32,16)",
+        "target_path":"/coordinates/band02/dfep/downlink_time/days",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time days after epoch"
+           },
+           "dimensions":[
+              "packet_number_band02"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_millisecs_band02",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B02.bin:(32,64,32)",
+        "target_path":"/coordinates/band02/dfep/downlink_time/millisecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint32"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time millisecs within day"
+           },
+           "dimensions":[
+              "packet_number_band02"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_microsecs_band02",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B02.bin:(64,80,16)",
+        "target_path":"/coordinates/band02/dfep/downlink_time/microsecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time microsecs"
+           },
+           "dimensions":[
+              "packet_number_band02"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_packet_length_band02",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B02.bin:(80,96,16)",
+        "target_path":"/conditions/band02/dfep/packet_length",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep packet length"
+           },
+           "dimensions":[
+              "packet_number_band02"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_number_band02",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B02.bin:(96,112,16)",
+        "target_path":"/conditions/band02/dfep/VCDU_number",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band02"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_missing_band02",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B02.bin:(112,128,16)",
+        "target_path":"/conditions/band02/dfep/VCDU_missing",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep missing VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band02"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_crc_error_flag_band02",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B02.bin:(135,136,1)",
+        "target_path":"/conditions/band02/dfep/crc_error_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep crc error flag"
+           },
+           "dimensions":[
+              "packet_number_band02"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_flag_band02",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B02.bin:(136,137,1)",
+        "target_path":"/conditions/band02/dfep/vcid_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid presence flag"
+           },
+           "dimensions":[
+              "packet_number_band02"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_band02",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B02.bin:(138,144,6)",
+        "target_path":"/conditions/band02/dfep/vcid",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid"
+           },
+           "dimensions":[
+              "packet_number_band02"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_channel_band02",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B02.bin:(144,146,2)",
+        "target_path":"/conditions/band02/dfep/channel",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep channel"
+           },
+           "dimensions":[
+              "packet_number_band02"
+           ]
+        }
+     },
+
+		{
+            "short_name": "vmc_board_band02",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B02.bin:(167,168,1)",
+            "target_path": "/conditions/band02/vmc_board",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "vmc board number"
+                },
+                "dimensions": [ "packet_number_band02"]
+            }
+        },
+        {
+            "short_name": "wicom_number_band02",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B02.bin:(169,171,2)",
+            "target_path": "/conditions/band02/wicom_number",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "wicom number"
+                },
+                "dimensions": [ "packet_number_band02"]
+            }
+        },
+		{
+            "short_name": "detector",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B02.bin:(171,172,1)",
+            "target_path": "/conditions/band02/detector",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "detector number"
+                },
+                "dimensions": [ "packet_number_band02"]
+            }
+        },
+        {
+            "short_name": "band_band02",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B02.bin:(172,176,4)",
+            "target_path": "/conditions/band02/band",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "band number"
+                },
+                "dimensions": [ "packet_number_band02"]
+            }
+        },
+        {
+            "short_name": "packet_sequence_count_band02",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B02.bin:(178,192,14)",
+            "target_path": "/conditions/band02/packet_sequence_count",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet sequence count"
+                },
+                "dimensions": [ "packet_number_band02"]
+            }
+        },
+		{
+            "short_name": "packet_length_band02",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B02.bin:(192,208,16)",
+            "target_path": "/conditions/band02/packet_length",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet data length"
+                },
+                "dimensions": [ "packet_number_band02"]
+            }
+        },
+        {
+            "short_name": "system_band02",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B02.bin:(208,288,80)",
+            "target_path": "/conditions/band02/system",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "system ancillary data"
+                },
+                "dimensions": [ "packet_number_band02" , "system"]
+            }
+        },
+		{
+            "short_name": "compression_status_band02",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B02.bin:(288, 304, 16)",
+            "target_path": "/conditions/band02/compression_status",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "compression status"
+                },
+                "dimensions": [ "packet_number_band02"]
+            }
+        },
+        {
+            "short_name": "instrument_band02",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B02.bin:(304, 1072 ,768)",
+            "target_path": "/conditions/band02/instrument",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "instrument ancillary data"
+                },
+                "dimensions": [ "packet_number_band02", "instrument"]
+            }
+        },
+        {
+            "short_name": "user_data_band02",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B02.bin:(1072 ,None, -1)",
+            "target_path": "/measurements/band02/user_data",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/var_bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "user data packet"
+                },
+                "dimensions": [ "packet_number_band02", "max_data_length_band02"]
+            }
+        },
+
+           {
+        "short_name":"dpc_packet_to_be_ignored_band03",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B03.bin:(0,1,1)",
+        "target_path":"/conditions/band03/dpc/packet_to_be_ignored",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_to_be_ignored"
+           },
+           "dimensions":[
+              "packet_number_band03"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_completeness_band03",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B03.bin:(1,2,1)",
+        "target_path":"/conditions/band03/dpc/packet_completeness",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_completeness"
+           },
+           "dimensions":[
+              "packet_number_band03"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_validity_band03",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B03.bin:(2,3,1)",
+        "target_path":"/conditions/band03/dpc/packet_validity",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_validity"
+           },
+           "dimensions":[
+              "packet_number_band03"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_days_band03",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B03.bin:(16,32,16)",
+        "target_path":"/coordinates/band03/dfep/downlink_time/days",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time days after epoch"
+           },
+           "dimensions":[
+              "packet_number_band03"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_millisecs_band03",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B03.bin:(32,64,32)",
+        "target_path":"/coordinates/band03/dfep/downlink_time/millisecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint32"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time millisecs within day"
+           },
+           "dimensions":[
+              "packet_number_band03"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_microsecs_band03",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B03.bin:(64,80,16)",
+        "target_path":"/coordinates/band03/dfep/downlink_time/microsecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time microsecs"
+           },
+           "dimensions":[
+              "packet_number_band03"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_packet_length_band03",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B03.bin:(80,96,16)",
+        "target_path":"/conditions/band03/dfep/packet_length",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep packet length"
+           },
+           "dimensions":[
+              "packet_number_band03"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_number_band03",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B03.bin:(96,112,16)",
+        "target_path":"/conditions/band03/dfep/VCDU_number",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band03"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_missing_band03",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B03.bin:(112,128,16)",
+        "target_path":"/conditions/band03/dfep/VCDU_missing",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep missing VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band03"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_crc_error_flag_band03",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B03.bin:(135,136,1)",
+        "target_path":"/conditions/band03/dfep/crc_error_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep crc error flag"
+           },
+           "dimensions":[
+              "packet_number_band03"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_flag_band03",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B03.bin:(136,137,1)",
+        "target_path":"/conditions/band03/dfep/vcid_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid presence flag"
+           },
+           "dimensions":[
+              "packet_number_band03"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_band03",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B03.bin:(138,144,6)",
+        "target_path":"/conditions/band03/dfep/vcid",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid"
+           },
+           "dimensions":[
+              "packet_number_band03"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_channel_band03",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B03.bin:(144,146,2)",
+        "target_path":"/conditions/band03/dfep/channel",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep channel"
+           },
+           "dimensions":[
+              "packet_number_band03"
+           ]
+        }
+     },
+
+		{
+            "short_name": "vmc_board_band03",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B03.bin:(167,168,1)",
+            "target_path": "/conditions/band03/vmc_board",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "vmc board number"
+                },
+                "dimensions": [ "packet_number_band03"]
+            }
+        },
+        {
+            "short_name": "wicom_number_band03",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B03.bin:(169,171,2)",
+            "target_path": "/conditions/band03/wicom_number",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "wicom number"
+                },
+                "dimensions": [ "packet_number_band03"]
+            }
+        },
+		{
+            "short_name": "detector",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B03.bin:(171,172,1)",
+            "target_path": "/conditions/band03/detector",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "detector number"
+                },
+                "dimensions": [ "packet_number_band03"]
+            }
+        },
+        {
+            "short_name": "band_band03",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B03.bin:(172,176,4)",
+            "target_path": "/conditions/band03/band",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "band number"
+                },
+                "dimensions": [ "packet_number_band03"]
+            }
+        },
+        {
+            "short_name": "packet_sequence_count_band03",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B03.bin:(178,192,14)",
+            "target_path": "/conditions/band03/packet_sequence_count",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet sequence count"
+                },
+                "dimensions": [ "packet_number_band03"]
+            }
+        },
+		{
+            "short_name": "packet_length_band03",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B03.bin:(192,208,16)",
+            "target_path": "/conditions/band03/packet_length",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet data length"
+                },
+                "dimensions": [ "packet_number_band03"]
+            }
+        },
+        {
+            "short_name": "system_band03",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B03.bin:(208,288,80)",
+            "target_path": "/conditions/band03/system",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "system ancillary data"
+                },
+                "dimensions": [ "packet_number_band03" , "system"]
+            }
+        },
+		{
+            "short_name": "compression_status_band03",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B03.bin:(288, 304, 16)",
+            "target_path": "/conditions/band03/compression_status",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "compression status"
+                },
+                "dimensions": [ "packet_number_band03"]
+            }
+        },
+        {
+            "short_name": "instrument_band03",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B03.bin:(304, 1072 ,768)",
+            "target_path": "/conditions/band03/instrument",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "instrument ancillary data"
+                },
+                "dimensions": [ "packet_number_band03", "instrument"]
+            }
+        },
+        {
+            "short_name": "user_data_band03",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B03.bin:(1072 ,None, -1)",
+            "target_path": "/measurements/band03/user_data",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/var_bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "user data packet"
+                },
+                "dimensions": [ "packet_number_band03", "max_data_length_band03"]
+            }
+        },
+
+           {
+        "short_name":"dpc_packet_to_be_ignored_band04",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B04.bin:(0,1,1)",
+        "target_path":"/conditions/band04/dpc/packet_to_be_ignored",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_to_be_ignored"
+           },
+           "dimensions":[
+              "packet_number_band04"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_completeness_band04",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B04.bin:(1,2,1)",
+        "target_path":"/conditions/band04/dpc/packet_completeness",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_completeness"
+           },
+           "dimensions":[
+              "packet_number_band04"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_validity_band04",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B04.bin:(2,3,1)",
+        "target_path":"/conditions/band04/dpc/packet_validity",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_validity"
+           },
+           "dimensions":[
+              "packet_number_band04"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_days_band04",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B04.bin:(16,32,16)",
+        "target_path":"/coordinates/band04/dfep/downlink_time/days",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time days after epoch"
+           },
+           "dimensions":[
+              "packet_number_band04"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_millisecs_band04",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B04.bin:(32,64,32)",
+        "target_path":"/coordinates/band04/dfep/downlink_time/millisecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint32"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time millisecs within day"
+           },
+           "dimensions":[
+              "packet_number_band04"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_microsecs_band04",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B04.bin:(64,80,16)",
+        "target_path":"/coordinates/band04/dfep/downlink_time/microsecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time microsecs"
+           },
+           "dimensions":[
+              "packet_number_band04"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_packet_length_band04",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B04.bin:(80,96,16)",
+        "target_path":"/conditions/band04/dfep/packet_length",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep packet length"
+           },
+           "dimensions":[
+              "packet_number_band04"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_number_band04",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B04.bin:(96,112,16)",
+        "target_path":"/conditions/band04/dfep/VCDU_number",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band04"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_missing_band04",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B04.bin:(112,128,16)",
+        "target_path":"/conditions/band04/dfep/VCDU_missing",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep missing VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band04"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_crc_error_flag_band04",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B04.bin:(135,136,1)",
+        "target_path":"/conditions/band04/dfep/crc_error_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep crc error flag"
+           },
+           "dimensions":[
+              "packet_number_band04"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_flag_band04",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B04.bin:(136,137,1)",
+        "target_path":"/conditions/band04/dfep/vcid_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid presence flag"
+           },
+           "dimensions":[
+              "packet_number_band04"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_band04",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B04.bin:(138,144,6)",
+        "target_path":"/conditions/band04/dfep/vcid",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid"
+           },
+           "dimensions":[
+              "packet_number_band04"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_channel_band04",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B04.bin:(144,146,2)",
+        "target_path":"/conditions/band04/dfep/channel",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep channel"
+           },
+           "dimensions":[
+              "packet_number_band04"
+           ]
+        }
+     },
+
+		{
+            "short_name": "vmc_board_band04",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B04.bin:(167,168,1)",
+            "target_path": "/conditions/band04/vmc_board",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "vmc board number"
+                },
+                "dimensions": [ "packet_number_band04"]
+            }
+        },
+        {
+            "short_name": "wicom_number_band04",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B04.bin:(169,171,2)",
+            "target_path": "/conditions/band04/wicom_number",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "wicom number"
+                },
+                "dimensions": [ "packet_number_band04"]
+            }
+        },
+		{
+            "short_name": "detector",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B04.bin:(171,172,1)",
+            "target_path": "/conditions/band04/detector",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "detector number"
+                },
+                "dimensions": [ "packet_number_band04"]
+            }
+        },
+        {
+            "short_name": "band_band04",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B04.bin:(172,176,4)",
+            "target_path": "/conditions/band04/band",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "band number"
+                },
+                "dimensions": [ "packet_number_band04"]
+            }
+        },
+        {
+            "short_name": "packet_sequence_count_band04",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B04.bin:(178,192,14)",
+            "target_path": "/conditions/band04/packet_sequence_count",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet sequence count"
+                },
+                "dimensions": [ "packet_number_band04"]
+            }
+        },
+		{
+            "short_name": "packet_length_band04",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B04.bin:(192,208,16)",
+            "target_path": "/conditions/band04/packet_length",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet data length"
+                },
+                "dimensions": [ "packet_number_band04"]
+            }
+        },
+        {
+            "short_name": "system_band04",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B04.bin:(208,288,80)",
+            "target_path": "/conditions/band04/system",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "system ancillary data"
+                },
+                "dimensions": [ "packet_number_band04" , "system"]
+            }
+        },
+		{
+            "short_name": "compression_status_band04",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B04.bin:(288, 304, 16)",
+            "target_path": "/conditions/band04/compression_status",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "compression status"
+                },
+                "dimensions": [ "packet_number_band04"]
+            }
+        },
+        {
+            "short_name": "instrument_band04",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B04.bin:(304, 1072 ,768)",
+            "target_path": "/conditions/band04/instrument",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "instrument ancillary data"
+                },
+                "dimensions": [ "packet_number_band04", "instrument"]
+            }
+        },
+        {
+            "short_name": "user_data_band04",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B04.bin:(1072 ,None, -1)",
+            "target_path": "/measurements/band04/user_data",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/var_bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "user data packet"
+                },
+                "dimensions": [ "packet_number_band04", "max_data_length_band04"]
+            }
+        },
+
+           {
+        "short_name":"dpc_packet_to_be_ignored_band05",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B05.bin:(0,1,1)",
+        "target_path":"/conditions/band05/dpc/packet_to_be_ignored",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_to_be_ignored"
+           },
+           "dimensions":[
+              "packet_number_band05"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_completeness_band05",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B05.bin:(1,2,1)",
+        "target_path":"/conditions/band05/dpc/packet_completeness",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_completeness"
+           },
+           "dimensions":[
+              "packet_number_band05"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_validity_band05",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B05.bin:(2,3,1)",
+        "target_path":"/conditions/band05/dpc/packet_validity",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_validity"
+           },
+           "dimensions":[
+              "packet_number_band05"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_days_band05",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B05.bin:(16,32,16)",
+        "target_path":"/coordinates/band05/dfep/downlink_time/days",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time days after epoch"
+           },
+           "dimensions":[
+              "packet_number_band05"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_millisecs_band05",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B05.bin:(32,64,32)",
+        "target_path":"/coordinates/band05/dfep/downlink_time/millisecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint32"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time millisecs within day"
+           },
+           "dimensions":[
+              "packet_number_band05"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_microsecs_band05",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B05.bin:(64,80,16)",
+        "target_path":"/coordinates/band05/dfep/downlink_time/microsecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time microsecs"
+           },
+           "dimensions":[
+              "packet_number_band05"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_packet_length_band05",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B05.bin:(80,96,16)",
+        "target_path":"/conditions/band05/dfep/packet_length",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep packet length"
+           },
+           "dimensions":[
+              "packet_number_band05"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_number_band05",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B05.bin:(96,112,16)",
+        "target_path":"/conditions/band05/dfep/VCDU_number",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band05"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_missing_band05",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B05.bin:(112,128,16)",
+        "target_path":"/conditions/band05/dfep/VCDU_missing",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep missing VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band05"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_crc_error_flag_band05",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B05.bin:(135,136,1)",
+        "target_path":"/conditions/band05/dfep/crc_error_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep crc error flag"
+           },
+           "dimensions":[
+              "packet_number_band05"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_flag_band05",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B05.bin:(136,137,1)",
+        "target_path":"/conditions/band05/dfep/vcid_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid presence flag"
+           },
+           "dimensions":[
+              "packet_number_band05"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_band05",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B05.bin:(138,144,6)",
+        "target_path":"/conditions/band05/dfep/vcid",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid"
+           },
+           "dimensions":[
+              "packet_number_band05"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_channel_band05",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B05.bin:(144,146,2)",
+        "target_path":"/conditions/band05/dfep/channel",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep channel"
+           },
+           "dimensions":[
+              "packet_number_band05"
+           ]
+        }
+     },
+
+		{
+            "short_name": "vmc_board_band05",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B05.bin:(167,168,1)",
+            "target_path": "/conditions/band05/vmc_board",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "vmc board number"
+                },
+                "dimensions": [ "packet_number_band05"]
+            }
+        },
+        {
+            "short_name": "wicom_number_band05",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B05.bin:(169,171,2)",
+            "target_path": "/conditions/band05/wicom_number",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "wicom number"
+                },
+                "dimensions": [ "packet_number_band05"]
+            }
+        },
+		{
+            "short_name": "detector",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B05.bin:(171,172,1)",
+            "target_path": "/conditions/band05/detector",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "detector number"
+                },
+                "dimensions": [ "packet_number_band05"]
+            }
+        },
+        {
+            "short_name": "band_band05",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B05.bin:(172,176,4)",
+            "target_path": "/conditions/band05/band",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "band number"
+                },
+                "dimensions": [ "packet_number_band05"]
+            }
+        },
+        {
+            "short_name": "packet_sequence_count_band05",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B05.bin:(178,192,14)",
+            "target_path": "/conditions/band05/packet_sequence_count",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet sequence count"
+                },
+                "dimensions": [ "packet_number_band05"]
+            }
+        },
+		{
+            "short_name": "packet_length_band05",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B05.bin:(192,208,16)",
+            "target_path": "/conditions/band05/packet_length",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet data length"
+                },
+                "dimensions": [ "packet_number_band05"]
+            }
+        },
+        {
+            "short_name": "system_band05",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B05.bin:(208,288,80)",
+            "target_path": "/conditions/band05/system",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "system ancillary data"
+                },
+                "dimensions": [ "packet_number_band05" , "system"]
+            }
+        },
+		{
+            "short_name": "compression_status_band05",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B05.bin:(288, 304, 16)",
+            "target_path": "/conditions/band05/compression_status",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "compression status"
+                },
+                "dimensions": [ "packet_number_band05"]
+            }
+        },
+        {
+            "short_name": "instrument_band05",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B05.bin:(304, 1072 ,768)",
+            "target_path": "/conditions/band05/instrument",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "instrument ancillary data"
+                },
+                "dimensions": [ "packet_number_band05", "instrument"]
+            }
+        },
+        {
+            "short_name": "user_data_band05",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B05.bin:(1072 ,None, -1)",
+            "target_path": "/measurements/band05/user_data",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/var_bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "user data packet"
+                },
+                "dimensions": [ "packet_number_band05", "max_data_length_band05"]
+            }
+        },
+
+           {
+        "short_name":"dpc_packet_to_be_ignored_band06",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B06.bin:(0,1,1)",
+        "target_path":"/conditions/band06/dpc/packet_to_be_ignored",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_to_be_ignored"
+           },
+           "dimensions":[
+              "packet_number_band06"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_completeness_band06",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B06.bin:(1,2,1)",
+        "target_path":"/conditions/band06/dpc/packet_completeness",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_completeness"
+           },
+           "dimensions":[
+              "packet_number_band06"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_validity_band06",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B06.bin:(2,3,1)",
+        "target_path":"/conditions/band06/dpc/packet_validity",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_validity"
+           },
+           "dimensions":[
+              "packet_number_band06"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_days_band06",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B06.bin:(16,32,16)",
+        "target_path":"/coordinates/band06/dfep/downlink_time/days",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time days after epoch"
+           },
+           "dimensions":[
+              "packet_number_band06"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_millisecs_band06",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B06.bin:(32,64,32)",
+        "target_path":"/coordinates/band06/dfep/downlink_time/millisecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint32"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time millisecs within day"
+           },
+           "dimensions":[
+              "packet_number_band06"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_microsecs_band06",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B06.bin:(64,80,16)",
+        "target_path":"/coordinates/band06/dfep/downlink_time/microsecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time microsecs"
+           },
+           "dimensions":[
+              "packet_number_band06"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_packet_length_band06",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B06.bin:(80,96,16)",
+        "target_path":"/conditions/band06/dfep/packet_length",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep packet length"
+           },
+           "dimensions":[
+              "packet_number_band06"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_number_band06",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B06.bin:(96,112,16)",
+        "target_path":"/conditions/band06/dfep/VCDU_number",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band06"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_missing_band06",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B06.bin:(112,128,16)",
+        "target_path":"/conditions/band06/dfep/VCDU_missing",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep missing VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band06"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_crc_error_flag_band06",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B06.bin:(135,136,1)",
+        "target_path":"/conditions/band06/dfep/crc_error_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep crc error flag"
+           },
+           "dimensions":[
+              "packet_number_band06"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_flag_band06",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B06.bin:(136,137,1)",
+        "target_path":"/conditions/band06/dfep/vcid_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid presence flag"
+           },
+           "dimensions":[
+              "packet_number_band06"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_band06",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B06.bin:(138,144,6)",
+        "target_path":"/conditions/band06/dfep/vcid",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid"
+           },
+           "dimensions":[
+              "packet_number_band06"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_channel_band06",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B06.bin:(144,146,2)",
+        "target_path":"/conditions/band06/dfep/channel",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep channel"
+           },
+           "dimensions":[
+              "packet_number_band06"
+           ]
+        }
+     },
+
+		{
+            "short_name": "vmc_board_band06",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B06.bin:(167,168,1)",
+            "target_path": "/conditions/band06/vmc_board",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "vmc board number"
+                },
+                "dimensions": [ "packet_number_band06"]
+            }
+        },
+        {
+            "short_name": "wicom_number_band06",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B06.bin:(169,171,2)",
+            "target_path": "/conditions/band06/wicom_number",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "wicom number"
+                },
+                "dimensions": [ "packet_number_band06"]
+            }
+        },
+		{
+            "short_name": "detector",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B06.bin:(171,172,1)",
+            "target_path": "/conditions/band06/detector",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "detector number"
+                },
+                "dimensions": [ "packet_number_band06"]
+            }
+        },
+        {
+            "short_name": "band_band06",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B06.bin:(172,176,4)",
+            "target_path": "/conditions/band06/band",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "band number"
+                },
+                "dimensions": [ "packet_number_band06"]
+            }
+        },
+        {
+            "short_name": "packet_sequence_count_band06",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B06.bin:(178,192,14)",
+            "target_path": "/conditions/band06/packet_sequence_count",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet sequence count"
+                },
+                "dimensions": [ "packet_number_band06"]
+            }
+        },
+		{
+            "short_name": "packet_length_band06",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B06.bin:(192,208,16)",
+            "target_path": "/conditions/band06/packet_length",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet data length"
+                },
+                "dimensions": [ "packet_number_band06"]
+            }
+        },
+        {
+            "short_name": "system_band06",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B06.bin:(208,288,80)",
+            "target_path": "/conditions/band06/system",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "system ancillary data"
+                },
+                "dimensions": [ "packet_number_band06" , "system"]
+            }
+        },
+		{
+            "short_name": "compression_status_band06",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B06.bin:(288, 304, 16)",
+            "target_path": "/conditions/band06/compression_status",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "compression status"
+                },
+                "dimensions": [ "packet_number_band06"]
+            }
+        },
+        {
+            "short_name": "instrument_band06",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B06.bin:(304, 1072 ,768)",
+            "target_path": "/conditions/band06/instrument",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "instrument ancillary data"
+                },
+                "dimensions": [ "packet_number_band06", "instrument"]
+            }
+        },
+        {
+            "short_name": "user_data_band06",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B06.bin:(1072 ,None, -1)",
+            "target_path": "/measurements/band06/user_data",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/var_bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "user data packet"
+                },
+                "dimensions": [ "packet_number_band06", "max_data_length_band06"]
+            }
+        },
+
+           {
+        "short_name":"dpc_packet_to_be_ignored_band07",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B07.bin:(0,1,1)",
+        "target_path":"/conditions/band07/dpc/packet_to_be_ignored",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_to_be_ignored"
+           },
+           "dimensions":[
+              "packet_number_band07"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_completeness_band07",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B07.bin:(1,2,1)",
+        "target_path":"/conditions/band07/dpc/packet_completeness",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_completeness"
+           },
+           "dimensions":[
+              "packet_number_band07"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_validity_band07",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B07.bin:(2,3,1)",
+        "target_path":"/conditions/band07/dpc/packet_validity",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_validity"
+           },
+           "dimensions":[
+              "packet_number_band07"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_days_band07",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B07.bin:(16,32,16)",
+        "target_path":"/coordinates/band07/dfep/downlink_time/days",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time days after epoch"
+           },
+           "dimensions":[
+              "packet_number_band07"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_millisecs_band07",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B07.bin:(32,64,32)",
+        "target_path":"/coordinates/band07/dfep/downlink_time/millisecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint32"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time millisecs within day"
+           },
+           "dimensions":[
+              "packet_number_band07"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_microsecs_band07",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B07.bin:(64,80,16)",
+        "target_path":"/coordinates/band07/dfep/downlink_time/microsecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time microsecs"
+           },
+           "dimensions":[
+              "packet_number_band07"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_packet_length_band07",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B07.bin:(80,96,16)",
+        "target_path":"/conditions/band07/dfep/packet_length",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep packet length"
+           },
+           "dimensions":[
+              "packet_number_band07"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_number_band07",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B07.bin:(96,112,16)",
+        "target_path":"/conditions/band07/dfep/VCDU_number",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band07"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_missing_band07",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B07.bin:(112,128,16)",
+        "target_path":"/conditions/band07/dfep/VCDU_missing",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep missing VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band07"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_crc_error_flag_band07",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B07.bin:(135,136,1)",
+        "target_path":"/conditions/band07/dfep/crc_error_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep crc error flag"
+           },
+           "dimensions":[
+              "packet_number_band07"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_flag_band07",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B07.bin:(136,137,1)",
+        "target_path":"/conditions/band07/dfep/vcid_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid presence flag"
+           },
+           "dimensions":[
+              "packet_number_band07"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_band07",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B07.bin:(138,144,6)",
+        "target_path":"/conditions/band07/dfep/vcid",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid"
+           },
+           "dimensions":[
+              "packet_number_band07"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_channel_band07",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B07.bin:(144,146,2)",
+        "target_path":"/conditions/band07/dfep/channel",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep channel"
+           },
+           "dimensions":[
+              "packet_number_band07"
+           ]
+        }
+     },
+
+		{
+            "short_name": "vmc_board_band07",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B07.bin:(167,168,1)",
+            "target_path": "/conditions/band07/vmc_board",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "vmc board number"
+                },
+                "dimensions": [ "packet_number_band07"]
+            }
+        },
+        {
+            "short_name": "wicom_number_band07",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B07.bin:(169,171,2)",
+            "target_path": "/conditions/band07/wicom_number",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "wicom number"
+                },
+                "dimensions": [ "packet_number_band07"]
+            }
+        },
+		{
+            "short_name": "detector",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B07.bin:(171,172,1)",
+            "target_path": "/conditions/band07/detector",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "detector number"
+                },
+                "dimensions": [ "packet_number_band07"]
+            }
+        },
+        {
+            "short_name": "band_band07",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B07.bin:(172,176,4)",
+            "target_path": "/conditions/band07/band",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "band number"
+                },
+                "dimensions": [ "packet_number_band07"]
+            }
+        },
+        {
+            "short_name": "packet_sequence_count_band07",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B07.bin:(178,192,14)",
+            "target_path": "/conditions/band07/packet_sequence_count",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet sequence count"
+                },
+                "dimensions": [ "packet_number_band07"]
+            }
+        },
+		{
+            "short_name": "packet_length_band07",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B07.bin:(192,208,16)",
+            "target_path": "/conditions/band07/packet_length",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet data length"
+                },
+                "dimensions": [ "packet_number_band07"]
+            }
+        },
+        {
+            "short_name": "system_band07",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B07.bin:(208,288,80)",
+            "target_path": "/conditions/band07/system",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "system ancillary data"
+                },
+                "dimensions": [ "packet_number_band07" , "system"]
+            }
+        },
+		{
+            "short_name": "compression_status_band07",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B07.bin:(288, 304, 16)",
+            "target_path": "/conditions/band07/compression_status",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "compression status"
+                },
+                "dimensions": [ "packet_number_band07"]
+            }
+        },
+        {
+            "short_name": "instrument_band07",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B07.bin:(304, 1072 ,768)",
+            "target_path": "/conditions/band07/instrument",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "instrument ancillary data"
+                },
+                "dimensions": [ "packet_number_band07", "instrument"]
+            }
+        },
+        {
+            "short_name": "user_data_band07",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B07.bin:(1072 ,None, -1)",
+            "target_path": "/measurements/band07/user_data",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/var_bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "user data packet"
+                },
+                "dimensions": [ "packet_number_band07", "max_data_length_band07"]
+            }
+        },
+
+           {
+        "short_name":"dpc_packet_to_be_ignored_band08",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B08.bin:(0,1,1)",
+        "target_path":"/conditions/band08/dpc/packet_to_be_ignored",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_to_be_ignored"
+           },
+           "dimensions":[
+              "packet_number_band08"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_completeness_band08",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B08.bin:(1,2,1)",
+        "target_path":"/conditions/band08/dpc/packet_completeness",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_completeness"
+           },
+           "dimensions":[
+              "packet_number_band08"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_validity_band08",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B08.bin:(2,3,1)",
+        "target_path":"/conditions/band08/dpc/packet_validity",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_validity"
+           },
+           "dimensions":[
+              "packet_number_band08"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_days_band08",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B08.bin:(16,32,16)",
+        "target_path":"/coordinates/band08/dfep/downlink_time/days",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time days after epoch"
+           },
+           "dimensions":[
+              "packet_number_band08"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_millisecs_band08",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B08.bin:(32,64,32)",
+        "target_path":"/coordinates/band08/dfep/downlink_time/millisecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint32"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time millisecs within day"
+           },
+           "dimensions":[
+              "packet_number_band08"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_microsecs_band08",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B08.bin:(64,80,16)",
+        "target_path":"/coordinates/band08/dfep/downlink_time/microsecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time microsecs"
+           },
+           "dimensions":[
+              "packet_number_band08"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_packet_length_band08",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B08.bin:(80,96,16)",
+        "target_path":"/conditions/band08/dfep/packet_length",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep packet length"
+           },
+           "dimensions":[
+              "packet_number_band08"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_number_band08",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B08.bin:(96,112,16)",
+        "target_path":"/conditions/band08/dfep/VCDU_number",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band08"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_missing_band08",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B08.bin:(112,128,16)",
+        "target_path":"/conditions/band08/dfep/VCDU_missing",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep missing VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band08"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_crc_error_flag_band08",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B08.bin:(135,136,1)",
+        "target_path":"/conditions/band08/dfep/crc_error_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep crc error flag"
+           },
+           "dimensions":[
+              "packet_number_band08"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_flag_band08",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B08.bin:(136,137,1)",
+        "target_path":"/conditions/band08/dfep/vcid_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid presence flag"
+           },
+           "dimensions":[
+              "packet_number_band08"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_band08",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B08.bin:(138,144,6)",
+        "target_path":"/conditions/band08/dfep/vcid",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid"
+           },
+           "dimensions":[
+              "packet_number_band08"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_channel_band08",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B08.bin:(144,146,2)",
+        "target_path":"/conditions/band08/dfep/channel",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep channel"
+           },
+           "dimensions":[
+              "packet_number_band08"
+           ]
+        }
+     },
+
+		{
+            "short_name": "vmc_board_band08",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B08.bin:(167,168,1)",
+            "target_path": "/conditions/band08/vmc_board",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "vmc board number"
+                },
+                "dimensions": [ "packet_number_band08"]
+            }
+        },
+        {
+            "short_name": "wicom_number_band08",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B08.bin:(169,171,2)",
+            "target_path": "/conditions/band08/wicom_number",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "wicom number"
+                },
+                "dimensions": [ "packet_number_band08"]
+            }
+        },
+		{
+            "short_name": "detector",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B08.bin:(171,172,1)",
+            "target_path": "/conditions/band08/detector",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "detector number"
+                },
+                "dimensions": [ "packet_number_band08"]
+            }
+        },
+        {
+            "short_name": "band_band08",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B08.bin:(172,176,4)",
+            "target_path": "/conditions/band08/band",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "band number"
+                },
+                "dimensions": [ "packet_number_band08"]
+            }
+        },
+        {
+            "short_name": "packet_sequence_count_band08",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B08.bin:(178,192,14)",
+            "target_path": "/conditions/band08/packet_sequence_count",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet sequence count"
+                },
+                "dimensions": [ "packet_number_band08"]
+            }
+        },
+		{
+            "short_name": "packet_length_band08",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B08.bin:(192,208,16)",
+            "target_path": "/conditions/band08/packet_length",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet data length"
+                },
+                "dimensions": [ "packet_number_band08"]
+            }
+        },
+        {
+            "short_name": "system_band08",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B08.bin:(208,288,80)",
+            "target_path": "/conditions/band08/system",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "system ancillary data"
+                },
+                "dimensions": [ "packet_number_band08" , "system"]
+            }
+        },
+		{
+            "short_name": "compression_status_band08",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B08.bin:(288, 304, 16)",
+            "target_path": "/conditions/band08/compression_status",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "compression status"
+                },
+                "dimensions": [ "packet_number_band08"]
+            }
+        },
+        {
+            "short_name": "instrument_band08",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B08.bin:(304, 1072 ,768)",
+            "target_path": "/conditions/band08/instrument",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "instrument ancillary data"
+                },
+                "dimensions": [ "packet_number_band08", "instrument"]
+            }
+        },
+        {
+            "short_name": "user_data_band08",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B08.bin:(1072 ,None, -1)",
+            "target_path": "/measurements/band08/user_data",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/var_bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "user data packet"
+                },
+                "dimensions": [ "packet_number_band08", "max_data_length_band08"]
+            }
+        },
+
+           {
+        "short_name":"dpc_packet_to_be_ignored_ban8A",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(0,1,1)",
+        "target_path":"/conditions/band8A/dpc/packet_to_be_ignored",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_to_be_ignored"
+           },
+           "dimensions":[
+              "packet_number_band8A"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_completeness_band8A",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(1,2,1)",
+        "target_path":"/conditions/band8A/dpc/packet_completeness",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_completeness"
+           },
+           "dimensions":[
+              "packet_number_band8A"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_validity_band8A",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(2,3,1)",
+        "target_path":"/conditions/band8A/dpc/packet_validity",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_validity"
+           },
+           "dimensions":[
+              "packet_number_band8A"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_days_band8A",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(16,32,16)",
+        "target_path":"/coordinates/band8A/dfep/downlink_time/days",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time days after epoch"
+           },
+           "dimensions":[
+              "packet_number_band8A"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_millisecs_band8A",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(32,64,32)",
+        "target_path":"/coordinates/band8A/dfep/downlink_time/millisecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint32"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time millisecs within day"
+           },
+           "dimensions":[
+              "packet_number_band8A"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_microsecs_band8A",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(64,80,16)",
+        "target_path":"/coordinates/band8A/dfep/downlink_time/microsecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time microsecs"
+           },
+           "dimensions":[
+              "packet_number_band8A"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_packet_length_band8A",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(80,96,16)",
+        "target_path":"/conditions/band8A/dfep/packet_length",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep packet length"
+           },
+           "dimensions":[
+              "packet_number_band8A"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_number_band8A",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(96,112,16)",
+        "target_path":"/conditions/band8A/dfep/VCDU_number",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band8A"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_missing_band8A",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(112,128,16)",
+        "target_path":"/conditions/band8A/dfep/VCDU_missing",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep missing VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band8A"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_crc_error_flag_band8A",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(135,136,1)",
+        "target_path":"/conditions/band8A/dfep/crc_error_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep crc error flag"
+           },
+           "dimensions":[
+              "packet_number_band8A"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_flag_band8A",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(136,137,1)",
+        "target_path":"/conditions/band8A/dfep/vcid_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid presence flag"
+           },
+           "dimensions":[
+              "packet_number_band8A"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_band8A",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(138,144,6)",
+        "target_path":"/conditions/band8A/dfep/vcid",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid"
+           },
+           "dimensions":[
+              "packet_number_band8A"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_channel_band8A",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(144,146,2)",
+        "target_path":"/conditions/band8A/dfep/channel",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep channel"
+           },
+           "dimensions":[
+              "packet_number_band8A"
+           ]
+        }
+     },
+
+		{
+            "short_name": "vmc_board_band8A",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(167,168,1)",
+            "target_path": "/conditions/band8A/vmc_board",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "vmc board number"
+                },
+                "dimensions": [ "packet_number_band8A"]
+            }
+        },
+        {
+            "short_name": "wicom_number_band8A",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(169,171,2)",
+            "target_path": "/conditions/band8A/wicom_number",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "wicom number"
+                },
+                "dimensions": [ "packet_number_band8A"]
+            }
+        },
+		{
+            "short_name": "detector",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(171,172,1)",
+            "target_path": "/conditions/band8A/detector",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "detector number"
+                },
+                "dimensions": [ "packet_number_band8A"]
+            }
+        },
+        {
+            "short_name": "band_band8A",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(172,176,4)",
+            "target_path": "/conditions/band8A/band",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "band number"
+                },
+                "dimensions": [ "packet_number_band8A"]
+            }
+        },
+        {
+            "short_name": "packet_sequence_count_band8A",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(178,192,14)",
+            "target_path": "/conditions/band8A/packet_sequence_count",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet sequence count"
+                },
+                "dimensions": [ "packet_number_band8A"]
+            }
+        },
+		{
+            "short_name": "packet_length_band8A",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(192,208,16)",
+            "target_path": "/conditions/band8A/packet_length",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet data length"
+                },
+                "dimensions": [ "packet_number_band8A"]
+            }
+        },
+        {
+            "short_name": "system_band8A",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(208,288,80)",
+            "target_path": "/conditions/band8A/system",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "system ancillary data"
+                },
+                "dimensions": [ "packet_number_band8A" , "system"]
+            }
+        },
+		{
+            "short_name": "compression_status_band8A",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(288, 304, 16)",
+            "target_path": "/conditions/band8A/compression_status",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "compression status"
+                },
+                "dimensions": [ "packet_number_band8A"]
+            }
+        },
+        {
+            "short_name": "instrument_band8A",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(304, 1072 ,768)",
+            "target_path": "/conditions/band8A/instrument",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "instrument ancillary data"
+                },
+                "dimensions": [ "packet_number_band8A", "instrument"]
+            }
+        },
+        {
+            "short_name": "user_data_band8A",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B8A.bin:(1072 ,None, -1)",
+            "target_path": "/measurements/band8A/user_data",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/var_bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "user data packet"
+                },
+                "dimensions": [ "packet_number_band8A", "max_data_length_band8A"]
+            }
+        },
+
+           {
+        "short_name":"dpc_packet_to_be_ignored_band09",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B09.bin:(0,1,1)",
+        "target_path":"/conditions/band09/dpc/packet_to_be_ignored",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_to_be_ignored"
+           },
+           "dimensions":[
+              "packet_number_band09"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_completeness_band09",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B09.bin:(1,2,1)",
+        "target_path":"/conditions/band09/dpc/packet_completeness",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_completeness"
+           },
+           "dimensions":[
+              "packet_number_band09"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_validity_band09",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B09.bin:(2,3,1)",
+        "target_path":"/conditions/band09/dpc/packet_validity",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_validity"
+           },
+           "dimensions":[
+              "packet_number_band09"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_days_band09",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B09.bin:(16,32,16)",
+        "target_path":"/coordinates/band09/dfep/downlink_time/days",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time days after epoch"
+           },
+           "dimensions":[
+              "packet_number_band09"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_millisecs_band09",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B09.bin:(32,64,32)",
+        "target_path":"/coordinates/band09/dfep/downlink_time/millisecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint32"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time millisecs within day"
+           },
+           "dimensions":[
+              "packet_number_band09"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_microsecs_band09",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B09.bin:(64,80,16)",
+        "target_path":"/coordinates/band09/dfep/downlink_time/microsecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time microsecs"
+           },
+           "dimensions":[
+              "packet_number_band09"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_packet_length_band09",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B09.bin:(80,96,16)",
+        "target_path":"/conditions/band09/dfep/packet_length",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep packet length"
+           },
+           "dimensions":[
+              "packet_number_band09"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_number_band09",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B09.bin:(96,112,16)",
+        "target_path":"/conditions/band09/dfep/VCDU_number",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band09"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_missing_band09",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B09.bin:(112,128,16)",
+        "target_path":"/conditions/band09/dfep/VCDU_missing",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep missing VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band09"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_crc_error_flag_band09",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B09.bin:(135,136,1)",
+        "target_path":"/conditions/band09/dfep/crc_error_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep crc error flag"
+           },
+           "dimensions":[
+              "packet_number_band09"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_flag_band09",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B09.bin:(136,137,1)",
+        "target_path":"/conditions/band09/dfep/vcid_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid presence flag"
+           },
+           "dimensions":[
+              "packet_number_band09"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_band09",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B09.bin:(138,144,6)",
+        "target_path":"/conditions/band09/dfep/vcid",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid"
+           },
+           "dimensions":[
+              "packet_number_band09"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_channel_band09",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B09.bin:(144,146,2)",
+        "target_path":"/conditions/band09/dfep/channel",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep channel"
+           },
+           "dimensions":[
+              "packet_number_band09"
+           ]
+        }
+     },
+
+		{
+            "short_name": "vmc_board_band09",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B09.bin:(167,168,1)",
+            "target_path": "/conditions/band09/vmc_board",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "vmc board number"
+                },
+                "dimensions": [ "packet_number_band09"]
+            }
+        },
+        {
+            "short_name": "wicom_number_band09",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B09.bin:(169,171,2)",
+            "target_path": "/conditions/band09/wicom_number",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "wicom number"
+                },
+                "dimensions": [ "packet_number_band09"]
+            }
+        },
+		{
+            "short_name": "detector",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B09.bin:(171,172,1)",
+            "target_path": "/conditions/band09/detector",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "detector number"
+                },
+                "dimensions": [ "packet_number_band09"]
+            }
+        },
+        {
+            "short_name": "band_band09",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B09.bin:(172,176,4)",
+            "target_path": "/conditions/band09/band",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "band number"
+                },
+                "dimensions": [ "packet_number_band09"]
+            }
+        },
+        {
+            "short_name": "packet_sequence_count_band09",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B09.bin:(178,192,14)",
+            "target_path": "/conditions/band09/packet_sequence_count",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet sequence count"
+                },
+                "dimensions": [ "packet_number_band09"]
+            }
+        },
+		{
+            "short_name": "packet_length_band09",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B09.bin:(192,208,16)",
+            "target_path": "/conditions/band09/packet_length",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet data length"
+                },
+                "dimensions": [ "packet_number_band09"]
+            }
+        },
+        {
+            "short_name": "system_band09",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B09.bin:(208,288,80)",
+            "target_path": "/conditions/band09/system",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "system ancillary data"
+                },
+                "dimensions": [ "packet_number_band09" , "system"]
+            }
+        },
+		{
+            "short_name": "compression_status_band09",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B09.bin:(288, 304, 16)",
+            "target_path": "/conditions/band09/compression_status",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "compression status"
+                },
+                "dimensions": [ "packet_number_band09"]
+            }
+        },
+        {
+            "short_name": "instrument_band09",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B09.bin:(304, 1072 ,768)",
+            "target_path": "/conditions/band09/instrument",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "instrument ancillary data"
+                },
+                "dimensions": [ "packet_number_band09", "instrument"]
+            }
+        },
+        {
+            "short_name": "user_data_band09",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B09.bin:(1072 ,None, -1)",
+            "target_path": "/measurements/band09/user_data",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/var_bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "user data packet"
+                },
+                "dimensions": [ "packet_number_band09", "max_data_length_band09"]
+            }
+        },
+
+           {
+        "short_name":"dpc_packet_to_be_ignored_band10",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B10.bin:(0,1,1)",
+        "target_path":"/conditions/band10/dpc/packet_to_be_ignored",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_to_be_ignored"
+           },
+           "dimensions":[
+              "packet_number_band10"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_completeness_band10",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B10.bin:(1,2,1)",
+        "target_path":"/conditions/band10/dpc/packet_completeness",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_completeness"
+           },
+           "dimensions":[
+              "packet_number_band10"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_validity_band10",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B10.bin:(2,3,1)",
+        "target_path":"/conditions/band10/dpc/packet_validity",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_validity"
+           },
+           "dimensions":[
+              "packet_number_band10"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_days_band10",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B10.bin:(16,32,16)",
+        "target_path":"/coordinates/band10/dfep/downlink_time/days",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time days after epoch"
+           },
+           "dimensions":[
+              "packet_number_band10"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_millisecs_band10",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B10.bin:(32,64,32)",
+        "target_path":"/coordinates/band10/dfep/downlink_time/millisecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint32"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time millisecs within day"
+           },
+           "dimensions":[
+              "packet_number_band10"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_microsecs_band10",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B10.bin:(64,80,16)",
+        "target_path":"/coordinates/band10/dfep/downlink_time/microsecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time microsecs"
+           },
+           "dimensions":[
+              "packet_number_band10"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_packet_length_band10",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B10.bin:(80,96,16)",
+        "target_path":"/conditions/band10/dfep/packet_length",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep packet length"
+           },
+           "dimensions":[
+              "packet_number_band10"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_number_band10",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B10.bin:(96,112,16)",
+        "target_path":"/conditions/band10/dfep/VCDU_number",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band10"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_missing_band10",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B10.bin:(112,128,16)",
+        "target_path":"/conditions/band10/dfep/VCDU_missing",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep missing VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band10"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_crc_error_flag_band10",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B10.bin:(135,136,1)",
+        "target_path":"/conditions/band10/dfep/crc_error_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep crc error flag"
+           },
+           "dimensions":[
+              "packet_number_band10"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_flag_band10",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B10.bin:(136,137,1)",
+        "target_path":"/conditions/band10/dfep/vcid_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid presence flag"
+           },
+           "dimensions":[
+              "packet_number_band10"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_band10",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B10.bin:(138,144,6)",
+        "target_path":"/conditions/band10/dfep/vcid",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid"
+           },
+           "dimensions":[
+              "packet_number_band10"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_channel_band10",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B10.bin:(144,146,2)",
+        "target_path":"/conditions/band10/dfep/channel",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep channel"
+           },
+           "dimensions":[
+              "packet_number_band10"
+           ]
+        }
+     },
+
+		{
+            "short_name": "vmc_board_band10",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B10.bin:(167,168,1)",
+            "target_path": "/conditions/band10/vmc_board",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "vmc board number"
+                },
+                "dimensions": [ "packet_number_band10"]
+            }
+        },
+        {
+            "short_name": "wicom_number_band10",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B10.bin:(169,171,2)",
+            "target_path": "/conditions/band10/wicom_number",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "wicom number"
+                },
+                "dimensions": [ "packet_number_band10"]
+            }
+        },
+		{
+            "short_name": "detector",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B10.bin:(171,172,1)",
+            "target_path": "/conditions/band10/detector",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "detector number"
+                },
+                "dimensions": [ "packet_number_band10"]
+            }
+        },
+        {
+            "short_name": "band_band10",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B10.bin:(172,176,4)",
+            "target_path": "/conditions/band10/band",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "band number"
+                },
+                "dimensions": [ "packet_number_band10"]
+            }
+        },
+        {
+            "short_name": "packet_sequence_count_band10",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B10.bin:(178,192,14)",
+            "target_path": "/conditions/band10/packet_sequence_count",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet sequence count"
+                },
+                "dimensions": [ "packet_number_band10"]
+            }
+        },
+		{
+            "short_name": "packet_length_band10",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B10.bin:(192,208,16)",
+            "target_path": "/conditions/band10/packet_length",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet data length"
+                },
+                "dimensions": [ "packet_number_band10"]
+            }
+        },
+        {
+            "short_name": "system_band10",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B10.bin:(208,288,80)",
+            "target_path": "/conditions/band10/system",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "system ancillary data"
+                },
+                "dimensions": [ "packet_number_band10" , "system"]
+            }
+        },
+		{
+            "short_name": "compression_status_band10",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B10.bin:(288, 304, 16)",
+            "target_path": "/conditions/band10/compression_status",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "compression status"
+                },
+                "dimensions": [ "packet_number_band10"]
+            }
+        },
+        {
+            "short_name": "instrument_band10",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B10.bin:(304, 1072 ,768)",
+            "target_path": "/conditions/band10/instrument",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "instrument ancillary data"
+                },
+                "dimensions": [ "packet_number_band10", "instrument"]
+            }
+        },
+        {
+            "short_name": "user_data_band10",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B10.bin:(1072 ,None, -1)",
+            "target_path": "/measurements/band10/user_data",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/var_bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "user data packet"
+                },
+                "dimensions": [ "packet_number_band10", "max_data_length_band10"]
+            }
+        },
+
+           {
+        "short_name":"dpc_packet_to_be_ignored_band11",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B11.bin:(0,1,1)",
+        "target_path":"/conditions/band11/dpc/packet_to_be_ignored",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_to_be_ignored"
+           },
+           "dimensions":[
+              "packet_number_band11"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_completeness_band11",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B11.bin:(1,2,1)",
+        "target_path":"/conditions/band11/dpc/packet_completeness",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_completeness"
+           },
+           "dimensions":[
+              "packet_number_band11"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_validity_band11",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B11.bin:(2,3,1)",
+        "target_path":"/conditions/band11/dpc/packet_validity",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_validity"
+           },
+           "dimensions":[
+              "packet_number_band11"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_days_band11",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B11.bin:(16,32,16)",
+        "target_path":"/coordinates/band11/dfep/downlink_time/days",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time days after epoch"
+           },
+           "dimensions":[
+              "packet_number_band11"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_millisecs_band11",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B11.bin:(32,64,32)",
+        "target_path":"/coordinates/band11/dfep/downlink_time/millisecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint32"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time millisecs within day"
+           },
+           "dimensions":[
+              "packet_number_band11"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_microsecs_band11",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B11.bin:(64,80,16)",
+        "target_path":"/coordinates/band11/dfep/downlink_time/microsecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time microsecs"
+           },
+           "dimensions":[
+              "packet_number_band11"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_packet_length_band11",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B11.bin:(80,96,16)",
+        "target_path":"/conditions/band11/dfep/packet_length",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep packet length"
+           },
+           "dimensions":[
+              "packet_number_band11"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_number_band11",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B11.bin:(96,112,16)",
+        "target_path":"/conditions/band11/dfep/VCDU_number",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band11"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_missing_band11",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B11.bin:(112,128,16)",
+        "target_path":"/conditions/band11/dfep/VCDU_missing",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep missing VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band11"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_crc_error_flag_band11",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B11.bin:(135,136,1)",
+        "target_path":"/conditions/band11/dfep/crc_error_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep crc error flag"
+           },
+           "dimensions":[
+              "packet_number_band11"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_flag_band11",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B11.bin:(136,137,1)",
+        "target_path":"/conditions/band11/dfep/vcid_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid presence flag"
+           },
+           "dimensions":[
+              "packet_number_band11"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_band11",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B11.bin:(138,144,6)",
+        "target_path":"/conditions/band11/dfep/vcid",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid"
+           },
+           "dimensions":[
+              "packet_number_band11"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_channel_band11",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B11.bin:(144,146,2)",
+        "target_path":"/conditions/band11/dfep/channel",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep channel"
+           },
+           "dimensions":[
+              "packet_number_band11"
+           ]
+        }
+     },
+
+		{
+            "short_name": "vmc_board_band11",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B11.bin:(167,168,1)",
+            "target_path": "/conditions/band11/vmc_board",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "vmc board number"
+                },
+                "dimensions": [ "packet_number_band11"]
+            }
+        },
+        {
+            "short_name": "wicom_number_band11",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B11.bin:(169,171,2)",
+            "target_path": "/conditions/band11/wicom_number",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "wicom number"
+                },
+                "dimensions": [ "packet_number_band11"]
+            }
+        },
+		{
+            "short_name": "detector",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B11.bin:(171,172,1)",
+            "target_path": "/conditions/band11/detector",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "detector number"
+                },
+                "dimensions": [ "packet_number_band11"]
+            }
+        },
+        {
+            "short_name": "band_band11",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B11.bin:(172,176,4)",
+            "target_path": "/conditions/band11/band",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "band number"
+                },
+                "dimensions": [ "packet_number_band11"]
+            }
+        },
+        {
+            "short_name": "packet_sequence_count_band11",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B11.bin:(178,192,14)",
+            "target_path": "/conditions/band11/packet_sequence_count",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet sequence count"
+                },
+                "dimensions": [ "packet_number_band11"]
+            }
+        },
+		{
+            "short_name": "packet_length_band11",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B11.bin:(192,208,16)",
+            "target_path": "/conditions/band11/packet_length",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet data length"
+                },
+                "dimensions": [ "packet_number_band11"]
+            }
+        },
+        {
+            "short_name": "system_band11",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B11.bin:(208,288,80)",
+            "target_path": "/conditions/band11/system",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "system ancillary data"
+                },
+                "dimensions": [ "packet_number_band11" , "system"]
+            }
+        },
+		{
+            "short_name": "compression_status_band11",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B11.bin:(288, 304, 16)",
+            "target_path": "/conditions/band11/compression_status",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "compression status"
+                },
+                "dimensions": [ "packet_number_band11"]
+            }
+        },
+        {
+            "short_name": "instrument_band11",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B11.bin:(304, 1072 ,768)",
+            "target_path": "/conditions/band11/instrument",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "instrument ancillary data"
+                },
+                "dimensions": [ "packet_number_band11", "instrument"]
+            }
+        },
+        {
+            "short_name": "user_data_band11",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B11.bin:(1072 ,None, -1)",
+            "target_path": "/measurements/band11/user_data",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/var_bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "user data packet"
+                },
+                "dimensions": [ "packet_number_band11", "max_data_length_band11"]
+            }
+        },
+
+           {
+        "short_name":"dpc_packet_to_be_ignored_band12",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B12.bin:(0,1,1)",
+        "target_path":"/conditions/band12/dpc/packet_to_be_ignored",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_to_be_ignored"
+           },
+           "dimensions":[
+              "packet_number_band12"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_completeness_band12",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B12.bin:(1,2,1)",
+        "target_path":"/conditions/band12/dpc/packet_completeness",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_completeness"
+           },
+           "dimensions":[
+              "packet_number_band12"
+           ]
+        }
+     },
+     {
+        "short_name":"dpc_packet_validity_band12",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B12.bin:(2,3,1)",
+        "target_path":"/conditions/band12/dpc/packet_validity",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dpc_packet_validity"
+           },
+           "dimensions":[
+              "packet_number_band12"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_days_band12",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B12.bin:(16,32,16)",
+        "target_path":"/coordinates/band12/dfep/downlink_time/days",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time days after epoch"
+           },
+           "dimensions":[
+              "packet_number_band12"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_millisecs_band12",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B12.bin:(32,64,32)",
+        "target_path":"/coordinates/band12/dfep/downlink_time/millisecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint32"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time millisecs within day"
+           },
+           "dimensions":[
+              "packet_number_band12"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_microsecs_band12",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B12.bin:(64,80,16)",
+        "target_path":"/coordinates/band12/dfep/downlink_time/microsecs",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep downlink reception time microsecs"
+           },
+           "dimensions":[
+              "packet_number_band12"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_packet_length_band12",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B12.bin:(80,96,16)",
+        "target_path":"/conditions/band12/dfep/packet_length",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep packet length"
+           },
+           "dimensions":[
+              "packet_number_band12"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_number_band12",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B12.bin:(96,112,16)",
+        "target_path":"/conditions/band12/dfep/VCDU_number",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band12"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_VCDU_missing_band12",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B12.bin:(112,128,16)",
+        "target_path":"/conditions/band12/dfep/VCDU_missing",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint16"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep missing VCDU number"
+           },
+           "dimensions":[
+              "packet_number_band12"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_crc_error_flag_band12",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B12.bin:(135,136,1)",
+        "target_path":"/conditions/band12/dfep/crc_error_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep crc error flag"
+           },
+           "dimensions":[
+              "packet_number_band12"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_flag_band12",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B12.bin:(136,137,1)",
+        "target_path":"/conditions/band12/dfep/vcid_flag",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/bool"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid presence flag"
+           },
+           "dimensions":[
+              "packet_number_band12"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_vcid_band12",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B12.bin:(138,144,6)",
+        "target_path":"/conditions/band12/dfep/vcid",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep vcid"
+           },
+           "dimensions":[
+              "packet_number_band12"
+           ]
+        }
+     },
+     {
+        "short_name":"dfep_channel_band12",
+        "source_path":"GRANULE/S2*/IMG_DATA/S2*_B12.bin:(144,146,2)",
+        "target_path":"/conditions/band12/dfep/channel",
+        "item_format":"S2L0packetlist",
+        "accessor_config":{
+           "target_type":"l0_mapping/types/uint8"
+        },
+        "parameters":{
+           "attributes":{
+              "long_name":"dfep channel"
+           },
+           "dimensions":[
+              "packet_number_band12"
+           ]
+        }
+     },
+
+		{
+            "short_name": "vmc_board_band12",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B12.bin:(167,168,1)",
+            "target_path": "/conditions/band12/vmc_board",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "vmc board number"
+                },
+                "dimensions": [ "packet_number_band12"]
+            }
+        },
+        {
+            "short_name": "wicom_number_band12",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B12.bin:(169,171,2)",
+            "target_path": "/conditions/band12/wicom_number",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "wicom number"
+                },
+                "dimensions": [ "packet_number_band12"]
+            }
+        },
+		{
+            "short_name": "detector",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B12.bin:(171,172,1)",
+            "target_path": "/conditions/band12/detector",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bool"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "detector number"
+                },
+                "dimensions": [ "packet_number_band12"]
+            }
+        },
+        {
+            "short_name": "band_band12",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B12.bin:(172,176,4)",
+            "target_path": "/conditions/band12/band",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint8"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "band number"
+                },
+                "dimensions": [ "packet_number_band12"]
+            }
+        },
+        {
+            "short_name": "packet_sequence_count_band12",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B12.bin:(178,192,14)",
+            "target_path": "/conditions/band12/packet_sequence_count",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet sequence count"
+                },
+                "dimensions": [ "packet_number_band12"]
+            }
+        },
+		{
+            "short_name": "packet_length_band12",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B12.bin:(192,208,16)",
+            "target_path": "/conditions/band12/packet_length",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "packet data length"
+                },
+                "dimensions": [ "packet_number_band12"]
+            }
+        },
+        {
+            "short_name": "system_band12",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B12.bin:(208,288,80)",
+            "target_path": "/conditions/band12/system",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "system ancillary data"
+                },
+                "dimensions": [ "packet_number_band12" , "system"]
+            }
+        },
+		{
+            "short_name": "compression_status_band12",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B12.bin:(288, 304, 16)",
+            "target_path": "/conditions/band12/compression_status",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/uint16"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "compression status"
+                },
+                "dimensions": [ "packet_number_band12"]
+            }
+        },
+        {
+            "short_name": "instrument_band12",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B12.bin:(304, 1072 ,768)",
+            "target_path": "/conditions/band12/instrument",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "instrument ancillary data"
+                },
+                "dimensions": [ "packet_number_band12", "instrument"]
+            }
+        },
+        {
+            "short_name": "user_data_band12",
+            "source_path": "GRANULE/S2*/IMG_DATA/S2*_B12.bin:(1072 ,None, -1)",
+            "target_path": "/measurements/band12/user_data",
+            "item_format": "S2L0packetlist",
+            "accessor_config": {
+                "target_type": "l0_mapping/types/var_bytearray"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "user data packet"
+                },
+                "dimensions": [ "packet_number_band12", "max_data_length_band12"]
             }
         }
+
     ],
     "l0_mapping": {
         "types": {
-            "bool": "bool",
-            "uint8": "uint8",
-            "scalar_uint8": "s_uint8",
-            "uint16": "uint16",
-            "uint32": "uint32",
-            "var_bytearray": "var_bytearray",
-            "bytearray": "bytearray"
-        }
-    },
-	"annotation_mapping": {
-	    "types": {
-            "bool": "bool",
-            "uint8": "uint8",
-            "scalar_uint8": "s_uint8",
-            "uint16": "uint16",
-            "uint32": "uint32",
-            "var_bytearray": "var_bytearray",
-            "bytearray": "bytearray"
+            "bool":"bool",
+            "scalar_bool":"s_bool",
+            "uint8":"uint8",
+            "scalar_uint8":"s_uint8",
+            "uint16":"uint16",
+            "scalar_uint16":"s_uint16",
+            "uint32":"uint32",
+            "scalar_uint32":"s_uint32",
+            "var_bytearray":"var_bytearray",
+            "bytearray":"bytearray"
         }
     }
 }

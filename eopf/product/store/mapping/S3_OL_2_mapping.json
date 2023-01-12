@@ -1,7 +1,7 @@
 {
   "recognition": {
     "filename_pattern": "S3._OL_2_L[FR]R.*SEN3",
-    "product_type": "S3_OL_2_LFR"
+    "product_type": "S3_OL_2"
   },
   "chunk_sizes" : {
     "rows": 1024,
@@ -709,7 +709,7 @@
     "product_unit": {
       "type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:type",
       "duration": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:duration)",
-      "alongtrack_coordinate": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:alongtrackCoordinate)"
+      "alongtrack_coordinate": "is_optional(to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:alongtrackCoordinate))"
     },
     "meteo": {
       "source": "Text(ECMWF)",
@@ -727,7 +727,7 @@
   },
   "manifest_template_path": {
     "template_folder": "$EOPF_ROOT/product/store/templates",
-    "template_name": "S3_OL_2_LFR_manifest.xml"
+    "template_name": "S3_OL_2_manifest.xml"
   },
   "namespaces": {
     "xfdu": "urn:ccsds:schema:xfdu:1",

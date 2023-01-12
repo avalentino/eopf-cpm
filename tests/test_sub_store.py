@@ -238,7 +238,7 @@ def test_fromattributestovarstore(
 @pytest.mark.integration
 @pytest.mark.parametrize(
     "path, mapping",
-    [(lazy_fixture("S3_OL_1_EFR_ZIP"), lazy_fixture("S3_OL_1_EFR_MAPPING"))],
+    [(lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"))],
 )
 def test_extended_xml_manifest_accessor(path: str, mapping: str, tmp_path: pathlib.Path):
     fsmap = fsspec.get_mapper(path)
@@ -310,3 +310,35 @@ def test_extended_xml_manifest_accessor(path: str, mapping: str, tmp_path: pathl
             conditions_metadata["orbit_reference"]["ephemeris"]["start"]["TAI"],
             "%Y-%m-%dT%H:%M:%S.%f",
         )
+    with pytest.raises(NotImplementedError):
+        manifest_accessor.open(mode="wrong_mode")
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("mapping", [lazy_fixture("S2_MSIL1C_MAPPING")])
+def test_sub_xml_angle(EMBEDED_TEST_DATA_FOLDER, mapping):
+    with open(mapping) as mapping_file:
+        map_config = json.load(mapping_file)
+    config = {"namespace": map_config["xml_mapping"]["namespace"]}
+    accessor = XMLAnglesAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "MTD_TL.xml"))
+
+    with pytest.raises(NotImplementedError):
+        accessor.open(mode="wrong_mode")
+        assert True
+
+    with pytest.raises(TypeError):
+        local_config = {}
+        # Openening accessor with no configuration, should raise keyerror
+        with open_store(accessor, **local_config):
+            assert True
+
+    with open_store(accessor, **config):
+        assert len(accessor) == 0
+
+    with pytest.raises(NotImplementedError):
+        accessor["key"] = "value"
+        assert True
+
+    with pytest.raises(NotImplementedError):
+        accessor.write_attrs(None, None)
+        assert True

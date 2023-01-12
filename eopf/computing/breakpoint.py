@@ -42,11 +42,12 @@ def _retrieve_product(storage: str, **store_params: Any) -> Optional[EOProduct]:
     """
     store = EOZarrStore(storage)
 
-    proto, name = fsspec.core.split_protocol(storage)
-    filesystem = fsspec.get_filesystem_class(proto)(**store_params)
-    if filesystem.exists(storage):
+    _, name = fsspec.core.split_protocol(storage)
+    try:
         return EOProduct(name, store).open(mode="r", **store_params)
-    return None
+    except Exception as e:
+        logger.debug(f"The breakpoint is not found due to: {e}")
+        return None
 
 
 def _write_product(product: EOProduct, storage: str, **store_params: Any) -> EOProduct:

@@ -620,7 +620,7 @@ def test_write_real_s3(dask_client_all, w_store: type, w_path: str, w_kwargs: di
     convert(
         in_store,
         out_store,
-        dict(storage_options=dict(s3=S3_CONFIG_REAL)),
+        dict(S3_CONFIG_REAL),
         dict(storage_options=w_kwargs, mode="a"),
     )
 
@@ -665,6 +665,18 @@ def test_patch_cog_store(store_cls: type[EOCogStore], format_file: str):
     with pytest.raises(NotImplementedError):
         cog.open(mode="r")
         cog.write_attrs("", {})
+        cog.open(mode="w")
+        cog.is_group("some_group")
+
+    # Check that methods doesn't work after store was closed.
+    with pytest.raises(StoreNotOpenError):
+        cog.close()
+        cog["some_key"]
+        len(cog)
+        cog["key"] = "value"
+        cog.is_group("some_group")
+        cog.is_variable("some_variable")
+        cog.write_attrs("some_path", {})
 
 
 @pytest.mark.real_s3
@@ -797,7 +809,7 @@ def test_write_cog(OUTPUT_DIR):
 @pytest.mark.parametrize(
     "store_cls, target, store_params",
     [
-        (EOSafeStore, lazy_fixture("S3_OL_1_EFR_ZIP"), {}),
+        (EOSafeStore, lazy_fixture("S3_OL_1_ZIP"), {}),
         (EOZarrStore, lazy_fixture("S3_OL_1_ZARR"), {}),
     ],
 )

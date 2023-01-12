@@ -1,9 +1,12 @@
 import glob
+import os
 import pathlib
+import warnings
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Iterator, List, Optional, Union
 
 import numpy as np
+import rasterio
 import rioxarray
 import xarray
 
@@ -12,6 +15,13 @@ from eopf.product.store.abstract import EOProductStore
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.core.eo_object import EOObject
+
+# since the cog store is non product specific, many variable do not have a geo-reference
+# hence we filter out NotGeoreferencedWarning warnings
+warnings.filterwarnings("ignore", category=rasterio.errors.NotGeoreferencedWarning)
+
+# avoid creating aux.xml files for jp2 rastersmyp
+os.environ["GDAL_PAM_ENABLED"] = "NO"
 
 
 class EORasterIOAccessor(EOProductStore):

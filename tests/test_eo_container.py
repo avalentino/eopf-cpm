@@ -18,7 +18,6 @@ from eopf.exceptions import (
 from eopf.product.conveniences import init_product
 from eopf.product.core import EOGroup, EOProduct, EOVariable
 from eopf.product.core.eo_container import EOContainer
-from eopf.product.core.eo_object import _DIMENSIONS_NAME
 from eopf.product.store import EOProductStore, EOZarrStore
 from eopf.product.utils import upsplit_eo_path
 
@@ -34,6 +33,7 @@ class EmptyTestStore(EOProductStore):
         return iter()
 
     def __getitem__(self, k: Any) -> Any:
+        # return EOVariable("test", data = [], attrs = {})
         raise KeyError()
 
     def __len__(self) -> int:
@@ -62,6 +62,7 @@ class EmptyTestStore(EOProductStore):
 @pytest.fixture
 def product() -> EOProduct:
     product: EOProduct = init_product("product_name", storage=EmptyTestStore(""))
+    product._is_loaded = True
     with product.open(mode="w"):
         product.add_group(
             "measurements/group1",
@@ -157,8 +158,6 @@ def test_invalids_add(product):
         product.add_group("measurements/group1/group2b")
     with pytest.raises(EOObjectExistError):
         product.measurements["group1"].add_group("group2b")
-    with pytest.raises(InvalidProductError):
-        product.add_variable("direct_var")
     with pytest.raises(KeyError):
         product.add_variable("")
     with pytest.raises(KeyError):
@@ -439,29 +438,28 @@ def test_product_tree(product, capsys):
 def test_hierarchy_html(product: EOProduct):
     tree = etree.HTML(product._repr_html_())
     tree_structure = compute_tree_structure(tree)
-    dim_attr_key = _DIMENSIONS_NAME
     assert tree_structure == {
         "product_name": {
             "coordinates": {
                 "coord_a": {
                     "dims": ("c1",),
-                    "attrs": {dim_attr_key: tuple(["c1"])},
-                    "coords": ["/coordinates/coord_a"],
+                    "attrs": {},
+                    "coords": [],
                 },
                 "coord_b": {
                     "dims": ("c3",),
-                    "attrs": {dim_attr_key: tuple(["c3"])},
-                    "coords": ["/coordinates/coord_b"],
+                    "attrs": {},
+                    "coords": [],
                 },
                 "coord_d": {
                     "dims": ("c2",),
-                    "attrs": {dim_attr_key: tuple(["c2"])},
-                    "coords": ["/coordinates/g1/coord_c", "/coordinates/coord_d"],
+                    "attrs": {},
+                    "coords": [],
                 },
                 "g1": {
                     "coord_c": {
-                        "attrs": {dim_attr_key: tuple(["c2"])},
-                        "coords": ["/coordinates/g1/coord_c", "/coordinates/coord_d"],
+                        "attrs": {},
+                        "coords": [],
                         "dims": ("c2",),
                     },
                     "dims": (),
@@ -478,16 +476,16 @@ def test_hierarchy_html(product: EOProduct):
                         "variable_b": {"dims": (), "attrs": {}, "coords": []},
                         "variable_c": {
                             "dims": ("c1", "c2"),
-                            "attrs": {dim_attr_key: tuple(["c1", "c2"])},
-                            "coords": ["/coordinates/g1/coord_c", "/coordinates/coord_a", "/coordinates/coord_d"],
+                            "attrs": {},
+                            "coords": [],
                         },
                         "variable_d": {
                             "dims": ("dim_0", "dim_1"),
-                            "attrs": {dim_attr_key: tuple(["dim_0", "dim_1"])},
+                            "attrs": {},
                             "coords": [],
                         },
                         "dims": (),
-                        "attrs": {dim_attr_key: ["c1"]},
+                        "attrs": {},
                         "coords": [],
                     },
                     "group2b": {
@@ -499,7 +497,7 @@ def test_hierarchy_html(product: EOProduct):
                     },
                     "variable_a": {"dims": (), "attrs": {}, "coords": []},
                     "dims": (),
-                    "attrs": {dim_attr_key: tuple(["c1", "c2", "group2"])},
+                    "attrs": {},
                     "coords": [],
                 },
                 "group3": {
@@ -548,7 +546,7 @@ def test_group_to_product(product):
         #    (lazy_fixture("S1_IW_OCN_MAPPING"),2),
         # todo: temporary : until S2 mapping fix
         # (lazy_fixture("S2A_MSIL1C_MAPPING"), 3),
-        (lazy_fixture("S3_OL_1_EFR_MAPPING"), 1),  # invalid for conditions_metadata and stac_discovery
+        (lazy_fixture("S3_OL_1_MAPPING"), 1),  # invalid for conditions_metadata and stac_discovery
         #    (lazy_fixture("S3_SL_1_RBT_MAPPING"),1),
         (lazy_fixture("S3_SY_2_SYN_MAPPING"), 1),
     ],

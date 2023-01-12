@@ -1,566 +1,378 @@
-<xfdu:XFDU xmlns:gml="http://www.opengis.net/gml" xmlns:safe="http://www.esa.int/safe/sentinel/1.1" xmlns:xfdu="urn:ccsds:schema:xfdu:1" version="esa/safe/sentinel/1.1/sentinel-2/msi/archive_l1c_user_product">	<!-- ===================================================================      INFORMATION PACKAGE MAP SECTION      =================================================================== -->	<informationPackageMap>		<xfdu:contentUnit dmdID="acquisitionPeriod platform" pdiID="processing" textInfo="SENTINEL-2 MSI Level-1C User Product" unitType="Product_Level-1C">
-            <xfdu:contentUnit ID="Product_Metadata_Level-1C" unitType="Metadata Unit">
-                <dataObjectPointer dataObjectID="S2_Level-1C_Product_Metadata"/>
-            </xfdu:contentUnit>
-            <xfdu:contentUnit ID="INSPIRE_Metadata_Unit" unitType="Metadata Unit">
-                <dataObjectPointer dataObjectID="INSPIRE_Metadata"/>
-            </xfdu:contentUnit>
-            <xfdu:contentUnit ID="HTML" textInfo="HTML container">
-                <xfdu:contentUnit ID="HTML_Presentation_Unit" unitType="Data Unit">
-                    <dataObjectPointer dataObjectID="HTML_Presentation"/>
-                </xfdu:contentUnit>
-                <xfdu:contentUnit ID="HTML_Stylesheet_Unit" unitType="Data Unit">
-                    <dataObjectPointer dataObjectID="HTML_Presentation_Stylesheet"/>
-                </xfdu:contentUnit>
-            </xfdu:contentUnit>
-            <xfdu:contentUnit ID="Datastrips" textInfo="Datastrips Container">
-                <xfdu:contentUnit ID="Datastrip1" textInfo="Datastrip Container">
-                    <xfdu:contentUnit ID="S2_Level-1C_Datastrip1_Metadata_Unit" unitType="Metadata Unit"> <dataObjectPointer dataObjectID="S2_Level-1C_Datastrip1_Metadata"/>
-                    </xfdu:contentUnit>
-                    <xfdu:contentUnit ID="QI_DATA_Datastrip1" textInfo="Quality Control Container">
-                        <xfdu:contentUnit ID="Format_OLQC_Report_Datastrip1_InformationUnit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="Format_OLQC_Report_Datastrip1_InformationData"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="General_OLQC_Report_Datastrip1_InformationUnit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="General_OLQC_Report_Datastrip1_InformationData"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="Geometric_OLQC_Report_Datastrip1_InformationUnit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="Geometric_OLQC_Report_Datastrip1_InformationData"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="Radiometric_OLQC_Report_Datastrip1_InformationUnit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="Radiometric_OLQC_Report_Datastrip1_InformationData"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="Sensor_OLQC_Report_Datastrip1_InformationUnit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="Sensor_OLQC_Report_Datastrip1_InformationData"/>
-                        </xfdu:contentUnit>
-                    </xfdu:contentUnit>
-                </xfdu:contentUnit>
-            </xfdu:contentUnit>
-            <xfdu:contentUnit ID="Tiles" textInfo="Tiles Container">
-                <xfdu:contentUnit ID="Tile1" textInfo="Tile Container">
-                    <xfdu:contentUnit ID="AUX_DATA_GranuleTile1" textInfo="Auxiliary Container">
-                        <xfdu:contentUnit ID="CAMS_Tile1_Unit" textInfo="Auxiliary Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="CAMS_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="ECMWF_Tile1_Unit" textInfo="Auxiliary Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="ECMWF_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                    </xfdu:contentUnit>
-                    <xfdu:contentUnit ID="IMG_Data_Tile1" textInfo="Image Data Container">
-                        <xfdu:contentUnit ID="IMG_DATA_Band_60m_1_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="IMG_DATA_Band_60m_1_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="IMG_DATA_Band_10m_1_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="IMG_DATA_Band_10m_1_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="IMG_DATA_Band_10m_2_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="IMG_DATA_Band_10m_2_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="IMG_DATA_Band_10m_3_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="IMG_DATA_Band_10m_3_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="IMG_DATA_Band_20m_1_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="IMG_DATA_Band_20m_1_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="IMG_DATA_Band_20m_2_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="IMG_DATA_Band_20m_2_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="IMG_DATA_Band_20m_3_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="IMG_DATA_Band_20m_3_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="IMG_DATA_Band_10m_4_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="IMG_DATA_Band_10m_4_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="IMG_DATA_Band_60m_2_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="IMG_DATA_Band_60m_2_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="IMG_DATA_Band_60m_3_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="IMG_DATA_Band_60m_3_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="IMG_DATA_Band_20m_5_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="IMG_DATA_Band_20m_5_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="IMG_DATA_Band_20m_6_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="IMG_DATA_Band_20m_6_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="IMG_DATA_Band_20m_4_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="IMG_DATA_Band_20m_4_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="IMG_DATA_Band_TCI_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="IMG_DATA_Band_TCI_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                    </xfdu:contentUnit>
-                    <xfdu:contentUnit ID="S2_Level-1C_Tile1_Metadata_Unit" unitType="Metadata Unit"> <dataObjectPointer dataObjectID="S2_Level-1C_Tile1_Metadata"/>
-                    </xfdu:contentUnit>
-                    <xfdu:contentUnit ID="QI_DATA_Tile1" textInfo="Quality Control Container">
-                        <xfdu:contentUnit ID="Format_OLQC_Report_Tile1_InformationUnit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="Format_OLQC_Report_Tile1_InformationData"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="General_OLQC_Report_Tile1_InformationUnit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="General_OLQC_Report_Tile1_InformationData"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="Geometric_OLQC_Report_Tile1_InformationUnit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="Geometric_OLQC_Report_Tile1_InformationData"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="ClassiPixelsMask_Band_00m_0_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="ClassiPixelsMask_Band_00m_0_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="DetectorFootprintMask_Band_60m_1_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="DetectorFootprintMask_Band_60m_1_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="DetectorFootprintMask_Band_10m_1_1_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="DetectorFootprintMask_Band_10m_1_1_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="DetectorFootprintMask_Band_10m_2_2_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="DetectorFootprintMask_Band_10m_2_2_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="DetectorFootprintMask_Band_10m_3_3_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="DetectorFootprintMask_Band_10m_3_3_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="DetectorFootprintMask_Band_20m_1_4_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="DetectorFootprintMask_Band_20m_1_4_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="DetectorFootprintMask_Band_20m_2_5_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="DetectorFootprintMask_Band_20m_2_5_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="DetectorFootprintMask_Band_20m_3_6_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="DetectorFootprintMask_Band_20m_3_6_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="DetectorFootprintMask_Band_10m_4_7_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="DetectorFootprintMask_Band_10m_4_7_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="DetectorFootprintMask_Band_60m_2_8_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="DetectorFootprintMask_Band_60m_2_8_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="DetectorFootprintMask_Band_60m_3_9_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="DetectorFootprintMask_Band_60m_3_9_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="DetectorFootprintMask_Band_20m_5_10_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="DetectorFootprintMask_Band_20m_5_10_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="DetectorFootprintMask_Band_20m_6_11_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="DetectorFootprintMask_Band_20m_6_11_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="DetectorFootprintMask_Band_20m_4_12_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="DetectorFootprintMask_Band_20m_4_12_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="QualitPixelsMask_Band_60m_1_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="QualitPixelsMask_Band_60m_1_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="QualitPixelsMask_Band_10m_1_1_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="QualitPixelsMask_Band_10m_1_1_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="QualitPixelsMask_Band_10m_2_2_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="QualitPixelsMask_Band_10m_2_2_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="QualitPixelsMask_Band_10m_3_3_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="QualitPixelsMask_Band_10m_3_3_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="QualitPixelsMask_Band_20m_1_4_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="QualitPixelsMask_Band_20m_1_4_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="QualitPixelsMask_Band_20m_2_5_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="QualitPixelsMask_Band_20m_2_5_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="QualitPixelsMask_Band_20m_3_6_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="QualitPixelsMask_Band_20m_3_6_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="QualitPixelsMask_Band_10m_4_7_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="QualitPixelsMask_Band_10m_4_7_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="QualitPixelsMask_Band_60m_2_8_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="QualitPixelsMask_Band_60m_2_8_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="QualitPixelsMask_Band_60m_3_9_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="QualitPixelsMask_Band_60m_3_9_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="QualitPixelsMask_Band_20m_5_10_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="QualitPixelsMask_Band_20m_5_10_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="QualitPixelsMask_Band_20m_6_11_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="QualitPixelsMask_Band_20m_6_11_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="QualitPixelsMask_Band_20m_4_12_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="QualitPixelsMask_Band_20m_4_12_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="Sensor_OLQC_Report_Tile1_InformationUnit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="Sensor_OLQC_Report_Tile1_InformationData"/>
-                        </xfdu:contentUnit>
-                        <xfdu:contentUnit ID="Preview_0_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">
-                            <dataObjectPointer dataObjectID="Preview_0_Tile1_Data"/>
-                        </xfdu:contentUnit>
-                    </xfdu:contentUnit>
-                </xfdu:contentUnit>
-            </xfdu:contentUnit>
-            <xfdu:contentUnit ID="AuxData" textInfo="Auxiliary Data container"/>
-        </xfdu:contentUnit>
+<ns0:XFDU xmlns:ns0="urn:ccsds:schema:xfdu:1" xmlns:ns1="http://www.esa.int/safe/sentinel/1.1" xmlns:ns2="http://www.opengis.net/gml" version="esa/safe/sentinel/1.1/sentinel-2/msi/archive_l1c_user_product">Not Available<informationPackageMap>Not Available<ns0:contentUnit dmdID="acquisitionPeriod platform" pdiID="processing" textInfo="SENTINEL-2 MSI Level-1C User Product" unitType="Product_Level-1C">Not Available<ns0:contentUnit ID="Product_Metadata_Level-1C" unitType="Metadata Unit">Not Available<dataObjectPointer dataObjectID="S2_Level-1C_Product_Metadata" />
+            </ns0:contentUnit>
+            <ns0:contentUnit ID="INSPIRE_Metadata_Unit" unitType="Metadata Unit">Not Available<dataObjectPointer dataObjectID="INSPIRE_Metadata" />
+            </ns0:contentUnit>
+            <ns0:contentUnit ID="HTML" textInfo="HTML container">Not Available<ns0:contentUnit ID="HTML_Presentation_Unit" unitType="Data Unit">Not Available<dataObjectPointer dataObjectID="HTML_Presentation" />
+                </ns0:contentUnit>
+                <ns0:contentUnit ID="HTML_Stylesheet_Unit" unitType="Data Unit">Not Available<dataObjectPointer dataObjectID="HTML_Presentation_Stylesheet" />
+                </ns0:contentUnit>
+            </ns0:contentUnit>
+            <ns0:contentUnit ID="Datastrips" textInfo="Datastrips Container">Not Available<ns0:contentUnit ID="Datastrip1" textInfo="Datastrip Container">Not Available<ns0:contentUnit ID="S2_Level-1C_Datastrip1_Metadata_Unit" unitType="Metadata Unit">Not Available<dataObjectPointer dataObjectID="S2_Level-1C_Datastrip1_Metadata" />
+                    </ns0:contentUnit>
+                    <ns0:contentUnit ID="QI_DATA_Datastrip1" textInfo="Quality Control Container">Not Available<ns0:contentUnit ID="Format_OLQC_Report_Datastrip1_InformationUnit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="Format_OLQC_Report_Datastrip1_InformationData" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="General_OLQC_Report_Datastrip1_InformationUnit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="General_OLQC_Report_Datastrip1_InformationData" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="Geometric_OLQC_Report_Datastrip1_InformationUnit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="Geometric_OLQC_Report_Datastrip1_InformationData" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="Radiometric_OLQC_Report_Datastrip1_InformationUnit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="Radiometric_OLQC_Report_Datastrip1_InformationData" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="Sensor_OLQC_Report_Datastrip1_InformationUnit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="Sensor_OLQC_Report_Datastrip1_InformationData" />
+                        </ns0:contentUnit>
+                    </ns0:contentUnit>
+                </ns0:contentUnit>
+            </ns0:contentUnit>
+            <ns0:contentUnit ID="Tiles" textInfo="Tiles Container">Not Available<ns0:contentUnit ID="Tile1" textInfo="Tile Container">Not Available<ns0:contentUnit ID="AUX_DATA_GranuleTile1" textInfo="Auxiliary Container">Not Available<ns0:contentUnit ID="CAMS_Tile1_Unit" textInfo="Auxiliary Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="CAMS_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="ECMWF_Tile1_Unit" textInfo="Auxiliary Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="ECMWF_Tile1_Data" />
+                        </ns0:contentUnit>
+                    </ns0:contentUnit>
+                    <ns0:contentUnit ID="IMG_Data_Tile1" textInfo="Image Data Container">Not Available<ns0:contentUnit ID="IMG_DATA_Band_60m_1_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="IMG_DATA_Band_60m_1_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="IMG_DATA_Band_10m_1_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="IMG_DATA_Band_10m_1_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="IMG_DATA_Band_10m_2_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="IMG_DATA_Band_10m_2_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="IMG_DATA_Band_10m_3_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="IMG_DATA_Band_10m_3_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="IMG_DATA_Band_20m_1_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="IMG_DATA_Band_20m_1_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="IMG_DATA_Band_20m_2_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="IMG_DATA_Band_20m_2_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="IMG_DATA_Band_20m_3_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="IMG_DATA_Band_20m_3_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="IMG_DATA_Band_10m_4_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="IMG_DATA_Band_10m_4_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="IMG_DATA_Band_60m_2_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="IMG_DATA_Band_60m_2_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="IMG_DATA_Band_60m_3_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="IMG_DATA_Band_60m_3_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="IMG_DATA_Band_20m_5_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="IMG_DATA_Band_20m_5_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="IMG_DATA_Band_20m_6_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="IMG_DATA_Band_20m_6_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="IMG_DATA_Band_20m_4_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="IMG_DATA_Band_20m_4_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="IMG_DATA_Band_TCI_Tile1_Unit" textInfo="Image Data container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="IMG_DATA_Band_TCI_Tile1_Data" />
+                        </ns0:contentUnit>
+                    </ns0:contentUnit>
+                    <ns0:contentUnit ID="S2_Level-1C_Tile1_Metadata_Unit" unitType="Metadata Unit">Not Available<dataObjectPointer dataObjectID="S2_Level-1C_Tile1_Metadata" />
+                    </ns0:contentUnit>
+                    <ns0:contentUnit ID="QI_DATA_Tile1" textInfo="Quality Control Container">Not Available<ns0:contentUnit ID="Format_OLQC_Report_Tile1_InformationUnit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="Format_OLQC_Report_Tile1_InformationData" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="General_OLQC_Report_Tile1_InformationUnit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="General_OLQC_Report_Tile1_InformationData" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="Geometric_OLQC_Report_Tile1_InformationUnit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="Geometric_OLQC_Report_Tile1_InformationData" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="ClassiPixelsMask_Band_00m_0_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="ClassiPixelsMask_Band_00m_0_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="DetectorFootprintMask_Band_60m_1_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="DetectorFootprintMask_Band_60m_1_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="DetectorFootprintMask_Band_10m_1_1_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="DetectorFootprintMask_Band_10m_1_1_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="DetectorFootprintMask_Band_10m_2_2_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="DetectorFootprintMask_Band_10m_2_2_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="DetectorFootprintMask_Band_10m_3_3_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="DetectorFootprintMask_Band_10m_3_3_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="DetectorFootprintMask_Band_20m_1_4_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="DetectorFootprintMask_Band_20m_1_4_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="DetectorFootprintMask_Band_20m_2_5_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="DetectorFootprintMask_Band_20m_2_5_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="DetectorFootprintMask_Band_20m_3_6_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="DetectorFootprintMask_Band_20m_3_6_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="DetectorFootprintMask_Band_10m_4_7_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="DetectorFootprintMask_Band_10m_4_7_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="DetectorFootprintMask_Band_60m_2_8_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="DetectorFootprintMask_Band_60m_2_8_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="DetectorFootprintMask_Band_60m_3_9_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="DetectorFootprintMask_Band_60m_3_9_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="DetectorFootprintMask_Band_20m_5_10_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="DetectorFootprintMask_Band_20m_5_10_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="DetectorFootprintMask_Band_20m_6_11_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="DetectorFootprintMask_Band_20m_6_11_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="DetectorFootprintMask_Band_20m_4_12_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="DetectorFootprintMask_Band_20m_4_12_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="QualitPixelsMask_Band_60m_1_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="QualitPixelsMask_Band_60m_1_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="QualitPixelsMask_Band_10m_1_1_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="QualitPixelsMask_Band_10m_1_1_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="QualitPixelsMask_Band_10m_2_2_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="QualitPixelsMask_Band_10m_2_2_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="QualitPixelsMask_Band_10m_3_3_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="QualitPixelsMask_Band_10m_3_3_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="QualitPixelsMask_Band_20m_1_4_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="QualitPixelsMask_Band_20m_1_4_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="QualitPixelsMask_Band_20m_2_5_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="QualitPixelsMask_Band_20m_2_5_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="QualitPixelsMask_Band_20m_3_6_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="QualitPixelsMask_Band_20m_3_6_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="QualitPixelsMask_Band_10m_4_7_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="QualitPixelsMask_Band_10m_4_7_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="QualitPixelsMask_Band_60m_2_8_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="QualitPixelsMask_Band_60m_2_8_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="QualitPixelsMask_Band_60m_3_9_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="QualitPixelsMask_Band_60m_3_9_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="QualitPixelsMask_Band_20m_5_10_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="QualitPixelsMask_Band_20m_5_10_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="QualitPixelsMask_Band_20m_6_11_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="QualitPixelsMask_Band_20m_6_11_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="QualitPixelsMask_Band_20m_4_12_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="QualitPixelsMask_Band_20m_4_12_Tile1_Data" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="Sensor_OLQC_Report_Tile1_InformationUnit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="Sensor_OLQC_Report_Tile1_InformationData" />
+                        </ns0:contentUnit>
+                        <ns0:contentUnit ID="Preview_0_Tile1_Unit" textInfo="Quality Control Container" unitType="Measurement Data Unit">Not Available<dataObjectPointer dataObjectID="Preview_0_Tile1_Data" />
+                        </ns0:contentUnit>
+                    </ns0:contentUnit>
+                </ns0:contentUnit>
+            </ns0:contentUnit>
+            <ns0:contentUnit ID="AuxData" textInfo="Auxiliary Data container" />
+        </ns0:contentUnit>
     </informationPackageMap>
-    <!-- ===================================================================      METADATA OBJECT SECTION      =================================================================== -->	<metadataSection>		<!-- PRODUCT GENERAL METADATA ======================================= -->		<!-- Acquisition Period -->		<metadataObject ID="acquisitionPeriod" category="DMD" classification="DESCRIPTION">			<metadataWrap mimeType="text/xml" textInfo="Acquisition Period" vocabularyName="Sentinel-SAFE">				<xmlData>					<safe:acquisitionPeriod>						<safe:startTime>2022-03-14T09:20:31.024Z</safe:startTime>					</safe:acquisitionPeriod>				</xmlData>			</metadataWrap>		</metadataObject>		<!-- Orbit Reference -->		<metadataObject ID="measurementOrbitReference" category="DMD" classification="DESCRIPTION">			<metadataWrap mimeType="text/xml" textInfo="Orbit Reference" vocabularyName="Sentinel-SAFE">				<xmlData>					<safe:orbitReference>						<safe:orbitNumber groundTrackDirection="descending" type="start">{{ PRODUCT['absolute_orbit_number'] }}</safe:orbitNumber>						<safe:relativeOrbitNumber type="start">093</safe:relativeOrbitNumber>					</safe:orbitReference>				</xmlData>			</metadataWrap>		</metadataObject>		<!-- Platform description -->		<metadataObject ID="platform" category="DMD" classification="DESCRIPTION">			<metadataWrap mimeType="text/xml" textInfo="Platform Description" vocabularyName="Sentinel-SAFE">				<xmlData>					<safe:platform>						<safe:nssdcIdentifier>2015-000A</safe:nssdcIdentifier>						<safe:familyName>SENTINEL</safe:familyName>						<safe:number>2A</safe:number>						<safe:instrument>							<safe:familyName abbreviation="MSI">Multi-Spectral Instrument</safe:familyName>						</safe:instrument>					</safe:platform>				</xmlData>			</metadataWrap>		</metadataObject>		<!-- Processing -->		<metadataObject ID="processing" category="PDI" classification="PROVENANCE">			<metadataWrap mimeType="text/xml" textInfo="Processing" vocabularyName="Sentinel-SAFE">				<xmlData>					<safe:processing xmlns="http://www.esa.int/safe/sentinel/1.1" name="Generation of Level-1C User Product" start="2022-03-14T09:38:37.000000Z">					</safe:processing>				</xmlData>			</metadataWrap>		</metadataObject>		<!-- Measurement Frame set -->		<metadataObject ID="measurementFrameSet" category="DMD" classification="DESCRIPTION">			<metadataWrap mimeType="text/xml" textInfo="Frame Set" vocabularyName="Sentinel-SAFE">				<xmlData>					<safe:frameSet>						<safe:footPrint srsName="http://www.opengis.net/gml/srs/epsg.xml#4326">							<gml:coordinates>{% for coord in PRODUCT['geometry'] %}{{ coord [1] }} {{ coord [0] }} {% endfor %}</gml:coordinates>						</safe:footPrint>					</safe:frameSet>				</xmlData>			</metadataWrap>		</metadataObject>
-        <metadataObject ID="S2_Level-1C_Product_Metadata_Information" category="DMD" classification="DESCRIPTION">
-            <dataObjectPointer dataObjectID="S2_Level-1C_Product_Metadata"/>
+    	<metadataSection>Not Available<metadataObject ID="acquisitionPeriod" category="DMD" classification="DESCRIPTION">Not Available<metadataWrap mimeType="text/xml" textInfo="Acquisition Period" vocabularyName="Sentinel-SAFE">Not Available<xmlData>Not Available<ns1:acquisitionPeriod>Not Available<ns1:startTime>Not Available</ns1:startTime>					</ns1:acquisitionPeriod>				</xmlData>			</metadataWrap>		</metadataObject>				<metadataObject ID="measurementOrbitReference" category="DMD" classification="DESCRIPTION">Not Available<metadataWrap mimeType="text/xml" textInfo="Orbit Reference" vocabularyName="Sentinel-SAFE">Not Available<xmlData>Not Available<ns1:orbitReference>Not Available<ns1:orbitNumber groundTrackDirection="descending" type="start">{{ PRODUCT['absolute_orbit_number'] }}</ns1:orbitNumber>						<ns1:relativeOrbitNumber type="start">Not Available</ns1:relativeOrbitNumber>					</ns1:orbitReference>				</xmlData>			</metadataWrap>		</metadataObject>				<metadataObject ID="platform" category="DMD" classification="DESCRIPTION">Not Available<metadataWrap mimeType="text/xml" textInfo="Platform Description" vocabularyName="Sentinel-SAFE">Not Available<xmlData>Not Available<ns1:platform>Not Available<ns1:nssdcIdentifier>Not Available</ns1:nssdcIdentifier>						<ns1:familyName>Not Available</ns1:familyName>						<ns1:number>Not Available</ns1:number>						<ns1:instrument>Not Available<ns1:familyName abbreviation="MSI">Not Available</ns1:familyName>						</ns1:instrument>					</ns1:platform>				</xmlData>			</metadataWrap>		</metadataObject>				<metadataObject ID="processing" category="PDI" classification="PROVENANCE">Not Available<metadataWrap mimeType="text/xml" textInfo="Processing" vocabularyName="Sentinel-SAFE">Not Available<xmlData>Not Available<ns1:processing name="Generation of Level-1C User Product" start="2022-03-14T09:38:37.000000Z">Not Available</ns1:processing>				</xmlData>			</metadataWrap>		</metadataObject>				<metadataObject ID="measurementFrameSet" category="DMD" classification="DESCRIPTION">Not Available<metadataWrap mimeType="text/xml" textInfo="Frame Set" vocabularyName="Sentinel-SAFE">Not Available<xmlData>Not Available<ns1:frameSet>Not Available<ns1:footPrint srsName="http://www.opengis.net/gml/srs/epsg.xml#4326">Not Available<ns2:coordinates>{% for coord in PRODUCT['geometry']['coordinates'] %}{{ coord }} {% endfor %}</ns2:coordinates>						</ns1:footPrint>					</ns1:frameSet>				</xmlData>			</metadataWrap>		</metadataObject>
+        <metadataObject ID="S2_Level-1C_Product_Metadata_Information" category="DMD" classification="DESCRIPTION">Not Available<dataObjectPointer dataObjectID="S2_Level-1C_Product_Metadata" />
         </metadataObject>
-        <metadataObject ID="INSPIRE_Metadata_Information" category="DMD" classification="DESCRIPTION">
-            <dataObjectPointer dataObjectID="INSPIRE_Metadata"/>
+        <metadataObject ID="INSPIRE_Metadata_Information" category="DMD" classification="DESCRIPTION">Not Available<dataObjectPointer dataObjectID="INSPIRE_Metadata" />
         </metadataObject>
-        <metadataObject ID="S2_Level-1C_Datastrip1_Metadata_Information" category="DMD" classification="DESCRIPTION">
-            <dataObjectPointer dataObjectID="S2_Level-1C_Datastrip1_Metadata"/>
+        <metadataObject ID="S2_Level-1C_Datastrip1_Metadata_Information" category="DMD" classification="DESCRIPTION">Not Available<dataObjectPointer dataObjectID="S2_Level-1C_Datastrip1_Metadata" />
         </metadataObject>
-        <metadataObject ID="S2_Level-1C_Tile1_Metadata_Information" category="DMD" classification="DESCRIPTION">
-            <dataObjectPointer dataObjectID="S2_Level-1C_Tile1_Metadata"/>
+        <metadataObject ID="S2_Level-1C_Tile1_Metadata_Information" category="DMD" classification="DESCRIPTION">Not Available<dataObjectPointer dataObjectID="S2_Level-1C_Tile1_Metadata" />
         </metadataObject>
     </metadataSection>
-    <dataObjectSection>
-        <dataObject ID="S2_Level-1C_Product_Metadata">
-            <byteStream mimeType="text/xml" size="45870">
-                <fileLocation href="./MTD_MSIL1C.xml" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">ced70b3298d05a5baeac8c946ea23eb7e5c0d044b8616c31de6484962ebb2bf1</checksum>
+    <dataObjectSection>Not Available<dataObject ID="S2_Level-1C_Product_Metadata">Not Available<byteStream mimeType="text/xml" size="45870">Not Available<fileLocation href="./MTD_MSIL1C.xml" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="INSPIRE_Metadata">
-            <byteStream mimeType="text/xml" size="18905">
-                <fileLocation href="./INSPIRE.xml" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">6844c017c9a38c5252d2c0ffe5c75fbc103208da3b414a16970c8f2cfbb4881e</checksum>
+        <dataObject ID="INSPIRE_Metadata">Not Available<byteStream mimeType="text/xml" size="18905">Not Available<fileLocation href="./INSPIRE.xml" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="HTML_Presentation">
-            <byteStream mimeType="octet" size="6051">
-                <fileLocation href="./HTML/UserProduct_index.html" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">4f7a0ca487b3f70df5733f615659e7308bc281ce9aa4390879e963424406026d</checksum>
+        <dataObject ID="HTML_Presentation">Not Available<byteStream mimeType="octet" size="6051">Not Available<fileLocation href="./HTML/UserProduct_index.html" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="HTML_Presentation_Stylesheet">
-            <byteStream mimeType="octet" size="10034">
-                <fileLocation href="./HTML/UserProduct_index.xsl" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">19ec86d5d77055c742fbe694ee1658b657fd172fe73875d34735b327f6b4b6c4</checksum>
+        <dataObject ID="HTML_Presentation_Stylesheet">Not Available<byteStream mimeType="octet" size="10034">Not Available<fileLocation href="./HTML/UserProduct_index.xsl" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="S2_Level-1C_Datastrip1_Metadata"> <byteStream mimeType="application/xml" size="6901400">
-                <fileLocation href="./DATASTRIP/DS_VGS2_20220314T093837_S20220314T092032/MTD_DS.xml" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">0D34769CB57335C422FF28A86CA316E239D9259A5353F24ACF0B23ECE9146C7F</checksum>
+        <dataObject ID="S2_Level-1C_Datastrip1_Metadata">Not Available<byteStream mimeType="application/xml" size="6901400">Not Available<fileLocation href="./DATASTRIP/DS_VGS2_20220314T093837_S20220314T092032/MTD_DS.xml" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="Format_OLQC_Report_Datastrip1_InformationData">
-            <byteStream mimeType="application/xml" size="22687">
-                <fileLocation href="./DATASTRIP/DS_VGS2_20220314T093837_S20220314T092032/QI_DATA/FORMAT_CORRECTNESS.xml" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">95d502e7925d333c2965ffcfedc0125d5ea5cdcc411e06078c75d55de7cc376e</checksum>
+        <dataObject ID="Format_OLQC_Report_Datastrip1_InformationData">Not Available<byteStream mimeType="application/xml" size="22687">Not Available<fileLocation href="./DATASTRIP/DS_VGS2_20220314T093837_S20220314T092032/QI_DATA/FORMAT_CORRECTNESS.xml" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="General_OLQC_Report_Datastrip1_InformationData">
-            <byteStream mimeType="application/xml" size="7684">
-                <fileLocation href="./DATASTRIP/DS_VGS2_20220314T093837_S20220314T092032/QI_DATA/GENERAL_QUALITY.xml" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">be2a746290f641419d539c379f6a984e5ba1e494af26271b47fa20288e125933</checksum>
+        <dataObject ID="General_OLQC_Report_Datastrip1_InformationData">Not Available<byteStream mimeType="application/xml" size="7684">Not Available<fileLocation href="./DATASTRIP/DS_VGS2_20220314T093837_S20220314T092032/QI_DATA/GENERAL_QUALITY.xml" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="Geometric_OLQC_Report_Datastrip1_InformationData">
-            <byteStream mimeType="application/xml" size="8833">
-                <fileLocation href="./DATASTRIP/DS_VGS2_20220314T093837_S20220314T092032/QI_DATA/GEOMETRIC_QUALITY.xml" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">0d53a4166ee433553b245edd38749938a44cedb3101aaf2a3d7d6b4c62aad22a</checksum>
+        <dataObject ID="Geometric_OLQC_Report_Datastrip1_InformationData">Not Available<byteStream mimeType="application/xml" size="8833">Not Available<fileLocation href="./DATASTRIP/DS_VGS2_20220314T093837_S20220314T092032/QI_DATA/GEOMETRIC_QUALITY.xml" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="Radiometric_OLQC_Report_Datastrip1_InformationData">
-            <byteStream mimeType="application/xml" size="7036">
-                <fileLocation href="./DATASTRIP/DS_VGS2_20220314T093837_S20220314T092032/QI_DATA/RADIOMETRIC_QUALITY.xml" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">6e4915b39b098a885d8f11615ca9957fef1aaf7cf119acaeae184d368b044b78</checksum>
+        <dataObject ID="Radiometric_OLQC_Report_Datastrip1_InformationData">Not Available<byteStream mimeType="application/xml" size="7036">Not Available<fileLocation href="./DATASTRIP/DS_VGS2_20220314T093837_S20220314T092032/QI_DATA/RADIOMETRIC_QUALITY.xml" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="Sensor_OLQC_Report_Datastrip1_InformationData">
-            <byteStream mimeType="application/xml" size="4663">
-                <fileLocation href="./DATASTRIP/DS_VGS2_20220314T093837_S20220314T092032/QI_DATA/SENSOR_QUALITY.xml" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">5af8b78e1c58c0ecdcba4b0ec7d383d990257e3a8984df963438481a7482a065</checksum>
+        <dataObject ID="Sensor_OLQC_Report_Datastrip1_InformationData">Not Available<byteStream mimeType="application/xml" size="4663">Not Available<fileLocation href="./DATASTRIP/DS_VGS2_20220314T093837_S20220314T092032/QI_DATA/SENSOR_QUALITY.xml" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="CAMS_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="2970">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/AUX_DATA/AUX_CAMSFO" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">3eecd8d482ffb3bed0ccd48148ba796bac7f99b8470ea796bd18b2904089324b</checksum>
+        <dataObject ID="CAMS_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="2970">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/AUX_DATA/AUX_CAMSFO" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="ECMWF_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="1620">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/AUX_DATA/AUX_ECMWFT" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">9997CE9D94477A2A6D1840EDE949ADCDD866C403328957FA92028048557FD873</checksum>
+        <dataObject ID="ECMWF_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="1620">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/AUX_DATA/AUX_ECMWFT" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="IMG_DATA_Band_60m_1_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="3436205">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B01.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">0BE3378076959D20AD55BDF91355533F1495FF12A3BD8AE23AF026B7274818B5</checksum>
+        <dataObject ID="IMG_DATA_Band_60m_1_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="3436205">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B01.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="IMG_DATA_Band_10m_1_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="97233294">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B02.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">50218074BAEC09489884C3A0B5E623DDA170960B59B7C4CCCB5DE3F819B43235</checksum>
+        <dataObject ID="IMG_DATA_Band_10m_1_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="97233294">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B02.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="IMG_DATA_Band_10m_2_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="95563984">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B03.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">2E42F654436B05CA53FAF1A5844C348C33215D03CE084330B0D2B11F5EEAEB2C</checksum>
+        <dataObject ID="IMG_DATA_Band_10m_2_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="95563984">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B03.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="IMG_DATA_Band_10m_3_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="96374054">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B04.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">179E768E3B2D18D46D9EFE7F3E01E18E793B0ACE9DFA2AD556A0E1D3B65F0DD0</checksum>
+        <dataObject ID="IMG_DATA_Band_10m_3_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="96374054">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B04.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="IMG_DATA_Band_20m_1_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="27086040">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B05.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">BA7FB2901F5168203AF51740BF10C9C81E114711ED0722481E9A4DC8CD18F95C</checksum>
+        <dataObject ID="IMG_DATA_Band_20m_1_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="27086040">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B05.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="IMG_DATA_Band_20m_2_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="27465122">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B06.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">440560EA14C54446866BB87EB6740C8AA89286BDCABD35582FE03FE5376203FF</checksum>
+        <dataObject ID="IMG_DATA_Band_20m_2_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="27465122">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B06.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="IMG_DATA_Band_20m_3_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="27542094">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B07.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">8FDA6C9246B1C014355B76E1C29E99DEC261148F4B5A6A2ACB5B01D5568777D8</checksum>
+        <dataObject ID="IMG_DATA_Band_20m_3_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="27542094">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B07.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="IMG_DATA_Band_10m_4_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="97875558">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B08.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">4429BAE4ACCB0B2E4B980B1F12F0184AF02BE2F15CB8950272DC34A756A59774</checksum>
+        <dataObject ID="IMG_DATA_Band_10m_4_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="97875558">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B08.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="IMG_DATA_Band_60m_2_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="3108115">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B09.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">31283943317337D40A882F3780766FC8A83082AA651374ED8D20B241FF70D63B</checksum>
+        <dataObject ID="IMG_DATA_Band_60m_2_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="3108115">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B09.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="IMG_DATA_Band_60m_3_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="1473199">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B10.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">9AFF1388068770B44FDD412909FD49DD8FBD0F83EDE6B12DB82B882B722E1305</checksum>
+        <dataObject ID="IMG_DATA_Band_60m_3_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="1473199">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B10.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="IMG_DATA_Band_20m_5_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="21225945">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B11.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">43D9713C9D5691F8C420717340A3709EFAA8878561EF7BE20A2568F8E832FFD9</checksum>
+        <dataObject ID="IMG_DATA_Band_20m_5_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="21225945">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B11.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="IMG_DATA_Band_20m_6_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="19912102">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B12.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">8B7CE635DFABA6764A646A5F5DC190ECF19F69C85C30CEDF0D72B39BDED5A1C4</checksum>
+        <dataObject ID="IMG_DATA_Band_20m_6_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="19912102">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B12.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="IMG_DATA_Band_20m_4_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="27557052">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B8A.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">D113384A924BF450AD0959EB051C7A7D8FEA5A3669C7A707D89C36CB8498DBB5</checksum>
+        <dataObject ID="IMG_DATA_Band_20m_4_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="27557052">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_B8A.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="IMG_DATA_Band_TCI_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="126808069">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_TCI.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">f6a44593d762c19cdec3676650f34f39a72e81dd7c4d1bad5bbd8b3fa365832c</checksum>
+        <dataObject ID="IMG_DATA_Band_TCI_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="126808069">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/IMG_DATA/T35VPH_20220314T092031_TCI.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="S2_Level-1C_Tile1_Metadata"> <byteStream mimeType="application/xml" size="374258">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/MTD_TL.xml" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">8d2dcf4cac0a60df96b13d4b4d8447347a6a1f6873008c073b0abe39da14cb7f</checksum>
+        <dataObject ID="S2_Level-1C_Tile1_Metadata">Not Available<byteStream mimeType="application/xml" size="374258">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/MTD_TL.xml" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="Format_OLQC_Report_Tile1_InformationData">
-            <byteStream mimeType="application/xml" size="27845">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/FORMAT_CORRECTNESS.xml" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">d2f0ea3604a6aa6decb766b07be7dcc86f2e3f231e6382aa3242607f0cba549e</checksum>
+        <dataObject ID="Format_OLQC_Report_Tile1_InformationData">Not Available<byteStream mimeType="application/xml" size="27845">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/FORMAT_CORRECTNESS.xml" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="General_OLQC_Report_Tile1_InformationData">
-            <byteStream mimeType="application/xml" size="3980">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/GENERAL_QUALITY.xml" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">32cbb876576a320e558b1b9b26e4b6c676b7ac1d338c4387afe58ab05041aace</checksum>
+        <dataObject ID="General_OLQC_Report_Tile1_InformationData">Not Available<byteStream mimeType="application/xml" size="3980">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/GENERAL_QUALITY.xml" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="Geometric_OLQC_Report_Tile1_InformationData">
-            <byteStream mimeType="application/xml" size="4787">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/GEOMETRIC_QUALITY.xml" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">15107d9a059936639910918d9c763ffb5cda9062a840b6f9ba3319a8ac62051b</checksum>
+        <dataObject ID="Geometric_OLQC_Report_Tile1_InformationData">Not Available<byteStream mimeType="application/xml" size="4787">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/GEOMETRIC_QUALITY.xml" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="ClassiPixelsMask_Band_00m_0_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="98366">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_CLASSI_B00.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">38df75935538ae1e116d87f2f0d3c104a4e74e7ede89a99d27a66e097e1ce414</checksum>
+        <dataObject ID="ClassiPixelsMask_Band_00m_0_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="98366">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_CLASSI_B00.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="DetectorFootprintMask_Band_60m_1_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="14435">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B01.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">3b40879377664b65f28db126432631750ea39a9bdb30636f65245acc17308b44</checksum>
+        <dataObject ID="DetectorFootprintMask_Band_60m_1_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="14435">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B01.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="DetectorFootprintMask_Band_10m_1_1_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="63152">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B02.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">3a2177bbd53fb3f1ec287d2118f09ddee22cd85d61e7e2ebcfc3ffa83fa52c51</checksum>
+        <dataObject ID="DetectorFootprintMask_Band_10m_1_1_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="63152">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B02.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="DetectorFootprintMask_Band_10m_2_2_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="63288">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B03.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">83ec22b602b0cb20475e166d4062d4fd79355e3a6e1dffa90649207fd04247a5</checksum>
+        <dataObject ID="DetectorFootprintMask_Band_10m_2_2_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="63288">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B03.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="DetectorFootprintMask_Band_10m_3_3_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="63193">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B04.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">5d11f00094669b171b7170b9984a3b70cfea983ee47c9bd538385c16db37556c</checksum>
+        <dataObject ID="DetectorFootprintMask_Band_10m_3_3_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="63193">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B04.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="DetectorFootprintMask_Band_20m_1_4_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="25755">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B05.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">db2fcc56421097b37d7839214ac249e30a21d001826abc513cc41bc35abcae65</checksum>
+        <dataObject ID="DetectorFootprintMask_Band_20m_1_4_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="25755">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B05.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="DetectorFootprintMask_Band_20m_2_5_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="25754">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B06.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">c35721bc81a947457ed44bf0579c66680db992f5acd787f534bc249b85c531e5</checksum>
+        <dataObject ID="DetectorFootprintMask_Band_20m_2_5_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="25754">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B06.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="DetectorFootprintMask_Band_20m_3_6_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="25692">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B07.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">1122e1723f2e8b45ba2d0699442cb0b3c12e8e5fcdc8247e285d7d1f0cf81ced</checksum>
+        <dataObject ID="DetectorFootprintMask_Band_20m_3_6_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="25692">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B07.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="DetectorFootprintMask_Band_10m_4_7_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="63210">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B08.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">9a062113840ca60e90fd7410a938a4c078a434c9a12f10a6e7baffca37c64893</checksum>
+        <dataObject ID="DetectorFootprintMask_Band_10m_4_7_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="63210">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B08.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="DetectorFootprintMask_Band_60m_2_8_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="14435">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B09.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">d3dbfa77cd1b0ed97908fb7b80df9f5459ff0ed846f9f85fb1b394deaa4f9268</checksum>
+        <dataObject ID="DetectorFootprintMask_Band_60m_2_8_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="14435">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B09.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="DetectorFootprintMask_Band_60m_3_9_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="14458">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B10.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">762553fb62e23ab5e794d20be4b9bf428a94fee2278eff45e4ecd2a83ddd77ee</checksum>
+        <dataObject ID="DetectorFootprintMask_Band_60m_3_9_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="14458">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B10.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="DetectorFootprintMask_Band_20m_5_10_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="25663">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B11.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">c749188249c91f5b2987d6023f7bc6a181739d46d638e3623c3f92d4dfc85eca</checksum>
+        <dataObject ID="DetectorFootprintMask_Band_20m_5_10_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="25663">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B11.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="DetectorFootprintMask_Band_20m_6_11_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="25684">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B12.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">04e9738bf59c3566f9874f1d37a135b119e0faa269fe10321cfdadcd84cdd568</checksum>
+        <dataObject ID="DetectorFootprintMask_Band_20m_6_11_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="25684">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B12.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="DetectorFootprintMask_Band_20m_4_12_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="25707">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B8A.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">40be6e94705031ebbf328b706fa92407df3fe356d5cdee688fff75a6a27fcb24</checksum>
+        <dataObject ID="DetectorFootprintMask_Band_20m_4_12_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="25707">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_DETFOO_B8A.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="QualitPixelsMask_Band_60m_1_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="14764">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B01.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">34d23dc0df389e0abdceee296ff46a96b2c15759d6bf6ac1f6c4e00e4f13e3c1</checksum>
+        <dataObject ID="QualitPixelsMask_Band_60m_1_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="14764">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B01.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="QualitPixelsMask_Band_10m_1_1_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="56612">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B02.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">97c5ff10dcacd58dd479fa941e07be264ae2a22dcabfdae56b90fa9d1b5be2ce</checksum>
+        <dataObject ID="QualitPixelsMask_Band_10m_1_1_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="56612">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B02.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="QualitPixelsMask_Band_10m_2_2_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="56612">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B03.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">97c5ff10dcacd58dd479fa941e07be264ae2a22dcabfdae56b90fa9d1b5be2ce</checksum>
+        <dataObject ID="QualitPixelsMask_Band_10m_2_2_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="56612">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B03.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="QualitPixelsMask_Band_10m_3_3_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="56612">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B04.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">97c5ff10dcacd58dd479fa941e07be264ae2a22dcabfdae56b90fa9d1b5be2ce</checksum>
+        <dataObject ID="QualitPixelsMask_Band_10m_3_3_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="56612">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B04.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="QualitPixelsMask_Band_20m_1_4_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="13997">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B05.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">c980d2f5a946d1ed9ba075aeaf300efe714a089a3078b5db328341bbbf067c0b</checksum>
+        <dataObject ID="QualitPixelsMask_Band_20m_1_4_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="13997">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B05.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="QualitPixelsMask_Band_20m_2_5_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="13997">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B06.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">c980d2f5a946d1ed9ba075aeaf300efe714a089a3078b5db328341bbbf067c0b</checksum>
+        <dataObject ID="QualitPixelsMask_Band_20m_2_5_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="13997">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B06.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="QualitPixelsMask_Band_20m_3_6_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="13997">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B07.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">c980d2f5a946d1ed9ba075aeaf300efe714a089a3078b5db328341bbbf067c0b</checksum>
+        <dataObject ID="QualitPixelsMask_Band_20m_3_6_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="13997">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B07.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="QualitPixelsMask_Band_10m_4_7_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="56612">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B08.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">97c5ff10dcacd58dd479fa941e07be264ae2a22dcabfdae56b90fa9d1b5be2ce</checksum>
+        <dataObject ID="QualitPixelsMask_Band_10m_4_7_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="56612">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B08.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="QualitPixelsMask_Band_60m_2_8_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="14764">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B09.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">34d23dc0df389e0abdceee296ff46a96b2c15759d6bf6ac1f6c4e00e4f13e3c1</checksum>
+        <dataObject ID="QualitPixelsMask_Band_60m_2_8_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="14764">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B09.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="QualitPixelsMask_Band_60m_3_9_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="18037">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B10.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">8d01be35ced0fdadc592cf1e7668439d36cc5493fa585f270ca215b1fa134e42</checksum>
+        <dataObject ID="QualitPixelsMask_Band_60m_3_9_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="18037">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B10.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="QualitPixelsMask_Band_20m_5_10_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="21519">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B11.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">df1be097b0e77c4409ba79f9ae3fc1a0facaa1e8f86f32ee2f82d8856b1bfa36</checksum>
+        <dataObject ID="QualitPixelsMask_Band_20m_5_10_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="21519">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B11.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="QualitPixelsMask_Band_20m_6_11_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="21434">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B12.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">7e135ae52008d3a44f2fe690762f84694360279715236a9e84c8d7559b2e758e</checksum>
+        <dataObject ID="QualitPixelsMask_Band_20m_6_11_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="21434">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B12.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="QualitPixelsMask_Band_20m_4_12_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="13997">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B8A.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">c980d2f5a946d1ed9ba075aeaf300efe714a089a3078b5db328341bbbf067c0b</checksum>
+        <dataObject ID="QualitPixelsMask_Band_20m_4_12_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="13997">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/MSK_QUALIT_B8A.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="Sensor_OLQC_Report_Tile1_InformationData">
-            <byteStream mimeType="application/xml" size="4874">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/SENSOR_QUALITY.xml" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">2a944b41ef5706ca42376c41312c1b0fb96463831010957cd56b01cfb2b4f61c</checksum>
+        <dataObject ID="Sensor_OLQC_Report_Tile1_InformationData">Not Available<byteStream mimeType="application/xml" size="4874">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/SENSOR_QUALITY.xml" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
-        <dataObject ID="Preview_0_Tile1_Data">
-            <byteStream mimeType="application/octet-stream" size="167014">
-                <fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/T35VPH_20220314T092031_PVI.jp2" locatorType="URL"/>
-                <checksum checksumName="SHA3-256">177653a43e65ef84776ebb85ae1b4b2b89ba88ff9c46d70f57a37229bc6158e3</checksum>
+        <dataObject ID="Preview_0_Tile1_Data">Not Available<byteStream mimeType="application/octet-stream" size="167014">Not Available<fileLocation href="./GRANULE/L1C_T35VPH_A035125_20220314T092032/QI_DATA/T35VPH_20220314T092031_PVI.jp2" locatorType="URL" />
+                <checksum checksumName="SHA3-256">Not Available</checksum>
             </byteStream>
         </dataObject>
     </dataObjectSection>
-</xfdu:XFDU>
+</ns0:XFDU>

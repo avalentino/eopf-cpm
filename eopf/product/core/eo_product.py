@@ -11,7 +11,13 @@ from typing import (
     cast,
 )
 
-from eopf.exceptions import InvalidProductError, StoreNotDefinedError, StoreNotOpenError
+from eopf.exceptions import (
+    InvalidProductError,
+    ProductNotLoaded,
+    StoreMissingAttr,
+    StoreNotDefinedError,
+    StoreNotOpenError,
+)
 
 from ..store.abstract import EOProductStore, StorageStatus
 from ..store.mapping_factory import EOMappingFactory
@@ -55,7 +61,7 @@ class EOProduct(EOContainer):
         storage: Optional[Union[str, EOProductStore]] = None,
         attrs: Optional[MutableMapping[str, Any]] = None,
         type: str = "",
-        strict: bool = True,
+        strict: bool = False,
         store_factory: Optional[EOStoreFactory] = None,
         mapping_factory: Optional[EOMappingFactory] = None,
     ) -> None:
@@ -73,6 +79,7 @@ class EOProduct(EOContainer):
         self._strict = strict
         self.__short_names: dict[str, str] = dict()
         self.set_type(type)
+        self._is_loaded = False
 
     def __contains__(self, key: Any) -> bool:
         key = self.short_names.get(key, key)
@@ -135,6 +142,40 @@ class EOProduct(EOContainer):
         """
         return self.attrs
 
+    def compute(self) -> None:
+        """Ensures that all eovariables are computed"""
+
+        from eopf.product.utils import join_path
+
+        if self.store is None:
+            raise StoreNotDefinedError("Store must be defined")
+        if self.store.status == StorageStatus.CLOSE:
+            raise StoreNotOpenError("Store must be open")
+        if not self._is_loaded:
+            raise ProductNotLoaded("Product must be loaded, to ensure all variables have been discovered")
+
+        attr_needed = ["sep", "iter", "is_group"]
+        for attr in attr_needed:
+            try:
+                getattr(self.store, attr)
+            except AttributeError:
+                raise StoreMissingAttr(f"Store {self.store} is missing attribute: {attr}")
+
+        def _recursive_load(level: list[str]) -> None:
+            if len(level) == 1:
+                node_path = ""
+            else:
+                node_path = join_path(*level, sep=self.store.sep)  # type: ignore
+            if self.store.is_group(node_path):  # type: ignore
+                # load each sublevel
+                for sublevel in self.store.iter(join_path(*level, sep=self.store.sep)):  # type: ignore
+                    _recursive_load([*level, sublevel])
+            else:
+                # call compute of each eovariable
+                self[node_path] = self[node_path].compute()  # type: ignore
+
+        _recursive_load([""])
+
     @property
     def coordinates(self) -> EOGroup:
         """EOGroup: Coordinates mandatory group"""
@@ -165,6 +206,7 @@ class EOProduct(EOContainer):
             raise StoreNotDefinedError("Store must be defined")
         if self.store.status == StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open")
+        self._is_loaded = True
         return super().load()
 
     # docstr-coverage: inherited
@@ -250,6 +292,10 @@ class EOProduct(EOContainer):
         interactive: bool, optional
             prefer an interactive html representation to a console print.
         """
+        # the tree function requires loading of the entire structure
+        if not self._is_loaded:
+            self.load()
+
         try:  # pragma: no cover
             from IPython import display, get_ipython
             from IPython.terminal.interactiveshell import TerminalInteractiveShell
@@ -338,6 +384,8 @@ class EOProduct(EOContainer):
         reference: str = "",
         variables: Optional[list[str]] = None,
     ) -> "EOProduct":
+        if variables is None:
+            variables = []
         return cast(EOProduct, super()._subset(region, reference, variables))
 
     def __set_store(self, storage: Optional[Union[str, EOProductStore]] = None) -> None:

@@ -271,7 +271,12 @@ class ToBbox(EOAbstractFormatter):
 
         # when reconverting back to safe the input can be directly evaluated as a list
         try:
-            return ast.literal_eval(input)
+            aux = ast.literal_eval(input)
+            max_lon = max(aux, key=lambda x: x[0])[0]  # Return tuple with biggest value on index 0
+            min_lon = min(aux, key=lambda x: x[0])[0]  # Return tuple with smallest value on index 0
+            max_lat = max(aux, key=lambda x: x[1])[1]  # Return tuple with biggest value on index 1
+            min_lat = min(aux, key=lambda x: x[1])[1]  # Return tuple with smallest value on index 1
+            return [max_lon, min_lat, min_lon, max_lat]  # Order to be reviewed
         except (ValueError, SyntaxError):
             pass
 
@@ -317,7 +322,7 @@ class ToGeoJson(EOAbstractFormatter):
 
         # when reconverting back to safe the input can be directly evaluated as a list
         try:
-            return ast.literal_eval(input)
+            return dict(type="Polygon", coordinates=[ast.literal_eval(input)])
         except (ValueError, SyntaxError):
             pass
 

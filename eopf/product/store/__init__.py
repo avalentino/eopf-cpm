@@ -4,12 +4,13 @@ All stores and accessors are based on the main abstract EOProductStore class.
 """
 from .abstract import EOProductStore, StorageStatus
 from .cog import EOCogStore
-from .conveniences import convert
+from .conveniences import convert, remote_dask_cluster
 from .netcdf import EONetCDFStore
 from .safe import EOSafeStore
 from .zarr import EOZarrStore
 
 __all__ = [
+    "remote_dask_cluster",
     "convert",
     "EOZarrStore",
     "EOProductStore",

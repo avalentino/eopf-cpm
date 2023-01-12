@@ -100,4 +100,6 @@ class EOGroup(EOContainer, EOObject):
         reference: str = "",
         variables: Optional[list[str]] = None,
     ) -> "EOGroup":
+        if variables is None:
+            variables = []
         return cast(EOGroup, super()._subset(region, reference, variables))

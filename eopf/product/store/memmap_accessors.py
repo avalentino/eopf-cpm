@@ -116,7 +116,9 @@ class MemMap:
 
             with open(self.url, "rb") as f:
                 for k in range(self._n_packets):
-                    parameter[k,] = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
+                    parameter[
+                        k,
+                    ] = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
                     offset = int(self._packet_length[k]) - count
             return parameter
 
@@ -293,7 +295,9 @@ class S2MemMap:
 
             with open(self.url, "rb") as f:
                 for k in range(self._n_packets):
-                    parameter[k,] = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
+                    parameter[
+                        k,
+                    ] = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
                     offset = int(self._packet_length[k]) - count
             return parameter
 
@@ -429,7 +433,9 @@ class FixedMemMap:
 
             with open(self.url, "rb") as f:
                 for k in range(n_packets):
-                    parameter[k,] = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
+                    parameter[
+                        k,
+                    ] = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
                     offset = packet_len - count
 
             return parameter

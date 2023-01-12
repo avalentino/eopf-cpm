@@ -623,7 +623,7 @@ class SafeMappingManager:
         if self.product_type in ["S2_MSIL1C", "S2_MSIL2A"]:
             if "GRANULE" in file_path:
                 try:
-                    product_name = self._reconversion_attrs["properties"]["eopf:product"]["name"]  
+                    product_name = self._reconversion_attrs["properties"]["eopf:product"]["name"]
                 except KeyError:
                     product_name = ""
 
@@ -645,13 +645,13 @@ class SafeMappingManager:
                     file_path = file_path.replace("FILL", tile_date)
             if "DATASTRIP" in file_path:
                 try:
-                    datastrip = self._reconversion_attrs["datastrip"]  
+                    datastrip = self._reconversion_attrs["datastrip"]
                 except KeyError:
                     datastrip = "UNKNOWN"
                 file_path = file_path.replace("PATTERNSTAR", datastrip)
         elif self.product_type in ["S1_OCN_SM", "S1_OCN_IW"]:
             try:
-                file_name = self._reconversion_attrs["dataset"][:-2]  
+                file_name = self._reconversion_attrs["dataset"][:-2]
             except KeyError:
                 file_name = "UNKNOWN"
             file_path = file_path.replace("FILL", file_name)

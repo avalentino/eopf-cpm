@@ -57,7 +57,7 @@ formater:
   before_script:
   - pip install .[formatter]
   script:
-  - python -m black --check .
+  - python -m black --check --diff .
   - python -m isort ${SOURCES} ${TESTS} --check --diff
 
 typing:
@@ -303,7 +303,7 @@ sonar-job:
       -Dsonar.exclusions=${SQ_EXCLUSIONS}
       -Dsonar.sourceEncoding=${SQ_ENCODING}
       -Dsonar.language=${SQ_LANGUAGE}
-      -Dsonar.python.version=3.9
+      -Dsonar.python.version=3.10
       -Dsonar.python.flake8.reportPaths="linter.txt"
       -Dsonar.python.bandit.reportPaths="vulnerability.json"
       -Dsonar.python.xunit.reportPath="${REPORTS}/TEST-*.xml"

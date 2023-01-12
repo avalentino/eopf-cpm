@@ -45,7 +45,7 @@ class EOVariableOperatorsMixin(Generic[EOV_TYPE]):
         data_list = [var._data if isinstance(var, EOVariableOperatorsMixin) else var for var in inputs]
         return self._init_similar(self._data.__array_ufunc__(ufunc, method, *data_list, **kwargs))
 
-    def __array_wrap__(self, obj: Any, context: Any = None) -> EOV_TYPE:
+    def __array_wrap__(self, obj: Any, context: Optional[Any] = None) -> EOV_TYPE:
         return self._init_similar(self._data.__array_wrap__(obj, context=context))
 
     def __apply_binary_ops__(

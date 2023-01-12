@@ -215,7 +215,7 @@ class formatable_method:
     >>> ex.get_val("to_str(a_val)")
     """
 
-    def __init__(self, decorator_factory: EOFormatterFactory = None, formatable: bool = True) -> None:
+    def __init__(self, decorator_factory: Optional[EOFormatterFactory] = None, formatable: bool = True) -> None:
         self.formatable = formatable
         if decorator_factory:
             self.decorator_factory = decorator_factory
@@ -224,7 +224,6 @@ class formatable_method:
 
     def __call__(self, fn: CALLABLE_TYPE) -> CALLABLE_TYPE:
         def inner(this: Any, formatable: str, *args: list[Any], **kwargs: dict[str, Any]) -> Any:
-
             # parse the path, which should always be the first argument
             _, formatter, formatter_stripped_uri = self.decorator_factory.get_formatter(formatable)
             # replace the first argument with the formatter_stripped_uri
@@ -267,7 +266,7 @@ class reverse_formatable_method:
     >>> ex.set_val("to_str(a_val)")
     """
 
-    def __init__(self, decorator_factory: EOFormatterFactory = None, formatable: bool = True) -> None:
+    def __init__(self, decorator_factory: Optional[EOFormatterFactory] = None, formatable: bool = True) -> None:
         self.formatable = formatable
         if decorator_factory:
             self.decorator_factory = decorator_factory
@@ -276,7 +275,6 @@ class reverse_formatable_method:
 
     def __call__(self, fn: CALLABLE_TYPE) -> CALLABLE_TYPE:
         def inner(this: Any, formatable: str, arg_to_reverse: Any, *args: list[Any], **kwargs: dict[str, Any]) -> Any:
-
             # parse the path, which should always be the first argument
             _, formatter, formatter_stripped_uri = self.decorator_factory.get_formatter(formatable)
             # replace the first argument with the formatter_stripped_uri
@@ -320,7 +318,7 @@ class unformatable_method(formatable_method):
 
     def __init__(
         self,
-        decorator_factory: EOFormatterFactory = None,
+        decorator_factory: Optional[EOFormatterFactory] = None,
         formatable: bool = False,
     ) -> None:
         super().__init__(decorator_factory, formatable)

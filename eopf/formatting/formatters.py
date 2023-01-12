@@ -381,7 +381,6 @@ class Text(EOAbstractFormatter):
 
 
 class IsOptional(EOAbstractFormatter):
-
     name = "is_optional"
 
     def format(self, input: Any) -> Any:
@@ -402,7 +401,6 @@ class IsOptional(EOAbstractFormatter):
 
 
 class ToBands(EOAbstractFormatter):
-
     name = "to_bands"
 
     def format(self, xpath_input: List[lxml.etree._Element]) -> List[int]:
@@ -414,7 +412,6 @@ class ToBands(EOAbstractFormatter):
 
 
 class ToDetectors(EOAbstractFormatter):
-
     name = "to_detectors"
 
     def format(self, xpath_input: List[lxml.etree._Element]) -> List[int]:
@@ -427,7 +424,6 @@ class ToDetectors(EOAbstractFormatter):
 
 
 class ToMean(EOAbstractFormatter):
-
     name = "to_mean"
 
     def format(self, xpath_input: List[lxml.etree._Element]) -> Any:
@@ -435,7 +431,6 @@ class ToMean(EOAbstractFormatter):
 
 
 class ToList(EOAbstractFormatter):
-
     name = "to_list"
 
     def format(self, xpath_input: List[lxml.etree._Element]) -> Any:
@@ -443,7 +438,6 @@ class ToList(EOAbstractFormatter):
 
 
 class ToProcessingHistory(EOAbstractFormatter):
-
     # docstr-coverage: inherited
     name = "to_processing_history"
 
@@ -562,7 +556,6 @@ class ToProcessingHistory(EOAbstractFormatter):
 
 
 class ToSlicedGeoJson(EOAbstractFormatter):
-
     name = "to_sliced_geoJson"
 
     def format(self, xpath_input: List[lxml.etree._Element]) -> Any:

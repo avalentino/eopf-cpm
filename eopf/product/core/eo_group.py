@@ -94,5 +94,10 @@ class EOGroup(EOContainer, EOObject):
             var_found += self[path]._find_by_dim(dims, shape)
         return var_found
 
-    def _subset(self, region: tuple[int, int, int, int], reference: str = "", variables: list[str] = None) -> "EOGroup":
+    def _subset(
+        self,
+        region: tuple[int, int, int, int],
+        reference: str = "",
+        variables: Optional[list[str]] = None,
+    ) -> "EOGroup":
         return cast(EOGroup, super()._subset(region, reference, variables))

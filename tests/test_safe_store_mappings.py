@@ -326,7 +326,6 @@ def impl_test_convert_safe_mapping(
     target_kwargs: dict = {},
     mapping_factory=None,
 ):
-
     source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
     output_name = os.path.basename(input_path)
     # switch extension of output_name
@@ -351,7 +350,7 @@ def compare_values_in_stores(
     with open(mapping_filename) as f:
         mappin_data = json.load(f)
     optional_miss = 0
-    with (open_store(source_product), open_store(target_product)):
+    with open_store(source_product), open_store(target_product):
         assert source_product.product_type == mappin_data["recognition"]["product_type"]
         assert target_product.product_type == mappin_data["recognition"]["product_type"]
 

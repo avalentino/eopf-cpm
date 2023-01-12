@@ -56,7 +56,7 @@ formater:
   before_script:
   - pip install .[formatter]
   script:
-  - python -m black --check .
+  - python -m black --check --diff .
   - python -m isort ${SOURCES} ${TESTS} --check --diff
 
 typing:

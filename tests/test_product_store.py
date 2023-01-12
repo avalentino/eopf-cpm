@@ -205,7 +205,7 @@ def test_load_product_from_zarr(dask_client_all, zarr_file: str):
     with pytest.raises(KeyError):
         assert_contain(product, "measurements/group1/variable_d", EOVariable)
 
-    with (product.open(mode="r"), pytest.raises(TypeError)):
+    with product.open(mode="r"), pytest.raises(TypeError):
         product.store["an_utem"] = "A_Value"
 
 
@@ -710,14 +710,13 @@ def FAKE_S3_OL_1_COG(request):
     ],
 )
 def test_access_cog_store(legacy_product_path):
-
     cog_store = EOCogStore(legacy_product_path)
     with pytest.raises(ValueError):
         cog_store.open(mode="incorrect_mode")
 
     # Test getitem
     # Try to get an item when mode is set to write
-    with (open_store(cog_store, mode="w"), pytest.raises(NotImplementedError)):
+    with open_store(cog_store, mode="w"), pytest.raises(NotImplementedError):
         cog_store[""]  # noqa
 
     # Test if returned output of getitem is EOGroup or EOVariable
@@ -742,7 +741,7 @@ def test_access_cog_store(legacy_product_path):
             [idx for idx in cog_store.iter("some_incorrect_path")]  # noqa
 
     # Test len, when store is opened in writing mode
-    with (pytest.raises(NotImplementedError), open_store(cog_store, mode="w")):
+    with pytest.raises(NotImplementedError), open_store(cog_store, mode="w"):
         len(cog_store)  # noqa
 
     with open_store(cog_store, mode="r"):
@@ -757,11 +756,11 @@ def test_write_cog(OUTPUT_DIR):
     # Test setitem
 
     # Try to set an item when open mode is reading
-    with (pytest.raises(NotImplementedError), open_store(cog_store, mode="r")):
+    with pytest.raises(NotImplementedError), open_store(cog_store, mode="r"):
         cog_store["name"] = EOVariable("name", data=[])
 
     # Try to set an item when item type is not EOV, EOG, DataArray
-    with (pytest.raises(NotImplementedError), open_store(cog_store, mode="w")):
+    with pytest.raises(NotImplementedError), open_store(cog_store, mode="w"):
         cog_store["name"] = "incorrect_data_type"
 
     with open_store(cog_store, mode="w"):

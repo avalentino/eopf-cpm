@@ -38,14 +38,14 @@ class EOVariableOperatorsMixin(Generic[EOV_TYPE]):
     def __complex__(self: Any) -> complex:
         return complex(self._data)
 
-    def __array__(self: Any, dtype: Union[np.dtype[Any], str] = None) -> np.ndarray[Any, Any]:
+    def __array__(self: Any, dtype: Optional[Union[np.dtype[Any], str]] = None) -> np.ndarray[Any, Any]:
         return np.asarray(self._data, dtype=dtype)
 
     def __array_ufunc__(self, ufunc: Any, method: str, *inputs: Any, **kwargs: Any) -> EOV_TYPE:
         data_list = [var._data if isinstance(var, EOVariableOperatorsMixin) else var for var in inputs]
         return self._init_similar(self._data.__array_ufunc__(ufunc, method, *data_list, **kwargs))
 
-    def __array_wrap__(self, obj: Any, context: Any = None) -> EOV_TYPE:
+    def __array_wrap__(self, obj: Any, context: Optional[Any] = None) -> EOV_TYPE:
         return self._init_similar(self._data.__array_wrap__(obj, context=context))
 
     def __apply_binary_ops__(

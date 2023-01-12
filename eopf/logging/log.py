@@ -112,7 +112,7 @@ class EOLogFactory(object):
     def get_log(
         self,
         name: str = "default",
-        level: int = None,
+        level: Optional[int] = None,
     ) -> Logger:
         """Retrieve a logger by specifyng the name of the configuration
         and set the logger's name

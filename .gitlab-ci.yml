@@ -1,6 +1,6 @@
 default:
   interruptible: true
-  image: python:3.9
+  image: python:3.10
 
 stages:
 - test

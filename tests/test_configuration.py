@@ -87,7 +87,6 @@ def test_load_environ():
 
 @pytest.mark.unit
 def test_setup(CONFIGURATION_FOLDER):
-
     with mock.patch.dict(
         os.environ,
         {

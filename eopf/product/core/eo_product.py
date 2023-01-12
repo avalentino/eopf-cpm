@@ -162,7 +162,6 @@ class EOProduct(EOContainer):
                 raise StoreMissingAttr(f"Store {self.store} is missing attribute: {attr}")
 
         def _recursive_load(level: list[str]) -> None:
-
             if len(level) == 1:
                 node_path = ""
             else:
@@ -385,8 +384,10 @@ class EOProduct(EOContainer):
         self,
         region: tuple[int, int, int, int],
         reference: str = "",
-        variables: list[str] = None,
+        variables: Optional[list[str]] = None,
     ) -> "EOProduct":
+        if variables is None:
+            variables = []
         return cast(EOProduct, super()._subset(region, reference, variables))
 
     def __set_store(self, storage: Optional[Union[str, EOProductStore]] = None) -> None:

@@ -1,7 +1,7 @@
 from cProfile import Profile
 from functools import wraps
 from pstats import Stats
-from typing import Any, Callable
+from typing import Any, Callable, Optional
 
 from dask.distributed import Client, LocalCluster, performance_report
 
@@ -29,8 +29,8 @@ def _in_ipynb() -> bool:
 
 
 def dask_profiler(
-    n_workers: int = None,
-    threads_per_worker: int = None,
+    n_workers: Optional[int] = None,
+    threads_per_worker: Optional[int] = None,
     report_name: str = "dask-report.html",
     display_report: bool = True,
     enable: bool = True,
@@ -77,7 +77,6 @@ def dask_profiler(
     def wrap_outer(fn: Callable[[Any, Any], Any]) -> Any:
         @wraps(fn)
         def wrap_inner(*args: Any, **kwargs: Any) -> Any:
-
             # if not enabled just call the function as it was not wrapped
             if not enable:
                 return fn(*args, **kwargs)
@@ -129,7 +128,7 @@ def dask_profiler(
 
 
 def single_thread_profiler(
-    report_name: str = None,
+    report_name: Optional[str] = None,
     enable: bool = True,
 ) -> Any:
     """Decorator function used to perform single threaded profiling (cProfile) on code running in dask
@@ -182,7 +181,6 @@ def single_thread_profiler(
     def wrap_outer(fn: Callable[[Any, Any], Any]) -> Any:
         @wraps(fn)
         def wrap_inner(*args: Any, **kwargs: Any) -> Stats:
-
             # if not enabled just call the function as it was not wrapped
             if not enable:
                 return fn(*args, **kwargs)
@@ -195,7 +193,6 @@ def single_thread_profiler(
                     threads_per_worker=1,
                     memory_limit="2GB",
                 ) as cluster, Client(cluster) as client:
-
                     # wrap the actual execution of dask function with perfomance monitoring
                     profiler = Profile()
                     profiler.enable()

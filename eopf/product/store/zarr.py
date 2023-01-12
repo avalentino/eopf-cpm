@@ -91,8 +91,8 @@ class EOZarrStore(EOProductStore):
         mode: str = "r",
         consolidated: bool = True,
         delayed_writing: bool = True,
-        zarr_kwargs: dict[str, Any] = None,
-        dask_kwargs: dict[str, Any] = None,
+        zarr_kwargs: Optional[dict[str, Any]] = None,
+        dask_kwargs: Optional[dict[str, Any]] = None,
         mask_and_scale: bool = True,
         **kwargs: Any,
     ) -> None:
@@ -226,7 +226,6 @@ class EOZarrStore(EOProductStore):
             self._root.create_group(key, overwrite=True)
             self.write_attrs(key, value.attrs)
         elif isinstance(value, EOVariable):
-
             # apply scale and offset, convert masked into filled array
             value = unscale_and_fill(value, trim_private=True)
 

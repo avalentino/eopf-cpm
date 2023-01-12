@@ -366,8 +366,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     def sel(
         self,
-        indexers: Mapping[Any, Any],
-        method: str,
+        indexers: Optional[Mapping[Any, Any]] = None,
+        method: Optional[str] = None,
         tolerance: Any = None,
         drop: bool = False,
         **indexers_kwargs: Any,
@@ -444,12 +444,10 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         """
         if indexers is None:
             indexers = {}
-        if method is None:
-            method = ""
         return self._init_similar(
             self._data.sel(
                 indexers=indexers,
-                method=method,
+                method=method,  # type: ignore
                 tolerance=tolerance,
                 drop=drop,
                 **indexers_kwargs,

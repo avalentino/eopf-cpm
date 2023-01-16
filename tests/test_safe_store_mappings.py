@@ -389,7 +389,8 @@ def compare_values_in_stores(
         # fmt: off
         (lazy_fixture("S1_L0"), lazy_fixture("S1_L0_MAPPING"), ".zarr", EOZarrStore, 116),
         (lazy_fixture("S2_L0"), lazy_fixture("S2_L0_MAPPING"), ".zarr", EOZarrStore, 0),
-        (lazy_fixture("S3_L0"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S3_L0_OL"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S3_L0_SL"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0),
         # fmt: on
     ],
 )

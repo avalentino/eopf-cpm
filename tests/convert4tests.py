@@ -22,7 +22,7 @@ product_types = {
     "S2_L0": "S2[A|B]_OPER_PRD_MSIL0*",
     "S2_L1_C": "S2[A|B]_MSIL1C*",
     "S2_L2_A": "S2[A|B]_MSIL2A*",
-    "S3_L0_0L": "S3[A|B]_OL_0*",
+    "S3_L0_OL": "S3[A|B]_OL_0*",
     "S3_L1_OL": "S3[A|B]_OL_1*",
     "S3_L2_OL": "S3[A|B]_OL_2*",
     "S3_L2_SYN": "S3[A|B]_SY_2*",

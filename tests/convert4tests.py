@@ -91,7 +91,7 @@ input_products = glob.glob(glob_path)
 if len(input_products) == 0:
     print(f"No {input_product_regex} was found in {test_data_folder}")
 if test_only_one_product:
-    print("Only one product will be tested as specifid by env var TEST_ONLY_ONE_PRODUCT")
+    # print("Only one product will be tested as specifid by env var TEST_ONLY_ONE_PRODUCT")
     input_products = input_products[0:1]
 
 for product in input_products:
@@ -105,9 +105,9 @@ for product in input_products:
     if input_product_path[-1] == os.sep:
         input_product_path = input_product_path[:-1]
     if input_product_path[-4:] in ["SAFE", "SEN3"]:
-        output_product = input_product_path[:-4] + target_store
+        output_product_path = input_product_path[:-4] + target_store
     elif input_product_path[-3:] == "zip":
-        output_product_path = input_product_path[:-3] + target_store
+        output_product_path = input_product_path[5:-3] + target_store
     elif input_product_path[-4:] == "zarr":
         if os.path.basename(input_product_path).startswith(["S1", "S2"]):
             output_product_path = input_product_path[:-4] + "SAFE"
@@ -117,7 +117,9 @@ for product in input_products:
         print("Unrecognised input product extension")
         os._exit(0)
 
-    writing_store = supported_stores[target_store](output_product)
+    os.makedirs(output_product_path, exist_ok=True)
+    writing_store = supported_stores[target_store](output_product_path)
+
 
     print(f"{product} conversion to {writing_store} started!")
     start = perf_counter()

@@ -298,414 +298,396 @@ tail -1 "${verbose_output}"
 cleanup
 
 
-### S3 Products
-#
-#### S3 L0 OL
-#
+# S3 Products
+
+## S3 L0
+
+### S3 L0 OL
+
 #### S3 L0 OL to zarr
-#product_type=S3_L0_OL
-#source_store=safe
-#target_store=zarr
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_compare_l0_products -k "S3_L0_OL and zarr" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}" 
-#cleanup
-#
-#
-##### S3 L0 OL zarr to safe
-#product_type=S3_L0_OL
-#source_store=zarr
-#target_store=safe
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#echo "Running prerequisites for ${product_type}"
-#python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S3_OL_0_ZARR" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}" 
-#cleanup
-#
-#### S3 L0 SL
-#
-##### S3 L0 SL to zarr
-#product_type=S3_L0_SL
-#source_store=safe
-#target_store=zarr
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_compare_l0_products -k "S3_L0_SL and zarr" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}" 
-#cleanup
-#
-##### S3 L0 SL zarr to safe
-#product_type=S3_L0_SL
-#source_store=zarr
-#target_store=safe
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#echo "Running prerequisites for ${product_type}"
-#python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S3_SL_0_ZARR" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}" 
-#cleanup
+product_type=S3_L0_OL
+source_store=safe
+target_store=zarr
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_compare_l0_products -k "S3_L0_OL and zarr" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}" 
+cleanup
+
+#### S3 L0 OL zarr to safe
+product_type=S3_L0_OL
+source_store=zarr
+target_store=safe
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+echo "Running prerequisites for ${product_type}"
+python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S3_OL_0_ZARR" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}" 
+cleanup
+
+### S3 L0 SL
+
+#### S3 L0 SL to zarr
+product_type=S3_L0_SL
+source_store=safe
+target_store=zarr
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_compare_l0_products -k "S3_L0_SL and zarr" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}" 
+cleanup
+
+#### S3 L0 SL zarr to safe
+product_type=S3_L0_SL
+source_store=zarr
+target_store=safe
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+echo "Running prerequisites for ${product_type}"
+python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S3_SL_0_ZARR" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}" 
+cleanup
 
 ## S3 L1 
-#
-### S3 L1 OL
-#
-#### S3 L1 OL safe to zarr
-#product_type=S3_L1_OL
-#source_store=safe
-#target_store=zarr
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_OL_1_ZIP and zarr" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
-#
-#
-#### S3 L1 OL safe to cog
-#product_type=S3_L1_OL
-#source_store=safe
-#target_store=cog
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_OL_1_ZIP and cog" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
-#
-#### S3 L0 OL safe to nc
-#product_type=S3_L1_OL
-#source_store=safe
-#target_store=nc
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_OL_1_ZIP and net" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
-#
-#
-#### S3 L1 OL zarr to safe
-#product_type=S3_L1_OL
-#source_store=zarr
-#target_store=safe
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#echo "Running prerequisites for ${product_type}"
-#python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S3_OL_1_ZARR" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
 
+### S3 L1 OL
+
+#### S3 L1 OL safe to zarr
+product_type=S3_L1_OL
+source_store=safe
+target_store=zarr
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_OL_1_ZIP and zarr" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+#### S3 L1 OL safe to cog
+product_type=S3_L1_OL
+source_store=safe
+target_store=cog
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_OL_1_ZIP and cog" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+#### S3 L0 OL safe to nc
+product_type=S3_L1_OL
+source_store=safe
+target_store=nc
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_OL_1_ZIP and net" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+#### S3 L1 OL zarr to safe
+product_type=S3_L1_OL
+source_store=zarr
+target_store=safe
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+echo "Running prerequisites for ${product_type}"
+python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S3_OL_1_ZARR" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
 
 ### S3 L1 SL
-#
-#### S3 L1 SL safe to zarr
-#product_type=S3_L1_SL
-#source_store=safe
-#target_store=zarr
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SL_1_RBT_ZIP and zarr" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
-#
-#
-#### S3 L1 SL safe to cog
-#product_type=S3_L1_SL
-#source_store=safe
-#target_store=cog
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SL_1_RBT_ZIP and cog" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
-#
-#### S3 L0 SL safe to nc
-#product_type=S3_L1_SL
-#source_store=safe
-#target_store=nc
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SL_1_RBT_ZIP and net" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
-#
-#
-#### S3 L1 SL zarr to safe
-#product_type=S3_L1_SL
-#source_store=zarr
-#target_store=safe
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#echo "Running prerequisites for ${product_type}"
-#python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S3_SL_1_ZARR" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
-#
 
-## S3 L1 SR
+#### S3 L1 SL safe to zarr
+product_type=S3_L1_SL
+source_store=safe
+target_store=zarr
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SL_1_RBT_ZIP and zarr" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+#### S3 L1 SL safe to cog
+product_type=S3_L1_SL
+source_store=safe
+target_store=cog
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SL_1_RBT_ZIP and cog" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+#### S3 L0 SL safe to nc
+product_type=S3_L1_SL
+source_store=safe
+target_store=nc
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SL_1_RBT_ZIP and net" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+#### S3 L1 SL zarr to safe
+product_type=S3_L1_SL
+source_store=zarr
+target_store=safe
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+echo "Running prerequisites for ${product_type}"
+python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S3_SL_1_ZARR" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+### S3 L1 SR
 
 #### S3 L1 SR safe to zarr
-#product_type=S3_L1_SR
-#source_store=safe
-#target_store=zarr
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SR_1_SRA_ZIP and zarr" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
-#
-#
+product_type=S3_L1_SR
+source_store=safe
+target_store=zarr
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SR_1_SRA_ZIP and zarr" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
 #### S3 L1 SR safe to cog
-#product_type=S3_L1_SR
-#source_store=safe
-#target_store=cog
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SR_1_SRA_ZIP and cog" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
-#
+product_type=S3_L1_SR
+source_store=safe
+target_store=cog
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SR_1_SRA_ZIP and cog" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
 #### S3 L1 SR safe to nc
-#product_type=S3_L1_SR
-#source_store=safe
-#target_store=nc
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SR_1_SRA_ZIP and net" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
-#
-#
+product_type=S3_L1_SR
+source_store=safe
+target_store=nc
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SR_1_SRA_ZIP and net" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
 #### S3 L1 SR zarr to safe
-#product_type=S3_L1_SR
-#source_store=zarr
-#target_store=safe
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#echo "Running prerequisites for ${product_type}"
-#python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S3_SR_1_ZARR" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#
-### S3 L2 
-#
-#### S3 L2 OL
+product_type=S3_L1_SR
+source_store=zarr
+target_store=safe
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+echo "Running prerequisites for ${product_type}"
+python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S3_SR_1_ZARR" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+
+## S3 L2 
+
+### S3 L2 OL
 
 #### S3 L2 OL safe to zarr
-#product_type=S3_L2_OL
-#source_store=safe
-#target_store=zarr
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_OL_2_ZIP and zarr" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
-#
-#
-#### S3 L2 OL safe to cog
-#product_type=S3_L2_OL
-#source_store=safe
-#target_store=cog
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_OL_2_ZIP and cog" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
-#
-#### S3 L2 OL safe to nc
-#product_type=S3_L2_OL
-#source_store=safe
-#target_store=nc
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_OL_2_ZIP and net" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
-#
-#
-#### S3 L2 OL zarr to safe
-#product_type=S3_L2_OL
-#source_store=zarr
-#target_store=safe
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#echo "Running prerequisites for ${product_type}"
-#python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S3_OL_2_ZARR" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
+product_type=S3_L2_OL
+source_store=safe
+target_store=zarr
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_OL_2_ZIP and zarr" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
 
+#### S3 L2 OL safe to cog
+product_type=S3_L2_OL
+source_store=safe
+target_store=cog
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_OL_2_ZIP and cog" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+#### S3 L2 OL safe to nc
+product_type=S3_L2_OL
+source_store=safe
+target_store=nc
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_OL_2_ZIP and net" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+#### S3 L2 OL zarr to safe
+product_type=S3_L2_OL
+source_store=zarr
+target_store=safe
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+echo "Running prerequisites for ${product_type}"
+python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S3_OL_2_ZARR" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
 
 ### S3 L2 SL
 
 #### S3 L2 SL safe to zarr
-#product_type=S3_L2_SL
-#source_store=safe
-#target_store=zarr
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SL_2_LST_ZIP and zarr" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
-#
-#
+product_type=S3_L2_SL
+source_store=safe
+target_store=zarr
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SL_2_LST_ZIP and zarr" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
 #### S3 L2 SL safe to cog
-#product_type=S3_L2_SL
-#source_store=safe
-#target_store=cog
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SL_2_LST_ZIP and cog" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
-#
+product_type=S3_L2_SL
+source_store=safe
+target_store=cog
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SL_2_LST_ZIP and cog" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
 #### S3 L2 SL safe to nc
-#product_type=S3_L2_SL
-#source_store=safe
-#target_store=nc
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SL_2_LST_ZIP and net" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
+product_type=S3_L2_SL
+source_store=safe
+target_store=nc
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SL_2_LST_ZIP and net" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
 
+#### S3 L2 SL zarr to safe
+product_type=S3_L2_SL
+source_store=zarr
+target_store=safe
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+echo "Running prerequisites for ${product_type}"
+python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S3_SL_2_ZARR" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
 
-### S3 L2 SL zarr to safe
-#product_type=S3_L2_SL
-#source_store=zarr
-#target_store=safe
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#echo "Running prerequisites for ${product_type}"
-#python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S3_SL_2_ZARR" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
+### S3 L2 SR
 
+#### S3 L2 SR safe to zarr
+product_type=S3_L2_SR
+source_store=safe
+target_store=zarr
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_compare_products -k "S3_SR_2_LAN_HY_ZIP and zarr" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
 
-## S3 L2 SR
-
-### S3 L2 SR safe to zarr
-#product_type=S3_L2_SR
-#source_store=safe
-#target_store=zarr
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_compare_products -k "S3_SR_2_LAN_HY_ZIP and zarr" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
-#
-#
 #### S3 L2 SR safe to cog
-#product_type=S3_L2_SR
-#source_store=safe
-#target_store=cog
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_compare_products -k "S3_SR_2_LAN_HY_ZIP and cog" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
-#
+product_type=S3_L2_SR
+source_store=safe
+target_store=cog
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_compare_products -k "S3_SR_2_LAN_HY_ZIP and cog" > "${verbose_output}"
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
 #### S3 L2 SR safe to nc
-#product_type=S3_L2_SR
-#source_store=safe
-#target_store=nc
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_compare_products -k "S3_SR_2_LAN_HY_ZIP and net" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
-#
-#
+product_type=S3_L2_SR
+source_store=safe
+target_store=nc
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_compare_products -k "S3_SR_2_LAN_HY_ZIP and net" > "${verbose_output}"echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
 #### S3 L1 SR zarr to safe
-#product_type=S3_L2_SR
-#source_store=zarr
-#target_store=safe
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#echo "Running prerequisites for ${product_type}"
-#python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S3_SR_2_ZARR" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#
-#
+product_type=S3_L2_SR
+source_store=zarr
+target_store=safe
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+echo "Running prerequisites for ${product_type}"
+python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S3_SR_2_ZARR" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+
 ### S3 L2 SY
-#
+
 #### S3 L2 SY safe to zarr
-#product_type=S3_L2_SY
-#source_store=safe
-#target_store=zarr
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SY_2_SYN_ZIP and zarr" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
-#
-#
+product_type=S3_L2_SY
+source_store=safe
+target_store=zarr
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SY_2_SYN_ZIP and zarr" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
 #### S3 L2 SY safe to cog
-#product_type=S3_L2_SY
-#source_store=safe
-#target_store=cog
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SY_2_SYN_ZIP and cog" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
-#
+product_type=S3_L2_SY
+source_store=safe
+target_store=cog
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SY_2_SYN_ZIP and cog" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
 #### S3 L2 SY safe to nc
-#product_type=S3_L2_SY
-#source_store=safe
-#target_store=nc
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SY_2_SYN_ZIP and net" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
-#cleanup
-#
-#
+product_type=S3_L2_SY
+source_store=safe
+target_store=nc
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_safe_mapping -k "S3_SY_2_SYN_ZIP and net" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
 #### S3 L1 SY zarr to safe
-#product_type=S3_L2_SYN
-#source_store=zarr
-#target_store=safe
-#verbose_output="${results_folder}/${product_type}_${target_store}"
-#echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-#echo "Running prerequisites for ${product_type}"
-#python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
-#python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S3_SY_2_ZARR" > "${verbose_output}" 
-#echo "See verbose output at ${verbose_output}"
-#tail -1 "${verbose_output}"
+product_type=S3_L2_SYN
+source_store=zarr
+target_store=safe
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+echo "Running prerequisites for ${product_type}"
+python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S3_SY_2_ZARR" > "${verbose_output}" 
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
 

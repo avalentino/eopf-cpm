@@ -1,15 +1,5 @@
 from json import load
-from logging import (
-    CRITICAL,
-    DEBUG,
-    ERROR,
-    INFO,
-    NOTSET,
-    WARNING,
-    Logger,
-    getLogger,
-    root,
-)
+from logging import CRITICAL, DEBUG, ERROR, INFO, NOTSET, WARNING, Logger, getLogger
 from logging.config import dictConfig
 from pathlib import Path
 from typing import Any, Optional, Union
@@ -17,7 +7,6 @@ from typing import Any, Optional, Union
 from eopf.conf import conf_loader
 from eopf.exceptions import (
     LoggingConfigurationDirDoesNotExist,
-    LoggingConfigurationFileIsNotValid,
     LoggingConfigurationFileTypeNotSupported,
     LoggingConfigurationNotRegistered,
     LoggingDictConfigurationInvalid,
@@ -126,7 +115,7 @@ class EOLogFactory(object):
     def get_log(
         self,
         name: str = "eopf",
-        level: int = None,
+        level: Optional[int] = None,
     ) -> Logger:
         """Retrieve a logger by specifyng the name of the configuration
         and set the logger's name
@@ -144,23 +133,8 @@ class EOLogFactory(object):
         LoggingConfigurationFileIsNotValid
             When a given logging configuration file .conf/.yaml can applyed
         """
-
-        # configuration given through a path
-
-        # get all current defined loggers
-        current_loggers = [getLogger(name).name for name in root.manager.loggerDict]
-        # check wether the log was already created
-        if name not in current_loggers:
-            # retrive  the cfg file path based on the name
-            cfg_path = self.get_cfg_path(name)
-            # load json configuration file
-            try:
-                with open(cfg_path, "r") as f:
-                    json_cfg = load(f)
-                    dictConfig(json_cfg)
-            except Exception as e:
-                raise LoggingConfigurationFileIsNotValid(f"Invalid configuration file, reason: {e}")
-
+        # if the requested logger is defined in the config file it will be returened else a new one will be created with
+        # a default config
         logger = getLogger(name)
 
         # override the logging level from the cfg file

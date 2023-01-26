@@ -1,12 +1,32 @@
-.. _eovariable-usage:
+Using EOVariable
+================
 
-Using Variable
-==============
+The :py:class:`~eopf.product.core.eo_variable.EOVariable` represents the `CDM`_ standard’s variable serving as data container;
+it has a data type, a set of dimensions that define its array shape, and a set of attributes.
 
-Operation
----------
+The :py:class:`~eopf.product.core.eo_variable.EOVariable` is designed to be compliant with Numpy enhancement proposals 13 and 18 making it compatible with Numpy universal functions.
 
-:py:class:`~eopf.product.core.eo_variable.EOVariable` can be used for computation and support base operator:
+:py:class:`~eopf.product.core.eo_variable.EOVariable` class uses the multi-dimensional DataArray structure from the Xarray library as a data container, and it provides the same partitioning/chunking mechanism functions (chunk, map_chunk, chunksizes, chunks, sizes).
+
+EOVariables and Dask arrays
+---------------------------
+
+EOPF-CPM uses Dask_, a flexible library for parallel computing in Python.
+:py:class:`~eopf.product.core.eo_variable.EOVariable` data container is also a Dask array which is organised in chunks, smaller data blocks.
+These chunks are key to Dask parallel and distributed computing.
+In many cases all chunks of a Dask array can be processed concurrently, Therefore, the choice of chunk sizes for EOProduct variables is essential for performance.
+
+.. figure:: ../_static/eovariable.png
+  :width: 300
+  :align: center
+  :alt: Top level common structure
+
+  EOVariable with chunks
+
+Numerical operations
+--------------------
+    :py:class:`~eopf.product.core.eo_variable.EOVariable` class provides a collection of Mixin operators and functions attempting to be compliant with the Python array API standard,
+    these functions allow users to perform numerical operations directly with EOVariables as shown below :
 
     .. jupyter-execute::
 
@@ -21,14 +41,15 @@ Operation
         variable = variable - (variable / 2)
         variable
 
-In this case, the variable is not computed, to apply operation, you have to use the method :py:meth:`~eopf.product.core.eo_variable.EOVariable.compute`
+    Since the data container of the obtained variable is a dask array, nothing is computed yet and all previous operations are delayed,
+    to actually apply the previous operations, you have to call the :py:meth:`~eopf.product.core.eo_variable.EOVariable.compute` method.
 
     .. jupyter-execute::
 
         variable.compute()
 
 
-The data of a variable is accessible direcly with the :py:attr:`~eopf.product.core.eo_variable.EOVariable.data` property:
+The data of an EOVariable is accessible direcly with the :py:attr:`~eopf.product.core.eo_variable.EOVariable.data` property:
 
     .. jupyter-execute::
 
@@ -88,3 +109,7 @@ Plotting an EOVariable
         plt.xlim(0, 128)
         plt.ylim(0, 128)
         plt.draw()
+
+
+.. _CDM: https://docs.unidata.ucar.edu/netcdf-java/5.3/userguide/common_data_model_overview.html
+.. _Dask: https://www.dask.org/

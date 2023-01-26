@@ -7,41 +7,14 @@ from eopf.product.store.abstract import EOProductStore
 from eopf.product.utils import join_path
 
 
-def check_kwargs(connection_kwargs: dict[str, Any], source: Any = None) -> dict[str, Any]:
-    other_accepted_kwargs = [
-        "delayed_writing",
-        "s3",
-        "storage_options",
-        "driver",
-        "compress",
-        "predictor",
-        "num_threads",
-        "zlib",
-        "complevel",
-        "shuffle",
-    ]
+def format_kwargs(convert_kwargs: dict[str, Any]) -> dict[str, Any]:
     mandatory_storage_keys = ["key", "secret", "client_kwargs"]
-    mandatory_client_keys = ["endpoint_url", "region_name"]
-    if not connection_kwargs:
-        # if kwargs are not defined
-        return {}
-    # handle new f.s. for zipped sources
-    if hasattr(source, "url"):
-        if source.url.startswith("zip"):  # type: ignore
-            return dict(storage_options=dict(s3=connection_kwargs))
-
-    # Do not modify if kwargs contains any other arguments different that connection's one.
-    if any([other_key in connection_kwargs.keys() for other_key in other_accepted_kwargs]):
-        return connection_kwargs
-
-    # check storage keys
-    if not all([key in connection_kwargs.keys() for key in mandatory_storage_keys]):
-        raise ValueError("S3 credentials dict must contain key, secret, client_kwargs at top level")
-    # check client keys
-    if not all([key in connection_kwargs["client_kwargs"].keys() for key in mandatory_client_keys]):
-        raise ValueError("S3 credentials dict must contain endpoint_url and region name in client kwargs")
-    # place credentials into another container with "storage_options", used by s3fs connector.
-    return dict(storage_options=connection_kwargs)
+    if all([mk in convert_kwargs.keys() for mk in mandatory_storage_keys]):
+        key = convert_kwargs.pop("key")
+        secret = convert_kwargs.pop("secret")
+        client = convert_kwargs.pop("client_kwargs")
+        return dict(storage_options={"key": key, "secret": secret, "client_kwargs": client}, **convert_kwargs)
+    return convert_kwargs
 
 
 def convert(
@@ -82,7 +55,6 @@ def convert(
     from eopf.product import open_store
 
     def _pass_reconversion_attrs() -> None:
-
         if target.product_type in ["S2_MSIL1C", "S2_MSIL2A", "S1_OCN_SM", "S1_OCN_IW"]:  # type: ignore
             # pass to mapping manager to handle regex urls
             target._accessor_manager._reconversion_attrs = source[""].attrs  # type: ignore
@@ -93,7 +65,6 @@ def convert(
             target._reconversion_attrs = np.asarray(source["conditions/packet_data_length"].data)
 
     def _pass_cog_attrs() -> None:
-
         if source.product_type == "S1_L1":  # type: ignore
             # for s1 l1 cog store needs the sub_image values
             flag_values = source["coordinates/images/polarisation"].attrs["flag_values"]
@@ -131,14 +102,13 @@ def convert(
         else:
             _convert([""])
 
-    source_kwargs = check_kwargs(source_kwargs.copy(), source)
-    target_kwargs = check_kwargs(target_kwargs.copy())
+    source_kwargs = format_kwargs(source_kwargs.copy())
+    target_kwargs = format_kwargs(target_kwargs.copy())
     source_kwargs.setdefault("mode", "r")
     target_kwargs.setdefault("mode", "w")
-
     from eopf.product.store import EOCogStore, EOSafeStore
 
-    with (open_store(source, **source_kwargs), open_store(target, **target_kwargs)):
+    with open_store(source, **source_kwargs), open_store(target, **target_kwargs):
         if isinstance(target, EOSafeStore):
             # reconversion from zarr may need some additional attrs
             _pass_reconversion_attrs()

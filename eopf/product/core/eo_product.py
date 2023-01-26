@@ -162,7 +162,6 @@ class EOProduct(EOContainer):
                 raise StoreMissingAttr(f"Store {self.store} is missing attribute: {attr}")
 
         def _recursive_load(level: list[str]) -> None:
-
             if len(level) == 1:
                 node_path = ""
             else:
@@ -344,9 +343,7 @@ class EOProduct(EOContainer):
         self.store.write_attrs("", attrs=self.attrs)
         super().write()
 
-    def _add_local_variable(
-        self, name: str = "", data: Optional[Any] = None, new_eo: bool = True, **kwargs: Any
-    ) -> "EOVariable":
+    def _add_local_variable(self, name: str = "", data: Any = None, new_eo: bool = True, **kwargs: Any) -> "EOVariable":
         if self._strict:
             raise InvalidProductError("Products can't directly store variables.")
         else:
@@ -385,8 +382,10 @@ class EOProduct(EOContainer):
         self,
         region: tuple[int, int, int, int],
         reference: str = "",
-        variables: list[str] = None,
+        variables: Optional[list[str]] = None,
     ) -> "EOProduct":
+        if variables is None:
+            variables = []
         return cast(EOProduct, super()._subset(region, reference, variables))
 
     def __set_store(self, storage: Optional[Union[str, EOProductStore]] = None) -> None:

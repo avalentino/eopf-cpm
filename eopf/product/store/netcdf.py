@@ -40,8 +40,8 @@ class EONetCDFStore(EOProductStore):
     ----------
     url: str
         path url or the target store
-    zlib: bool
-        enable/disable compression
+    compression: integer
+        Select compression algorithm
     complevel: int [1-9]
         level of the compression
     shuffle: bool
@@ -174,8 +174,8 @@ class EONetCDFStoreNCpy(EOProductStore):
     ----------
     url: str
         path url or the target store
-    zlib: bool
-        enable/disable compression
+    compression: integer/string
+        Select compression algorithm
     complevel: int [1-9]
         level of the compression
     shuffle: bool
@@ -189,14 +189,13 @@ class EONetCDFStoreNCpy(EOProductStore):
         url = os.path.expanduser(url)
         super().__init__(url)
         self._root: Optional[Dataset] = None
-        self.zlib: bool = True
+        self.compression: bool = True
         self.complevel: int = 4
         self.shuffle: bool = True
         self._scale_and_mask = True
 
     @formatable_method()
     def __getitem__(self, key: str) -> "EOObject":
-
         if self._root is None:
             raise StoreNotOpenError("Store must be open before access to it")
 
@@ -293,7 +292,7 @@ class EONetCDFStoreNCpy(EOProductStore):
                 key,
                 dtype,
                 dimensions=value.dims,
-                zlib=self.zlib,
+                zlib=self.compression,
                 complevel=self.complevel,
                 shuffle=self.shuffle,
                 fill_value=EOVarScaleMaskConfig(value).fill_value,
@@ -354,7 +353,6 @@ class EONetCDFStoreNCpy(EOProductStore):
 
     # docstr-coverage: inherited
     def open(self, mode: str = "r", mask_and_scale: bool = True, **kwargs: Any) -> None:
-
         super().open()
         if self.url.startswith("s3:"):
             # Get a local url to a read only local cache of the s3 file.
@@ -368,9 +366,9 @@ class EONetCDFStoreNCpy(EOProductStore):
                 filecache={"cache_storage": "TMP"},
             )
         # Overwrite compression / scale parameters if given by user
-        self.zlib = bool(kwargs.pop("zlib", True))
-        self.complevel = int(kwargs.pop("complevel", 4))
-        self.shuffle = bool(kwargs.pop("shuffle", True))
+        self.compression = kwargs.pop("netcdf_compression", self.compression)
+        self.complevel = kwargs.pop("netcdf_comp_level", self.complevel)
+        self.shuffle = kwargs.pop("netcdf_shuffle", self.shuffle)
         if pathlib.Path.exists(pathlib.Path(self.url)):
             mode = "a"
         self._root = Dataset(self.url, mode, **kwargs)

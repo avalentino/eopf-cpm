@@ -49,7 +49,7 @@ class EOTrigger(ABC):
         mode = io_config["file_mode"]
         modif_mode = io_config["modification_mode"]
 
-        with (dask_context, contextlib.ExitStack() as stack):
+        with dask_context, contextlib.ExitStack() as stack:
             if (
                 dask_context is not None
                 and hasattr(dask_context, "client")

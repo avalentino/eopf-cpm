@@ -136,7 +136,6 @@ def test_browse_product(product):
 
 @pytest.mark.unit
 def test_get_getattr(product):
-
     assert product["measurements/group1"] is product.measurements.group1
     assert product["measurements/group1/variable_a"].path == product.measurements.group1.variable_a.path
     with pytest.raises(AttributeError):
@@ -167,7 +166,6 @@ def test_invalids_add(product):
 
 @pytest.mark.unit
 def test_coordinates(product):
-
     c1_coords = ["/coordinates/coord_a"]
     c2_coords = ["/coordinates/g1/coord_c", "/coordinates/coord_d"]
 
@@ -192,7 +190,6 @@ def test_attributes(product):
 
 @pytest.mark.unit
 def test_setitem(product):
-
     with pytest.raises(TypeError):
         EOGroup("group1b", None, variables=["a", "b"])
 
@@ -352,7 +349,6 @@ def test_create_product_on_memory():
 
 @pytest.mark.unit
 def test_write_product(product):
-
     with pytest.raises(StoreNotOpenError):
         product.write()
 

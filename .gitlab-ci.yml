@@ -1,6 +1,6 @@
 default:
   interruptible: true
-  image: python:3.9
+  image: python:3.10
 
 stages:
 - test
@@ -57,7 +57,7 @@ formater:
   before_script:
   - pip install .[formatter]
   script:
-  - python -m black --check .
+  - python -m black --check --diff .
   - python -m isort ${SOURCES} ${TESTS} --check --diff
 
 typing:
@@ -167,29 +167,34 @@ build-package:
 
 build-doc:
   stage: build
-  variables:
-    GIT_STRATEGY: none
   before_script:
-  - apt-get update
-  - apt-get install --assume-yes pandoc
-  - git clone $CI_REPOSITORY_URL
-  - cd $CI_PROJECT_NAME
-  - git fetch --all
-  - git checkout $BRANCH_NAME
+    - apt-get update
+    - apt-get install --assume-yes pandoc
   script:
-  - pip install .[doc]
-  - |-
+    - pip install .[doc]
+    # Make sure that the branch of the MR is available as a Git reference.
+    # If not, the Sphinx documentation generation will fail.
+    - git fetch --depth=10 origin ${CI_COMMIT_REF_NAME}:refs/remotes/origin/${CI_COMMIT_REF_NAME}
+    # Also make sure that main and develop are present
+    - git fetch --depth=10 origin develop:refs/remotes/origin/develop
+    - git fetch --depth=10 origin main:refs/remotes/origin/main
+    # Display all available Git references
+    - git for-each-ref --format "%(refname)" | sed 's/^refs\///g'
+    - |-
       if [[ $CI_PIPELINE_SOURCE == "merge_request_event" ]]; then
-        sphinx-build docs/source ../docs/build/html
-        mv docs/source/_redirects ../docs/build/html
+        # Test the multiversion generation also on merge requests
+        # to not have any surprises when building the documentation
+        # after a merge
+        sphinx-multiversion docs/source docs/build/html
+        mv docs/source/_redirects docs/build/html
       else
-        sphinx-build docs/source ../docs/build/html
-        mv docs/source/_redirects ../docs/build/html
+        sphinx-multiversion docs/source docs/build/html
+        mv docs/source/_redirects docs/build/html
       fi
   artifacts:
     expire_in: 1h
     paths:
-    - docs/build/html
+      - docs/build/html
 
 #############################################
 ############# DEPLOY SECTION ################
@@ -298,7 +303,7 @@ sonar-job:
       -Dsonar.exclusions=${SQ_EXCLUSIONS}
       -Dsonar.sourceEncoding=${SQ_ENCODING}
       -Dsonar.language=${SQ_LANGUAGE}
-      -Dsonar.python.version=3.9
+      -Dsonar.python.version=3.10
       -Dsonar.python.flake8.reportPaths="linter.txt"
       -Dsonar.python.bandit.reportPaths="vulnerability.json"
       -Dsonar.python.xunit.reportPath="${REPORTS}/TEST-*.xml"

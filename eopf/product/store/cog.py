@@ -478,12 +478,12 @@ class EOCogStoreLOCAL(EOProductStore):
     def open(self, mode: str = "r", **kwargs: Any) -> None:
         super().open(mode=mode)
         self._mode = mode
-
-        self._lock = kwargs.get("lock")
-        self._driver = kwargs.pop("driver", self._driver)
-        self._predictor = kwargs.pop("predictor", self._predictor)
-        self._compress = kwargs.pop("compress", self._compress)
-        self._num_threads = kwargs.pop("num_threads", self._num_threads)
+        if self._mode == "w":
+            self._lock = kwargs.pop("cog_lock", False)
+            self._driver = kwargs.pop("cog_driver", self._driver)
+            self._predictor = kwargs.pop("cog_predictor", self._predictor)
+            self._compress = kwargs.pop("cog_compression", self._compress)
+            self._num_threads = kwargs.pop("cog_num_threads", self._num_threads)
         self._ncdf_kwargs = kwargs
         if mode in ["r", "w"]:
             self._opened = True

@@ -335,6 +335,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         DataArray.isel
         EOVariable.sel
         """
+        if indexers is None:
+            indexers = {}
         return self._init_similar(
             self._data.isel(
                 indexers=indexers,
@@ -440,10 +442,12 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         DataArray.sel
         EOVariable.isel
         """
+        if indexers is None:
+            indexers = {}
         return self._init_similar(
             self._data.sel(
                 indexers=indexers,
-                method=method,
+                method=method,  # type: ignore
                 tolerance=tolerance,
                 drop=drop,
                 **indexers_kwargs,

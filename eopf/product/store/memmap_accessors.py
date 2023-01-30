@@ -19,7 +19,6 @@ class MemMap:
     _items: dict[str, Any] = {}
 
     def __new__(cls: type["MemMap"], url: str) -> "MemMap":
-
         if url not in cls._items:
             cls._items[url] = super().__new__(cls)
         return cls._items[url]
@@ -49,7 +48,6 @@ class MemMap:
         return self._tobesaved
 
     def buildbuffer(self, packet_len: Any) -> None:
-
         if self._buffer is None:
             self._packet_length = packet_len + self._primary_header + 1
             self._n_packets = packet_len.size
@@ -72,7 +70,6 @@ class MemMap:
 
         k = 0
         while k < len(self._buffer):
-
             if self._n_packets == self._packet_length.shape[0]:
                 self._packet_length.resize(self._n_packets + self._incr_step, refcheck=False)
                 self._packet_offset.resize(self._n_packets + self._incr_step, refcheck=False)
@@ -95,7 +92,6 @@ class MemMap:
             raise IOError(f"Error While Opening {self.url}, {e}!")
 
     def parsekey(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Any:
-
         if output_type == "var_bytearray":
             start_byte = int(offset_in_bits // 8)
             parameter = np.zeros(
@@ -148,7 +144,6 @@ class MemMap:
             return parameter
 
     def writekey(self, offset_in_bits: int, length_in_bits: int, parameter: Any, output_type: Any) -> None:
-
         if output_type == "var_bytearray":
             start_byte = int(offset_in_bits // 8)
             for k in range(int(self._n_packets)):
@@ -199,7 +194,6 @@ class S2MemMap:
     _items: dict[str, Any] = {}
 
     def __new__(cls: type["S2MemMap"], url: str) -> "S2MemMap":
-
         if url not in cls._items:
             cls._items[url] = super().__new__(cls)
         return cls._items[url]
@@ -230,7 +224,6 @@ class S2MemMap:
         return self._tobesaved
 
     def buildbuffer(self, packet_len: Any) -> None:
-
         if self._buffer is None:
             self._packet_length = packet_len + self._primary_header + self._ancillary_header + 1
             self._n_packets = packet_len.size
@@ -253,7 +246,6 @@ class S2MemMap:
 
         k = 0
         while k < len(self._buffer):
-
             if self._n_packets == self._packet_length.shape[0]:
                 self._packet_length.resize(self._n_packets + self._incr_step, refcheck=False)
                 self._packet_offset.resize(self._n_packets + self._incr_step, refcheck=False)
@@ -279,7 +271,6 @@ class S2MemMap:
             raise IOError(f"Error While Opening {self.url}, {e}!")
 
     def parsekey(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Any:
-
         if output_type == "var_bytearray":
             start_byte = int(offset_in_bits // 8)
             parameter = np.zeros(
@@ -332,7 +323,6 @@ class S2MemMap:
             return parameter
 
     def writekey(self, offset_in_bits: int, length_in_bits: int, parameter: Any, output_type: Any) -> None:
-
         if output_type == "var_bytearray":
             start_byte = int(offset_in_bits // 8)
             for k in range(int(self._n_packets)):
@@ -383,7 +373,6 @@ class FixedMemMap:
     _items: dict[str, Any] = {}
 
     def __new__(cls: type["FixedMemMap"], url: str) -> "FixedMemMap":
-
         if url not in cls._items:
             cls._items[url] = super().__new__(cls)
         return cls._items[url]
@@ -410,7 +399,6 @@ class FixedMemMap:
         self._buffer: Any = None
 
     def buildbuffer(self, packet_len: int, packet_number: int) -> None:
-
         if self._buffer is None:
             self._packet_length = packet_len
             self._n_packets = packet_number
@@ -575,7 +563,6 @@ class MemMapAccessor(EOProductStore):
         super().__init__(url)
 
     def open(self, mode: str = "r", **kwargs: Any) -> None:
-
         try:
             self._target_type = kwargs["target_type"]
         except KeyError as e:
@@ -673,7 +660,6 @@ class S2MemMapAccessor(EOProductStore):
         super().__init__(url)
 
     def open(self, mode: str = "r", **kwargs: Any) -> None:
-
         try:
             self._target_type = kwargs["target_type"]
         except KeyError as e:
@@ -765,7 +751,6 @@ class S2MemMapAccessor(EOProductStore):
 
 class FixedMemMapAccessor(EOProductStore):
     def __init__(self, url: str, **kwargs: Any) -> None:
-
         if hasattr(self, "url"):
             return
         url = next(glob.iglob(url), url)
@@ -776,7 +761,6 @@ class FixedMemMapAccessor(EOProductStore):
         super().__init__(url)
 
     def open(self, mode: str = "r", **kwargs: Any) -> None:
-
         try:
             self._target_type = kwargs["target_type"]
         except KeyError as e:
@@ -868,7 +852,6 @@ class FixedMemMapAccessor(EOProductStore):
 class L0Writers:
     @staticmethod
     def S3L0Writer(source: EOProduct, url: str) -> None:
-
         filename = Path(url)
         filename.mkdir(parents=True, exist_ok=True)
 
@@ -917,7 +900,6 @@ class L0Writers:
 
     @staticmethod
     def S2L0Writer(source: EOProduct, url: str) -> None:
-
         import re
 
         bandNames = ["01", "02", "03", "04", "05", "06", "07", "08", "8A", "09", "10", "11", "12"]
@@ -1021,7 +1003,6 @@ class L0Writers:
 
     @staticmethod
     def S1L0Writer(source: EOProduct, url: str) -> None:
-
         out_dir = Path(url)
         out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -1051,7 +1032,6 @@ class L0Writers:
             file_name_pattern = "ISP-{polarisation}"
 
         if L0Writers.exists(source, "/conditions/hh/packet_sequence_count"):
-
             file_name = file_name_pattern.replace("{polarisation}", "hh") + ".dat"
             ispdat_hh = MemMap(str(out_dir.joinpath(file_name)))
             ispdat_hh.buildbuffer(np.asarray(source["/conditions/hh/packet_data_length"].data))
@@ -1132,7 +1112,6 @@ class L0Writers:
             ispidx_hh.reset()
 
         if L0Writers.exists(source, "/conditions/hv/packet_sequence_count"):
-
             file_name = file_name_pattern.replace("{polarisation}", "hv") + ".dat"
             ispdat_hv = MemMap(str(out_dir.joinpath(file_name)))
             ispdat_hv.buildbuffer(np.asarray(source["/conditions/hv/packet_data_length"].data))
@@ -1213,7 +1192,6 @@ class L0Writers:
             ispidx_hv.reset()
 
         if L0Writers.exists(source, "/conditions/vv/packet_sequence_count"):
-
             file_name = file_name_pattern.replace("{polarisation}", "vv") + ".dat"
             ispdat_vv = MemMap(str(out_dir.joinpath(file_name)))
             ispdat_vv.buildbuffer(np.asarray(source["/conditions/vv/packet_data_length"].data))
@@ -1294,7 +1272,6 @@ class L0Writers:
             ispidx_vv.reset()
 
         if L0Writers.exists(source, "/conditions/vh/packet_sequence_count"):
-
             file_name = file_name_pattern.replace("{polarisation}", "vh") + ".dat"
             ispdat_vh = MemMap(str(out_dir.joinpath(file_name)))
             ispdat_vh.buildbuffer(np.asarray(source["/conditions/vh/packet_data_length"].data))
@@ -1386,7 +1363,6 @@ class L0Writers:
 
     @staticmethod
     def exists(product: EOProduct, the_path: str) -> bool:
-
         try:
             product[the_path]
             return True

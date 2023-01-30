@@ -6,7 +6,7 @@ the EOPF CPM.
 
 The first level dependencies are listed in the following table.
 
-.. csv-table:: First level depencies
+.. csv-table:: First level dependencies
   :header: "Module", "Version", "Website"
 
   "aiokafka", "0.7.2", `https://aiokafka.readthedocs.io/en/stable/ <https://aiokafka.readthedocs.io/en/stable/>`_

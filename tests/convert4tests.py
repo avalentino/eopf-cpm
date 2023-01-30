@@ -41,7 +41,6 @@ supported_stores = {
 }
 
 
-
 # get command line arguments
 input_product_type = sys.argv[1]
 source_store = sys.argv[2]
@@ -107,10 +106,10 @@ for product in input_products:
     # remove trailing separators
     if input_product_path[-1] == os.sep:
         input_product_path = input_product_path[:-1]
-    # remove zip extension 
+    # remove zip extension
     if input_product_path[-3:] == "zip":
         output_product_path = input_product_path[5:-4]
-    else :
+    else:
         output_product_path = input_product_path
     # determine output product extension
     if output_product_path[-4:] in ["SAFE", "SEN3"]:
@@ -121,9 +120,9 @@ for product in input_products:
         else:
             output_product_path = input_product_path[:-4] + "SEN3"
     else:
-        # no extension remaining 
+        # no extension remaining
         output_product_path = output_product_path + "." + target_store
-    
+
     # NetCDF products are files not dirs
     if target_store != "nc":
         os.makedirs(output_product_path, exist_ok=True)

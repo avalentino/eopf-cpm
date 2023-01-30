@@ -40,6 +40,8 @@ supported_stores = {
     "nc": EONetCDFStore,
 }
 
+
+
 # get command line arguments
 input_product_type = sys.argv[1]
 source_store = sys.argv[2]
@@ -94,6 +96,7 @@ if test_only_one_product:
     # print("Only one product will be tested as specifid by env var TEST_ONLY_ONE_PRODUCT")
     input_products = input_products[0:1]
 
+
 for product in input_products:
     if ".zip" in product:
         input_product_path = "zip::" + product
@@ -101,25 +104,30 @@ for product in input_products:
         input_product_path = product
     reading_store = supported_stores[source_store](input_product_path)
 
-    # determine output product extension
+    # remove trailing separators
     if input_product_path[-1] == os.sep:
         input_product_path = input_product_path[:-1]
-    if input_product_path[-4:] in ["SAFE", "SEN3"]:
-        output_product_path = input_product_path[:-4] + target_store
-    elif input_product_path[-3:] == "zip":
-        output_product_path = input_product_path[5:-3] + target_store
-    elif input_product_path[-4:] == "zarr":
+    # remove zip extension 
+    if input_product_path[-3:] == "zip":
+        output_product_path = input_product_path[5:-4]
+    else :
+        output_product_path = input_product_path
+    # determine output product extension
+    if output_product_path[-4:] in ["SAFE", "SEN3"]:
+        output_product_path = output_product_path[:-4] + target_store
+    elif output_product_path[-4:] == "zarr":
         if os.path.basename(input_product_path).startswith(["S1", "S2"]):
             output_product_path = input_product_path[:-4] + "SAFE"
         else:
             output_product_path = input_product_path[:-4] + "SEN3"
     else:
-        print("Unrecognised input product extension")
-        os._exit(0)
-
-    os.makedirs(output_product_path, exist_ok=True)
+        # no extension remaining 
+        output_product_path = output_product_path + "." + target_store
+    
+    # NetCDF products are files not dirs
+    if target_store != "nc":
+        os.makedirs(output_product_path, exist_ok=True)
     writing_store = supported_stores[target_store](output_product_path)
-
 
     print(f"{product} conversion to {writing_store} started!")
     start = perf_counter()

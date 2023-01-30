@@ -118,6 +118,8 @@ class ToInt(EOAbstractFormatter):
             When formatting can not be carried
         """
         try:
+            if input == 'N/A':
+                return numpy.NAN
             return int(input)
         except Exception as e:
             raise FormattingError(f"{e}")

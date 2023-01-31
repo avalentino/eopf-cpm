@@ -26,7 +26,7 @@
 #   docker build -t cpm:multi-stage --cache-from cpm:multi-stage --build-arg BUILDKIT_INLINE_CACHE=1 .
 
 # Build stage
-FROM python:3.9.13-bullseye as build
+FROM python:3.10.6-bullseye as build
 
 # Install the EOPF CPM from source.
 #

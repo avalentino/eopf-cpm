@@ -23,3 +23,4 @@ cpm framework.
    Progress <progress>
    Converting <convert>
    Software Reuse File <srf>
+   Testing <testing>

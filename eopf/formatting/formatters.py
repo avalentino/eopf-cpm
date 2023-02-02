@@ -100,7 +100,7 @@ class ToInt(EOAbstractFormatter):
     # docstr-coverage: inherited
     name = "to_int"
 
-    def format(self, input: Any) -> int:
+    def format(self, input: Any) -> Union[int, float]:
         """Convert input to int
 
         Parameters
@@ -118,6 +118,8 @@ class ToInt(EOAbstractFormatter):
             When formatting can not be carried
         """
         try:
+            if input == "N/A":
+                return numpy.NAN
             return int(input)
         except Exception as e:
             raise FormattingError(f"{e}")

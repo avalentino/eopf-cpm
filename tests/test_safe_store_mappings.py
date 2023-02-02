@@ -441,7 +441,7 @@ def test_compare_l0_products(
         # (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".cog", EOCogStore, 116),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".cog", EOCogStore, 0),
-        (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".net", EONetCDFStore, 0),
+        (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".nc", EONetCDFStore, 0),
         # fmt: on
     ],
 )
@@ -578,6 +578,7 @@ def test_subset_of_product(
     client,  # dask client
     input_path: str,
     mapping_filename: str,
+    EMBEDED_TEST_DATA_FOLDER,
 ):
     """
     This test has the purpose of comparing EOZarr products with their Sentinel 2 SAFE
@@ -608,7 +609,7 @@ def test_subset_of_product(
     source_store = EOZarrStore(input_path)
 
     safe_product_name = os.path.basename(input_path).replace("zarr", "_reconvert.SAFE")
-    safe_product_path = os.path.join(EMBEDED_TEST_DATA_FOLDER, safe_product_name)
+    safe_product_path = os.path.join(EMBEDED_TEST_DATA_FOLDER, "tmp", safe_product_name)
 
     target_store = EOSafeStore(safe_product_path)
     convert(source_store, target_store)

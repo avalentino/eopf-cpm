@@ -198,6 +198,10 @@ def local_dask_cluster(cluster_config: dict[Any, Any]) -> Any:
     """
     Wrapper function used to setup a local dask cluster and run the wrapped function on it
     This wrapper can run with / without a pre-defined configuration.
+    Note that the call of the wrapped function must be made inside
+    the if __name__ == "__main__" if used in python standalone programs,
+    this is not required for dynamic environments like Ipython.
+
     Parameters
     ----------
     cluster_config: Dict
@@ -221,6 +225,10 @@ def local_dask_cluster(cluster_config: dict[Any, Any]) -> Any:
     ...     zs = EOZarrStore(output_prod)
     ...     convert(ss, zs)
     ...
+    ... if __name__ == "__main__":
+    ...     input_path = <...>
+    ...     output_path = <...>
+    ...     conv_to_zarr(input_path, output_path)
     """
 
     def wrap_outer(fn: Callable[[Any, Any], Any]) -> Any:

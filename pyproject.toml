@@ -27,7 +27,7 @@ dependencies = [
     "numpy ==1.23.2",
     "zarr ==2.11.3",
     "fsspec ==2022.5.0",
-    "lxml==4.9.1",
+    "lxml==4.9.2",
     "ecmwflibs ==0.4.17",
     "cfgrib ==0.9.10.1",
     "rioxarray ==0.12.0",

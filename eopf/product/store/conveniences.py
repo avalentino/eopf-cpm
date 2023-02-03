@@ -194,13 +194,17 @@ def remote_dask_cluster(config: dict[Any, Any]) -> Any:
     return wrap_outer
 
 
-def local_dask_cluster(config: dict[Any, Any]) -> Any:
+def local_dask_cluster(cluster_config: dict[Any, Any]) -> Any:
     """
     Wrapper function used to setup a local dask cluster and run the wrapped function on it
     This wrapper can run with / without a pre-defined configuration.
+    Note that the call of the wrapped function must be made inside
+    the if __name__ == "__main__" if used in python standalone programs,
+    this is not required for dynamic environments like Ipython.
+
     Parameters
     ----------
-    config: Dict
+    cluster_config: Dict
         dictionary with dask cluster configuration parameters
 
     Returns
@@ -209,33 +213,38 @@ def local_dask_cluster(config: dict[Any, Any]) -> Any:
 
     Examples
     --------
-    >>> dask_context = {
-    ...    "cluster_type": "gateway",
-    ...    "cluster_config": {
-    ...        "workers": 4,
-    ...        "worker_memory": 8GB,
-    ...        "threads_per_worker" : 2
-    ...    },
-    ...    "client_config": {
-    ...        "timeout" : "320s"
-    ...    }
+    ... "cluster_config": {
+    ...     "n_workers": 2,
+    ...     "worker_memory": "2GB",
+    ...     "threads_per_worker" : 2
     ... }
-
+    ...
+    ... @local_dask_cluster(config=cluster_config)
+    ... def conv_to_zarr(input_prod, output_prod):
+    ...     ss = EOSafeStore(input_prod)
+    ...     zs = EOZarrStore(output_prod)
+    ...     convert(ss, zs)
+    ...
+    ... if __name__ == "__main__":
+    ...     input_path = <...>
+    ...     output_path = <...>
+    ...     conv_to_zarr(input_path, output_path)
     """
 
     def wrap_outer(fn: Callable[[Any, Any], Any]) -> Any:
         @wraps(fn)
         def wrap_inner(*args: Any, **kwargs: Any) -> Any:
-            workers = config["cluster_config"].get("workers", 4)
-            worker_mem = config["cluster_config"].get("worker_memory", "8GB")
-            worker_threads = config["cluster_config"].get("threads_per_worker", 2)
+            n_workers = cluster_config.get("n_workers", 4)
+            memory_limit = cluster_config.get("memory_limit", "8GB")
+            worker_threads = cluster_config.get("threads_per_worker", 2)
             with LocalCluster(
-                n_workers=workers,
+                n_workers=n_workers,
                 threads_per_worker=worker_threads,
-                memory_limit=worker_mem,
+                memory_limit=memory_limit,
             ) as cluster, Client(
                 cluster,
             ) as client:  # noqa
+                print(f"Dask dashboard address: {client.dashboard_link}")
                 return fn(*args, **kwargs)
 
         return wrap_inner

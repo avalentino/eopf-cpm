@@ -575,55 +575,55 @@ class EOCogStoreLOCAL(EOProductStore):
             breakpoint()
             s1_l1_slc_condition = True
 
-        if general_condition or s2_condition:
-            if general_condition and value.dims[0] != "y" or value.dims[1] != "x":
-                # set spatial coordinates
-                value._data.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0], inplace=True)
-            # set path by adding suffix .tiff and transfrom to absolute path
-            cog_path = file_path.with_suffix(".tiff").resolve()
-            value.attrs.update(encode_all_attrs(value.attrs, value.dtype))  # break eovariable internals like dims.
-            # write the COG file
-            value._data.rio.to_raster(
-                cog_path,
-                tiled=True,
-                lock=self._lock,
-                driver=self._driver,
-                dtype=value._data.dtype,
-                PREDICTOR=self._predictor,
-                COMPRESS=self._compress,
-                NUM_THREADS=self._num_threads,
-            )
+        # if general_condition or s2_condition:
+        #     if general_condition and value.dims[0] != "y" or value.dims[1] != "x":
+        #         # set spatial coordinates
+        #         value._data.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0], inplace=True)
+        #     # set path by adding suffix .tiff and transfrom to absolute path
+        #     cog_path = file_path.with_suffix(".tiff").resolve()
+        #     value.attrs.update(encode_all_attrs(value.attrs, value.dtype))  # break eovariable internals like dims.
+        #     # write the COG file
+        #     value._data.rio.to_raster(
+        #         cog_path,
+        #         tiled=True,
+        #         lock=self._lock,
+        #         driver=self._driver,
+        #         dtype=value._data.dtype,
+        #         PREDICTOR=self._predictor,
+        #         COMPRESS=self._compress,
+        #         NUM_THREADS=self._num_threads,
+        #     )
 
-        if s1_l1_grd_condition:
-            # iterated over each inner raster:
-            for raster_id in range(value.shape[0]):
-                raster = value._data[raster_id]
+        # if s1_l1_grd_condition:
+        #     # iterated over each inner raster:
+        #     for raster_id in range(value.shape[0]):
+        #         raster = value._data[raster_id]
 
-                # set spatial coordinates
-                raster.rio.set_spatial_dims(x_dim=value.dims[2], y_dim=value.dims[1], inplace=True)
+        #         # set spatial coordinates
+        #         raster.rio.set_spatial_dims(x_dim=value.dims[2], y_dim=value.dims[1], inplace=True)
 
-                # set name by adding suffix.cog and raster polarisation
-                # retrieve the meaning of the dimenions value from polarisation
-                flag_value = self._reconversion_attrs["values"][raster_id]
-                sub_image_meaning = self._reconversion_attrs["flag_meanings"][flag_value]
-                file_name = file_path.name + "_" + sub_image_meaning
-                rel_path = file_path.parent.joinpath(file_name)
-                cog_path = rel_path.with_suffix(".tiff").resolve()
+        #         # set name by adding suffix.cog and raster polarisation
+        #         # retrieve the meaning of the dimenions value from polarisation
+        #         flag_value = self._reconversion_attrs["values"][raster_id]
+        #         sub_image_meaning = self._reconversion_attrs["flag_meanings"][flag_value]
+        #         file_name = file_path.name + "_" + sub_image_meaning
+        #         rel_path = file_path.parent.joinpath(file_name)
+        #         cog_path = rel_path.with_suffix(".tiff").resolve()
 
-                # write the COG file
-                raster.rio.to_raster(
-                    cog_path,
-                    tiled=True,
-                    lock=self._lock,
-                    driver="COG",
-                    dtype=value._data.dtype,
-                    PREDICTOR="NO",
-                    COMPRESS="DEFLATE",
-                    NUM_THREADS="ALL_CPUS",
-                    QUALITY="25",
-                )
+        #         # write the COG file
+        #         raster.rio.to_raster(
+        #             cog_path,
+        #             tiled=True,
+        #             lock=self._lock,
+        #             driver="COG",
+        #             dtype=value._data.dtype,
+        #             PREDICTOR="NO",
+        #             COMPRESS="DEFLATE",
+        #             NUM_THREADS="ALL_CPUS",
+        #             QUALITY="25",
+        #         )
 
-        if s1_l1_slc_condition:
+        if s1_l1_slc_c1:
             for polarisation_id in range(value.shape[0]):
                 for burst_id in range(value.shape[1]):
                     raster = value._data[polarisation_id][burst_id]
@@ -691,10 +691,13 @@ class EOCogStoreLOCAL(EOProductStore):
             start = 1
             # a first band called band is enconutered with S2 rasters
             # a first band sub_images is encountered with S1 L1 rasters
-            if value.dims[0] in ["band", "sub_image"]:
+            # a first band polarisation is encountered with S1 L1 rasters
+            if value.dims[0] in ["band", "sub_image", "polarisation"]:
                 is_raster = True
             else:
                 is_raster = False
+        elif len(value.dims) == 4 and value.dims[0].startswith("burst_"):
+            is_raster = True
         else:
             is_raster = False
 

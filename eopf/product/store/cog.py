@@ -564,8 +564,16 @@ class EOCogStoreLOCAL(EOProductStore):
         general_condition = True if (len(value.dims) == 2) else False
         # sentinel 2 specific condition
         s2_condition = True if (len(value.dims) == 3 and value.dims[0] == "band") else False
-        # sentinel 1 level 1 (SLC, GRDH) specific condition
-        s1_l1_condition = True if (len(value.dims) == 3 and value.dims[0] == "sub_image") else False
+        # sentinel 1 level 1 GRD specific condition
+        s1_l1_grd_condition = True if (len(value.dims) == 3 and value.dims[0] == "sub_image") else False
+        # sentinel 1 level 1 SLC specific condition
+        s1_l1_slc_condition = False
+        s1_l1_slc_c1 = len(value.dims) == 4 and value.dims[0] == "polarisation" and value.dims[1].startswith("burst_")
+        # s1_l1_slc_c2 = len(value.dims) == 3 and value.dims[0] == "polarisation"
+        # s1_l1_slc_c3 = len(value.dims) == 3 and value.dims[0].startswith("burst_")
+        if s1_l1_slc_c1:
+            breakpoint()
+            s1_l1_slc_condition = True
 
         if general_condition or s2_condition:
             if general_condition and value.dims[0] != "y" or value.dims[1] != "x":
@@ -586,7 +594,7 @@ class EOCogStoreLOCAL(EOProductStore):
                 NUM_THREADS=self._num_threads,
             )
 
-        if s1_l1_condition:
+        if s1_l1_grd_condition:
             # iterated over each inner raster:
             for raster_id in range(value.shape[0]):
                 raster = value._data[raster_id]
@@ -609,10 +617,38 @@ class EOCogStoreLOCAL(EOProductStore):
                     lock=self._lock,
                     driver="COG",
                     dtype=value._data.dtype,
-                    PREDICTOR="YES",
+                    PREDICTOR="NO",
                     COMPRESS="DEFLATE",
                     NUM_THREADS="ALL_CPUS",
+                    QUALITY="25",
                 )
+
+        if s1_l1_slc_condition:
+            for polarisation_id in range(value.shape[0]):
+                for burst_id in range(value.shape[1]):
+                    raster = value._data[polarisation_id][burst_id]
+
+                    # set spatial coordinates
+                    raster.rio.set_spatial_dims(x_dim=value.dims[-1], y_dim=value.dims[-2], inplace=True)
+
+                    # set name by adding suffix tiff and raster polarisation
+                    # retrieve the meaning of the dimenions value from polarisation
+                    file_name = file_path.name + "_" + f"polarisation-{polarisation_id}" + "_" f"burst-{burst_id}"
+                    rel_path = file_path.parent.joinpath(file_name)
+                    cog_path = rel_path.with_suffix(".tiff").resolve()
+
+                    # write the COG file
+                    raster.rio.to_raster(
+                        cog_path,
+                        tiled=True,
+                        lock=self._lock,
+                        driver="COG",
+                        dtype=value._data.dtype,
+                        PREDICTOR="YES",
+                        COMPRESS="DEFLATE",
+                        NUM_THREADS="ALL_CPUS",
+                        QUALITY="25",
+                    )
 
     def _write_netCDF4(self, value: "EOObject", file_path: pathlib.Path, var_name: str) -> None:
         """

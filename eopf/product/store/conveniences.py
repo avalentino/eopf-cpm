@@ -69,9 +69,9 @@ def convert(
             # for s1 l1 cog store needs the sub_image values
             polarisation = {
                 "meanings": source["coordinates/images/polarisation"].attrs["flag_meanings"],
-                "values":  source["coordinates/images/polarisation"].attrs["flag_values"]
+                "values": source["coordinates/images/polarisation"].attrs["flag_values"],
             }
-            target._reconversion_attrs = {"polarisation": polarisation} 
+            target._reconversion_attrs = {"polarisation": polarisation}
 
     def _convert(level: list[str]) -> None:
         if len(level) == 1:

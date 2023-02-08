@@ -18,7 +18,7 @@ from eopf.exceptions import StoreNotOpenError
 from eopf.product.store import StorageStatus
 from eopf.product.store.abstract import EOProductStore
 from eopf.product.store.netcdf import EONetCDFStore
-from eopf.product.utils import decode_all_attrs, encode_all_attrs
+from eopf.product.utils import decode_all_attrs
 
 if TYPE_CHECKING:  # pragma: no cover
     from distributed import Lock
@@ -591,26 +591,26 @@ class EOCogStoreLOCAL(EOProductStore):
                         fd_meaning = self._reconversion_attrs[fd_name]["meanings"][fd]
                         file_name = file_path.name + f"_{fd_meaning}"
                     else:
-                        file_name = fine_path.name + f"_{fd_name}-{fd}"
+                        file_name = file_path.name + f"_{fd_name}-{fd}"
                     sd_name = value.dims[1]
                     if sd_name in self._reconversion_attrs:
                         sd_meaning = self._reconversion_attrs[sd_name]["meanings"][sd]
                         file_name += f"_{sd_meaning}"
                     else:
-                        file_name +=  f"_{sd_name}-{sd}"
+                        file_name += f"_{sd_name}-{sd}"
 
                 # concatenate the folder with the new file_name add tiff suffix and make sure the path is absolute
                 new_file_path = file_path.parent.joinpath(file_name).with_suffix(".tiff").resolve()
 
                 # set spatial coordinates of the subtracted raster
                 raster.rio.set_spatial_dims(x_dim=value.dims[-1], y_dim=value.dims[-2], inplace=True)
-               
+
                 # for complex data types gdal only supports resampling with NEAREST, AVERAGE, AVERAGE_MAGPHASE and RMS
                 # as per https://github.com/OSGeo/gdal/commit/3df989480066b0f5260c4dea0e24974308d4dce6
-                resampling = "NEAREST"                
+                resampling = "NEAREST"
                 self._predictor = "NO"
 
-                # value.attrs.update(encode_all_attrs(value.attrs, value.dtype))  # break eovariable internals like dims.
+                # value.attrs.update(encode_all_attrs(value.attrs, value.dtype)) break eovariable internals like dims.
                 # write the COG file
                 raster.rio.to_raster(
                     new_file_path,
@@ -621,10 +621,9 @@ class EOCogStoreLOCAL(EOProductStore):
                     COMPRESS=self._compress,
                     NUM_THREADS=self._num_threads,
                     QUALITY="75",
-                    RESAMPLING=resampling
+                    RESAMPLING=resampling,
                 )
                 raster.close()
-
 
     def _write_netCDF4(self, value: "EOObject", file_path: pathlib.Path, var_name: str) -> None:
         """
@@ -663,19 +662,22 @@ class EOCogStoreLOCAL(EOProductStore):
         if len(value.dims) == 2:
             is_raster = True
         elif len(value.dims) == 3:
-            start = 1
             # a first band called band is enconutered with S2 rasters
-            if value.dims[0] == "band": is_raster = True
+            if value.dims[0] == "band":
+                is_raster = True
             # a first band sub_images is encountered with S1 L1 rasters
-            if value.dims[0] == "sub_image": is_raster = True
+            if value.dims[0] == "sub_image":
+                is_raster = True
             # a first band polarisation is encountered with S1 L1 rasters
-            if value.dims[0] == "polarisation": is_raster = True
+            if value.dims[0] == "polarisation":
+                is_raster = True
             # a first band burst_ is encountered with S1 L1 rasters
-            if value.dims[0].startswith("burst_"): is_raster = True
+            if value.dims[0].startswith("burst_"):
+                is_raster = True
         elif len(value.dims) == 4:
             if value.dims[0] == "polarisation" and value.dims[1].startswith("burst_"):
                 is_raster = True
-            
+
         # hotfix due to https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/117
         # related to issue https://github.com/corteva/rioxarray/issues/402
         if is_raster:

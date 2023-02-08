@@ -730,7 +730,7 @@ class EOCogStoreLOCAL(EOProductStore):
         xarray.DataArray
         """
 
-        if str(file).endswith(".cog") or str(file).endswith(".tiff"):
+        if str(file).endswith(".cog") or str(file).endswith(".tif"):
             from eopf.product.core.eo_object import _DIMENSIONS_NAME
 
             # Return rasterio dataset for .cog and .nc files.

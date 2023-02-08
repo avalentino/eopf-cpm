@@ -560,95 +560,71 @@ class EOCogStoreLOCAL(EOProductStore):
         # dtype conversions to COG supported dtypes
         value = EOVariable(data=self._dtype_convert(value))
 
-        # general raster condition
-        general_condition = True if (len(value.dims) == 2) else False
-        # sentinel 2 specific condition
-        s2_condition = True if (len(value.dims) == 3 and value.dims[0] == "band") else False
-        # sentinel 1 level 1 GRD specific condition
-        s1_l1_grd_condition = True if (len(value.dims) == 3 and value.dims[0] == "sub_image") else False
-        # sentinel 1 level 1 SLC specific condition
-        s1_l1_slc_condition = False
-        s1_l1_slc_c1 = len(value.dims) == 4 and value.dims[0] == "polarisation" and value.dims[1].startswith("burst_")
-        # s1_l1_slc_c2 = len(value.dims) == 3 and value.dims[0] == "polarisation"
-        # s1_l1_slc_c3 = len(value.dims) == 3 and value.dims[0].startswith("burst_")
-        if s1_l1_slc_c1:
-            breakpoint()
-            s1_l1_slc_condition = True
+        if len(value.dims) == 2:
+            first_dim = [None]
+            second_dim = [None]
+        elif len(value.dims) == 3:
+            first_dim = [x for x in range(value.shape[0])]
+            second_dim = [None]
+        else:
+            # len(value.dims == 4)
+            first_dim = [x for x in range(value.shape[0])]
+            second_dim = [x for x in range(value.shape[1])]
 
-        # if general_condition or s2_condition:
-        #     if general_condition and value.dims[0] != "y" or value.dims[1] != "x":
-        #         # set spatial coordinates
-        #         value._data.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0], inplace=True)
-        #     # set path by adding suffix .tiff and transfrom to absolute path
-        #     cog_path = file_path.with_suffix(".tiff").resolve()
-        #     value.attrs.update(encode_all_attrs(value.attrs, value.dtype))  # break eovariable internals like dims.
-        #     # write the COG file
-        #     value._data.rio.to_raster(
-        #         cog_path,
-        #         tiled=True,
-        #         lock=self._lock,
-        #         driver=self._driver,
-        #         dtype=value._data.dtype,
-        #         PREDICTOR=self._predictor,
-        #         COMPRESS=self._compress,
-        #         NUM_THREADS=self._num_threads,
-        #     )
+        for fd in first_dim:
+            for sd in second_dim:
+                if fd is None and sd is None:
+                    raster = value._data
+                    file_name = file_path.name
+                if fd is not None and sd is None:
+                    raster = value._data[fd]
+                    fd_name = value.dims[0]
+                    if fd_name in self._reconversion_attrs:
+                        fd_meaning = self._reconversion_attrs[fd_name]["meanings"][fd]
+                        file_name = file_path.name + f"_{fd_meaning}"
+                    else:
+                        file_name = file_path.name + f"_{fd_name}-{fd}"
+                if fd is not None and sd is not None:
+                    raster = value._data[fd][sd]
+                    fd_name = value.dims[0]
+                    if fd_name in self._reconversion_attrs:
+                        fd_meaning = self._reconversion_attrs[fd_name]["meanings"][fd]
+                        file_name = file_path.name + f"_{fd_meaning}"
+                    else:
+                        file_name = fine_path.name + f"_{fd_name}-{fd}"
+                    sd_name = value.dims[1]
+                    if sd_name in self._reconversion_attrs:
+                        sd_meaning = self._reconversion_attrs[sd_name]["meanings"][sd]
+                        file_name += f"_{sd_meaning}"
+                    else:
+                        file_name +=  f"_{sd_name}-{sd}"
 
-        # if s1_l1_grd_condition:
-        #     # iterated over each inner raster:
-        #     for raster_id in range(value.shape[0]):
-        #         raster = value._data[raster_id]
+                # concatenate the folder with the new file_name add tiff suffix and make sure the path is absolute
+                new_file_path = file_path.parent.joinpath(file_name).with_suffix(".tiff").resolve()
 
-        #         # set spatial coordinates
-        #         raster.rio.set_spatial_dims(x_dim=value.dims[2], y_dim=value.dims[1], inplace=True)
+                # set spatial coordinates of the subtracted raster
+                raster.rio.set_spatial_dims(x_dim=value.dims[-1], y_dim=value.dims[-2], inplace=True)
+               
+                # for complex data types gdal only supports resampling with NEAREST, AVERAGE, AVERAGE_MAGPHASE and RMS
+                # as per https://github.com/OSGeo/gdal/commit/3df989480066b0f5260c4dea0e24974308d4dce6
+                resampling = "NEAREST"                
+                self._predictor = "NO"
 
-        #         # set name by adding suffix.cog and raster polarisation
-        #         # retrieve the meaning of the dimenions value from polarisation
-        #         flag_value = self._reconversion_attrs["values"][raster_id]
-        #         sub_image_meaning = self._reconversion_attrs["flag_meanings"][flag_value]
-        #         file_name = file_path.name + "_" + sub_image_meaning
-        #         rel_path = file_path.parent.joinpath(file_name)
-        #         cog_path = rel_path.with_suffix(".tiff").resolve()
+                # value.attrs.update(encode_all_attrs(value.attrs, value.dtype))  # break eovariable internals like dims.
+                # write the COG file
+                raster.rio.to_raster(
+                    new_file_path,
+                    lock=self._lock,
+                    driver=self._driver,
+                    dtype=value._data.dtype,
+                    PREDICTOR=self._predictor,
+                    COMPRESS=self._compress,
+                    NUM_THREADS=self._num_threads,
+                    QUALITY="75",
+                    RESAMPLING=resampling
+                )
+                raster.close()
 
-        #         # write the COG file
-        #         raster.rio.to_raster(
-        #             cog_path,
-        #             tiled=True,
-        #             lock=self._lock,
-        #             driver="COG",
-        #             dtype=value._data.dtype,
-        #             PREDICTOR="NO",
-        #             COMPRESS="DEFLATE",
-        #             NUM_THREADS="ALL_CPUS",
-        #             QUALITY="25",
-        #         )
-
-        if s1_l1_slc_c1:
-            for polarisation_id in range(value.shape[0]):
-                for burst_id in range(value.shape[1]):
-                    raster = value._data[polarisation_id][burst_id]
-
-                    # set spatial coordinates
-                    raster.rio.set_spatial_dims(x_dim=value.dims[-1], y_dim=value.dims[-2], inplace=True)
-
-                    # set name by adding suffix tiff and raster polarisation
-                    # retrieve the meaning of the dimenions value from polarisation
-                    file_name = file_path.name + "_" + f"polarisation-{polarisation_id}" + "_" f"burst-{burst_id}"
-                    rel_path = file_path.parent.joinpath(file_name)
-                    cog_path = rel_path.with_suffix(".tiff").resolve()
-
-                    # write the COG file
-                    raster.rio.to_raster(
-                        cog_path,
-                        tiled=True,
-                        lock=self._lock,
-                        driver="COG",
-                        dtype=value._data.dtype,
-                        PREDICTOR="YES",
-                        COMPRESS="DEFLATE",
-                        NUM_THREADS="ALL_CPUS",
-                        QUALITY="25",
-                    )
 
     def _write_netCDF4(self, value: "EOObject", file_path: pathlib.Path, var_name: str) -> None:
         """
@@ -683,32 +659,27 @@ class EOCogStoreLOCAL(EOProductStore):
             rasterIO dataset
         """
 
-        is_raster: bool
+        is_raster: bool = False
         if len(value.dims) == 2:
-            start = 0
             is_raster = True
         elif len(value.dims) == 3:
             start = 1
             # a first band called band is enconutered with S2 rasters
+            if value.dims[0] == "band": is_raster = True
             # a first band sub_images is encountered with S1 L1 rasters
+            if value.dims[0] == "sub_image": is_raster = True
             # a first band polarisation is encountered with S1 L1 rasters
-            if value.dims[0] in ["band", "sub_image", "polarisation"]:
+            if value.dims[0] == "polarisation": is_raster = True
+            # a first band burst_ is encountered with S1 L1 rasters
+            if value.dims[0].startswith("burst_"): is_raster = True
+        elif len(value.dims) == 4:
+            if value.dims[0] == "polarisation" and value.dims[1].startswith("burst_"):
                 is_raster = True
-            else:
-                is_raster = False
-        elif len(value.dims) == 4 and value.dims[0].startswith("burst_"):
-            is_raster = True
-        else:
-            is_raster = False
-
+            
         # hotfix due to https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/117
         # related to issue https://github.com/corteva/rioxarray/issues/402
         if is_raster:
-            start = 0
-            if len(value.dims) == 3:
-                # dimension 0 not used to write cog
-                start = 1
-            for shp in value.shape[start:]:
+            for shp in value.shape[-2:]:
                 if shp < 8:
                     is_raster = False
                     break

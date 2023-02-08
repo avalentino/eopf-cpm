@@ -65,13 +65,13 @@ def convert(
             target._reconversion_attrs = np.asarray(source["conditions/packet_data_length"].data)
 
     def _pass_cog_attrs() -> None:
-        if source.product_type == "S1_L1_GRD":  # type: ignore
+        if source.product_type in ["S1_L1_GRD", "S1_L1_SLC"]:  # type: ignore
             # for s1 l1 cog store needs the sub_image values
-            flag_values = source["coordinates/images/polarisation"].attrs["flag_values"]
-            flag_meanings = source["coordinates/images/polarisation"].attrs["flag_meanings"]
-            values = source["coordinates/images/polarisation"].data
-            dict_polarisation = {"flag_values": flag_values, "flag_meanings": flag_meanings, "values": values}
-            target._reconversion_attrs = dict_polarisation
+            polarisation = {
+                "meanings": source["coordinates/images/polarisation"].attrs["flag_meanings"],
+                "values":  source["coordinates/images/polarisation"].attrs["flag_values"]
+            }
+            target._reconversion_attrs = {"polarisation": polarisation} 
 
     def _convert(level: list[str]) -> None:
         if len(level) == 1:

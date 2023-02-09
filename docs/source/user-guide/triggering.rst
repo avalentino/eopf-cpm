@@ -3,16 +3,16 @@
 What is triggering and how to use it
 ====================================
 
-The triggering module is related to component that run (in one way or another) computing component.
+The triggering module is related to the component that runs (in one way or another) the computing component.
 
-the base class :py:class:`~eopf.triggering.abstract.EOTrigger` provide a method that parse a payload and execute
+The base class :py:class:`~eopf.triggering.abstract.EOTrigger` provides a method that parses a payload and executes
 the processing unit from the payload.
 
 
 Payload definition
 ------------------
 
-the payload data is a dictionary that follow the following pattern::
+The payload data is a dictionary that follows the below pattern::
 
     {
         "breakpoints": [
@@ -60,10 +60,10 @@ the payload data is a dictionary that follow the following pattern::
     }
 
 
-and the component respect the following rules:
+and the component respects the following rules:
 
 breakpoints:
-    (``optional``) configure breakpoint component :ref:`breakpoint-usage`
+    (``optional``) configure the breakpoint component :ref:`breakpoint-usage`
 
         * **"related_unit"**: reference name of the processing unit concern by this breakpoint
         * **"break_mode"**: one of *r* (retrieve), *s* (skip), *w* (force write).
@@ -73,7 +73,7 @@ breakpoints:
 workflow:
     can be an item or a list of
 
-        * **"name"**: identifier for the processing unit, can be use as `related_unit` in **"breakpoints"**
+        * **"name"**: identifier for the processing unit, can be used as `related_unit` in **"breakpoints"**
         * **"module"**: string corresponding to the python path of the module (ex: "eopf.computing")
         * **"processing_unit"**: EOProcessingUnit class name (ex: "SumProcessor")
         * **"inputs"**: list of product name or processing unit identifier use as inputs.
@@ -144,13 +144,13 @@ logging:
 CLI triggers
 ------------
 
-Multiple Trigger command are provide by the eopf-cpm package inside the **eopf** command, for example
+Multiple Trigger commands are provided by the eopf-cpm package inside the **eopf** command, for example
 
 .. code-block:: bash
 
     $ eopf trigger
 
-will show you all available command to trigger processing unit from an input json file.
+will show you all available commands to trigger a processing unit from an input json file.
 
 Available commands are:
 

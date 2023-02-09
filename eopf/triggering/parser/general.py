@@ -11,7 +11,7 @@ from eopf.exceptions import (
 
 
 class ParseLoader(ABC):
-    """Abstract calss to Parse triggering payload data"""
+    """Abstract class to Parse triggering payload data"""
 
     def load(self, data_to_parse: Any) -> Any:
         """Load the data to provide a full plain dict object (follow link).
@@ -115,7 +115,7 @@ class EOTriggeringKeyParser(ParseLoader):
 
     @abstractmethod
     def _parse(self, data_to_parse: Any, **kwargs: Any) -> tuple[Any, list[str]]:
-        """Specific parse method, use to parse a uniq item.
+        """Specific parse method, use to parse a unique item.
 
         In the case of multiple, is called one time per item
 
@@ -129,7 +129,7 @@ class EOTriggeringKeyParser(ParseLoader):
         """
 
     def check_mandatory(self, data_to_parse: dict[str, Any]) -> list[str]:
-        """Check if all mandatory key are present.
+        """Check if all mandatory keys are present.
 
         Returns
         -------
@@ -138,7 +138,7 @@ class EOTriggeringKeyParser(ParseLoader):
         return [f'missing "{key}" in "{self.KEY}" section' for key in self.MANDATORY_KEYS if key not in data_to_parse]
 
     def check_unknown(self, data_to_parse: dict[str, Any]) -> list[str]:
-        """Check if only defined key are present
+        """Check if only defined keys are present
 
         Returns
         -------
@@ -148,7 +148,7 @@ class EOTriggeringKeyParser(ParseLoader):
 
 
 class EOProcessParser(ParseLoader):
-    """Parser aggregator, use to parse multiple key for on payload data
+    """Parser aggregator, use to parse multiple keys for on payload data
 
     Parameters
     ----------

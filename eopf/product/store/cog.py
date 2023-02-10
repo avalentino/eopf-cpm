@@ -18,10 +18,9 @@ from eopf.exceptions import StoreNotOpenError
 from eopf.product.store import StorageStatus
 from eopf.product.store.abstract import EOProductStore
 from eopf.product.store.netcdf import EONetCDFStore
-from eopf.product.utils import decode_all_attrs
+from eopf.product.utils import decode_all_attrs, encode_all_attrs
 
 if TYPE_CHECKING:  # pragma: no cover
-    from distributed import Lock
 
     from eopf.product.core import EOVariable
     from eopf.product.core.eo_object import EOObject
@@ -560,6 +559,7 @@ class EOCogStoreLOCAL(EOProductStore):
         # dtype conversions to COG supported dtypes
         value = EOVariable(data=self._dtype_convert(value))
 
+        # determine the dims
         if len(value.dims) == 2:
             first_dim = [None]
             second_dim = [None]
@@ -571,12 +571,15 @@ class EOCogStoreLOCAL(EOProductStore):
             first_dim = [x for x in range(value.shape[0])]
             second_dim = [x for x in range(value.shape[1])]
 
+        # iterate over the dims and write cog rasters
         for fd in first_dim:
             for sd in second_dim:
                 if fd is None and sd is None:
+                    # 2 dimensional values
                     raster = value._data
                     file_name = file_path.name
                 if fd is not None and sd is None:
+                    # 3 dimensional values
                     raster = value._data[fd]
                     fd_name = value.dims[0]
                     if fd_name in self._reconversion_attrs:
@@ -591,6 +594,7 @@ class EOCogStoreLOCAL(EOProductStore):
                         else:
                             file_name = file_path.name + f"_{fd_name}-{fd}"
                 if fd is not None and sd is not None:
+                    # 4 dimensional values
                     raster = value._data[fd][sd]
                     fd_name = value.dims[0]
                     if fd_name in self._reconversion_attrs:
@@ -611,7 +615,9 @@ class EOCogStoreLOCAL(EOProductStore):
                 # set spatial coordinates of the subtracted raster
                 raster.rio.set_spatial_dims(x_dim=value.dims[-1], y_dim=value.dims[-2], inplace=True)
 
-                # value.attrs.update(encode_all_attrs(value.attrs, value.dtype)) break eovariable internals like dims.
+                # break eovariable internals like dims.
+                raster.attrs.update(encode_all_attrs(raster.attrs, raster.dtype))
+
                 # write the COG file
                 raster.rio.to_raster(
                     new_file_path, lock=False, driver=self._driver, dtype=value._data.dtype, **self._cog_kwargs
@@ -652,24 +658,8 @@ class EOCogStoreLOCAL(EOProductStore):
         """
 
         is_raster: bool = False
-        if len(value.dims) == 2:
+        if len(value.dims) in [2, 3, 4]:
             is_raster = True
-        elif len(value.dims) == 3:
-            # a first band called band is enconutered with S2 rasters
-            if value.dims[0] == "band":
-                is_raster = True
-            # a first band sub_images is encountered with S1 L1 rasters
-            if value.dims[0] == "sub_image":
-                is_raster = True
-            # a first band polarisation is encountered with S1 L1 rasters
-            if value.dims[0] == "polarisation":
-                is_raster = True
-            # a first band burst_ is encountered with S1 L1 rasters
-            if value.dims[0].startswith("burst_"):
-                is_raster = True
-        elif len(value.dims) == 4:
-            if value.dims[0] == "polarisation" and value.dims[1].startswith("burst_"):
-                is_raster = True
 
         # hotfix due to https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/117
         # related to issue https://github.com/corteva/rioxarray/issues/402

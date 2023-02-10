@@ -4,7 +4,7 @@ import warnings
 from collections.abc import MutableMapping
 from json import loads
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Iterator, Optional, Union, cast
+from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Union, cast
 
 import boto3
 import fsspec
@@ -312,12 +312,15 @@ class EOCogStoreLOCAL(EOProductStore):
     def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__(url)
         self._mode: Optional[str] = None
-        self._lock: Optional[Lock] = None
         self._opened: bool = False
         self._driver: str = "COG"
-        self._predictor: str = "YES"
-        self._compress: str = "DEFLATE"
-        self._num_threads: str = "ALL_CPUS"
+        self._cog_kwargs: Dict[Any, Any] = {
+            "COMPRESS": "DEFLATE",
+            "NUM_THREADS": "ALL_CPUS",
+            "PREDICTOR": "NO",
+            "OVERVIEWS": "NONE",
+        }
+        self._netCDF4_kwargs: Dict[Any, Any] = {}
 
     def __getitem__(self, key: str) -> "EOObject":
         """
@@ -426,7 +429,6 @@ class EOCogStoreLOCAL(EOProductStore):
     def close(self) -> None:
         super().close()
         self._mode = None
-        self._lock = None
         self._opened = False
 
     # docstr-coverage: inherited
@@ -478,13 +480,11 @@ class EOCogStoreLOCAL(EOProductStore):
     def open(self, mode: str = "r", **kwargs: Any) -> None:
         super().open(mode=mode)
         self._mode = mode
+
         if self._mode == "w":
-            self._lock = kwargs.pop("cog_lock", False)
-            self._driver = kwargs.pop("cog_driver", self._driver)
-            self._predictor = kwargs.pop("cog_predictor", self._predictor)
-            self._compress = kwargs.pop("cog_compression", self._compress)
-            self._num_threads = kwargs.pop("cog_num_threads", self._num_threads)
-        self._ncdf_kwargs = kwargs
+            self._cog_kwargs = kwargs.pop("cog_kwargs", self._cog_kwargs)
+            self._netCDF4_kwargs = kwargs.pop("_netCDF4_kwargs", self._netCDF4_kwargs)
+
         if mode in ["r", "w"]:
             self._opened = True
         else:
@@ -585,7 +585,7 @@ class EOCogStoreLOCAL(EOProductStore):
                     else:
                         if fd_name == "band":
                             # sentinel 2 rasters have 3 dimensions, first dimension band has value 1
-                            # in not to add band-0 to the name and preserve the structure of the 
+                            # in not to add band-0 to the name and preserve the structure of the
                             # EOCog product we make this exception
                             pass
                         else:
@@ -611,21 +611,10 @@ class EOCogStoreLOCAL(EOProductStore):
                 # set spatial coordinates of the subtracted raster
                 raster.rio.set_spatial_dims(x_dim=value.dims[-1], y_dim=value.dims[-2], inplace=True)
 
-                # for complex data types gdal only supports resampling with NEAREST, AVERAGE, AVERAGE_MAGPHASE and RMS
-                self._predictor = "NO"
-
                 # value.attrs.update(encode_all_attrs(value.attrs, value.dtype)) break eovariable internals like dims.
                 # write the COG file
                 raster.rio.to_raster(
-                    new_file_path,
-                    lock=self._lock,
-                    driver=self._driver,
-                    dtype=value._data.dtype,
-                    PREDICTOR=self._predictor,
-                    COMPRESS=self._compress,
-                    NUM_THREADS=self._num_threads,
-                    QUALITY="75",
-                    OVERVIEWS="NONE"
+                    new_file_path, lock=False, driver=self._driver, dtype=value._data.dtype, **self._cog_kwargs
                 )
                 raster.close()
 
@@ -648,7 +637,7 @@ class EOCogStoreLOCAL(EOProductStore):
 
         # write the netCDF4 file
         nc = EONetCDFStore(abs_nc_path)
-        nc.open(mode="w", **self._ncdf_kwargs)
+        nc.open(mode="w", **self._netCDF4_kwargs)
         nc[var_name] = value
         nc.close()
 

@@ -115,7 +115,7 @@ class EOCogStore(EOProductStore):
         if self._is_zip:
             # Check if (non composed) key is found inside ZIP file
             # tbd? return path in self.mapper.keys()
-            for extension in [".cog", ".nc", ".tiff"]:
+            for extension in [".cog", ".nc", ".tif"]:
                 if self.mapper.fs.isfile(self.add_extension(path, extension)):
                     return True
             return False
@@ -154,7 +154,7 @@ class EOCogStore(EOProductStore):
             if self.mapper.fs.isdir(item) or self._guess_can_read_files(item):
                 item = item.removesuffix(self.sep)
                 # Remove file extension
-                for extension in [".cog", ".nc", ".tiff"]:
+                for extension in [".cog", ".nc", ".tif"]:
                     item = item.removesuffix(extension)
                 yield item.split(self.sep)[-1]
 
@@ -194,7 +194,7 @@ class EOCogStore(EOProductStore):
                 return EOVariable(var_name, data=var_data)
         else:
             # If cannot be read, try to append a accepted extension, and check if file exist
-            for suffix in [".nc", ".cog", ".tiff"]:
+            for suffix in [".nc", ".cog", ".tif"]:
                 if self.is_variable(key + suffix):
                     # If composed variable path is found, build data and return EOV
                     var_name, var_data = self._read_eov(key + suffix)
@@ -209,7 +209,7 @@ class EOCogStore(EOProductStore):
         if key in ["", "/"] or self.mapper.fs.isdir(key):
             return EOGroup(attrs=self._read_attrs(key))
         # if key is in mapper, build data and return EOV
-        for suffix in [".nc", ".cog", ".tiff"]:
+        for suffix in [".nc", ".cog", ".tif"]:
             if key + suffix in self.mapper.keys():
                 var_name, var_data = self._read_eov(key + suffix)
                 return EOVariable(var_name, data=var_data)
@@ -233,7 +233,7 @@ class EOCogStore(EOProductStore):
 
     @staticmethod
     def _guess_can_read_files(file_path: str) -> bool:
-        return pathlib.Path(file_path).suffix in [".nc", ".cog", ".tiff"]
+        return pathlib.Path(file_path).suffix in [".nc", ".cog", ".tif"]
 
     def _read_attrs(self, path: str) -> dict[str, Any]:
         if self._sub_store is not None:
@@ -255,7 +255,7 @@ class EOCogStore(EOProductStore):
             variable_name = self.remove_extension(path.split("/")[-1])
         else:
             # Check if file is cog or netcdf, raise valueError otherwise
-            for extension in [".cog", ".nc", ".tiff"]:
+            for extension in [".cog", ".nc", ".tif"]:
                 if self.mapper.fs.isfile(self.add_extension(path, extension)):
                     variable_name = path.split("/")[-1]
                     path = self.add_extension(path, extension)
@@ -287,7 +287,7 @@ class EOCogStore(EOProductStore):
 
     @staticmethod
     def remove_extension(path: str) -> str:
-        for suffix in [".cog", ".nc", ".tiff"]:
+        for suffix in [".cog", ".nc", ".tif"]:
             path = path.removesuffix(suffix)
         return path
 
@@ -298,7 +298,7 @@ class EOCogStore(EOProductStore):
 
 class EOCogStoreLOCAL(EOProductStore):
     """
-    Accessor representation to access Raster like jpg2000 or tiff.
+    Accessor representation to access Raster like jpg2000 or tif.
 
     Parameters
     ----------
@@ -354,7 +354,7 @@ class EOCogStoreLOCAL(EOProductStore):
 
         # check if key with extension (nc or cog) is file, and return EOV
         # Try EOV and all extensions
-        for suffix in [".nc", ".cog", ".tiff"]:
+        for suffix in [".nc", ".cog", ".tif"]:
             if key_path.with_suffix(suffix).is_file():
                 eov_name = key_path.stem
                 eov = self._read_eov(key_path.with_suffix(suffix), eov_name)
@@ -583,7 +583,13 @@ class EOCogStoreLOCAL(EOProductStore):
                         fd_meaning = self._reconversion_attrs[fd_name]["meanings"][fd]
                         file_name = file_path.name + f"_{fd_meaning}"
                     else:
-                        file_name = file_path.name + f"_{fd_name}-{fd}"
+                        if fd_name == "band":
+                            # sentinel 2 rasters have 3 dimensions, first dimension band has value 1
+                            # in not to add band-0 to the name and preserve the structure of the 
+                            # EOCog product we make this exception
+                            pass
+                        else:
+                            file_name = file_path.name + f"_{fd_name}-{fd}"
                 if fd is not None and sd is not None:
                     raster = value._data[fd][sd]
                     fd_name = value.dims[0]
@@ -599,15 +605,13 @@ class EOCogStoreLOCAL(EOProductStore):
                     else:
                         file_name += f"_{sd_name}-{sd}"
 
-                # concatenate the folder with the new file_name add tiff suffix and make sure the path is absolute
-                new_file_path = file_path.parent.joinpath(file_name).with_suffix(".tiff").resolve()
+                # concatenate the folder with the new file_name add tif suffix and make sure the path is absolute
+                new_file_path = file_path.parent.joinpath(file_name).with_suffix(".tif").resolve()
 
                 # set spatial coordinates of the subtracted raster
                 raster.rio.set_spatial_dims(x_dim=value.dims[-1], y_dim=value.dims[-2], inplace=True)
 
                 # for complex data types gdal only supports resampling with NEAREST, AVERAGE, AVERAGE_MAGPHASE and RMS
-                # as per https://github.com/OSGeo/gdal/commit/3df989480066b0f5260c4dea0e24974308d4dce6
-                resampling = "NEAREST"
                 self._predictor = "NO"
 
                 # value.attrs.update(encode_all_attrs(value.attrs, value.dtype)) break eovariable internals like dims.
@@ -621,7 +625,7 @@ class EOCogStoreLOCAL(EOProductStore):
                     COMPRESS=self._compress,
                     NUM_THREADS=self._num_threads,
                     QUALITY="75",
-                    RESAMPLING=resampling,
+                    OVERVIEWS="NONE"
                 )
                 raster.close()
 
@@ -757,9 +761,10 @@ class EOCogStoreLOCAL(EOProductStore):
             from eopf.product import EOVariable
 
             reader = EONetCDFStore(str(file))
-            # FIXME: if open, should be close at a moement
             reader.open()
-            return cast(EOVariable, reader[eov_name])
+            tmp_eov = reader[eov_name]
+            reader.close()
+            return cast(EOVariable, tmp_eov)
         else:
             raise IOError(f"Can NOT read: {file}")
 
@@ -807,4 +812,4 @@ class EOCogStoreLOCAL(EOProductStore):
 
     @staticmethod
     def _guess_can_read_subfile(file_path: str) -> bool:
-        return pathlib.Path(file_path).suffix in [".cog", ".nc", ".tiff"]
+        return pathlib.Path(file_path).suffix in [".cog", ".nc", ".tif"]

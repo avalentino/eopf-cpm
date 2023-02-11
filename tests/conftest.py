@@ -239,6 +239,18 @@ def S3_L0(request):
     return request.param
 
 
+@glob_fixture("S3[A|B|C|D]_OL_0_*.SEN3")
+def S3_L0_OL(request):
+    """Path to a S3 LEVEL 0 product"""
+    return request.param
+
+
+@glob_fixture("S3[A|B|C|D]_SL_0_*.SEN3")
+def S3_L0_SL(request):
+    """Path to a S3 LEVEL 0 product"""
+    return request.param
+
+
 @glob_fixture("S3*_*_0_*.zip", protocols=["zip"])
 def S3_L0_ZIP(request):
     """Path to a S3 LEVEL 0 product"""

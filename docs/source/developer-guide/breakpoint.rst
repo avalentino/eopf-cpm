@@ -6,11 +6,11 @@ Intermediate Output - BreakPoint Object
 Sometime, when you implement a functionality or a processor, you want to produce some intermediate output to help you in
 debugging or to facilitate to next execution.
 
-To help you in this way, we provide :py:func:`~eopf.computing.breakpoint.eopf_breakpoint` decorator,
-and :py:func:`~eopf.computing.breakpoint.eopf_class_breakpoint` decorator, that can be used to wrap function (resp. class) to manage
+To help you in this way, we provide the :py:func:`~eopf.computing.breakpoint.eopf_breakpoint` decorator,
+and the :py:func:`~eopf.computing.breakpoint.eopf_class_breakpoint` decorator, that can be used to wrap function (resp. class) to manage
 breakpoint mode.
 
-this wrappers add some parameters to your wrapped elements to manage them as follow:
+These wrappers add some parameters to your wrapped elements to manage them as follows:
 
 break_mode:
     a parameter use to establish what you need to do

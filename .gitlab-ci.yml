@@ -1,6 +1,6 @@
 default:
   interruptible: true
-  image: python:3.10
+  image: registry.eopf.copernicus.eu/sde/cpm-build-environment:latest
 
 stages:
 - test
@@ -167,9 +167,6 @@ build-package:
 
 build-doc:
   stage: build
-  before_script:
-    - apt-get update
-    - apt-get install --assume-yes pandoc
   script:
     - pip install .[doc]
     # Make sure that the branch of the MR is available as a Git reference.

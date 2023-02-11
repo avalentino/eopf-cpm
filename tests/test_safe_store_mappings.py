@@ -303,6 +303,11 @@ def test_convert_safe_mapping(
     target_kwargs: dict,
     OUTPUT_DIR: str,
 ):
+    """
+    This test has the purpose of comparing legacy SAFE/SEN3  products with their EOZarr, EOCog,
+    EONetCDF converted counterparts to ensure data consistency on coversion. The test requires only
+    the legacy SAFE/SEN3 product as input, as the conversion will be run inside the test.
+    """
     impl_test_convert_safe_mapping(
         input_path,
         mapping_filename,
@@ -388,7 +393,8 @@ def compare_values_in_stores(
         # fmt: off
         (lazy_fixture("S1_L0"), lazy_fixture("S1_L0_MAPPING"), ".zarr", EOZarrStore, 116),
         (lazy_fixture("S2_L0"), lazy_fixture("S2_L0_MAPPING"), ".zarr", EOZarrStore, 0),
-        (lazy_fixture("S3_L0"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S3_L0_OL"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S3_L0_SL"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0),
         # fmt: on
     ],
 )
@@ -402,6 +408,11 @@ def test_compare_l0_products(
     OUTPUT_DIR: str,
     mapping_factory=None,
 ):
+    """
+    This test has the purpose of comparing legacy SAFE/SEN3 L0 products with their EOZarr converted
+    counterparts to ensure data consistency on coversion. The test requires that both the legacy and
+    EOZarr products are given as input.
+    """
     from .utils import TEST_DATA_PATH
 
     source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
@@ -430,7 +441,7 @@ def test_compare_l0_products(
         # (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".cog", EOCogStore, 116),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".cog", EOCogStore, 0),
-        (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".net", EONetCDFStore, 0),
+        (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".nc", EONetCDFStore, 0),
         # fmt: on
     ],
 )
@@ -444,6 +455,11 @@ def test_compare_products(
     OUTPUT_DIR: str,
     mapping_factory=None,
 ):
+    """
+    This test has the purpose of comparing legacy SAFE/SEN3 products with their EOZarr, EONetCDF, EOCog
+    converted counterparts to ensure data consistency on coversion. The test requires that both the legacy and
+    EOZarr, EONetCDF, EOCog products are given as input.
+    """
     from .utils import TEST_DATA_PATH
 
     source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
@@ -494,6 +510,11 @@ def test_convert_any_mapping(
     max_optional_miss: int,
     OUTPUT_DIR: str,
 ):
+    """
+    This test has the purpose of comparing EOZarr products with their SAFE/SEN3
+    converted counterparts to ensure data consistency on coversion. The test requires only
+    the EOZarr product as input, as the conversion will be run inside the test.
+    """
     source_store = input_store(input_path)
     output_name = os.path.basename(input_path)
 
@@ -557,7 +578,15 @@ def test_subset_of_product(
     client,  # dask client
     input_path: str,
     mapping_filename: str,
+    EMBEDED_TEST_DATA_FOLDER,
 ):
+    """
+    This test has the purpose of comparing EOZarr products with their Sentinel 2 SAFE
+    converted counterparts to ensure data consistency on coversion. The test requires only
+    the EOZarr product as input, as the conversion will be run inside the test.
+    Note that here we test that the SAFE product obtained is a valid subset of the EOZARR.
+    """
+
     def sub_store_iterator(store, sub_store, path):
         def eo_obj_exists(store, path):
             try:
@@ -580,7 +609,7 @@ def test_subset_of_product(
     source_store = EOZarrStore(input_path)
 
     safe_product_name = os.path.basename(input_path).replace("zarr", "_reconvert.SAFE")
-    safe_product_path = os.path.join("/tmp/wrk/eopf-cpm/out", safe_product_name)
+    safe_product_path = os.path.join(EMBEDED_TEST_DATA_FOLDER, "tmp", safe_product_name)
 
     target_store = EOSafeStore(safe_product_path)
     convert(source_store, target_store)

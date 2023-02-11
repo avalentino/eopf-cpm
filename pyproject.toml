@@ -19,6 +19,8 @@ classifiers = [
 ]
 requires-python = ">=3.10"
 dependencies = [
+    "future >=0.18.3",
+    "setuptools >=65.5.1",
     "dask ==2022.6.1",
     "distributed ==2022.6.1",
     "dask-gateway ==2022.6.1",
@@ -92,6 +94,7 @@ doc = [
     "eopf[cluster-plugin]",
 ]
 complexity = ["xenon >=0.8.0"]
+
 doc-cov = ["docstr-coverage >=2.1.1"]
 dev = [
     "pre-commit >=2.20.0",

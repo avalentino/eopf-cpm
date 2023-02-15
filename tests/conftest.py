@@ -46,7 +46,7 @@ def pytest_collection_modifyitems(config, items):
 # ----------------------------------#
 @pytest.fixture
 def INPUT_DIR():
-    """Path to te folder where the data should be readed"""
+    """Path to the folder from where the input data should be read"""
     folder = TEST_DATA_PATH
     if os.path.isdir(folder):
         return folder
@@ -59,7 +59,7 @@ def INPUT_DIR():
 
 @pytest.fixture
 def OUTPUT_DIR(tmp_path):
-    """Path to te folder where the data should be writed"""
+    """Path to the folder where the output data should be written"""
     if output_folder := os.environ.get("TEST_OUTPUT_FOLDER"):
         yield output_folder
         shutil.rmtree(output_folder)
@@ -69,7 +69,7 @@ def OUTPUT_DIR(tmp_path):
 
 @pytest.fixture
 def MAPPING_FOLDER():
-    """Path to the folder that contain all the mappings"""
+    """Path to the folder that contains all the mappings"""
     return MAPPING_PATH
 
 

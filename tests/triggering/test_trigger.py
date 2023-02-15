@@ -20,6 +20,8 @@ from eopf.triggering.parser.workflow import EOProcessorWorkFlow
 
 @pytest.fixture
 def fake_kafka_consumer(TRIGGER_JSON_FILE):
+    """This mock Kafka consumer returns a record with the json file as payload."""
+
     with open(TRIGGER_JSON_FILE) as f:
         data = json.load(f)
 
@@ -90,9 +92,13 @@ def test_cli_trigger(server, TRIGGER_JSON_FILE, args, match_output):
     assert r.exit_code == 0
 
 
-# TODO: To Update when a kafka can be accessible in the ci
 @pytest.mark.unit
 def test_kafka_send(TRIGGER_JSON_FILE):
+    """This test mocks Kafka to test the Kafka trigger sending a message.
+
+    This way the code can be tested without actually needing a running Kafka instance.
+    """
+
     runner = CliRunner()
     with (
         mock.patch("aiokafka.AIOKafkaProducer.start") as start,
@@ -106,9 +112,13 @@ def test_kafka_send(TRIGGER_JSON_FILE):
     assert stop.call_count == 1
 
 
-# TODO: To Update when a kafka can be accessible in the ci
 @pytest.mark.unit
 def test_kafka_consume(fake_kafka_consumer):
+    """This test mocks Kafka to test the Kafka trigger consuming a message.
+
+    This way the code can be tested without actually needing a running Kafka instance.
+    """
+
     runner = CliRunner()
     with (
         mock.patch("aiokafka.AIOKafkaConsumer.start") as start,

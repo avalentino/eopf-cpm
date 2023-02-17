@@ -544,14 +544,14 @@ class EOCogStoreLOCAL(EOProductStore):
 
     def _write_cog(self, value: "EOVariable", file_path: pathlib.Path) -> None:
         """
-        This method is used to write rasters to COG files
+        This method is used to write 2,3 and 4 dimensional data to COG files
 
         Parameters
         ----------
-        value: Any
+        value: EOVariable
             rasterIO dataset
         file_path: pathlib.Path
-            Path to COG file
+            Base Path for new COG files
         """
 
         from eopf.product import EOVariable
@@ -575,39 +575,50 @@ class EOCogStoreLOCAL(EOProductStore):
         for fd in first_dim:
             for sd in second_dim:
                 if fd is None and sd is None:
-                    # 2 dimensional values
+                    # 2 dimensional data
                     raster = value._data
                     file_name = file_path.name
                 if fd is not None and sd is None:
-                    # 3 dimensional values
+                    # 3 dimensional data
                     raster = value._data[fd]
                     fd_name = value.dims[0]
-                    if fd_name in self._reconversion_attrs:
+                    if fd == 1:
+                        # in the case of some products, e.g. S2 MSIL1C, the first dimension is 1
+                        # thus it makes sense not to add a single dimension name to the name of
+                        # the outputed cog
+                        file_name = file_path.name
+                    elif (self._reconversion_attrs is not None) and (fd_name in self._reconversion_attrs):
+                        # for S1 L1 the values of the polarisation dims are passed as reconversion attrs
+                        # hence, the name of the dimension can be replaced by the value of the dimension
                         fd_meaning = self._reconversion_attrs[fd_name]["meanings"][fd]
-                        file_name = file_path.name + f"_{fd_meaning}"
+                        file_name = file_path.name + f"__{fd_meaning}"
                     else:
-                        if fd_name == "band":
-                            # sentinel 2 rasters have 3 dimensions, first dimension band has value 1
-                            # in not to add band-0 to the name and preserve the structure of the
-                            # EOCog product we make this exception
-                            pass
-                        else:
-                            file_name = file_path.name + f"_{fd_name}-{fd}"
+                        # in general cases we add the name of the dimension to the name of the initial var
+                        file_name = file_path.name + f"__{fd_name}-{fd}"
                 if fd is not None and sd is not None:
                     # 4 dimensional values
                     raster = value._data[fd][sd]
                     fd_name = value.dims[0]
-                    if fd_name in self._reconversion_attrs:
+                    if fd == 1:
+                        # in the case of some products, e.g. S2 MSIL1C, the first dimension is 1
+                        # thus it makes sense not to add a single dimension name to the name of
+                        # the outputed cog
+                        file_name = file_path.name
+                    elif (self._reconversion_attrs is not None) and (fd_name in self._reconversion_attrs):
                         fd_meaning = self._reconversion_attrs[fd_name]["meanings"][fd]
-                        file_name = file_path.name + f"_{fd_meaning}"
+                        file_name = file_path.name + f"__{fd_meaning}"
                     else:
-                        file_name = file_path.name + f"_{fd_name}-{fd}"
+                        file_name = file_path.name + f"__{fd_name}-{fd}"
                     sd_name = value.dims[1]
-                    if sd_name in self._reconversion_attrs:
+                    if sd == 1:
+                        # ignore dims with shape 1
+                        file_name = file_path.name
+                    elif (self._reconversion_attrs is not None) and (sd_name in self._reconversion_attrs):
+                        # try to retrieve the meaning of a dimension value
                         sd_meaning = self._reconversion_attrs[sd_name]["meanings"][sd]
-                        file_name += f"_{sd_meaning}"
+                        file_name += f"__{sd_meaning}"
                     else:
-                        file_name += f"_{sd_name}-{sd}"
+                        file_name += f"__{sd_name}-{sd}"
 
                 # concatenate the folder with the new file_name add tif suffix and make sure the path is absolute
                 new_file_path = file_path.parent.joinpath(file_name).with_suffix(".tif").resolve()
@@ -647,29 +658,29 @@ class EOCogStoreLOCAL(EOProductStore):
         nc[var_name] = value
         nc.close()
 
-    def _is_raster(self, value: Any) -> bool:
+    def _is_cogable(self, value: "EOVariable") -> bool:
         """
-        This metod is used if dataset dimensions match with a standard format.
+        Method used to determine if an EOVariable can be written
+        as one or multiple cog files.
 
         Parameters
         ----------
-        value: Any
-            rasterIO dataset
+        value: EOVariable
         """
 
-        is_raster: bool = False
+        is_cogable: bool = False
         if len(value.dims) in [2, 3, 4]:
-            is_raster = True
+            is_cogable = True
 
         # hotfix due to https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/117
         # related to issue https://github.com/corteva/rioxarray/issues/402
-        if is_raster:
+        if is_cogable:
             for shp in value.shape[-2:]:
                 if shp < 8:
-                    is_raster = False
+                    is_cogable = False
                     break
 
-        return is_raster
+        return is_cogable
 
     def _write_eov(self, value: "EOVariable", output_dir: pathlib.Path, var_name: str) -> None:
         """
@@ -687,8 +698,8 @@ class EOCogStoreLOCAL(EOProductStore):
         var_name = var_name.removeprefix(self.sep)
         file_path: pathlib.Path = output_dir / var_name
 
-        # determine if variable is a raster, i.e. can be written as cog
-        if self._is_raster(value):
+        # determine if an EOVariable can be written as cog
+        if self._is_cogable(value):
             self._write_cog(value, file_path)
         else:
             self._write_netCDF4(value, file_path, os.path.basename(var_name))

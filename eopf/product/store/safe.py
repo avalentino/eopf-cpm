@@ -10,6 +10,7 @@ from typing import (
     Callable,
     Hashable,
     Iterator,
+    List,
     Literal,
     MutableMapping,
     Optional,
@@ -110,6 +111,33 @@ class SafeHierarchy(EOProductStore):
 # Safe store parameters transformations:
 
 
+def _transformation_transpose(eo_obj: "EOObject", parameter: Union[List[int], Tuple[int]]) -> "EOObject":
+    """Transpose EOVariables data such that raster dims are the last one in the list of dims
+
+    Parameters
+    ----------
+    eo_obj: EOObject
+
+    parameter: Union[List[int], Tuple[int]]
+        A list or tuple of data dimensions
+    """
+    import dask.array as da
+
+    from eopf.product.core import EOVariable
+
+    if isinstance(eo_obj, EOVariable):
+        eov = EOVariable(
+            name=eo_obj.name,
+            data=da.transpose(eo_obj.data, axes=parameter),
+            dims=eo_obj.dims,
+            attrs=eo_obj.attrs,
+            parent=eo_obj.parent,
+        )
+        return eov
+    else:
+        return eo_obj
+
+
 def _transformation_dimensions(eo_obj: "EOObject", parameter: Any) -> "EOObject":
     """Replace the object dimension with the list of dimensions parameter"""
     eo_obj.assign_dims(parameter)
@@ -182,6 +210,7 @@ class EOSafeStore(EOProductStore):
         ("attributes", _transformation_attributes),
         ("sub_array", _transformation_sub_array),
         ("pack_bits", _transformation_pack_bits),
+        ("transpose", _transformation_transpose),
         ("dimensions", _transformation_dimensions),  # dimensions should be after dimension dependant tranfo
     ]
 

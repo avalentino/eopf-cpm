@@ -64,6 +64,30 @@
       }
     },
     {
+      "short_name": "wind_vector",
+      "target_path": "/coordinates/tiepoint_grid/wind_vector",
+      "source_path": "tie_meteo.nc:wind_vectors",
+      "item_format": "netcdf-dimension",
+      "parameters":{
+        "dimensions":["wind_vector"]
+      },
+      "attributes":{
+        "long_name": "coordinates of wind vector"
+      }
+    },
+    {
+      "short_name": "pressure_level",
+      "target_path": "/coordinates/tiepoint_grid/pressure_level",
+      "source_path": "tie_meteo.nc:tie_pressure_levels",
+      "item_format": "netcdf-dimension",
+      "parameters":{
+        "dimensions":["pressure_level"]
+      },
+      "attributes":{
+        "long_name": "coordinates of the vertical temperature profile"
+      }
+    },
+    {
       "short_name": "tp_latitude",
       "target_path": "/coordinates/tiepoint_grid/latitude",
       "source_path": "tie_geo_coordinates.nc:latitude",
@@ -354,6 +378,12 @@
       "target_path": "/conditions/meteo/atmospheric_temperature_profile",
       "source_path": "tie_meteo.nc:atmospheric_temperature_profile",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+            "pressure_level", "latitude", "longitude"
+        ],
+        "transpose": [2,0,1]
+      },
       "attributes": {
         "_FillValue": -1.0,
         "ancillary_variables": "reference_pressure_level",
@@ -370,9 +400,15 @@
       "target_path": "/conditions/meteo/horizontal_wind",
       "source_path": "tie_meteo.nc:horizontal_wind",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+            "wind_vector", "latitude", "longitude"
+        ],
+        "transpose": [2,0,1]
+      },
       "attributes": {
         "_FillValue": 9.969209968386869e+36,
-        "coordinates": "latitude longitude",
+        "coordinates": "wind_vector latitude longitude",
         "long_name": "Horizontal wind vector at 10m altitude",
         "units": "m.s-1",
         "valid_max": 100.0,

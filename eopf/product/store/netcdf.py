@@ -12,7 +12,7 @@ from netCDF4 import Dataset, Group, Variable
 from eopf.exceptions import StoreNotOpenError
 from eopf.formatting import formatable_method
 from eopf.formatting.factory import reverse_formatable_method, unformatable_method
-from eopf.product.store import EOProductStore
+from eopf.product.store import EOProductStore, EOReadOnlyStore
 from eopf.product.store.zarr import EOZarrStore
 from eopf.product.utils import (
     EOVarScaleMaskConfig,
@@ -408,3 +408,73 @@ class EONetCDFStoreNCpy(EOProductStore):
         if key in ["/", ""]:
             return self._root
         return self._root[key]
+
+
+class EONetCDFDimensionAccessor(EOReadOnlyStore):
+    """
+    Store representation to access NetCDF format of the given URL.
+
+    Parameters
+    ----------
+    url: str
+        path url or the target store
+
+    Attributes
+    ----------
+    url: str
+        path url or the target store
+    """
+
+    # docstr-coverage: inherited
+    def __init__(self, url: str) -> None:
+        super().__init__(url)
+        self._ds: Dataset
+
+    # docstr-coverage: inherited
+    @formatable_method()
+    def __getitem__(self, key: str) -> "EOObject":
+        from eopf.product.core import EOVariable
+
+        if key in self._ds.dimensions:
+            dim = self._ds.dimensions[key]
+            eov_dim = EOVariable(name=dim.name, data=[dim.size])
+            return eov_dim
+        else:
+            raise KeyError(key)
+
+    # docstr-coverage: inherited
+    def __len__(self) -> int:
+        return len(self._ds.dimensions)
+
+    # docstr-coverage: inherited
+    def close(self) -> None:
+        super().close()
+        self._ds.close()
+
+    # docstr-coverage: inherited
+    def open(self, mode: str = "r", **kwargs: Any) -> None:
+        if mode == "r":
+            super().open(mode)
+            self._ds = Dataset(self.url, mode="r")
+        else:
+            raise NotImplementedError
+
+    # docstr-coverage: inherited
+    @unformatable_method()
+    def is_group(self, path: str) -> bool:
+        return False
+
+    # docstr-coverage: inherited
+    @unformatable_method()
+    def is_variable(self, path: str) -> bool:
+        return True
+
+    # docstr-coverage: inherited
+    @unformatable_method()
+    def iter(self, path: str) -> Iterator[str]:
+        return iter(self._ds.dimensions)
+
+    # docstr-coverage: inherited
+    @staticmethod
+    def guess_can_read(file_path: str) -> bool:
+        return pathlib.Path(file_path).suffix in [".nc"]

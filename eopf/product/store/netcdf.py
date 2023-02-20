@@ -453,11 +453,23 @@ class EONetCDFDimensionAccessor(EOReadOnlyStore):
 
     # docstr-coverage: inherited
     def open(self, mode: str = "r", **kwargs: Any) -> None:
-        if mode == "r":
-            super().open(mode)
-            self._ds = Dataset(self.url, mode="r")
-        else:
+        if mode != "r":
             raise NotImplementedError
+
+        super().open(mode)
+
+        # Get a local url to a read only local cache of the s3 file.
+        if self.url.startswith("s3:"):
+            storage_options = kwargs.pop("storage_options", dict())
+            self.url = fsspec.open_local(
+                "filecache::" + self.url,
+                mode=mode,
+                s3=storage_options,
+                filecache={"cache_storage": "TMP"},
+            )
+
+        # open the netCDF dataset contained in the file
+        self._ds = Dataset(self.url, mode="r")
 
     # docstr-coverage: inherited
     @unformatable_method()

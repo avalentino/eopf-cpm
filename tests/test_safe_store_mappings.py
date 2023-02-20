@@ -68,10 +68,14 @@ from tests.utils import assert_eoobject_equal
         (lazy_fixture("S3_OL_1_ZIP"), "/coordinates/image_grid/longitude"),
         (lazy_fixture("S3_OL_1_ZIP"), "/conditions/geometry/oza"),
         (lazy_fixture("S3_OL_1_ZIP"), "/measurements/orphans/oa21_radiance"),
+        # "item format": "netcdf-dimension"
+        (lazy_fixture("S3_OL_1_ZIP"), "/conditions/meteo/horizontal_wind"),
         # "item_format": "netcdf"
         (lazy_fixture("S3_OL_2_ZIP"), "/coordinates/image_grid/latitude"),
         (lazy_fixture("S3_OL_2_ZIP"), "/conditions/geometry/oaa"),
         (lazy_fixture("S3_OL_2_ZIP"), "/measurements/image/rc681"),
+        # "item format": "netcdf-dimension"
+        (lazy_fixture("S3_OL_2_ZIP"), "/conditions/meteo/atmospheric_temperature_profile"),
         # "item_format": "netcdf"
         (lazy_fixture("S3_SL_1_RBT_ZIP"), "/coordinates/an/x_an"),
         (lazy_fixture("S3_SL_1_RBT_ZIP"), "/conditions/geometry_tn/sat_azimuth_tn"),

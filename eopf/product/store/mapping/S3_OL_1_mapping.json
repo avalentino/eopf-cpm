@@ -67,7 +67,7 @@
     {
       "short_name": "bands",
       "target_path": "/coordinates/bands",
-      "source_path": "instrument_data.nc:rows",
+      "source_path": "instrument_data.nc:bands",
       "item_format": "netcdf-dimension",
       "parameters": {
         "dimensions": [

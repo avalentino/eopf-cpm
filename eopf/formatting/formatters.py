@@ -629,3 +629,32 @@ class ToSlicedBbox(EOAbstractFormatter):
         max_lat = max(ful_coordinates_list, key=lambda x: x[1])[1]  # Return tuple with biggest value on index 1
         min_lat = min(ful_coordinates_list, key=lambda x: x[1])[1]  # Return tuple with smallest value on index 1
         return [max_lon, min_lat, min_lon, max_lat]  # Order to be reviewed
+
+
+class ToNanom(EOAbstractFormatter):
+    """Formatter for float conversion"""
+
+    # docstr-coverage: inherited
+    name = "to_microm_from_nanom"
+
+    def format(self, input: Any) -> float:
+        """Convert input to float
+
+        Parameters
+        ----------
+        input: Any
+
+        Returns
+        ----------
+        float:
+            Float representation of the input
+
+        Raises
+        ----------
+        FormattingError
+            When formatting can not be carried
+        """
+        try:
+            return float(input)/1000
+        except Exception as e:
+            raise FormattingError(f"{e}")

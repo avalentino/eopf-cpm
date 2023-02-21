@@ -118,6 +118,7 @@ def _transformation_dimensions(eo_obj: "EOObject", parameter: Any) -> "EOObject"
 
 def _transformation_attributes(eo_obj: "EOObject", parameter: Any) -> "EOObject":
     """Update the object attributes with the dictionary of attribute parameter"""
+    breakpoint()
     eo_obj.attrs.update(parameter)
     return eo_obj
 
@@ -238,6 +239,7 @@ class EOSafeStore(EOProductStore):
                 # We should catch Key Error, and throw if the object isn't found in any of the accessors
                 try:
                     accessed_object = accessor[config_accessor_path]
+                    breakpoint()
                     processed_object = self._apply_mapping_properties(accessed_object, config, key)
                     eo_obj_list.append(processed_object)
                 except KeyError as error:
@@ -389,9 +391,13 @@ class EOSafeStore(EOProductStore):
         EOObject
         """
         # Should for example add the dims from the json config to an EOVariable.
-        if "parameters" not in config:
+        parameters = {}
+        if "parameters" in config:
+            parameters.update(config["parameters"])
+        if "attributes" in config:
+            parameters["attributes"] = config["attributes"]
+        if parameters == {}:
             return eo_obj
-        parameters = config["parameters"]
         for parameter_name, parameter_transformation in self._parameters_transformations:
             try:
                 if parameter_name in parameters:

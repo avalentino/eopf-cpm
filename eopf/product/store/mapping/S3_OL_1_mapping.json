@@ -81,7 +81,7 @@
     {
       "short_name": "detectors",
       "target_path": "/coordinates/detectors",
-      "source_path": "instrument_data.nc:columns",
+      "source_path": "instrument_data.nc:detectors",
       "item_format": "netcdf-dimension",
       "parameters": {
         "dimensions": [

@@ -38,7 +38,7 @@
     },
     {
       "short_name": "tp_rows",
-      "target_path": "/coordinates/tiepoint_grid/rows",
+      "target_path": "/coordinates/tiepoint_grid/tp_rows",
       "source_path": "tie_geo_coordinates.nc:tie_rows",
       "item_format": "netcdf-dimension",
       "parameters": {
@@ -52,7 +52,7 @@
     },
     {
       "short_name": "tp_columns",
-      "target_path": "/coordinates/tiepoint_grid/columns",
+      "target_path": "/coordinates/tiepoint_grid/tp_columns",
       "source_path": "tie_geo_coordinates.nc:tie_columns",
       "item_format": "netcdf-dimension",
       "parameters": {
@@ -172,7 +172,7 @@
     },
     {
       "short_name": "tp_latitude",
-      "target_path": "/coordinates/tiepoint_grid/latitude",
+      "target_path": "/coordinates/tiepoint_grid/tp_latitude",
       "source_path": "tie_geo_coordinates.nc:latitude",
       "item_format": "netcdf",
       "parameters": {
@@ -235,7 +235,7 @@
     },
     {
       "short_name": "tp_longitude",
-      "target_path": "/coordinates/tiepoint_grid/longitude",
+      "target_path": "/coordinates/tiepoint_grid/tp_longitude",
       "source_path": "tie_geo_coordinates.nc:longitude",
       "item_format": "netcdf",
       "parameters": {
@@ -2375,7 +2375,7 @@
       },
       "attributes": {
         "_FillValue": -2147483648,
-        "coordinates": "latitude longitude",
+        "coordinates": "tp_latitude tp_longitude",
         "long_name": "Observation (Viewing) Azimuth Angle",
         "scale_factor": 1e-06,
         "units": "degrees",
@@ -2396,7 +2396,7 @@
       },
       "attributes": {
         "_FillValue": 4294967295,
-        "coordinates": "latitude longitude",
+        "coordinates": "tp_latitude tp_longitude",
         "long_name": "Observation (Viewing) Zenith Angle",
         "scale_factor": 1e-06,
         "units": "degrees",
@@ -2417,7 +2417,7 @@
       },
       "attributes": {
         "_FillValue": -2147483648,
-        "coordinates": "latitude longitude",
+        "coordinates": "tp_latitude tp_longitude",
         "long_name": "Sun Azimuth Angle",
         "scale_factor": 1e-06,
         "units": "degrees",
@@ -2438,7 +2438,7 @@
       },
       "attributes": {
         "_FillValue": 4294967295,
-        "coordinates": "latitude longitude",
+        "coordinates": "tp_latitude tp_longitude",
         "long_name": "Sun Zenith Angle",
         "scale_factor": 1e-06,
         "units": "degrees",
@@ -2476,13 +2476,13 @@
         "dimensions": [
           "pressure_level",
           "tp_rows",
-          "tp_colums"
+          "tp_columns"
         ]
       },
       "attributes": {
         "_FillValue": -1.0,
         "ancillary_variables": "reference_pressure_level",
-        "coordinates": "pressure_level latitude longitude",
+        "coordinates": "pressure_level tp_latitude tp_longitude",
         "long_name": "air temperature profile",
         "standard_name": "air_temperature",
         "units": "K",
@@ -2499,12 +2499,12 @@
         "dimensions": [
           "wind_vector",
           "tp_rows",
-          "tp_colums"
+          "tp_columns"
         ]
       },
       "attributes": {
         "_FillValue": 9.969209968386869e+36,
-        "coordinates": "wind_vector latitude longitude",
+        "coordinates": "wind_vector tp_latitude tp_longitude",
         "long_name": "horizontal wind vector at 10m altitude",
         "units": "m.s-1",
         "valid_max": 100.0,
@@ -2524,7 +2524,7 @@
       },
       "attributes": {
         "_FillValue": -1.0,
-        "coordinates": "latitude longitude",
+        "coordinates": "tp_latitude tp_longitude",
         "long_name": "relative humidity",
         "standard_name": "relative_humidity",
         "units": "%",
@@ -2545,7 +2545,7 @@
       },
       "attributes": {
         "_FillValue": -1.0,
-        "coordinates": "latitude longitude",
+        "coordinates": "tp_latitude tp_longitude",
         "long_name": "reference pressure level",
         "standard_name": "air_pressure",
         "units": "hPa",
@@ -2566,7 +2566,7 @@
       },
       "attributes": {
         "_FillValue": -1.0,
-        "coordinates": "latitude longitude",
+        "coordinates": "tp_latitude tp_longitude",
         "long_name": "mean sea level pressure",
         "standard_name": "air_pressure_at_sea_level",
         "units": "hPa",
@@ -2587,7 +2587,7 @@
       },
       "attributes": {
         "_FillValue": -1.0,
-        "coordinates": "latitude longitude",
+        "coordinates": "tp_latitude tp_longitude",
         "long_name": "Total column water vapour",
         "standard_name": "atmosphere_water_vapor_content",
         "units": "kg.m-2",
@@ -2608,7 +2608,7 @@
       },
       "attributes": {
         "_FillValue": -1.0,
-        "coordinates": "latitude longitude",
+        "coordinates": "tp_latitude tp_longitude",
         "long_name": "Total columnar ozone",
         "standard_name": "atmosphere_mass_content_of_ozone",
         "units": "kg.m-2",

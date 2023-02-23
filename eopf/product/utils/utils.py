@@ -60,7 +60,10 @@ def apply_xpath(dom: Any, xpath: str, namespaces: dict[str, str]) -> str:
                         " ".join([values[idx + 1], values[idx]]) for idx in range(0, len(values) - 1, 2)
                     )
                     return f"POLYGON(({match_list}))"
-                return target[0].text
+                if target[0].text is not None:
+                    return target[0].text
+                else:
+                    return " ".join(target[0].values())
             target = [elt.text for elt in target]
         return ",".join(target)
     return target

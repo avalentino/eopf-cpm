@@ -574,7 +574,7 @@
     {
       "short_name": "oa12_radiance",
       "target_path": "/measurements/image/oa12_radiance",
-      "source_path": "oa12_radiance.nc:Oa12_radiance",
+      "source_path": "Oa12_radiance.nc:Oa12_radiance",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
@@ -2539,8 +2539,7 @@
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
-          "tp_rows",
-          "tp_columns"
+          "pressure_level"
         ]
       },
       "attributes": {

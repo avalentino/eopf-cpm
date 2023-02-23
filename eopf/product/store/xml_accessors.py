@@ -409,6 +409,7 @@ class XMLManifestAccessor(EOProductStore):
         # This function is used to parse an convert each value from attributes dictionary
         internal_dict = dict()
         for key, value in attributes_dict.items():
+            # print(key)
             if key == "id":
                 self._product_name = apply_xpath(self._parsed_xml, value, self._namespaces)
                 continue
@@ -611,7 +612,10 @@ class XMLManifestAccessor(EOProductStore):
             # if formatter is defined, return it
             return formatter.format(self._get_xml_data(xpath))
         # If formatter is not defined, just read xpath and return data
-        return self._get_xml_data(xpath)
+        if self.is_valid_xpath(xpath):
+            return self._get_xml_data(xpath)
+        else:
+            return xpath
 
     def is_valid_xpath(self, path: str) -> bool:
         """Used verify if a xpath is valid (output of querry contains any kind of data)

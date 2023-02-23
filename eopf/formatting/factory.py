@@ -50,12 +50,12 @@ class EOFormatterFactory(object):
                 ToISO8601,
                 ToList,
                 ToMean,
+                ToNanom,
                 ToProcessingHistory,
                 ToSlicedBbox,
                 ToSlicedGeoJson,
                 ToStr,
                 ToUNIXTimeSLSTRL1,
-                ToNanom,
             )
 
             self.register_formatter(ToStr)

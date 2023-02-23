@@ -655,6 +655,6 @@ class ToNanom(EOAbstractFormatter):
             When formatting can not be carried
         """
         try:
-            return float(input)/1000
+            return float(input) / 1000
         except Exception as e:
             raise FormattingError(f"{e}")

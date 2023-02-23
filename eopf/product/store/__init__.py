@@ -2,7 +2,7 @@
 
 All stores and accessors are based on the main abstract EOProductStore class.
 """
-from .abstract import EOProductStore, StorageStatus, EOReadOnlyStore
+from .abstract import EOProductStore, EOReadOnlyStore, StorageStatus
 from .cog import EOCogStore
 from .conveniences import convert, remote_dask_cluster
 from .netcdf import EONetCDFStore

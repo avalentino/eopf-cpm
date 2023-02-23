@@ -830,7 +830,7 @@
         ]
       },
       "attributes": {
-        "_FillValue": "to_float(NaN)",
+        "_FillValue": "NaN",
         "ancillary_variables": "lambda0",
         "long_name": "relative spectral covariance matrix"
       }

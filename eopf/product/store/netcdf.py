@@ -489,4 +489,14 @@ class EONetCDFDimensionAccessor(EOReadOnlyStore):
     # docstr-coverage: inherited
     @staticmethod
     def guess_can_read(file_path: str) -> bool:
-        return pathlib.Path(file_path).suffix in [".nc"]
+        """Determines if a given file path can be read with the current store
+
+        Parameters
+        ----------
+        file_path: str
+            Path to netCDF4 file
+        Return
+        ------
+        Boolean
+        """
+        return False  # We don't want this store to be our default netcdf store.

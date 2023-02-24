@@ -3015,17 +3015,18 @@
           "center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa21']/sentinel3:centralWavelength)",
           "full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa21']/sentinel3:bandwidth)"
         }
-      ],
-      "links": [
-        {
-          "rel": "Text(self)",
-          "href": "Text(./.zattrs.json)",
-          "type": "Text(application/json)"
-        }
-      ],
-      "assets": []
+      ]
     },
-    "other_metadata": {
+    "links": [
+      {
+        "rel": "Text(self)",
+        "href": "Text(./.zattrs.json)",
+        "type": "Text(application/json)"
+      }
+    ],
+    "assets": []
+  },
+  "other_metadata": {
       "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
       "data_information": {
         "measurement_accuracy": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:measurementAccuracy",
@@ -3088,12 +3089,12 @@
         "type": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:ecmwfType",
         "missing_time": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:ecmwfType/@timeRelevance)"
       }
-    },
-    "manifest_template_path": {
+  },
+  "manifest_template_path": {
       "template_folder": "$EOPF_ROOT/product/store/templates",
       "template_name": "S3_OL_1_manifest.xml"
-    },
-    "namespaces": {
+  },
+  "namespaces": {
       "xfdu": "urn:ccsds:schema:xfdu:1",
       "gml": "http://www.opengis.net/gml",
       "safe": "http://www.esa.int/safe/sentinel/1.1",
@@ -3101,6 +3102,6 @@
       "sentinel3": "http://www.esa.int/safe/sentinel/sentinel-3/1.0",
       "olci": "http://www.esa.int/safe/sentinel/sentinel-3/olci/1.0",
       "xsi": "http://www.w3.org/2001/XMLSchema-instance"
-    }
   }
 }
+

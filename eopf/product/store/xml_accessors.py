@@ -456,7 +456,11 @@ class XMLManifestAccessor(EOProductStore):
             local_dict = dict()
             if isinstance(idx, str):
                 converted_value = self.stac_mapper(idx)
-                return [converted_value] if converted_value is not None else [idx]
+                if converted_value is not None:
+                    local_list_of_dicts.append(converted_value)
+                else:
+                    local_list_of_dicts.append(idx)
+                continue
             if isinstance(idx, list):
                 # Recursive call for nested lists
                 local_dict[global_key] = self.translate_list_attributes(idx)
@@ -472,7 +476,8 @@ class XMLManifestAccessor(EOProductStore):
                     stac_conversion = self.stac_mapper(value)
                     local_dict[key] = stac_conversion
 
-            local_list_of_dicts.append(local_dict)
+            if local_dict != {}:
+                local_list_of_dicts.append(local_dict)
         return local_list_of_dicts
 
     def _get_xml_raw_data(self, xpath: str) -> Any:

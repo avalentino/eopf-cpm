@@ -409,7 +409,6 @@ class XMLManifestAccessor(EOProductStore):
         # This function is used to parse an convert each value from attributes dictionary
         internal_dict = dict()
         for key, value in attributes_dict.items():
-            # print(key)
             if key == "id":
                 self._product_name = apply_xpath(self._parsed_xml, value, self._namespaces)
                 continue

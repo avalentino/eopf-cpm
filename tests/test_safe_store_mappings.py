@@ -67,7 +67,7 @@ from tests.utils import assert_eoobject_equal
         # "item_format": "netcdf"
         (lazy_fixture("S3_OL_1_ZIP"), "/coordinates/image_grid/longitude"),
         (lazy_fixture("S3_OL_1_ZIP"), "/conditions/geometry/oza"),
-        (lazy_fixture("S3_OL_1_ZIP"), "/measurements/orphans/oa21_radiance"),
+        (lazy_fixture("S3_OL_1_ZIP"), "/measurements/orphans/orphan_21_radiance"),
         # "item_format": "netcdf"
         (lazy_fixture("S3_OL_2_ZIP"), "/coordinates/image_grid/latitude"),
         (lazy_fixture("S3_OL_2_ZIP"), "/conditions/geometry/oaa"),

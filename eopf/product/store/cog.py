@@ -553,52 +553,6 @@ class EOCogStoreLOCAL(EOProductStore):
         else:
             return value
 
-    def _cartesian_prod(self, shape: Tuple[int]) -> List[List[int]]:
-        """
-        Build and computes a cartesian produc of the iterable dims
-        from the shape of an EOVariable
-
-        Parameters
-        ----------
-        shape: tuple[int]
-            shape of a multidimensional variable
-
-        Returns
-        ----------
-        str
-            literal expression as str
-        """
-
-        # the last two dimesions are considered as the raster
-        # only the previous dimensions are iterable and used
-        # to create multiple cog
-        nb_iter_dims = len(shape) - 2
-
-        if nb_iter_dims < 0:
-            # only variables with shape >= 2 should be inputed
-            # as _is_cogable preceds the call of this function
-            pass
-
-        if nb_iter_dims == 0:
-            return []
-
-        prefix: str = ""
-        suffix: str = ""
-        # create sequence of es per id of dimension
-        for id in range(nb_iter_dims):
-            prefix += f"es{id},"
-            suffix += f" for es{id} in range(shape[{id}])"
-        # remove prefix trailling commana
-        prefix = prefix.rstrip(",")
-        # put prefix under tuple format
-        prefix = f"[{prefix}]"
-        # cartesian expression is list of fors
-        cartesian_expression = "[" + prefix + suffix + "]"
-        # compute the cartesian expression
-        cartesian_prod = eval(cartesian_expression)
-
-        return cartesian_prod
-
     def _write_raster(
         self,
         raster: xarray.core.dataarray.DataArray,
@@ -637,6 +591,71 @@ class EOCogStoreLOCAL(EOProductStore):
         raster.rio.to_raster(abs_file_path, lock=False, driver=self._driver, dtype=dtype, **self._cog_kwargs)
         raster.close()
 
+    def _cartesian_product(self, set_a: List[int], set_b: List[int]) -> List[List[int]]:
+        """
+        Computes cartesian product of two sets of integers
+        saved as lists
+
+        Parameters
+        ----------
+        set_a: List[int]
+        set_b: List[int]
+
+        Returns
+        ----------
+        cp: List[List[int]]
+        """
+
+        cp = []
+        for a in set_a:
+            for b in set_b:
+                if isinstance(a, list):
+                    aux = [e for e in a]
+                    aux.append(b)
+                    cp.append(aux)
+                else:
+                    cp.append([a, b])
+
+        return cp
+
+    def _get_dims_cp(self, shape: Tuple[int]) -> List[List[int]]:
+        """
+        Build and computes a cartesian product of the iterable dims
+        from the shape of an EOVariable. The iterable dims are all
+        with the exception of the last 2, which by convention are
+        considered dims of the raster.
+
+        Parameters
+        ----------
+        shape: tuple[int]
+            shape of a multidimensional variable
+
+        Returns
+        ----------
+        cp: List[List[int]]
+            a list containing lists of cp sets
+        """
+
+        if len(shape) == 2:
+            cp = []
+        elif len(shape) == 3:
+            cp = [[val] for val in range(shape[0])]
+        else:
+            # more than 3 dimensions as _is_cogable precedes
+            # the call to current function
+
+            # compute sets of dims vals
+            sets = []
+            for dim_size in shape[:-2]:
+                sets.append([val for val in range(dim_size)])
+
+            # compute cartesian product over multiple sets
+            cp = sets.pop()
+            while len(sets) > 0:
+                cp = self._cartesian_product(cp, sets.pop())
+
+        return cp
+
     def _write_cog(self, value: "EOVariable", file_path: pathlib.Path) -> None:
         """
         This method writes multi0dimensional data to COG files
@@ -653,8 +672,8 @@ class EOCogStoreLOCAL(EOProductStore):
         # dtype conversions to COG supported dtypes
         value = EOVariable(data=self._dtype_convert(value))
 
-        dims_combinations = self._cartesian_prod(value.shape)
-        if dims_combinations == []:
+        dims_cp = self._get_dims_cp(value.shape)
+        if dims_cp == []:
             # 2 dimensional variable
             # by convention the last dims is y and -2 is y
             self._write_raster(
@@ -667,22 +686,27 @@ class EOCogStoreLOCAL(EOProductStore):
         else:
             # more than 2 dimensions
             # iterate over each cartesian prod sub-set
-            for cur_combination in dims_combinations:
+            from ast import literal_eval
+
+            for cur_combination in dims_cp:
                 file_name: str = file_path.name
                 data_slice: str = ""
                 # build new file name and data slice
                 for dim_id, dim_val in enumerate(cur_combination):
-                    file_name += f"__{value.dims[dim_id]}-{dim_val}"
-                    data_slice += f"{dim_val}, "
+                    if value.shape[dim_id] > 1:
+                        # append dim_name/meaning to the variable name
+                        # only when the dimension has multiple values
+                        file_name += f"__{value.dims[dim_id]}-{dim_val}"
+                    data_slice += f"{dim_val},"
                 # remove trailing comma
-                data_slice.rstrip(", ")
+                data_slice.rstrip(",")
 
                 # concatenate the folder with the new file_name add tif suffix and make sure the path is absolute
                 new_file_path = file_path.parent.joinpath(file_name)
 
                 # by convention the last dims is y and -2 is y
                 self._write_raster(
-                    raster=value._data[eval(data_slice)],
+                    raster=value._data[literal_eval(data_slice)],
                     file_path=new_file_path,
                     x_dim=value.dims[-1],
                     y_dim=value.dims[-2],

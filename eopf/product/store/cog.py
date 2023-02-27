@@ -4,10 +4,21 @@ import warnings
 from collections.abc import MutableMapping
 from json import loads
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Union, cast
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Dict,
+    Iterator,
+    List,
+    Optional,
+    Tuple,
+    Union,
+    cast,
+)
 
 import boto3
 import fsspec
+import numpy
 import rasterio
 import rio_cogeo
 import rioxarray
@@ -542,9 +553,93 @@ class EOCogStoreLOCAL(EOProductStore):
         else:
             return value
 
+    def _cartesian_prod(self, shape: Tuple[int]) -> List[List[int]]:
+        """
+        Build and computes a cartesian produc of the iterable dims
+        from the shape of an EOVariable
+
+        Parameters
+        ----------
+        shape: tuple[int]
+            shape of a multidimensional variable
+
+        Returns
+        ----------
+        str
+            literal expression as str
+        """
+
+        # the last two dimesions are considered as the raster
+        # only the previous dimensions are iterable and used
+        # to create multiple cog
+        nb_iter_dims = len(shape) - 2
+
+        if nb_iter_dims < 0:
+            # only variables with shape >= 2 should be inputed
+            # as _is_cogable preceds the call of this function
+            pass
+
+        if nb_iter_dims == 0:
+            return []
+
+        prefix: str = ""
+        suffix: str = ""
+        # create sequence of es per id of dimension
+        for id in range(nb_iter_dims):
+            prefix += f"es{id},"
+            suffix += f" for es{id} in range(shape[{id}])"
+        # remove prefix trailling commana
+        prefix = prefix.rstrip(",")
+        # put prefix under tuple format
+        prefix = f"[{prefix}]"
+        # cartesian expression is list of fors
+        cartesian_expression = "[" + prefix + suffix + "]"
+        # compute the cartesian expression
+        cartesian_prod = eval(cartesian_expression)
+
+        return cartesian_prod
+
+    def _write_raster(
+        self,
+        raster: xarray.core.dataarray.DataArray,
+        file_path: pathlib.Path,
+        x_dim: str,
+        y_dim: str,
+        dtype: numpy.dtype,
+    ) -> None:
+        """
+        This method writes rasters as COG
+
+        Parameters
+        ----------
+        raster: xarray.core.dataarray.DataArray
+            rasterIO dataset
+        file_path: pathlib.Path
+            Base Path for new COG files
+        x_dim: str
+            name of the x dimension
+        y_dim: str
+            name of the y dimension
+        dtype: numpy.dtype
+            data type of the raster
+        """
+
+        # add tif suffix and make sure the path is absolute
+        abs_file_path = file_path.with_suffix(".tif").resolve()
+
+        # set spatial coordinates of the subtracted raster
+        raster.rio.set_spatial_dims(x_dim=x_dim, y_dim=y_dim, inplace=True)
+
+        # break eovariable internals like dims.
+        raster.attrs.update(encode_all_attrs(raster.attrs, raster.dtype))
+
+        # write the COG file
+        raster.rio.to_raster(abs_file_path, lock=False, driver=self._driver, dtype=dtype, **self._cog_kwargs)
+        raster.close()
+
     def _write_cog(self, value: "EOVariable", file_path: pathlib.Path) -> None:
         """
-        This method is used to write 2,3 and 4 dimensional data to COG files
+        This method writes multi0dimensional data to COG files
 
         Parameters
         ----------
@@ -553,87 +648,46 @@ class EOCogStoreLOCAL(EOProductStore):
         file_path: pathlib.Path
             Base Path for new COG files
         """
-
         from eopf.product import EOVariable
 
         # dtype conversions to COG supported dtypes
         value = EOVariable(data=self._dtype_convert(value))
 
-        # determine the dims
-        if len(value.dims) == 2:
-            first_dim = [None]
-            second_dim = [None]
-        elif len(value.dims) == 3:
-            first_dim = [x for x in range(value.shape[0])]
-            second_dim = [None]
+        dims_combinations = self._cartesian_prod(value.shape)
+        if dims_combinations == []:
+            # 2 dimensional variable
+            # by convention the last dims is y and -2 is y
+            self._write_raster(
+                raster=value._data,
+                file_path=file_path,
+                x_dim=value.dims[-1],
+                y_dim=value.dims[-2],
+                dtype=value._data.dtype,
+            )
         else:
-            # len(value.dims == 4)
-            first_dim = [x for x in range(value.shape[0])]
-            second_dim = [x for x in range(value.shape[1])]
-
-        # iterate over the dims and write cog rasters
-        for fd in first_dim:
-            for sd in second_dim:
-                if fd is None and sd is None:
-                    # 2 dimensional data
-                    raster = value._data
-                    file_name = file_path.name
-                if fd is not None and sd is None:
-                    # 3 dimensional data
-                    raster = value._data[fd]
-                    fd_name = value.dims[0]
-                    if fd == 1:
-                        # in the case of some products, e.g. S2 MSIL1C, the first dimension is 1
-                        # thus it makes sense not to add a single dimension name to the name of
-                        # the outputed cog
-                        file_name = file_path.name
-                    elif (self._reconversion_attrs is not None) and (fd_name in self._reconversion_attrs):
-                        # for S1 L1 the values of the polarisation dims are passed as reconversion attrs
-                        # hence, the name of the dimension can be replaced by the value of the dimension
-                        fd_meaning = self._reconversion_attrs[fd_name]["meanings"][fd]
-                        file_name = file_path.name + f"__{fd_meaning}"
-                    else:
-                        # in general cases we add the name of the dimension to the name of the initial var
-                        file_name = file_path.name + f"__{fd_name}-{fd}"
-                if fd is not None and sd is not None:
-                    # 4 dimensional values
-                    raster = value._data[fd][sd]
-                    fd_name = value.dims[0]
-                    if fd == 1:
-                        # in the case of some products, e.g. S2 MSIL1C, the first dimension is 1
-                        # thus it makes sense not to add a single dimension name to the name of
-                        # the outputed cog
-                        file_name = file_path.name
-                    elif (self._reconversion_attrs is not None) and (fd_name in self._reconversion_attrs):
-                        fd_meaning = self._reconversion_attrs[fd_name]["meanings"][fd]
-                        file_name = file_path.name + f"__{fd_meaning}"
-                    else:
-                        file_name = file_path.name + f"__{fd_name}-{fd}"
-                    sd_name = value.dims[1]
-                    if sd == 1:
-                        # ignore dims with shape 1
-                        file_name = file_path.name
-                    elif (self._reconversion_attrs is not None) and (sd_name in self._reconversion_attrs):
-                        # try to retrieve the meaning of a dimension value
-                        sd_meaning = self._reconversion_attrs[sd_name]["meanings"][sd]
-                        file_name += f"__{sd_meaning}"
-                    else:
-                        file_name += f"__{sd_name}-{sd}"
+            # more than 2 dimensions
+            # iterate over each cartesian prod sub-set
+            for cur_combination in dims_combinations:
+                file_name: str = file_path.name
+                data_slice: str = ""
+                # build new file name and data slice
+                for dim_id, dim_val in enumerate(cur_combination):
+                    file_name += f"__{value.dims[dim_id]}-{dim_val}"
+                    data_slice += f"{dim_val}, "
+                # remove trailing comma
+                data_slice.rstrip(", ")
 
                 # concatenate the folder with the new file_name add tif suffix and make sure the path is absolute
-                new_file_path = file_path.parent.joinpath(file_name).with_suffix(".tif").resolve()
+                new_file_path = file_path.parent.joinpath(file_name)
 
-                # set spatial coordinates of the subtracted raster
-                raster.rio.set_spatial_dims(x_dim=value.dims[-1], y_dim=value.dims[-2], inplace=True)
-
-                # break eovariable internals like dims.
-                raster.attrs.update(encode_all_attrs(raster.attrs, raster.dtype))
-
-                # write the COG file
-                raster.rio.to_raster(
-                    new_file_path, lock=False, driver=self._driver, dtype=value._data.dtype, **self._cog_kwargs
+                # by convention the last dims is y and -2 is y
+                self._write_raster(
+                    raster=value._data[eval(data_slice)],
+                    file_path=new_file_path,
+                    x_dim=value.dims[-1],
+                    y_dim=value.dims[-2],
+                    dtype=value._data.dtype,
                 )
-                raster.close()
 
     def _write_netCDF4(self, value: "EOObject", file_path: pathlib.Path, var_name: str) -> None:
         """

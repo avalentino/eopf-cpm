@@ -18,7 +18,6 @@ from typing import (
 
 import boto3
 import fsspec
-import numpy
 import rasterio
 import rio_cogeo
 import rioxarray
@@ -559,7 +558,7 @@ class EOCogStoreLOCAL(EOProductStore):
         file_path: pathlib.Path,
         x_dim: str,
         y_dim: str,
-        dtype: numpy.dtype,
+        dtype: Any,
     ) -> None:
         """
         This method writes rasters as COG
@@ -574,7 +573,7 @@ class EOCogStoreLOCAL(EOProductStore):
             name of the x dimension
         y_dim: str
             name of the y dimension
-        dtype: numpy.dtype
+        dtype: Any
             data type of the raster
         """
 
@@ -591,34 +590,35 @@ class EOCogStoreLOCAL(EOProductStore):
         raster.rio.to_raster(abs_file_path, lock=False, driver=self._driver, dtype=dtype, **self._cog_kwargs)
         raster.close()
 
-    def _cartesian_product(self, set_a: List[int], set_b: List[int]) -> List[List[int]]:
+    def _cartesian_product(self, cp: List[List[int]], set_b: List[int]) -> List[List[int]]:
         """
         Computes cartesian product of two sets of integers
         saved as lists
 
         Parameters
         ----------
-        set_a: List[int]
+        cp: List[List[int]]
+            previous result of a cartesian product
         set_b: List[int]
 
         Returns
         ----------
-        cp: List[List[int]]
+        new_cp: List[List[int]]
         """
 
-        cp = []
-        for a in set_a:
-            for b in set_b:
-                if isinstance(a, list):
-                    aux = [e for e in a]
-                    aux.append(b)
-                    cp.append(aux)
-                else:
-                    cp.append([a, b])
+        new_cp: List[List[int]] = []
+        if len(cp) == 1:
+            for e in cp[0]:
+                for b in set_b:
+                    new_cp.append([e, b])
+        else:
+            for sub_set_a in cp:
+                for b in set_b:
+                    new_cp.append(sub_set_a + [b])
 
-        return cp
+        return new_cp
 
-    def _get_dims_cp(self, shape: Tuple[int]) -> List[List[int]]:
+    def _get_dims_cp(self, shape: Tuple[int, ...]) -> List[List[int]]:
         """
         Build and computes a cartesian product of the iterable dims
         from the shape of an EOVariable. The iterable dims are all
@@ -645,14 +645,15 @@ class EOCogStoreLOCAL(EOProductStore):
             # the call to current function
 
             # compute sets of dims vals
-            sets = []
+            sets: List[List[int]] = []
+            dim_size: int
             for dim_size in shape[:-2]:
                 sets.append([val for val in range(dim_size)])
 
             # compute cartesian product over multiple sets
-            cp = sets.pop()
+            cp = [sets.pop(0)]
             while len(sets) > 0:
-                cp = self._cartesian_product(cp, sets.pop())
+                cp = self._cartesian_product(cp, sets.pop(0))
 
         return cp
 
@@ -693,7 +694,18 @@ class EOCogStoreLOCAL(EOProductStore):
                 data_slice: str = ""
                 # build new file name and data slice
                 for dim_id, dim_val in enumerate(cur_combination):
-                    if value.shape[dim_id] > 1:
+                    dim_name = value.dims[dim_id]
+                    if value.shape[dim_id] == 1:
+                        # in some cases, e.g. S2 MSIL1C, there are dimensions with value 1
+                        # which do not bring any added value, thus no need to add the name
+                        # of the dimension to the variable name
+                        pass
+                    elif (self._reconversion_attrs is not None) and (dim_name in self._reconversion_attrs):
+                        # for S1 L1 products the values of the polarisation dim are passed along with the
+                        # reconversion_attrs. Hence we can add the dim value meaning to the variable name
+                        dim_val_meaning = self._reconversion_attrs[dim_name]["meanings"][dim_val]
+                        file_name += f"__{dim_val_meaning}"
+                    else:
                         # append dim_name/meaning to the variable name
                         # only when the dimension has multiple values
                         file_name += f"__{value.dims[dim_id]}-{dim_val}"

@@ -275,7 +275,6 @@ class EONetCDFStoreNCpy(EOProductStore):
                 if dim not in self._root.dimensions:
                     self._root.createDimension(dim, size=value._data.shape[idx])
                 if len(self._root.dimensions[dim]) != value._data.shape[idx]:
-                    breakpoint()
                     raise ValueError(
                         "Netdf4 format does not support mutiples dimensions with the same name and different size.",
                     )

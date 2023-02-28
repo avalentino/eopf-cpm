@@ -2477,7 +2477,8 @@
           "pressure_level",
           "tp_rows",
           "tp_columns"
-        ]
+        ],
+        "transpose": [2,0,1]
       },
       "attributes": {
         "_FillValue": -1.0,
@@ -2500,7 +2501,8 @@
           "wind_vector",
           "tp_rows",
           "tp_columns"
-        ]
+        ],
+        "transpose": [2,0,1]
       },
       "attributes": {
         "_FillValue": 9.969209968386869e+36,

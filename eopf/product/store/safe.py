@@ -10,13 +10,13 @@ from typing import (
     Callable,
     Hashable,
     Iterator,
+    List,
     Literal,
     MutableMapping,
     Optional,
     Sequence,
     Tuple,
     Union,
-    List,
 )
 
 import fsspec
@@ -110,31 +110,32 @@ class SafeHierarchy(EOProductStore):
 
 # Safe store parameters transformations:
 
+
 def _transformation_transpose(eo_obj: "EOObject", parameter: Union[List[int], Tuple[int]]) -> "EOObject":
-     """Transpose EOVariables data such that raster dims are the last one in the list of dims
+    """Transpose EOVariables data such that raster dims are the last one in the list of dims
 
-     Parameters
-     ----------
-     eo_obj: EOObject
+    Parameters
+    ----------
+    eo_obj: EOObject
 
-     parameter: Union[List[int], Tuple[int]]
-         A list or tuple of data dimensions
-     """
-     import dask.array as da
+    parameter: Union[List[int], Tuple[int]]
+        A list or tuple of data dimensions
+    """
+    import dask.array as da
 
-     from eopf.product.core import EOVariable
+    from eopf.product.core import EOVariable
 
-     if isinstance(eo_obj, EOVariable):
-         eov = EOVariable(
-             name=eo_obj.name,
-             data=da.transpose(eo_obj.data, axes=parameter),
-             dims=eo_obj.dims,
-             attrs=eo_obj.attrs,
-             parent=eo_obj.parent,
-         )
-         return eov
-     else:
-         return eo_obj
+    if isinstance(eo_obj, EOVariable):
+        eov = EOVariable(
+            name=eo_obj.name,
+            data=da.transpose(eo_obj.data, axes=parameter),
+            dims=eo_obj.dims,
+            attrs=eo_obj.attrs,
+            parent=eo_obj.parent,
+        )
+        return eov
+    else:
+        return eo_obj
 
 
 def _transformation_dimensions(eo_obj: "EOObject", parameter: Any) -> "EOObject":

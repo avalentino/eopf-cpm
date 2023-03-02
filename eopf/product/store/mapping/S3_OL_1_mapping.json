@@ -2454,7 +2454,7 @@
       "parameters": {
         "dimensions": [
           "rows",
-          "colums"
+          "columns"
         ]
       },
       "attributes": {

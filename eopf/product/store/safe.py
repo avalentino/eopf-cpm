@@ -214,7 +214,8 @@ class EOSafeStore(EOProductStore):
         ("dimensions", _transformation_dimensions),  # dimensions should be after dimension dependant tranfo
     ]
     DEFAULT_REVERSE_PARAMETERS_TRANSFORMATIONS_LIST: list[tuple[str, Callable[["EOObject", Any], "EOObject"]]] = [
-        ("dimensions", _transformation_dimensions),
+        ("transpose", _transformation_transpose),
+        ("dimensions", _transformation_dimensions),  # dimensions should be after dimension dependant tranfo
     ]
 
     # docstr-coverage: inherited

@@ -2452,10 +2452,16 @@
       "source_path": "geo_coordinates.nc:altitude",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "rows",
-          "columns"
-        ]
+        "dimensions": {
+            "eopf": [
+                "rows",
+                "columns"
+            ],
+            "safe": [
+                "tp_rows",
+                "tp_columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": -32768,

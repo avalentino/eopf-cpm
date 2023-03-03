@@ -213,6 +213,9 @@ class EOSafeStore(EOProductStore):
         ("transpose", _transformation_transpose),
         ("dimensions", _transformation_dimensions),  # dimensions should be after dimension dependant tranfo
     ]
+    DEFAULT_REVERSE_PARAMETERS_TRANSFORMATIONS_LIST: list[tuple[str, Callable[["EOObject", Any], "EOObject"]]] = [
+        ("dimensions", _transformation_dimensions),
+    ]
 
     # docstr-coverage: inherited
     def __init__(
@@ -221,6 +224,7 @@ class EOSafeStore(EOProductStore):
         store_factory: Optional[EOStoreFactory] = None,
         mapping_factory: Optional[EOMappingFactory] = None,
         parameters_transformations: Optional[list[tuple[str, Callable[["EOObject", Any], "EOObject"]]]] = None,
+        reverse_parameters_transformations: Optional[list[tuple[str, Callable[["EOObject", Any], "EOObject"]]]] = None,
     ) -> None:
         if store_factory is None:
             store_factory = EOStoreFactory(default_stores=True)
@@ -230,6 +234,10 @@ class EOSafeStore(EOProductStore):
             self._parameters_transformations = self.DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST
         else:
             self._parameters_transformations = parameters_transformations
+        if reverse_parameters_transformations is None:
+            self._reverse_parameters_transformations = self.DEFAULT_REVERSE_PARAMETERS_TRANSFORMATIONS_LIST
+        else:
+            self._reverse_parameters_transformations = reverse_parameters_transformations
         # FIXME Need to think of a way to manage urlak ospath on windows. Especially with the path in the json.
         super().__init__(url)
         self._accessor_manager = SafeMappingManager(url, store_factory, mapping_factory, self._reconversion_attrs)
@@ -299,7 +307,8 @@ class EOSafeStore(EOProductStore):
             raise StoreNotOpenError("Store must be open before access to it")
         for safe_path, accessor_path in self._accessor_manager.split_target_path(key):
             mapping_match_list = self._accessor_manager.get_accessors_from_mapping(safe_path)
-            for accessor, config_accessor_path, _ in mapping_match_list:
+            for accessor, config_accessor_path, conf in mapping_match_list:
+                value = self._reverse_apply_mapping_properties(value, conf)
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
                 # We should catch Key Error, and throw if the object isn't set in any of the accessors
@@ -403,6 +412,70 @@ class EOSafeStore(EOProductStore):
                 # We might want to catch Unimplemented/KeyError and throw one if none write_attrs suceed
                 accessor.write_attrs(config_accessor_path, attrs)
 
+    def _get_specific_properties(
+        self,
+        conf: dict[str, Any],
+        parameter_list: List[str],
+        specific_attr_name: str,
+    ) -> dict[str, Any]:
+        """Modify the conf such that only specific attributes are kept, those with specific_attr_name as key.
+        This is done upon applying dimension specific to eopf or to the safe
+
+        Parameters
+        ----------
+        conf: dict[str, Any]
+            dictionary to be modified
+        parameter_list: List[str]
+            list of conf keys where the filtering is carried
+        specific_attr_name: str
+            the attributes to be kept
+
+        Returns
+        -------
+        dict[str, Any]
+        """
+
+        for parameter in parameter_list:
+            if parameter in conf:
+                for k, v in conf[parameter].items():
+                    if isinstance(v, dict) and specific_attr_name in v.keys():
+                        conf[parameter][k] = v[specific_attr_name]
+
+        return conf
+
+    def _reverse_apply_mapping_properties(self, eo_obj: "EOObject", config: dict[str, Any]) -> "EOObject":
+        """Modify the eo_object according to the json data_mapping config.
+        This is done upon converting from EOZarr to legacy SAFE/SEN3
+
+        Parameters
+        ----------
+        eo_obj: EOObject
+            object to modify
+        config: dict
+            configuration to apply
+
+        Returns
+        -------
+        EOObject
+        """
+
+        # keep only eopf parameters
+        config = self._get_specific_properties(config, ["parameters"], "safe")
+
+        parameters = {}
+        if "parameters" in config:
+            parameters.update(config["parameters"])
+        if parameters == {}:
+            return eo_obj
+        for parameter_name, parameter_transformation in self._reverse_parameters_transformations:
+            try:
+                if parameter_name in parameters:
+                    eo_obj = parameter_transformation(eo_obj, parameters[parameter_name])
+            except Exception as err:
+                raise type(err)(f"Reverse applying parameter {parameter_name} failed") from err
+
+        return eo_obj
+
     def _apply_mapping_properties(self, eo_obj: "EOObject", config: dict[str, Any], debug_key: str) -> "EOObject":
         """Modify the eo_object according to the json data_mapping config.
 
@@ -417,6 +490,9 @@ class EOSafeStore(EOProductStore):
         -------
         EOObject
         """
+        # keep only safe parameters
+        config = self._get_specific_properties(config, ["parameters"], "eopf")
+
         # Should for example add the dims from the json config to an EOVariable.
         parameters = {}
         if "parameters" in config:

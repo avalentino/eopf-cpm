@@ -144,88 +144,88 @@
             </ns4:samplingParameters>
             <ns4:bandDescriptions bands="21">
               <ns3:band name="Oa01">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][0]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][0]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][0]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][0]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa02">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][1]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][1]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][1]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][1]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa03">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][2]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][2]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][2]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][2]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa04">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][3]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][3]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][3]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][3]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa05">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][4]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][4]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][4]['center_wavelength']  / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][4]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa06">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][5]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][5]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][5]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][5]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa07">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][6]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][6]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][6]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][6]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa08">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][7]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][7]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][7]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][7]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa09">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][8]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][8]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][8]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][8]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa10">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][9]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][9]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][9]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][9]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa11">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][10]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][10]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][10]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][10]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa12">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][11]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][11]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][11]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][11]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa13">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][12]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][12]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][12]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][12]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa14">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][13]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][13]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][13]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][13]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa15">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][14]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][14]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][14]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][14]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa16">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][15]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][15]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][15]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][15]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa17">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][16]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][16]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][16]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][16]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa18">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][17]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][17]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][17]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][17]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa19">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][18]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][18]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][18]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][18]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa20">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][19]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][19]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][19]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][19]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa21">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][20]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][20]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][20]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][20]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
             </ns4:bandDescriptions>
           </ns4:olciProductInformation>

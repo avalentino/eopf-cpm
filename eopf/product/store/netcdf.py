@@ -450,11 +450,13 @@ class EONetCDFDimensionAccessor(EOReadOnlyStore):
     def close(self) -> None:
         super().close()
         self._ds.close()
+        self._ds = None
 
     # docstr-coverage: inherited
     def open(self, mode: str = "r", **kwargs: Any) -> None:
         if mode != "r":
-            raise NotImplementedError
+            return
+            # raise NotImplementedError
 
         super().open(mode)
 
@@ -500,3 +502,9 @@ class EONetCDFDimensionAccessor(EOReadOnlyStore):
         Boolean
         """
         return False  # We don't want this store to be our default netcdf store.
+
+    # docstr-coverage: inherited
+    @reverse_formatable_method()
+    def __setitem__(self, key: str, value: "EOObject") -> None:
+        # FIXME this should be removed and safe store should not check write mode for writing
+        return

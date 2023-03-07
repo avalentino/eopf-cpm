@@ -148,10 +148,16 @@
       "source_path": "tie_geo_coordinates.nc:latitude",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "tp_rows",
-          "tp_columns"
-        ]
+        "dimensions":{
+            "eopf": [
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": -2147483648,
@@ -169,10 +175,16 @@
       "source_path": "tie_geo_coordinates.nc:longitude",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "tp_rows",
-          "tp_columns"
-        ]
+        "dimensions":{
+            "eopf": [
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": -2147483648,
@@ -456,10 +468,16 @@
       "source_path": "tie_geometries.nc:OAA",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "tp_rows",
-          "tp_columns"
-        ]
+        "dimensions":{
+            "eopf": [
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": -2147483648,
@@ -477,10 +495,16 @@
       "source_path": "tie_geometries.nc:OZA",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "tp_rows",
-          "tp_columns"
-        ]
+        "dimensions":{
+            "eopf": [
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": 4294967295,
@@ -498,10 +522,16 @@
       "source_path": "tie_geometries.nc:SAA",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "tp_rows",
-          "tp_columns"
-        ]
+        "dimensions":{
+            "eopf": [
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": -2147483648,
@@ -519,10 +549,16 @@
       "source_path": "tie_geometries.nc:SZA",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "tp_rows",
-          "tp_columns"
-        ]
+        "dimensions":{
+            "eopf": [
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": 4294967295,
@@ -584,17 +620,27 @@
       }
     },
     {
-      "short_name": "temperature_profile",
+      "short_name": "atmospheric_temperature_profile",
       "target_path": "/conditions/meteo/temperature_profile",
       "source_path": "tie_meteo.nc:atmospheric_temperature_profile",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "pressure_level",
-          "tp_rows",
-          "tp_columns"
-        ],
-        "transpose": [2,0,1]
+        "dimensions":{
+            "eopf": [
+                "pressure_level",
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns",
+                "tie_pressure_levels"
+            ]
+        },
+        "transpose":{
+            "eopf": [2,0,1],
+            "safe": [1,2,0]
+        }
       },
       "attributes": {
         "_FillValue": -1.0,
@@ -613,12 +659,22 @@
       "source_path": "tie_meteo.nc:horizontal_wind",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "wind_vector",
-          "tp_rows",
-          "tp_columns"
-        ],
-        "transpose": [2,0,1]
+        "dimensions": {
+            "eopf": [
+                "wind_vector",
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns",
+                "wind_vectors"
+            ]
+        },
+        "transpose":{
+            "eopf":[2,0,1],
+            "safe":[1,2,0]
+        }
       },
       "attributes": {
         "_FillValue": 9.969209968386869e+36,
@@ -635,10 +691,16 @@
       "source_path": "tie_meteo.nc:humidity",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "tp_rows",
-          "tp_columns"
-        ]
+        "dimensions":{
+            "eopf": [
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": -1.0,
@@ -656,9 +718,10 @@
       "source_path": "tie_meteo.nc:reference_pressure_level",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "presure_level"
-        ]
+        "dimensions":{
+            "eopf": ["presure_level"],
+            "safe": ["tie_pressure_levels"]
+        }
       },
       "attributes": {
         "_FillValue": -1.0,
@@ -676,10 +739,16 @@
       "source_path": "tie_meteo.nc:sea_level_pressure",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "tp_rows",
-          "tp_columns"
-        ]
+        "dimensions":{
+            "eopf": [
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": -1.0,
@@ -697,10 +766,16 @@
       "source_path": "tie_meteo.nc:total_columnar_water_vapour",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "tp_rows",
-          "tp_columns"
-        ]
+        "dimensions":{
+            "eopf": [
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": -1.0,
@@ -718,10 +793,16 @@
       "source_path": "tie_meteo.nc:total_ozone",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "tp_rows",
-          "tp_columns"
-        ]
+        "dimensions":{
+            "eopf": [
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": -1.0,
@@ -1018,8 +1099,8 @@
       "ocl_status": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:oclStatus",
       "sampling": {
         "along_track_time": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:alTimeSampling)",
-        "along_track_spatial": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:alSpatialSampling)",
-        "across_track_spatial": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:acSpatialSampling)",
+        "along_track_distance": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:alSpatialSampling)",
+        "across_track_distance": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:acSpatialSampling)",
         "rows_per_tiepoint": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:rowsPerTiePoint)",
         "columns_per_tiepoint": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:columnsPerTiePoint)"
       }

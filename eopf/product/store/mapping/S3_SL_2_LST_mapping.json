@@ -10,8 +10,64 @@
   },
   "data_mapping": [
     {
+      "short_name": "rows_tp",
+      "target_path": "/coordinates/rows_tp",
+      "source_path": "cartesian_tx.nc:rows_tx",
+      "item_format": "netcdf-dimension",
+      "parameters": {
+        "dimensions": [
+          "rows_tp"
+        ]
+      },
+      "attributes": {
+        "long_name": "rows of meteo grid"
+      }
+    },
+    {
+      "short_name": "columns_tp",
+      "target_path": "/coordinates/columns_tp",
+      "source_path": "cartesian_tx.nc:columns_tx",
+      "item_format": "netcdf-dimension",
+      "parameters": {
+        "dimensions": [
+          "columns_tp"
+        ]
+      },
+      "attributes": {
+        "long_name": "columns of meteo grid"
+      }
+	},
+    {
+      "short_name": "rows_in",
+      "target_path": "/coordinates/rows_in",
+      "source_path": "cartesian_in.nc:rows_in",
+      "item_format": "netcdf-dimension",
+      "parameters": {
+        "dimensions": [
+          "rows_in"
+        ]
+      },
+      "attributes": {
+        "long_name": "rows of image nadir view"
+      }
+    },
+    {
+      "short_name": "columns_in",
+      "target_path": "/coordinates/columns_in",
+      "source_path": "cartesian_in.nc:columns_in",
+      "item_format": "netcdf-dimension",
+      "parameters": {
+        "dimensions": [
+          "columns_in"
+        ]
+      },
+      "attributes": {
+        "long_name": "columns of image nadir view"
+      }
+    },
+    {
       "short_name": "x_in",
-      "target_path": "/coordinates/in/x_in",
+      "target_path": "/coordinates/x_in",
       "source_path": "cartesian_in.nc:x_in",
       "item_format": "netcdf",
       "parameters": {
@@ -23,7 +79,7 @@
       "attributes": {
         "_FillValue": -1000000,
         "add_offset": 0.0,
-        "long_name": "Geolocated x (across track) coordinate of detector FOV centre",
+        "long_name": "geolocated x (across track) coordinate of detector FOV centre",
         "scale_factor": 1.0,
         "units": "m",
         "valid_max": 1000000,
@@ -32,7 +88,7 @@
     },
     {
       "short_name": "y_in",
-      "target_path": "/coordinates/in/y_in",
+      "target_path": "/coordinates/y_in",
       "source_path": "cartesian_in.nc:y_in",
       "item_format": "netcdf",
       "parameters": {
@@ -44,7 +100,7 @@
       "attributes": {
         "_FillValue": -5000000,
         "add_offset": 0.0,
-        "long_name": "Geolocated y (along track) coordinate of detector FOV centre",
+        "long_name": "geolocated y (along track) coordinate of detector FOV centre",
         "scale_factor": 1.0,
         "units": "m",
         "valid_max": 100000000,
@@ -65,7 +121,7 @@
       "attributes": {
         "_FillValue": -32768,
         "add_offset": 0.0,
-        "long_name": "Surface elevation of detector FOV centre above reference ellipsoid",
+        "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
         "scale_factor": 1.0,
         "standard_name": "surface_altitude",
         "units": "m",
@@ -75,7 +131,7 @@
     },
     {
       "short_name": "latitude_in",
-      "target_path": "/coordinates/in/latitude_in",
+      "target_path": "/coordinates/latitude_in",
       "source_path": "geodetic_in.nc:latitude_in",
       "item_format": "netcdf",
       "parameters": {
@@ -87,7 +143,7 @@
       "attributes": {
         "_FillValue": -2147483648,
         "add_offset": 0.0,
-        "long_name": "Latitude of detector FOV centre on the earth's surface",
+        "long_name": "latitude of detector FOV centre on the earth's surface",
         "scale_factor": 1e-06,
         "standard_name": "latitude",
         "units": "degrees_north",
@@ -97,7 +153,7 @@
     },
     {
       "short_name": "longitude_in",
-      "target_path": "/coordinates/in/longitude_in",
+      "target_path": "/coordinates/longitude_in",
       "source_path": "geodetic_in.nc:longitude_in",
       "item_format": "netcdf",
       "parameters": {
@@ -109,7 +165,7 @@
       "attributes": {
         "_FillValue": -2147483648,
         "add_offset": 0.0,
-        "long_name": "Longitude of detector FOV centre on the earth's surface",
+        "long_name": "longitude of detector FOV centre on the earth's surface",
         "scale_factor": 1e-06,
         "standard_name": "longitude",
         "units": "degrees_east",
@@ -118,53 +174,53 @@
       }
     },
     {
-      "short_name": "x_tx",
-      "target_path": "/coordinates/tx/x_tx",
+      "short_name": "x_tp",
+      "target_path": "/coordinates/x_tp",
       "source_path": "cartesian_tx.nc:x_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Geolocated x (across track) coordinate of detector FOV centre",
+        "long_name": "geolocated x (across track) coordinate of detector FOV centre",
         "units": "m"
       }
     },
     {
-      "short_name": "y_tx",
-      "target_path": "/coordinates/tx/y_tx",
+      "short_name": "y_tp",
+      "target_path": "/coordinates/y_tp",
       "source_path": "cartesian_tx.nc:y_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Geolocated y (along track) coordinate of detector FOV centre",
+        "long_name": "geolocated y (along track) coordinate of detector FOV centre",
         "units": "m"
       }
     },
     {
-      "short_name": "latitude_tx",
-      "target_path": "/coordinates/tx/latitude_tx",
+      "short_name": "latitude_tp",
+      "target_path": "/coordinates/latitude_tp",
       "source_path": "geodetic_tx.nc:latitude_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Latitude of detector FOV centre on the earth's surface",
+        "long_name": "latitude of detector FOV centre on the earth's surface",
         "standard_name": "latitude",
         "units": "degrees_north",
         "valid_max": 90.0,
@@ -172,19 +228,19 @@
       }
     },
     {
-      "short_name": "longitude_tx",
-      "target_path": "/coordinates/tx/longitude_tx",
+      "short_name": "longitude_tp",
+      "target_path": "/coordinates/longitude_tp",
       "source_path": "geodetic_tx.nc:longitude_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Longitude of detector FOV centre on the earth's surface",
+        "long_name": "longitude of detector FOV centre on the earth's surface",
         "standard_name": "longitude",
         "units": "degrees_east",
         "valid_max": 180.0,
@@ -192,8 +248,22 @@
       }
     },
     {
+      "short_name": "orphan_pixels_in",
+      "target_path": "/coordinates/orphan_pixels_in",
+      "source_path": "cartesian_in.nc:orphan_pixels_in",
+      "item_format": "netcdf-dimension",
+      "parameters": {
+        "dimensions": [
+          "orphan_pixels_in"
+        ]
+      },
+      "attributes": {
+        "long_name": "columns of orphan nadir view"
+      }
+    }, 
+    {
       "short_name": "x_orphan_in",
-      "target_path": "/coordinates/orphan/x_orphan_in",
+      "target_path": "/coordinates/x_orphan_in",
       "source_path": "cartesian_in.nc:x_orphan_in",
       "item_format": "netcdf",
       "parameters": {
@@ -205,7 +275,7 @@
       "attributes": {
         "_FillValue": -1000000,
         "add_offset": 0.0,
-        "long_name": "Geolocated x (across track) coordinate of detector FOV centre",
+        "long_name": "geolocated x (across track) coordinate of detector FOV centre",
         "scale_factor": 1.0,
         "units": "m",
         "valid_max": 1000000,
@@ -214,7 +284,7 @@
     },
     {
       "short_name": "y_orphan_in",
-      "target_path": "/coordinates/orphan/y_orphan_in",
+      "target_path": "/coordinates/y_orphan_in",
       "source_path": "cartesian_in.nc:y_orphan_in",
       "item_format": "netcdf",
       "parameters": {
@@ -226,7 +296,7 @@
       "attributes": {
         "_FillValue": -5000000,
         "add_offset": 0.0,
-        "long_name": "Geolocated y (along track) coordinate of detector FOV centre",
+        "long_name": "geolocated y (along track) coordinate of detector FOV centre",
         "scale_factor": 1.0,
         "units": "m",
         "valid_max": 100000000,
@@ -247,7 +317,7 @@
       "attributes": {
         "_FillValue": -32768,
         "add_offset": 0.0,
-        "long_name": "Surface elevation of detector FOV centre above reference ellipsoid",
+        "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
         "scale_factor": 1.0,
         "standard_name": "surface_altitude",
         "units": "m",
@@ -257,7 +327,7 @@
     },
     {
       "short_name": "latitude_orphan_in",
-      "target_path": "/coordinates/orphan/latitude_orphan_in",
+      "target_path": "/coordinates/latitude_orphan_in",
       "source_path": "geodetic_in.nc:latitude_orphan_in",
       "item_format": "netcdf",
       "parameters": {
@@ -269,7 +339,7 @@
       "attributes": {
         "_FillValue": -2147483648,
         "add_offset": 0.0,
-        "long_name": "Latitude of detector FOV centre on the earth's surface",
+        "long_name": "latitude of detector FOV centre on the earth's surface",
         "scale_factor": 9.999999974752427e-07,
         "standard_name": "latitude",
         "units": "degrees_north",
@@ -279,7 +349,7 @@
     },
     {
       "short_name": "longitude_orphan_in",
-      "target_path": "/coordinates/orphan/longitude_orphan_in",
+      "target_path": "/coordinates/longitude_orphan_in",
       "source_path": "geodetic_in.nc:longitude_orphan_in",
       "item_format": "netcdf",
       "parameters": {
@@ -291,7 +361,7 @@
       "attributes": {
         "_FillValue": -2147483648,
         "add_offset": 0.0,
-        "long_name": "Longitude of detector FOV centre on the earth's surface",
+        "long_name": "longitude of detector FOV centre on the earth's surface",
         "scale_factor": 9.999999974752427e-07,
         "standard_name": "longitude",
         "units": "degrees_east",
@@ -449,7 +519,7 @@
       "attributes": {
         "_FillValue": -32768,
         "add_offset": 0.5,
-        "long_name": "Probability of cloud in pixel (single view)",
+        "long_name": "probability of cloud in pixel (single view)",
         "scale_factor": 0.005,
         "valid_max": 19900,
         "valid_min": -20100
@@ -572,6 +642,34 @@
       }
     },
     {
+      "short_name": "rows_tn",
+      "target_path": "/coordinates/rows_tn",
+      "source_path": "geometry_tn.nc:rows_tn",
+      "item_format": "netcdf-dimension",
+      "parameters": {
+        "dimensions": [
+          "rows_tn"
+        ]
+      },
+      "attributes": {
+        "long_name": "rows of solar nadir view"
+      }
+    }, 
+    {
+      "short_name": "columns_tn",
+      "target_path": "/coordinates/columns_tn",
+      "source_path": "geometry_tn.nc:columns_tn",
+      "item_format": "netcdf-dimension",
+      "parameters": {
+        "dimensions": [
+          "columns_tn"
+        ]
+      },
+      "attributes": {
+        "long_name": "columns of solar nadir view"
+      }
+    }, 
+    {
       "short_name": "sat_azimuth_tn",
       "target_path": "/conditions/geometry/sat_azimuth_tn",
       "source_path": "geometry_tn.nc:sat_azimuth_tn",
@@ -584,7 +682,7 @@
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Satellite azimuth angle",
+        "long_name": "satellite azimuth angle",
         "standard_name": "sensor_azimuth_angle",
         "units": "degrees"
       }
@@ -602,7 +700,7 @@
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Distance from satellite to surface",
+        "long_name": "distance from satellite to surface",
         "units": "m"
       }
     },
@@ -619,7 +717,7 @@
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Satellite zenith angle",
+        "long_name": "satellite zenith angle",
         "standard_name": "sensor_zenith_angle",
         "units": "degrees"
       }
@@ -637,7 +735,7 @@
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Solar azimuth angle",
+        "long_name": "solar azimuth angle",
         "standard_name": "solar_azimuth_angle",
         "units": "degrees"
       }
@@ -655,7 +753,7 @@
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Distance from sun to surface",
+        "long_name": "distance from sun to surface",
         "units": "m"
       }
     },
@@ -672,7 +770,7 @@
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Solar zenith angle",
+        "long_name": "solar zenith angle",
         "standard_name": "solar_zenith_angle",
         "units": "degrees"
       }
@@ -690,7 +788,7 @@
       },
       "attributes": {
         "_FillValue": 255,
-        "long_name": "Gridded pixel detector number"
+        "long_name": "gridded pixel detector number"
       }
     },
     {
@@ -705,7 +803,7 @@
       },
       "attributes": {
         "_FillValue": -2147483648,
-        "long_name": "Offset between scan index and corresponding ISP scan count"
+        "long_name": "offset between scan index and corresponding ISP scan count"
       }
     },
     {
@@ -721,7 +819,7 @@
       },
       "attributes": {
         "_FillValue": 65535,
-        "long_name": "Gridded pixel number"
+        "long_name": "gridded pixel number"
       }
     },
     {
@@ -737,7 +835,7 @@
       },
       "attributes": {
         "_FillValue": 65535,
-        "long_name": "Pixel scan number"
+        "long_name": "pixel scan number"
       }
     },
     {
@@ -753,7 +851,7 @@
       },
       "attributes": {
         "_FillValue": 255,
-        "long_name": "Gridded pixel detector number"
+        "long_name": "gridded pixel detector number"
       }
     },
     {
@@ -769,7 +867,7 @@
       },
       "attributes": {
         "_FillValue": 65535,
-        "long_name": "Gridded pixel number"
+        "long_name": "gridded pixel number"
       }
     },
     {
@@ -785,7 +883,7 @@
       },
       "attributes": {
         "_FillValue": 65535,
-        "long_name": "Pixel scan number"
+        "long_name": "pixel scan number"
       }
     },
     {
@@ -802,7 +900,7 @@
       "attributes": {
         "_FillValue": -32768,
         "add_offset": 0.0,
-        "long_name": "Gridded locally correlated LST uncertainties due to atmospheric fitting",
+        "long_name": "gridded locally correlated LST uncertainties due to atmospheric fit",
         "scale_factor": 0.0020000000949949026,
         "units": "K",
         "valid_max": 4000,
@@ -823,7 +921,7 @@
       "attributes": {
         "_FillValue": -32768,
         "add_offset": 0.0,
-        "long_name": "Gridded locally correlated LST uncertainties due to geolocation",
+        "long_name": "gridded locally correlated LST uncertainties due to geolocation",
         "scale_factor": 0.0020000000949949026,
         "units": "K",
         "valid_max": 4000,
@@ -844,7 +942,7 @@
       "attributes": {
         "_FillValue": -32768,
         "add_offset": 0.0,
-        "long_name": "Gridded locally correlated LST uncertainties due to fractional vegetation",
+        "long_name": "gridded locally correlated LST uncertainties due to fractional vegetation",
         "scale_factor": 0.0020000000949949026,
         "units": "K",
         "valid_max": 4000,
@@ -865,7 +963,7 @@
       "attributes": {
         "_FillValue": -32768,
         "add_offset": 0.0,
-        "long_name": "Gridded locally correlated LST uncertainties from pre-launch calibration",
+        "long_name": "gridded locally correlated LST uncertainties from pre-launch calibration",
         "scale_factor": 0.0020000000949949026,
         "units": "K",
         "valid_max": 4000,
@@ -886,7 +984,7 @@
       "attributes": {
         "_FillValue": -32768,
         "add_offset": 0.0,
-        "long_name": "Gridded uncorrelated LST uncertainties from on-board calibration",
+        "long_name": "gridded uncorrelated LST uncertainties from on-board calibration",
         "scale_factor": 0.0020000000949949026,
         "units": "K",
         "valid_max": 4000,
@@ -907,7 +1005,7 @@
       "attributes": {
         "_FillValue": -32768,
         "add_offset": 0.0,
-        "long_name": "Gridded large systematic LST uncertainties",
+        "long_name": "gridded large systematic LST uncertainties",
         "scale_factor": 0.0020000000949949026,
         "units": "K",
         "valid_max": 4000,
@@ -928,7 +1026,7 @@
       "attributes": {
         "_FillValue": -32768,
         "add_offset": 0.0,
-        "long_name": "Ungridded locally correlated LST uncertainties due to atmospheric fitting",
+        "long_name": "ungridded locally correlated LST uncertainties due to atmospheric fit",
         "scale_factor": 0.0020000000949949026,
         "units": "K",
         "valid_max": 4000,
@@ -949,7 +1047,7 @@
       "attributes": {
         "_FillValue": -32768,
         "add_offset": 0.0,
-        "long_name": "Ungridded locally correlated LST uncertainties due to geolocation",
+        "long_name": "ungridded locally correlated LST uncertainties due to geolocation",
         "scale_factor": 0.0020000000949949026,
         "units": "K",
         "valid_max": 4000,
@@ -970,7 +1068,7 @@
       "attributes": {
         "_FillValue": -32768,
         "add_offset": 0.0,
-        "long_name": "Ungridded locally correlated LST uncertainties due to fractional vegetation",
+        "long_name": "ungridded locally correlated LST uncertainties due to fractional vegetation",
         "scale_factor": 0.0020000000949949026,
         "units": "K",
         "valid_max": 4000,
@@ -991,7 +1089,7 @@
       "attributes": {
         "_FillValue": -32768,
         "add_offset": 0.0,
-        "long_name": "Ungridded locally correlated LST uncertainties from pre-lauch calibration",
+        "long_name": "ungridded locally correlated LST uncertainties from pre-lauch calibration",
         "scale_factor": 0.0020000000949949026,
         "units": "K",
         "valid_max": 4000,
@@ -1012,7 +1110,7 @@
       "attributes": {
         "_FillValue": -32768,
         "add_offset": 0.0,
-        "long_name": "Ungridded uncorrelated LST uncertainties from on-board calibration",
+        "long_name": "ungridded uncorrelated LST uncertainties from on-board calibration",
         "scale_factor": 0.0020000000949949026,
         "units": "K",
         "valid_max": 4000,
@@ -1033,7 +1131,7 @@
       "attributes": {
         "_FillValue": -32768,
         "add_offset": 0.0,
-        "long_name": "Ungridded large systematic LST uncertainties",
+        "long_name": "ungridded large systematic LST uncertainties",
         "scale_factor": 0.0020000000949949026,
         "units": "K",
         "valid_max": 4000,
@@ -1127,7 +1225,7 @@
           27,
           28
         ],
-        "long_name": "Gridded GlobCover surface classification code"
+        "long_name": "gridded globcover surface classification code"
       }
     },
     {
@@ -1141,7 +1239,7 @@
         ]
       },
       "attributes": {
-        "flag_meanings": "not_recognised not_validated limited_validation fully_validated",
+        "flag_meanings": "not_recognised not_validated partially_validated fully_validated",
         "flag_values": [
           -1,
           0,
@@ -1165,7 +1263,7 @@
       "attributes": {
         "_FillValue": -32768,
         "add_offset": 0.5,
-        "long_name": "Gridded fractional vegetation cover",
+        "long_name": "gridded fractional vegetation cover",
         "scale_factor": 1.9999999494757503e-05,
         "standard_name": "vegetation_area_fraction",
         "valid_max": 25000,
@@ -1229,7 +1327,7 @@
       "attributes": {
         "flag_meanings": "0",
         "flag_values": 0,
-        "long_name": "Ungridded GlobCover surface classification code"
+        "long_name": "ungridded globcover surface classification code"
       }
     },
     {
@@ -1246,7 +1344,7 @@
       "attributes": {
         "_FillValue": -32768,
         "add_offset": 0.5,
-        "long_name": "Ungridded fractional vegetation cover",
+        "long_name": "ungridded fractional vegetation cover",
         "scale_factor": 1.9999999494757503e-05,
         "standard_name": "vegetation_area_fraction",
         "valid_max": 25000,
@@ -1254,36 +1352,69 @@
       }
     },
     {
-      "short_name": "cloud_fraction_tx",
-      "target_path": "/conditions/meteo/cloud_fraction_tx",
+      "short_name": "t_series",
+      "target_path": "/conditions/meteo/t_series",
+      "source_path": "met_tx.nc:t_series",
+      "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "t_series"
+        ]
+      },
+      "attributes": {
+        "_FillValue": -32768,
+        "axis": "T",
+        "long_name": "synoptic times of time series fields",
+        "standard_name": "time",
+        "units": "hours since 2022-06-21T03:00:00.000000Z"
+      }
+    },
+    {
+      "short_name": "t_single",
+      "target_path": "/conditions/meteo/t_single",
+      "source_path": "met_tx.nc:t_single",
+      "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "t_single"
+        ]
+      },
+      "attributes": {
+        "_FillValue": -32768,
+        "axis": "T",
+        "long_name": "synoptic time of single time fields",
+        "standard_name": "time",
+        "units": "hours since 2022-06-21T03:00:00.000000Z"
+      }
+    },
+    {
+      "short_name": "cloud_fraction_tp",
+      "target_path": "/conditions/meteo/cloud_fraction_tp",
       "source_path": "met_tx.nc:cloud_fraction_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
-          "t_single",
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Fractional cloud cover",
+        "long_name": "fractional cloud cover",
         "model": "ECMWF_F",
         "parameter": "164",
         "standard_name": "cloud_area_fraction"
       }
     },
     {
-      "short_name": "dew_point_tx",
-      "target_path": "/conditions/meteo/dew_point_tx",
+      "short_name": "dew_point_tp",
+      "target_path": "/conditions/meteo/dew_point_tp",
       "source_path": "met_tx.nc:dew_point_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
-          "t_single",
-          "z_atmos",
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
@@ -1296,100 +1427,98 @@
       }
     },
     {
-      "short_name": "east_west_stress_tx",
-      "target_path": "/conditions/meteo/east_west_stress_tx",
+      "short_name": "east_west_stress_tp",
+      "target_path": "/conditions/meteo/east_west_stress_tp",
       "source_path": "met_tx.nc:east_west_stress_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
           "t_series",
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "East-west integrated surface wind stress",
+        "long_name": "east-west integrated surface wind stress",
         "model": "ECMWF_F",
         "parameter": "180",
         "units": "N m-2 s"
       }
     },
     {
-      "short_name": "latent_heat_tx",
-      "target_path": "/conditions/meteo/latent_heat_tx",
+      "short_name": "latent_heat_tp",
+      "target_path": "/conditions/meteo/latent_heat_tp",
       "source_path": "met_tx.nc:latent_heat_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
           "t_series",
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Integrated surface latent heat flux",
+        "long_name": "integrated surface latent heat flux",
         "model": "ECMWF_F",
         "parameter": "147",
         "units": "W m-2 s"
       }
     },
     {
-      "short_name": "north_south_stress_tx",
-      "target_path": "/conditions/meteo/north_south_stress_tx",
+      "short_name": "north_south_stress_tp",
+      "target_path": "/conditions/meteo/north_south_stress_tp",
       "source_path": "met_tx.nc:north_south_stress_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
           "t_series",
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "North-south integrated surface wind stress",
+        "long_name": "north-south integrated surface wind stress",
         "model": "ECMWF_F",
         "parameter": "181",
         "units": "N m-2 s"
       }
     },
     {
-      "short_name": "sea_ice_fraction_tx",
-      "target_path": "/conditions/meteo/sea_ice_fraction_tx",
+      "short_name": "sea_ice_fraction_tp",
+      "target_path": "/conditions/meteo/sea_ice_fraction_tp",
       "source_path": "met_tx.nc:sea_ice_fraction_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
-          "t_single",
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Sea ice fraction",
+        "long_name": "sea ice fraction",
         "model": "ECMWF_F",
         "parameter": "31",
         "standard_name": "sea_ice_area_fraction"
       }
     },
     {
-      "short_name": "sea_surface_temperature_tx",
-      "target_path": "/conditions/meteo/sea_surface_temperature_tx",
+      "short_name": "sea_surface_temperature_tp",
+      "target_path": "/conditions/meteo/sea_surface_temperature_tp",
       "source_path": "met_tx.nc:sea_surface_temperature_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
-          "t_single",
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Sea surface temperature",
+        "long_name": "sea surface temperature",
         "model": "ECMWF_F",
         "parameter": "34",
         "standard_name": "sea_surface_temperature",
@@ -1397,40 +1526,39 @@
       }
     },
     {
-      "short_name": "sensible_heat_tx",
-      "target_path": "/conditions/meteo/sensible_heat_tx",
+      "short_name": "sensible_heat_tp",
+      "target_path": "/conditions/meteo/sensible_heat_tp",
       "source_path": "met_tx.nc:sensible_heat_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
           "t_series",
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Integrated surface sensible heat flux",
+        "long_name": "integrated surface sensible heat flux",
         "model": "ECMWF_F",
         "parameter": "146",
         "units": "W m-2 s"
       }
     },
     {
-      "short_name": "skin_temperature_tx",
-      "target_path": "/conditions/meteo/skin_temperature_tx",
+      "short_name": "skin_temperature_tp",
+      "target_path": "/conditions/meteo/skin_temperature_tp",
       "source_path": "met_tx.nc:skin_temperature_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
-          "t_single",
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Skin temperature",
+        "long_name": "skin temperature",
         "model": "ECMWF_F",
         "parameter": "235",
         "standard_name": "surface_temperature",
@@ -1438,20 +1566,19 @@
       }
     },
     {
-      "short_name": "snow_albedo_tx",
-      "target_path": "/conditions/meteo/snow_albedo_tx",
+      "short_name": "snow_albedo_tp",
+      "target_path": "/conditions/meteo/snow_albedo_tp",
       "source_path": "met_tx.nc:snow_albedo_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
-          "t_single",
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Snow albedo",
+        "long_name": "snow albedo",
         "model": "ECMWF_F",
         "parameter": "32",
         "standard_name": "surface_albedo_assuming_deep_snow"
@@ -1464,30 +1591,28 @@
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
-          "t_single",
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Snow liquid water equivalent depth",
+        "long_name": "snow liquid water equivalent depth",
         "model": "ECMWF_F",
         "parameter": "141",
         "standard_name": "lwe_thickness_of_surface_snow_amount",
-        "units": "metre"
+        "units": "m"
       }
     },
     {
-      "short_name": "soil_wetness_tx",
-      "target_path": "/conditions/meteo/soil_wetness_tx",
+      "short_name": "soil_wetness_tp",
+      "target_path": "/conditions/meteo/soil_wetness_tp",
       "source_path": "met_tx.nc:soil_wetness_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
-          "t_single",
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
@@ -1496,45 +1621,62 @@
         "model": "ECMWF_F",
         "parameter": "39",
         "standard_name": "lwe_thickness_of_moisture_content_of_soil_layer",
-        "units": "metre"
+        "units": "m"
       }
     },
     {
-      "short_name": "solar_radiation_tx",
-      "target_path": "/conditions/meteo/solar_radiation_tx",
+      "short_name": "solar_radiation_tp",
+      "target_path": "/conditions/meteo/solar_radiation_tp",
       "source_path": "met_tx.nc:solar_radiation_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
           "t_series",
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Integrated surface solar radiation",
+        "long_name": "integrated surface solar radiation",
         "model": "ECMWF_F",
         "parameter": "176",
         "units": "W m-2 s"
       }
     },
     {
-      "short_name": "specific_humidity_tx",
-      "target_path": "/conditions/meteo/specific_humidity_tx",
+      "short_name": "p_atmos",
+      "target_path": "/conditions/meteo/p_atmos",
+      "source_path": "met_tx.nc:p_atmos",
+      "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "p_atmos"
+        ]
+      },
+      "attributes": {
+        "_FillValue": -32768,
+        "axis": "Z",
+        "long_name": "atmospheric pressure level coordinates",
+        "standard_name": "air_pressure",
+        "units": "hPa"
+      }
+    },
+    {
+      "short_name": "specific_humidity_tp",
+      "target_path": "/conditions/meteo/specific_humidity_tp",
       "source_path": "met_tx.nc:specific_humidity_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
-          "t_single",
           "p_atmos",
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Specific humidity profile (kg/kg)",
+        "long_name": "specific humidity profile",
         "model": "ECMWF_F",
         "parameter": "133",
         "standard_name": "specific_humidity",
@@ -1542,20 +1684,19 @@
       }
     },
     {
-      "short_name": "surface_pressure_tx",
-      "target_path": "/conditions/meteo/surface_pressure_tx",
+      "short_name": "surface_pressure_tp",
+      "target_path": "/conditions/meteo/surface_pressure_tp",
       "source_path": "met_tx.nc:surface_pressure_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
-          "t_single",
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Surface pressure",
+        "long_name": "surface atmospheric pressure",
         "model": "ECMWF_F",
         "parameter": "134",
         "standard_name": "surface_air_pressure",
@@ -1563,21 +1704,20 @@
       }
     },
     {
-      "short_name": "temperature_profile_tx",
-      "target_path": "/conditions/meteo/temperature_profile_tx",
+      "short_name": "temperature_profile_tp",
+      "target_path": "/conditions/meteo/temperature_profile_tp",
       "source_path": "met_tx.nc:temperature_profile_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
-          "t_single",
           "p_atmos",
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Atmospheric temperature profile",
+        "long_name": "atmospheric temperature profile",
         "model": "ECMWF_F",
         "parameter": "130",
         "standard_name": "air_temperature",
@@ -1585,16 +1725,14 @@
       }
     },
     {
-      "short_name": "temperature_tx",
-      "target_path": "/conditions/meteo/temperature_tx",
+      "short_name": "temperature_tp",
+      "target_path": "/conditions/meteo/temperature_tp",
       "source_path": "met_tx.nc:temperature_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
-          "t_single",
-          "z_atmos",
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
@@ -1607,40 +1745,39 @@
       }
     },
     {
-      "short_name": "thermal_radiation_tx",
-      "target_path": "/conditions/meteo/thermal_radiation_tx",
+      "short_name": "thermal_radiation_tp",
+      "target_path": "/conditions/meteo/thermal_radiation_tp",
       "source_path": "met_tx.nc:thermal_radiation_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
           "t_series",
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Integrated surface thermal radiation",
+        "long_name": "integrated surface thermal radiation",
         "model": "ECMWF_F",
         "parameter": "177",
         "units": "W m-2 s"
       }
     },
     {
-      "short_name": "total_column_ozone_tx",
-      "target_path": "/conditions/meteo/total_column_ozone_tx",
+      "short_name": "total_column_ozone_tp",
+      "target_path": "/conditions/meteo/total_column_ozone_tp",
       "source_path": "met_tx.nc:total_column_ozone_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
-          "t_single",
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Total column ozone",
+        "long_name": "total column atmospheric ozone",
         "model": "ECMWF_F",
         "parameter": "206",
         "standard_name": "atmosphere_mass_content_of_ozone",
@@ -1648,20 +1785,19 @@
       }
     },
     {
-      "short_name": "total_column_water_vapour_tx",
-      "target_path": "/conditions/meteo/total_column_water_vapour_tx",
+      "short_name": "total_column_water_vapour_tp",
+      "target_path": "/conditions/meteo/total_column_water_vapour_tp",
       "source_path": "met_tx.nc:total_column_water_vapour_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
-          "t_single",
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Total column water vapour",
+        "long_name": "total column atmospheric water vapour",
         "model": "ECMWF_F",
         "parameter": "137",
         "standard_name": "atmosphere_water_vapor_content",
@@ -1669,16 +1805,15 @@
       }
     },
     {
-      "short_name": "u_wind_tx",
-      "target_path": "/conditions/meteo/u_wind_tx",
+      "short_name": "u_wind_tp",
+      "target_path": "/conditions/meteo/u_wind_tp",
       "source_path": "met_tx.nc:u_wind_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
           "t_series",
-          "z_wind",
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
@@ -1691,16 +1826,15 @@
       }
     },
     {
-      "short_name": "v_wind_tx",
-      "target_path": "/conditions/meteo/v_wind_tx",
+      "short_name": "v_wind_tp",
+      "target_path": "/conditions/meteo/v_wind_tp",
       "source_path": "met_tx.nc:v_wind_tx",
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
           "t_series",
-          "z_wind",
-          "rows_tx",
-          "columns_tx"
+          "rows_tp",
+          "columns_tp"
         ]
       },
       "attributes": {
@@ -1781,7 +1915,7 @@
           1024
         ],
         "flag_meanings": "ISP_absent pixel_absent not_decompressed no_signal saturation invalid_radiance no_parameters unfilled_pixel LST_underflow LST_overflow biome",
-        "long_name": "Gridded LST pixel exception flags"
+        "long_name": "gridded LST pixel exception flags"
       }
     },
     {
@@ -1853,7 +1987,7 @@
           1024
         ],
         "flag_meanings": "ISP_absent pixel_absent not_decompressed no_signal saturation invalid_radiance no_parameters unfilled_pixel LST_underflow LST_overflow biome",
-        "long_name": "Ungridded LST pixel exception flags"
+        "long_name": "ungridded LST pixel exception flags"
       }
     },
     {
@@ -1868,7 +2002,7 @@
       },
       "attributes": {
         "_FillValue": -2147483648,
-        "long_name": "First pixel acquisition in nadir view relative to SCANSYNC"
+        "long_name": "first pixel acquisition in nadir view relative to SCANSYNC"
       }
     },
     {
@@ -1883,7 +2017,7 @@
       },
       "attributes": {
         "_FillValue": 65535,
-        "long_name": "Scan number of the first nadir scan contributing to each line",
+        "long_name": "scan number of the first nadir scan contributing to each line",
         "valid_max": 19353,
         "valid_min": 0
       }
@@ -1900,7 +2034,7 @@
       },
       "attributes": {
         "_FillValue": 65535,
-        "long_name": "Scan number of the last nadir scan contributing to each line",
+        "long_name": "scan number of the last nadir scan contributing to each line",
         "valid_max": 19353,
         "valid_min": 0
       }
@@ -1917,7 +2051,7 @@
       },
       "attributes": {
         "_FillValue": -9223372036854775808,
-        "long_name": "Time at SCANSYNC of the last scan contributing to each nadir image row",
+        "long_name": "time at SCANSYNC of the last scan contributing to each nadir image row",
         "standard_name": "time",
         "units": "microseconds since 2000-01-01T00:00:00Z"
       }
@@ -1934,7 +2068,7 @@
       },
       "attributes": {
         "_FillValue": -9223372036854775808,
-        "long_name": "Time at SCANSYNC of the first scan contributing to each nadir image row",
+        "long_name": "time at SCANSYNC of the first scan contributing to each nadir image row",
         "standard_name": "time",
         "units": "microseconds since 2000-01-01T00:00:00Z"
       }
@@ -1951,7 +2085,7 @@
       },
       "attributes": {
         "_FillValue": -2147483648,
-        "long_name": "First pixel acquisition in oblique view relative to SCANSYNC"
+        "long_name": "first pixel acquisition in oblique view relative to SCANSYNC"
       }
     },
     {
@@ -1966,7 +2100,7 @@
       },
       "attributes": {
         "_FillValue": 65535,
-        "long_name": "Scan number of the first oblique scan contributing to each line",
+        "long_name": "scan number of the first oblique scan contributing to each line",
         "valid_max": 19353,
         "valid_min": 0
       }
@@ -1983,7 +2117,7 @@
       },
       "attributes": {
         "_FillValue": 65535,
-        "long_name": "Scan number of the last oblique scan contributing to each line",
+        "long_name": "scan number of the last oblique scan contributing to each line",
         "valid_max": 19353,
         "valid_min": 0
       }
@@ -2000,7 +2134,7 @@
       },
       "attributes": {
         "_FillValue": -9223372036854775808,
-        "long_name": "Time at SCANSYNC of the last scan contributing to each oblique image row",
+        "long_name": "time at SCANSYNC of the last scan contributing to each oblique image row",
         "standard_name": "time",
         "units": "microseconds since 2000-01-01T00:00:00Z"
       }
@@ -2017,7 +2151,7 @@
       },
       "attributes": {
         "_FillValue": -9223372036854775808,
-        "long_name": "Time at SCANSYNC of the first scan contributing to each oblique image row",
+        "long_name": "time at SCANSYNC of the first scan contributing to each oblique image row",
         "standard_name": "time",
         "units": "microseconds since 2000-01-01T00:00:00Z"
       }
@@ -2034,7 +2168,7 @@
       },
       "attributes": {
         "_FillValue": "NaN",
-        "long_name": "Time sampling interval for pixels along each scan",
+        "long_name": "time sampling interval for pixels along each scan",
         "units": "us"
       }
     },
@@ -2050,7 +2184,7 @@
       },
       "attributes": {
         "_FillValue": -2147483648,
-        "long_name": "Scan period, defined as a complete rotation of the scan mirrors consisting of exactly 3670 1km (or 7340 500m) pixel acquisitions",
+        "long_name": "scan period, defined as a complete rotation of the scan mirrors consisting of exactly 3670 1km (or 7340 500m) pixel acquisitions",
         "units": "us"
       }
     },
@@ -2066,7 +2200,7 @@
       },
       "attributes": {
         "_FillValue": -9223372036854775808,
-        "long_name": "Time at which the sub-satellite point crosses the image row",
+        "long_name": "time at which the sub-satellite point crosses the image row",
         "standard_name": "time",
         "units": "microseconds since 2000-01-01T00:00:00Z"
       }
@@ -2083,12 +2217,12 @@
       }
     },
     {
-      "short_name": "conditions_metadata",
-      "target_path": "conditions",
-      "source_path": "xfdumanifest.xml:conditions",
+      "short_name": "other_metadata",
+      "target_path": "",
+      "source_path": "xfdumanifest.xml",
       "item_format": "xmlmetadata",
       "accessor_config": {
-        "mapping": "conditions_metadata",
+        "mapping": "other_metadata",
         "namespaces": "namespaces",
         "path_template": "manifest_template_path"
       }
@@ -2096,7 +2230,7 @@
     {
       "short_name": "processing_history",
       "target_path": "conditions",
-      "source_path": "xfdumanifest.xml:conditions",
+      "source_path": "xfdumanifest.xml",
       "item_format": "xmlmetadata",
       "accessor_config": {
         "mapping": "processing_history",
@@ -2109,7 +2243,12 @@
     "type": "Text(Feature)",
     "stac_version": "Text(1.0.0)",
     "stac_extensions": [
-      "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)"
+      "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
+      "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
+      "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
+      "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
+      "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
+      "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
     ],
     "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
     "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList)",
@@ -2121,6 +2260,7 @@
       "created": "to_ISO8601(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:creationTime)",
       "platform": "concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:number)",
       "instrument": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:familyName/@abbreviation",
+      "mission": "Text(Sentinel-3)",
       "providers": [
         {
           "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L2 Product']/sentinel-safe:processing/sentinel-safe:facility/@name",
@@ -2135,116 +2275,127 @@
           ]
         }
       ],
+      "eopf:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
+      "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
+      "eopf:processing_baseline": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline)",
+      "eopf:collection": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:baselineCollection",
+      "eopf:type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productType",
+      "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
+      "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
+      "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection",
+      "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier",
+      "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L1 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware",
+      "processing:software": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L1 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software",
+      "processing:level": "Text(L2)",
       "eopf:resolutions": {
-        "RR": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:resolution/slstr:spatialResolution)"
+        "LST": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:resolution/slstr:spatialResolution)"
       },
-      "eopf:product": {
-        "name": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
-        "type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productType",
-        "timeliness": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
-        "collection": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:baselineCollection",
-        "instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
-        "absolute_orbit_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
-        "relative_orbit_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
-        "ground_track_direction": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection",
-        "image_size": {
+      "eopf:image_size": [
+	      {
+		  "name": "nadir",
+          "start_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize/sentinel3:startOffset)",
+          "track_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize/sentinel3:trackOffset)",
           "rows": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize/sentinel3:rows)",
           "columns": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize/sentinel3:columns)"
         },
-        "pixel_classification": {
-          "cosmetic": {
-            "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:cosmeticPixels/@value)",
-            "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:cosmeticPixels/@percentage)"
-          },
-          "duplicated": {
-            "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:duplicatedPixels/@value)",
-            "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:duplicatedPixels/@percentage)"
-          },
-          "saturated": {
-            "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:saturatedPixels/@value)",
-            "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:saturatedPixels/@percentage)"
-          },
-          "out_of_range": {
-            "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:outOfRangePixels/@value)",
-            "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:outOfRangePixels/@percentage)"
-          },
-          "saline_water": {
-            "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary/sentinel3:salineWaterPixels/@percentage)"
-          },
-          "land": {
-            "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary/sentinel3:landPixels/@percentage)"
-          },
-          "coastal": {
-            "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary/sentinel3:coastalPixels/@percentage)"
-          },
-          "inland_water": {
-            "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary/sentinel3:freshInlandWaterPixels/@percentage)"
-          },
-          "tidal": {
-            "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary/sentinel3:tidalRegionPixels/@percentage)"
-          },
-          "cloud": {
-            "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary/sentinel3:cloudyPixels/@percentage)"
-          }
-        }
-      }
+		    {
+		  "name": "oblique",
+          "start_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize/sentinel3:startOffset)",
+          "track_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize/sentinel3:trackOffset)",
+          "rows": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize/sentinel3:rows)",
+          "columns": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize/sentinel3:columns)"
+        }	  
+	    ],
+      "eopf:pixel_classification": [
+				{
+				"name": "cosmetic",
+				"count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:cosmeticPixels/@value)",
+				"percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:cosmeticPixels/@percentage)"
+				},
+				{
+				"name": "duplicated",
+				"count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:duplicatedPixels/@value)",
+				"percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:duplicatedPixels/@percentage)"
+				},
+				{
+				"name": "saturated",
+				"count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:saturatedPixels/@value)",
+				"percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:saturatedPixels/@percentage)"
+				},
+				{
+				"name": "out_of_range",
+				"count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:outOfRangePixels/@value)",
+				"percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:outOfRangePixels/@percentage)"
+				},
+				{
+				"name": "saline_water",
+				"percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary/sentinel3:salineWaterPixels/@percentage)"
+				},
+				{
+				"name": "land",
+				"percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary/sentinel3:landPixels/@percentage)"
+				},
+				{
+				"name": "coastal",
+				"percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary/sentinel3:coastalPixels/@percentage)"
+				},
+				{
+				"name": "fresh_water",
+				"percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary/sentinel3:freshInlandWaterPixels/@percentage)"
+				},
+				{
+				"name": "tidal",
+				"percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary/sentinel3:tidalRegionPixels/@percentage)"
+				},
+				{
+				"name": "cloudy",
+				"percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary/sentinel3:cloudyPixels/@percentage)"
+				}
+      ]
     }
   },
-  "conditions_metadata": {
+  "other_metadata": {
+    "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
     "data_information": {
       "measurement_accuracy": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:measurementAccuracy",
-      "accuracy_reference": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:accuracyReference",
-      "nadir_image_size": {
-        "start_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize/sentinel3:startOffset)",
-        "track_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize/sentinel3:trackOffset)",
-        "rows": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize/sentinel3:rows)",
-        "columns": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize/sentinel3:columns)"
-      },
-      "oblique_image_size": {
-        "start_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize/sentinel3:startOffset)",
-        "track_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize/sentinel3:trackOffset)",
-        "rows": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize/sentinel3:rows)",
-        "columns": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize/sentinel3:columns)"
-      }
+      "accuracy_reference": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:accuracyReference"
     },
-    "instrument_status": {
-      "detector_temperatures": {
-        "S1_Detector": {
-          "min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S1_Detector']/slstr:min)",
-          "max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S1_Detector']/slstr:max)"
-        },
-        "S2_Detector": {
-          "min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S2_Detector']/slstr:min)",
-          "max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S2_Detector']/slstr:max)"
-        },
-        "S3_Detector": {
-          "min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S3_Detector']/slstr:min)",
-          "max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S3_Detector']/slstr:max)"
-        },
-        "S4_Detector": {
-          "min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S4_Detector']/slstr:min)",
-          "max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S4_Detector']/slstr:max)"
-        },
-        "S5_Detector": {
-          "min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S5_Detector']/slstr:min)",
-          "max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S5_Detector']/slstr:max)"
-        },
-        "S6_Detector": {
-          "min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S6_Detector']/slstr:min)",
-          "max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S6_Detector']/slstr:max)"
-        },
-        "S7_Detector": {
-          "min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S7_Detector']/slstr:min)",
-          "max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S7_Detector']/slstr:max)"
-        },
-        "S8_Detector": {
-          "min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S8_Detector']/slstr:min)",
-          "max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S8_Detector']/slstr:max)"
-        },
-        "S9_Detector": {
-          "min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S9_Detector']/slstr:min)",
-          "max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S9_Detector']/slstr:max)"
-        }
+    "band_description": {
+      "s1": {
+        "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S1_Detector']/slstr:min)",
+        "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S1_Detector']/slstr:max)"
+      },
+      "s2": {
+        "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S2_Detector']/slstr:min)",
+        "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S2_Detector']/slstr:max)"
+      },
+      "s3": {
+        "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S3_Detector']/slstr:min)",
+        "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S3_Detector']/slstr:max)"
+      },
+      "S4": {
+        "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S4_Detector']/slstr:min)",
+        "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S4_Detector']/slstr:max)"
+      },
+      "s5": {
+        "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S5_Detector']/slstr:min)",
+        "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S5_Detector']/slstr:max)"
+      },
+      "s6": {
+        "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S6_Detector']/slstr:min)",
+        "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S6_Detector']/slstr:max)"
+      },
+      "s7": {
+        "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S7_Detector']/slstr:min)",
+        "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S7_Detector']/slstr:max)"
+      },
+      "s8": {
+        "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S8_Detector']/slstr:min)",
+        "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S8_Detector']/slstr:max)"
+      },
+      "s9": {
+        "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S9_Detector']/slstr:min)",
+        "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S9_Detector']/slstr:max)"
       }
     },
     "orbit_reference": {
@@ -2252,7 +2403,6 @@
       "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
       "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
       "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)",
-      "type": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber/@type",
       "ephemeris": {
         "start": {
           "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='TAI']",
@@ -2294,16 +2444,8 @@
     "meteo": {
       "source": "Text(ECMWF)",
       "type": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:ecmwfType",
-      "time_relevance": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:ecmwfType/@timeRelevance)"
-    },
-    "platform": {
-      "nssdc_identifier": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier"
+      "missing_time": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:ecmwfType/@timeRelevance)"
     }
-  },
-  "processing_history":
-  {
-    "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
-    "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)"
   },
   "manifest_template_path": {
     "template_folder": "$EOPF_ROOT/product/store/templates",

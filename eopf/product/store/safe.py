@@ -8,6 +8,7 @@ from typing import (
     TYPE_CHECKING,
     Any,
     Callable,
+    Dict,
     Hashable,
     Iterator,
     List,
@@ -17,7 +18,6 @@ from typing import (
     Sequence,
     Tuple,
     Union,
-    Dict,
 )
 
 import fsspec
@@ -111,6 +111,7 @@ class SafeHierarchy(EOProductStore):
 
 # Safe store parameters transformations:
 
+
 def _transformation_expand_dims(eo_obj: "EOObject", parameter: Dict[str, Any]) -> "EOObject":
     """Expand dims of EOVariables data
 
@@ -126,7 +127,7 @@ def _transformation_expand_dims(eo_obj: "EOObject", parameter: Dict[str, Any]) -
     from eopf.product.core import EOVariable
 
     if isinstance(eo_obj, EOVariable):
-        if not "axis" in parameter or not "dimensions" in parameter:
+        if "axis" not in parameter or "dimensions" not in parameter:
             raise KeyError("Missing parameters")
         eov = EOVariable(
             name=eo_obj.name,
@@ -155,7 +156,7 @@ def _transformation_squeeze(eo_obj: "EOObject", parameter: Dict[str, Any]) -> "E
     from eopf.product.core import EOVariable
 
     if isinstance(eo_obj, EOVariable):
-        if not "axis" in parameter or not "dimensions" in parameter:
+        if "axis" not in parameter or "dimensions" not in parameter:
             raise KeyError("Missing parameters")
         eov = EOVariable(
             name=eo_obj.name,

@@ -260,7 +260,7 @@
       "attributes": {
         "long_name": "columns of orphan nadir view"
       }
-    }, 
+    },
     {
       "short_name": "x_orphan_in",
       "target_path": "/coordinates/x_orphan_in",
@@ -654,7 +654,7 @@
       "attributes": {
         "long_name": "rows of solar nadir view"
       }
-    }, 
+    },
     {
       "short_name": "columns_tn",
       "target_path": "/coordinates/columns_tn",
@@ -668,7 +668,7 @@
       "attributes": {
         "long_name": "columns of solar nadir view"
       }
-    }, 
+    },
     {
       "short_name": "sat_azimuth_tn",
       "target_path": "/conditions/geometry/sat_azimuth_tn",
@@ -2304,7 +2304,7 @@
           "track_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize/sentinel3:trackOffset)",
           "rows": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize/sentinel3:rows)",
           "columns": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize/sentinel3:columns)"
-        }	  
+        }
 	    ],
       "eopf:pixel_classification": [
 				{

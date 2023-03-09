@@ -162,7 +162,7 @@
       "attributes": {
         "long_name": "columns of stripe a oblique view"
       }
-    }, 
+    },
     {
       "short_name": "rows_bn",
       "target_path": "/coordinates/rows_bn",
@@ -218,7 +218,7 @@
       "attributes": {
         "long_name": "columns of stripe b oblique view"
       }
-    }, 
+    },
     {
       "short_name": "rows_fn",
       "target_path": "/coordinates/rows_fn",
@@ -246,7 +246,7 @@
       "attributes": {
         "long_name": "columns of fire channel nadir view"
       }
-    }, 
+    },
     {
       "short_name": "rows_fo",
       "target_path": "/coordinates/rows_fo",
@@ -274,7 +274,7 @@
       "attributes": {
         "long_name": "columns of fire channel oblique view"
       }
-    }, 
+    },
     {
       "short_name": "orphan_pixels_an",
       "target_path": "/coordinates/orphan_pixels_an",
@@ -288,7 +288,7 @@
       "attributes": {
         "long_name": "columns of orphan nadir view"
       }
-    }, 
+    },
     {
       "short_name": "orphan_pixels_ao",
       "target_path": "/coordinates/orphan_pixels_ao",
@@ -302,7 +302,7 @@
       "attributes": {
         "long_name": "columns of orphan oblique view"
       }
-    }, 
+    },
     {
       "short_name": "orphan_pixels_bn",
       "target_path": "/coordinates/orphan_pixels_bn",
@@ -316,7 +316,7 @@
       "attributes": {
         "long_name": "columns of orphan nadir view"
       }
-    }, 
+    },
     {
       "short_name": "orphan_pixels_bo",
       "target_path": "/coordinates/orphan_pixels_bo",
@@ -330,7 +330,7 @@
       "attributes": {
         "long_name": "columns of orphan oblique view"
       }
-    }, 
+    },
     {
       "short_name": "orphan_pixels_in",
       "target_path": "/coordinates/orphan_pixels_in",
@@ -344,7 +344,7 @@
       "attributes": {
         "long_name": "columns of orphan nadir view"
       }
-    }, 
+    },
     {
       "short_name": "orphan_pixels_io",
       "target_path": "/coordinates/orphan_pixels_io",
@@ -358,7 +358,7 @@
       "attributes": {
         "long_name": "columns of orphan oblique view"
       }
-    }, 
+    },
     {
       "short_name": "orphan_pixels_fn",
       "target_path": "/coordinates/orphan_pixels_fn",
@@ -372,7 +372,7 @@
       "attributes": {
         "long_name": "columns of orphan nadir view"
       }
-    }, 
+    },
     {
       "short_name": "orphan_pixels_fo",
       "target_path": "/coordinates/orphan_pixels_fo",
@@ -386,7 +386,7 @@
       "attributes": {
         "long_name": "columns of orphan oblique view"
       }
-    }, 
+    },
     {
       "short_name": "detectors_an",
       "target_path": "/coordinates/detectors_an",
@@ -400,7 +400,7 @@
       "attributes": {
         "long_name": "number of detectors"
       }
-    }, 
+    },
     {
       "short_name": "detectors_ao",
       "target_path": "/coordinates/detectors_ao",
@@ -414,7 +414,7 @@
       "attributes": {
         "long_name": "number of detectors"
       }
-    }, 
+    },
     {
       "short_name": "detectors_bn",
       "target_path": "/coordinates/detectors_bn",
@@ -428,7 +428,7 @@
       "attributes": {
         "long_name": "number of detectors"
       }
-    }, 
+    },
     {
       "short_name": "detectors_bo",
       "target_path": "/coordinates/detectors_bo",
@@ -442,7 +442,7 @@
       "attributes": {
         "long_name": "number of detectors"
       }
-    }, 
+    },
     {
       "short_name": "detectors_in",
       "target_path": "/coordinates/detectors_in",
@@ -456,7 +456,7 @@
       "attributes": {
         "long_name": "number of detectors"
       }
-    }, 
+    },
     {
       "short_name": "detectors_io",
       "target_path": "/coordinates/detectors_io",
@@ -470,7 +470,7 @@
       "attributes": {
         "long_name": "number of detectors"
       }
-    }, 
+    },
     {
       "short_name": "detectors_fn",
       "target_path": "/coordinates/detectors_fn",
@@ -484,7 +484,7 @@
       "attributes": {
         "long_name": "number of detectors"
       }
-    }, 
+    },
     {
       "short_name": "detectors_fo",
       "target_path": "/coordinates/detectors_fo",
@@ -498,7 +498,7 @@
       "attributes": {
         "long_name": "number of detectors"
       }
-    }, 
+    },
     {
       "short_name": "visible_detectors",
       "target_path": "/coordinates/visible_detectors",
@@ -512,7 +512,7 @@
       "attributes": {
         "long_name": "number of visible detectors"
       }
-    }, 
+    },
     {
       "short_name": "swir_detectors",
       "target_path": "/coordinates/swir_detectors",
@@ -526,7 +526,7 @@
       "attributes": {
         "long_name": "number of swir detectors"
       }
-    }, 
+    },
     {
       "short_name": "integrators",
       "target_path": "/coordinates/integrators",
@@ -540,7 +540,7 @@
       "attributes": {
         "long_name": "number of integrators"
       }
-    }, 
+    },
     {
       "short_name": "uncertainties_s1",
       "target_path": "/coordinates/uncertainties_s1",
@@ -554,7 +554,7 @@
       "attributes": {
         "long_name": "number of uncertainties"
       }
-    }, 
+    },
     {
       "short_name": "uncertainties_s2",
       "target_path": "/coordinates/uncertainties_s2",
@@ -568,7 +568,7 @@
       "attributes": {
         "long_name": "number of uncertainties"
       }
-    }, 
+    },
     {
       "short_name": "uncertainties_s3",
       "target_path": "/coordinates/uncertainties_s3",
@@ -582,7 +582,7 @@
       "attributes": {
         "long_name": "number of uncertainties"
       }
-    }, 
+    },
     {
       "short_name": "uncertainties_s4",
       "target_path": "/coordinates/uncertainties_s4",
@@ -596,7 +596,7 @@
       "attributes": {
         "long_name": "number of uncertainties"
       }
-    }, 
+    },
     {
       "short_name": "uncertainties_s5",
       "target_path": "/coordinates/uncertainties_s5",
@@ -610,7 +610,7 @@
       "attributes": {
         "long_name": "number of uncertainties"
       }
-    }, 
+    },
     {
       "short_name": "uncertainties_s6",
       "target_path": "/coordinates/uncertainties_s6",
@@ -624,7 +624,7 @@
       "attributes": {
         "long_name": "number of uncertainties"
       }
-    }, 
+    },
     {
       "short_name": "uncertainties_s7",
       "target_path": "/coordinates/uncertainties_s7",
@@ -638,7 +638,7 @@
       "attributes": {
         "long_name": "number of uncertainties"
       }
-    }, 
+    },
     {
       "short_name": "uncertainties_s8",
       "target_path": "/coordinates/uncertainties_s8",
@@ -652,7 +652,7 @@
       "attributes": {
         "long_name": "number of uncertainties"
       }
-    }, 
+    },
     {
       "short_name": "uncertainties_s9",
       "target_path": "/coordinates/uncertainties_s9",
@@ -666,7 +666,7 @@
       "attributes": {
         "long_name": "number of uncertainties"
       }
-    }, 
+    },
     {
       "short_name": "uncertainties_f1",
       "target_path": "/coordinates/uncertainties_f1",
@@ -680,7 +680,7 @@
       "attributes": {
         "long_name": "number of uncertainties"
       }
-    }, 
+    },
     {
       "short_name": "uncertainties_f2",
       "target_path": "/coordinates/uncertainties_f2",
@@ -695,7 +695,7 @@
       "attributes": {
         "long_name": "number of uncertainties"
       }
-    }, 
+    },
     {
       "short_name": "x_an",
       "target_path": "/coordinates/x_an",
@@ -20394,9 +20394,9 @@
           "track_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize[@grid='Tie Points']/sentinel3:trackOffset)",
           "rows": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize[@grid='Tie Points']/sentinel3:rows)",
           "columns": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize[@grid='Tie Points']/sentinel3:columns)"
-        }		
-      ],		
-      "eopf:pixel_classification": [	  
+        }
+      ],
+      "eopf:pixel_classification": [
         {
           "name": "0.5km stripe A cosmetic",
           "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='0.5 km stripe A']/slstr:cosmeticPixels/@value)",
@@ -20527,7 +20527,7 @@
         },
         {
           "name": "1km cloudy",
-          "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='1 km']/sentinel3:cloudyPixels)"	
+          "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='1 km']/sentinel3:cloudyPixels)"
         },
 	    {
           "name": "f1 cosmetic",
@@ -20571,7 +20571,7 @@
         },
         {
           "name": "f1 cloudy",
-          "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='F1']/sentinel3:cloudyPixels)"	
+          "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='F1']/sentinel3:cloudyPixels)"
         }
       ],
       "eo:bands": [

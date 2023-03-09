@@ -17,6 +17,7 @@ from typing import (
     Sequence,
     Tuple,
     Union,
+    Dict,
 )
 
 import fsspec
@@ -109,6 +110,63 @@ class SafeHierarchy(EOProductStore):
 
 
 # Safe store parameters transformations:
+
+def _transformation_expand_dims(eo_obj: "EOObject", parameter: Dict[str, Any]) -> "EOObject":
+    """Expand dims of EOVariables data
+
+    Parameters
+    ----------
+    eo_obj: EOObject
+
+    parameter: Union[int, Tuple[int]]
+        A list or tuple of data dimensions
+    """
+    import dask.array as da
+
+    from eopf.product.core import EOVariable
+
+    if isinstance(eo_obj, EOVariable):
+        if not "axis" in parameter or not "dimensions" in parameter:
+            raise KeyError("Missing parameters")
+        eov = EOVariable(
+            name=eo_obj.name,
+            data=da.expand_dims(eo_obj.data, axis=tuple(parameter["axis"])),
+            attrs=eo_obj.attrs,
+            dims=parameter["dimensions"],
+            parent=eo_obj.parent,
+        )
+        return eov
+    else:
+        return eo_obj
+
+
+def _transformation_squeeze(eo_obj: "EOObject", parameter: Dict[str, Any]) -> "EOObject":
+    """Squeeze EOVariables data such that dims of value 1 are removed
+
+    Parameters
+    ----------
+    eo_obj: EOObject
+
+    parameter: Union[int, Tuple[int]]
+        A list or tuple of data dimensions
+    """
+    import dask.array as da
+
+    from eopf.product.core import EOVariable
+
+    if isinstance(eo_obj, EOVariable):
+        if not "axis" in parameter or not "dimensions" in parameter:
+            raise KeyError("Missing parameters")
+        eov = EOVariable(
+            name=eo_obj.name,
+            data=da.squeeze(eo_obj.data, axis=tuple(parameter["axis"])),
+            attrs=eo_obj.attrs,
+            dims=parameter["dimensions"],
+            parent=eo_obj.parent,
+        )
+        return eov
+    else:
+        return eo_obj
 
 
 def _transformation_transpose(eo_obj: "EOObject", parameter: Union[List[int], Tuple[int]]) -> "EOObject":
@@ -211,10 +269,12 @@ class EOSafeStore(EOProductStore):
         ("sub_array", _transformation_sub_array),
         ("pack_bits", _transformation_pack_bits),
         ("transpose", _transformation_transpose),
+        ("squeeze", _transformation_squeeze),
         ("dimensions", _transformation_dimensions),  # dimensions should be after dimension dependant tranfo
     ]
     DEFAULT_REVERSE_PARAMETERS_TRANSFORMATIONS_LIST: list[tuple[str, Callable[["EOObject", Any], "EOObject"]]] = [
         ("transpose", _transformation_transpose),
+        ("expand_dims", _transformation_expand_dims),
         ("dimensions", _transformation_dimensions),  # dimensions should be after dimension dependant tranfo
     ]
 

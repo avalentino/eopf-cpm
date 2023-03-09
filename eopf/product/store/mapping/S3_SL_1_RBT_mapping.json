@@ -7196,10 +7196,21 @@
       "source_path": "met_tx.nc:cloud_fraction_tx",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "rows_tp",
-          "columns_tp"
-        ]
+        "squeeze":{
+            "axis": [0],
+            "dimensions": [
+                "rows_tp",
+                "columns_tp"
+            ]
+        },
+        "expand_dims":{
+            "axis": [0],
+            "dimensions": [
+                "t_single",
+                "rows",
+                "columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": "NaN",
@@ -7215,10 +7226,22 @@
       "source_path": "met_tx.nc:dew_point_tx",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "rows_tp",
-          "columns_tp"
-        ]
+        "squeeze":{
+            "axis": [0,1],
+            "dimensions": [
+                "rows_tp",
+                "columns_tp"
+            ]
+        },
+        "expand_dims":{
+            "axis": [0,1],
+            "dimensions": [
+                "t_single",
+                "z_atmos",
+                "rows",
+                "columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": "NaN",
@@ -7313,10 +7336,21 @@
       "source_path": "met_tx.nc:sea_ice_fraction_tx",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "rows_tp",
-          "columns_tp"
-        ]
+        "squeeze": {
+            "axis": [0],
+            "dimensions": [
+                "rows_tp",
+                "columns_tp"
+            ]
+        },
+        "expand_dims": {
+            "axis": [0],
+            "dimensions": [
+                "t_single",
+                "rows",
+                "columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": "NaN",
@@ -7332,10 +7366,21 @@
       "source_path": "met_tx.nc:sea_surface_temperature_tx",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "rows_tp",
-          "columns_tp"
-        ]
+        "squeeze": {
+            "axis": [0],
+            "dimensions": [
+                "rows_tp",
+                "columns_tp"
+            ]
+        },
+        "expand_dims": {
+            "axis": [0],
+            "dimensions": [
+                "t_single",
+                "rows",
+                "columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": "NaN",
@@ -7372,10 +7417,21 @@
       "source_path": "met_tx.nc:skin_temperature_tx",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "rows_tp",
-          "columns_tp"
-        ]
+        "squeeze": {
+            "axis": [0],
+            "dimensions": [
+                "rows_tp",
+                "columns_tp"
+            ]
+        },
+        "expand_dims": {
+            "axis": [0],
+            "dimensions": [
+                "t_single",
+                "rows",
+                "columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": "NaN",
@@ -7392,10 +7448,21 @@
       "source_path": "met_tx.nc:snow_albedo_tx",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "rows_tp",
-          "columns_tp"
-        ]
+        "squeeze": {
+            "axis": [0],
+            "dimensions": [
+                "rows_tp",
+                "columns_tp"
+            ]
+        },
+        "expand_dims": {
+            "axis": [0],
+            "dimensions": [
+                "t_single",
+                "rows",
+                "columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": "NaN",
@@ -7411,10 +7478,21 @@
       "source_path": "met_tx.nc:snow_depth_tx",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "rows_tp",
-          "columns_tp"
-        ]
+        "squeeze":{
+            "axis": [0],
+            "dimensions": [
+                "rows_tp",
+                "columns_tp"
+            ]
+        },
+        "expand_dims":{
+            "axis": [0],
+            "dimensions": [
+                "t_single",
+                "rows",
+                "columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": "NaN",
@@ -7431,10 +7509,21 @@
       "source_path": "met_tx.nc:soil_wetness_tx",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "rows_tp",
-          "columns_tp"
-        ]
+        "squeeze":{
+            "axis": [0],
+            "dimensions": [
+                "rows_tp",
+                "columns_tp"
+            ]
+        },
+        "expand_dims":{
+            "axis": [0],
+            "dimensions": [
+                "t_single",
+                "rows",
+                "columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": "NaN",
@@ -7471,11 +7560,23 @@
       "source_path": "met_tx.nc:specific_humidity_tx",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "p_atmos",
-          "rows_tp",
-          "columns_tp"
-        ]
+        "squeeze":{
+            "axis": [0],
+            "dimensions": [
+                "p_atmos",
+                "rows_tp",
+                "columns_tp"
+            ]
+        },
+        "expand_dims":{
+            "axis": [0],
+            "dimensions": [
+                "t_single",
+                "p_atmos",
+                "rows",
+                "columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": "NaN",
@@ -7492,10 +7593,21 @@
       "source_path": "met_tx.nc:surface_pressure_tx",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "rows_tp",
-          "columns_tp"
-        ]
+        "squeeze": {
+            "axis": [0],
+            "dimensions": [
+                "rows_tp",
+                "columns_tp"
+            ]
+        },
+        "expand_dims": {
+            "axis": [0],
+            "dimensions": [
+                "t_single",
+                "rows",
+                "columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": "NaN",
@@ -7548,11 +7660,23 @@
       "source_path": "met_tx.nc:temperature_profile_tx",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "p_atmos",
-          "rows_tp",
-          "columns_tp"
-        ]
+        "squeeze": {
+            "axis": [0],
+            "dimensions": [
+                "p_atmos",
+                "rows_tp",
+                "columns_tp"
+            ]
+        },
+        "expand_dims": {
+            "axis": [0],
+            "dimensions": [
+                "t_single",
+                "p_atmos",
+                "rows",
+                "columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": "NaN",
@@ -7569,10 +7693,22 @@
       "source_path": "met_tx.nc:temperature_tx",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "rows_tp",
-          "columns_tp"
-        ]
+        "squeeze":{
+            "axis": [0,1],
+            "dimensions": [
+                "rows_tp",
+                "columns_tp"
+            ]
+        },
+        "expand_dims":{
+            "axis": [0,1],
+            "dimensions": [
+                "t_single",
+                "z_atmos",
+                "rows",
+                "columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": "NaN",
@@ -7609,11 +7745,21 @@
       "source_path": "met_tx.nc:total_column_ozone_tx",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "t_single",
-          "rows_tp",
-          "columns_tp"
-        ]
+        "squeeze":{
+            "axis": [0],
+            "dimensions": [
+                "rows_tp",
+                "columns_tp"
+            ]
+        },
+        "expand_dims":{
+            "axis": [0],
+            "dimensions": [
+                "t_single",
+                "rows",
+                "columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": "NaN",
@@ -7630,10 +7776,21 @@
       "source_path": "met_tx.nc:total_column_water_vapour_tx",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "rows_tp",
-          "columns_tp"
-        ]
+        "squeeze": {
+            "axis": [0],
+            "dimensions": [
+                "rows_tp",
+                "columns_tp"
+            ]
+        },
+        "expand_dims": {
+            "axis": [1],
+            "dimensions": [
+                "t_single",
+                "rows",
+                "columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": "NaN",
@@ -7650,11 +7807,23 @@
       "source_path": "met_tx.nc:u_wind_tx",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "t_series",
-          "rows_tp",
-          "columns_tp"
-        ]
+        "squeeze": {
+            "axis": [1],
+            "dimensions": [
+                "t_series",
+                "rows_tp",
+                "columns_tp"
+            ]
+        },
+        "expand_dims": {
+            "axis": [1],
+            "dimensions": [
+                "t_series",
+                "z_wind",
+                "rows",
+                "columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": "NaN",
@@ -7671,11 +7840,23 @@
       "source_path": "met_tx.nc:v_wind_tx",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions": [
-          "t_series",
-          "rows_tp",
-          "columns_tp"
-        ]
+        "squeeze": {
+            "axis": [1],
+            "dimensions": [
+                "t_series",
+                "rows_tp",
+                "columns_tp"
+            ]
+        },
+        "expand_dims": {
+            "axis": [1],
+            "dimensions": [
+                "t_series",
+                "z_wind",
+                "rows",
+                "columns"
+            ]
+        }
       },
       "attributes": {
         "_FillValue": "NaN",

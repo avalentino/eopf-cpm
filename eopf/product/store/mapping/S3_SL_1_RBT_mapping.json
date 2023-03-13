@@ -8026,7 +8026,7 @@
                 "dimensions": {
                     "eopf": [
                         "rows_fn",
-                        "orphan_pixels_fn"
+                        "columns_fn"
                     ],
                     "safe": [
                         "rows",
@@ -8166,7 +8166,7 @@
                 "dimensions": {
                     "eopf": [
                         "rows_in",
-                        "orphan_pixels_in"
+                        "columns_in"
                     ],
                     "safe": [
                         "rows",
@@ -8306,7 +8306,7 @@
                 "dimensions": {
                     "eopf": [
                         "rows_fo",
-                        "orphan_pixels_fo"
+                        "columns_fo"
                     ],
                     "safe": [
                         "rows",
@@ -8446,7 +8446,7 @@
                 "dimensions": {
                     "eopf": [
                         "rows_io",
-                        "orphan_pixels_io"
+                        "columns_io"
                     ],
                     "safe": [
                         "rows",
@@ -9654,14 +9654,9 @@
             "source_path": "S1_quality_an.nc:S1_FEE_gain_an",
             "item_format": "netcdf",
             "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_an"
-                    ],
-                    "safe": [
-                        "one"
-                    ]
-                }
+                "dimensions": [
+                    "one"
+                ]
             },
             "attributes": {
                 "_FillValue": "NaN",
@@ -10008,14 +10003,9 @@
             "source_path": "S2_quality_an.nc:S2_FEE_gain_an",
             "item_format": "netcdf",
             "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_an"
-                    ],
-                    "safe": [
-                        "one"
-                    ]
-                }
+                "dimensions": [
+                    "one"
+                ]
             },
             "attributes": {
                 "_FillValue": "NaN",
@@ -10362,14 +10352,9 @@
             "source_path": "S3_quality_an.nc:S3_FEE_gain_an",
             "item_format": "netcdf",
             "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_an"
-                    ],
-                    "safe": [
-                        "one"
-                    ]
-                }
+                "dimensions": [
+                    "one"
+                ]
             },
             "attributes": {
                 "_FillValue": "NaN",
@@ -16228,14 +16213,9 @@
             "source_path": "S1_quality_ao.nc:S1_FEE_gain_ao",
             "item_format": "netcdf",
             "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_ao"
-                    ],
-                    "safe": [
-                        "one"
-                    ]
-                }
+                "dimensions": [
+                    "one"
+                ]
             },
             "attributes": {
                 "_FillValue": "NaN",
@@ -16584,14 +16564,9 @@
             "source_path": "S2_quality_ao.nc:S2_FEE_gain_ao",
             "item_format": "netcdf",
             "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_ao"
-                    ],
-                    "safe": [
-                        "one"
-                    ]
-                }
+                "dimensions": [
+                    "one"
+                ]
             },
             "attributes": {
                 "_FillValue": "NaN",
@@ -16940,14 +16915,9 @@
             "source_path": "S3_quality_ao.nc:S3_FEE_gain_ao",
             "item_format": "netcdf",
             "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_ao"
-                    ],
-                    "safe": [
-                        "one"
-                    ]
-                }
+                "dimensions": [
+                    "one"
+                ]
             },
             "attributes": {
                 "_FillValue": "NaN",
@@ -22745,14 +22715,9 @@
             "source_path": "F1_quality_fo.nc:F1_du_t_start_fo",
             "item_format": "netcdf",
             "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_fo"
-                    ],
-                    "safe": [
-                        "one"
-                    ]
-                }
+                "dimensions": [
+                    "one"
+                ]
             },
             "attributes": {
                 "_FillValue": "NaN",

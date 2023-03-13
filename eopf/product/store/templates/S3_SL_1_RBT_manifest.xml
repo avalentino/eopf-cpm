@@ -312,7 +312,7 @@
             </ns4:resolution>
             <ns4:nadirImageSize grid="1 km">
               <ns3:startOffset>{{ PRODUCT['properties']['eopf:image_size'][2]['start_offset'] }}</ns3:startOffset>
-              <ns3:trackOffset>{{ PRODUCT['properties']['eopf:image_size'][2]['track_offset'] }}</ns3:trackOffset/>
+              <ns3:trackOffset>{{ PRODUCT['properties']['eopf:image_size'][2]['track_offset'] }}</ns3:trackOffset>
               <ns3:rows>{{ PRODUCT['properties']['eopf:image_size'][2]['rows'] }}</ns3:rows>
               <ns3:columns>{{ PRODUCT['properties']['eopf:image_size'][2]['columns'] }}</ns3:columns>
             </ns4:nadirImageSize>
@@ -396,7 +396,7 @@
               <ns4:saturatedPixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][32]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][32]['percent'] }}" />
               <ns4:outOfRangePixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][33]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][33]['percent'] }}" />
             </ns4:pixelQualitySummary>
-            <ns4:ecmwfType timeRelevance="{{ PRODUCT['meteo']['time_relevance'] }}">{{ PRODUCT['meteo']['type'] }}</ns4:ecmwfType>
+            <ns4:ecmwfType timeRelevance="{{ PRODUCT['meteo']['missing_time'] }}">{{ PRODUCT['meteo']['type'] }}</ns4:ecmwfType>
             <ns4:temperatureSummary>
             <ns4:temperature element="S1_Detector">
                 <ns4:min>{{ PRODUCT['band_description']['s1']['detector_temperature_min'] }}</ns4:min>

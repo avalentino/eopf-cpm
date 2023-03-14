@@ -77,7 +77,7 @@ from tests.utils import assert_eoobject_equal
         (lazy_fixture("S3_SL_1_RBT_ZIP"), "/conditions/geometry_tn/sat_azimuth_tn"),
         (lazy_fixture("S3_SL_1_RBT_ZIP"), "/measurements/an/s1_radiance_an"),
         # "item_format": "netcdf"
-        (lazy_fixture("S3_SL_2_LST_ZIP"), "/coordinates/in/latitude_in"),
+        (lazy_fixture("S3_SL_2_LST_ZIP"), "/coordinates/latitude_in"),
         (lazy_fixture("S3_SL_2_LST_ZIP"), "/conditions/orphan/elevation_orphan_in"),
         (lazy_fixture("S3_SL_2_LST_ZIP"), "/measurements/in/LST"),
 

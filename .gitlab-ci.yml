@@ -168,6 +168,12 @@ build-package:
 build-doc:
   stage: build
   script:
+    # Avoid 'detected dubious ownership in repository' error
+    # by trusting the repository.
+    # The checkout has been performed by another user than the
+    # default user defined in the image.
+    - git config --global --add safe.directory ${CI_PROJECT_DIR}
+    # Make sure to install the right dependencies
     - pip install .[doc]
     # Make sure that the branch of the MR is available as a Git reference.
     # If not, the Sphinx documentation generation will fail.

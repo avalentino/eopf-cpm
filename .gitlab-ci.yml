@@ -187,11 +187,14 @@ build-doc:
       if [[ $CI_PIPELINE_SOURCE == "merge_request_event" ]]; then
         # Test the multiversion generation also on merge requests
         # to not have any surprises when building the documentation
-        # after a merge
-        sphinx docs/source docs/build/html
+        # after a merg
+        # Patch: use single version sphinx until multiversion
+        # is patched or use of another make docs tool is
+        # decided
+        sphinx-build docs/source docs/build/html
         mv docs/source/_redirects docs/build/html
       else
-        sphinx docs/source docs/build/html
+        sphinx-build docs/source docs/build/html
         mv docs/source/_redirects docs/build/html
       fi
   artifacts:

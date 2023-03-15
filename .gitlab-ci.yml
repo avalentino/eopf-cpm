@@ -182,10 +182,10 @@ build-doc:
         # Test the multiversion generation also on merge requests
         # to not have any surprises when building the documentation
         # after a merge
-        sphinx-multiversion docs/source docs/build/html
+        sphinx docs/source docs/build/html
         mv docs/source/_redirects docs/build/html
       else
-        sphinx-multiversion docs/source docs/build/html
+        sphinx docs/source docs/build/html
         mv docs/source/_redirects docs/build/html
       fi
   artifacts:

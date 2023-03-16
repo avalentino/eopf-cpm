@@ -239,6 +239,8 @@ class EOProduct(EOContainer):
             attributes = self.store[""].attrs
             self.attrs.update(attributes)
             self.set_type(attributes.get(self._TYPE_ATTR_STR, ""))
+            # product_type should not appers in the attrs as it not CF compliant
+            self.attrs.pop(self._TYPE_ATTR_STR)
         if not self._strict and mode in ["r"]:
             if "coordinates" not in self:
                 warnings.warn("No coordinate group in product read. Implicitly added.")
@@ -262,7 +264,6 @@ class EOProduct(EOContainer):
 
     def set_type(self, type: str, short_names: Optional[dict[str, str]] = None) -> None:
         self.__type = type
-        self.attrs[self._TYPE_ATTR_STR] = type
         if short_names is None:
             short_names = dict()
             if type not in ["", " ", "\x00"]:
@@ -315,8 +316,6 @@ class EOProduct(EOContainer):
 
     @property
     def product_type(self) -> str:
-        if self.__type is not self.attrs[self._TYPE_ATTR_STR]:
-            self.set_type(self.attrs[self._TYPE_ATTR_STR])
         return self.__type
 
     def validate(self) -> None:

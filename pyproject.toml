@@ -85,7 +85,8 @@ notebook = [
     "matplotlib >=3.5.1"
 ]
 doc = [
-    "jupyter-sphinx >=0.3.2", "sphinx-book-theme >=0.2.0",
+    "jupyter-sphinx >=0.3.2",
+    "sphinx-book-theme ==0.3.3",
     "sphinx-multiversion >=0.2.4",
     "eopf[notebook]",
     "sphinxcontrib-apidoc ==0.3.0",
@@ -119,6 +120,7 @@ safe = "eopf.product.store.safe:EOSafeStore"
 cogs = "eopf.product.store.cog:EOCogStore"
 netcdf = "eopf.product.store.netcdf:EONetCDFStore"
 netcdf-netCDF4py = "eopf.product.store.netcdf:EONetCDFStoreNCpy"
+netcdf-dimension = "eopf.product.store.netcdf:EONetCDFDimensionAccessor"
 xmlmetadata = "eopf.product.store.xml_accessors:XMLManifestAccessor"
 xmlangles = "eopf.product.store.xml_accessors:XMLAnglesAccessor"
 xmltp = "eopf.product.store.xml_accessors:XMLTPAccessor"

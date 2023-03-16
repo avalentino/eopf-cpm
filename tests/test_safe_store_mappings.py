@@ -67,17 +67,17 @@ from tests.utils import assert_eoobject_equal
         # "item_format": "netcdf"
         (lazy_fixture("S3_OL_1_ZIP"), "/coordinates/image_grid/longitude"),
         (lazy_fixture("S3_OL_1_ZIP"), "/conditions/geometry/oza"),
-        (lazy_fixture("S3_OL_1_ZIP"), "/measurements/orphans/oa21_radiance"),
+        (lazy_fixture("S3_OL_1_ZIP"), "/measurements/orphans/orphan_21_radiance"),
         # "item_format": "netcdf"
         (lazy_fixture("S3_OL_2_ZIP"), "/coordinates/image_grid/latitude"),
         (lazy_fixture("S3_OL_2_ZIP"), "/conditions/geometry/oaa"),
         (lazy_fixture("S3_OL_2_ZIP"), "/measurements/image/rc681"),
         # "item_format": "netcdf"
-        (lazy_fixture("S3_SL_1_RBT_ZIP"), "/coordinates/an/x_an"),
+        (lazy_fixture("S3_SL_1_RBT_ZIP"), "/coordinates/x_an"),
         (lazy_fixture("S3_SL_1_RBT_ZIP"), "/conditions/geometry_tn/sat_azimuth_tn"),
         (lazy_fixture("S3_SL_1_RBT_ZIP"), "/measurements/an/s1_radiance_an"),
         # "item_format": "netcdf"
-        (lazy_fixture("S3_SL_2_LST_ZIP"), "/coordinates/in/latitude_in"),
+        (lazy_fixture("S3_SL_2_LST_ZIP"), "/coordinates/latitude_in"),
         (lazy_fixture("S3_SL_2_LST_ZIP"), "/conditions/orphan/elevation_orphan_in"),
         (lazy_fixture("S3_SL_2_LST_ZIP"), "/measurements/in/LST"),
 

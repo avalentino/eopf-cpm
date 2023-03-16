@@ -3,16 +3,78 @@
     "filename_pattern": "S3._OL_2_L[FR]R.*SEN3",
     "product_type": "S3_OL_2"
   },
-  "chunk_sizes" : {
+  "chunk_sizes": {
     "rows": 1024,
     "columns": 1024
   },
   "data_mapping": [
     {
+      "short_name": "rows",
+      "target_path": "/coordinates/image_grid/rows",
+      "source_path": "geo_coordinates.nc:rows",
+      "item_format": "netcdf-dimension",
+      "parameters": {
+        "dimensions": [
+          "rows"
+        ]
+      },
+      "attributes": {
+        "long_name": "rows of images"
+      }
+    },
+    {
+      "short_name": "columns",
+      "target_path": "/coordinates/image_grid/columns",
+      "source_path": "geo_coordinates.nc:columns",
+      "item_format": "netcdf-dimension",
+      "parameters": {
+        "dimensions": [
+          "columns"
+        ]
+      },
+      "attributes": {
+        "long_name": "columns of images"
+      }
+    },
+    {
+      "short_name": "tp_rows",
+      "target_path": "/coordinates/tiepoint_grid/tp_rows",
+      "source_path": "tie_geo_coordinates.nc:tie_rows",
+      "item_format": "netcdf-dimension",
+      "parameters": {
+        "dimensions": [
+          "tp_rows"
+        ]
+      },
+      "attributes": {
+        "long_name": "rows of tie point grid"
+      }
+    },
+    {
+      "short_name": "tp_columns",
+      "target_path": "/coordinates/tiepoint_grid/tp_columns",
+      "source_path": "tie_geo_coordinates.nc:tie_columns",
+      "item_format": "netcdf-dimension",
+      "parameters": {
+        "dimensions": [
+          "tp_columns"
+        ]
+      },
+      "attributes": {
+        "long_name": "columns of tie point grid"
+      }
+    },
+    {
       "short_name": "latitude",
       "target_path": "/coordinates/image_grid/latitude",
       "source_path": "geo_coordinates.nc:latitude",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "rows",
+          "columns"
+        ]
+      },
       "attributes": {
         "_FillValue": -2147483648,
         "long_name": "DEM corrected latitude",
@@ -28,6 +90,12 @@
       "target_path": "/coordinates/image_grid/longitude",
       "source_path": "geo_coordinates.nc:longitude",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "rows",
+          "columns"
+        ]
+      },
       "attributes": {
         "_FillValue": -2147483648,
         "long_name": "DEM corrected longitude",
@@ -43,9 +111,15 @@
       "target_path": "/coordinates/image_grid/detector_index",
       "source_path": "instrument_data.nc:detector_index",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "rows",
+          "columns"
+        ]
+      },
       "attributes": {
         "_FillValue": -1,
-        "coordinates": "time_stamp altitude latitude longitude",
+        "coordinates": "latitude longitude",
         "long_name": "Detector index",
         "valid_max": 3699,
         "valid_min": 0
@@ -56,21 +130,38 @@
       "target_path": "/coordinates/image_grid/row_time",
       "source_path": "time_coordinates.nc:time_stamp",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "rows"
+        ]
+      },
       "attributes": {
         "_FillValue": -1,
-        "long_name": "Elapsed time since 01 Jan 2000 0h",
+        "long_name": "Elapsed time since 01 Jan 2000 0h for each line start",
         "standard_name": "time",
         "units": "microseconds since 2000-01-01 00:00:00"
       }
     },
     {
       "short_name": "tp_latitude",
-      "target_path": "/coordinates/tiepoint_grid/latitude",
+      "target_path": "/coordinates/tiepoint_grid/tp_latitude",
       "source_path": "tie_geo_coordinates.nc:latitude",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions":{
+            "eopf": [
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns"
+            ]
+        }
+      },
       "attributes": {
         "_FillValue": -2147483648,
-        "long_name": "Latitude",
+        "long_name": "tie point latitude",
         "scale_factor": 1e-06,
         "standard_name": "latitude",
         "units": "degrees_north",
@@ -80,12 +171,24 @@
     },
     {
       "short_name": "tp_longitude",
-      "target_path": "/coordinates/tiepoint_grid/longitude",
+      "target_path": "/coordinates/tiepoint_grid/tp_longitude",
       "source_path": "tie_geo_coordinates.nc:longitude",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions":{
+            "eopf": [
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns"
+            ]
+        }
+      },
       "attributes": {
         "_FillValue": -2147483648,
-        "long_name": "Longitude",
+        "long_name": "tie point longitude",
         "scale_factor": 1e-06,
         "standard_name": "longitude",
         "units": "degrees_east",
@@ -98,10 +201,17 @@
       "target_path": "/measurements/image/rc681",
       "source_path": "rc_gifapar.nc:RC681",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "rows",
+          "columns"
+        ]
+      },
       "attributes": {
         "_FillValue": 65535,
+        "coordinates": "latitude longitude",
         "add_offset": 0.0,
-        "long_name": "Rectified reflectance for the band O10 on the current land pixel",
+        "long_name": "rectified reflectance for the band 10 on the current land pixel",
         "scale_factor": 1.5259254723787308e-05,
         "units": "mW.m-2.sr-1.nm-1"
       }
@@ -111,10 +221,17 @@
       "target_path": "/measurements/image/rc865",
       "source_path": "rc_gifapar.nc:RC865",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "rows",
+          "columns"
+        ]
+      },
       "attributes": {
         "_FillValue": 65535,
+        "coordinates": "latitude longitude",
         "add_offset": 0.0,
-        "long_name": "Rectified reflectance for the band O17 on the current land pixel",
+        "long_name": "rectified reflectance for the band 17 on the current land pixel",
         "scale_factor": 1.5259254723787308e-05,
         "units": "mW.m-2.sr-1.nm-1"
       }
@@ -124,8 +241,15 @@
       "target_path": "/measurements/image/gifapar",
       "source_path": "gifapar.nc:GIFAPAR",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "rows",
+          "columns"
+        ]
+      },
       "attributes": {
         "_FillValue": 255,
+        "coordinates": "latitude longitude",
         "add_offset": 0.0,
         "long_name": "Green Instantaneous Fraction of Absorbed Photosynthetically Available Radiation (GIFAPAR) of the current land pixel",
         "scale_factor": 0.003937007859349251
@@ -136,8 +260,15 @@
       "target_path": "/measurements/image/otci",
       "source_path": "otci.nc:OTCI",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "rows",
+          "columns"
+        ]
+      },
       "attributes": {
         "_FillValue": 255,
+        "coordinates": "latitude longitude",
         "add_offset": 0.0,
         "long_name": "OLCI Terrestrial Chlorophyll Index of the current land pixel",
         "scale_factor": 0.025590552017092705
@@ -148,10 +279,17 @@
       "target_path": "/measurements/image/iwv",
       "source_path": "iwv.nc:IWV",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "rows",
+          "columns"
+        ]
+      },
       "attributes": {
         "_FillValue": 255,
+        "coordinates": "latitude longitude",
         "add_offset": 0.0,
-        "long_name": "Integrated water vapour column above the current pixel",
+        "long_name": "integrated water vapour column above the current pixel",
         "scale_factor": 0.29999998211860657,
         "units": "kg.m-2"
       }
@@ -161,7 +299,14 @@
       "target_path": "/quality/image/lqsf",
       "source_path": "lqsf.nc:LQSF",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "rows",
+          "columns"
+        ]
+      },
       "attributes": {
+        "coordinates": "latitude longitude",
         "flag_masks": [
           1,
           2,
@@ -190,7 +335,7 @@
           4194304
         ],
         "flag_meanings": "INVALID WATER LAND COASTLINE CLOUD CLOUD_AMBIGUOUS CLOUD_MARGIN SNOW_ICE INLAND_WATER TIDAL COSMETIC SUSPECT HISOLZEN SATURATED WV_FAIL GIFAPAR_FAIL OTCI_FAIL LRAYFAIL GIFAPAR_CLASS_BAD GIFAPAR_CLASS_WS GIFAPAR_CLASS_CSI GIFAPAR_CLASS_BRIGHT GIFAPAR_CLASS_INVAL_REC OTCI_BAD_IN OTCI_CLASS_CLSN",
-        "long_name": "Classification flags, quality and science flags for Land pixels"
+        "long_name": "classification flags, quality and science flags for land pixels"
       }
     },
     {
@@ -198,8 +343,15 @@
       "target_path": "/quality/image/otci_quality_flags",
       "source_path": "otci.nc:OTCI_quality_flags",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "rows",
+          "columns"
+        ]
+      },
       "attributes": {
-        "flag_descriptions": "Soil flag bit 1\\tSoil flag bit 2\\tAngle flag bit 1\\tAngle flag bit 2\\tRadiometry flag\\tTCI flag",
+        "coordinates": "latitude longitude",
+        "flag_descriptions": "soil flag bit 1\\tsoil flag bit 2\\tangle flag bit 1\\tangle flag bit 2\\tradiometry flag\\tTCI flag",
         "flag_masks": [
           1,
           2,
@@ -209,80 +361,127 @@
           128
         ],
         "flag_meanings": "Soil_flag_1 Soil_flag_2 Angle_flag_1 Angle_flag_2 Radiometry_flag TCI_flag",
-        "long_name": "OLCI Terrestrial Vegetation Index Quality Flags"
+        "long_name": "OLCI terrestrial vegetation index quality flags"
       }
     },
     {
-      "short_name": "otci_err",
-      "target_path": "/quality/image/otci_err",
+      "short_name": "otci_unc",
+      "target_path": "/quality/image/otci_unc",
       "source_path": "otci.nc:OTCI_unc",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "rows",
+          "columns"
+        ]
+      },
       "attributes": {
         "_FillValue": 255,
+        "coordinates": "latitude longitude",
         "add_offset": 0.0,
-        "long_name": "Uncertainty estimate for the OLCI Terrestrial Chlorophyll Index of the current land pixel",
+        "long_name": "uncertainty estimate for the OLCI terrestrial chlorophyll index of the current land pixel",
         "scale_factor": 0.025590552017092705
       }
     },
     {
-      "short_name": "gifapar_err",
-      "target_path": "/quality/image/gifapar_err",
+      "short_name": "gifapar_unc",
+      "target_path": "/quality/image/gifapar_unc",
       "source_path": "gifapar.nc:GIFAPAR_unc",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "rows",
+          "columns"
+        ]
+      },
       "attributes": {
         "_FillValue": 255,
+        "coordinates": "latitude longitude",
         "add_offset": 0.0,
-        "long_name": "Uncertainty estimate for the GIFAPAR of the current land pixel",
+        "long_name": "uncertainty estimate for the GIFAPAR of the current land pixel",
         "scale_factor": 0.003937007859349251
       }
     },
     {
-      "short_name": "rc681_err",
-      "target_path": "/quality/image/rc681_err",
+      "short_name": "rc681_unc",
+      "target_path": "/quality/image/rc681_unc",
       "source_path": "rc_gifapar.nc:RC681_unc",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "rows",
+          "columns"
+        ]
+      },
       "attributes": {
         "_FillValue": 65535,
+        "coordinates": "latitude longitude",
         "add_offset": 0.0,
-        "long_name": "Uncertainty estimate for the Rectified reflectance for the band O10 on the current land pixel",
+        "long_name": "uncertainty estimate for the rectified reflectance for the band 10 on the current land pixel",
         "scale_factor": 1.5259254723787308e-05,
         "units": "mW.m-2.sr-1.nm-1"
       }
     },
     {
-      "short_name": "rc865_err",
-      "target_path": "/quality/image/rc865_err",
+      "short_name": "rc865_unc",
+      "target_path": "/quality/image/rc865_unc",
       "source_path": "rc_gifapar.nc:RC865_unc",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "rows",
+          "columns"
+        ]
+      },
       "attributes": {
         "_FillValue": 65535,
+        "coordinates": "latitude longitude",
         "add_offset": 0.0,
-        "long_name": "Uncertainty estimate for Rectified reflectance for the band O17 on the current land pixel",
+        "long_name": "uncertainty estimate for rectified reflectance for the band 17 on the current land pixel",
         "scale_factor": 1.5259254723787308e-05,
         "units": "mW.m-2.sr-1.nm-1"
       }
     },
     {
-      "short_name": "iwv_err",
-      "target_path": "/quality/image/iwv_err",
+      "short_name": "iwv_unc",
+      "target_path": "/quality/image/iwv_unc",
       "source_path": "iwv.nc:IWV_unc",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "rows",
+          "columns"
+        ]
+      },
       "attributes": {
         "_FillValue": 255,
+        "coordinates": "latitude longitude",
         "add_offset": 0.0,
-        "long_name": "Uncertainty estimate for the Integrated water vapour column above the current pixel",
+        "long_name": "uncertainty estimate for the integrated water vapour column above the current pixel",
         "scale_factor": 0.29999998211860657,
         "units": "kg.m-2"
       }
     },
     {
-      "short_name": "geometry_oaa",
+      "short_name": "oaa",
       "target_path": "/conditions/geometry/oaa",
       "source_path": "tie_geometries.nc:OAA",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions":{
+            "eopf": [
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns"
+            ]
+        }
+      },
       "attributes": {
         "_FillValue": -2147483648,
-        "coordinates": "latitude longitude",
+        "coordinates": "tp_latitude tp_longitude",
         "long_name": "Observation (Viewing) Azimuth Angle",
         "scale_factor": 1e-06,
         "units": "degrees",
@@ -291,13 +490,25 @@
       }
     },
     {
-      "short_name": "geometry_oza",
+      "short_name": "oza",
       "target_path": "/conditions/geometry/oza",
       "source_path": "tie_geometries.nc:OZA",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions":{
+            "eopf": [
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns"
+            ]
+        }
+      },
       "attributes": {
         "_FillValue": 4294967295,
-        "coordinates": "latitude longitude",
+        "coordinates": "tp_latitude tp_longitude",
         "long_name": "Observation (Viewing) Zenith Angle",
         "scale_factor": 1e-06,
         "units": "degrees",
@@ -306,13 +517,25 @@
       }
     },
     {
-      "short_name": "geometry_saa",
+      "short_name": "saa",
       "target_path": "/conditions/geometry/saa",
       "source_path": "tie_geometries.nc:SAA",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions":{
+            "eopf": [
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns"
+            ]
+        }
+      },
       "attributes": {
         "_FillValue": -2147483648,
-        "coordinates": "latitude longitude",
+        "coordinates": "tp_latitude tp_longitude",
         "long_name": "Sun Azimuth Angle",
         "scale_factor": 1e-06,
         "units": "degrees",
@@ -321,13 +544,25 @@
       }
     },
     {
-      "short_name": "geometry_sza",
+      "short_name": "sza",
       "target_path": "/conditions/geometry/sza",
       "source_path": "tie_geometries.nc:SZA",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions":{
+            "eopf": [
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns"
+            ]
+        }
+      },
       "attributes": {
         "_FillValue": 4294967295,
-        "coordinates": "latitude longitude",
+        "coordinates": "tp_latitude tp_longitude",
         "long_name": "Sun Zenith Angle",
         "scale_factor": 1e-06,
         "units": "degrees",
@@ -336,12 +571,19 @@
       }
     },
     {
-      "short_name": "geometry_altitude",
+      "short_name": "altitude",
       "target_path": "/conditions/geometry/altitude",
       "source_path": "geo_coordinates.nc:altitude",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "rows",
+          "columns"
+        ]
+      },
       "attributes": {
         "_FillValue": -32768,
+        "coordinates": "latitude longitude",
         "long_name": "DEM corrected altitude",
         "standard_name": "altitude",
         "units": "m",
@@ -350,15 +592,61 @@
       }
     },
     {
-      "short_name": "meteo_atmospheric_temperature_profile",
-      "target_path": "/conditions/meteo/atmospheric_temperature_profile",
+      "short_name": "wind_vector",
+      "target_path": "/coordinates/tiepoint_grid/wind_vector",
+      "source_path": "tie_meteo.nc:wind_vectors",
+      "item_format": "netcdf-dimension",
+      "parameters": {
+        "dimensions": [
+          "wind_vector"
+        ]
+      },
+      "attributes": {
+        "long_name": "coordinates of the horizontal wind vector "
+      }
+    },
+    {
+      "short_name": "pressure_level",
+      "target_path": "/coordinates/tiepoint_grid/pressure_level",
+      "source_path": "tie_meteo.nc:tie_pressure_levels",
+      "item_format": "netcdf-dimension",
+      "parameters": {
+        "dimensions": [
+          "pressure_level"
+        ]
+      },
+      "attributes": {
+        "long_name": "coordinates of the vertical temperature profile "
+      }
+    },
+    {
+      "short_name": "atmospheric_temperature_profile",
+      "target_path": "/conditions/meteo/temperature_profile",
       "source_path": "tie_meteo.nc:atmospheric_temperature_profile",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions":{
+            "eopf": [
+                "pressure_level",
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns",
+                "tie_pressure_levels"
+            ]
+        },
+        "transpose":{
+            "eopf": [2,0,1],
+            "safe": [1,2,0]
+        }
+      },
       "attributes": {
         "_FillValue": -1.0,
         "ancillary_variables": "reference_pressure_level",
-        "coordinates": "latitude longitude",
-        "long_name": "Air temperature profile",
+        "coordinates": "pressure_level tp_latitude tp_longitude",
+        "long_name": "air temperature profile",
         "standard_name": "air_temperature",
         "units": "K",
         "valid_max": 400.0,
@@ -366,28 +654,58 @@
       }
     },
     {
-      "short_name": "meteo_horizontal_wind",
+      "short_name": "horizontal_wind",
       "target_path": "/conditions/meteo/horizontal_wind",
       "source_path": "tie_meteo.nc:horizontal_wind",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": {
+            "eopf": [
+                "wind_vector",
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns",
+                "wind_vectors"
+            ]
+        },
+        "transpose":{
+            "eopf":[2,0,1],
+            "safe":[1,2,0]
+        }
+      },
       "attributes": {
         "_FillValue": 9.969209968386869e+36,
-        "coordinates": "latitude longitude",
-        "long_name": "Horizontal wind vector at 10m altitude",
+        "coordinates": "wind_vector tp_latitude tp_longitude",
+        "long_name": "horizontal wind vector at 10m altitude",
         "units": "m.s-1",
         "valid_max": 100.0,
         "valid_min": -100.0
       }
     },
     {
-      "short_name": "meteo_humidity",
+      "short_name": "humidity",
       "target_path": "/conditions/meteo/humidity",
       "source_path": "tie_meteo.nc:humidity",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions":{
+            "eopf": [
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns"
+            ]
+        }
+      },
       "attributes": {
         "_FillValue": -1.0,
-        "coordinates": "latitude longitude",
-        "long_name": "Relative humidity",
+        "coordinates": "tp_latitude tp_longitude",
+        "long_name": "relative humidity",
         "standard_name": "relative_humidity",
         "units": "%",
         "valid_max": 100.0,
@@ -395,14 +713,20 @@
       }
     },
     {
-      "short_name": "meteo_reference_pressure_level",
+      "short_name": "reference_pressure_level",
       "target_path": "/conditions/meteo/reference_pressure_level",
       "source_path": "tie_meteo.nc:reference_pressure_level",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions":{
+            "eopf": ["presure_level"],
+            "safe": ["tie_pressure_levels"]
+        }
+      },
       "attributes": {
         "_FillValue": -1.0,
-        "coordinates": "latitude longitude",
-        "long_name": "Reference pressure level",
+        "coordinates": "tp_latitude tp_longitude",
+        "long_name": "reference pressure level",
         "standard_name": "air_pressure",
         "units": "hPa",
         "valid_max": 1500.0,
@@ -410,14 +734,26 @@
       }
     },
     {
-      "short_name": "meteo_sea_level_pressure",
+      "short_name": "sea_level_pressure",
       "target_path": "/conditions/meteo/sea_level_pressure",
       "source_path": "tie_meteo.nc:sea_level_pressure",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions":{
+            "eopf": [
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns"
+            ]
+        }
+      },
       "attributes": {
         "_FillValue": -1.0,
-        "coordinates": "latitude longitude",
-        "long_name": "Mean sea level pressure",
+        "coordinates": "tp_latitude tp_longitude",
+        "long_name": "mean sea level pressure",
         "standard_name": "air_pressure_at_sea_level",
         "units": "hPa",
         "valid_max": 1500.0,
@@ -425,14 +761,26 @@
       }
     },
     {
-      "short_name": "meteo_total_columnar_water_vapour",
+      "short_name": "total_columnar_water_vapour",
       "target_path": "/conditions/meteo/total_columnar_water_vapour",
       "source_path": "tie_meteo.nc:total_columnar_water_vapour",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions":{
+            "eopf": [
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns"
+            ]
+        }
+      },
       "attributes": {
         "_FillValue": -1.0,
-        "coordinates": "latitude longitude",
-        "long_name": "Total column water vapour",
+        "coordinates": "tp_latitude tp_longitude",
+        "long_name": "total column water vapour",
         "standard_name": "atmosphere_water_vapor_content",
         "units": "kg.m-2",
         "valid_max": 100.0,
@@ -440,14 +788,26 @@
       }
     },
     {
-      "short_name": "meteo_total_ozone",
+      "short_name": "total_ozone",
       "target_path": "/conditions/meteo/total_ozone",
       "source_path": "tie_meteo.nc:total_ozone",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions":{
+            "eopf": [
+                "tp_rows",
+                "tp_columns"
+            ],
+            "safe": [
+                "tie_rows",
+                "tie_columns"
+            ]
+        }
+      },
       "attributes": {
         "_FillValue": -1.0,
-        "coordinates": "latitude longitude",
-        "long_name": "Total columnar ozone",
+        "coordinates": "tp_latitude tp_longitude",
+        "long_name": "total columnar ozone",
         "standard_name": "atmosphere_mass_content_of_ozone",
         "units": "kg.m-2",
         "valid_max": 100.0,
@@ -455,10 +815,44 @@
       }
     },
     {
-      "short_name": "instrument_fwhm",
+      "short_name": "bands",
+      "target_path": "/coordinates/bands",
+      "source_path": "instrument_data.nc:bands",
+      "item_format": "netcdf-dimension",
+      "parameters": {
+        "dimensions": [
+          "bands"
+        ]
+      },
+      "attributes": {
+        "long_name": "spectral bands"
+      }
+    },
+    {
+      "short_name": "detectors",
+      "target_path": "/coordinates/detectors",
+      "source_path": "instrument_data.nc:detectors",
+      "item_format": "netcdf-dimension",
+      "parameters": {
+        "dimensions": [
+          "detectors"
+        ]
+      },
+      "attributes": {
+        "long_name": "instrument detectors"
+      }
+    },
+    {
+      "short_name": "fwhm",
       "target_path": "/conditions/instrument/fwhm",
       "source_path": "instrument_data.nc:FWHM",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "bands",
+          "detectors"
+        ]
+      },
       "attributes": {
         "_FillValue": -1.0,
         "ancillary_variables": "detector_index lambda0",
@@ -469,23 +863,34 @@
       }
     },
     {
-      "short_name": "instrument_frame_offset",
+      "short_name": "frame_offset",
       "target_path": "/conditions/instrument/frame_offset",
       "source_path": "instrument_data.nc:frame_offset",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "detectors"
+        ]
+      },
       "attributes": {
         "_FillValue": -32768,
         "ancillary_variables": "detector_index",
-        "long_name": "Re-sampling along-track frame offset",
+        "long_name": "resampling along-track frame offset",
         "valid_max": 15,
         "valid_min": -15
       }
     },
     {
-      "short_name": "instrument_lambda0",
+      "short_name": "lambda0",
       "target_path": "/conditions/instrument/lambda0",
       "source_path": "instrument_data.nc:lambda0",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "bands",
+          "detectors"
+        ]
+      },
       "attributes": {
         "_FillValue": -1.0,
         "ancillary_variables": "detector_index FWHM",
@@ -496,25 +901,37 @@
       }
     },
     {
-      "short_name": "instrument_relative_spectral_covariance",
+      "short_name": "relative_spectral_covariance",
       "target_path": "/conditions/instrument/relative_spectral_covariance",
       "source_path": "instrument_data.nc:relative_spectral_covariance",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "bands",
+          "bands"
+        ]
+      },
       "attributes": {
-        "_FillValue": "to_float(NaN)",
+        "_FillValue": "NaN",
         "ancillary_variables": "lambda0",
-        "long_name": "Relative spectral covariance matrix"
+        "long_name": "relative spectral covariance matrix"
       }
     },
     {
-      "short_name": "instrument_solar_flux",
+      "short_name": "solar_flux",
       "target_path": "/conditions/instrument/solar_flux",
       "source_path": "instrument_data.nc:solar_flux",
       "item_format": "netcdf",
+      "parameters": {
+        "dimensions": [
+          "bands",
+          "detectors"
+        ]
+      },
       "attributes": {
         "_FillValue": -1.0,
         "ancillary_variables": "detector_index lambda0",
-        "long_name": "In-band solar irradiance, seasonally corrected",
+        "long_name": "in-band solar irradiance, seasonally corrected",
         "units": "mW.m-2.nm-1",
         "valid_max": 2500.0,
         "valid_min": 500.0
@@ -532,19 +949,19 @@
       }
     },
     {
-      "short_name": "conditions_metadata",
-      "target_path": "conditions",
+      "short_name": "other_metadata",
+      "target_path": "",
       "source_path": "xfdumanifest.xml:conditions",
       "item_format": "xmlmetadata",
       "accessor_config": {
-        "mapping": "conditions_metadata",
+        "mapping": "other_metadata",
         "namespaces": "namespaces",
         "path_template": "manifest_template_path"
       }
     },
     {
       "short_name": "processing_history",
-      "target_path": "conditions",
+      "target_path": "",
       "source_path": "xfdumanifest.xml:conditions",
       "item_format": "xmlmetadata",
       "accessor_config": {
@@ -558,7 +975,12 @@
     "type": "Text(Feature)",
     "stac_version": "Text(1.0.0)",
     "stac_extensions": [
-      "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)"
+      "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
+      "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
+      "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
+      "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
+      "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
+      "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
     ],
     "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
     "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList)",
@@ -570,6 +992,8 @@
       "created": "to_ISO8601(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:creationTime)",
       "platform": "concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:number)",
       "instrument": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:familyName/@abbreviation",
+      "mission": "Text(Sentinel-3)",
+      "gsd": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:acSpatialSampling",
       "providers": [
         {
           "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L2 Product']/sentinel-safe:processing/sentinel-safe:facility/@name",
@@ -584,64 +1008,77 @@
           ]
         }
       ],
-      "eopf:resolutions": {
-        "FR": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:acSpatialSampling)"
-      },
-      "eopf:product": {
-        "name": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
-        "type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productType",
-        "timeliness": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
-        "collection": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:baselineCollection",
-        "processing_baseline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline",
-        "instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
-        "absolute_orbit_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
-        "relative_orbit_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
-        "ground_track_direction": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection",
-        "image_size": {
+      "eopf:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
+      "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
+      "eopf:processing_baseline": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline)",
+      "eopf:collection": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:baselineCollection",
+      "eopf:type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productType",
+      "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
+      "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
+      "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection",
+      "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier",
+      "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L2 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware",
+      "processing:software": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L2 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software",
+      "processing:level": "Text(L2)",
+      "eopf:resolutions": {"FR": "300", "RR": "1200"},
+      "eopf:image_size": [
+        {
+          "name": "FR",
           "rows": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:imageSize/sentinel3:rows)",
           "columns": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:imageSize/sentinel3:columns)"
-        },
-        "pixel_classification": {
-          "invalid": {
-            "count": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:invalidPixels/@value)",
-            "percent": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:invalidPixels/@percentage)"
-          },
-          "cosmetic": {
-            "count": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:cosmeticPixels/@value)",
-            "percent": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:cosmeticPixels/@percentage)"
-          },
-          "duplicated": {
-            "count": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:duplicatedPixels/@value)",
-            "percent": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:duplicatedPixels/@percentage)"
-          },
-          "saturated": {
-            "count": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:saturatedPixels/@value)",
-            "percent": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:saturatedPixels/@percentage)"
-          },
-          "dubious": {
-            "count": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:dubiousSamples/@value)",
-            "percent": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:dubiousSamples/@percentage)"
-          },
-          "saline_water": {
-            "percent": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:salineWaterPixels/@percentage)"
-          },
-          "coastal_percent": {
-            "percent": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:coastalPixels/@percentage)"
-          },
-          "inland_water": {
-            "percent": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:freshInlandWaterPixels/@percentage)"
-          },
-          "tidal": {
-            "percent": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:tidalRegionPixels/@percentage)"
-          },
-          "land": {
-            "percent": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:landPixels/@percentage)"
-          },
-          "cloud": {
-            "percent": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:cloudyPixels/@percentage)"
-          }
         }
-      }
+      ],
+      "eopf:pixel_classification": [
+        {
+          "name": "invalid",
+          "count": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:invalidPixels/@value)",
+          "percent": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:invalidPixels/@percentage)"
+        },
+        {
+          "name": "cosmetic",
+          "count": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:cosmeticPixels/@value)",
+          "percent": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:cosmeticPixels/@percentage)"
+        },
+        {
+          "name": "duplicated",
+          "count": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:duplicatedPixels/@value)",
+          "percent": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:duplicatedPixels/@percentage)"
+        },
+        {
+          "name": "saturated",
+          "count": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:saturatedPixels/@value)",
+          "percent": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:saturatedPixels/@percentage)"
+        },
+        {
+          "name": "dubious",
+          "count": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:dubiousSamples/@value)",
+          "percent": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:pixelQualitySummary/olci:dubiousSamples/@percentage)"
+        },
+        {
+          "name": "saline_water",
+          "percent": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:salineWaterPixels/@percentage)"
+        },
+        {
+          "name": "coastal",
+          "percent": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:coastalPixels/@percentage)"
+        },
+        {
+          "name": "fresh_water",
+          "percent": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:freshInlandWaterPixels/@percentage)"
+        },
+        {
+          "name": "tidal",
+          "percent": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:tidalRegionPixels/@percentage)"
+        },
+        {
+          "name": "land",
+          "percent": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:landPixels/@percentage)"
+        },
+        {
+          "mane": "cloudy",
+          "percent": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:cloudyPixels/@percentage)"
+        }
+      ]
     },
     "links": [
       {
@@ -652,8 +1089,9 @@
     ],
     "assets": []
   },
-  "conditions_metadata": {
-    "data_information": {
+  "other_metadata": {
+    "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
+      "data_information": {
       "atm_correction_type": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:atmosphericCorrectionType",
       "measurement_accuracy": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:measurementAccuracy",
       "accuracy_reference": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:accuracyReference",
@@ -661,10 +1099,10 @@
       "ocl_status": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:oclStatus",
       "sampling": {
         "along_track_time": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:alTimeSampling)",
-        "along_track_spatial": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:alSpatialSampling)",
-        "across_track_spatial": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:acSpatialSampling)",
+        "along_track_distance": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:alSpatialSampling)",
+        "across_track_distance": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:acSpatialSampling)",
         "rows_per_tiepoint": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:rowsPerTiePoint)",
-        "cols_per_tiepoint": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:columnsPerTiePoint)"
+        "columns_per_tiepoint": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:columnsPerTiePoint)"
       }
     },
     "orbit_reference": {
@@ -714,16 +1152,8 @@
     "meteo": {
       "source": "Text(ECMWF)",
       "type": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:ecmwfType",
-      "time_relevance": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:ecmwfType/@timeRelevance)"
-    },
-    "platform": {
-      "nssdc_identifier": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier"
+      "missing_time": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:ecmwfType/@timeRelevance)"
     }
-  },
-  "processing_history":
-  {
-    "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
-    "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)"
   },
   "manifest_template_path": {
     "template_folder": "$EOPF_ROOT/product/store/templates",
@@ -736,7 +1166,6 @@
     "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
     "sentinel3": "http://www.esa.int/safe/sentinel/sentinel-3/1.0",
     "olci": "http://www.esa.int/safe/sentinel/sentinel-3/olci/1.0",
-    "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/User_Product_Level-1C.xsd",
     "xsi": "http://www.w3.org/2001/XMLSchema-instance"
   }
 }

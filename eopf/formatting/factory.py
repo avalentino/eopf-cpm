@@ -50,6 +50,7 @@ class EOFormatterFactory(object):
                 ToISO8601,
                 ToList,
                 ToMean,
+                ToNanom,
                 ToProcessingHistory,
                 ToSlicedBbox,
                 ToSlicedGeoJson,
@@ -59,6 +60,7 @@ class EOFormatterFactory(object):
 
             self.register_formatter(ToStr)
             self.register_formatter(ToFloat)
+            self.register_formatter(ToNanom)
             self.register_formatter(ToBool)
             self.register_formatter(ToUNIXTimeSLSTRL1)
             self.register_formatter(ToISO8601)

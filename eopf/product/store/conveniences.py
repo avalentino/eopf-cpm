@@ -55,7 +55,7 @@ def convert(
     from eopf.product import open_store
 
     def _pass_reconversion_attrs() -> None:
-        if target.product_type in ["S2_MSIL1C", "S2_MSIL2A", "S1_OCN_SM", "S1_OCN_IW"]:  # type: ignore
+        if target.product_type in ["S2_MSIL1C", "S2_MSIL2A", "S1_OCN_SM", "S1SARIWOCN"]:  # type: ignore
             # pass to mapping manager to handle regex urls
             target._accessor_manager._reconversion_attrs = source[""].attrs  # type: ignore
         elif target.product_type == "S3_L0":  # type: ignore

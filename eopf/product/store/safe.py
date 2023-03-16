@@ -791,7 +791,7 @@ class SafeMappingManager:
         file_path = self.REGEX_PATTERN.sub("PATTERN", file_path)
         file_path = file_path.replace(".*", "FILL")
         file_path = file_path.replace("*", "STAR")
-        if self.product_type in ["S2_MSIL1C", "S2_MSIL2A"]:
+        if self.product_type in ["S2MSINOL1C", "S2MSINOL2A"]:
             if "GRANULE" in file_path:
                 try:
                     product_name = self._reconversion_attrs["properties"]["eopf:product"]["name"]

@@ -518,7 +518,7 @@ def test_hierarchy_html(product: EOProduct):
             },
             "group0": {"dims": (), "attrs": {}, "coords": []},
             "dims": (),
-            "attrs": {"product_type": ""},
+            "attrs": {},
             "coords": [],
         },
     }

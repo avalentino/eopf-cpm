@@ -820,7 +820,7 @@ class SafeMappingManager:
                 except KeyError:
                     datastrip = "UNKNOWN"
                 file_path = file_path.replace("PATTERNSTAR", datastrip)
-        elif self.product_type in ["S1_OCN_SM", "S1SARIWOCN"]:
+        elif self.product_type in ["S1SARSMOCN", "S1SARIWOCN"]:
             try:
                 file_name = self._reconversion_attrs["dataset"][:-2]
             except KeyError:

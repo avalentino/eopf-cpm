@@ -1,7 +1,7 @@
 {
     "recognition":{
        "filename_pattern":"S1.*_RAW_.*SAFE",
-       "product_type":"S1_L0",
+       "product_type":"S1SARRAW",
        "version":"TODO"
     },
     "data_mapping":[

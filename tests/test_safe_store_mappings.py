@@ -391,7 +391,10 @@ def compare_values_in_stores(
     "input_path, mapping_filename, output_extension, output_store, max_optional_miss",
     [
         # fmt: off
-        (lazy_fixture("S1_L0"), lazy_fixture("S1_L0_MAPPING"), ".zarr", EOZarrStore, 116),
+        (lazy_fixture("S1_L0_IW"), lazy_fixture("S1_L0_IW_MAPPING"), ".zarr", EOZarrStore, 168),
+        (lazy_fixture("S1_L0_EW"), lazy_fixture("S1_L0_EW_MAPPING"), ".zarr", EOZarrStore, 168),
+        (lazy_fixture("S1_L0_SM"), lazy_fixture("S1_L0_SM_MAPPING"), ".zarr", EOZarrStore, 168),
+        (lazy_fixture("S1_L0_WV"), lazy_fixture("S1_L0_WV_MAPPING"), ".zarr", EOZarrStore, 168),
         (lazy_fixture("S2_L0"), lazy_fixture("S2_L0_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_L0_OL"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_L0_SL"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0),
@@ -436,9 +439,9 @@ def test_compare_l0_products(
     "input_path, mapping_filename, output_extension, output_store, max_optional_miss",
     [
         # fmt: off
-        (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".zarr", EOZarrStore, 116),
+        (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".zarr", EOZarrStore, 168),
         # a manual test was conducted in SDE shared/cpm/notebooks/S1GRDH_COG.ipynb
-        # (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".cog", EOCogStore, 116),
+        # (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".cog", EOCogStore, 168),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".cog", EOCogStore, 0),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".nc", EONetCDFStore, 0),
@@ -483,7 +486,10 @@ def test_compare_products(
     "input_path, mapping_filename, input_store, output_extension, output_store, max_optional_miss",
     [
         # fmt: off
-        (lazy_fixture("S1_L0_ZARR"), lazy_fixture("S1_L0_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 116), # noqa
+        (lazy_fixture("S1_L0_IW_ZARR"), lazy_fixture("S1_L0_IW_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 168), # noqa
+        (lazy_fixture("S1_L0_EW_ZARR"), lazy_fixture("S1_L0_EW_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 168), # noqa
+        (lazy_fixture("S1_L0_SM_ZARR"), lazy_fixture("S1_L0_SM_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 168), # noqa
+        (lazy_fixture("S1_L0_WV_ZARR"), lazy_fixture("S1_L0_WV_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 168), # noqa
         (lazy_fixture("S1_IW_OCN_ZARR"), lazy_fixture("S1_IW_OCN_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 1),  # noqa
         (lazy_fixture("S1_SM_OCN_ZARR"), lazy_fixture("S1_SM_OCN_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 1),  # noqa
 

@@ -26,31 +26,110 @@ mkdir -m 777 "$TEST_DATA_FOLDER/tmp" || true
 
 ## S1 L0
 
-### S1 L0 safe to zarr
-product_type=S1_L0
+### S1 L0 IW safe to zarr
+product_type=S1_L0_IW
 source_store=safe
 target_store=zarr
 verbose_output="${results_folder}/${product_type}_${target_store}"
 echo "Running test for ${product_type} from ${source_store} to ${target_store}"
 echo "Running prerequisites for ${product_type}"
 python convert4tests.py "${product_type}" "${source_store}" "${target_store}"
-python -m pytest -v test_safe_store_mappings.py::test_compare_l0_products -k "S1_L0 and zarr" > "${verbose_output}"
+python -m pytest -v test_safe_store_mappings.py::test_compare_l0_products -k "S1_L0_IW and zarr" > "${verbose_output}"
 echo "See verbose output at ${verbose_output}"
 tail -1 "${verbose_output}"
 cleanup
 
-### S1 L0 zarr to safe
-product_type=S1_L0
+### S1 L0 IW zarr to safe
+product_type=S1_L0_IW
 source_store=zarr
 target_store=safe
 verbose_output="${results_folder}/${product_type}_${target_store}"
 echo "Running test for ${product_type} from ${source_store} to ${target_store}"
 echo "Running prerequisites for ${product_type}"
 python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
-python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S1_L0_ZARR" > "${verbose_output}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S1_L0_IW_ZARR" > "${verbose_output}"
 echo "See verbose output at ${verbose_output}"
 tail -1 "${verbose_output}"
 cleanup
+
+### S1 L0 EW safe to zarr
+product_type=S1_L0_EW
+source_store=safe
+target_store=zarr
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+echo "Running prerequisites for ${product_type}"
+python convert4tests.py "${product_type}" "${source_store}" "${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_compare_l0_products -k "S1_L0_EW and zarr" > "${verbose_output}"
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+### S1 L0 EW zarr to safe
+product_type=S1_L0_EW
+source_store=zarr
+target_store=safe
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+echo "Running prerequisites for ${product_type}"
+python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S1_L0_EW_ZARR" > "${verbose_output}"
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+### S1 L0 SM safe to zarr
+product_type=S1_L0_SM
+source_store=safe
+target_store=zarr
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+echo "Running prerequisites for ${product_type}"
+python convert4tests.py "${product_type}" "${source_store}" "${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_compare_l0_products -k "S1_L0_SM and zarr" > "${verbose_output}"
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+### S1 L0 SM zarr to safe
+product_type=S1_L0_SM
+source_store=zarr
+target_store=safe
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+echo "Running prerequisites for ${product_type}"
+python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S1_L0_SM_ZARR" > "${verbose_output}"
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+### S1 L0 WV safe to zarr
+product_type=S1_L0_WV
+source_store=safe
+target_store=zarr
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+echo "Running prerequisites for ${product_type}"
+python convert4tests.py "${product_type}" "${source_store}" "${target_store}"
+python -m pytest -v test_safe_store_mappings.py::test_compare_l0_products -k "S1_L0_WV and zarr" > "${verbose_output}"
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+### S1 L0 WV zarr to safe
+product_type=S1_L0_WV
+source_store=zarr
+target_store=safe
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+echo "Running prerequisites for ${product_type}"
+python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
+python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S1_L0_WV_ZARR" > "${verbose_output}"
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
 
 ## S1 L1
 

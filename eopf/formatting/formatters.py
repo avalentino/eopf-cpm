@@ -122,6 +122,7 @@ class ToInt(EOAbstractFormatter):
                 return numpy.NAN
             return int(input)
         except Exception as e:
+            breakpoint() 
             raise FormattingError(f"{e}")
 
 

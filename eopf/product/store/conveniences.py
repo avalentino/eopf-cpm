@@ -88,14 +88,14 @@ def convert(
         """Conversion from zarr to safe"""
 
         # S1 L0 conversion
-        if target.product_type in ["S1SARRAW", "S2MSIL0_"]:  # type: ignore
+        if target.product_type in ["S1SIWRAW", "S1SEWRAW", "S1SWVRAW", "S1SSMRAW", "S2MSIL0_"]:  # type: ignore
             from eopf.product.core import EOProduct
             from eopf.product.store.memmap_accessors import L0Writers
 
             source_eop = EOProduct("source_product", storage=source)
             source_eop.open()
             source_eop.load()
-            if target.product_type == "S1SARRAW":  # type: ignore
+            if target.product_type in ["S1SIWRAW", "S1SEWRAW", "S1SWVRAW", "S1SSMRAW"]:  # type: ignore
                 L0Writers.S1L0Writer(source_eop, target.url)
             else:
                 L0Writers.S2L0Writer(source_eop, target.url)

@@ -63,7 +63,15 @@ if target_store not in supported_stores:
     os._exit(0)
 
 # check if the conversion is supported
-if input_product_type in ["S1_L0_IW", "S1_L0_EW", "S1_L0_SM", "S1_L0_WV", "S3_SL_0", "S3_OL_0", "S2_L0"] and target_store in ["nc", "cog"]:
+if input_product_type in [
+    "S1_L0_IW",
+    "S1_L0_EW",
+    "S1_L0_SM",
+    "S1_L0_WV",
+    "S3_SL_0",
+    "S3_OL_0",
+    "S2_L0",
+] and target_store in ["nc", "cog"]:
     print(f"{input_product_type} to {supported_stores[target_store]} not supported")
     os._exit(0)
 

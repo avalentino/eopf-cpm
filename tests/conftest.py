@@ -247,6 +247,7 @@ def S1_L0_WV_ZIP(request):
     """Path to a zipped SAFE S1 WV LEVEL 0 product"""
     return request.param
 
+
 @glob_fixture("S1*_S[1-6]_RAW_*.SAFE")
 def S1_L0_SM(request):
     """Path to a SAFE S1 SM LEVEL 0 product"""

@@ -168,35 +168,18 @@ build-package:
 build-doc:
   stage: build
   script:
-    # Avoid 'detected dubious ownership in repository' error
-    # by trusting the repository.
-    # The checkout has been performed by another user than the
-    # default user defined in the image.
-    - git config --global --add safe.directory ${CI_PROJECT_DIR}
     # Make sure to install the right dependencies
     - pip install .[doc]
-    # Make sure that the branch of the MR is available as a Git reference.
-    # If not, the Sphinx documentation generation will fail.
-    - git fetch --depth=10 origin ${CI_COMMIT_REF_NAME}:refs/remotes/origin/${CI_COMMIT_REF_NAME}
-    # Also make sure that main and develop are present
-    - git fetch --depth=10 origin develop:refs/remotes/origin/develop
-    - git fetch --depth=10 origin main:refs/remotes/origin/main
-    # Display all available Git references
-    - git for-each-ref --format "%(refname)" | sed 's/^refs\///g'
-    - |-
-      if [[ $CI_PIPELINE_SOURCE == "merge_request_event" ]]; then
-        # Test the multiversion generation also on merge requests
-        # to not have any surprises when building the documentation
-        # after a merg
-        # Patch: use single version sphinx until multiversion
-        # is patched or use of another make docs tool is
-        # decided
-        sphinx-build docs/source docs/build/html
-        mv docs/source/_redirects docs/build/html
-      else
-        sphinx-build docs/source docs/build/html
-        mv docs/source/_redirects docs/build/html
-      fi
+
+    # Patch the sphinx configuration file to update the release value.
+    # This value is used by the version selector.
+    # Sphinx does not seem to support overriding theme configuration parameters
+    # with multiple levels, so the value must be patched before the generation.
+    # BRANCH_NAME must be in the versions.json file.
+    - sed -i s+'release = __version__'+"release = \"${BRANCH_NAME}\""+ docs/source/conf.py
+    - grep 'release =' docs/source/conf.py
+
+    - sphinx-build docs/source docs/build/html
   artifacts:
     expire_in: 1h
     paths:
@@ -268,8 +251,67 @@ pages:
   needs: [build-doc]
   dependencies:
   - build-doc
+  variables:
+    PACKAGE_NAME: eopf-cpm-docs
+    PACKAGE_FILENAME: ${PACKAGE_NAME}.tar.gz
   script:
-    mv docs/build/html public
+    # Make sure the target directory is initialized.
+    - mkdir -p ./public
+
+    # Download documentation archives built for previous versions.
+    # The first time the pipeline is run, no documentation archive will be
+    # present in the project's package registry.
+    - 'curl --output packages.json --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=${PACKAGE_NAME}&order_by=version"'
+    - PACKAGE_VERSIONS=`jq -r '.[].version' packages.json`
+    - |
+      for VERSION in ${PACKAGE_VERSIONS}
+      do
+        echo "Downloading ${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PACKAGE_NAME}/${VERSION}/${PACKAGE_FILENAME}"
+
+        # Download package file
+        curl --output ${PACKAGE_FILENAME} --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PACKAGE_NAME}/${VERSION}/${PACKAGE_FILENAME}"
+
+        # Untar documentation into target
+        tar xfz ${PACKAGE_FILENAME}
+      done
+
+    # Remove current branch/tag if already present in package registry.
+    - rm -rf ./public/${BRANCH_NAME}
+
+    # Move the already generated documentation into the public target folder
+    - mv ./docs/build/html ./public/${BRANCH_NAME}
+
+    # Create/override redirect to main
+    - echo -e "/${CI_PROJECT_NAME}/ /${CI_PROJECT_NAME}/${CI_DEFAULT_BRANCH}/index.html 301\n/${CI_PROJECT_NAME}/index.html /${CI_PROJECT_NAME}/${CI_DEFAULT_BRANCH}/index.html 301" > ./public/_redirects
+
+    # Update/override the list of switchable documentation versions.
+    # The versions defined in the json file must match the existing
+    # documentation packages in the project's package registry.
+    - cp ./docs/source/versions.json ./public
+
+    # Create archive with the current branch/tag's documentation.
+    # Other/previous versions are already stored in dedicated package versions.
+    - tar cfz ${PACKAGE_FILENAME} ./public/${BRANCH_NAME}
+
+    # GitLab allows storing multiple files under the same package/version.
+    # If the same archive file (same filename) is uploaded multiple times,
+    # GitLab will store multiple versions of the file.
+    # See https://docs.gitlab.com/ee/user/packages/generic_packages/index.html#publishing-a-package-with-the-same-name-or-version
+    # To not explode, the previous package is therefore removed before
+    # uploading the new documentation archive.
+    #
+    # Retrieve the delete link of the package for the current branch/tag
+    # The version will not exist the first time the documentation
+    # is built for a given branch/tag.
+    - DELETE_URL=`jq -r ".[] | select(.version == \"${BRANCH_NAME}\") | ._links.delete_api_path" packages.json`
+    - |
+      if [[ "_${DELETE_URL}" != "_" ]]; then
+        echo "Deleting package: ${DELETE_URL}"
+        curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --request DELETE "${DELETE_URL}"
+      fi
+
+    # Upload archive
+    - 'curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --request PUT --upload-file ${PACKAGE_FILENAME} "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PACKAGE_NAME}/${BRANCH_NAME}/${PACKAGE_FILENAME}"'
   artifacts:
     paths:
     - public

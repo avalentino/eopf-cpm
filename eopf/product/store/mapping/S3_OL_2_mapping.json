@@ -1,7 +1,7 @@
 {
   "recognition": {
     "filename_pattern": "S3._OL_2_L[FR]R.*SEN3",
-    "product_type": "S3_OL_2"
+    "product_type": "S3_OL_2_LFR"
   },
   "chunk_sizes": {
     "rows": 1024,

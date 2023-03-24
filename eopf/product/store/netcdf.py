@@ -369,9 +369,14 @@ class EONetCDFStoreNCpy(EOProductStore):
         self.compression = kwargs.pop("netcdf_compression", self.compression)
         self.complevel = kwargs.pop("netcdf_comp_level", self.complevel)
         self.shuffle = kwargs.pop("netcdf_shuffle", self.shuffle)
-        if pathlib.Path.exists(pathlib.Path(self.url)):
-            mode = "a"
-        self._root = Dataset(self.url, mode, **kwargs)
+        try:
+            self._root = Dataset(self.url, mode, **kwargs)
+        except PermissionError:
+            if pathlib.Path.exists(pathlib.Path(self.url)):
+                mode = "a"
+                self._root = Dataset(self.url, mode, **kwargs)
+            else:
+                raise
         self._root.set_auto_maskandscale(False)
         self._scale_and_mask = mask_and_scale
 

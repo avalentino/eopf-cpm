@@ -85,13 +85,19 @@ notebook = [
     "matplotlib >=3.5.1"
 ]
 doc = [
-    "jupyter-sphinx >=0.3.2",
-    "sphinx-book-theme ==0.3.3",
-    "sphinx-multiversion >=0.2.4",
+    "sphinx == 5.3.0",
+    "sphinx-autodoc-typehints == 1.22",
+    "jupyter-sphinx ==0.4.0",
+    "sphinx-book-theme ==1.0.0",
+    "myst-nb == 0.17.1",
+    "linkify-it-py == 2.0.0",
+    "numpydoc == 1.5.0", 
+    "jupytext == 1.14.5",
+    "breathe == 4.35.0",
+    "sphinxcontrib-apidoc == 0.3.0",
+    "GitPython == 3.1.31",
+    "nbsphinx == 0.9.1",
     "eopf[notebook]",
-    "sphinxcontrib-apidoc ==0.3.0",
-    "GitPython >=3.1",
-    "nbsphinx >= 0.8.9",
     "eopf[cluster-plugin]",
 ]
 complexity = ["xenon >=0.8.0"]

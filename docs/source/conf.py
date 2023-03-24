@@ -5,7 +5,7 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 
 # -- Project information -----------------------------------------------------
-from eopf import __version__
+from eopf import __version__  # noqa
 
 # -- Path setup --------------------------------------------------------------
 
@@ -19,10 +19,16 @@ from eopf import __version__
 
 
 project = "EOPF Core Python Modules"
-copyright = "2022, ESA"
+copyright = "2023, ESA"
 author = "CSGroup"
 
 # The full version, including alpha/beta/rc tags
+#
+# The value is patched by the CI pipeline when generating the documentation.
+# The value is set to the name of the branch or the tag of the pipeline.
+# The 'release' value is used by the version selector.
+# Sphinx does not seem to support overriding theme configuration parameters
+# with multiple levels, so the value must be patched before the generation.
 release = __version__
 
 # -- General configuration ---------------------------------------------------

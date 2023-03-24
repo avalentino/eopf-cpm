@@ -5,7 +5,7 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 
 # -- Project information -----------------------------------------------------
-from eopf import __version__
+from eopf import __version__  # noqa
 
 # -- Path setup --------------------------------------------------------------
 

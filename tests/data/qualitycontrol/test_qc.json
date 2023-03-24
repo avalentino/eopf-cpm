@@ -1,6 +1,6 @@
 {
   "id": "OL_1_EFR___01",
-  "product_type" : "S3_OL_1",
+  "product_type" : "S3_OL_1_EFR",
   "default" : true,
   "common_qc" : "common_qc.json",
   "quality_checks": {

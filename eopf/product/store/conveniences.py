@@ -55,7 +55,7 @@ def convert(
     from eopf.product import open_store
 
     def _pass_reconversion_attrs() -> None:
-        if target.product_type in ["S2_MSIL1C", "S2_MSIL2A", "S1_OCN_SM", "S1_OCN_IW"]:  # type: ignore
+        if target.product_type in ["S2MSINOL1C", "S2MSINOL2A", "S1SARSMOCN", "S1SARIWOCN"]:  # type: ignore
             # pass to mapping manager to handle regex urls
             target._accessor_manager._reconversion_attrs = source[""].attrs  # type: ignore
         elif target.product_type == "S3_L0":  # type: ignore
@@ -65,7 +65,7 @@ def convert(
             target._reconversion_attrs = np.asarray(source["conditions/packet_data_length"].data)
 
     def _pass_cog_attrs() -> None:
-        if source.product_type == "S1_L1":  # type: ignore
+        if source.product_type == "S1SAREWSLC_":  # type: ignore
             # for s1 l1 cog store needs the sub_image values
             flag_values = source["coordinates/images/polarisation"].attrs["flag_values"]
             flag_meanings = source["coordinates/images/polarisation"].attrs["flag_meanings"]
@@ -88,14 +88,14 @@ def convert(
         """Conversion from zarr to safe"""
 
         # S1 L0 conversion
-        if target.product_type in ["S1_L0", "S2_L0"]:  # type: ignore
+        if target.product_type in ["S1SIWRAW", "S1SEWRAW", "S1SWVRAW", "S1SSMRAW", "S2MSIL0_"]:  # type: ignore
             from eopf.product.core import EOProduct
             from eopf.product.store.memmap_accessors import L0Writers
 
             source_eop = EOProduct("source_product", storage=source)
             source_eop.open()
             source_eop.load()
-            if target.product_type == "S1_L0":  # type: ignore
+            if target.product_type in ["S1SIWRAW", "S1SEWRAW", "S1SWVRAW", "S1SSMRAW"]:  # type: ignore
                 L0Writers.S1L0Writer(source_eop, target.url)
             else:
                 L0Writers.S2L0Writer(source_eop, target.url)

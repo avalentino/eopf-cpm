@@ -1,7 +1,7 @@
 {
     "recognition": {
         "filename_pattern": "S2A_OPER_PRD_.*SAFE",
-        "product_type": "S2_L0",
+        "product_type": "S2MSIL0_",
         "version": "TODO"
     },
     "data_mapping": [

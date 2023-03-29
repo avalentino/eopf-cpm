@@ -1,7 +1,7 @@
 {
     "recognition":{
-       "filename_pattern":"S1.*_RAW_.*SAFE",
-       "product_type":"S1_L0",
+       "filename_pattern":"S1[A-D]_WV_RAW_.*SAFE",
+       "product_type":"S1SWVRAW",
        "version":"TODO"
     },
     "data_mapping":[
@@ -3333,9 +3333,6 @@
              "mission_data_take_id":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:missionDataTakeID)",
              "circulation_flag":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:circulationFlag)",
              "slice_product_flag":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:sliceProductFlag",
-             "slice_number":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:sliceNumber)",
-             "theoretical_slice_len":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:theoreticalSliceLength)",
-             "slice_overlap":"to_float(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:sliceOverlap)",
              "echo_compression_Type":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:echoCompressionType",
              "noise_compression_Type":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:noiseCompressionType",
              "cal_compression_Type":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:calCompressionType",

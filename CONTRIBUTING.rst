@@ -38,8 +38,8 @@ To run all the test, be sure to have the needed data or filter them by marks (de
 
 Also, we have some mark to help to categorized test and only run unit test or integration test.
 
-- to mark unit tests, please mark them with ``@pytest.mark.integration``
-- to mark integration tests, please mark them with ``@pytest.mark.unit``
+- to mark unit tests, please mark them with ``@pytest.mark.unit``
+- to mark integration tests, please mark them with ``@pytest.mark.integration``
 - to mark tests that need an external file, please mark them with ``@pytest.mark.need_files``
 - to mark tests that need s3 storage, please mark them with ``@pytest.mark.real_s3``
 

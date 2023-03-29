@@ -46,7 +46,7 @@ def pytest_collection_modifyitems(config, items):
 # ----------------------------------#
 @pytest.fixture
 def INPUT_DIR():
-    """Path to te folder where the data should be readed"""
+    """Path to the folder from where the input data should be read"""
     folder = TEST_DATA_PATH
     if os.path.isdir(folder):
         return folder
@@ -59,7 +59,7 @@ def INPUT_DIR():
 
 @pytest.fixture
 def OUTPUT_DIR(tmp_path):
-    """Path to te folder where the data should be writed"""
+    """Path to the folder where the output data should be written"""
     if output_folder := os.environ.get("TEST_OUTPUT_FOLDER"):
         yield output_folder
         shutil.rmtree(output_folder)
@@ -69,7 +69,7 @@ def OUTPUT_DIR(tmp_path):
 
 @pytest.fixture
 def MAPPING_FOLDER():
-    """Path to the folder that contain all the mappings"""
+    """Path to the folder that contains all the mappings"""
     return MAPPING_PATH
 
 
@@ -91,9 +91,27 @@ def S1_L1_MAPPING(MAPPING_FOLDER: str):
 
 
 @pytest.fixture
-def S1_L0_MAPPING(MAPPING_FOLDER: str):
+def S1_L0_IW_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 RAW IW Level 0 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S1_L0_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S1SIWRAW_mapping.json")
+
+
+@pytest.fixture
+def S1_L0_SM_MAPPING(MAPPING_FOLDER: str):
+    """Path to a S1 RAW SM Level 0 mapping"""
+    return os.path.join(MAPPING_FOLDER, "S1SSMRAW_mapping.json")
+
+
+@pytest.fixture
+def S1_L0_EW_MAPPING(MAPPING_FOLDER: str):
+    """Path to a S1 RAW EW Level 0 mapping"""
+    return os.path.join(MAPPING_FOLDER, "S1SEWRAW_mapping.json")
+
+
+@pytest.fixture
+def S1_L0_WV_MAPPING(MAPPING_FOLDER: str):
+    """Path to a S1 RAW WV Level 0 mapping"""
+    return os.path.join(MAPPING_FOLDER, "S1SWVRAW_mapping.json")
 
 
 @pytest.fixture
@@ -194,22 +212,75 @@ def TEST_PRODUCT_ZIP(request):
 
 
 # ############# Level 0 - S1, S2, S3 ##############
-# S1A_IW_RAW__0SDH_20220406T130116_20220406T130148_042653_0516C6_6FA3.SAFE
-@glob_fixture("S1*_*_RAW_*.SAFE")
-def S1_L0(request):
-    """Path to a S1 LEVEL 0 product"""
+@glob_fixture("S1*_IW_RAW_*.SAFE")
+def S1_L0_IW(request):
+    """Path to a SAFE IW S1 LEVEL 0 product"""
     return request.param
 
 
-@glob_fixture("S1*_*_RAW_*.zarr")
-def S1_L0_ZARR(request):
-    """Path to a S1 LEVEL 0 product"""
+@glob_fixture("S1*_IW_RAW_*.zarr")
+def S1_L0_IW_ZARR(request):
+    """Path to a zarr S1 IW LEVEL 0 product"""
     return request.param
 
 
-@glob_fixture("S1*_*_RAW_*.zip", protocols=["zip"])
-def S1_L0_ZIP(request):
-    """Path to a S1 LEVEL 0 product"""
+@glob_fixture("S1*_IW_RAW_*.zip", protocols=["zip"])
+def S1_L0_IW_ZIP(request):
+    """Path to a zipped SAFE S1 IW LEVEL 0 product"""
+    return request.param
+
+
+@glob_fixture("S1*_WV_RAW_*.SAFE")
+def S1_L0_WV(request):
+    """Path to a SAFE WV S1 LEVEL 0 product"""
+    return request.param
+
+
+@glob_fixture("S1*_WV_RAW_*.zarr")
+def S1_L0_WV_ZARR(request):
+    """Path to a zarr S1 WV LEVEL 0 product"""
+    return request.param
+
+
+@glob_fixture("S1*_WV_RAW_*.zip", protocols=["zip"])
+def S1_L0_WV_ZIP(request):
+    """Path to a zipped SAFE S1 WV LEVEL 0 product"""
+    return request.param
+
+
+@glob_fixture("S1*_S[1-6]_RAW_*.SAFE")
+def S1_L0_SM(request):
+    """Path to a SAFE S1 SM LEVEL 0 product"""
+    return request.param
+
+
+@glob_fixture("S1*_S[1-6]_RAW_*.zarr")
+def S1_L0_SM_ZARR(request):
+    """Path to a zarr S1 SM LEVEL 0 product"""
+    return request.param
+
+
+@glob_fixture("S1*_S[1-6]_RAW_*.zip", protocols=["zip"])
+def S1_L0_SM_ZIP(request):
+    """Path to a zipped SAFE S1 SM LEVEL 0 product"""
+    return request.param
+
+
+@glob_fixture("S1*_EW_RAW_*.SAFE")
+def S1_L0_EW(request):
+    """Path to a SAFE S1 EW LEVEL 0 product"""
+    return request.param
+
+
+@glob_fixture("S1*_EW_RAW_*.zarr")
+def S1_L0_EW_ZARR(request):
+    """Path to a zarr S1 EW LEVEL 0 product"""
+    return request.param
+
+
+@glob_fixture("S1*_EW_RAW_*.zip", protocols=["zip"])
+def S1_L0_EW_ZIP(request):
+    """Path to a zipped SAFE S1 EW LEVEL 0 product"""
     return request.param
 
 

@@ -12,7 +12,7 @@ from netCDF4 import Dataset, Group, Variable
 from eopf.exceptions import StoreNotOpenError
 from eopf.formatting import formatable_method
 from eopf.formatting.factory import reverse_formatable_method, unformatable_method
-from eopf.product.store import EOProductStore
+from eopf.product.store import EOProductStore, EOReadOnlyStore
 from eopf.product.store.zarr import EOZarrStore
 from eopf.product.utils import (
     EOVarScaleMaskConfig,
@@ -369,9 +369,14 @@ class EONetCDFStoreNCpy(EOProductStore):
         self.compression = kwargs.pop("netcdf_compression", self.compression)
         self.complevel = kwargs.pop("netcdf_comp_level", self.complevel)
         self.shuffle = kwargs.pop("netcdf_shuffle", self.shuffle)
-        if pathlib.Path.exists(pathlib.Path(self.url)):
-            mode = "a"
-        self._root = Dataset(self.url, mode, **kwargs)
+        try:
+            self._root = Dataset(self.url, mode, **kwargs)
+        except PermissionError:
+            if pathlib.Path.exists(pathlib.Path(self.url)):
+                mode = "a"
+                self._root = Dataset(self.url, mode, **kwargs)
+            else:
+                raise
         self._root.set_auto_maskandscale(False)
         self._scale_and_mask = mask_and_scale
 
@@ -408,3 +413,103 @@ class EONetCDFStoreNCpy(EOProductStore):
         if key in ["/", ""]:
             return self._root
         return self._root[key]
+
+
+class EONetCDFDimensionAccessor(EOReadOnlyStore):
+    """
+    Store representation to access NetCDF format of the given URL.
+
+    Parameters
+    ----------
+    url: str
+        path url or the target store
+
+    Attributes
+    ----------
+    url: str
+        path url or the target store
+    """
+
+    # docstr-coverage: inherited
+    def __init__(self, url: str) -> None:
+        super().__init__(url)
+        self._ds: Dataset
+
+    # docstr-coverage: inherited
+    @formatable_method()
+    def __getitem__(self, key: str) -> "EOObject":
+        from eopf.product.core import EOVariable
+
+        if key in self._ds.dimensions:
+            dim = self._ds.dimensions[key]
+            eov_dim = EOVariable(name=dim.name, data=[x for x in range(dim.size)])
+            return eov_dim
+        else:
+            raise KeyError(key)
+
+    # docstr-coverage: inherited
+    def __len__(self) -> int:
+        return len(self._ds.dimensions)
+
+    # docstr-coverage: inherited
+    def close(self) -> None:
+        super().close()
+        self._ds.close()
+        self._ds = None
+
+    # docstr-coverage: inherited
+    def open(self, mode: str = "r", **kwargs: Any) -> None:
+        if mode != "r":
+            return
+            # raise NotImplementedError
+
+        super().open(mode)
+
+        # Get a local url to a read only local cache of the s3 file.
+        if self.url.startswith("s3:"):
+            storage_options = kwargs.pop("storage_options", dict())
+            self.url = fsspec.open_local(
+                "filecache::" + self.url,
+                mode=mode,
+                s3=storage_options,
+                filecache={"cache_storage": "TMP"},
+            )
+
+        # open the netCDF dataset contained in the file
+        self._ds = Dataset(self.url, mode="r")
+
+    # docstr-coverage: inherited
+    @unformatable_method()
+    def is_group(self, path: str) -> bool:
+        return False
+
+    # docstr-coverage: inherited
+    @unformatable_method()
+    def is_variable(self, path: str) -> bool:
+        return True
+
+    # docstr-coverage: inherited
+    @unformatable_method()
+    def iter(self, path: str) -> Iterator[str]:
+        return iter(self._ds.dimensions)
+
+    # docstr-coverage: inherited
+    @staticmethod
+    def guess_can_read(file_path: str) -> bool:
+        """Determines if a given file path can be read with the current store
+
+        Parameters
+        ----------
+        file_path: str
+            Path to netCDF4 file
+        Return
+        ------
+        Boolean
+        """
+        return False  # We don't want this store to be our default netcdf store.
+
+    # docstr-coverage: inherited
+    @reverse_formatable_method()
+    def __setitem__(self, key: str, value: "EOObject") -> None:
+        # FIXME this should be removed and safe store should not check write mode for writing
+        return

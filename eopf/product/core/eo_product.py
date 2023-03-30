@@ -32,7 +32,7 @@ if TYPE_CHECKING:  # pragma: no cover
 
 
 class EOProduct(EOContainer):
-    """A EOProduct contains EOGroups (and throught them their EOVariables), linked to its EOProductStore (if existing).
+    """A EOProduct contains EOGroups (and through them, their EOVariables), linked to its EOProductStore (if existing).
 
     Read and write both dynamically or on demand to the EOProductStore.
     It can be used in a dictionary like manner with relative and absolute paths.
@@ -285,7 +285,7 @@ class EOProduct(EOContainer):
 
     def tree(self, interactive: bool = True) -> None:
         """Display the hierarchy of the product.
-        Default to an interactive html representation  in interactive shell (ex : jupiterhub).
+        Default to an interactive html representation  in interactive shell (ex : JupyterHub).
         If unavailable will print to console (STDOUT).
 
         Parameters

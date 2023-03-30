@@ -27,7 +27,7 @@ def polynomial_fitting(poly_a: dask.array.Array, poly_b: dask.array.Array, degre
     if not (isinstance(poly_a, dask.array.Array) and isinstance(poly_b, dask.array.Array)):
         raise TypeError("Input data should be dask-array")
     if len(poly_a.shape) > 1 and len(poly_b.shape) > 1:
-        raise AttributeError("Input polynoms must be 1d arrays")
+        raise AttributeError("Input polynomials must be 1d arrays")
     if len(poly_a.chunks) != len(poly_b.chunks):
         raise AttributeError("Input chunking is different, try rechunk")
     return dask.array.map_blocks(lambda a, b, d: numpy.polyfit(a, b, d), poly_a, poly_b, degree, dtype=numpy.float_)
@@ -35,7 +35,7 @@ def polynomial_fitting(poly_a: dask.array.Array, poly_b: dask.array.Array, degre
 
 def polynomial_fitting_parralell(poly_a: dask.array.Array, poly_b: dask.array.Array, degree: Any) -> List[float]:
     """
-    This function is used for chunked polynoms that need fitting.
+    This function is used for chunked polynomials that need fitting.
     It produce 3 coefficients for each chunk and the compute and average.
     This function is not lazy.
 
@@ -71,7 +71,7 @@ def group_values(iterable: Iterable[Any], grouping: int) -> zip_longest:  # type
     iterable: List
         iterable list with data
     grouping: int
-        lenght of output groups
+        length of output groups
     Return
     ------
     List[Tuple]

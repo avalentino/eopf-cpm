@@ -3,7 +3,7 @@
 The **Core Python Modules ( CPM )** framework comes with the main following modules and packages:
 
 :py:mod:`eopf.product`:
-   Provides a homogenous access interface to the legacy Copernicus products and
+   Provides a homogeneous access interface to the legacy Copernicus products and
    convenience functions for reading and writing of new structured :py:class:`~eopf.product.core.eo_product.EOProduct`.
 
    .. figure:: _static/eoproduct_module.png
@@ -14,7 +14,7 @@ The **Core Python Modules ( CPM )** framework comes with the main following modu
       eopf.product module
 
 :py:mod:`eopf.computing`:
-   Provides to the re-engineered processor developers a homogenous API allowing
+   Provides to the re-engineered processor developers a homogeneous API allowing
    the implementation of the parallelism features whatever the used execution context.
 
    .. figure:: _static/eopf_computing_module.png

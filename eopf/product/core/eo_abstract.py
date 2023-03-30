@@ -8,7 +8,7 @@ if TYPE_CHECKING:  # pragma: no cover
 
 class EOAbstract(ABC):  # pragma: no cover
     """Interface implemented by all EO class (EOProduct, EOGroup, EOVariable) and
-    their parents (EOContainer, EObject).
+    their parents (EOContainer, EOObject).
     Declare product affiliation and path access.
 
     Notes

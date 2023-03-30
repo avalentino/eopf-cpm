@@ -40,7 +40,7 @@ class Graph:
         stack.insert(0, v)
 
     def topological_sort(self) -> List[Any]:
-        """The function to do Topological Sort. It uses recursive togopologicalSortUtil()"""
+        """The function to do Topological Sort. It uses recursive ``togopologicalSortUtil()``"""
 
         # Mark all the vertices as not visited
         visited = [False] * self.V

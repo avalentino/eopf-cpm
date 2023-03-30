@@ -1,9 +1,67 @@
 Software Reuse File
 ===================
 
-This section consitutes the Software Reuse File for the EOPF CPM.
+This section constitutes the Software Reuse File for the EOPF CPM.
 
 The EOPF-CPM dependencies are listed in the following table.
+
+.. The parameters in the below tables need some special attention.
+   Mainly, the names of the libraries are ignored by the spell checker.
+
+.. spelling:word-list::
+
+    applehelp
+    async
+    asyncio
+    beautifulsoup
+    cffi
+    cfgv
+    charset
+    clib
+    cogeo
+    dateutil
+    devhelp
+    distlib
+    docstr
+    docutils
+    dotenv
+    eval
+    filelock
+    fonttools
+    genutils
+    grpcio
+    htmlhelp
+    importlib
+    ipython
+    jobqueue
+    jsmath
+    json
+    jupyter
+    jupyterlab
+    kafka
+    matplotlib
+    mypy
+    nodeenv
+    oauthlib
+    protobuf
+    pyasn
+    pydata
+    pygments
+    Pygments
+    pytz
+    pyzmq
+    qthelp
+    rfc
+    rio
+    ruamel
+    serializinghtml
+    setuptools
+    toml
+    Unlicense
+    uri
+    validator
+    virtualenv
+    websocket
 
 +-------------------------------+-------------+--------------------------------------------------------------------------------------------------+-----------------------------------------------------------------+
 | Name                          | Version     | License                                                                                          | URL                                                             |
@@ -424,9 +482,7 @@ The EOPF-CPM dependencies are listed in the following table.
 +-------------------------------+-------------+--------------------------------------------------------------------------------------------------+-----------------------------------------------------------------+
 | soupsieve                     | 2.3.2.post1 | MIT License                                                                                      | https://pypi.org/project/soupsieve/                             |
 +-------------------------------+-------------+--------------------------------------------------------------------------------------------------+-----------------------------------------------------------------+
-| sphinx-book-theme             | 0.3.3       | BSD License                                                                                      | https://pypi.org/project/sphinx-book-theme/                     |
-+-------------------------------+-------------+--------------------------------------------------------------------------------------------------+-----------------------------------------------------------------+
-| sphinx-multiversion           | 0.2.4       | BSD License                                                                                      | https://holzhaus.github.io/sphinx-multiversion/                 |
+| sphinx-book-theme             | 1.0.0       | BSD License                                                                                      | https://pypi.org/project/sphinx-book-theme/                     |
 +-------------------------------+-------------+--------------------------------------------------------------------------------------------------+-----------------------------------------------------------------+
 | sphinxcontrib-apidoc          | 0.3.0       | BSD License                                                                                      | https://github.com/sphinx-contrib/apidoc                        |
 +-------------------------------+-------------+--------------------------------------------------------------------------------------------------+-----------------------------------------------------------------+

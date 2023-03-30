@@ -95,6 +95,7 @@ doc = [
     "jupytext == 1.14.5",
     "breathe == 4.35.0",
     "sphinxcontrib-apidoc == 0.3.0",
+    "sphinxcontrib-spelling == 8.0.0",
     "GitPython == 3.1.31",
     "nbsphinx == 0.9.1",
     "eopf[notebook]",

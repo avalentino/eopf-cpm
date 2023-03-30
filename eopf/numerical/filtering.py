@@ -28,7 +28,7 @@ def low_pass_filter(
         Type of output: numerator/denominator ("ba"), pole-zero ("zpk"), or second-order sections ("sos").
         Default is "ba".
     fs: float
-        The sampling frequncy of the digital system.
+        The sampling frequency of the digital system.
     Return
     ----------
     List
@@ -61,7 +61,7 @@ def high_pass_filter(
         Type of output: numerator/denominator ("ba"), pole-zero ("zpk"), or second-order sections ("sos").
         Default is "ba".
     fs: float
-        The sampling frequncy of the digital system.
+        The sampling frequency of the digital system.
     Return
     ----------
     List
@@ -93,7 +93,7 @@ def bandpass_filter(
         Type of output: numerator/denominator ("ba"), pole-zero ("zpk"), or second-order sections ("sos").
         Default is "ba".
     fs: float
-        The sampling frequncy of the digital system.
+        The sampling frequency of the digital system.
     Return
     ----------
     List
@@ -125,7 +125,7 @@ def bandstop_filter(
         Type of output: numerator/denominator ("ba"), pole-zero ("zpk"), or second-order sections ("sos").
         Default is "ba".
     fs: float
-        The sampling frequncy of the digital system.
+        The sampling frequency of the digital system.
     Return
     ----------
     List
@@ -226,7 +226,7 @@ def apply_fir_filter(
     Parameters
     ----------
     input_signal_1: numpy.array
-        First input, may be the output of kernel builded fitler.
+        First input, may be the output of kernel built filter.
     input_signal_2: numpy.array / dask.array
         Second input, should have the same number of dimensions as input 1.
 

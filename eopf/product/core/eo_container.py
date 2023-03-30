@@ -316,7 +316,7 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
     ) -> "EOGroup":
         """Construct and add an EOGroup to this container
 
-        If store is defined and open, the group is directly writen by the store.
+        If store is defined and open, the group is directly written by the store.
         Coordinates should be set in the given key-value pair format: {"path/under/coordinates/group" : array_like}.
         About dimension, if a value is a path under the coordinates group, the coordinates is automatically associated.
 
@@ -352,7 +352,7 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
     def add_variable(self, name: str, data: Optional[Any] = None, **kwargs: Any) -> "EOVariable":
         """Construct and add an EOVariable to this container.
 
-        If store is defined and open, the variable is directly writen by the store.
+        If store is defined and open, the variable is directly written by the store.
 
         Parameters
         ----------

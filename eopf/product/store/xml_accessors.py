@@ -328,7 +328,7 @@ class XMLManifestAccessor(EOProductStore):
         mode: str, optional
             unused
         **kwargs: Any
-            extra kwargs through which configuration parameters are passsed
+            extra kwargs through which configuration parameters are passed
         """
         if mode in ["w", "w+", "a"]:
             pattern_infos = kwargs["path_template"]
@@ -622,7 +622,7 @@ class XMLManifestAccessor(EOProductStore):
             return xpath
 
     def is_valid_xpath(self, path: str) -> bool:
-        """Used verify if a xpath is valid (output of querry contains any kind of data)
+        """Used verify if a xpath is valid (output of query contains any kind of data)
 
         Parameters
         ----------
@@ -704,7 +704,7 @@ class XMLManifestAccessor(EOProductStore):
 
 
 class PatternWriter:
-    """Class writing a file according to a jenja pattern.
+    """Class writing a file according to a jinja pattern.
     Prefer using the sync_writer factory to create this class as it manage
     multiple instance of this class writing the same file.
 

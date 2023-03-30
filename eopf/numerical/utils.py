@@ -7,7 +7,7 @@ def rechunk_array(data: dask.array.Array, **kwargs: Any) -> dask.array.Array:
     """
     This function is used to rechunk axes of an dask array.
     If axis is not mentioned, first 2 dimension are rechunked.
-    If data is already chunked, nothing happend.
+    If data is already chunked, nothing happened.
     Data shape is not modified during runtime of this function.
 
     Parameters

@@ -22,7 +22,7 @@ Requirements for conda on Windows
 ---------------------------------
 
 Windows require a compiled version of **GDAL** for it, but an issue on the **GDAL** python library blocked the installation.
-We recommand to install the **rasterio** from conda to provide a fully worked environment::
+We recommend to install the **rasterio** from conda to provide a fully worked environment::
 
     $ conda install -c conda-forge rasterio
 
@@ -30,7 +30,7 @@ Requirements for pip install on Windows
 ---------------------------------------
 
 Windows require a compiled version of **GDAL** for it, but an issue on the **GDAL** python library blocked the installation.
-We recommand to download and install with pip the **rasterio** and **GDAL** libraries from the following links:
+We recommend to download and install with pip the **rasterio** and **GDAL** libraries from the following links:
 
     * `GDAL`_
     * `rasterio`_
@@ -72,18 +72,18 @@ Extra dependencies can be specified from different key
 Some keys to work with specific environment:
     * **notebook**: install extra dependencies to use jupyter notebook
 
-Others are used for developpement environment:
+Others are used for development environment:
     * **tests**: install test dependencies to run pytest test
     * **linter**: install linter to check code style
     * **typing**: install typing tool and library to check code typing
     * **formatter**: install formatter tool to be check code formatting
-    * **security**: install tool to analyse security issue
+    * **security**: install tool to analyze security issue
     * **doc**: install library to build the documentation
-    * **complexity**: install tool to analyse cyclomatic complexity
-    * **doc-cov**: install tool to analyse documentation coverage
+    * **complexity**: install tool to analyze cyclomatic complexity
+    * **doc-cov**: install tool to analyze documentation coverage
     * **cluster-plugin**: install packages for managed dask cluster to run test
 
-for developpers:
+For developers:
     * **dev**: install all optional dependencies and pre-commit
 
 Index URL

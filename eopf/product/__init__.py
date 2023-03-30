@@ -1,5 +1,5 @@
 """eopf.product module provide to the developers of the re-engineered processors
-a homogenous access interface to Copernicus products.
+a homogeneous access interface to Copernicus products.
 
 This module allows loading, updating and storing in parallel Copernicus products from/to multiple storage systems
 (S3, NFS, POSIX …) and using different formats (Zarr, NetCDF4(HDF5), Cloud optimized GeoTIFF).

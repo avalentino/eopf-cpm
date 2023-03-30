@@ -4,14 +4,14 @@ Tracing
 We separate tracing into two:
 
 - function based tracing, i.e. **profiling**
-- system based continoous tracing
+- system based continuous tracing
 
 Profiling
 ---------
 
-For function profiling we provide the developpers two parametrisable
-decorators,  which are meant to give parralel processing feedback
-(through `dask`_) and single thread profiling (through pstats):
+For function profiling we provide the developers two parameterizable
+decorators,  which are meant to give parallel processing feedback
+(through `dask`_) and single thread profiling (through ``pstats``):
 
 - :py:func:`~eopf.tracing.profiler.dask_profiler`
 - :py:func:`~eopf.tracing.profiler.single_thread_profiler`
@@ -25,11 +25,11 @@ Both profilers are available in the :py:mod:`eopf.tracing module`.
 dask_profiler
 ~~~~~~~~~~~~~
 
-Below we present a realistic example of a developper's defined function.
+Below we present a realistic example of a developer's defined function.
 As you can see the function has been decorated with the :py:func:`~eopf.tracing.profiler.dask_profiler`.
-Thus after the execution of the actual function, the developper will
-get a `dask`_ generated report in html format. In case the developper
-is runnig the code in an interactive Ipython console, then the html
+Thus after the execution of the actual function, the developer will
+get a `dask`_ generated report in html format. In case the developer
+is running the code in an interactive IPython console, then the html
 report will be automatically loaded.
 
 
@@ -46,7 +46,7 @@ report will be automatically loaded.
             convert(safe_store, nc_store)
 
 By default the :py:func:`~eopf.tracing.profiler.dask_profiler` will run on a predefined dask cluster.
-However the developper can request a specific cluster configuration
+However the developer can request a specific cluster configuration
 through the decorator's parameters, i.e. : n_workers and threads_per_worker;
 see example below.
 
@@ -60,13 +60,13 @@ see example below.
             ...
 
 It is possible to disable the displaying of the html report, even if
-the developper is working in an Ipython interactive console, by
-seeting the parameter *display_report* to False.
+the developer is working in an IPython interactive console, by
+setting the parameter *display_report* to False.
 
 The *report_name* parameter can be set such that the report can be
 written at any particular path.
 
-The developper can also disable the decorator by setting the *enable*
+The developer can also disable the decorator by setting the *enable*
 parameter to False. This allows to leave the decorator syntax in place
 without modifying the functionality of the decorated function.
 
@@ -74,8 +74,8 @@ without modifying the functionality of the decorated function.
 single_thread_profiler
 ~~~~~~~~~~~~~~~~~~~~~~
 
-With single_thread_profiler the developper gets *cProfile*
-statistics (pstats.Stats) of the decorated function. Further more,
+With single_thread_profiler the developer gets *cProfile*
+statistics (*pstats.Stats*) of the decorated function. Further more,
 these statistics can be written at a specific path through the
 *report_name* parameter.
 
@@ -117,16 +117,16 @@ below. The single_thread_profiler must be the first one.
         stats = s3_to_nc()
 
 
-System based continoous tracing
+System based continuous tracing
 -------------------------------
 
-For continous tracking we refer the developpers and users to
+For continuous tracking we refer the developers and users to
 *dask dashboard*, usually located at <http://127.0.0.1:8787/status>.
 If the port or address is different, just change the url with your
 specific dask running port and address.
 
 
-We also recommended using `Prometheus`_ for monitoring dask performace
+We also recommended using `Prometheus`_ for monitoring dask performance
 over time. We provide a default `Prometheus`_
 configuration file, *prometheus-cpm.yml* , with the :py:mod:`eopf.tracing` module.
 

@@ -1,4 +1,4 @@
-"""eopf.cli define abstracts classes to add new command over eopf-cpm cli command.
+"""eopf.cli define abstracts classes to add new commands over eopf-cpm cli command.
 """
 
 import asyncio
@@ -11,7 +11,7 @@ import pkg_resources
 
 
 class EOPFPluginCommandCLI(ABC, click.Command):
-    """Abstract class used to extend eopf cli and provide other command
+    """Abstract class used to extend eopf cli and provide other commands
 
     Parameters
     ----------
@@ -29,7 +29,7 @@ class EOPFPluginCommandCLI(ABC, click.Command):
     help: str = ""
     """text use to specified to the user what this command is made for"""
     short_help: str = ""
-    """shortter version of the help part"""
+    """shorter version of the help part"""
     epilog: str = ""
     """like help, but only provide at the end of the help command"""
     enable_help_option: bool = True
@@ -86,15 +86,15 @@ class EOPFPluginGroupCLI(click.Group):
     cli_commands: list[click.Command] = []
     """Sequence of command aggregate here"""
     help: str = ""
-    """text use to specified to the user what this command is made for"""
+    """text used to specify to the user what this command is made for"""
     short_help: str = ""
-    """shortter version of the help part"""
+    """shorter version of the help part"""
     epilog: str = ""
     """like help, but only provide at the end of the help command"""
     enable_help_option: bool = True
     """indicate if the help option is provide automatically (default True)"""
     hidden: bool = False
-    """indicate if this command is hidden when it's search (default False)"""
+    """indicate if this command is hidden when it is searched (default False)"""
     deprecated: bool = False
     """indicate if this command is deprecated or not (default False)"""
 
@@ -113,7 +113,7 @@ class EOPFPluginGroupCLI(click.Group):
 
 
 class EOPFCLI(click.MultiCommand):
-    """Command provide by the eopf cli and aggregate all sub command
+    """Command provided by the eopf cli and aggregate all sub command
 
     Sub Command are defined in the entry point 'eopf.cli' section.
 

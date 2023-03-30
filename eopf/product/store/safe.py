@@ -681,7 +681,7 @@ class SafeMappingManager:
         self,
         conf_path: str,
     ) -> Sequence[Tuple[EOProductStore, str, dict[str, Any]]]:
-        """Get all accessor corresponding to the configs of conf_path.
+        """Get all accessor corresponding to the configurations of conf_path.
         As multiple mapping car match a single conf_path, it can return multiple accessors.
         """
 

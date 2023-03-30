@@ -20,7 +20,7 @@ class EOPFConfiguration:
     You can use different way to manage settings:
 
         - using ini file with ``eopf`` section
-        - using pyproject.toml with ``tool.eopf`` section
+        - using ``pyproject.toml`` with ``tool.eopf`` section
         - using environment variable setting the value in upper case
           and prefixing it by ``EOPF_``
           (example: ``configuration_folder`` => ``EOPF_CONFIGURATION_FOLDER``)
@@ -90,13 +90,13 @@ class EOPFConfiguration:
         """Parse and load the given ``.ini`` configuration file.
 
         If not file is given, try to retrieve one configuration
-        over the following possible file:
+        over the following possible files:
 
-            - .eopf.ini
-            - setup.cfg
-            - pyproject.toml
+            - ``.eopf.ini``
+            - ``setup.cfg``
+            - ``pyproject.toml``
 
-        In the case that there is no configuration, defaults values
+        In the case that there is no configuration, default values
         are used.
 
         Parameters

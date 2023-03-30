@@ -40,7 +40,7 @@ class LoggingConfigurationNotRegistered(Exception):
 
 
 class LoggingConfigurationFileIsNotValid(Exception):
-    """When a given logging configuration file .conf/.yaml can applyed"""
+    """When a given logging configuration file .conf/.yaml cannot be applied"""
 
 
 class DaskProfilerError(Exception):

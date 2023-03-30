@@ -2,24 +2,28 @@
 HOW TO USE AN EOPRODUCT
 =======================
 
+.. spelling:word-list::
+
+    meteo
+
 .. jupyter-execute::
     :hide-output:
     :hide-code:
 
     import numpy as np
 
-The purpose of the EOProduct class is to provide a homogenous access interface
+The purpose of the EOProduct class is to provide a homogeneous access interface
 to the Copernicus Sentinel-1, Sentinel-2, Sentinel-3 (Land) missions products. It’s  allows, in combination with other CPM components, to load, update and
 store in parallel Copernicus products from/to multiple storage systems (S3, POSIX …) and using different formats
 (Zarr, NetCDF4/HDF5, Cloud Optimized GeoTIFF, SAFE).
 
 .. warning::
     The main format supported by products is the Zarr format,
-    for Netcdf/HDF5 and COG, it will depend on the nature of the product.
+    for NetCDF/HDF5 and COG, it will depend on the nature of the product.
 
 
 .. hint::
-    You can run a detailed notebook on how to use the EOProduct in the `SDE jupyterhub environment`_
+    You can run a detailed notebook on how to use the EOProduct in the `SDE JupyterHub environment`_
 
 
 EOGroups Top level structure
@@ -201,5 +205,5 @@ Let's create an example of an OLCI L1 product with the same top level structure 
 
 
 .. _Common data model: https://docs.unidata.ucar.edu/netcdf-c/current/netcdf_data_model.html
-.. _SDE jupyterhub environment: https://jhub.eopf.copernicus.eu/hub/user-redirect/lab/tree/shared/cpm/notebooks/eoproduct.ipynb
+.. _SDE JupyterHub environment: https://jhub.eopf.copernicus.eu/hub/user-redirect/lab/tree/shared/cpm/notebooks/eoproduct.ipynb
 .. _CDM: https://docs.unidata.ucar.edu/netcdf-java/5.3/userguide/common_data_model_overview.html

@@ -3,6 +3,11 @@
 What is triggering and how to use it
 ====================================
 
+.. spelling:word-list::
+
+    newproduct
+    SumProcessor
+
 The triggering module is related to the component that runs (in one way or another) the computing component.
 
 The base class :py:class:`~eopf.triggering.abstract.EOTrigger` provides a method that parses a payload and executes
@@ -85,13 +90,13 @@ I/O:
         * **"modification_mode"**: one of the following value:
 
             - **"newproduct"**: Create a new product on **output_product** config path ("w" file mode)
-            - **"readonly"**: Read just the input without writting ("r" file mode)
+            - **"readonly"**: Read just the input without writing ("r" file mode)
             - **"inplace"**: Update the input ("r+" file mode)
 
         * **"input_product"** and **"output_product"** (only for "newproduct" mode): dictionary used to identify input (or output) product to use
 
             - **"id"**: name to give to :py:class:`~eopf.product.core.eo_product.EOProduct`
-            - **"path"**: uri or path (relative to the runner) to the product (ex: "data/S3A_OL_1_EFR____NT_002.SEN3")
+            - **"path"**: uri or path (relative to the runner) to the product (ex: ``data/S3A_OL_1_EFR____NT_002.SEN3``)
             - **"store_type"**: :py:class:`~eopf.product.store.store_factory.EOStoreFactory` identifier of the store for the given product
 
 dask_context

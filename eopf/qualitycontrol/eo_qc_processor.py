@@ -60,7 +60,7 @@ class EOQCProcessor(EOProcessor):
         eoproduct: EOProduct
             EOProduct to check
         update_attrs: bool = True
-            To write the result of the checks in quality attribute groupp of the EOproduct. By default it's True.
+            To write the result of the checks in quality attribute group of the EOProduct. By default it's True.
         write_report: bool = False
             To write the report of the quality control processor. By default it's False.
         report_path: str = None

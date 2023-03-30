@@ -9,7 +9,7 @@ if TYPE_CHECKING:  # pragma: no cover
 
 
 def mask_scaled(var: "EOVariable", scale_and_mask: bool = True) -> "EOVariable":
-    """Mask invalid data on already scalled variable."""
+    """Mask invalid data on already scaled variable."""
 
     return apply_mask_and_scale(var, default_scaled=True, scale_and_mask=scale_and_mask)
 
@@ -167,8 +167,8 @@ class EOVarScaleMaskConfig:
     def fill_config_generation(self) -> None:
         """If missing set the attrs necessary for filling then writing data.
         Note that we consider a fill_value without valid_min/valid_max as having implicit
-        valid_min/valid_max that make it invalid, while it should be valid according to netcdf standard.
-        You can use the coresponding type limits as vali_min/max to bypass this and having an filled array without
+        valid_min/valid_max that make it invalid, while it should be valid according to netCDF standard.
+        You can use the corresponding type limits as valid_min/max to bypass this and having an filled array without
         validity limits.
         """
         # if self.fill_value is not None:

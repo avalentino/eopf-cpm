@@ -1,7 +1,7 @@
 {
    "recognition":{
       "filename_pattern":"S1._[EI]W_OCN__2S.*SAFE",
-      "product_type":"S1_OCN_IW",
+      "product_type":"S1SARIWOCN",
       "version":"003.40"
    },
    "data_mapping":[

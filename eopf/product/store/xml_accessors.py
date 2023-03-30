@@ -1,5 +1,4 @@
 import glob
-import warnings
 from datetime import datetime
 from pathlib import Path
 from typing import (
@@ -422,14 +421,14 @@ class XMLManifestAccessor(EOProductStore):
                 continue
 
             import re
+
             rex = r".*\((.*)\)"
             match = re.match(rex, value)
             if match:
                 # the xpath is iside a formatter function
-                if self.is_valid_xpath(match[1]):
-                    stac_conversion = self.stac_mapper(value)
-                    if stac_conversion is not None:
-                        internal_dict[key] = stac_conversion
+                stac_conversion = self.stac_mapper(value)
+                if stac_conversion is not None:
+                    internal_dict[key] = stac_conversion
                 else:
                     # the xpath is not valid, a warning may be raised
                     # however, to allow reading fields from various xmls, as in the case of S2
@@ -443,7 +442,7 @@ class XMLManifestAccessor(EOProductStore):
                     # however, to allow reading fields from various xmls, as in the case of S2
                     # we do not raise any warning or error
                     pass
-                
+
         return internal_dict
 
     def translate_list_attributes(self, attributes_list: List[Any], global_key: Optional[str] = None) -> Any:
@@ -500,7 +499,6 @@ class XMLManifestAccessor(EOProductStore):
                     return ret
             except Exception as e:
                 print(e)
-                breakpoint()
         else:
             return None
 

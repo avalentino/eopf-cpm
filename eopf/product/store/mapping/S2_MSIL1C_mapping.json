@@ -1411,7 +1411,7 @@
             "item_format": "xmlangles",
             "local_path": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/Values_List",
             "accessor_config": {
-                "namespace": "namespaces"
+                "namespace": "xml_mapping/namespace"
             },
             "parameters": {
                 "attributes": {
@@ -1453,7 +1453,7 @@
             "item_format": "xmlangles",
             "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Zenith/Values_List",
             "accessor_config": {
-                "namespace": "namespaces"
+                "namespace": "xml_mapping/namespace"
             },
             "parameters": {
                 "dimensions": [

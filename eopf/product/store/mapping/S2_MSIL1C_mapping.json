@@ -1774,7 +1774,7 @@
             "item_format": "xmlmetadata",
             "accessor_config": {
                 "mapping": "stac_discovery",
-                "namespaces": "namespaces",
+                "namespaces": "product_namespaces",
                 "path_template": "MTD_MSIL1C_template_path"
             }
         },
@@ -1785,7 +1785,7 @@
             "item_format": "xmlmetadata",
             "accessor_config": {
                 "mapping": "stac_discovery",
-                "namespaces": "metadata_namespaces",
+                "namespaces": "tile_namespaces",
                 "path_template": "MTD_TL_template_path"
             }
         },
@@ -1807,7 +1807,7 @@
             "item_format": "xmlmetadata",
             "accessor_config": {
                   "mapping": "stac_discovery",
-                  "namespaces": "namespaces",
+                  "namespaces": "product_namespaces",
                   "path_template": "manifest_template_path"
             }
           },
@@ -1818,7 +1818,7 @@
               "item_format": "xmlmetadata",
               "accessor_config": {
                   "mapping": "stac_discovery",
-                  "namespaces": "namespaces",
+                  "namespaces": "product_namespaces",
                   "path_template": "MTD_MSIL1C_template_path"
               }
           }
@@ -2266,63 +2266,6 @@
             }
         ]
     },
-    "metadata_mapping": {
-        "manifest": {
-            "OM_EOP": {
-                "procedure": {
-                    "platform": {
-                        "shortName": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:familyName",
-                        "serialIdentifier": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:number"
-                    },
-                    "instrument": {
-                        "shortName": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:familyName/@abbreviation"
-                    },
-                    "acquistionParameters": {
-                        "orbitNumber": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber",
-                        "orbitDirection": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber/@groundTrackDirection"
-                    }
-                },
-                "featureOfInterest": {
-                    "multiExtentOf": "metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:coordinates"
-                },
-                "result": {
-                    "product": {
-                        "fileName": "dataObjectSection/dataObject/byteStream/fileLocation/@href"
-                    }
-                },
-                "metadataProperty": {
-                    "processing": {
-                        "processingDate": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/@start",
-                        "processorName": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/@name"
-                    }
-                }
-            }
-        },
-        "MTD_MSIL1C": {
-            "OM_EOP": {
-                "featureOfInterest": {
-                    "multiExtentOf": "metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList"
-                },
-                "result": {
-                    "cloudCoverPercentage": "n1:Quality_Indicators_Info/Cloud_Coverage_Assessment",
-                    "snowCoverPercentage": "n1:Quality_Indicators_Info/Snow_Coverage_Assessment"
-                },
-                "metadataProperty": {
-                    "doi": "n1:General_Info/Product_Info/PRODUCT_DOI",
-                    "productType": "n1:General_Info/Product_Info/PRODUCT_TYPE",
-                    "productQualityStatus": "n1:Quality_Indicators_Info/Quality_Control_Checks/Quality_Inspections/quality_check['GENERAL_QUALITY']"
-                }
-            }
-        },
-        "namespaces": {
-            "xfdu": "urn:ccsds:schema:xfdu:1",
-            "gml": "http://www.opengis.net/gml",
-            "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
-            "safe": "http://www.esa.int/safe/sentinel/1.1",
-            "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/User_Product_Level-1C.xsd",
-            "xsi": "http://www.w3.org/2001/XMLSchema-instance"
-        }
-    },
     "xml_mapping": {
         "namespace": {
             "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1C_Tile_Metadata.xsd"
@@ -2333,12 +2276,26 @@
             "angle_values": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/Values_List/VALUES"
         }
     },
-    "namespaces": {
+    "product_namespaces": {
         "xfdu": "urn:ccsds:schema:xfdu:1",
         "gml": "http://www.opengis.net/gml",
         "safe": "http://www.esa.int/safe/sentinel/1.1",
         "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
         "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/User_Product_Level-1C.xsd",
+        "xsi": "http://www.w3.org/2001/XMLSchema-instance"
+    },
+    "tile_namespaces":{
+        "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1C_Tile_Metadata.xsd",
+        "xsi": "http://www.w3.org/2001/XMLSchema-instance"
+    },
+    "datastrip_namespaces": {
+        "xfdu": "urn:ccsds:schema:xfdu:1",
+        "gml": "http://www.opengis.net/gml",
+        "safe": "http://www.esa.int/safe/sentinel/1.1",
+        "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
+        "sentinel3": "http://www.esa.int/safe/sentinel/sentinel-3/1.0",
+        "olci": "http://www.esa.int/safe/sentinel/sentinel-3/olci/1.0",
+        "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1C_Datastrip_Metadata.xsd",
         "xsi": "http://www.w3.org/2001/XMLSchema-instance"
     },
     "manifest_template_path": {

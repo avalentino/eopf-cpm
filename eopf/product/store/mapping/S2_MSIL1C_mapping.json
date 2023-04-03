@@ -4,7 +4,7 @@
         "product_type": "S2MSINOL1C",
         "version": "04.00"
     },
-    "chunk_sizes" : {
+    "chunk_sizes": {
         "y_10m": 1830,
         "x_10m": 1830,
         "y_20m": 915,
@@ -183,20 +183,36 @@
                 }
             }
         },
-       {
+        {
             "short_name": "band",
             "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/coordinates/angles_grid/band",
+            "target_path": "/coordinates/band",
             "item_format": "xmlangles",
             "local_path": "to_bands(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
             "accessor_config": {
                 "namespace": "xml_mapping/namespace"
             },
             "parameters": {
-                "dimensions": [ "band" ],
+                "dimensions": [
+                    "band"
+                ],
                 "attributes": {
-                    "long_name": "band number",
-                    "flag_values": [ 0,1,2,3,4,5,6,7,8,9,10,11,12 ],
+                    "long_name": "spectral band number",
+                    "flag_values": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ],
                     "flag_meanings": "B1 B2 B3 B4 B5 B6 B7 B8 B8A B9 B10 B11 B12"
                 }
             }
@@ -204,16 +220,18 @@
         {
             "short_name": "detector",
             "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/coordinates/angles_grid/detector",
+            "target_path": "/coordinates/detector",
             "item_format": "xmlangles",
             "local_path": "to_detectors(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
             "accessor_config": {
                 "namespace": "xml_mapping/namespace"
             },
             "parameters": {
-                "dimensions": [ "detector" ],
+                "dimensions": [
+                    "detector"
+                ],
                 "attributes": {
-                    "long_name": "detector number",
+                    "long_name": "detector module number",
                     "valid_min": 1,
                     "valid_max": 12
                 }
@@ -252,9 +270,9 @@
             }
         },
         {
-            "short_name": "b01",
+            "short_name": "b01_60m",
             "source_path": "GRANULE/[^/]*/IMG_DATA/.*B01.jp2:value",
-            "target_path": "/measurements/reflectances_60m/b01",
+            "target_path": "/measurements/rasters_60m/b01_60m",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -272,14 +290,16 @@
                     "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535,
-                    "_io_config": {"masked_and_scaled":false}
+                    "_io_config": {
+                        "masked_and_scaled": false
+                    }
                 }
             }
         },
         {
-            "short_name": "b02",
+            "short_name": "b02_60m",
             "source_path": "GRANULE/[^/]*/IMG_DATA/.*B02.jp2:value",
-            "target_path": "/measurements/reflectances_10m/b02",
+            "target_path": "/measurements/rasters_60m/b02_60m",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -297,14 +317,16 @@
                     "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535,
-                    "_io_config": {"masked_and_scaled":false}
+                    "_io_config": {
+                        "masked_and_scaled": false
+                    }
                 }
             }
         },
         {
-            "short_name": "b03",
+            "short_name": "b03_60m",
             "source_path": "GRANULE/[^/]*/IMG_DATA/.*B03.jp2:value",
-            "target_path": "/measurements/reflectances_10m/b03",
+            "target_path": "/measurements/rasters_60m/b03_60m",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -322,14 +344,16 @@
                     "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535,
-                    "_io_config": {"masked_and_scaled":false}
+                    "_io_config": {
+                        "masked_and_scaled": false
+                    }
                 }
             }
         },
         {
-            "short_name": "b04",
+            "short_name": "b04_60m",
             "source_path": "GRANULE/[^/]*/IMG_DATA/.*B04.jp2:value",
-            "target_path": "/measurements/reflectances_10m/b04",
+            "target_path": "/measurements/rasters_60m/b04_60m",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -347,14 +371,16 @@
                     "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535,
-                    "_io_config": {"masked_and_scaled":false}
+                    "_io_config": {
+                        "masked_and_scaled": false
+                    }
                 }
             }
         },
         {
-            "short_name": "b05",
+            "short_name": "b05_60m",
             "source_path": "GRANULE/[^/]*/IMG_DATA/.*B05.jp2:value",
-            "target_path": "/measurements/reflectances_20m/b05",
+            "target_path": "/measurements/rasters_60m/b05_60m",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -372,14 +398,16 @@
                     "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535,
-                    "_io_config": {"masked_and_scaled":false}
+                    "_io_config": {
+                        "masked_and_scaled": false
+                    }
                 }
             }
         },
         {
-            "short_name": "b06",
+            "short_name": "b06_60m",
             "source_path": "GRANULE/[^/]*/IMG_DATA/.*B06.jp2:value",
-            "target_path": "/measurements/reflectances_20m/b06",
+            "target_path": "/measurements/rasters_60m/b06_60m",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -397,14 +425,16 @@
                     "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535,
-                    "_io_config": {"masked_and_scaled":false}
+                    "_io_config": {
+                        "masked_and_scaled": false
+                    }
                 }
             }
         },
         {
-            "short_name": "b07",
+            "short_name": "b07_20m",
             "source_path": "GRANULE/[^/]*/IMG_DATA/.*B07.jp2:value",
-            "target_path": "/measurements/reflectances_20m/b07",
+            "target_path": "/measurements/rasters_20m/b07_20m",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -422,14 +452,16 @@
                     "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535,
-                    "_io_config": {"masked_and_scaled":false}
+                    "_io_config": {
+                        "masked_and_scaled": false
+                    }
                 }
             }
         },
         {
-            "short_name": "b08",
+            "short_name": "b08_10m",
             "source_path": "GRANULE/[^/]*/IMG_DATA/.*B08.jp2:value",
-            "target_path": "/measurements/reflectances_10m/b08",
+            "target_path": "/measurements/rasters_10m/b08_10m",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -447,14 +479,16 @@
                     "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535,
-                    "_io_config": {"masked_and_scaled":false}
+                    "_io_config": {
+                        "masked_and_scaled": false
+                    }
                 }
             }
         },
         {
-            "short_name": "b8a",
+            "short_name": "b8a_20m",
             "source_path": "GRANULE/[^/]*/IMG_DATA/.*B8A.jp2:value",
-            "target_path": "/measurements/reflectances_20m/b8A",
+            "target_path": "/measurements/rasters_20m/b8a_20m",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -472,14 +506,16 @@
                     "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535,
-                    "_io_config": {"masked_and_scaled":false}
+                    "_io_config": {
+                        "masked_and_scaled": false
+                    }
                 }
             }
         },
         {
-            "short_name": "b09",
+            "short_name": "b09_60m",
             "source_path": "GRANULE/[^/]*/IMG_DATA/.*B09.jp2:value",
-            "target_path": "/measurements/reflectances_60m/b09",
+            "target_path": "/measurements/rasters_60m/b09_60m",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -497,14 +533,16 @@
                     "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535,
-                    "_io_config": {"masked_and_scaled":false}
+                    "_io_config": {
+                        "masked_and_scaled": false
+                    }
                 }
             }
         },
         {
-            "short_name": "b10",
+            "short_name": "b10_60m",
             "source_path": "GRANULE/[^/]*/IMG_DATA/.*B10.jp2:value",
-            "target_path": "/measurements/reflectances_60m/b10",
+            "target_path": "/measurements/rasters_60m/b10_60m",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -522,14 +560,16 @@
                     "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535,
-                    "_io_config": {"masked_and_scaled":false}
+                    "_io_config": {
+                        "masked_and_scaled": false
+                    }
                 }
             }
         },
         {
-            "short_name": "b11",
+            "short_name": "b11_20m",
             "source_path": "GRANULE/[^/]*/IMG_DATA/.*B11.jp2:value",
-            "target_path": "/measurements/reflectances_20m/b11",
+            "target_path": "/measurements/rasters_20m/b11_20m",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -547,14 +587,16 @@
                     "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535,
-                    "_io_config": {"masked_and_scaled":false}
+                    "_io_config": {
+                        "masked_and_scaled": false
+                    }
                 }
             }
         },
         {
-            "short_name": "b12",
+            "short_name": "b12_20m",
             "source_path": "GRANULE/[^/]*/IMG_DATA/.*B12.jp2:value",
-            "target_path": "/measurements/reflectances_20m/b12",
+            "target_path": "/measurements/rasters_20m/b12_20m",
             "item_format": "jp2",
             "parameters": {
                 "sub_array": {
@@ -572,7 +614,9 @@
                     "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535,
-                    "_io_config": {"masked_and_scaled":false}
+                    "_io_config": {
+                        "masked_and_scaled": false
+                    }
                 }
             }
         },
@@ -1769,17 +1813,6 @@
         },
         {
             "short_name": "metadata",
-            "source_path": "MTD_MSIL1C.xml",
-            "target_path": "",
-            "item_format": "xmlmetadata",
-            "accessor_config": {
-                "mapping": "stac_discovery",
-                "namespaces": "product_namespaces",
-                "path_template": "MTD_MSIL1C_template_path"
-            }
-        },
-        {
-            "short_name": "metadata",
             "source_path": "/GRANULE/[^/]*/MTD_TL.xml",
             "target_path": "",
             "item_format": "xmlmetadata",
@@ -1787,6 +1820,17 @@
                 "mapping": "stac_discovery",
                 "namespaces": "tile_namespaces",
                 "path_template": "MTD_TL_template_path"
+            }
+        },
+        {
+            "short_name": "metadata",
+            "source_path": "MTD_MSIL1C.xml",
+            "target_path": "",
+            "item_format": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "stac_discovery",
+                "namespaces": "product_namespaces",
+                "path_template": "MTD_MSIL1C_template_path"
             }
         },
         {
@@ -1806,22 +1850,22 @@
             "source_path": "manifest.safe",
             "item_format": "xmlmetadata",
             "accessor_config": {
-                  "mapping": "stac_discovery",
-                  "namespaces": "product_namespaces",
-                  "path_template": "manifest_template_path"
+                "mapping": "stac_discovery",
+                "namespaces": "product_namespaces",
+                "path_template": "manifest_template_path"
             }
-          },
-          {
-              "short_name": "stac_discovery",
-              "target_path": "",
-              "source_path": "MTD_MSIL1C.xml",
-              "item_format": "xmlmetadata",
-              "accessor_config": {
-                  "mapping": "stac_discovery",
-                  "namespaces": "product_namespaces",
-                  "path_template": "MTD_MSIL1C_template_path"
-              }
-          }
+        },
+        {
+            "short_name": "stac_discovery",
+            "target_path": "",
+            "source_path": "MTD_MSIL1C.xml",
+            "item_format": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "stac_discovery",
+                "namespaces": "product_namespaces",
+                "path_template": "MTD_MSIL1C_template_path"
+            }
+        }
     ],
     "stac_discovery": {
         "type": "Text(Feature)",
@@ -1833,7 +1877,7 @@
             "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
-          ],
+        ],
         "id": "n1:General_Info/Product_Info/PRODUCT_URI",
         "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:coordinates)",
         "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:coordinates)",
@@ -1847,16 +1891,16 @@
             "mission": "Text(Sentinel-2)",
             "providers": [
                 {
-                  "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource/sentinel-safe:processing/sentinel-safe:facility/@name",
-                  "roles": [
-                    "Text(processor)"
-                  ]
+                    "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource/sentinel-safe:processing/sentinel-safe:facility/@name",
+                    "roles": [
+                        "Text(processor)"
+                    ]
                 },
                 {
-                  "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource/sentinel-safe:processing/sentinel-safe:facility/@organisation",
-                  "roles": [
-                    "Text(producer)"
-                  ]
+                    "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource/sentinel-safe:processing/sentinel-safe:facility/@organisation",
+                    "roles": [
+                        "Text(producer)"
+                    ]
                 }
             ],
             "eopf:timeline": "Text(NRT)",
@@ -1871,15 +1915,15 @@
             "sat:platform_international_designator": "Text(2015-028A)",
             "sci:doi": "n1:General_Info/Product_Info/PRODUCT_DOI",
             "eo:cloud_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_PERCENTAGE)",
-		    "eo:snow_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/SNOW_PIXEL_PERCENTAGE)",
+            "eo:snow_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/SNOW_PIXEL_PERCENTAGE)",
             "processing:lineage": "IPF L1C processor",
             "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L1 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware",
             "processing:software": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L1 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software",
             "processing:level": "n1:General_Info/Product_Info/PROCESSING_LEVEL",
             "eopf:resolutions": {
-              "bands 02, 03, 04, 08": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/RESOLUTION",
-              "bands 05, 06, 07, 8A, 11, 12": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/RESOLUTION",
-              "bands 01, 09, 10": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/RESOLUTION"
+                "bands 02, 03, 04, 08": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/RESOLUTION",
+                "bands 05, 06, 07, 8A, 11, 12": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/RESOLUTION",
+                "bands 01, 09, 10": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/RESOLUTION"
             },
             "eopf:image_size": [
                 {
@@ -1994,7 +2038,7 @@
             ]
         }
     },
-    "other_metadata":{
+    "other_metadata": {
         "UTM_zone_identification": "n1:General_Info/TILE_ID",
         "mean_sensing_time": "n1:General_Info/SENSING_TIME",
         "horizontal_CRS_name": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_NAME",
@@ -2194,12 +2238,12 @@
                 }
             },
             "mean_value_of_residual_displacements_at_all_tie_points_after_refinement_m": {
-            "x_mean": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/X_MEAN)",
-            "y_mean": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/Y_MEAN)"
+                "x_mean": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/X_MEAN)",
+                "y_mean": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/Y_MEAN)"
             },
             "standard_deviation_of_residual_displacements_at_all_tie_points_after_refinement_m": {
-            "x_stdv": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/X_STDV)",
-            "y_stdv": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/Y_STDV)"
+                "x_stdv": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/X_STDV)",
+                "y_stdv": "is_optional(n1:Quality_Indicators_Info/Geometric_Info/Geometric_Refining_Quality/Image_Refining/Correlation_Quality/Local_Residual_List/Local_Residual/Y_STDV)"
             }
         },
         "history": [
@@ -2284,7 +2328,7 @@
         "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/User_Product_Level-1C.xsd",
         "xsi": "http://www.w3.org/2001/XMLSchema-instance"
     },
-    "tile_namespaces":{
+    "tile_namespaces": {
         "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1C_Tile_Metadata.xsd",
         "xsi": "http://www.w3.org/2001/XMLSchema-instance"
     },

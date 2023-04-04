@@ -1,5 +1,4 @@
 import glob
-import warnings
 from datetime import datetime
 from pathlib import Path
 from typing import (
@@ -420,20 +419,30 @@ class XMLManifestAccessor(EOProductStore):
             if isinstance(value, list):
                 internal_dict[key] = self.translate_list_attributes(value, key)
                 continue
-            # Directly convert value if xpath is valid
-            if self.is_valid_xpath(value):
-                internal_dict[key] = apply_xpath(self._parsed_xml, value, self._namespaces)
-                continue
-            else:
-                # If xpath is invalid, it may contain a conversion function reference <<to_float(xpath)>>
+
+            import re
+
+            rex = r".*\((.*)\)"
+            match = re.match(rex, value)
+            if match:
+                # the xpath is iside a formatter function
                 stac_conversion = self.stac_mapper(value)
                 if stac_conversion is not None:
                     internal_dict[key] = stac_conversion
-                    continue
                 else:
-                    # If xpath is invalid, and doesn't containt a conversion function reference
-                    warnings.warn(f"{key}:{value} is an invalid binding")
-                    raise KeyError(f"{value} is an invalid xpath expression!")
+                    # the xpath is not valid, a warning may be raised
+                    # however, to allow reading fields from various xmls, as in the case of S2
+                    # we do not raise any warning or error
+                    pass
+            else:
+                if self.is_valid_xpath(value):
+                    internal_dict[key] = apply_xpath(self._parsed_xml, value, self._namespaces)
+                else:
+                    # the xpath is not valid, a warning may be raised
+                    # however, to allow reading fields from various xmls, as in the case of S2
+                    # we do not raise any warning or error
+                    pass
+
         return internal_dict
 
     def translate_list_attributes(self, attributes_list: List[Any], global_key: Optional[str] = None) -> Any:
@@ -473,7 +482,8 @@ class XMLManifestAccessor(EOProductStore):
                         continue
 
                     stac_conversion = self.stac_mapper(value)
-                    local_dict[key] = stac_conversion
+                    if stac_conversion:
+                        local_dict[key] = stac_conversion
 
             if local_dict != {}:
                 local_list_of_dicts.append(local_dict)
@@ -481,7 +491,14 @@ class XMLManifestAccessor(EOProductStore):
 
     def _get_xml_raw_data(self, xpath: str) -> Any:
         if self._parsed_xml is not None:
-            return self._parsed_xml.xpath(xpath, namespaces=self._namespaces)[0]
+            try:
+                ret = self._parsed_xml.xpath(xpath, namespaces=self._namespaces)
+                if isinstance(ret, list):
+                    return ret[0]
+                else:
+                    return ret
+            except Exception as e:
+                print(e)
         else:
             return None
 
@@ -614,7 +631,14 @@ class XMLManifestAccessor(EOProductStore):
             elif formatter_name == image_size_formatter_name:
                 return formatter.format(self._get_nc_data(xpath))
             # if formatter is defined, return it
-            return formatter.format(self._get_xml_data(xpath))
+            if self.is_valid_xpath(xpath):
+                xml_data = self._get_xml_data(xpath)
+                if xml_data:
+                    return formatter.format(xml_data)
+                else:
+                    return formatter.format(xpath)
+            else:
+                return None
         # If formatter is not defined, just read xpath and return data
         if self.is_valid_xpath(xpath):
             return self._get_xml_data(xpath)

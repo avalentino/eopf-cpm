@@ -15,6 +15,7 @@ from typing import (
     Tuple,
     Union,
 )
+from warnings import warn
 from weakref import WeakValueDictionary
 
 import lxml
@@ -482,7 +483,7 @@ class XMLManifestAccessor(EOProductStore):
                         continue
 
                     stac_conversion = self.stac_mapper(value)
-                    if stac_conversion:
+                    if stac_conversion is not None:
                         local_dict[key] = stac_conversion
 
             if local_dict != {}:
@@ -638,6 +639,7 @@ class XMLManifestAccessor(EOProductStore):
                 else:
                     return formatter.format(xpath)
             else:
+                warn(f"Invalid xpath {xpath}")
                 return None
         # If formatter is not defined, just read xpath and return data
         if self.is_valid_xpath(xpath):

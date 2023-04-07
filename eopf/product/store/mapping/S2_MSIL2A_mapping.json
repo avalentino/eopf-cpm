@@ -2436,6 +2436,17 @@
             "target_path": "",
             "item_format": "xmlmetadata",
             "accessor_config": {
+                "mapping": "other_metadata",
+                "namespaces": "tile_namespaces",
+                "path_template": "MTD_TL_template_path"
+            }
+        },
+        {
+            "short_name": "metadata",
+            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
+            "target_path": "",
+            "item_format": "xmlmetadata",
+            "accessor_config": {
                 "mapping": "stac_discovery",
                 "namespaces": "tile_namespaces",
                 "path_template": "MTD_TL_template_path"

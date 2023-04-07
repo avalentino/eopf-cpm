@@ -177,14 +177,14 @@
       "item_format": "netcdf",
       "parameters": {
         "dimensions": {
-            "eopf": [
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns"
-            ]
+          "eopf": [
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns"
+          ]
         }
       },
       "attributes": {
@@ -246,14 +246,14 @@
       "item_format": "netcdf",
       "parameters": {
         "dimensions": {
-            "eopf": [
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns"
-            ]
+          "eopf": [
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns"
+          ]
         }
       },
       "attributes": {
@@ -2381,14 +2381,14 @@
       "item_format": "netcdf",
       "parameters": {
         "dimensions": {
-            "eopf": [
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns"
-            ]
+          "eopf": [
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns"
+          ]
         }
       },
       "attributes": {
@@ -2408,14 +2408,14 @@
       "item_format": "netcdf",
       "parameters": {
         "dimensions": {
-            "eopf": [
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns"
-            ]
+          "eopf": [
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns"
+          ]
         }
       },
       "attributes": {
@@ -2435,14 +2435,14 @@
       "item_format": "netcdf",
       "parameters": {
         "dimensions": {
-            "eopf": [
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns"
-            ]
+          "eopf": [
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns"
+          ]
         }
       },
       "attributes": {
@@ -2462,14 +2462,14 @@
       "item_format": "netcdf",
       "parameters": {
         "dimensions": {
-            "eopf": [
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns"
-            ]
+          "eopf": [
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns"
+          ]
         }
       },
       "attributes": {
@@ -2489,8 +2489,8 @@
       "item_format": "netcdf",
       "parameters": {
         "dimensions": [
-            "rows",
-            "columns"
+          "rows",
+          "columns"
         ]
       },
       "attributes": {
@@ -2510,20 +2510,28 @@
       "item_format": "netcdf",
       "parameters": {
         "dimensions": {
-            "eopf": [
-                "pressure_level",
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns",
-                "tie_pressure_levels"
-            ]
+          "eopf": [
+            "pressure_level",
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns",
+            "tie_pressure_levels"
+          ]
         },
-        "transpose":{
-            "eopf": [2,0,1],
-            "safe": [1,2,0]
+        "transpose": {
+          "eopf": [
+            2,
+            0,
+            1
+          ],
+          "safe": [
+            1,
+            2,
+            0
+          ]
         }
       },
       "attributes": {
@@ -2544,20 +2552,28 @@
       "item_format": "netcdf",
       "parameters": {
         "dimensions": {
-            "eopf": [
-                "wind_vector",
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns",
-                "wind_vectors"
-            ]
+          "eopf": [
+            "wind_vector",
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns",
+            "wind_vectors"
+          ]
         },
-        "transpose":{
-            "eopf": [2,0,1],
-            "safe": [1,2,0]
+        "transpose": {
+          "eopf": [
+            2,
+            0,
+            1
+          ],
+          "safe": [
+            1,
+            2,
+            0
+          ]
         }
       },
       "attributes": {
@@ -2576,14 +2592,14 @@
       "item_format": "netcdf",
       "parameters": {
         "dimensions": {
-            "eopf": [
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns"
-            ]
+          "eopf": [
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns"
+          ]
         }
       },
       "attributes": {
@@ -2602,9 +2618,13 @@
       "source_path": "tie_meteo.nc:reference_pressure_level",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions":{
-            "eopf": ["pressure_level"],
-            "safe": ["tie_pressure_levels"]
+        "dimensions": {
+          "eopf": [
+            "pressure_level"
+          ],
+          "safe": [
+            "tie_pressure_levels"
+          ]
         }
       },
       "attributes": {
@@ -2624,14 +2644,14 @@
       "item_format": "netcdf",
       "parameters": {
         "dimensions": {
-            "eopf": [
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns"
-            ]
+          "eopf": [
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns"
+          ]
         }
       },
       "attributes": {
@@ -2651,14 +2671,14 @@
       "item_format": "netcdf",
       "parameters": {
         "dimensions": {
-            "eopf": [
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns"
-            ]
+          "eopf": [
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns"
+          ]
         }
       },
       "attributes": {
@@ -2678,14 +2698,14 @@
       "item_format": "netcdf",
       "parameters": {
         "dimensions": {
-            "eopf": [
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns"
-            ]
+          "eopf": [
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns"
+          ]
         }
       },
       "attributes": {
@@ -2900,6 +2920,7 @@
     "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
     "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList)",
     "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList)",
+    "collection": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:baselineCollection",
     "properties": {
       "datetime": "Text(null)",
       "start_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:startTime",
@@ -2925,8 +2946,7 @@
       ],
       "eopf:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
       "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
-      "eopf:processing_baseline": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline)",
-      "eopf:collection": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:baselineCollection",
+      "eopf:baseline": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline)",
       "eopf:type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productType",
       "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
       "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
@@ -3110,80 +3130,80 @@
     "assets": []
   },
   "other_metadata": {
-      "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
-      "data_information": {
-        "measurement_accuracy": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:measurementAccuracy",
-        "accuracy_reference": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:accuracyReference",
-        "earth_sun_distance": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:earthSunDistance)",
-        "ocl_status": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:oclStatus",
-        "sampling": {
-          "along_track_time": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:alTimeSampling)",
-          "along_track_distance": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:alSpatialSampling)",
-          "across_track_distance": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:acSpatialSampling)",
-          "rows_per_tiepoint": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:rowsPerTiePoint)",
-          "columns_per_tiepoint": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:columnsPerTiePoint)"
-        }
-      },
-      "orbit_reference": {
-        "absolute_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:passNumber)",
-        "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
-        "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
-        "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)",
-        "ephemeris": {
-          "start": {
-            "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='TAI']",
-            "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UTC']",
-            "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UT1']",
-            "position": {
-              "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:x)",
-              "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:y)",
-              "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:z)"
-            },
-            "velocity": {
-              "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:x)",
-              "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:y)",
-              "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:z)"
-            }
+    "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
+    "data_information": {
+      "measurement_accuracy": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:measurementAccuracy",
+      "accuracy_reference": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:accuracyReference",
+      "earth_sun_distance": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:earthSunDistance)",
+      "ocl_status": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:oclStatus",
+      "sampling": {
+        "along_track_time": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:alTimeSampling)",
+        "along_track_distance": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:alSpatialSampling)",
+        "across_track_distance": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:acSpatialSampling)",
+        "rows_per_tiepoint": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:rowsPerTiePoint)",
+        "columns_per_tiepoint": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:columnsPerTiePoint)"
+      }
+    },
+    "orbit_reference": {
+      "absolute_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:passNumber)",
+      "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
+      "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
+      "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)",
+      "ephemeris": {
+        "start": {
+          "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='TAI']",
+          "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UTC']",
+          "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UT1']",
+          "position": {
+            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:x)",
+            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:y)",
+            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:z)"
           },
-          "stop": {
-            "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='TAI']",
-            "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UTC']",
-            "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UT1']",
-            "position": {
-              "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:x)",
-              "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:y)",
-              "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:z)"
-            },
-            "velocity": {
-              "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:x)",
-              "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:y)",
-              "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:z)"
-            }
+          "velocity": {
+            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:x)",
+            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:y)",
+            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:z)"
+          }
+        },
+        "stop": {
+          "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='TAI']",
+          "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UTC']",
+          "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UT1']",
+          "position": {
+            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:x)",
+            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:y)",
+            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:z)"
+          },
+          "velocity": {
+            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:x)",
+            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:y)",
+            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:z)"
           }
         }
-      },
-      "product_unit": {
-        "type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:type",
-        "duration": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:duration)",
-        "alongtrack_coordinate": "is_optional(to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:alongtrackCoordinate))"
-      },
-      "meteo": {
-        "source": "Text(ECMWF)",
-        "type": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:ecmwfType",
-        "missing_time": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:ecmwfType/@timeRelevance)"
       }
+    },
+    "product_unit": {
+      "type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:type",
+      "duration": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:duration)",
+      "alongtrack_coordinate": "is_optional(to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:alongtrackCoordinate))"
+    },
+    "meteo": {
+      "source": "Text(ECMWF)",
+      "type": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:ecmwfType",
+      "missing_time": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:ecmwfType/@timeRelevance)"
+    }
   },
   "manifest_template_path": {
-      "template_folder": "$EOPF_ROOT/product/store/templates",
-      "template_name": "S3_OL_1_manifest.xml"
+    "template_folder": "$EOPF_ROOT/product/store/templates",
+    "template_name": "S3_OL_1_manifest.xml"
   },
   "namespaces": {
-      "xfdu": "urn:ccsds:schema:xfdu:1",
-      "gml": "http://www.opengis.net/gml",
-      "safe": "http://www.esa.int/safe/sentinel/1.1",
-      "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
-      "sentinel3": "http://www.esa.int/safe/sentinel/sentinel-3/1.0",
-      "olci": "http://www.esa.int/safe/sentinel/sentinel-3/olci/1.0",
-      "xsi": "http://www.w3.org/2001/XMLSchema-instance"
+    "xfdu": "urn:ccsds:schema:xfdu:1",
+    "gml": "http://www.opengis.net/gml",
+    "safe": "http://www.esa.int/safe/sentinel/1.1",
+    "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
+    "sentinel3": "http://www.esa.int/safe/sentinel/sentinel-3/1.0",
+    "olci": "http://www.esa.int/safe/sentinel/sentinel-3/olci/1.0",
+    "xsi": "http://www.w3.org/2001/XMLSchema-instance"
   }
 }

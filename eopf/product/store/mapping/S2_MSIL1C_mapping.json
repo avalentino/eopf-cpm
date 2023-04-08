@@ -14,18 +14,6 @@
     },
     "data_mapping": [
         {
-            "short_name": "granule",
-            "source_path": "GRANULE/L1C*",
-            "target_path": "",
-            "item_format": "path_to_attr"
-        },
-        {
-            "short_name": "datastrip",
-            "source_path": "DATASTRIP/DS*",
-            "target_path": "",
-            "item_format": "path_to_attr"
-        },
-        {
             "short_name": "y_10m",
             "source_path": "GRANULE/[^/]*/IMG_DATA/.*B02.jp2:coordinates/y",
             "target_path": "/coordinates/image_grid_10m/y_10m",

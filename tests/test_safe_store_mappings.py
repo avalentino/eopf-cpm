@@ -627,3 +627,73 @@ def test_subset_of_product(
     sub_store_iterator(source_store, target_store, "")
     source_store.close()
     target_store.close()
+
+
+@pytest.mark.need_files
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "product_path, map_path",
+    [
+        # fmt: off
+        (lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING")),
+        (lazy_fixture("S3_OL_2_ZIP"), lazy_fixture("S3_OL_2_MAPPING")),
+        # fmt: on
+    ],
+)
+def test_eop_attrs(
+    product_path: str,
+    map_path: str,
+):
+    """
+    This test has the purpose of determining if any EOProduct attrs are missing,
+    compared to those defined in the mappings.
+    """
+
+    import json
+    from typing import Any, Dict
+
+    from eopf import EOProduct, EOSafeStore
+
+    def recurse_over_dict(d: Dict[str, Any], cur_path: str = "", path_list=[]):
+
+        if isinstance(d, list):
+            for i, _ in enumerate(d):
+                sub_path = cur_path + "/" + str(i)
+                path_list.append(sub_path)
+                recurse_over_dict(d[i], sub_path, path_list)
+
+        if isinstance(d, dict):
+            for k in d.keys():
+                sub_path = cur_path + "/" + k
+                path_list.append(sub_path)
+                recurse_over_dict(d[k], sub_path, path_list)
+
+        return path_list
+
+    print(">" * 10, product_path)
+    print(">" * 10, map_path)
+
+    map_file = open(map_path, mode="r")
+    map_dict = json.load(map_file)
+    map_file.close()
+    init_stac_paths = []
+    map_paths = set(recurse_over_dict(map_dict["stac_discovery"], "", init_stac_paths))
+    init_other_paths = []
+    map_paths.update(recurse_over_dict(map_dict["other_metadata"], "", init_other_paths))
+
+    ss = EOSafeStore(product_path)
+    eop = EOProduct("", storage=ss)
+    eop.open()
+    init_eop_paths = []
+    eop_paths = set(recurse_over_dict(eop.attrs, "", init_eop_paths))
+    del eop
+
+    missing_attrs = []
+    for attr_path in map_paths:
+        if attr_path not in eop_paths:
+            missing_attrs.append(attr_path)
+
+    if len(missing_attrs) == 0:
+        assert True
+    else:
+        assert False, f"the following attrs are missing from the EOProduct {missing_attrs}"

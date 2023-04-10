@@ -410,11 +410,12 @@ class XMLManifestAccessor(EOProductStore):
         for key, value in attributes_dict.items():
             if key == "id":
                 self._product_name = apply_xpath(self._parsed_xml, value, self._namespaces)
-                continue
+
             # Recursive call for nested dictionaries
             if isinstance(value, dict):
                 internal_dict[key] = self.translate_attributes(value)
                 continue
+
             # Skip non-string formatted elements (list)
             if isinstance(value, list):
                 internal_dict[key] = self.translate_list_attributes(value, key)

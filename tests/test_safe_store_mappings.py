@@ -637,6 +637,11 @@ def test_subset_of_product(
         # fmt: off
         (lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING")),
         (lazy_fixture("S3_OL_2_ZIP"), lazy_fixture("S3_OL_2_MAPPING")),
+        (lazy_fixture("S3_SL_1_RBT_ZIP"), lazy_fixture("S3_SL_1_RBT_MAPPING")),
+        (lazy_fixture("S3_SL_2_LST_ZIP"), lazy_fixture("S3_SL_2_LST_MAPPING")),
+        (lazy_fixture("S3_SY_2_SYN_ZIP"), lazy_fixture("S3_SY_2_SYN_MAPPING")),
+        # (lazy_fixture("S2_MSIL1C_ZIP"), lazy_fixture("S2_MSIL1C_MAPPING")),
+        # (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING")),
         # fmt: on
     ],
 )
@@ -696,4 +701,4 @@ def test_eop_attrs(
     if len(missing_attrs) == 0:
         assert True
     else:
-        assert False, f"the following attrs are missing from the EOProduct {missing_attrs}"
+        assert False, f"There are {len(missing_attrs)} missing attrs from the EOProduct: {missing_attrs}"

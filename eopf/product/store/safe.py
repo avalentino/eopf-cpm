@@ -695,6 +695,7 @@ class SafeMappingManager:
     CHUNKING_PART = "chunk_sizes"
 
     def __init__(
+
         self,
         url: str,
         store_factory: EOStoreFactory,
@@ -910,7 +911,6 @@ class SafeMappingManager:
         """
         if self._fs_map_access is None:
             raise StoreNotOpenError("Store must be open before access to it")
-
         mapped_store: Optional[EOProductStore]
         accessor_id = f"{item_format}:{file_path}"
         if accessor_id not in self._accessor_map:

@@ -1,6 +1,7 @@
 import ctypes
 import errno
 import glob
+import logging.handlers
 import os
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Iterator, MutableMapping
@@ -10,7 +11,7 @@ from jinja2 import Environment, FileSystemLoader
 
 from eopf.product.core import EOProduct
 from eopf.product.store.abstract import EOProductStore, StorageStatus
-
+from eopf.logging import EOLogFactory
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.core.eo_object import EOObject
 
@@ -193,27 +194,32 @@ class MemMap:
 class S2MemMap:
     _items: dict[str, Any] = {}
 
-    def __new__(cls: type["S2MemMap"], url: str) -> "S2MemMap":
-        if url not in cls._items:
-            cls._items[url] = super().__new__(cls)
-        return cls._items[url]
-
-    def __init__(self, url: str):
-        if hasattr(self, "url"):
+    def __init__(self, urls: list[str]):
+        # Init logger
+        self._log = EOLogFactory().get_log()
+        self._loaded: bool = False
+        self._tobesaved: bool = False
+        self._n_packets: int = 0
+        self._n_packets_per_file: dict = {}
+        self._buffer: Any = None
+        self._packet_length_per_file: Any = None
+        self._packet_offset_per_file: Any = None
+        if hasattr(self, "urls"):
             return
-        self.url = url
+        self.urls = urls
         self._incr_step = 10000
         self._ancillary_header = 20
         self._primary_header = 6
         self.reset()
 
     def reset(self) -> None:
-        self._loaded: bool = False
-        self._tobesaved: bool = False
-        self._n_packets: int = 0
-        self._buffer: Any = None
-        self._packet_length: Any = None
-        self._packet_offset: Any = None
+        self._loaded = False
+        self._tobesaved = False
+        self._n_packets = 0
+        self._n_packets_per_file = {}
+        self._buffer = None
+        self._packet_length_per_file = {}
+        self._packet_offset_per_file = {}
 
     @property
     def loaded(self) -> bool:
@@ -228,6 +234,7 @@ class S2MemMap:
             self._packet_length = packet_len + self._primary_header + self._ancillary_header + 1
             self._n_packets = packet_len.size
             self._size = np.sum(self._packet_length)
+            # FIXME : how to handle back conversion with multiple files
             self._packet_offset = np.insert(np.cumsum(self._packet_length[0:-1]), 0, 0, axis=0)
             self._buffer = np.zeros(self._size, dtype="uint8")
 
@@ -235,91 +242,126 @@ class S2MemMap:
         if self._loaded:
             return
 
-        try:
-            with open(self.url, "rb") as f:
-                self._buffer = np.fromfile(f, np.dtype("B"))
-        except IOError as e:
-            raise IOError(f"Error While Opening {self.url}, {e}!")
+        for url in self.urls:
+            self._log.debug(f"treating {url}")
+            try:
+                with open(url, "rb") as f:
+                    self._buffer = np.fromfile(f, np.dtype("B"))
+            except IOError as e:
+                    raise IOError(f"Error While Opening {url}, {e}!")
 
-        self._packet_length = np.zeros((self._incr_step), dtype="uint")
-        self._packet_offset = np.zeros((self._incr_step), dtype="uint")
+            self._n_packets_per_file[url] = 0
+            self._packet_length_per_file[url] = np.zeros(self._incr_step, dtype="uint")
+            self._packet_offset_per_file[url] = np.zeros(self._incr_step, dtype="uint")
 
-        k = 0
-        while k < len(self._buffer):
-            if self._n_packets == self._packet_length.shape[0]:
-                self._packet_length.resize(self._n_packets + self._incr_step, refcheck=False)
-                self._packet_offset.resize(self._n_packets + self._incr_step, refcheck=False)
-
-            self._packet_offset[self._n_packets] = k
-            self._packet_length[self._n_packets] = (
-                int.from_bytes(self._buffer[k + 10 : k + 12], "big")  # noqa
-                + +self._ancillary_header
-                + self._primary_header
-                + 1  # noqa
-            )
-
-            k += int(self._packet_length[self._n_packets])
-            self._n_packets += 1
+            k = 0
+            while k < len(self._buffer):
+                if self._n_packets_per_file[url] == self._packet_length_per_file[url].shape[0]:
+                    self._packet_length_per_file[url].resize(self._n_packets_per_file[url]
+                                                             + self._incr_step, refcheck=False)
+                    self._packet_offset_per_file[url].resize(self._n_packets_per_file[url]
+                                                             + self._incr_step, refcheck=False)
+                self._packet_offset_per_file[url][self._n_packets_per_file[url]] = k
+                self._packet_length_per_file[url][self._n_packets_per_file[url]] = (
+                    int.from_bytes(self._buffer[k + 10 : k + 12], "big")  # noqa
+                    + +self._ancillary_header
+                    + self._primary_header
+                    + 1  # noqa
+                )
+                k += int(self._packet_length_per_file[url][self._n_packets_per_file[url]])
+                self._n_packets_per_file[url] += 1
+                self._n_packets += 1
+        # End for each url
+        # Clear buffer
         self._buffer = None
+        # Mark as loaded
         self._loaded = True
 
     def savebuffer(self) -> None:
         try:
-            with open(self.url, "wb") as f:
+            # FIXME : how to handle back conversion with multiple files
+            with open(self.urls[0], "wb") as f:
                 self._buffer.tofile(f)
         except IOError as e:
-            raise IOError(f"Error While Opening {self.url}, {e}!")
+            raise IOError(f"Error While Opening {self.urls[0]}, {e}!")
 
     def parsekey(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Any:
         if output_type == "var_bytearray":
             start_byte = int(offset_in_bits // 8)
+            # compute max packet size for output size
+            max_packet_length = 0
+            for pl in self._packet_length_per_file:
+                if np.max(self._packet_length_per_file[pl]) > max_packet_length:
+                    max_packet_length = np.max(self._packet_length_per_file[pl])
             parameter = np.zeros(
-                (self._n_packets, int(np.max(self._packet_length) - start_byte)),
+                (self._n_packets, int(max_packet_length - start_byte)),
                 dtype="uint8",
             )
-            with open(self.url, "rb") as f:
-                for k in range(int(self._n_packets)):
-                    end_byte = int(self._packet_length[k])
-                    offset = int(self._packet_offset[k]) + start_byte
-                    count = end_byte - start_byte
-                    f.seek(0)
-                    parameter[k, 0:count] = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
+            k_global: int = 0
+            for url in self.urls:
+                with open(url, "rb") as f:
+                    for k in range(int(self._n_packets_per_file[url])):
+                        end_byte = int(self._packet_length_per_file[url][k])
+                        offset = int(self._packet_offset_per_file[url][k]) + start_byte
+                        count = end_byte - start_byte
+                        f.seek(0)
+                        parameter[k + k_global, 0:count] = \
+                            np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
+                    k_global += int(self._n_packets_per_file[url])
             return parameter
 
         elif output_type == "bytearray":
             start_byte = offset_in_bits // 8
             parameter = np.zeros((self._n_packets, length_in_bits // 8), dtype="uint8")
             end_byte = length_in_bits // 8 + start_byte
-            offset = start_byte
             count = end_byte - start_byte
 
-            with open(self.url, "rb") as f:
-                for k in range(self._n_packets):
-                    parameter[
-                        k,
-                    ] = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
-                    offset = int(self._packet_length[k]) - count
+            k_global: int = 0
+            for url in self.urls:
+                offset = start_byte
+                with open(url, "rb") as f:
+                    for k in range(self._n_packets_per_file[url]):
+                        parameter[
+                            k+k_global,
+                            ] = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
+                        offset = int(self._packet_length_per_file[url][k]) - count
+                    k_global += self._n_packets_per_file[url]
             return parameter
 
         else:
-            output_packets = self._n_packets
+            # Special case when we want a single value
             if output_type[:2] == "s_":
-                output_packets = 1
                 output_type = output_type[2:]
+                parameter = np.zeros(1, dtype=output_type)
+                start_byte = offset_in_bits // 8
+                end_byte = (offset_in_bits + length_in_bits - 1) // 8 + 1
+                shift = end_byte * 8 - (offset_in_bits + length_in_bits)
+                mask = np.sum(2 ** np.arange(length_in_bits))
+                offset = start_byte
+                count = end_byte - start_byte
+
+                with open(self.urls[0], "rb") as f:
+                    data = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
+                    parameter[0] = (int.from_bytes(data, "big") >> shift) & mask
+                return parameter
+            # General case
+            output_packets = self._n_packets
             parameter = np.zeros(output_packets, dtype=output_type)
             start_byte = offset_in_bits // 8
             end_byte = (offset_in_bits + length_in_bits - 1) // 8 + 1
             shift = end_byte * 8 - (offset_in_bits + length_in_bits)
             mask = np.sum(2 ** np.arange(length_in_bits))
-            offset = start_byte
             count = end_byte - start_byte
 
-            with open(self.url, "rb") as f:
-                for k in range(output_packets):
-                    data = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
-                    parameter[k] = (int.from_bytes(data, "big") >> shift) & mask
-                    offset = int(self._packet_length[k]) - count
-
+            k_global: int = 0
+            for url in self.urls:
+                offset = start_byte
+                with open(url, "rb") as f:
+                    for k in range(self._n_packets_per_file[url]):
+                        data = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
+                        parameter[k+k_global] = (int.from_bytes(data, "big") >> shift) & mask
+                        offset = int(self._packet_length_per_file[url][k]) - count
+                    k_global += self._n_packets_per_file[url]
             return parameter
 
     def writekey(self, offset_in_bits: int, length_in_bits: int, parameter: Any, output_type: Any) -> None:
@@ -652,12 +694,12 @@ class MemMapAccessor(EOProductStore):
 
 class S2MemMapAccessor(EOProductStore):
     def __init__(self, url: str, **kwargs: Any) -> None:
-        url = sorted(glob.glob(url))[0]
+        urls = sorted(glob.glob(url))
 
-        self._memmap: Any = S2MemMap(url)
-        self.url = url
+        self._memmap: Any = S2MemMap(urls)
+        self.urls = urls
         self._target_type = None
-        super().__init__(url)
+        super().__init__(urls[0])
 
     def open(self, mode: str = "r", **kwargs: Any) -> None:
         try:

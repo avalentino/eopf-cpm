@@ -1800,17 +1800,6 @@
             }
         },
         {
-            "short_name": "metadata",
-            "source_path": "/GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "",
-            "item_format": "xmlmetadata",
-            "accessor_config": {
-                "mapping": "stac_discovery",
-                "namespaces": "tile_namespaces",
-                "path_template": "MTD_TL_template_path"
-            }
-        },
-        {
             "short_name": "other_metadata",
             "source_path": "/GRANULE/[^/]*/MTD_TL.xml",
             "target_path": "",
@@ -1821,24 +1810,36 @@
                 "path_template": "MTD_TL_template_path"
             }
         },
+
         {
-            "short_name": "metadata",
+            "short_name": "other_metadata",
             "source_path": "MTD_MSIL1C.xml",
             "target_path": "",
             "item_format": "xmlmetadata",
             "accessor_config": {
-                "mapping": "stac_discovery",
+                "mapping": "other_metadata",
                 "namespaces": "product_namespaces",
                 "path_template": "MTD_MSIL1C_template_path"
             }
         },
         {
-            "short_name": "metadata",
+            "short_name": "stac_discovery",
             "source_path": "/DATASTRIP/[^/]*/MTD_DS.xml",
             "target_path": "",
             "item_format": "xmlmetadata",
             "accessor_config": {
                 "mapping": "stac_discovery",
+                "namespaces": "datastrip_namespaces",
+                "path_template": "MTD_DS_template_path"
+            }
+        },
+        {
+            "short_name": "other_metadata",
+            "source_path": "/DATASTRIP/[^/]*/MTD_DS.xml",
+            "target_path": "",
+            "item_format": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "other_metadata",
                 "namespaces": "datastrip_namespaces",
                 "path_template": "MTD_DS_template_path"
             }
@@ -1855,12 +1856,34 @@
             }
         },
         {
+            "short_name": "other_metadata",
+            "target_path": "",
+            "source_path": "manifest.safe",
+            "item_format": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "other_metadata",
+                "namespaces": "product_namespaces",
+                "path_template": "manifest_template_path"
+            }
+        },
+        {
             "short_name": "stac_discovery",
             "target_path": "",
             "source_path": "MTD_MSIL1C.xml",
             "item_format": "xmlmetadata",
             "accessor_config": {
                 "mapping": "stac_discovery",
+                "namespaces": "product_namespaces",
+                "path_template": "MTD_MSIL1C_template_path"
+            }
+        },
+        {
+            "short_name": "other_metadata",
+            "target_path": "",
+            "source_path": "MTD_MSIL1C.xml",
+            "item_format": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "other_metadata",
                 "namespaces": "product_namespaces",
                 "path_template": "MTD_MSIL1C_template_path"
             }
@@ -2336,8 +2359,6 @@
         "gml": "http://www.opengis.net/gml",
         "safe": "http://www.esa.int/safe/sentinel/1.1",
         "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
-        "sentinel3": "http://www.esa.int/safe/sentinel/sentinel-3/1.0",
-        "olci": "http://www.esa.int/safe/sentinel/sentinel-3/olci/1.0",
         "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1C_Datastrip_Metadata.xsd",
         "xsi": "http://www.w3.org/2001/XMLSchema-instance"
     },

@@ -572,6 +572,20 @@ class EOSafeStore(EOProductStore):
         # add a warning if a parameter is missing from _parameters_transformations ?
         return eo_obj
 
+    def _merge_dict(self, dict_a: Dict[str, Any], dict_b: Dict[str, Any]) -> Dict[str, Any]:
+        """Function that merges two dictionary recursively"""
+
+        for k in dict_b.keys():
+            if k in dict_a.keys():
+                if isinstance(dict_a[k], dict) and isinstance(dict_b[k], dict):
+                    dict_a[k] = self._merge_dict(dict_a[k], dict_b[k])
+                else:
+                    dict_a[k] = dict_b[k]
+            else:
+                dict_a[k] = dict_b[k]
+
+        return dict_a
+
     def _eo_object_merge(self, *eo_obj_list: "EOObject") -> "EOObject":
         """Merge all eo objectect passed to this function.
         We do an union on dims and attributes.
@@ -590,7 +604,7 @@ class EOSafeStore(EOProductStore):
         if len(eo_obj_list) == 1:
             return eo_obj_list[0]
         dims: set[str] = set()
-        attrs = dict()
+        attrs: Dict[str, Any] = dict()
         count_eovar = 0
 
         for eo_obj in eo_obj_list:
@@ -600,7 +614,8 @@ class EOSafeStore(EOProductStore):
             if count_eovar > 1:
                 raise NotImplementedError("More than one variable were found with the same target path !")
             dims = dims.union(eo_obj.dims)
-            attrs.update(eo_obj.attrs)
+            # attrs.update(eo_obj.attrs)
+            _ = self._merge_dict(attrs, eo_obj.attrs)
 
         if count_eovar:
             return EOVariable(data=data, attrs=attrs, dims=tuple(dims))

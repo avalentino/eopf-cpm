@@ -490,7 +490,7 @@ class XMLManifestAccessor(EOProductStore):
                         continue
 
                     if isinstance(value, dict):
-                        local_dict[key] = self.translate_list_attributes(value)
+                        local_dict[key] = self.translate_attributes(value)
                         continue
 
                     stac_conversion = self.stac_mapper(value)

@@ -1,6 +1,6 @@
 import json
 import os
-from typing import Any
+from typing import Any, List
 
 import pytest
 from pytest_lazyfixture import lazy_fixture
@@ -632,23 +632,28 @@ def test_subset_of_product(
 @pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "product_path, map_path",
+    "product_path, map_path, optional_attrs",
     [
         # fmt: off
-        (lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING")),
-        (lazy_fixture("S3_OL_2_ZIP"), lazy_fixture("S3_OL_2_MAPPING")),
-        (lazy_fixture("S3_SL_1_RBT_ZIP"), lazy_fixture("S3_SL_1_RBT_MAPPING")),
-        (lazy_fixture("S3_SL_2_LST_ZIP"), lazy_fixture("S3_SL_2_LST_MAPPING")),
-        (lazy_fixture("S3_SY_2_SYN_ZIP"), lazy_fixture("S3_SY_2_SYN_MAPPING")),
-        # (lazy_fixture("S2_MSIL1C_ZIP"), lazy_fixture("S2_MSIL1C_MAPPING")),
+        (lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), []),
+        (lazy_fixture("S3_OL_2_ZIP"), lazy_fixture("S3_OL_2_MAPPING"), []),
+        (lazy_fixture("S3_SL_1_RBT_ZIP"), lazy_fixture("S3_SL_1_RBT_MAPPING"), []),
+        (lazy_fixture("S3_SL_2_LST_ZIP"), lazy_fixture("S3_SL_2_LST_MAPPING"), []),
+        (lazy_fixture("S3_SY_2_SYN_ZIP"), lazy_fixture("S3_SY_2_SYN_MAPPING"), []),
+        (
+            lazy_fixture("S2_MSIL1C_ZIP"),
+            lazy_fixture("S2_MSIL1C_MAPPING"),
+            [
+                '/history/3/inputs/used GRI file list',
+                '/history/2/inputs/used GRI file list',
+                '/history/4/inputs/used GRI file list',
+            ],
+        ),
         # (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING")),
         # fmt: on
     ],
 )
-def test_eop_attrs(
-    product_path: str,
-    map_path: str,
-):
+def test_eop_attrs(product_path: str, map_path: str, optional_attrs: List[str]):
     """
     This test has the purpose of determining if any EOProduct attrs are missing,
     compared to those defined in the mappings.
@@ -695,7 +700,7 @@ def test_eop_attrs(
 
     missing_attrs = []
     for attr_path in map_paths:
-        if attr_path not in eop_paths:
+        if attr_path not in eop_paths and attr_path not in optional_attrs:
             missing_attrs.append(attr_path)
 
     if len(missing_attrs) == 0:

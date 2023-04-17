@@ -572,13 +572,42 @@ class EOSafeStore(EOProductStore):
         # add a warning if a parameter is missing from _parameters_transformations ?
         return eo_obj
 
-    def _merge_dict(self, dict_a: Dict[str, Any], dict_b: Dict[str, Any]) -> Dict[str, Any]:
+    def _merge_list_attrs(self, list_a: List[Any], list_b: List[Any]) -> List[Any]:
+        """Function that merges two list recursively"""
+
+        len_a = len(list_a)
+        len_b = len(list_b)
+
+        # suppose list_a has fewer elements than list_a
+        max_common_index = len_a
+        if len_a > len_b:
+            # when list_b has fewer elements than list a
+            max_common_index = len_b
+
+        # update values of common indexes
+        for i in range(max_common_index):
+            if isinstance(list_a[i], dict) and isinstance(list_b[i], dict):
+                list_a[i] = self._merge_dict_attrs(list_a[i], list_b[i])
+            elif isinstance(list_a[i], list) and isinstance(list_b[i], list):
+                list_a[i] = self._merge_list_attrs(list_a[i], list_b[i])
+            else:
+                list_a[i] = list_b[i]
+
+        # when list_b has more elements than list_a
+        for i in range(max_common_index, len_b):
+            list_a.append(list_b[i])
+
+        return list_a
+
+    def _merge_dict_attrs(self, dict_a: Dict[str, Any], dict_b: Dict[str, Any]) -> Dict[str, Any]:
         """Function that merges two dictionary recursively"""
 
         for k in dict_b.keys():
             if k in dict_a.keys():
                 if isinstance(dict_a[k], dict) and isinstance(dict_b[k], dict):
-                    dict_a[k] = self._merge_dict(dict_a[k], dict_b[k])
+                    dict_a[k] = self._merge_dict_attrs(dict_a[k], dict_b[k])
+                elif isinstance(dict_a[k], list) and isinstance(dict_b[k], list):
+                    dict_a[k] = self._merge_list_attrs(dict_a[k], dict_b[k])
                 else:
                     dict_a[k] = dict_b[k]
             else:
@@ -615,7 +644,7 @@ class EOSafeStore(EOProductStore):
                 raise NotImplementedError("More than one variable were found with the same target path !")
             dims = dims.union(eo_obj.dims)
             # attrs.update(eo_obj.attrs)
-            _ = self._merge_dict(attrs, eo_obj.attrs)
+            _ = self._merge_dict_attrs(attrs, eo_obj.attrs)
 
         if count_eovar:
             return EOVariable(data=data, attrs=attrs, dims=tuple(dims))

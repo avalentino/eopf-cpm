@@ -49,6 +49,7 @@ class EOFormatterFactory(object):
                 ToInt,
                 ToISO8601,
                 ToList,
+                ToListStr,
                 ToMean,
                 ToNanom,
                 ToProcessingHistory,
@@ -77,6 +78,7 @@ class EOFormatterFactory(object):
             self.register_formatter(ToProcessingHistory)
             self.register_formatter(ToSlicedGeoJson)
             self.register_formatter(ToSlicedBbox)
+            self.register_formatter(ToListStr)
         else:
             # to implement another logic of importing formatters
             pass

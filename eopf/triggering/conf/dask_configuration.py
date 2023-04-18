@@ -25,13 +25,13 @@ class DaskContext:
             * **slurm**: configure a :py:class:`~dask_jobqueue.SLURMCluster`
             * **yarn**: configure a :py:class:`~dask_yarn.YarnCluster`
             * **gateway**: configure a :py:class:`~dask_gateway.GatewayCluster`
-            * **str**: to pass simple cluster addr
+            * **str**: to pass simple cluster address
             * **custom**: to use Custom cluster class specified by following element in **cluster_config** element.
 
                 - **module**: python path to module containing custom cluster
                 - **cluster**: cluster class name
     addr: str
-        only for **str** cluster_type, specified cluster adresse to join.
+        only for **str** cluster_type, specified cluster address to join.
     cluster_config: dict
         key value pairs of parameters to give to the cluster
     client_config: dict

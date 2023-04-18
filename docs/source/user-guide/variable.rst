@@ -12,7 +12,8 @@ EOVariables and Dask arrays
 ---------------------------
 
 EOPF-CPM uses Dask_, a flexible library for parallel computing in Python.
-:py:class:`~eopf.product.core.eo_variable.EOVariable` data container is also a Dask array which is organised in chunks, smaller data blocks.
+:py:class:`~eopf.product.core.eo_variable.EOVariable` data container is also a
+Dask array which is organized in chunks, smaller data blocks.
 These chunks are key to Dask parallel and distributed computing.
 In many cases all chunks of a Dask array can be processed concurrently, Therefore, the choice of chunk sizes for EOProduct variables is essential for performance.
 
@@ -25,8 +26,9 @@ In many cases all chunks of a Dask array can be processed concurrently, Therefor
 
 Numerical operations
 --------------------
-    :py:class:`~eopf.product.core.eo_variable.EOVariable` class provides a collection of Mixin operators and functions attempting to be compliant with the Python array API standard,
-    these functions allow users to perform numerical operations directly with EOVariables as shown below :
+    :py:class:`~eopf.product.core.eo_variable.EOVariable` class provides a
+    collection of Mixin operators and functions attempting to be compliant with the Python array API standard,
+    these functions allow users to perform numerical operations directly with EOVariables as shown below:
 
     .. jupyter-execute::
 
@@ -49,7 +51,7 @@ Numerical operations
         variable.compute()
 
 
-The data of an EOVariable is accessible direcly with the :py:attr:`~eopf.product.core.eo_variable.EOVariable.data` property:
+The data of an EOVariable is accessible directly with the :py:attr:`~eopf.product.core.eo_variable.EOVariable.data` property:
 
     .. jupyter-execute::
 
@@ -97,7 +99,7 @@ you also can set the chunking with :py:meth:`~eopf.product.core.eo_variable.EOVa
 Plotting an EOVariable
 -----------------------
 
-    :py:class:`~eopf.product.core.eo_variable.EOVariable` provide a :py:meth:`~eopf.product.core.eo_variable.EOVariable.plot` methode, to plot them, it use :py:mod:`~matplotlib.pyplot`:
+    :py:class:`~eopf.product.core.eo_variable.EOVariable` provide a :py:meth:`~eopf.product.core.eo_variable.EOVariable.plot` method, to plot them, it use :py:mod:`~matplotlib.pyplot`:
 
     .. jupyter-execute::
 

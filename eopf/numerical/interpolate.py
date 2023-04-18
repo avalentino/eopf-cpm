@@ -124,7 +124,7 @@ def linear2d(
     kwargs
     ----------
     kind: str | int
-        The kinf of spline interpolation to use.
+        The kind of spline interpolation to use.
     copy: bool
         If True, the class makes internal copies of x, y and z. If False, references are used.
         The default is to copy.
@@ -205,7 +205,7 @@ def cubic2d(
     kwargs
     ----------
     kind: str | int
-        The kinf of spline interpolation to use.
+        The kind of spline interpolation to use.
     copy: bool
         If True, the class makes internal copies of x, y and z. If False, references are used.
         The default is to copy.

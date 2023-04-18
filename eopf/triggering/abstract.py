@@ -32,13 +32,13 @@ class EOTrigger(ABC):
     def run(
         payload: dict[str, Any],
     ) -> None:
-        """Generic method that apply the algortihm of the processing unit
+        """Generic method that apply the algorithm of the processing unit
         from the payload and write the result product.
 
         Parameters
         ----------
         payload: dict[str, Any]
-            dict of metadata to find and run the processing unit, create the ouput product
+            dict of metadata to find and run the processing unit, create the output product
             and write it.
         """
 
@@ -92,7 +92,7 @@ class EOTrigger(ABC):
 
             * 'workflow': describe the processing workflow to run
             * 'breakpoints': configure workflow element as breakpoint
-            * 'I/O': configure Input/Ouput element
+            * 'I/O': configure Input/Output element
             * 'dask_context': configure dask scheduler and execution
             * 'logging': configure logging
 

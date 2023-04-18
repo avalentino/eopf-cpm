@@ -2,9 +2,18 @@
 Indexing and Filtering
 ######################
 
+.. Sphinx is not very found of directives and code blocks in the tables.
+.. The "misspelled" variables are therefore listed in this section.
+
+.. spelling:word-list::
+
+    bbox
+    eovar
+    geo
+    loc
 
 To help users to retrieve a subset of :py:class:`~eopf.product.core.eo_product.EOProduct`, :py:class:`~eopf.product.core.eo_group.EOGroup`
-and :py:class:`~eopf.product.core.eo_variable.EOVariable`, a standardize mechanisme is provided.
+and :py:class:`~eopf.product.core.eo_variable.EOVariable`, a standardized mechanism is provided.
 
 .. list-table::
    :widths: 20 20 20 20 20
@@ -36,7 +45,7 @@ Filtering an EOProduct
 ----------------------
 
 :py:class:`~eopf.product.core.eo_product.EOProduct` is a hierarchy of :py:class:`~eopf.product.core.eo_group.EOGroup` and :py:class:`~eopf.product.core.eo_variable.EOVariable`.
-In many cases it can be usefull to extract a subpart of an EOProduct by providing a bounding box or a geographic region.
+In many cases it can be useful to extract a subpart of an EOProduct by providing a bounding box or a geographic region.
 For that, you can use the :py:meth:`~eopf.product.core.eo_product.EOProduct.subset`.
 
     .. jupyter-execute::
@@ -59,7 +68,7 @@ For that, you can use the :py:meth:`~eopf.product.core.eo_product.EOProduct.subs
 
         product.subset(region=(0, 3, 11, 5), variables=[f"/measurements/image/{i:02d}" for i in range(0,10, 2)])
 
-It's possible to give a geo region instead of a bbox region:
+It is possible to give a geo region instead of a bbox region:
 
     .. jupyter-execute::
 

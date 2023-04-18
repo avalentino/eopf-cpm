@@ -19,7 +19,7 @@ EOZarrStore
 -----------
 
 `Zarr`_ is a format for the storage of chunked, compressed, N-dimensional arrays.
-This format is usefull to have parallèle writting over different chunk, to improve efficiency of computation.
+This format is useful to have parallel writing over different chunks, to improve efficiency of computation.
 
 the store :py:class:`~eopf.product.store.zarr.EOZarrStore` is a wrapper of this format to help you to use it with our product
 format in the eopf framework.

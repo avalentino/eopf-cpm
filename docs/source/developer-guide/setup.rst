@@ -3,7 +3,7 @@ How to initiate new project
 ###########################
 
 
-After creating your project, you have to add `eopf` as dependencie dependending of the way you choose to manage them:
+After creating your project, you have to add `eopf` as a dependency depending of the way you choose to manage them:
 
 - **pyproject.toml**: depend of the tool you you choose to build it (`flit`_, `poetry`_, `setuptools`_, etc ...)
 - **setup.cfg**: following the `setuptools configuration using setup.cfg`_

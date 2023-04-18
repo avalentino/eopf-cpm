@@ -148,15 +148,15 @@
       "source_path": "tie_geo_coordinates.nc:latitude",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions":{
-            "eopf": [
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns"
-            ]
+        "dimensions": {
+          "eopf": [
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns"
+          ]
         }
       },
       "attributes": {
@@ -175,15 +175,15 @@
       "source_path": "tie_geo_coordinates.nc:longitude",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions":{
-            "eopf": [
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns"
-            ]
+        "dimensions": {
+          "eopf": [
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns"
+          ]
         }
       },
       "attributes": {
@@ -198,7 +198,7 @@
     },
     {
       "short_name": " rc681",
-      "target_path": "/measurements/image/rc681",
+      "target_path": "/measurements/rc681",
       "source_path": "rc_gifapar.nc:RC681",
       "item_format": "netcdf",
       "parameters": {
@@ -218,7 +218,7 @@
     },
     {
       "short_name": " rc865",
-      "target_path": "/measurements/image/rc865",
+      "target_path": "/measurements/rc865",
       "source_path": "rc_gifapar.nc:RC865",
       "item_format": "netcdf",
       "parameters": {
@@ -238,7 +238,7 @@
     },
     {
       "short_name": "gifapar",
-      "target_path": "/measurements/image/gifapar",
+      "target_path": "/measurements/gifapar",
       "source_path": "gifapar.nc:GIFAPAR",
       "item_format": "netcdf",
       "parameters": {
@@ -257,7 +257,7 @@
     },
     {
       "short_name": "otci",
-      "target_path": "/measurements/image/otci",
+      "target_path": "/measurements/otci",
       "source_path": "otci.nc:OTCI",
       "item_format": "netcdf",
       "parameters": {
@@ -276,7 +276,7 @@
     },
     {
       "short_name": "iwv",
-      "target_path": "/measurements/image/iwv",
+      "target_path": "/measurements/iwv",
       "source_path": "iwv.nc:IWV",
       "item_format": "netcdf",
       "parameters": {
@@ -296,7 +296,7 @@
     },
     {
       "short_name": "lqsf",
-      "target_path": "/quality/image/lqsf",
+      "target_path": "/quality/lqsf",
       "source_path": "lqsf.nc:LQSF",
       "item_format": "netcdf",
       "parameters": {
@@ -340,7 +340,7 @@
     },
     {
       "short_name": "otci_quality_flags",
-      "target_path": "/quality/image/otci_quality_flags",
+      "target_path": "/quality/otci_quality_flags",
       "source_path": "otci.nc:OTCI_quality_flags",
       "item_format": "netcdf",
       "parameters": {
@@ -366,7 +366,7 @@
     },
     {
       "short_name": "otci_unc",
-      "target_path": "/quality/image/otci_unc",
+      "target_path": "/quality/otci_unc",
       "source_path": "otci.nc:OTCI_unc",
       "item_format": "netcdf",
       "parameters": {
@@ -385,7 +385,7 @@
     },
     {
       "short_name": "gifapar_unc",
-      "target_path": "/quality/image/gifapar_unc",
+      "target_path": "/quality/gifapar_unc",
       "source_path": "gifapar.nc:GIFAPAR_unc",
       "item_format": "netcdf",
       "parameters": {
@@ -404,7 +404,7 @@
     },
     {
       "short_name": "rc681_unc",
-      "target_path": "/quality/image/rc681_unc",
+      "target_path": "/quality/rc681_unc",
       "source_path": "rc_gifapar.nc:RC681_unc",
       "item_format": "netcdf",
       "parameters": {
@@ -424,7 +424,7 @@
     },
     {
       "short_name": "rc865_unc",
-      "target_path": "/quality/image/rc865_unc",
+      "target_path": "/quality/rc865_unc",
       "source_path": "rc_gifapar.nc:RC865_unc",
       "item_format": "netcdf",
       "parameters": {
@@ -444,7 +444,7 @@
     },
     {
       "short_name": "iwv_unc",
-      "target_path": "/quality/image/iwv_unc",
+      "target_path": "/quality/iwv_unc",
       "source_path": "iwv.nc:IWV_unc",
       "item_format": "netcdf",
       "parameters": {
@@ -468,15 +468,15 @@
       "source_path": "tie_geometries.nc:OAA",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions":{
-            "eopf": [
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns"
-            ]
+        "dimensions": {
+          "eopf": [
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns"
+          ]
         }
       },
       "attributes": {
@@ -495,15 +495,15 @@
       "source_path": "tie_geometries.nc:OZA",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions":{
-            "eopf": [
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns"
-            ]
+        "dimensions": {
+          "eopf": [
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns"
+          ]
         }
       },
       "attributes": {
@@ -522,15 +522,15 @@
       "source_path": "tie_geometries.nc:SAA",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions":{
-            "eopf": [
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns"
-            ]
+        "dimensions": {
+          "eopf": [
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns"
+          ]
         }
       },
       "attributes": {
@@ -549,15 +549,15 @@
       "source_path": "tie_geometries.nc:SZA",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions":{
-            "eopf": [
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns"
-            ]
+        "dimensions": {
+          "eopf": [
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns"
+          ]
         }
       },
       "attributes": {
@@ -625,21 +625,29 @@
       "source_path": "tie_meteo.nc:atmospheric_temperature_profile",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions":{
-            "eopf": [
-                "pressure_level",
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns",
-                "tie_pressure_levels"
-            ]
+        "dimensions": {
+          "eopf": [
+            "pressure_level",
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns",
+            "tie_pressure_levels"
+          ]
         },
-        "transpose":{
-            "eopf": [2,0,1],
-            "safe": [1,2,0]
+        "transpose": {
+          "eopf": [
+            2,
+            0,
+            1
+          ],
+          "safe": [
+            1,
+            2,
+            0
+          ]
         }
       },
       "attributes": {
@@ -660,20 +668,28 @@
       "item_format": "netcdf",
       "parameters": {
         "dimensions": {
-            "eopf": [
-                "wind_vector",
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns",
-                "wind_vectors"
-            ]
+          "eopf": [
+            "wind_vector",
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns",
+            "wind_vectors"
+          ]
         },
-        "transpose":{
-            "eopf":[2,0,1],
-            "safe":[1,2,0]
+        "transpose": {
+          "eopf": [
+            2,
+            0,
+            1
+          ],
+          "safe": [
+            1,
+            2,
+            0
+          ]
         }
       },
       "attributes": {
@@ -691,15 +707,15 @@
       "source_path": "tie_meteo.nc:humidity",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions":{
-            "eopf": [
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns"
-            ]
+        "dimensions": {
+          "eopf": [
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns"
+          ]
         }
       },
       "attributes": {
@@ -718,9 +734,13 @@
       "source_path": "tie_meteo.nc:reference_pressure_level",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions":{
-            "eopf": ["presure_level"],
-            "safe": ["tie_pressure_levels"]
+        "dimensions": {
+          "eopf": [
+            "presure_level"
+          ],
+          "safe": [
+            "tie_pressure_levels"
+          ]
         }
       },
       "attributes": {
@@ -739,15 +759,15 @@
       "source_path": "tie_meteo.nc:sea_level_pressure",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions":{
-            "eopf": [
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns"
-            ]
+        "dimensions": {
+          "eopf": [
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns"
+          ]
         }
       },
       "attributes": {
@@ -766,15 +786,15 @@
       "source_path": "tie_meteo.nc:total_columnar_water_vapour",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions":{
-            "eopf": [
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns"
-            ]
+        "dimensions": {
+          "eopf": [
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns"
+          ]
         }
       },
       "attributes": {
@@ -793,15 +813,15 @@
       "source_path": "tie_meteo.nc:total_ozone",
       "item_format": "netcdf",
       "parameters": {
-        "dimensions":{
-            "eopf": [
-                "tp_rows",
-                "tp_columns"
-            ],
-            "safe": [
-                "tie_rows",
-                "tie_columns"
-            ]
+        "dimensions": {
+          "eopf": [
+            "tp_rows",
+            "tp_columns"
+          ],
+          "safe": [
+            "tie_rows",
+            "tie_columns"
+          ]
         }
       },
       "attributes": {
@@ -985,6 +1005,7 @@
     "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
     "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList)",
     "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList)",
+    "collection": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:baselineCollection",
     "properties": {
       "datetime": "Text(null)",
       "start_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:startTime",
@@ -1011,16 +1032,18 @@
       "eopf:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
       "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
       "eopf:processing_baseline": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline)",
-      "eopf:collection": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:baselineCollection",
       "eopf:type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productType",
       "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
       "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
       "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection",
       "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier",
-      "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L2 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware",
-      "processing:software": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L2 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software",
+      "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L2 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware/@name",
+      "processing:software": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L2 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software/@name",
       "processing:level": "Text(L2)",
-      "eopf:resolutions": {"FR": "300", "RR": "1200"},
+      "eopf:resolutions": {
+        "FR": "300",
+        "RR": "1200"
+      },
       "eopf:image_size": [
         {
           "name": "FR",
@@ -1091,7 +1114,7 @@
   },
   "other_metadata": {
     "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
-      "data_information": {
+    "data_information": {
       "atm_correction_type": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:atmosphericCorrectionType",
       "measurement_accuracy": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:measurementAccuracy",
       "accuracy_reference": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:accuracyReference",

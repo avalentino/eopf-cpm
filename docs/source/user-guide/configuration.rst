@@ -7,7 +7,7 @@ How to configure the EOPF CPM
 You can use different way to configure the eopf:
 
     - using ini file with ``eopf`` section
-    - using pyproject.toml with ``tool.eopf`` section
+    - using ``pyproject.toml`` with ``tool.eopf`` section
     - using environment variable setting the value in upper case
       and prefixing it by ``EOPF_``
       (example: ``configuration_folder`` => ``EOPF_CONFIGURATION_FOLDER``)
@@ -30,9 +30,9 @@ For user that use ``INI`` file to configure tools and library
    [eopf]
    configuration-folder = /home/user/project/config
 
-pyproject.toml file
-~~~~~~~~~~~~~~~~~~~
-For python developper that use ``pyproject.toml`` as project configuration
+``pyproject.toml`` file
+~~~~~~~~~~~~~~~~~~~~~~~
+For python developer that use ``pyproject.toml`` as project configuration
 
 .. code-block:: toml
 

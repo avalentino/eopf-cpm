@@ -1,10 +1,10 @@
 Logging
 =======
 
-We provide the developpers of eopf-cpm the ability to dinamically define and
-map logging configurations through the :py:class:`~eopf.logging.log.EOLogFactory`. Thus, the developper can easily
-create loggers with particular options. Out of the box we provide the developpers with 2 logging configurations *default* and
-*file*. Nevertheless, the developpers can provide their own configurations. :py:class:`~eopf.logging.log.EOLogFactory` is available in the
+We provide the developers of eopf-cpm the ability to dynamically define and
+map logging configurations through the :py:class:`~eopf.logging.log.EOLogFactory`. Thus, the developer can easily
+create loggers with particular options. Out of the box we provide the developers with 2 logging configurations *default* and
+*file*. Nevertheless, the developers can provide their own configurations. :py:class:`~eopf.logging.log.EOLogFactory` is available in the
 :py:mod:`eopf.logging` module
 
 
@@ -27,22 +27,23 @@ following should be followed for the sake of uniformity:
         datefmt = "%Y-%m-%d %H:%M:%S"
 
 
-- For log files one should use :py:class:`~logging.handlers.TimedRotatingFileHandler`, with a rotation *interval* and *backupcount* which can be freely defined.  Neverthless, we recommend either a daily or weekly rotation.
+- For log files one should use :py:class:`~logging.handlers.TimedRotatingFileHandler`, with a rotation *interval* and *backupcount* which can be freely defined.
+Nevertheless, we recommend either a daily or weekly rotation.
 
 Out of the box logging configurations
 -------------------------------------
 
 We advise not to use the *default* configuration as provided by
 eopf-cpm as it just displays the log to *stdout*; it is meant only
-for developping purposes. Nevertheless, you are free to modify and
+for developing purposes. Nevertheless, you are free to modify and
 extend it as you please
 
 The *file* configuration can be used both for production and
-developping purposes.
+developing purposes.
 
 
 Creating your own logging configurations
----------------------------------------
+----------------------------------------
 
 In order to create your own logging configurations please visit https://docs.python.org/3/library/logging.config.html .Only *.json* format is supported.
 
@@ -126,10 +127,10 @@ There are two options available for mapping new logging configuration:
             EOLogFactory.set_cfg_dir("log_cfgs_dir_path")
 
 
-Guarding for unnecesary object creation
----------------------------------------
+Guarding for unnecessary object creation
+----------------------------------------
 
-:py:class:`~eopf.logging.log.EOLogFactory` is a singletone, no matter how many times one instantiates it you will get the same object.
+:py:class:`~eopf.logging.log.EOLogFactory` is a singleton, no matter how many times one instantiates it you will get the same object.
 
     .. jupyter-execute::
 

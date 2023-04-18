@@ -14,7 +14,7 @@ def _in_ipynb() -> bool:
 
     Returns
     ----------
-    bool    True if code is run in IPython interative shell, False otherwise
+    bool    True if code is run in IPython interactive shell, False otherwise
     """
     try:
         from IPython import get_ipython
@@ -46,7 +46,7 @@ def dask_profiler(
     report_name: str
         name of dask html generated report
     display_report: bool
-        whether to display the report as embeded html in interative console such as IPython
+        whether to display the report as embedded html in interactive console such as IPython
 
     Raises
     ----------
@@ -168,7 +168,7 @@ def single_thread_profiler(
 
     Notes
     -----
-    In Ipython environmnets one can use snakeviz to obtain a graphical representation of the returned Stats:
+    In IPython environments one can use snakeviz to obtain a graphical representation of the returned Stats:
     >>> pip install snakeviz
     >>> %load_ext snakeviz
     >>> %snakeviz stats

@@ -42,6 +42,7 @@ extensions = [
     "sphinx.ext.intersphinx",
     "jupyter_sphinx",
     "nbsphinx",
+    "sphinxcontrib.spelling",
 ]
 
 # Add any paths that contain templates here, relative to this directory.
@@ -117,3 +118,9 @@ autodoc_default_options = {
     "ignore-module-all": True,
     "undoc-members": False,
 }
+
+# sphinxcontrib-spelling
+spelling_lang = "en_GB"
+spelling_verbose = True
+spelling_warning = False
+spelling_word_list_filename = ["spelling-wordlist.txt"]

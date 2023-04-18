@@ -27,11 +27,11 @@ class EOAbstractFormatter(ABC):
 
     @abstractmethod
     def format(self, input: Any) -> Any:
-        """Function that returns the formmated input"""
+        """Function that returns the formatted input"""
         raise NotImplementedError()
 
     def reverse_format(self, input: Any) -> Any:
-        """Function that returns the reverse of the formated input"""
+        """Function that returns the reverse of the formatted input"""
         return input
 
 
@@ -57,7 +57,7 @@ class ToStr(EOAbstractFormatter):
         Raises
         ----------
         FormattingError
-            When formatting can not be carried
+            When formatting can not be carried out
         """
         try:
             return str(input)
@@ -86,7 +86,7 @@ class ToFloat(EOAbstractFormatter):
         Raises
         ----------
         FormattingError
-            When formatting can not be carried
+            When formatting can not be carried out
         """
         try:
             return float(input)
@@ -115,7 +115,7 @@ class ToInt(EOAbstractFormatter):
         Raises
         ----------
         FormattingError
-            When formatting can not be carried
+            When formatting can not be carried out
         """
         try:
             if input == "N/A":
@@ -146,7 +146,7 @@ class ToBool(EOAbstractFormatter):
         Raises
         ----------
         FormattingError
-            When formatting can not be carried
+            When formatting can not be carried out
         """
         try:
             return bool(input)
@@ -175,7 +175,7 @@ class ToUNIXTimeSLSTRL1(EOAbstractFormatter):
         Raises
         ----------
         FormattingError
-            When formatting can not be carried
+            When formatting can not be carried out
         """
         from eopf.product.core import EOVariable
 
@@ -234,7 +234,7 @@ class ToISO8601(EOAbstractFormatter):
         Raises
         ----------
         FormattingError
-            When formatting can not be carried
+            When formatting can not be carried out
         """
         try:
             dt_obj = datetime.strptime(input, "%Y%m%dT%H%M%S")
@@ -267,7 +267,7 @@ class ToBbox(EOAbstractFormatter):
         Raises
         ----------
         FormattingError
-            When formatting can not be carried
+            When formatting can not be carried out
         """
         import ast
 
@@ -304,7 +304,7 @@ class ToGeoJson(EOAbstractFormatter):
     # docstr-coverage: inherited
     def format(self, input: Any) -> Dict[str, Union[List[Any], str]]:
         """Computes a polygon / multipolygon coordinates in geoJson format,
-        from xml acquired coordiantes
+        from xml acquired coordinates
 
         Parameters
         ----------
@@ -313,12 +313,12 @@ class ToGeoJson(EOAbstractFormatter):
         Returns
         ----------
         List[List[float]]:
-            Returns a list of lists(tuples) containg a pair (latitude, longitude) for each point of a polygon.
+            Returns a list of lists(tuples) containing a pair (latitude, longitude) for each point of a polygon.
 
         Raises
         ----------
         FormattingError
-            When formatting can not be carried
+            When formatting can not be carried out
         """
         import ast
 
@@ -371,7 +371,7 @@ class Text(EOAbstractFormatter):
     name = "Text"
 
     def format(self, input: Any) -> Any:
-        """Silent formmater, used only for parsing the path
+        """Silent formatter, used only for parsing the path
         logic is present in stac_mapper method of XMLManifestAccessor
 
         Parameters
@@ -391,7 +391,7 @@ class IsOptional(EOAbstractFormatter):
     name = "is_optional"
 
     def format(self, input: Any) -> Any:
-        """Silent formmater, used only for parsing the path
+        """Silent formatter, used only for parsing the path
         logic is present in stac_mapper method of XMLManifestAccessor
 
         Parameters
@@ -442,6 +442,13 @@ class ToList(EOAbstractFormatter):
 
     def format(self, xpath_input: List[lxml.etree._Element]) -> Any:
         return [float(element.text) for element in xpath_input]
+
+
+class ToListStr(EOAbstractFormatter):
+    name = "to_list_str"
+
+    def format(self, xpath_input: List[lxml.etree._Element]) -> Any:
+        return [element for element in xpath_input]
 
 
 class ToProcessingHistory(EOAbstractFormatter):
@@ -605,7 +612,7 @@ class ToSlicedBbox(EOAbstractFormatter):
         Raises
         ----------
         FormattingError
-            When formatting can not be carried
+            When formatting can not be carried out
         """
         # when reconverting back to safe the input can be directly evaluated as a list
         # when converting from safe we need to parse the input
@@ -652,7 +659,7 @@ class ToNanom(EOAbstractFormatter):
         Raises
         ----------
         FormattingError
-            When formatting can not be carried
+            When formatting can not be carried out
         """
         try:
             return float(input) * 1000

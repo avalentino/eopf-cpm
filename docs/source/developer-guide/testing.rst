@@ -1,7 +1,7 @@
 Testing
 =======
 
-For testing purposes we maily rely on the **pytest** library to develop and run. All tests can be found on the *EOPF-CPM/tests* folder.
+For testing purposes we mainly rely on the **pytest** library to develop and run. All tests can be found on the *EOPF-CPM/tests* folder.
 The tests are logically divided into unit and integration tests.
 
 Prerequisites
@@ -41,11 +41,11 @@ Integration tests
 -----------------
 Integration tests have the role of testing multiple functionalities of the EOPF-CPM during one test.
 
-Currently all integration tests refer to format conversions from legacy formats (SAFE/SEN3) to new EO formats formats(EOCog, EOZarr, EONetCDF, EOProduct)
+Currently all integration tests refer to format conversions from legacy formats (SAFE/SEN3) to new EO formats (EOCog, EOZarr, EONetCDF, EOProduct).
 and can be found under test_safe_store_mappings.py file. Hence, all tests could be run via pytest.
 Although the integration tests can be run via pytest, we recommend using the **run_integration_tests.sh**, from the tests folder, as it simplifies testing procedures.
 
-We strived to make testing as simple as possible the following issues have introduced some complexity:
+We strove to make testing as simple as possible the following issues have introduced some complexity:
 
 1. pytest and Dask library do not get along to well, i.e. some tests required and enormous amount of RAM to be used while converting products within a pytest test,
 i.e., 500 GB RAM for an input product of ~2GB. Hence, for some EO products, e.g. S1 L1 GRDH, we have to make the conversion before the actual test can be run.
@@ -58,5 +58,5 @@ Thus, we test that the output product of the EOPF-CPM is a valid subset of the i
 Hence, prior to running the test we have to make such conversions.
 
 By running *run_integration_tests.sh*, via bash, all of the above are taken care by the script. Do run the scripts while being located in the tests folder.
-The script will run all integration tests and make sure that all prerequisites are met and the correcte testing functions are used.
+The script will run all integration tests and make sure that all prerequisites are met and the correct testing functions are used.
 The script will output to STDOUT brief tests' results; while verbose output for each will be written in individual files under test_results folder.

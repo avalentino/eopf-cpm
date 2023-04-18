@@ -21,7 +21,7 @@ class EOProcessingStep(ABC):
     Parameters
     ----------
     identifier: str, optional
-        a string to identify this processing step (usefull for logging)
+        a string to identify this processing step (useful for logging)
 
     See Also
     --------
@@ -70,7 +70,7 @@ class EOBlockProcessingStep(EOProcessingStep):
     Parameters
     ----------
     identifier: str, optional
-        a string to identify this processing step (usefull for logging and tracing)
+        a string to identify this processing step (useful for logging and tracing)
 
     See Also
     --------
@@ -130,7 +130,7 @@ class EOOverlapProcessingStep(EOProcessingStep):
     Parameters
     ----------
     identifier: str, optional
-        a string to identify this processing step (usefull for logging and tracing)
+        a string to identify this processing step (useful for logging and tracing)
 
     See Also
     --------
@@ -184,12 +184,12 @@ class EOOverlapProcessingStep(EOProcessingStep):
 
 
 class EOProcessingUnit(ABC):
-    """Abstract class to applicate high level algorithm direclty on EOProducts
+    """Abstract class to apply high level algorithm directly on EOProducts
 
     Parameters
     ----------
     identifier: str, optional
-        a string to identify this processing unit (usefull for logging and tracing)
+        a string to identify this processing unit (useful for logging and tracing)
 
     See Also
     --------
@@ -233,7 +233,7 @@ class EOProcessor(EOProcessingUnit):
     Parameters
     ----------
     identifier: str, optional
-        a string to identify this processing unit (usefull for logging and tracing)
+        a string to identify this processing unit (useful for logging and tracing)
 
     See Also
     --------

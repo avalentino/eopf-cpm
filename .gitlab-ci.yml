@@ -154,6 +154,44 @@ complexity:
   - python -m xenon --max-average B --max-modules C --max-absolute D ${SOURCES}
   allow_failure: true
 
+# This job checks the documentation for spelling warnings.
+spell-check:
+  stage: test
+  script:
+    # Make sure to install the up-to-date dependencies
+    - pip install .[doc]
+
+    # Check for spelling warnings.
+    - sphinx-build -b spelling docs/source docs/build/spelling
+
+    # Is there any spell warnings?
+    - SPELL_WARNINGS=`find docs/build/spelling -type f -name "*.spelling" -exec cat {} \; | wc -l`
+    - 'echo "${SPELL_WARNINGS} spell warnings have been detected"'
+
+    # The number of warnings are compared to a configurable threshold
+    # to only raise a job warning if new spell warnings are introduced.
+    # Testing only the presence of spell warnings would propably leave the job
+    # constantly in the warning state, polluting new spell warnings and other
+    # jobs in the warning status.
+    # By checking for new spell warnings, we hope that they will be corrected
+    # as they are introduced, or that the threshold is increased if the
+    # new spell warnings cannot be fixed.
+    - |
+      if [[ "${SPELL_WARNINGS}" -gt "${SPELL_WARNING_THRESHOLD}" ]]; then
+        echo "Error: Spell warning threshold (${SPELL_WARNING_THRESHOLD}) has been exceeded"
+        echo "Error: Please fix the warnings or increase the threshold"
+        exit 1
+      fi
+  allow_failure: true
+  artifacts:
+    name: 'eopf-cpm-spell-warnings'
+    expose_as: 'Spell checks'
+    paths:
+      # The spell warnings
+      - docs/build/spelling
+    expire_in: 1 week
+    when: always
+
 #############################################
 ############# BUILD SECTION #################
 #############################################
@@ -168,7 +206,7 @@ build-package:
 build-doc:
   stage: build
   script:
-    # Make sure to install the right dependencies
+    # Make sure to install the up-to-date dependencies
     - pip install .[doc]
 
     # Patch the sphinx configuration file to update the release value.

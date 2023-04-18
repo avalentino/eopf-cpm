@@ -183,7 +183,7 @@ def eopf_class_breakpoint(
     Parameters
     ----------
     klass: type, optional
-        class to wraps methds
+        class to wrap methods
     allowed_mode: list
         list of BreakMode that are allowed for this breakpoint (default: all)
     methods: list[str]

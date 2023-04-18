@@ -76,36 +76,56 @@
             </ns0:contentUnit>
          </ns0:contentUnit>
       </informationPackageMap>
-      <metadataSection>Not Available<metadataObject ID="acquisitionPeriod" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Acquisition Period">Not Available<xmlData>Not Available<ns1:acquisitionPeriod>Not Available<ns1:startTime>{{ PRODUCT['properties']['start_datetime'] }}</ns1:startTime>
+      <metadataSection>
+        <metadataObject ID="acquisitionPeriod" classification="DESCRIPTION" category="DMD">
+            <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Acquisition Period">
+              <xmlData>
+                  <ns1:acquisitionPeriod>
+                     <ns1:startTime>{{ PRODUCT['properties']['start_datetime'] }}</ns1:startTime>
                      <ns1:stopTime>{{ PRODUCT['properties']['end_datetime'] }}</ns1:stopTime>
                   </ns1:acquisitionPeriod>
                </xmlData>
             </metadataWrap>
          </metadataObject>
-         <metadataObject ID="platform" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Platform Description">Not Available<xmlData>Not Available<ns1:platform>Not Available<ns1:nssdcIdentifier>{{ PRODUCT['properties']['platform'][:-1] }}</ns1:nssdcIdentifier>
-                     <ns1:familyName>{{ PRODUCT['properties']['platform'][:-1] }}</ns1:familyName>
-                     <ns1:number>{{ PRODUCT['properties']['platform'][-1] }}</ns1:number>
-                     <ns1:instrument>Not Available<ns1:familyName abbreviation="{{ PRODUCT['properties']['instrument'] }}">Not Available</ns1:familyName>
-                        <ns1:mode identifier="EO">{{ PRODUCT['properties']['eopf:product']['instrument_mode'] }}</ns1:mode>
+         <metadataObject ID="platform" classification="DESCRIPTION" category="DMD">
+            <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Platform Description">
+              <xmlData>
+                  <ns1:platform>
+                     <ns1:nssdcIdentifier>{{ PRODUCT['properties']['platform'][:-1] }}</ns1:nssdcIdentifier>
+                     <ns1:familyName>Not Available</ns1:familyName>
+                     <ns1:number>Not Available</ns1:number>
+                     <ns1:instrument>
+                            <ns1:familyName abbreviation="{{ PRODUCT['properties']['instrument'] }}">Not Available</ns1:familyName>
+                            <ns1:mode identifier="EO">{{PRODUCT['properties']['eopf:instrument_mode'] }}</ns1:mode>
                      </ns1:instrument>
                   </ns1:platform>
                </xmlData>
             </metadataWrap>
          </metadataObject>
-         <metadataObject ID="measurementFrameSet" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Frame Set">Not Available<xmlData>Not Available<ns1:frameSet>Not Available<ns1:footPrint srsName="http://www.opengis.net/def/crs/EPSG/0/4326">Not Available<ns2:posList>{% for coord in PRODUCT['geometry']['coordinates'] %}{{ coord }} {% endfor %}</ns2:posList>
+         <metadataObject ID="measurementFrameSet" classification="DESCRIPTION" category="DMD">
+            <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Frame Set">
+                <xmlData>
+                  <ns1:frameSet>
+                    <ns1:footPrint srsName="http://www.opengis.net/def/crs/EPSG/0/4326">
+                      <ns2:posList>{% for coord in PRODUCT['geometry']['coordinates'] %}{{ coord }} {% endfor %}</ns2:posList>
                      </ns1:footPrint>
                   </ns1:frameSet>
                </xmlData>
             </metadataWrap>
          </metadataObject>
-         <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="General Product Information">Not Available<xmlData>Not Available<ns3:generalProductInformation>Not Available<ns3:productName>{{ PRODUCT['properties']['eopf:product']['name'] }}</ns3:productName>
-                     <ns3:productType>{{ PRODUCT['properties']['eopf:product']['type'] }}</ns3:productType>
-                     <ns3:timeliness>{{ PRODUCT['properties']['eopf:product']['timeliness'] }}</ns3:timeliness>
-                     <ns3:baselineCollection>{{ PRODUCT['properties']['eopf:product']['collection'] }}</ns3:baselineCollection>
-                     <ns3:processingBaseline>{{ PRODUCT['properties']['eopf:product']['processing_baseline'] }}</ns3:processingBaseline>
+         <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">
+            <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="General Product Information">
+                <xmlData>
+                <ns3:generalProductInformation>
+                    <ns3:productName>{{ PRODUCT['properties']['providers']['name'] }}</ns3:productName>
+                     <ns3:productType>{{ PRODUCT['properties']['eopf:type'] }}</ns3:productType>
+                     <ns3:timeliness>{{ PRODUCT['properties']['eopf:timeline'] }}</ns3:timeliness>
+                     <ns3:baselineCollection>{{ PRODUCT['properties']['eopf:collection'] }}</ns3:baselineCollection>
+                     <ns3:processingBaseline>{{ PRODUCT['properties']['eopf:processing_baseline'] }}</ns3:processingBaseline>
                      <ns3:creationTime>{{ PRODUCT['properties']['created'][:-1].replace('-','').replace(':','') }}</ns3:creationTime>
                      <ns3:productSize>Not Available</ns3:productSize>
-                     <ns3:dumpInformation>Not Available<ns3:granuleNumber>Not Available</ns3:granuleNumber>
+                     <ns3:dumpInformation>
+                        <ns3:granuleNumber>Not Available</ns3:granuleNumber>
                         <ns3:granulePosition>Not Available</ns3:granulePosition>
                         <ns3:dumpStart>Not Available</ns3:dumpStart>
                         <ns3:receivingGroundStation>Not Available</ns3:receivingGroundStation>
@@ -113,173 +133,206 @@
                         <ns3:receivingStopTime>Not Available</ns3:receivingStopTime>
                      </ns3:dumpInformation>
                      <ns3:dispositionMode>Not Available</ns3:dispositionMode>
-                     <ns3:productUnit>Not Available<ns3:type>{{ conditions['product_unit']['type'] }}</ns3:type>
-                        <ns3:duration>{{ conditions['product_unit']['duration'] }}</ns3:duration>
-                        <ns3:alongtrackCoordinate>{{ conditions['product_unit']['alongtrack_coordinate'] }}</ns3:alongtrackCoordinate>
+                     <ns3:productUnit>
+                        <ns3:type>{{ PRODUCT['product_unit']['type'] }}</ns3:type>
+                        <ns3:duration>{{ PRODUCT['product_unit']['duration'] }}</ns3:duration>
+                        <ns3:alongtrackCoordinate>{{ PRODUCT['product_unit']['alongtrack_coordinate'] }}</ns3:alongtrackCoordinate>
                      </ns3:productUnit>
                   </ns3:generalProductInformation>
                </xmlData>
             </metadataWrap>
          </metadataObject>
-         <metadataObject ID="synProductInformation" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Synergy Product Information">Not Available<xmlData>Not Available<ns4:synProductInformation>Not Available<ns4:classificationSummary>Not Available<ns3:salineWaterPixels percentage="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['saline_water']['percent'] }}" />
-                        <ns3:coastalPixels percentage="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['coastal']['percent'] }}" />
-                        <ns3:freshInlandWaterPixels percentage="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['inland_water']['percent'] }}" />
-                        <ns3:tidalRegionPixels percentage="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['tidal']['percent'] }}" />
-                        <ns3:landPixels percentage="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['land']['percent'] }}" />
-                        <ns3:cloudyPixels percentage="{{ PRODUCT['properties']['eopf:product']['pixel_classification']['cloud']['percent'] }}" />
+         <metadataObject ID="synProductInformation" classification="DESCRIPTION" category="DMD">
+            <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Synergy Product Information">
+              <xmlData>
+                <ns4:synProductInformation>
+                    <ns4:classificationSummary>
+                        <ns3:salineWaterPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][0]['percent'] }}" />
+                        <ns3:coastalPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][1]['percent'] }}" />
+                        <ns3:freshInlandWaterPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][2]['percent'] }}" />
+                        <ns3:tidalRegionPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][3]['percent'] }}" />
+                        <ns3:landPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][4]['percent'] }}" />
+                        <ns3:cloudyPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][5]['percent'] }}" />
                      </ns4:classificationSummary>
-                     <ns4:bandDescriptions bands="26">Not Available<ns3:band name="SYN01">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN01']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN01']['bandwidth'] }}</ns3:bandwidth>
+                     <ns4:bandDescriptions bands="26">
+                        <ns3:band name="SYN01">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][0]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][0]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN02">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN02']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN02']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN02">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][1]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][1]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN03">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN03']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN03']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN03">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][2]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][2]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN04">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN04']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN04']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN04">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][3]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][3]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN05">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN05']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN05']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN05">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][4]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][4]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN06">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN06']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN06']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN06">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][5]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][5]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN07">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN07']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN07']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN07">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][6]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][6]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN08">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN08']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN08']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN08">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][7]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][7]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN09">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN09']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN09']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN09">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][8]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][8]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN10">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN10']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN10']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN10">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][9]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][9]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN11">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN11']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN11']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN11">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][10]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][10]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN12">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN12']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN12']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN12">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][11]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][11]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN13">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN13']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN13']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN13">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][12]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][12]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN14">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN14']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN14']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN14">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][13]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][13]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN15">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN15']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN15']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN15">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][14]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][14]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN16">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN16']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN16']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN16">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][15]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][15]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN17">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN17']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN17']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN17">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][16]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][16]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN18">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN18']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN18']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN18">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][17]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][17]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN19">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN19']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN19']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN19">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][18]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][18]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN20">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN20']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN20']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN20">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][19]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][19]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN21">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN21']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN21']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN21">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][20]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][20]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN22">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN22']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN22']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN22">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][21]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][21]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN23">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN23']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN23']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN23">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][22]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][22]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN24">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN24']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN24']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN24">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][23]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][23]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN25">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN25']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN25']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN25">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][24]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][24]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
                         </ns3:band>
-                        <ns3:band name="SYN26">Not Available<ns3:centralWavelength>{{ conditions['band_descriptions']['SYN26']['central_wavelength'] }}</ns3:centralWavelength>
-                           <ns3:bandwidth>{{ conditions['band_descriptions']['SYN26']['bandwidth'] }}</ns3:bandwidth>
+                        <ns3:band name="SYN26">
+                           <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][25]['center_wavelength'] }}</ns3:centralWavelength>
+                           <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][25]['full_width_half_max'] }}</ns3:bandwidth>
                            <ns3:olciChannels>Not Available</ns3:olciChannels>
                            <ns3:slstrNadirChannels>Not Available</ns3:slstrNadirChannels>
                            <ns3:slstrObliqueChannels>Not Available</ns3:slstrObliqueChannels>
@@ -289,156 +342,214 @@
                </xmlData>
             </metadataWrap>
          </metadataObject>
-         <metadataObject ID="olciProductInformation" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Olci Product Information">Not Available<xmlData>Not Available<ns5:olciProductInformation>Not Available<ns5:measurementAccuracy>Not Available</ns5:measurementAccuracy>
-                     <ns5:accuracyReference>Not Available</ns5:accuracyReference>
-                     <ns5:ecmwfType timeRelevance="{{ conditions['meteo']['time_relevance'] }}">{{ conditions['meteo']['type'] }}</ns5:ecmwfType>
-                     <ns5:oclStatus>Not Available</ns5:oclStatus>
-                     <ns5:samplingParameters>Not Available<ns5:alTimeSampling>Not Available</ns5:alTimeSampling>
-                        <ns5:alSpatialSampling>Not Available</ns5:alSpatialSampling>
-                        <ns5:acSpatialSampling>{{ PRODUCT['properties']['eopf:resolutions']['FR'] }}</ns5:acSpatialSampling>
-                        <ns5:rowsPerTiePoint>Not Available</ns5:rowsPerTiePoint>
-                        <ns5:columnsPerTiePoint>Not Available</ns5:columnsPerTiePoint>
-                     </ns5:samplingParameters>
-                     <ns5:bandDescriptions bands="21">Not Available<ns3:band name="Oa01">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
-                           <ns3:bandwidth>Not Available</ns3:bandwidth>
-                        </ns3:band>
-                        <ns3:band name="Oa02">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
-                           <ns3:bandwidth>Not Available</ns3:bandwidth>
-                        </ns3:band>
-                        <ns3:band name="Oa03">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
-                           <ns3:bandwidth>Not Available</ns3:bandwidth>
-                        </ns3:band>
-                        <ns3:band name="Oa04">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
-                           <ns3:bandwidth>Not Available</ns3:bandwidth>
-                        </ns3:band>
-                        <ns3:band name="Oa05">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
-                           <ns3:bandwidth>Not Available</ns3:bandwidth>
-                        </ns3:band>
-                        <ns3:band name="Oa06">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
-                           <ns3:bandwidth>Not Available</ns3:bandwidth>
-                        </ns3:band>
-                        <ns3:band name="Oa07">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
-                           <ns3:bandwidth>Not Available</ns3:bandwidth>
-                        </ns3:band>
-                        <ns3:band name="Oa08">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
-                           <ns3:bandwidth>Not Available</ns3:bandwidth>
-                        </ns3:band>
-                        <ns3:band name="Oa09">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
-                           <ns3:bandwidth>Not Available</ns3:bandwidth>
-                        </ns3:band>
-                        <ns3:band name="Oa10">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
-                           <ns3:bandwidth>Not Available</ns3:bandwidth>
-                        </ns3:band>
-                        <ns3:band name="Oa11">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
-                           <ns3:bandwidth>Not Available</ns3:bandwidth>
-                        </ns3:band>
-                        <ns3:band name="Oa12">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
-                           <ns3:bandwidth>Not Available</ns3:bandwidth>
-                        </ns3:band>
-                        <ns3:band name="Oa13">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
-                           <ns3:bandwidth>Not Available</ns3:bandwidth>
-                        </ns3:band>
-                        <ns3:band name="Oa14">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
-                           <ns3:bandwidth>Not Available</ns3:bandwidth>
-                        </ns3:band>
-                        <ns3:band name="Oa15">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
-                           <ns3:bandwidth>Not Available</ns3:bandwidth>
-                        </ns3:band>
-                        <ns3:band name="Oa16">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
-                           <ns3:bandwidth>Not Available</ns3:bandwidth>
-                        </ns3:band>
-                        <ns3:band name="Oa17">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
-                           <ns3:bandwidth>Not Available</ns3:bandwidth>
-                        </ns3:band>
-                        <ns3:band name="Oa18">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
-                           <ns3:bandwidth>Not Available</ns3:bandwidth>
-                        </ns3:band>
-                        <ns3:band name="Oa19">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
-                           <ns3:bandwidth>Not Available</ns3:bandwidth>
-                        </ns3:band>
-                        <ns3:band name="Oa20">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
-                           <ns3:bandwidth>Not Available</ns3:bandwidth>
-                        </ns3:band>
-                        <ns3:band name="Oa21">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
-                           <ns3:bandwidth>Not Available</ns3:bandwidth>
-                        </ns3:band>
-                     </ns5:bandDescriptions>
-                  </ns5:olciProductInformation>
-               </xmlData>
-            </metadataWrap>
+         <metadataObject ID="olciProductInformation" classification="DESCRIPTION" category="DMD">
+	   <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Olci Product Information">
+	     <xmlData>
+	       <ns5:olciProductInformation>
+		     <ns5:measurementAccuracy>Not Available</ns5:measurementAccuracy>
+             <ns5:accuracyReference>Not Available</ns5:accuracyReference>
+             <ns5:ecmwfType timeRelevance="{{ PRODUCT['meteo']['missing_time'] }}">{{ PRODUCT['meteo']['type'] }}</ns5:ecmwfType>
+             <ns5:oclStatus>Not Available</ns5:oclStatus>
+             <ns5:samplingParameters>
+                 <ns5:alTimeSampling>Not Available</ns5:alTimeSampling>
+                 <ns5:alSpatialSampling>Not Available</ns5:alSpatialSampling>
+                 <ns5:acSpatialSampling>{{ PRODUCT['properties']['gsd'] }}</ns5:acSpatialSampling>
+                 <ns5:rowsPerTiePoint>Not Available</ns5:rowsPerTiePoint>
+                 <ns5:columnsPerTiePoint>Not Available</ns5:columnsPerTiePoint>
+             </ns5:samplingParameters>
+             <ns5:bandDescriptions bands="21">
+		     	<ns3:band name="Oa01">
+				    <ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                    <ns3:bandwidth>Not Available</ns3:bandwidth>
+                </ns3:band>
+                <ns3:band name="Oa02">
+				    <ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                    <ns3:bandwidth>Not Available</ns3:bandwidth>
+                </ns3:band>
+                <ns3:band name="Oa03">
+				    <ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                    <ns3:bandwidth>Not Available</ns3:bandwidth>
+                </ns3:band>
+                <ns3:band name="Oa04">
+			    	<ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                    <ns3:bandwidth>Not Available</ns3:bandwidth>
+                </ns3:band>
+                <ns3:band name="Oa05">
+				    <ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                    <ns3:bandwidth>Not Available</ns3:bandwidth>
+                </ns3:band>
+                <ns3:band name="Oa06">
+				    <ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                    <ns3:bandwidth>Not Available</ns3:bandwidth>
+                </ns3:band>
+                <ns3:band name="Oa07">
+				    <ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                    <ns3:bandwidth>Not Available</ns3:bandwidth>
+                </ns3:band>
+                <ns3:band name="Oa08">
+				    <ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                    <ns3:bandwidth>Not Available</ns3:bandwidth>
+                </ns3:band>
+                <ns3:band name="Oa09">
+				    <ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                    <ns3:bandwidth>Not Available</ns3:bandwidth>
+                </ns3:band>
+                <ns3:band name="Oa10">
+				    <ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                    <ns3:bandwidth>Not Available</ns3:bandwidth>
+                </ns3:band>
+                <ns3:band name="Oa11">
+				    <ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                    <ns3:bandwidth>Not Available</ns3:bandwidth>
+                </ns3:band>
+                <ns3:band name="Oa12">
+				    <ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                    <ns3:bandwidth>Not Available</ns3:bandwidth>
+                </ns3:band>
+                <ns3:band name="Oa13">
+				    <ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                    <ns3:bandwidth>Not Available</ns3:bandwidth>
+                </ns3:band>
+                <ns3:band name="Oa14">
+				    <ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                    <ns3:bandwidth>Not Available</ns3:bandwidth>
+                </ns3:band>
+                <ns3:band name="Oa15">
+				    <ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                    <ns3:bandwidth>Not Available</ns3:bandwidth>
+                </ns3:band>
+                <ns3:band name="Oa16">
+				    <ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                    <ns3:bandwidth>Not Available</ns3:bandwidth>
+                </ns3:band>
+                <ns3:band name="Oa17">
+				    <ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                    <ns3:bandwidth>Not Available</ns3:bandwidth>
+                </ns3:band>
+                <ns3:band name="Oa18">
+				    <ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                    <ns3:bandwidth>Not Available</ns3:bandwidth>
+                </ns3:band>
+                <ns3:band name="Oa19">
+				    <ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                    <ns3:bandwidth>Not Available</ns3:bandwidth>
+                </ns3:band>
+                <ns3:band name="Oa20">
+				    <ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                    <ns3:bandwidth>Not Available</ns3:bandwidth>
+                </ns3:band>
+                <ns3:band name="Oa21">
+				    <ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                    <ns3:bandwidth>Not Available</ns3:bandwidth>
+                </ns3:band>
+                 </ns5:bandDescriptions>
+               </ns5:olciProductInformation>
+             </xmlData>
+           </metadataWrap>
          </metadataObject>
-         <metadataObject ID="slstrProductInformation" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Slstr Product Information">Not Available<xmlData>Not Available<ns6:slstrProductInformation>Not Available<ns6:resolution grid="1 km">Not Available<ns6:spatialResolution>Not Available</ns6:spatialResolution>
+         <metadataObject ID="slstrProductInformation" classification="DESCRIPTION" category="DMD">
+           <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Slstr Product Information">
+             <xmlData>
+               <ns6:slstrProductInformation>
+                     <ns6:resolution grid="1 km">
+                        <ns6:spatialResolution>Not Available</ns6:spatialResolution>
                      </ns6:resolution>
-                     <ns6:resolution grid="0.5 km stripe A">Not Available<ns6:spatialResolution>Not Available</ns6:spatialResolution>
+                     <ns6:resolution grid="0.5 km stripe A">
+                        <ns6:spatialResolution>Not Available</ns6:spatialResolution>
                      </ns6:resolution>
-                     <ns6:resolution grid="0.5 km stripe B">Not Available<ns6:spatialResolution>Not Available</ns6:spatialResolution>
+                     <ns6:resolution grid="0.5 km stripe B">
+                        <ns6:spatialResolution>Not Available</ns6:spatialResolution>
                      </ns6:resolution>
-                     <ns6:resolution grid="F1">Not Available<ns6:spatialResolution>Not Available</ns6:spatialResolution>
+                     <ns6:resolution grid="F1">
+                        <ns6:spatialResolution>Not Available</ns6:spatialResolution>
                      </ns6:resolution>
-                     <ns6:resolution grid="Tie Points">Not Available<ns6:spatialResolution>Not Available</ns6:spatialResolution>
+                     <ns6:resolution grid="Tie Points">
+                        <ns6:spatialResolution>Not Available</ns6:spatialResolution>
                      </ns6:resolution>
                      <ns6:measurementAccuracy>Not Available</ns6:measurementAccuracy>
                      <ns6:accuracyReference>Not Available</ns6:accuracyReference>
                      <ns6:ecmwfType timeRelevance="0">Not Available</ns6:ecmwfType>
-                     <ns6:temperatureSummary>Not Available<ns6:temperature element="S1_Detector">Not Available<ns6:min>Not Available</ns6:min>
+                     <ns6:temperatureSummary>
+                        <ns6:temperature element="S1_Detector">
+                           <ns6:min>Not Available</ns6:min>
                            <ns6:max>Not Available</ns6:max>
                         </ns6:temperature>
-                        <ns6:temperature element="S2_Detector">Not Available<ns6:min>Not Available</ns6:min>
+                        <ns6:temperature element="S2_Detector">
+                           <ns6:min>Not Available</ns6:min>
                            <ns6:max>Not Available</ns6:max>
                         </ns6:temperature>
-                        <ns6:temperature element="S3_Detector">Not Available<ns6:min>Not Available</ns6:min>
+                        <ns6:temperature element="S3_Detector">
+                           <ns6:min>Not Available</ns6:min>
                            <ns6:max>Not Available</ns6:max>
                         </ns6:temperature>
-                        <ns6:temperature element="S4_Detector">Not Available<ns6:min>Not Available</ns6:min>
+                        <ns6:temperature element="S4_Detector">
+                           <ns6:min>Not Available</ns6:min>
                            <ns6:max>Not Available</ns6:max>
                         </ns6:temperature>
-                        <ns6:temperature element="S5_Detector">Not Available<ns6:min>Not Available</ns6:min>
+                        <ns6:temperature element="S5_Detector">
+                           <ns6:min>Not Available</ns6:min>
                            <ns6:max>Not Available</ns6:max>
                         </ns6:temperature>
-                        <ns6:temperature element="S6_Detector">Not Available<ns6:min>Not Available</ns6:min>
+                        <ns6:temperature element="S6_Detector">
+                           <ns6:min>Not Available</ns6:min>
                            <ns6:max>Not Available</ns6:max>
                         </ns6:temperature>
-                        <ns6:temperature element="S7_Detector">Not Available<ns6:min>Not Available</ns6:min>
+                        <ns6:temperature element="S7_Detector">
+                           <ns6:min>Not Available</ns6:min>
                            <ns6:max>Not Available</ns6:max>
                         </ns6:temperature>
-                        <ns6:temperature element="S8_Detector">Not Available<ns6:min>Not Available</ns6:min>
+                        <ns6:temperature element="S8_Detector">
+                           <ns6:min>Not Available</ns6:min>
                            <ns6:max>Not Available</ns6:max>
                         </ns6:temperature>
-                        <ns6:temperature element="S9_Detector">Not Available<ns6:min>Not Available</ns6:min>
+                        <ns6:temperature element="S9_Detector">
+                           <ns6:min>Not Available</ns6:min>
                            <ns6:max>Not Available</ns6:max>
                         </ns6:temperature>
                      </ns6:temperatureSummary>
-                     <ns6:bandDescriptions bands="11">Not Available<ns3:band name="S1">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                     <ns6:bandDescriptions bands="11">
+                        <ns3:band name="S1">
+                           <ns3:centralWavelength>Not Available</ns3:centralWavelength>
                            <ns3:bandwidth>Not Available</ns3:bandwidth>
                         </ns3:band>
-                        <ns3:band name="S2">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                        <ns3:band name="S2">
+                           <ns3:centralWavelength>Not Available</ns3:centralWavelength>
                            <ns3:bandwidth>Not Available</ns3:bandwidth>
                         </ns3:band>
-                        <ns3:band name="S3">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                        <ns3:band name="S3">
+                           <ns3:centralWavelength>Not Available</ns3:centralWavelength>
                            <ns3:bandwidth>Not Available</ns3:bandwidth>
                         </ns3:band>
-                        <ns3:band name="S4">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                        <ns3:band name="S4">
+                           <ns3:centralWavelength>Not Available</ns3:centralWavelength>
                            <ns3:bandwidth>Not Available</ns3:bandwidth>
                         </ns3:band>
-                        <ns3:band name="S5">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                        <ns3:band name="S5">
+                           <ns3:centralWavelength>Not Available</ns3:centralWavelength>
                            <ns3:bandwidth>Not Available</ns3:bandwidth>
                         </ns3:band>
-                        <ns3:band name="S6">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                        <ns3:band name="S6">
+                           <ns3:centralWavelength>Not Available</ns3:centralWavelength>
                            <ns3:bandwidth>Not Available</ns3:bandwidth>
                         </ns3:band>
-                        <ns3:band name="S7">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                        <ns3:band name="S7">
+                           <ns3:centralWavelength>Not Available</ns3:centralWavelength>
                            <ns3:bandwidth>Not Available</ns3:bandwidth>
                         </ns3:band>
-                        <ns3:band name="S8">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                        <ns3:band name="S8">
+                           <ns3:centralWavelength>Not Available</ns3:centralWavelength>
                            <ns3:bandwidth>Not Available</ns3:bandwidth>
                         </ns3:band>
-                        <ns3:band name="S9">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                        <ns3:band name="S9">
+                           <ns3:centralWavelength>Not Available</ns3:centralWavelength>
                            <ns3:bandwidth>Not Available</ns3:bandwidth>
                         </ns3:band>
-                        <ns3:band name="F1">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                        <ns3:band name="F1">
+                           <ns3:centralWavelength>Not Available</ns3:centralWavelength>
                            <ns3:bandwidth>Not Available</ns3:bandwidth>
                         </ns3:band>
-                        <ns3:band name="F2">Not Available<ns3:centralWavelength>Not Available</ns3:centralWavelength>
+                        <ns3:band name="F2">
+                           <ns3:centralWavelength>Not Available</ns3:centralWavelength>
                            <ns3:bandwidth>Not Available</ns3:bandwidth>
                         </ns3:band>
                      </ns6:bandDescriptions>
@@ -446,34 +557,45 @@
                </xmlData>
             </metadataWrap>
          </metadataObject>
-         <metadataObject ID="measurementOrbitReference" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Orbit Reference">Not Available<xmlData>Not Available<ns1:orbitReference>Not Available<ns1:orbitNumber type="{{ conditions['orbit_reference']['type'] }}" groundTrackDirection="{{ PRODUCT['properties']['eopf:product']['ground_track_direction'] }}">{{ PRODUCT['properties']['eopf:product']['absolute_orbit_number'] }}</ns1:orbitNumber>
-                     <ns1:relativeOrbitNumber type="start" groundTrackDirection="descending">{{ PRODUCT['properties']['eopf:product']['relative_orbit_number'] }}</ns1:relativeOrbitNumber>
-                     <ns1:passNumber type="start" groundTrackDirection="descending">{{ conditions['orbit_reference']['absolute_pass_number'] }}</ns1:passNumber>
-                     <ns1:relativePassNumber type="start" groundTrackDirection="descending">{{ conditions['orbit_reference']['relative_pass_number'] }}</ns1:relativePassNumber>
-                     <ns1:cycleNumber>{{ conditions['orbit_reference']['cycle_number'] }}</ns1:cycleNumber>
-                     <ns1:phaseIdentifier>{{ conditions['orbit_reference']['phase_identifier'] }}</ns1:phaseIdentifier>
-                     <ns1:elementSet>Not Available<ns1:ephemeris>Not Available<ns1:epoch type="TAI">{{ conditions['orbit_reference']['ephemeris']['start']['TAI'] }}</ns1:epoch>
-                           <ns1:epoch type="UTC">{{ conditions['orbit_reference']['ephemeris']['start']['UTC'] }}</ns1:epoch>
-                           <ns1:epoch type="UT1">{{ conditions['orbit_reference']['ephemeris']['start']['UT1'] }}</ns1:epoch>
-                           <ns1:position>Not Available<ns1:x>{{ conditions['orbit_reference']['ephemeris']['start']['position']['x'] }}</ns1:x>
-                              <ns1:y>{{ conditions['orbit_reference']['ephemeris']['start']['position']['y'] }}</ns1:y>
-                              <ns1:z>{{ conditions['orbit_reference']['ephemeris']['start']['position']['z'] }}</ns1:z>
+         <metadataObject ID="measurementOrbitReference" classification="DESCRIPTION" category="DMD">
+          <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="OrbitReference">
+            <xmlData>
+              <ns1:orbitReference>
+                <ns1:orbitNumber type="start" groundTrackDirection="{{ PRODUCT['properties']['sat:orbit_state'] }}">{{ PRODUCT['properties']['sat:absolute_orbit'] }}</ns1:orbitNumber>
+                     <ns1:relativeOrbitNumber type="start" groundTrackDirection="descending">{{ PRODUCT['properties']['sat:relative_orbit'] }}</ns1:relativeOrbitNumber>
+                     <ns1:passNumber type="start" groundTrackDirection="descending">{{ PRODUCT['orbit_reference']['absolute_pass_number'] }}</ns1:passNumber>
+                     <ns1:relativePassNumber type="start" groundTrackDirection="descending">{{ PRODUCT['orbit_reference']['relative_pass_number'] }}</ns1:relativePassNumber>
+                     <ns1:cycleNumber>{{ PRODUCT['orbit_reference']['cycle_number'] }}</ns1:cycleNumber>
+                     <ns1:phaseIdentifier>{{PRODUCT['orbit_reference']['phase_identifier'] }}</ns1:phaseIdentifier>
+                     <ns1:elementSet>
+                        <ns1:ephemeris>
+                           <ns1:epoch type="TAI">{{ PRODUCT['orbit_reference']['ephemeris']['start']['TAI'] }}</ns1:epoch>
+                           <ns1:epoch type="UTC">{{ PRODUCT['orbit_reference']['ephemeris']['start']['UTC']  }}</ns1:epoch>
+                           <ns1:epoch type="UT1">{{ PRODUCT['orbit_reference']['ephemeris']['start']['UT1']  }}</ns1:epoch>
+                           <ns1:position>
+                              <ns1:x>{{ PRODUCT['orbit_reference']['ephemeris']['start']['position']['x']  }}</ns1:x>
+                              <ns1:y>{{ PRODUCT['orbit_reference']['ephemeris']['start']['position']['y']  }}</ns1:y>
+                              <ns1:z>{{ PRODUCT['orbit_reference']['ephemeris']['start']['position']['z']  }}</ns1:z>
                            </ns1:position>
-                           <ns1:velocity>Not Available<ns1:x>{{ conditions['orbit_reference']['ephemeris']['start']['velocity']['x'] }}</ns1:x>
-                              <ns1:y>{{ conditions['orbit_reference']['ephemeris']['start']['velocity']['y'] }}</ns1:y>
-                              <ns1:z>{{ conditions['orbit_reference']['ephemeris']['start']['velocity']['z'] }}</ns1:z>
+                           <ns1:velocity>
+                              <ns1:x>{{ PRODUCT['orbit_reference']['ephemeris']['start']['velocity']['x']  }}</ns1:x>
+                              <ns1:y>{{ PRODUCT['orbit_reference']['ephemeris']['start']['velocity']['y']  }}</ns1:y>
+                              <ns1:z>{{ PRODUCT['orbit_reference']['ephemeris']['start']['velocity']['z']  }}</ns1:z>
                            </ns1:velocity>
                         </ns1:ephemeris>
-                        <ns1:ephemeris>Not Available<ns1:epoch type="TAI">{{ conditions['orbit_reference']['ephemeris']['stop']['TAI'] }}</ns1:epoch>
-                           <ns1:epoch type="UTC">{{ conditions['orbit_reference']['ephemeris']['stop']['UTC'] }}</ns1:epoch>
-                           <ns1:epoch type="UT1">{{ conditions['orbit_reference']['ephemeris']['stop']['UT1'] }}</ns1:epoch>
-                           <ns1:position>Not Available<ns1:x>{{ conditions['orbit_reference']['ephemeris']['stop']['position']['x'] }}</ns1:x>
-                              <ns1:y>{{ conditions['orbit_reference']['ephemeris']['stop']['position']['y'] }}</ns1:y>
-                              <ns1:z>{{ conditions['orbit_reference']['ephemeris']['stop']['position']['z'] }}</ns1:z>
+                        <ns1:ephemeris>
+                           <ns1:epoch type="TAI">{{ PRODUCT['orbit_reference']['ephemeris']['stop']['TAI'] }}</ns1:epoch>
+                           <ns1:epoch type="UTC">{{ PRODUCT['orbit_reference']['ephemeris']['stop']['UTC']  }}</ns1:epoch>
+                           <ns1:epoch type="UT1">{{ PRODUCT['orbit_reference']['ephemeris']['stop']['UT1']  }}</ns1:epoch>
+                           <ns1:position>
+                              <ns1:x>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['position']['x']  }}</ns1:x>
+                              <ns1:y>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['position']['y']  }}</ns1:y>
+                              <ns1:z>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['position']['z']  }}</ns1:z>
                            </ns1:position>
-                           <ns1:velocity>Not Available<ns1:x>{{ conditions['orbit_reference']['ephemeris']['stop']['velocity']['x'] }}</ns1:x>
-                              <ns1:y>{{ conditions['orbit_reference']['ephemeris']['stop']['velocity']['y'] }}</ns1:y>
-                              <ns1:z>{{ conditions['orbit_reference']['ephemeris']['stop']['velocity']['z'] }}</ns1:z>
+                           <ns1:velocity>
+                              <ns1:x>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['velocity']['x']  }}</ns1:x>
+                              <ns1:y>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['velocity']['y']  }}</ns1:y>
+                              <ns1:z>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['velocity']['z']  }}</ns1:z>
                            </ns1:velocity>
                         </ns1:ephemeris>
                      </ns1:elementSet>

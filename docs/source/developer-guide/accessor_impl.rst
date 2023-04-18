@@ -1,7 +1,7 @@
 How to implement a Store/Accessor
 =================================
 
-For reading unsuported file format, or apply complex (*check SAFE store parameters first*) you might want to implement your own Store/Accessor.
+For reading unsupported file format, or apply complex (*check SAFE store parameters first*) you might want to implement your own Store/Accessor.
 
 Difference between a Store and an Accessor
 ------------------------------------------
@@ -13,9 +13,9 @@ The only difference between a Store and an Accessor is it's main usage :
 
 Accessors can be used as Store but might not provide a representation compatible with EO standard (variable in top level group), have weird key or be iterable on all their hierarchy.
 
-While it's recommended to implement all accessor as if they were store, it's not recomanded to open product directly with accessors.
+While it's recommended to implement all accessor as if they were store, it is not recommended to open product directly with accessors.
 
-In the rest of the document Accessor ans Store wil be uses interchangeably as they ideally should be both.
+In the rest of the document Accessor ans Store will be uses interchangeably as they ideally should be both.
 
 
 Interfaces and implementation
@@ -30,16 +30,16 @@ Accessor : correspondence with SAFE json mapping
 ------------------------------------------------
 
 accessor_config
-    passed to the accessor in the open method kwargs
+    passed to the accessor in the open method ``kwargs``
 local_path
     the path/key of most methods.
 parameters
-    **NOT** managed by the accessor, they are transformations applied to the gotten items. Should be used in preference for simple/available transformation (eg : changing dimensions name). Note that it's possible for the user to add additional transformation types.
+    **NOT** managed by the accessor, they are transformations applied to the gotten items. Should be used in preference for simple/available transformation (e.g: changing dimensions name). Note that it is possible for the user to add additional transformation types.
 
 Use your store (without modifying the eopf sources)
 ---------------------------------------------------
 For using it as a store
-    Initialise your store then initialise a product from it.
+    Initialize your store, then initialize a product from it.
 
 For using it as an accessor
-    Create a EOStoreFactory, register your accessor to it and initialise your SafeStore with it in it's store_factory. Cf :py:class:`~eopf.product.store.store_factory.EOStoreFactory`
+    Create a EOStoreFactory, register your accessor to it and initialize your SafeStore with it in it's store_factory. Cf :py:class:`~eopf.product.store.store_factory.EOStoreFactory`

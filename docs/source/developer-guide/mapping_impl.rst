@@ -62,7 +62,7 @@ recognition
 
 The recognition dictionary contain information for recognizing that a safe folder is read with this json mapping.
 
-filename_pattern :
+filename_pattern:
     A regex pattern that corresponding safe data folder match.
 
 data mapping
@@ -70,8 +70,8 @@ data mapping
 
 The data mapping list contain all the mappings each from a target_path EOPath to a local path inside one of the SAFE files.
 
-accessor_config :
-    dictionary of argv key to path in the json of the argv value given to the accessor when it's opened. In the example the passed argv would be:
+accessor_config:
+    dictionary of ``argv`` key to path in the json of the ``argv`` value given to the accessor when it is opened. In the example the passed ``argv`` would be:
 
     .. code-block:: python
 
@@ -82,38 +82,38 @@ accessor_config :
             "step_path": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/ROW_STEP"
         }
 
-item_format :
-    registration string of an accessor/store in the EOStoreFactory. We currently provide : grib, jp2, netcdf,
-    netcdf_string_to_time, xmlangles, xmlmetadata, xmltp, zarr
+item_format:
+    registration string of an accessor/store in the EOStoreFactory. We currently provide:
+    ``grib``, ``jp2``, ``netcdf``, ``netcdf_string_to_time``, ``xmlangles``, ``xmlmetadata``, ``xmltp``, ``zarr``
 
 is_optional:
     (optional) a boolean indicating if the presence of this data is optional (default to false)
 
-local_path :
+local_path:
     (optional) an alternative way of passing the local_path used by the accessor to get the item.
     It's not recommended to use both local_path and source_path:local_path.
 
-parameters :
+parameters:
     (all optional) the main way to apply simple modifications to object returned by accessor before giving them to the product
 
-    * attributes : Add the attributes in the passed dictionary
-    * dimensions : Change dimensions names to the passed list. Applied after pack_bits/sub_array. Must have the same dimension count as the value after all the others transformations.
-    * pack_bits : Pack the bits in the passed dimension. The dimension is removed. Aka replace a dimension of bit by an integer.
-    * sub_array : Index the key dimensions in the passed dictionary with the dictionary values indexes. If this result in a size 1 dimension it is removed. In the example it's used to remove a dims by only taking it's first line.
+    * attributes: Add the attributes in the passed dictionary
+    * dimensions: Change dimensions names to the passed list. Applied after pack_bits/sub_array. Must have the same dimension count as the value after all the others transformations.
+    * pack_bits: Pack the bits in the passed dimension. The dimension is removed. Aka replace a dimension of bit by an integer.
+    * sub_array: Index the key dimensions in the passed dictionary with the dictionary values indexes. If this result in a size 1 dimension it is removed. In the example it's used to remove a dims by only taking it's first line.
 
-source_path :
+source_path:
     A file_regex_pattern or file_regex_pattern:local_path string with:
 
-    * file_regex_patern : regex pattern of the safe file local path (to the safe root) corresponding to this mapping. Can't contain ":" character.
-    * local_path : (optional) local path used by the accessor to get the item.
+    * file_regex_pattern: regex pattern of the safe file local path (to the safe root) corresponding to this mapping. Can't contain ":" character.
+    * local_path: (optional) local path used by the accessor to get the item.
 
-target_path :
+target_path:
     EOPath corresponding to this data mapping
 
 other
 -----
 
-The rest of the json file can contain anything. It can notably be used by the `accessor_config` field in a data_mapping that pass part of the json file when the accessor is openened.
+The rest of the json file can contain anything. It can notably be used by the `accessor_config` field in a data_mapping that pass part of the json file when the accessor is opened.
 
 In the example xml_mapping is used like that.
 
@@ -126,13 +126,13 @@ Adding mapping in a plugin
 To add new mapping in a ``eopf-cpm`` plugin, you can reference a new *entry points* section named **eopf.store.mapping_folder**
 in my **setup.cfg** or **pyproject.toml**,
 
-* pyproject.toml **flit** format:
+* ``pyproject.toml`` **flit** format:
     .. code-block:: toml
 
         [project.entry-points."store.mapping_folder"]
         newfoldername = path.to.my.mapping.folder
 
-* setup.cfg **setuptools** format:
+* ``setup.cfg`` **setuptools** format:
     .. code-block:: toml
 
         [options.entry_points]
@@ -144,6 +144,6 @@ or if you use it as a standalone you can create and add your own mapping in your
 
 Use your own EOSafeStore
 ------------------------
-Create a EOMappingFactory, register your mapping to it and initialise your SafeStore with it as *mapping_factory*.
+Create a EOMappingFactory, register your mapping to it and initialize your SafeStore with it as *mapping_factory*.
 
 .. note:: You can also provide custom accessors or parameter transformations to the SAFE Store with *store_factory* and *parameters_transformations*

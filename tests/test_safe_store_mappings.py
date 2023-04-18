@@ -649,7 +649,7 @@ def test_subset_of_product(
                 '/history/4/inputs/used GRI file list',
             ],
         ),
-        # (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING")),
+        (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), []),
         # fmt: on
     ],
 )

@@ -444,6 +444,13 @@ class ToList(EOAbstractFormatter):
         return [float(element.text) for element in xpath_input]
 
 
+class ToListStr(EOAbstractFormatter):
+    name = "to_list_str"
+
+    def format(self, xpath_input: List[lxml.etree._Element]) -> Any:
+        return [element for element in xpath_input]
+
+
 class ToProcessingHistory(EOAbstractFormatter):
     # docstr-coverage: inherited
     name = "to_processing_history"

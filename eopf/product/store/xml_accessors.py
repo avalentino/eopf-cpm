@@ -15,7 +15,6 @@ from typing import (
     Tuple,
     Union,
 )
-from warnings import warn
 from weakref import WeakValueDictionary
 
 import lxml
@@ -411,11 +410,12 @@ class XMLManifestAccessor(EOProductStore):
         for key, value in attributes_dict.items():
             if key == "id":
                 self._product_name = apply_xpath(self._parsed_xml, value, self._namespaces)
-                continue
+
             # Recursive call for nested dictionaries
             if isinstance(value, dict):
                 internal_dict[key] = self.translate_attributes(value)
                 continue
+
             # Skip non-string formatted elements (list)
             if isinstance(value, list):
                 internal_dict[key] = self.translate_list_attributes(value, key)
@@ -446,7 +446,11 @@ class XMLManifestAccessor(EOProductStore):
 
         return internal_dict
 
-    def translate_list_attributes(self, attributes_list: List[Any], global_key: Optional[str] = None) -> Any:
+    def translate_list_attributes(
+        self,
+        attributes_list: Union[List[Any], Dict[Any, Any]],
+        global_key: Optional[str] = None,
+    ) -> Any:
         """Used to convert values from metadata mapping
 
         Parameters
@@ -478,8 +482,15 @@ class XMLManifestAccessor(EOProductStore):
                 # Iterate over a dictionary ## maybe use local_dict[global_key] = translate_attributes(idx)
                 # In order to cover nested dictionaries inside a list
                 for key, value in idx.items():
+                    if key is None or value is None:
+                        continue
+
                     if isinstance(value, list):
                         local_dict[key] = self.translate_list_attributes(value)
+                        continue
+
+                    if isinstance(value, dict):
+                        local_dict[key] = self.translate_attributes(value)
                         continue
 
                     stac_conversion = self.stac_mapper(value)
@@ -639,7 +650,6 @@ class XMLManifestAccessor(EOProductStore):
                 else:
                     return formatter.format(xpath)
             else:
-                warn(f"Invalid xpath {xpath}")
                 return None
         # If formatter is not defined, just read xpath and return data
         if self.is_valid_xpath(xpath):

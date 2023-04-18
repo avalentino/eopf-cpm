@@ -572,6 +572,73 @@ class EOSafeStore(EOProductStore):
         # add a warning if a parameter is missing from _parameters_transformations ?
         return eo_obj
 
+    def _merge_list_attrs(self, list_a: List[Any], list_b: List[Any]) -> List[Any]:
+        """Function merging two list of eop attrs recursively.
+
+        Parameters
+        ----------
+        list_a: List[Any]
+            list of attributes
+        list_b: List[Any]
+            list of attributes
+
+        Returns
+        -------
+        List[Any]
+        """
+
+        len_a = len(list_a)
+        len_b = len(list_b)
+
+        # suppose list_a has fewer elements than list_a
+        max_common_index = len_a
+        if len_a > len_b:
+            # when list_b has fewer elements than list a
+            max_common_index = len_b
+
+        # update values of common indexes
+        for i in range(max_common_index):
+            if isinstance(list_a[i], dict) and isinstance(list_b[i], dict):
+                list_a[i] = self._merge_dict_attrs(list_a[i], list_b[i])
+            elif isinstance(list_a[i], list) and isinstance(list_b[i], list):
+                list_a[i] = self._merge_list_attrs(list_a[i], list_b[i])
+            else:
+                list_a[i] = list_b[i]
+
+        # when list_b has more elements than list_a
+        for i in range(max_common_index, len_b):
+            list_a.append(list_b[i])
+
+        return list_a
+
+    def _merge_dict_attrs(self, dict_a: Dict[str, Any], dict_b: Dict[str, Any]) -> Dict[str, Any]:
+        """Function merging two dictionaries of eop attrs recursively.
+
+        Parameters
+        ----------
+        dict_a: Dict[str, Any]
+            dictionary of attributes
+        dict_b: Dict[str, Any]
+            dictionary of attributes
+
+        Returns
+        -------
+        Dict[str, Any]
+        """
+
+        for k in dict_b.keys():
+            if k in dict_a.keys():
+                if isinstance(dict_a[k], dict) and isinstance(dict_b[k], dict):
+                    dict_a[k] = self._merge_dict_attrs(dict_a[k], dict_b[k])
+                elif isinstance(dict_a[k], list) and isinstance(dict_b[k], list):
+                    dict_a[k] = self._merge_list_attrs(dict_a[k], dict_b[k])
+                else:
+                    dict_a[k] = dict_b[k]
+            else:
+                dict_a[k] = dict_b[k]
+
+        return dict_a
+
     def _eo_object_merge(self, *eo_obj_list: "EOObject") -> "EOObject":
         """Merge all eo objectect passed to this function.
         We do an union on dims and attributes.
@@ -590,7 +657,7 @@ class EOSafeStore(EOProductStore):
         if len(eo_obj_list) == 1:
             return eo_obj_list[0]
         dims: set[str] = set()
-        attrs = dict()
+        attrs: Dict[str, Any] = dict()
         count_eovar = 0
 
         for eo_obj in eo_obj_list:
@@ -600,7 +667,8 @@ class EOSafeStore(EOProductStore):
             if count_eovar > 1:
                 raise NotImplementedError("More than one variable were found with the same target path !")
             dims = dims.union(eo_obj.dims)
-            attrs.update(eo_obj.attrs)
+            # attrs.update(eo_obj.attrs)
+            _ = self._merge_dict_attrs(attrs, eo_obj.attrs)
 
         if count_eovar:
             return EOVariable(data=data, attrs=attrs, dims=tuple(dims))

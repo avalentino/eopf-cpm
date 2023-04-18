@@ -198,7 +198,7 @@
     },
     {
       "short_name": " rc681",
-      "target_path": "/measurements/image/rc681",
+      "target_path": "/measurements/rc681",
       "source_path": "rc_gifapar.nc:RC681",
       "item_format": "netcdf",
       "parameters": {
@@ -218,7 +218,7 @@
     },
     {
       "short_name": " rc865",
-      "target_path": "/measurements/image/rc865",
+      "target_path": "/measurements/rc865",
       "source_path": "rc_gifapar.nc:RC865",
       "item_format": "netcdf",
       "parameters": {
@@ -238,7 +238,7 @@
     },
     {
       "short_name": "gifapar",
-      "target_path": "/measurements/image/gifapar",
+      "target_path": "/measurements/gifapar",
       "source_path": "gifapar.nc:GIFAPAR",
       "item_format": "netcdf",
       "parameters": {
@@ -257,7 +257,7 @@
     },
     {
       "short_name": "otci",
-      "target_path": "/measurements/image/otci",
+      "target_path": "/measurements/otci",
       "source_path": "otci.nc:OTCI",
       "item_format": "netcdf",
       "parameters": {
@@ -276,7 +276,7 @@
     },
     {
       "short_name": "iwv",
-      "target_path": "/measurements/image/iwv",
+      "target_path": "/measurements/iwv",
       "source_path": "iwv.nc:IWV",
       "item_format": "netcdf",
       "parameters": {
@@ -296,7 +296,7 @@
     },
     {
       "short_name": "lqsf",
-      "target_path": "/quality/image/lqsf",
+      "target_path": "/quality/lqsf",
       "source_path": "lqsf.nc:LQSF",
       "item_format": "netcdf",
       "parameters": {
@@ -340,7 +340,7 @@
     },
     {
       "short_name": "otci_quality_flags",
-      "target_path": "/quality/image/otci_quality_flags",
+      "target_path": "/quality/otci_quality_flags",
       "source_path": "otci.nc:OTCI_quality_flags",
       "item_format": "netcdf",
       "parameters": {
@@ -366,7 +366,7 @@
     },
     {
       "short_name": "otci_unc",
-      "target_path": "/quality/image/otci_unc",
+      "target_path": "/quality/otci_unc",
       "source_path": "otci.nc:OTCI_unc",
       "item_format": "netcdf",
       "parameters": {
@@ -385,7 +385,7 @@
     },
     {
       "short_name": "gifapar_unc",
-      "target_path": "/quality/image/gifapar_unc",
+      "target_path": "/quality/gifapar_unc",
       "source_path": "gifapar.nc:GIFAPAR_unc",
       "item_format": "netcdf",
       "parameters": {
@@ -404,7 +404,7 @@
     },
     {
       "short_name": "rc681_unc",
-      "target_path": "/quality/image/rc681_unc",
+      "target_path": "/quality/rc681_unc",
       "source_path": "rc_gifapar.nc:RC681_unc",
       "item_format": "netcdf",
       "parameters": {
@@ -424,7 +424,7 @@
     },
     {
       "short_name": "rc865_unc",
-      "target_path": "/quality/image/rc865_unc",
+      "target_path": "/quality/rc865_unc",
       "source_path": "rc_gifapar.nc:RC865_unc",
       "item_format": "netcdf",
       "parameters": {
@@ -444,7 +444,7 @@
     },
     {
       "short_name": "iwv_unc",
-      "target_path": "/quality/image/iwv_unc",
+      "target_path": "/quality/iwv_unc",
       "source_path": "iwv.nc:IWV_unc",
       "item_format": "netcdf",
       "parameters": {

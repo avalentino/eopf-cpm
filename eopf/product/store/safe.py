@@ -573,7 +573,19 @@ class EOSafeStore(EOProductStore):
         return eo_obj
 
     def _merge_list_attrs(self, list_a: List[Any], list_b: List[Any]) -> List[Any]:
-        """Function that merges two list recursively"""
+        """Function merging two list of eop attrs recursively.
+
+        Parameters
+        ----------
+        list_a: List[Any]
+            list of attributes
+        list_b: List[Any]
+            list of attributes
+
+        Returns
+        -------
+        List[Any]
+        """
 
         len_a = len(list_a)
         len_b = len(list_b)
@@ -600,7 +612,19 @@ class EOSafeStore(EOProductStore):
         return list_a
 
     def _merge_dict_attrs(self, dict_a: Dict[str, Any], dict_b: Dict[str, Any]) -> Dict[str, Any]:
-        """Function that merges two dictionary recursively"""
+        """Function merging two dictionaries of eop attrs recursively.
+
+        Parameters
+        ----------
+        dict_a: Dict[str, Any]
+            dictionary of attributes
+        dict_b: Dict[str, Any]
+            dictionary of attributes
+
+        Returns
+        -------
+        Dict[str, Any]
+        """
 
         for k in dict_b.keys():
             if k in dict_a.keys():

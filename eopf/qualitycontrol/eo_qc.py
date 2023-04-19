@@ -79,7 +79,7 @@ class EOQCValidRange(EOQC):
     eovariable_short_name: str
         Short name  of the variable in the product.
     valid_min: numbers.Number
-        The minimium value of the range.
+        The minimum value of the range.
     valid_max: numbers.Number
         The maximum value of the range.
 
@@ -96,7 +96,7 @@ class EOQCValidRange(EOQC):
     eovariable_short_name: str
         Short name  of the variable in the product.
     valid_min: numbers.Number
-        The minimium value of the range.
+        The minimum value of the range.
     valid_max: numbers.Number
         The maximum value of the range.
     """
@@ -155,7 +155,7 @@ class EOQCFormula(EOQC):
     message_if_failed: str
         The message if the quality check fail.
     _status: bool
-        Status of the quality check, true if it's ok, false if not ot if the quality check was not executed.
+        Status of the quality check, true if it is ok, false if not or if the quality check was not executed.
     formula: str
         Formula to execute.
     thresholds: dict[str, Any]
@@ -234,7 +234,7 @@ class EOQCProcessingUnit(EOQC):
     message_if_failed: str
         The message if the quality check fail.
     _status: bool
-        Status of the quality check, true if it's ok, false if not ot if the quality check was not executed.
+        Status of the quality check, true if it is ok, false if not or if the quality check was not executed.
     module: str
         Path to the module to execute.
     processing_unit: str

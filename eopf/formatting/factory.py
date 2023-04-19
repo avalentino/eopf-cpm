@@ -19,7 +19,7 @@ class EOFormatterFactory(object):
     Attributes
     ----------
     formatters: dict[str, type[EOAbstractFormatter]]
-        dictonary of formatters
+        dictionary of formatters
 
     Examples
     ----------
@@ -49,6 +49,7 @@ class EOFormatterFactory(object):
                 ToInt,
                 ToISO8601,
                 ToList,
+                ToListStr,
                 ToMean,
                 ToNanom,
                 ToProcessingHistory,
@@ -77,6 +78,7 @@ class EOFormatterFactory(object):
             self.register_formatter(ToProcessingHistory)
             self.register_formatter(ToSlicedGeoJson)
             self.register_formatter(ToSlicedBbox)
+            self.register_formatter(ToListStr)
         else:
             # to implement another logic of importing formatters
             pass
@@ -100,7 +102,7 @@ class EOFormatterFactory(object):
         path: Any,
     ) -> tuple[Union[str, None], Optional[EOAbstractFormatter], Any]:
         """
-        Function retrieve a formatter and path without the formatter pattern
+        Function retrieves a formatter and path without the formatter pattern
 
         Parameters
         ----------
@@ -142,7 +144,7 @@ class EOFormatterFactory(object):
 
 
 def formatable_func(fn: Callable[[Any], Any]) -> Any:
-    """Decorator function used to allow formating of the return
+    """Decorator function used to allow formatting of the return
 
     Parameters
     ----------
@@ -151,7 +153,7 @@ def formatable_func(fn: Callable[[Any], Any]) -> Any:
 
     Returns
     -------
-    Any: formated return of the wrapped function
+    Any: formatted return of the wrapped function
 
     Examples
     --------
@@ -190,7 +192,7 @@ CALLABLE_TYPE = TypeVar("CALLABLE_TYPE", bound="Callable[..., Any]")
 
 
 class formatable_method:
-    """Decorator class to allow class methods to allow formating of the return\
+    """Decorator class to allow class methods to allow formatting of the return\
 
     Parameters
     ----------
@@ -202,7 +204,7 @@ class formatable_method:
     fn: Callable[[Any], Any]
         a method of class which has a return
     parent_obj: Any
-        the object coresponding to the decorated method
+        the object corresponding to the decorated method
 
     Examples
     --------
@@ -241,7 +243,7 @@ class formatable_method:
 
 
 class reverse_formatable_method:
-    """Decorator class to allow class methods to reverse the formating of the return\
+    """Decorator class to allow class methods to reverse the formatting of the return\
 
     Parameters
     ----------
@@ -253,7 +255,7 @@ class reverse_formatable_method:
     fn: Callable[[Any], Any]
         a method of class which has a return
     parent_obj: Any
-        the object coresponding to the decorated method
+        the object corresponding to the decorated method
 
     Examples
     --------
@@ -291,7 +293,7 @@ class reverse_formatable_method:
 
 
 class unformatable_method(formatable_method):
-    """Decorator class to allow class methods to ignore formating of the return\
+    """Decorator class to allow class methods to ignore formatting of the return\
 
     Parameters
     ----------
@@ -303,7 +305,7 @@ class unformatable_method(formatable_method):
     fn: Callable[[Any], Any]
         a method of class which has a return
     parent_obj: Any
-        the object coresponding to the decorated method
+        the object corresponding to the decorated method
 
     Examples
     --------

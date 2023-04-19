@@ -3,6 +3,11 @@
 Intermediate Output - BreakPoint Object
 =======================================
 
+.. spelling:word-list::
+
+    params
+
+
 Sometime, when you implement a functionality or a processor, you want to produce some intermediate output to help you in
 debugging or to facilitate to next execution.
 
@@ -15,7 +20,7 @@ These wrappers add some parameters to your wrapped elements to manage them as fo
 break_mode:
     a parameter use to establish what you need to do
 
-    * :py:obj:`BreakMode.RETRIEVE` to try to find an already writted element
+    * :py:obj:`BreakMode.RETRIEVE` to try to find an already written element
     * :py:obj:`BreakMode.FORCE_WRITE` to write your element, even if one already exist
     * :py:obj:`BreakMode.SKIP` to ignore breakpoint wrapper and just execute your function (default)
 

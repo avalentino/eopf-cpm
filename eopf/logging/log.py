@@ -29,7 +29,7 @@ class EOLogFactory(object):
     """dictionary of logger configurations"""
 
     def __init__(self) -> None:
-        """Initializes by registering logger configurations in the cfg_dir
+        """Initializes by registering logger configurations in the ``cfg_dir``
 
         Raises
         ----------
@@ -55,7 +55,7 @@ class EOLogFactory(object):
             self.cfg_dir = self.DEFAULT_CFG_DIR
 
     def __new__(cls) -> "EOLogFactory":
-        """Ensures there is only one object of EOLogFactory (singletone)"""
+        """Ensures there is only one object of EOLogFactory (singleton)"""
 
         if not hasattr(cls, "instance"):
             cls.instance = super(EOLogFactory, cls).__new__(cls)
@@ -92,7 +92,7 @@ class EOLogFactory(object):
         return self._cfgs[cfg_name]
 
     def set_cfg_dir(self, url: Union[str, Path] = Path(__file__).parent / "conf") -> None:
-        """Set the cfg_dir parameter, remove old configurations and add those in the new cfg_dir
+        """Set the ``cfg_dir`` parameter, remove old configurations and add those in the new ``cfg_dir``
 
         Parameters
         ----------
@@ -117,7 +117,7 @@ class EOLogFactory(object):
         name: str = "eopf",
         level: Optional[int] = None,
     ) -> Logger:
-        """Retrieve a logger by specifyng the name of the configuration
+        """Retrieve a logger by specifying the name of the configuration
         and set the logger's name
 
         Parameters
@@ -131,7 +131,7 @@ class EOLogFactory(object):
         Raises
         ----------
         LoggingConfigurationFileIsNotValid
-            When a given logging configuration file .conf/.yaml can applyed
+            When a given logging configuration file .conf/.yaml cannot be applied
         """
         # if the requested logger is defined in the config file it will be returened else a new one will be created with
         # a default config

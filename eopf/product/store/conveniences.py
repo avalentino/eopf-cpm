@@ -24,7 +24,7 @@ def convert(
     target_kwargs: dict[str, Any] = {},
 ) -> EOProductStore:
     """Help to convert a source store format to another by
-    writting everything in the target store.
+    writing everything in the target store.
 
     `source` is open in 'r' mode, and `target` in 'w' mode.
 
@@ -33,7 +33,7 @@ def convert(
     source: EOProductStore
         store to read to retrieve data
     target: EOProductStore
-        store to write retrived data
+        store to write retrieved data
     source_kwargs: dict, optional
         specific arguments to open the source store
     target_kwargs: dict, optional
@@ -200,7 +200,7 @@ def local_dask_cluster(cluster_config: dict[Any, Any]) -> Any:
     This wrapper can run with / without a pre-defined configuration.
     Note that the call of the wrapped function must be made inside
     the if __name__ == "__main__" if used in python standalone programs,
-    this is not required for dynamic environments like Ipython.
+    this is not required for dynamic environments like IPython.
 
     Parameters
     ----------

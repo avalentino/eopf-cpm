@@ -34,15 +34,15 @@ We need to add this new command:
             dosomething(my_opt, my_arg)
 
 in my **setup.cfg** or **pyproject.toml**,
-I refer to this class in the specific *entry point* secion **eopf.cli**:
+I refer to this class in the specific *entry point* section **eopf.cli**:
 
-* pyproject.toml **flit** format:
+* ``pyproject.toml`` **flit** format:
     .. code-block:: toml
 
         [project.entry-points."eopf.cli"]
         mynewclicommand = path.to.my.cli:MyNewCliCommand
 
-* setup.cfg **setuptools** format:
+* ``setup.cfg`` **setuptools** format:
     .. code-block:: toml
 
         [options.entry_points]
@@ -60,7 +60,7 @@ or with a EOPFPluginGroupCLI:
         ]
         help = "provide simple cli group with sub command"
 
-in my **setup.cfg** or **pyproject.toml**, i refer to this class in the specific *entry point* secion **eopf.cli**::
+in my **setup.cfg** or **pyproject.toml**, I refer to this class in the specific *entry point* section **eopf.cli**::
 
     [project.entry-points."eopf.cli"]
     mynewcligroup = path.to.my.cli.MyNewCliGroupCommand

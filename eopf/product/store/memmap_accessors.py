@@ -906,7 +906,7 @@ class L0Writers:
 
         if "granule" in source.attrs:
             granule_name = source.attrs["granule"]
-            file_name_pattern = re.sub("_N\d\d\.\d\d", "_B{idx}", granule_name)
+            file_name_pattern = re.sub(r"_N[0-9][0-9]\.[0-9][0-9]", "_B{idx}", granule_name)
         else:
             granule_name = "unknown_granule"
             file_name_pattern = "ISP_B{idx}"

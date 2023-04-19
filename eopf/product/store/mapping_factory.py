@@ -1,5 +1,4 @@
 import copy
-import json
 import re
 from pathlib import Path
 from typing import Any
@@ -7,6 +6,7 @@ from typing import Any
 import pkg_resources
 
 from eopf.conf import conf_loader
+from eopf.common import file_utils
 
 
 class EOMappingFactory:
@@ -42,11 +42,10 @@ class EOMappingFactory:
             raise ValueError("Must provide either file_path or product_type.")
 
         for json_mapping_path in self.mapping_set:
-            with open(json_mapping_path) as json_mapping_file:
-                json_mapping_data = json.load(json_mapping_file)
-                json_mapping_data = self._unroll_mapping(json_mapping_data)
-                if self.guess_can_read(json_mapping_data, recognised, reco):
-                    return json_mapping_data
+            json_mapping_data = file_utils.load_json_file(json_mapping_path)
+            json_mapping_data = self._unroll_mapping(json_mapping_data)
+            if self.guess_can_read(json_mapping_data, recognised, reco):
+                return json_mapping_data
         raise KeyError(f"No registered mapping compatible with : {recognised}")
 
     def guess_can_read(self, json_mapping_data: dict[str, Any], recognised: str, recogniton_key: str) -> bool:

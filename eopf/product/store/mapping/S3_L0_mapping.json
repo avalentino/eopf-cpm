@@ -1,7 +1,7 @@
 {
   "recognition":{
      "filename_pattern":"S3.?_.+_0_.*SEN3",
-     "product_type":"S3_L0",
+     "product_type":"S3___L0_",
      "version":"TODO"
   },
   "data_mapping":[

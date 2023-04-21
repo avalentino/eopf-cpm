@@ -1,7 +1,7 @@
 {
   "recognition": {
     "filename_pattern": "S3._SY_2_SYN.*SEN3",
-    "product_type": "S3_SY_2_SYN",
+    "product_type": "S3SYNL2_",
     "version": "TODO"
   },
   "chunk_sizes": {

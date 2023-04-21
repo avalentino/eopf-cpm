@@ -55,17 +55,17 @@ def convert(
     from eopf.product import open_store
 
     def _pass_reconversion_attrs() -> None:
-        if target.product_type in ["S2MSINOL1C", "S2MSINOL2A", "S1SARSMOCN", "S1SARIWOCN"]:  # type: ignore
+        if target.product_type in ["S2MSIL1C", "S2MSIL2A", "S1SSMOCN", "S1SIWOCN"]:  # type: ignore
             # pass to mapping manager to handle regex urls
             target._accessor_manager._reconversion_attrs = source[""].attrs  # type: ignore
-        elif target.product_type == "S3_L0":  # type: ignore
+        elif target.product_type == "S3___L0_":  # type: ignore
             # pass to the store so that it can pass it to the accessors
             import numpy as np
 
             target._reconversion_attrs = np.asarray(source["conditions/packet_data_length"].data)
 
     def _pass_cog_attrs() -> None:
-        if source.product_type == "S1SAREWSLC_":  # type: ignore
+        if source.product_type == "S1SEWSLC":  # type: ignore
             # for s1 l1 cog store needs the sub_image values
             flag_values = source["coordinates/images/polarisation"].attrs["flag_values"]
             flag_meanings = source["coordinates/images/polarisation"].attrs["flag_meanings"]

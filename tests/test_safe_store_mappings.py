@@ -457,7 +457,6 @@ def test_compare_l0_products(
         # (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_SY_2_SYN_ZIP"), lazy_fixture("S3_SY_2_SYN_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_SY_2_SYN_ZIP"), lazy_fixture("S3_SY_2_SYN_MAPPING"), ".nc", EONetCDFStore, 0),
-
         # fmt: on
     ],
 )
@@ -476,8 +475,9 @@ def test_eop_write(
     converted counterparts to ensure data consistency on coversion. The test requires that both the legacy and
     EOZarr, EONetCDF, EOCog products are given as input.
     """
-    from .utils import TEST_DATA_PATH
     import os
+
+    from .utils import TEST_DATA_PATH
 
     source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
     output_name = os.path.basename(input_path)
@@ -493,10 +493,10 @@ def test_eop_write(
     source_product.load()
     with source_product.open(storage=target_store, mode="w") as eop:
         eop.write()
-    
+
     # check the product has been written
     assert os.path.exists(output_name)
-    
+
     # compare the values of the products
     source_product = EOProduct("", storage=source_store, mapping_factory=mapping_factory)
     target_product = EOProduct("", storage=target_store, mapping_factory=mapping_factory)
@@ -505,6 +505,7 @@ def test_eop_write(
 
     # cleanup
     import shutil
+
     if os.path.isfile(output_name):
         os.remove(output_name)
     else:

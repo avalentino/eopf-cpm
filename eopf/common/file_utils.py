@@ -13,5 +13,3 @@ def load_json_file(json_path: str) -> Any:
             return json_data
         except json.JSONDecodeError as e:
             raise Exception(f"Error parsing json file {json_path} : {e}")
-
-

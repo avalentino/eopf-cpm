@@ -15,7 +15,6 @@ from typing import (
     Tuple,
     Union,
 )
-
 from weakref import WeakValueDictionary
 
 import lxml
@@ -69,7 +68,7 @@ class XMLAnglesAccessor(EOProductStore):
         key: str
             xpath
 
-        Raise
+
         ----------
         AttributeError, it the given key doesn't match
 

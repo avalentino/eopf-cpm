@@ -5,8 +5,8 @@ from typing import Any
 
 import pkg_resources
 
-from eopf.conf import conf_loader
 from eopf.common import file_utils
+from eopf.conf import conf_loader
 
 
 class EOMappingFactory:
@@ -71,9 +71,11 @@ class EOMappingFactory:
                     if "unroll_vars" in json_data_in[k][idx]:
                         tmp_json_list = [json_data_in[k][idx]]
                         for variable in json_data_in[k][idx]["unroll_vars"]:
-                            tmp_json_list = self._copy_replace_vars_list(tmp_json_list, variable,
-                                                                         json_data_in[k][idx]["unroll_vars"][variable])
-
+                            tmp_json_list = self._copy_replace_vars_list(
+                                tmp_json_list,
+                                variable,
+                                json_data_in[k][idx]["unroll_vars"][variable],
+                            )
                         json_data_out["data_mapping"] += tmp_json_list
                     else:
                         json_data_out["data_mapping"].append(json_data_in[k][idx])
@@ -81,8 +83,9 @@ class EOMappingFactory:
                 json_data_out[k] = json_data_in[k]
         return json_data_out
 
-    def _copy_replace_vars_list(self, json_data_list: list[dict], var_name: str,
-                                var_values: list[str]) -> list[dict[str, Any]]:
+    def _copy_replace_vars_list(
+        self, json_data_list: list[dict], var_name: str, var_values: list[str]
+    ) -> list[dict[str, Any]]:
         json_data_list_out = []
         for mapping in json_data_list:
             for value in var_values:

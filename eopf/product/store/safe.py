@@ -695,7 +695,6 @@ class SafeMappingManager:
     CHUNKING_PART = "chunk_sizes"
 
     def __init__(
-
         self,
         url: str,
         store_factory: EOStoreFactory,

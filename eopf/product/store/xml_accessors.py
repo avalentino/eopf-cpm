@@ -33,10 +33,10 @@ from eopf.formatting.formatters import (
     ToSlicedBbox,
     ToSlicedGeoJson,
 )
+from eopf.logging import EOLogFactory
 from eopf.product.core.eo_variable import EOVariable
 from eopf.product.store import EONetCDFStore, EOProductStore, StorageStatus
 from eopf.product.utils import apply_xpath, parse_xml  # TODO: to be reviewed moved
-from eopf.logging import EOLogFactory
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.core.eo_object import EOObject

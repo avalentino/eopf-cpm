@@ -1,7 +1,7 @@
 import copy
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, Dict
 
 import pkg_resources
 
@@ -84,7 +84,10 @@ class EOMappingFactory:
         return json_data_out
 
     def _copy_replace_vars_list(
-        self, json_data_list: list[dict], var_name: str, var_values: list[str]
+        self,
+        json_data_list: list[Dict[Any, Any]],
+        var_name: str,
+        var_values: list[str],
     ) -> list[dict[str, Any]]:
         json_data_list_out = []
         for mapping in json_data_list:

@@ -8,9 +8,9 @@ from typing import TYPE_CHECKING, Any, Iterator, MutableMapping
 import numpy as np
 from jinja2 import Environment, FileSystemLoader
 
+from eopf.logging import EOLogFactory
 from eopf.product.core import EOProduct
 from eopf.product.store.abstract import EOProductStore, StorageStatus
-from eopf.logging import EOLogFactory
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.core.eo_object import EOObject
@@ -258,10 +258,12 @@ class S2MemMap:
             while k < len(self._buffer):
                 if self._n_packets_per_file[url] == self._packet_length_per_file[url].shape[0]:
                     self._packet_length_per_file[url].resize(
-                        self._n_packets_per_file[url] + self._incr_step, refcheck=False
+                        self._n_packets_per_file[url] + self._incr_step,
+                        refcheck=False,
                     )
                     self._packet_offset_per_file[url].resize(
-                        self._n_packets_per_file[url] + self._incr_step, refcheck=False
+                        self._n_packets_per_file[url] + self._incr_step,
+                        refcheck=False,
                     )
                 self._packet_offset_per_file[url][self._n_packets_per_file[url]] = k
                 self._packet_length_per_file[url][self._n_packets_per_file[url]] = (
@@ -308,7 +310,10 @@ class S2MemMap:
                         count = end_byte - start_byte
                         f.seek(0)
                         parameter[k + k_global, 0:count] = np.fromfile(
-                            f, dtype=np.dtype("B"), count=count, offset=offset
+                            f,
+                            dtype=np.dtype("B"),
+                            count=count,
+                            offset=offset,
                         )
                     k_global += int(self._n_packets_per_file[url])
             return parameter

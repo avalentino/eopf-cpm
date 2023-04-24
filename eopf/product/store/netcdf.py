@@ -616,7 +616,7 @@ class EONetCDFDAttrAccessor(EOReadOnlyStore):
     # docstr-coverage: inherited
     @unformatable_method()
     def iter(self, path: str) -> Iterator[str]:
-        return iter(self.nc_attrs)
+        return iter([])
 
     # docstr-coverage: inherited
     @staticmethod

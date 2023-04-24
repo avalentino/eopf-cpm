@@ -86,7 +86,6 @@ class EOMappingFactory:
 
     @staticmethod
     def copy_replace_vars_list(
-        self,
         json_data_list: list[Dict[Any, Any]],
         var_name: str,
         var_values: list[str],

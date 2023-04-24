@@ -349,7 +349,7 @@ def compare_values_in_stores(
     max_optional_miss: int,
 ):
     read_only_format = ("xmlmetadata",)
-
+    # TODO call EOMappingFactory direclty with file type instead of json file
     with open(mapping_filename) as f:
         mappin_data = json.load(f)
         mappin_data = EOMappingFactory.unroll_mapping(mappin_data)

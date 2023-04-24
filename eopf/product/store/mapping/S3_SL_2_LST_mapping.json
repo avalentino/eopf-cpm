@@ -978,21 +978,6 @@
             }
         },
         {
-            "short_name": "l0_scan_offset_in",
-            "target_path": "/conditions/processing/l0_scan_offset_in",
-            "source_path": "indices_in.nc:l0_scan_offset_in",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": -2147483648,
-                "long_name": "offset between scan index and corresponding ISP scan count"
-            }
-        },
-        {
             "short_name": "pixel_in",
             "target_path": "/conditions/processing/pixel_in",
             "source_path": "indices_in.nc:pixel_in",
@@ -2584,7 +2569,7 @@
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 290.0,
-                "long_name": "Ungridded Land Surface Temperature",
+                "long_name": "ungridded land surface temperature",
                 "scale_factor": 0.0020000000949949026,
                 "standard_name": "surface_temperature",
                 "units": "K",
@@ -2612,7 +2597,7 @@
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
-                "long_name": "Ungridded Land Surface Temperature estimated total uncertainty",
+                "long_name": "ungridded land surface temperature estimated total uncertainty",
                 "scale_factor": 0.0020000000949949026,
                 "units": "K",
                 "valid_max": 4000,
@@ -2652,21 +2637,6 @@
                 ],
                 "flag_meanings": "ISP_absent pixel_absent not_decompressed no_signal saturation invalid_radiance no_parameters unfilled_pixel LST_underflow LST_overflow biome",
                 "long_name": "ungridded LST pixel exception flags"
-            }
-        },
-        {
-            "short_name": "nadir_first_pixel_i",
-            "target_path": "/conditions/time/nadir_first_pixel_i",
-            "source_path": "time_in.nc:NADIR_FIRST_PIXEL_i",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": -2147483648,
-                "long_name": "first pixel acquisition in nadir view relative to SCANSYNC"
             }
         },
         {
@@ -2758,21 +2728,6 @@
             }
         },
         {
-            "short_name": "oblique_first_pixel_i",
-            "target_path": "/conditions/time/oblique_first_pixel_i",
-            "source_path": "time_in.nc:OBLIQUE_FIRST_PIXEL_i",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": -2147483648,
-                "long_name": "first pixel acquisition in oblique view relative to SCANSYNC"
-            }
-        },
-        {
             "short_name": "oblique_first_scan_i",
             "target_path": "/conditions/time/oblique_first_scan_i",
             "source_path": "time_in.nc:Oblique_First_scan_i",
@@ -2861,38 +2816,6 @@
             }
         },
         {
-            "short_name": "pixsync_i",
-            "target_path": "/conditions/time/pixsync_i",
-            "source_path": "time_in.nc:PIXSYNC_i",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "time sampling interval for pixels along each scan",
-                "units": "us"
-            }
-        },
-        {
-            "short_name": "scansync",
-            "target_path": "/conditions/time/scansync",
-            "source_path": "time_in.nc:SCANSYNC",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": -2147483648,
-                "long_name": "scan period, defined as a complete rotation of the scan mirrors consisting of exactly 3670 1km (or 7340 500m) pixel acquisitions",
-                "units": "us"
-            }
-        },
-        {
             "short_name": "time_stamp_i",
             "target_path": "/conditions/time/time_stamp_i",
             "source_path": "time_in.nc:time_stamp_i",
@@ -2946,6 +2869,15 @@
                 "namespaces": "namespaces",
                 "path_template": "manifest_template_path"
             }
+        },
+        {
+            "short_name": "other_metadata",
+            "target_path": "",
+            "source_path": "",
+            "item_format": "NcToAttr",
+            "accessor_config": {
+                "mapping": "other_metadata"
+            }
         }
     ],
     "stac_discovery": {
@@ -2971,6 +2903,7 @@
             "platform": "concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:number)",
             "instrument": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:familyName/@abbreviation",
             "mission": "Text(Sentinel-3)",
+						"gsd": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:resolution/slstr:spatialResolution)",
             "providers": [
                 {
                     "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L2 Product']/sentinel-safe:processing/sentinel-safe:facility/@name",
@@ -2987,18 +2920,15 @@
             ],
             "eopf:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
-            "eopf:processing_baseline": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline)",
+            "eopf:baseline": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline)",
             "eopf:type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productType",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
             "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection",
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier",
-            "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L2 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware",
-            "processing:software": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L2 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software",
+            "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L1 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware",
+            "processing:software": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L1 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software",
             "processing:level": "Text(L2)",
-            "eopf:resolutions": {
-                "LST": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:resolution/slstr:spatialResolution)"
-            },
             "eopf:image_size": [
                 {
                     "name": "nadir",
@@ -3065,6 +2995,11 @@
     },
     "other_metadata": {
         "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
+        "L0_offset_between_scan_index_and_ISP_scan_count_in": "to_int(indices_in.nc:l0_scan_offset_in)",
+        "i_nadir_first_pixel_acquisition_time": "time_in.nc:NADIR_FIRST_PIXEL_i",
+        "i_oblique_first_pixel_acquisition_time": "time_in.nc:OBLIQUE_FIRST_PIXEL_i",
+        "pixel_time_sampling_interval_along_scan_i_in_microseconds": "time_in.nc:PIXSYNC_i",
+        "in_scan_period_in_microseconds": "time_in.nc:SCANSYNC",
         "data_information": {
             "measurement_accuracy": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:measurementAccuracy",
             "accuracy_reference": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:accuracyReference"

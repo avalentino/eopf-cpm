@@ -2,7 +2,7 @@ import itertools as it
 import os
 import pathlib
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Iterator, Optional, Union
+from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Union
 
 import fsspec
 import kerchunk.hdf
@@ -492,6 +492,131 @@ class EONetCDFDimensionAccessor(EOReadOnlyStore):
     @unformatable_method()
     def iter(self, path: str) -> Iterator[str]:
         return iter(self._ds.dimensions)
+
+    # docstr-coverage: inherited
+    @staticmethod
+    def guess_can_read(file_path: str) -> bool:
+        """Determines if a given file path can be read with the current store
+
+        Parameters
+        ----------
+        file_path: str
+            Path to netCDF4 file
+        Return
+        ------
+        Boolean
+        """
+        return False  # We don't want this store to be our default netcdf store.
+
+    # docstr-coverage: inherited
+    @reverse_formatable_method()
+    def __setitem__(self, key: str, value: "EOObject") -> None:
+        # FIXME this should be removed and safe store should not check write mode for writing
+        return
+
+
+class EONetCDFDAttrAccessor(EOReadOnlyStore):
+    """
+    Store representation to access NetCDF format of the given URL.
+
+    Parameters
+    ----------
+    url: str
+        path url or the target store
+
+    Attributes
+    ----------
+    url: str
+        path url or the target store
+    """
+
+    # if present then path in the attrs dict should be
+    # parsed with this accessor
+    NETCDF_PATH_INDETIFIER = ".nc:"
+
+    # docstr-coverage: inherited
+    def __init__(self, url: str) -> None:
+        super().__init__(url)
+        # the outpute dict should only contain the keys retrieved
+        # by the current accessor
+        self.nc_attrs: Dict[str, Any] = dict()
+
+    def _parse_attr_dict(self, attrs_mapping: Dict[str, Any]) -> None:
+        from eopf.formatting import EOFormatterFactory
+
+        # loop over the attrs defined in the mapping
+        for k in attrs_mapping:
+            # identify just the paths that should be reconverd from netcdf files
+            if isinstance(attrs_mapping[k], str) and self.NETCDF_PATH_INDETIFIER in attrs_mapping[k]:
+                # check if any formatter is applied
+                formatter_name, formatter, mapping_path = EOFormatterFactory().get_formatter(attrs_mapping[k])
+                # retrieve the data
+                file, var = mapping_path.split(":")
+                file_path = os.path.join(self.url, file)
+                ds = Dataset(file_path, mode="r")
+                data = ds[var][0].tolist()
+                ds.close()
+                # apply formatter if needed
+                if formatter_name is not None and formatter is not None:
+                    self.nc_attrs[k] = formatter.format(data)
+                else:
+                    self.nc_attrs[k] = data
+
+    # docstr-coverage: inherited
+    @unformatable_method()
+    def __getitem__(self, key: str) -> "EOObject":
+        from eopf.product.core import EOGroup
+
+        self._parse_attr_dict(self._attrs_mapping)
+        eog: EOGroup = EOGroup("product_metadata", attrs=self.nc_attrs)
+        return eog
+
+    # docstr-coverage: inherited
+    def __len__(self) -> int:
+        return len(self.nc_attrs)
+
+    # docstr-coverage: inherited
+    def close(self) -> None:
+        super().close()
+
+    # docstr-coverage: inherited
+    def open(self, mode: str = "r", **kwargs: Any) -> None:
+        if mode != "r":
+            return
+            # raise NotImplementedError
+
+        # the mapping kwarg identifies the dictionary of attrs to be parsed
+        if "mapping" in kwargs:
+            self._attrs_mapping = kwargs["mapping"]
+        else:
+            raise KeyError("Missing attribute mapping")
+
+        # Get a local url to a read only local cache of the s3 file.
+        if self.url.startswith("s3:"):
+            storage_options = kwargs.pop("storage_options", dict())
+            self.url = fsspec.open_local(
+                "filecache::" + self.url,
+                mode=mode,
+                s3=storage_options,
+                filecache={"cache_storage": "TMP"},
+            )
+
+        super().open(mode)
+
+    # docstr-coverage: inherited
+    @unformatable_method()
+    def is_group(self, path: str) -> bool:
+        return True
+
+    # docstr-coverage: inherited
+    @unformatable_method()
+    def is_variable(self, path: str) -> bool:
+        return False
+
+    # docstr-coverage: inherited
+    @unformatable_method()
+    def iter(self, path: str) -> Iterator[str]:
+        return iter(self.nc_attrs)
 
     # docstr-coverage: inherited
     @staticmethod

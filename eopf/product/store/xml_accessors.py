@@ -315,6 +315,7 @@ class XMLManifestAccessor(EOProductStore):
 
     def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__(url)
+        self.url = next(glob.iglob(url), url)
         self._attrs: MutableMapping[str, Any] = {}
         self._parsed_xml: Optional[lxml.etree._ElementTree] = None
         self._xml_fobj: Optional[TextIO] = None

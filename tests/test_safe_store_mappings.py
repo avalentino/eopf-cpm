@@ -352,6 +352,7 @@ def compare_values_in_stores(
 
     with open(mapping_filename) as f:
         mappin_data = json.load(f)
+        mappin_data = EOMappingFactory.unroll_mapping(mappin_data)
     optional_miss = 0
     with open_store(source_product), open_store(target_product):
         assert source_product.product_type == mappin_data["recognition"]["product_type"]
@@ -432,6 +433,8 @@ def test_compare_l0_products(
 
     source_product = EOProduct("", storage=source_store, mapping_factory=mapping_factory)
     target_product = EOProduct("", storage=target_store, mapping_factory=mapping_factory)
+
+    print(f"comparing {input_path} with {output_name}")
 
     compare_values_in_stores(mapping_filename, source_product, target_product, max_optional_miss)
 

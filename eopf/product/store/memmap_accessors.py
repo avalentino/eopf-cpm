@@ -243,7 +243,6 @@ class S2MemMap:
             return
 
         for url in self.urls:
-            self._log.debug(f"treating {url}")
             try:
                 with open(url, "rb") as f:
                     self._buffer = np.fromfile(f, np.dtype("B"))

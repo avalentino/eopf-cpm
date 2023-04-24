@@ -618,7 +618,7 @@
     },
     {
       "short_name": "metadata",
-      "source_path": "S2B_OPER_MTD_L0__DS_2BPS_20221223T230531_S20221223T220352.xml",
+      "source_path": "S2*_*_MTD_L0__DS_*_*_*.xml",
       "target_path": "",
       "item_format": "xmlmetadata",
       "accessor_config": {
@@ -629,7 +629,7 @@
     },
     {
       "short_name": "other_metadata",
-      "source_path": "S2B_OPER_MTD_L0__DS_2BPS_20221223T230531_S20221223T220352.xml",
+      "source_path": "S2*_*_MTD_L0__DS_*_*_*.xml",
       "target_path": "",
       "item_format": "xmlmetadata",
       "accessor_config": {
@@ -637,7 +637,18 @@
         "namespaces": "datastrip_namespaces",
         "path_template": "MTD_DS_template_path"
       }
-    }
+    },
+    {
+      "short_name": "inventory_metadata",
+      "source_path": "Inventory_Metadata.xml",
+      "target_path": "",
+      "item_format": "xmlmetadata",
+      "accessor_config": {
+               "mapping": "stac_discovery",
+                "namespaces": "inventory_namespaces",
+                "path_template": "MTD_Inventory_Metadata_template_path"
+            }
+        }
   ],
   "l0_mapping": {
     "types": {
@@ -664,7 +675,7 @@
       "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
       "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
     ],
-    "id": "n1:Inventory_Metadata/File_ID",
+    "id": "/xmlns:Inventory_Metadata/xmlns:File_ID",
     "collection": "n1:General_Info/Processing_Info/PROCESSING_BASELINE",
     "geometry": "to_geoJson(n1:Quality_Indicators_Info/Quicklook_Info/Footprint/EXT_POS_LIST)",
     "bbox": "to_bbox(n1:Quality_Indicators_Info/Quicklook_Info/Footprint/EXT_POS_LIST)",
@@ -678,13 +689,13 @@
       "mission": "Text(Sentinel-2)",
       "providers": [
         {
-          "name": "n1:Inventory_Metadata/Source",
+          "name": "/xmlns:Inventory_Metadata/xmlns:Source",
           "roles": [
             "Text(processor)"
           ]
         },
         {
-          "name": "n1:Inventory_Metadata/System",
+          "name": "/xmlns:Inventory_Metadata/xmlns:System",
           "roles": [
             "Text(producer)"
           ]
@@ -695,7 +706,7 @@
       "eopf:data_take_id": "n1:General_Info/Datatake_Info/@datatakeIdentifier",
       "eopf:baseline": "n1:General_Info/Processing_Info/PROCESSING_BASELINE",
       "eopf:timeline": "Text(NRT)",
-      "sat:absolute_orbit": "n1:Inventory_Metadata/Start_Orbit_Number",
+      "sat:absolute_orbit": "/xmlns:Inventory_Metadata/xmlns:Start_Orbit_Number",
       "sat:relative_orbit": "to_int(n1:General_Info/Datatake_Info/SENSING_ORBIT_NUMBER)",
       "sat:orbit_state": "n1:General_Info/Datatake_Info/SENSING_ORBIT_DIRECTION",
       "sat:platform_international_designator": "Text(2015-028A)"
@@ -1536,8 +1547,16 @@
     "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-0_Datastrip_Metadata.xsd",
     "xsi": "http://www.w3.org/2001/XMLSchema-instance"
   },
+  "inventory_namespaces": {
+      "xsi": "http://www.w3.org/2001/XMLSchema-instance",
+      "xmlns": "https://psd-14.sentinel2.eo.esa.int/PSD/Inventory_Metadata.xsd"
+  },
   "MTD_DS_template_path": {
     "template_folder": "$EOPF_ROOT/product/store/templates",
     "template_name": "S2_MSIL0C_MTD_DS.xml"
+  },
+  "MTD_Inventory_Metadata_template_path": {
+    "template_folder": "$EOPF_ROOT/product/store/templates",
+    "template_name": "S2_L0_manifest.xml"
   }
 }

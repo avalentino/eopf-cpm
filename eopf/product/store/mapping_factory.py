@@ -1,10 +1,11 @@
-import json
+import copy
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, Dict
 
 import pkg_resources
 
+from eopf.common import file_utils
 from eopf.conf import conf_loader
 
 
@@ -41,10 +42,10 @@ class EOMappingFactory:
             raise ValueError("Must provide either file_path or product_type.")
 
         for json_mapping_path in self.mapping_set:
-            with open(json_mapping_path) as json_mapping_file:
-                json_mapping_data = json.load(json_mapping_file)
-                if self.guess_can_read(json_mapping_data, recognised, reco):
-                    return json_mapping_data
+            json_mapping_data = file_utils.load_json_file(json_mapping_path)
+            json_mapping_data = EOMappingFactory.unroll_mapping(json_mapping_data)
+            if self.guess_can_read(json_mapping_data, recognised, reco):
+                return json_mapping_data
         raise KeyError(f"No registered mapping compatible with : {recognised}")
 
     def guess_can_read(self, json_mapping_data: dict[str, Any], recognised: str, recogniton_key: str) -> bool:
@@ -55,3 +56,64 @@ class EOMappingFactory:
 
     def register_mapping(self, store_class: str) -> None:
         self.mapping_set.add(store_class)
+
+    @staticmethod
+    def unroll_mapping(json_data_in: dict[str, Any]) -> dict[str, Any]:
+        """
+
+        :param json_data_in:
+        :return:
+        """
+        json_data_out: dict[str, Any] = dict()
+        for k in json_data_in:
+            if k == "data_mapping":
+                json_data_out["data_mapping"] = list()
+                for idx in range(len(json_data_in[k])):
+                    if "unroll_vars" in json_data_in[k][idx]:
+                        tmp_json_list = [json_data_in[k][idx]]
+                        for variable in json_data_in[k][idx]["unroll_vars"]:
+                            tmp_json_list = EOMappingFactory.copy_replace_vars_list(
+                                tmp_json_list,
+                                variable,
+                                json_data_in[k][idx]["unroll_vars"][variable],
+                            )
+                        json_data_out["data_mapping"] += tmp_json_list
+                    else:
+                        json_data_out["data_mapping"].append(json_data_in[k][idx])
+            else:
+                json_data_out[k] = json_data_in[k]
+        return json_data_out
+
+    @staticmethod
+    def copy_replace_vars_list(
+        json_data_list: list[Dict[Any, Any]],
+        var_name: str,
+        var_values: list[str],
+    ) -> list[dict[str, Any]]:
+        json_data_list_out = []
+        for mapping in json_data_list:
+            for value in var_values:
+                tmp_mapping = EOMappingFactory.copy_replace_var(mapping, var_name, value)
+                tmp_mapping.pop("unroll_vars", "")
+                json_data_list_out.append(tmp_mapping)
+        return json_data_list_out
+
+    @staticmethod
+    def copy_replace_var(json_data_in: dict[str, Any], var_name: str, var_value: str) -> dict[str, Any]:
+        json_data_out = copy.deepcopy(json_data_in)
+        if isinstance(json_data_out, dict):
+            for k in json_data_out:
+                if isinstance(json_data_out[k], str):
+                    if k != "source_path":
+                        json_data_out[k] = json_data_out[k].replace(var_name, var_value.lower())
+                    else:
+                        json_data_out[k] = json_data_out[k].replace(var_name, var_value)
+                else:
+                    json_data_out[k] = EOMappingFactory.copy_replace_var(json_data_out[k], var_name, var_value)
+        elif isinstance(json_data_out, list):
+            for idx in range(len(json_data_out)):
+                if isinstance(json_data_out[idx], str):
+                    json_data_out[idx] = json_data_out[idx].replace(var_name, var_value.lower())
+                else:
+                    json_data_out[idx] = EOMappingFactory.copy_replace_var(json_data_out[idx], var_name, var_value)
+        return json_data_out

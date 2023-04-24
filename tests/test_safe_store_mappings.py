@@ -386,7 +386,7 @@ def compare_values_in_stores(
 
 
 @pytest.mark.need_files
-@pytest.mark.unit
+@pytest.mark.integration
 @pytest.mark.parametrize(
     "input_path, mapping_filename, output_extension, output_store, max_optional_miss",
     [

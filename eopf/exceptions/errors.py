@@ -27,6 +27,10 @@ class XmlParsingError(Exception):
     """Raised when xml have different structure has expected"""
 
 
+class JSONParsingError(Exception):
+    """Raised when json have a non valid structure"""
+
+
 class LoggingConfigurationDirDoesNotExist(Exception):
     """When the preset or given logging directory does not exist"""
 

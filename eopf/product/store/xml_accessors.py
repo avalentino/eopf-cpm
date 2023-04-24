@@ -33,9 +33,10 @@ from eopf.formatting.formatters import (
     ToSlicedBbox,
     ToSlicedGeoJson,
 )
+from eopf.logging import EOLogFactory
 from eopf.product.core.eo_variable import EOVariable
 from eopf.product.store import EONetCDFStore, EOProductStore, StorageStatus
-from eopf.product.utils import apply_xpath, parse_xml  # to be reviewed
+from eopf.product.utils import apply_xpath, parse_xml  # TODO: to be reviewed moved
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.core.eo_object import EOObject
@@ -67,7 +68,7 @@ class XMLAnglesAccessor(EOProductStore):
         key: str
             xpath
 
-        Raise
+
         ----------
         AttributeError, it the given key doesn't match
 
@@ -308,16 +309,20 @@ class XMLTPAccessor(EOProductStore):
         raise NotImplementedError()
 
 
+# TODO : Why it inherhit from ProductStore ?
 class XMLManifestAccessor(EOProductStore):
     KEYS = ["CF", "OM_EOP"]
 
     def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__(url)
+        self.url = next(glob.iglob(url), url)
         self._attrs: MutableMapping[str, Any] = {}
         self._parsed_xml: Optional[lxml.etree._ElementTree] = None
         self._xml_fobj: Optional[TextIO] = None
         self._product_name = str()
         self._pattern_writer: Optional[PatternWriter] = None
+        # TODO : move at parent level
+        self._LOGGER = EOLogFactory().get_log()
 
     def open(self, mode: str = "r", **kwargs: Any) -> None:
         """Open the store, the xml file and set the necessary configuration parameters
@@ -434,7 +439,7 @@ class XMLManifestAccessor(EOProductStore):
                     # the xpath is not valid, a warning may be raised
                     # however, to allow reading fields from various xmls, as in the case of S2
                     # we do not raise any warning or error
-                    pass
+                    self._LOGGER.warning(f"Invalid xpath/command : {value}")
             else:
                 if self.is_valid_xpath(value):
                     internal_dict[key] = apply_xpath(self._parsed_xml, value, self._namespaces)
@@ -442,7 +447,7 @@ class XMLManifestAccessor(EOProductStore):
                     # the xpath is not valid, a warning may be raised
                     # however, to allow reading fields from various xmls, as in the case of S2
                     # we do not raise any warning or error
-                    pass
+                    self._LOGGER.warning(f"Invalid xpath/command : {value}")
 
         return internal_dict
 
@@ -496,6 +501,11 @@ class XMLManifestAccessor(EOProductStore):
                     stac_conversion = self.stac_mapper(value)
                     if stac_conversion is not None:
                         local_dict[key] = stac_conversion
+                    else:
+                        # the xpath is not valid, a warning may be raised
+                        # however, to allow reading fields from various xmls, as in the case of S2
+                        # we do not raise any warning or error
+                        self._LOGGER.warning(f"Invalid xpath/command : {value}")
 
             if local_dict != {}:
                 local_list_of_dicts.append(local_dict)
@@ -650,6 +660,7 @@ class XMLManifestAccessor(EOProductStore):
                 else:
                     return formatter.format(xpath)
             else:
+                self._LOGGER.warning(f"Invalid xpath {xpath}")
                 return None
         # If formatter is not defined, just read xpath and return data
         if self.is_valid_xpath(xpath):

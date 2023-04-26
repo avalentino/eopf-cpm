@@ -100,7 +100,7 @@
                         <ns3:cloudyPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][9]['percent'] }}" />
                      </ns4:classificationSummary>
                      <ns4:resolution>
-                        <ns4:spatialResolution>{{ PRODUCT['properties']['eopf:resolutions']['LST'] }}</ns4:spatialResolution>
+                        <ns4:spatialResolution>{{ PRODUCT['properties']['gsd'] }}</ns4:spatialResolution>
                      </ns4:resolution>
                      <ns4:nadirImageSize>
                         <ns3:startOffset>{{ PRODUCT['properties']['eopf:image_size'][0]['start_offset'] }}</ns3:startOffset>

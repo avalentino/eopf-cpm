@@ -12,6 +12,7 @@ from netCDF4 import Dataset, Group, Variable
 from eopf.exceptions import StoreNotOpenError
 from eopf.formatting import formatable_method
 from eopf.formatting.factory import reverse_formatable_method, unformatable_method
+from eopf.logging import EOLogFactory
 from eopf.product.store import EOProductStore, EOReadOnlyStore
 from eopf.product.store.zarr import EOZarrStore
 from eopf.product.utils import (
@@ -540,6 +541,7 @@ class EONetCDFDAttrAccessor(EOReadOnlyStore):
         # the outpute dict should only contain the keys retrieved
         # by the current accessor
         self.nc_attrs: Dict[str, Any] = dict()
+        self._LOGGER = EOLogFactory().get_log()
 
     def _parse_attr_dict(self, attrs_mapping: Dict[str, Any]) -> None:
         from eopf.formatting import EOFormatterFactory
@@ -554,16 +556,19 @@ class EONetCDFDAttrAccessor(EOReadOnlyStore):
                 file, var = mapping_path.split(":")
                 file_path = os.path.join(self.url, file)
                 ds = Dataset(file_path, mode="r")
-                if isinstance(ds[var][0], str):
-                    data = ds[var][0]
+                if var in ds.variables:
+                    if isinstance(ds[var][0], str):
+                        data = ds[var][0]
+                    else:
+                        data = ds[var][0].tolist()
+                    ds.close()
+                    # apply formatter if needed
+                    if formatter_name is not None and formatter is not None:
+                        self.nc_attrs[k] = formatter.format(data)
+                    else:
+                        self.nc_attrs[k] = data
                 else:
-                    data = ds[var][0].tolist()
-                ds.close()
-                # apply formatter if needed
-                if formatter_name is not None and formatter is not None:
-                    self.nc_attrs[k] = formatter.format(data)
-                else:
-                    self.nc_attrs[k] = data
+                    self._LOGGER.warning(f"Can not find {var} in {file_path}")
 
     # docstr-coverage: inherited
     @unformatable_method()
@@ -639,5 +644,9 @@ class EONetCDFDAttrAccessor(EOReadOnlyStore):
     # docstr-coverage: inherited
     @reverse_formatable_method()
     def __setitem__(self, key: str, value: "EOObject") -> None:
+        # FIXME this should be removed and safe store should not check write mode for writing
+        return
+
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
         # FIXME this should be removed and safe store should not check write mode for writing
         return

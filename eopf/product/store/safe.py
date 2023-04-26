@@ -98,14 +98,14 @@ class SafeHierarchy(EOProductStore):
 
         if key in ["", "/"]:
             return EOGroup()
-        raise KeyError(f"Invalid store group name: {key}")
+        raise KeyError("Invalid store group name")
 
     def __len__(self) -> int:
         return len(set(iter(self)))  # Non trivial since _child_lazy_list is lazy.
 
     def _add_child(self, child_name: str, lazy_optional_check: Optional[Callable[[], bool]] = None) -> None:
         if not child_name:
-            raise KeyError(f"Invalid store child name given : {child_name}")
+            raise KeyError("Invalid store group name")
         self._optional_child_dict[child_name] = lazy_optional_check
 
 
@@ -910,6 +910,7 @@ class SafeMappingManager:
         """
         if self._fs_map_access is None:
             raise StoreNotOpenError("Store must be open before access to it")
+
         mapped_store: Optional[EOProductStore]
         accessor_id = f"{item_format}:{file_path}"
         if accessor_id not in self._accessor_map:

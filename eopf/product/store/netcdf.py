@@ -554,7 +554,10 @@ class EONetCDFDAttrAccessor(EOReadOnlyStore):
                 file, var = mapping_path.split(":")
                 file_path = os.path.join(self.url, file)
                 ds = Dataset(file_path, mode="r")
-                data = ds[var][0].tolist()
+                if isinstance(ds[var][0], str):
+                    data = ds[var][0]
+                else:
+                    data = ds[var][0].tolist()
                 ds.close()
                 # apply formatter if needed
                 if formatter_name is not None and formatter is not None:

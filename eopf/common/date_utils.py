@@ -14,28 +14,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-"""
-###################################################################################################
 
-                        o     o
-                        oo   oo   oo        o   oo        ,-.
-                        o o o o  o  o       o  o  o       \_/
-                        o  o  o o    o      o o    o     {|||D
-                        o     o oooooo      o oooooo      / \
-                        o     o o    o o    o o    o      `-^
-                        o     o o    o  oooo  o    o
-
-###################################################################################################
-
-orchestrator.common.directory_manager -- shortdesc
-
-orchestrator.common.directory_manager is a description
-
-It defines classes_and_methods
-
-
-###################################################################################################
-"""
 import datetime
 import math
 
@@ -79,7 +58,7 @@ def get_julianday_as_double(p_tm: datetime.datetime) -> float:
     a = (14 - month) // 12
     y = year + 4800 - a
     m = month + 12 * a - 3
-    julianday = day + (153 * m + 2) // 5 + 365 * y + y // 4 - y // 100 + y // 400 - 32045
+    julianday: float = day + (153 * m + 2) // 5 + 365 * y + y // 4 - y // 100 + y // 400 - 32045
     # now, the division are NOT integer
     julianday += (hour - 12) / 24.0 + minu / 1440.0 + sec / 86400.0
     # now, the millisecond

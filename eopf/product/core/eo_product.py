@@ -175,17 +175,17 @@ class EOProduct(EOContainer):
         for attrib in _req_attr_in_properties:
             if attrib not in attributes_dict_properties:
                 raise StoreMissingAttr(
-                    f"Missing one required property in product to generate default filename : {attrib}"
+                    f"Missing one required property in product to generate default filename : {attrib}",
                 )
         start_datetime = attributes_dict_properties["start_datetime"]
         start_datetime_str = date_utils.get_date_yyyymmddthhmmss_from_tm(
-            date_utils.get_datetime_from_utc(start_datetime)
+            date_utils.get_datetime_from_utc(start_datetime),
         )
         end_datetime = attributes_dict_properties["end_datetime"]
         duration_in_second = int(
             (
                 date_utils.get_datetime_from_utc(end_datetime) - date_utils.get_datetime_from_utc(start_datetime)
-            ).total_seconds()
+            ).total_seconds(),
         )
         platform_unit = attributes_dict_properties["platform"][-1]
         relative_orbit = attributes_dict_properties["sat:relative_orbit"]
@@ -355,7 +355,7 @@ class EOProduct(EOContainer):
             prefer an interactive html representation to a console print.
         """
         # the tree function requires loading of the entire structure
-        if not self._is_loaded:
+        if (self._store is not None) and (not self._is_loaded):
             self.load()
 
         try:  # pragma: no cover

@@ -87,7 +87,12 @@ def get_date_yyyymmdd_from_tm(p_tm: datetime.datetime) -> str:
 def get_date_yyyymmddthhmmss_from_tm(p_tm: datetime.datetime) -> str:
     # Write the date in the formated "UTC=%04d-%02d-%02dT%02d:%02d:%02d"
     return str("{:04d}{:02d}{:02d}T{:02d}{:02d}{:02d}").format(
-        p_tm.year, p_tm.month, p_tm.day, p_tm.hour, p_tm.minute, p_tm.second
+        p_tm.year,
+        p_tm.month,
+        p_tm.day,
+        p_tm.hour,
+        p_tm.minute,
+        p_tm.second,
     )
 
 

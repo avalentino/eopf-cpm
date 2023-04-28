@@ -502,7 +502,8 @@ def test_convert_file(dask_client_all, read_write_stores):
     with open_store(product, mode="w"):
         product.write()
     new_product = EOProduct(
-        "new_one", storage=convert_file(_FILES[f"{_FORMAT[cls_read_store]}0"], _FILES[f"{_FORMAT[cls_read_store]}1"])
+        "new_one",
+        storage=convert_file(_FILES[f"{_FORMAT[cls_read_store]}0"], _FILES[f"{_FORMAT[cls_read_store]}1"]),
     )
     with open_store(new_product, mode="r"):
         new_product["measurements"]

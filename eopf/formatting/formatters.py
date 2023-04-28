@@ -1,7 +1,7 @@
 import warnings
 from abc import ABC, abstractmethod
 from datetime import datetime
-from typing import TYPE_CHECKING, Any, Dict, List, Union
+from typing import Any, Dict, List, Union
 
 import lxml.etree
 import numpy
@@ -11,9 +11,6 @@ from pytz import UTC
 from eopf.exceptions import FormattingError
 
 from .utils import detect_pole_or_antemeridian, poly_coords_parsing, split_poly
-
-if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.core import EOVariable
 
 
 class EOAbstractFormatter(ABC):
@@ -160,7 +157,7 @@ class ToUNIXTimeSLSTRL1(EOAbstractFormatter):
     # docstr-coverage: inherited
     name = "to_unix_time"
 
-    def format(self, input: Any) -> "EOVariable":
+    def format(self, input: Any) -> int:
         """Convert input to unix time
 
         Parameters
@@ -177,39 +174,18 @@ class ToUNIXTimeSLSTRL1(EOAbstractFormatter):
         FormattingError
             When formatting can not be carried out
         """
-        from eopf.product.core import EOVariable
-
         try:
             # compute the start and end time
             start = to_datetime(datetime.fromtimestamp(0, tz=UTC))
             end = to_datetime(input[:], utc=True)
 
             # compute and convert the time difference into microseconds
-            time_delta = numpy.array(numpy.int64((end - start) // Timedelta("1microsecond")))
+            time_delta = numpy.int64((end - start) // Timedelta("1microsecond"))
 
-            # create coresponding attributes
-            attributes = input.attrs.copy()
-            attributes["unit"] = f"microseconds since {start.strftime('%Y-%m-%dT%H:%M:%S.%fZ')}"
-            attributes["standard_name"] = "time"
-            if input.name == "ANX_time":
-                attributes["long_name"] = "Time of ascending node crossing in UTC"
-            elif input.name == "calibration_time":
-                attributes["long_name"] = "Time of calibration in UTC"
-
-            # create an EOVariable and return it
-            eov: EOVariable = EOVariable(data=time_delta, attrs=attributes)
-            return eov
+            # we need to convert to int since neither datetime nor numpy int types are serialisable
+            return int(time_delta)
         except Exception as e:
             raise FormattingError(f"{e}") from e
-
-    def reverse_format(self, input: Any) -> "EOVariable":
-        from eopf.product.core import EOVariable
-
-        date_sec = float(input.data[0] / 1000000.0)
-        # datetime get very confused by dask arrays, and think they're int, so cast it to python type.
-        date = datetime.fromtimestamp(date_sec, tz=UTC)
-        eov = EOVariable(data=numpy.array([date.strftime("%Y-%m-%dT%H:%M:%S.%fZ")]), attrs=input.attrs)
-        return eov
 
 
 class ToISO8601(EOAbstractFormatter):

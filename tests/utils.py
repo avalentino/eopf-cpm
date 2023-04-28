@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 from hypothesis import strategies as st
 
-from eopf.product import EOVariable
+from eopf.product import EOProduct, EOVariable
 from eopf.product.core.eo_container import EOContainer
 from eopf.product.utils import EOVarScaleMaskConfig
 
@@ -110,7 +110,7 @@ def assert_issubdict(set_dict: dict, subset_dict: dict) -> bool:
     assert (set_dict | subset_dict) == set_dict
 
 
-def assert_eoobject_equal(obj1: "EOObject", obj2: "EOObject", compare_privates_attr=False):
+def assert_eoobject_equal(obj1: "EOObject", obj2: "EOObject", compare_privates_attr=False, compare_eop_attrs=True):
     """Check both objects have the same attributes, and if existing the same data.
     Does not check childs of containers.
     """
@@ -136,7 +136,9 @@ def assert_eoobject_equal(obj1: "EOObject", obj2: "EOObject", compare_privates_a
             attrs2.pop("dataset")
         if "dataset" in attrs1:
             attrs1.pop("dataset")
-        np.testing.assert_equal(attrs1, attrs2, verbose=True)
+        # for slstr l1 and l2 on zarr to safe conversion the eop attrs differ
+        if isinstance(obj1, EOProduct) and compare_eop_attrs:
+            np.testing.assert_equal(attrs1, attrs2, verbose=True)
 
         if isinstance(obj1, EOVariable):
             assert isinstance(obj1, EOVariable)

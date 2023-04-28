@@ -434,6 +434,10 @@ class XMLManifestAccessor(EOProductStore):
                 internal_dict[key] = self.translate_list_attributes(value, key)
                 continue
 
+            if isinstance(value, str) and ".nc:" in value:
+                # these attrs are treated by NcToAttr accessor
+                continue
+
             import re
 
             rex = r".*\((.*)\)"

@@ -45,6 +45,7 @@ class EOMappingFactory:
             json_mapping_data = file_utils.load_json_file(json_mapping_path)
             json_mapping_data = EOMappingFactory.unroll_mapping(json_mapping_data)
             if self.guess_can_read(json_mapping_data, recognised, reco):
+                print(json_mapping_data)
                 return json_mapping_data
         raise KeyError(f"No registered mapping compatible with : {recognised}")
 

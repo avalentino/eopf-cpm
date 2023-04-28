@@ -85,7 +85,7 @@ class XMLAnglesAccessor(EOProductStore):
         formatter_name, formatter, xpath = EOFormatterFactory().get_formatter(key)
         xpath_result = self._root.xpath(xpath, namespaces=self._namespaces)
         if len(xpath_result) == 0:
-            raise KeyError(f"invalid xml xpath : {key}")
+            raise KeyError(f"invalid xml xpath : {key} on file {self.url}")
         if formatter_name is not None and formatter is not None:
             return EOVariable(data=formatter.format(xpath_result))
         else:
@@ -334,6 +334,7 @@ class XMLManifestAccessor(EOProductStore):
         **kwargs: Any
             extra kwargs through which configuration parameters are passed
         """
+        self._LOGGER.debug(f"Opening file {self.url}")
         if mode in ["w", "w+", "a"]:
             pattern_infos = kwargs["path_template"]
             self._pattern_writer = PatternWriter.sync_writer(
@@ -388,6 +389,7 @@ class XMLManifestAccessor(EOProductStore):
         if self._metada_mapping:
             self._attrs = self.translate_attributes(self._metada_mapping)
         else:
+            # Todo provide short_name somewhere
             self._attrs = {}
 
         eog: EOGroup = EOGroup("product_metadata", attrs=self._attrs)
@@ -414,7 +416,13 @@ class XMLManifestAccessor(EOProductStore):
         internal_dict = dict()
         for key, value in attributes_dict.items():
             if key == "id":
-                self._product_name = apply_xpath(self._parsed_xml, value, self._namespaces)
+                if self.is_valid_xpath(value):
+                    self._product_name = apply_xpath(self._parsed_xml, value, self._namespaces)
+                else:
+                    # the xpath is not valid, a warning may be raised
+                    # however, to allow reading fields from various xmls, as in the case of S2
+                    # we do not raise any warning or error
+                    self._LOGGER.warning(f"Invalid xpath/command : {key} {value} on file {self.url}")
 
             # Recursive call for nested dictionaries
             if isinstance(value, dict):
@@ -439,7 +447,7 @@ class XMLManifestAccessor(EOProductStore):
                     # the xpath is not valid, a warning may be raised
                     # however, to allow reading fields from various xmls, as in the case of S2
                     # we do not raise any warning or error
-                    self._LOGGER.warning(f"Invalid xpath/command : {value}")
+                    self._LOGGER.warning(f"Invalid xpath/command : {value} on file {self.url}")
             else:
                 if self.is_valid_xpath(value):
                     internal_dict[key] = apply_xpath(self._parsed_xml, value, self._namespaces)
@@ -447,7 +455,7 @@ class XMLManifestAccessor(EOProductStore):
                     # the xpath is not valid, a warning may be raised
                     # however, to allow reading fields from various xmls, as in the case of S2
                     # we do not raise any warning or error
-                    self._LOGGER.warning(f"Invalid xpath/command : {value}")
+                    self._LOGGER.warning(f"Invalid xpath/command : {value} on file {self.url}")
 
         return internal_dict
 
@@ -471,6 +479,7 @@ class XMLManifestAccessor(EOProductStore):
         local_list_of_dicts = []
         # Iterate through input list
         for idx in attributes_list:
+            self._LOGGER.debug(f"Treating {idx}")
             local_dict = dict()
             if isinstance(idx, str):
                 converted_value = self.stac_mapper(idx)
@@ -505,7 +514,7 @@ class XMLManifestAccessor(EOProductStore):
                         # the xpath is not valid, a warning may be raised
                         # however, to allow reading fields from various xmls, as in the case of S2
                         # we do not raise any warning or error
-                        self._LOGGER.warning(f"Invalid xpath/command : {value}")
+                        self._LOGGER.warning(f"Invalid xpath/command : {value} on file {self.url}")
 
             if local_dict != {}:
                 local_list_of_dicts.append(local_dict)

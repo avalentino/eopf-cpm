@@ -593,11 +593,9 @@ def test_compare_products(
         (lazy_fixture("S3_OL_2_ZARR"), lazy_fixture("S3_OL_2_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True),  # noqa
         (lazy_fixture("S3_OL_2_ZARR"), lazy_fixture("S3_OL_2_MAPPING"), EOZarrStore, ".cog", EOCogStore, 0, True),  # noqa
         (lazy_fixture("S3_SL_0_ZARR"), lazy_fixture("S3_L0_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, True),  # noqa
-        (lazy_fixture("S3_SL_1_ZARR"), lazy_fixture("S3_SL_1_RBT_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, True),  # noqa
+        (lazy_fixture("S3_SL_1_ZARR"), lazy_fixture("S3_SL_1_RBT_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, False),  # noqa
         (lazy_fixture("S3_SL_1_ZARR"), lazy_fixture("S3_SL_1_RBT_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True),  # noqa
-        # we do not test eop attrs since the attrs of the reconverted product will differ from the original
-        # due to having attributes from netcdf files which are not written back
-        (lazy_fixture("S3_SL_1_ZARR"), lazy_fixture("S3_SL_1_RBT_MAPPING"), EOZarrStore, ".cog", EOCogStore, 0, False),  # noqa
+        (lazy_fixture("S3_SL_1_ZARR"), lazy_fixture("S3_SL_1_RBT_MAPPING"), EOZarrStore, ".cog", EOCogStore, 0, True),  # noqa
         # we do not test eop attrs since the attrs of the reconverted product will differ from the original
         # due to having attributes from netcdf files which are not written back
         (lazy_fixture("S3_SL_2_ZARR"), lazy_fixture("S3_SL_2_LST_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, False),  # noqa

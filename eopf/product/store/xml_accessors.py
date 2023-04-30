@@ -422,7 +422,7 @@ class XMLManifestAccessor(EOProductStore):
                     # the xpath is not valid, a warning may be raised
                     # however, to allow reading fields from various xmls, as in the case of S2
                     # we do not raise any warning or error
-                    self._LOGGER.warning(f"Invalid xpath/command : {key} {value} on file {self.url}")
+                    self._LOGGER.debug(f"Invalid xpath/command : {key} {value} on file {self.url}")
 
             # Recursive call for nested dictionaries
             if isinstance(value, dict):
@@ -451,7 +451,7 @@ class XMLManifestAccessor(EOProductStore):
                     # the xpath is not valid, a warning may be raised
                     # however, to allow reading fields from various xmls, as in the case of S2
                     # we do not raise any warning or error
-                    self._LOGGER.warning(f"Invalid xpath/command : {value} on file {self.url}")
+                    self._LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
             else:
                 if self.is_valid_xpath(value):
                     internal_dict[key] = apply_xpath(self._parsed_xml, value, self._namespaces)
@@ -459,7 +459,7 @@ class XMLManifestAccessor(EOProductStore):
                     # the xpath is not valid, a warning may be raised
                     # however, to allow reading fields from various xmls, as in the case of S2
                     # we do not raise any warning or error
-                    self._LOGGER.warning(f"Invalid xpath/command : {value} on file {self.url}")
+                    self._LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
 
         return internal_dict
 
@@ -518,7 +518,7 @@ class XMLManifestAccessor(EOProductStore):
                         # the xpath is not valid, a warning may be raised
                         # however, to allow reading fields from various xmls, as in the case of S2
                         # we do not raise any warning or error
-                        self._LOGGER.warning(f"Invalid xpath/command : {value} on file {self.url}")
+                        self._LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
 
             if local_dict != {}:
                 local_list_of_dicts.append(local_dict)
@@ -533,7 +533,7 @@ class XMLManifestAccessor(EOProductStore):
                 else:
                     return ret
             except Exception as e:
-                print(e)
+                self._LOGGER.debug(f"Can not retrieve xpath {xpath} due to {e}.")
         else:
             return None
 
@@ -673,7 +673,7 @@ class XMLManifestAccessor(EOProductStore):
                 else:
                     return formatter.format(xpath)
             else:
-                self._LOGGER.warning(f"Invalid xpath {xpath}")
+                self._LOGGER.debug(f"Invalid xpath {xpath}")
                 return None
         # If formatter is not defined, just read xpath and return data
         if self.is_valid_xpath(xpath):

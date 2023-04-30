@@ -568,7 +568,7 @@ class EONetCDFDAttrAccessor(EOReadOnlyStore):
                     else:
                         self.nc_attrs[k] = data
                 else:
-                    self._LOGGER.warning(f"Can not find {var} in {file_path}")
+                    self._LOGGER.debug(f"Can not find {var} in {file_path}")
 
     # docstr-coverage: inherited
     @unformatable_method()

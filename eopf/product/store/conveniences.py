@@ -109,7 +109,7 @@ def convert(
         if target.product_type in ["S2MSINOL1C", "S2MSINOL2A", "S1SARSMOCN", "S1SARIWOCN"]:  # type: ignore
             # pass to mapping manager to handle regex urls
             # TODO : ugly
-            target._accessor_manager._reconversion_attrs = source[""].attrs  # type: ignore
+            target._mapping_manager._reconversion_attrs = source[""].attrs  # type: ignore
         elif target.product_type == "S3_L0":  # type: ignore
             # pass to the store so that it can pass it to the accessors
             import numpy as np

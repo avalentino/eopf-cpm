@@ -156,17 +156,6 @@
             }
         },
         {
-          "short_name": "calibration_time",
-          "target_path": "/conditions/viscal/calibration_time",
-          "source_path": "viscal.nc:to_unix_time(calibration_time)",
-          "item_format": "netcdf-netCDF4py",
-          "parameters": {
-            "dimensions": [
-              "one"
-            ]
-          }
-        },
-        {
             "short_name": "manifest",
             "source_path": "manifest.safe",
             "target_path": "/misc/manifest.safe",

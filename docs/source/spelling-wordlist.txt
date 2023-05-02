@@ -1,4 +1,6 @@
 accessors
+accessor
+analog
 analytics
 api
 apidoc
@@ -8,6 +10,7 @@ Bundler
 catalogue
 chainable
 changelog
+Chebyshev
 chunksize
 chunksizes
 cli
@@ -16,6 +19,8 @@ cmd
 commited
 Commitizen
 conda
+cfg
+conf
 config
 configmap
 cookiecutter
@@ -28,8 +33,11 @@ cxx
 cyclomatic
 dask
 daskhub
+dataarray
+Dataarray
 dataflow
 dataset
+datetime
 deserialization
 devops
 Docker
@@ -42,16 +50,22 @@ doxygen
 dunders
 eo
 eopf
+eoproduct
+eovariable
 filesystem
 filesystems
 formatter
 formatters
+func
+fn
 getter
 getters
+geo
 GitHub
 GitLab
 Grafana
 graphviz
+harmonized
 hdf
 Hotspots
 html
@@ -59,6 +73,9 @@ IaC
 ini
 IPython
 isort
+initialize
+interpolator
+iterable
 Javascript
 jinja
 jpg
@@ -71,6 +88,8 @@ Kubectl
 kubernetes
 kwargs
 lakeFS
+lat
+lon
 lifecycle
 middleware
 Minio
@@ -88,6 +107,7 @@ ndarray
 netCDF
 nfs
 nginx
+Normalization
 npm
 numpy
 OAuth
@@ -97,6 +117,8 @@ oidc
 ok
 Onda
 pandoc
+param
+params
 parameterizable
 paramiko
 parsable
@@ -112,6 +134,8 @@ py
 pybind
 pytest
 Pythonic
+raster
+rasters
 rclone
 Readthedocs
 rechunk
@@ -138,8 +162,10 @@ submodule
 submodules
 subpackage
 subpackages
+sos
 swimlane
 swimlanes
+synchronized
 tooltip
 Træfik
 trafic
@@ -154,10 +180,12 @@ virtualized
 WordPress
 wrt
 Xarray
+xarray
 xml
 xpath
 XPath
 yaml
 yml
 Zarr
+zarr
 Zeebee

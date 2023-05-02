@@ -22,7 +22,7 @@ product_types = {
     "S1_L1_SLC": "S1[A|B|C|D]_IW_SLC*",
     "S1_L2_OCN_SM": "S1[A|B|C|D]_S3_OCN*",
     "S1_L2_OCN_IW": "S1[A|B|C|D]_IW_OCN*",
-    "S2_L0": "S2[A|B|C|D]_OPER_PRD_MSIL0*",
+    "S2_L0": "S2[A|B|C|D]_OPER_MSI_L0*",
     "S2_L1_C": "S2[A|B|C|D]_MSIL1C*",
     "S2_L2_A": "S2[A|B|C|D]_MSIL2A*",
     "S3_L0_OL": "S3[A|B|C|D]_OL_0*",
@@ -83,6 +83,8 @@ if input_product_type in ["S1_L1_SLC", "S1_L1_GRDH"] and target_store == "nc":
 if source_store == "safe":
     if input_product_type.startswith("S3"):
         input_product_regex = product_types[input_product_type] + "[SEN3|zip]"
+    elif input_product_type == "S2_L0":
+        input_product_regex = product_types[input_product_type]
     else:
         input_product_regex = product_types[input_product_type] + "[SAFE|zip]"
 elif source_store == "zarr":

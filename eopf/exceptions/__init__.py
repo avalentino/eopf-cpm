@@ -34,6 +34,7 @@ __all__ = [
     "StoreNotDefinedError",
     "StoreNotOpenError",
     "XmlParsingError",
+    "JSONParsingError",
     "LoggingConfigurationDirDoesNotExist",
     "LoggingConfigurationFileTypeNotSupported",
     "LoggingConfigurationNotRegistered",

@@ -12,15 +12,6 @@ cpm framework.
    :maxdepth: 2
    :caption: Developer guide summary
 
-   How to initiate new project <setup>
-   How to develop new processor based on CPM <computing_impl>
-   Intermediate Output - BreakPoint Object <breakpoint>
-   How to write a SAFE Store mapping <mapping_impl>
-   How to implement a Store/Accessor <accessor_impl>
-   How to provide new cli command <extend_cli>
-   Tracing <tracing>
-   Logging <logging>
-   Progress <progress>
-   Converting <convert>
-   Software Reuse File <srf>
-   Testing <testing>
+   Base functionalities <base-functionalities/index>
+   Store developer guide <store-developer-guide/index>
+   Processor developer guide <processor-developer-guide/index>

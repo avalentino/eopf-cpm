@@ -35,11 +35,13 @@ dask
 daskhub
 dataarray
 Dataarray
+DataArray
 dataflow
 dataset
 datetime
 deserialization
 devops
+developper
 Docker
 Dockerfile
 Dockerfiles
@@ -61,6 +63,7 @@ fn
 getter
 getters
 geo
+geoJson
 GitHub
 GitLab
 Grafana
@@ -73,7 +76,9 @@ IaC
 ini
 IPython
 isort
+init
 initialize
+Initialize
 interpolator
 iterable
 Javascript
@@ -82,6 +87,7 @@ jpg
 js
 json
 Jupyter
+Kahan
 Kaniko
 Keycloak
 Kubectl
@@ -154,6 +160,7 @@ sphinxcontrib
 stac
 statefulset
 stdout
+str
 subcommand
 subcommands
 subkey

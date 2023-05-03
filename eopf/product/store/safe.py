@@ -863,7 +863,7 @@ class SafeMappingManager:
         file_path = self.REGEX_PATTERN.sub("PATTERN", file_path)
         file_path = file_path.replace(".*", "FILL")
         file_path = file_path.replace("*", "STAR")
-        if self.product_type in ["S2MSINOL1C", "S2MSINOL2A"]:
+        if self.product_type in ["S2MSIL1C", "S2MSIL2A"]:
             if "GRANULE" in file_path:
                 try:
                     product_name = self._reconversion_attrs["properties"]["eopf:product"]["name"]
@@ -892,7 +892,7 @@ class SafeMappingManager:
                 except KeyError:
                     datastrip = "UNKNOWN"
                 file_path = file_path.replace("PATTERNSTAR", datastrip)
-        elif self.product_type in ["S1SARSMOCN", "S1SARIWOCN"]:
+        elif self.product_type in ["S1SSMOCN", "S1SIWOCN"]:
             try:
                 file_name = self._reconversion_attrs["dataset"][:-2]
             except KeyError:

@@ -1,7 +1,7 @@
 {
     "recognition": {
         "filename_pattern": "S3._SL_1_RBT.*SEN3",
-        "product_type": "S3_SL_1_RBT",
+        "product_type": "S3SLSRBT",
         "version": "TODO"
     },
     "chunk_sizes": {
@@ -9649,23 +9649,6 @@
             }
         },
         {
-            "short_name": "s1_fee_gain_an",
-            "target_path": "/conditions/instrument_an/s1_fee_gain_an",
-            "source_path": "S1_quality_an.nc:S1_FEE_gain_an",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "voltage gain applied to detector signal",
-                "valid_max": 1.0,
-                "valid_min": 0.5
-            }
-        },
-        {
             "short_name": "s1_fee_offset_an",
             "target_path": "/conditions/instrument_an/s1_fee_offset_an",
             "source_path": "S1_quality_an.nc:S1_FEE_offset_an",
@@ -9718,7 +9701,7 @@
             "parameters": {
                 "dimensions": {
                     "eopf": [
-                        "detectors",
+                        "detectors_an",
                         "rows_an"
                     ],
                     "safe": [
@@ -9914,24 +9897,7 @@
                 "units": "mW m^-2 sr^-1 nm^-1"
             }
         },
-        {
-            "short_name": "s1_du_t_start_an",
-            "target_path": "/conditions/instrument_an/s1_du_t_start_an",
-            "source_path": "S1_quality_an.nc:S1_du_t_start_an",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 20.0,
-                "valid_min": 0.0
-            }
-        },
+
         {
             "short_name": "s1_radiometric_uncertainty_an",
             "target_path": "/conditions/instrument_an/s1_radiometric_uncertainty_an",
@@ -9995,23 +9961,6 @@
                 "_FillValue": "NaN",
                 "long_name": "solar irradiance at top of atmosphere",
                 "units": "mW m^-2 nm^-1"
-            }
-        },
-        {
-            "short_name": "s2_fee_gain_an",
-            "target_path": "/conditions/instrument_an/s2_fee_gain_an",
-            "source_path": "S2_quality_an.nc:S2_FEE_gain_an",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "voltage gain applied to detector signal",
-                "valid_max": 1.0,
-                "valid_min": 0.5
             }
         },
         {
@@ -10264,24 +10213,6 @@
             }
         },
         {
-            "short_name": "s2_du_t_start_an",
-            "target_path": "/conditions/instrument_an/s2_du_t_start_an",
-            "source_path": "S2_quality_an.nc:S2_du_t_start_an",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 20.0,
-                "valid_min": 0.0
-            }
-        },
-        {
             "short_name": "s2_radiometric_uncertainty_an",
             "target_path": "/conditions/instrument_an/s2_radiometric_uncertainty_an",
             "source_path": "S2_quality_an.nc:S2_radiometric_uncertainty_an",
@@ -10344,23 +10275,6 @@
                 "_FillValue": "NaN",
                 "long_name": "solar irradiance at top of atmosphere",
                 "units": "mW m^-2 nm^-1"
-            }
-        },
-        {
-            "short_name": "s3_fee_gain_an",
-            "target_path": "/conditions/instrument_an/s3_fee_gain_an",
-            "source_path": "S3_quality_an.nc:S3_FEE_gain_an",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "voltage gain applied to detector signal",
-                "valid_max": 1.0,
-                "valid_min": 0.5
             }
         },
         {
@@ -10611,24 +10525,6 @@
                 "_FillValue": "NaN",
                 "long_name": "viscal radiance noise",
                 "units": "mW m^-2 sr^-1 nm^-1"
-            }
-        },
-        {
-            "short_name": "s3_du_t_start_an",
-            "target_path": "/conditions/instrument_an/s3_du_t_start_an",
-            "source_path": "S3_quality_an.nc:S3_du_t_start_an",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 20.0,
-                "valid_min": 0.0
             }
         },
         {
@@ -10994,42 +10890,6 @@
             }
         },
         {
-            "short_name": "s4_du_int_time_an",
-            "target_path": "/conditions/instrument_an/s4_du_int_time_an",
-            "source_path": "S4_quality_an.nc:S4_du_int_Time_an",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "adjustable integration time",
-                "units": "us",
-                "valid_max": 35.0,
-                "valid_min": 11.0
-            }
-        },
-        {
-            "short_name": "s4_du_t_start_an",
-            "target_path": "/conditions/instrument_an/s4_du_t_start_an",
-            "source_path": "S4_quality_an.nc:S4_du_t_start_an",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 28.0,
-                "valid_min": 0.0
-            }
-        },
-        {
             "short_name": "s4_radiometric_uncertainty_an",
             "target_path": "/conditions/instrument_an/s4_radiometric_uncertainty_an",
             "source_path": "S4_quality_an.nc:S4_radiometric_uncertainty_an",
@@ -11389,42 +11249,6 @@
                 "_FillValue": "NaN",
                 "long_name": "viscal radiance noise",
                 "units": "mW m^-2 sr^-1 nm^-1"
-            }
-        },
-        {
-            "short_name": "s5_du_int_time_an",
-            "target_path": "/conditions/instrument_an/s5_du_int_time_an",
-            "source_path": "S5_quality_an.nc:S5_du_int_Time_an",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "adjustable integration time",
-                "units": "us",
-                "valid_max": 35.0,
-                "valid_min": 11.0
-            }
-        },
-        {
-            "short_name": "s5_du_t_start_an",
-            "target_path": "/conditions/instrument_an/s5_du_t_start_an",
-            "source_path": "S5_quality_an.nc:S5_du_t_start_an",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 28.0,
-                "valid_min": 0.0
             }
         },
         {
@@ -11790,42 +11614,6 @@
             }
         },
         {
-            "short_name": "s6_du_int_time_an",
-            "target_path": "/conditions/instrument_an/s6_du_int_time_an",
-            "source_path": "S6_quality_an.nc:S6_du_int_Time_an",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "adjustable integration time",
-                "units": "us",
-                "valid_max": 35.0,
-                "valid_min": 11.0
-            }
-        },
-        {
-            "short_name": "s6_du_t_start_an",
-            "target_path": "/conditions/instrument_an/s6_du_t_start_an",
-            "source_path": "S6_quality_an.nc:S6_du_t_start_an",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 28.0,
-                "valid_min": 0.0
-            }
-        },
-        {
             "short_name": "s6_radiometric_uncertainty_an",
             "target_path": "/conditions/instrument_an/s6_radiometric_uncertainty_an",
             "source_path": "S6_quality_an.nc:S6_radiometric_uncertainty_an",
@@ -11888,6 +11676,29 @@
                 "_FillValue": "NaN",
                 "long_name": "solar irradiance at top of atmosphere",
                 "units": "mW m^-2 nm^-1"
+            }
+        },
+        {
+            "short_name": "s5_fee_offset_bn",
+            "target_path": "/conditions/instrument_bn/s5_fee_offset_bn",
+            "source_path": "S5_quality_bn.nc:S5_FEE_offset_bn",
+            "item_format": "netcdf",
+            "parameters": {
+                "dimensions": {
+                    "eopf": [
+                        "rows_bn"
+                    ],
+                    "safe": [
+                        "rows"
+                    ]
+                }
+            },
+            "attributes": {
+                "_FillValue": "NaN",
+                "long_name": "voltage offset added to detector signal",
+                "units": "V",
+                "valid_max": 2.99,
+                "valid_min": -2.99
             }
         },
         {
@@ -12188,42 +11999,6 @@
             }
         },
         {
-            "short_name": "s4_du_int_time_bn",
-            "target_path": "/conditions/instrument_bn/s4_du_int_time_bn",
-            "source_path": "S4_quality_bn.nc:S4_du_int_Time_bn",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "adjustable integration time",
-                "units": "us",
-                "valid_max": 35.0,
-                "valid_min": 11.0
-            }
-        },
-        {
-            "short_name": "s4_du_t_start_bn",
-            "target_path": "/conditions/instrument_bn/s4_du_t_start_bn",
-            "source_path": "S4_quality_bn.nc:S4_du_t_start_bn",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 28.0,
-                "valid_min": 0.0
-            }
-        },
-        {
             "short_name": "s4_radiometric_uncertainty_bn",
             "target_path": "/conditions/instrument_bn/s4_radiometric_uncertainty_bn",
             "source_path": "S4_quality_bn.nc:S4_radiometric_uncertainty_bn",
@@ -12286,29 +12061,6 @@
                 "_FillValue": "NaN",
                 "long_name": "solar irradiance at top of atmosphere",
                 "units": "mW m^-2 nm^-1"
-            }
-        },
-        {
-            "short_name": "s5_fee_offset_bn",
-            "target_path": "/conditions/instrument_bn/s5_fee_offset_bn",
-            "source_path": "S5_quality_bn.nc:S5_FEE_offset_bn",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_bn"
-                    ],
-                    "safe": [
-                        "rows"
-                    ]
-                }
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "voltage offset added to detector signal",
-                "units": "V",
-                "valid_max": 2.99,
-                "valid_min": -2.99
             }
         },
         {
@@ -12583,42 +12335,6 @@
                 "_FillValue": "NaN",
                 "long_name": "viscal radiance noise",
                 "units": "mW m^-2 sr^-1 nm^-1"
-            }
-        },
-        {
-            "short_name": "s5_du_int_time_bn",
-            "target_path": "/conditions/instrument_bn/s5_du_int_time_bn",
-            "source_path": "S5_quality_bn.nc:S5_du_int_Time_bn",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "adjustable integration time",
-                "units": "us",
-                "valid_max": 35.0,
-                "valid_min": 11.0
-            }
-        },
-        {
-            "short_name": "s5_du_t_start_bn",
-            "target_path": "/conditions/instrument_bn/s5_du_t_start_bn",
-            "source_path": "S5_quality_bn.nc:S5_du_t_start_bn",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 28.0,
-                "valid_min": 0.0
             }
         },
         {
@@ -12981,42 +12697,6 @@
                 "_FillValue": "NaN",
                 "long_name": "viscal radiance noise",
                 "units": "mW m^-2 sr^-1 nm^-1"
-            }
-        },
-        {
-            "short_name": "s6_du_int_time_bn",
-            "target_path": "/conditions/instrument_bn/s6_du_int_time_bn",
-            "source_path": "S6_quality_bn.nc:S6_du_int_Time_bn",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "adjustable integration time",
-                "units": "us",
-                "valid_max": 35.0,
-                "valid_min": 11.0
-            }
-        },
-        {
-            "short_name": "s6_du_t_start_bn",
-            "target_path": "/conditions/instrument_bn/s6_du_t_start_bn",
-            "source_path": "S6_quality_bn.nc:S6_du_t_start_bn",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 28.0,
-                "valid_min": 0.0
             }
         },
         {
@@ -13666,42 +13346,6 @@
             }
         },
         {
-            "short_name": "s7_du_int_time_in",
-            "target_path": "/conditions/instrument_in/s7_du_int_time_in",
-            "source_path": "S7_quality_in.nc:S7_du_int_Time_in",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "adjustable integration time",
-                "units": "us",
-                "valid_max": 70.0,
-                "valid_min": 22.0
-            }
-        },
-        {
-            "short_name": "s7_du_t_start_in",
-            "target_path": "/conditions/instrument_in/s7_du_t_start_in",
-            "source_path": "S7_quality_in.nc:S7_du_t_start_in",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 56.0,
-                "valid_min": 0.0
-            }
-        },
-        {
             "short_name": "s7_radiometric_uncertainty_in",
             "target_path": "/conditions/instrument_in/s7_radiometric_uncertainty_in",
             "source_path": "S7_quality_in.nc:S7_radiometric_uncertainty_in",
@@ -14301,42 +13945,6 @@
                 "_FillValue": "NaN",
                 "long_name": "black body 2 noise equivalent brightness temperature",
                 "units": "K"
-            }
-        },
-        {
-            "short_name": "s8_du_int_time_in",
-            "target_path": "/conditions/instrument_in/s8_du_int_time_in",
-            "source_path": "S8_quality_in.nc:S8_du_int_Time_in",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "adjustable integration time",
-                "units": "us",
-                "valid_max": 70.0,
-                "valid_min": 0.0
-            }
-        },
-        {
-            "short_name": "s8_du_t_start_in",
-            "target_path": "/conditions/instrument_in/s8_du_t_start_in",
-            "source_path": "S8_quality_in.nc:S8_du_t_start_in",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 40.0,
-                "valid_min": 0.0
             }
         },
         {
@@ -14942,42 +14550,6 @@
             }
         },
         {
-            "short_name": "s9_du_int_time_in",
-            "target_path": "/conditions/instrument_in/s9_du_int_time_in",
-            "source_path": "S9_quality_in.nc:S9_du_int_Time_in",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "adjustable integration time",
-                "units": "us",
-                "valid_max": 70.0,
-                "valid_min": 0.0
-            }
-        },
-        {
-            "short_name": "s9_du_t_start_in",
-            "target_path": "/conditions/instrument_in/s9_du_t_start_in",
-            "source_path": "S9_quality_in.nc:S9_du_t_start_in",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 40.0,
-                "valid_min": 0.0
-            }
-        },
-        {
             "short_name": "s9_radiometric_uncertainty_in",
             "target_path": "/conditions/instrument_in/s9_radiometric_uncertainty_in",
             "source_path": "S9_quality_in.nc:S9_radiometric_uncertainty_in",
@@ -15532,42 +15104,6 @@
                 "_FillValue": "NaN",
                 "long_name": "black body 2 noise equivalent brightness temperature",
                 "units": "K"
-            }
-        },
-        {
-            "short_name": "f2_du_int_time_in",
-            "target_path": "/conditions/instrument_in/f2_du_int_time_in",
-            "source_path": "F2_quality_in.nc:F2_du_int_Time_in",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "adjustable integration time",
-                "units": "us",
-                "valid_max": 70.0,
-                "valid_min": 0.0
-            }
-        },
-        {
-            "short_name": "f2_du_t_start_in",
-            "target_path": "/conditions/instrument_in/f2_du_t_start_in",
-            "source_path": "F2_quality_in.nc:F2_du_t_start_in",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 40.0,
-                "valid_min": 0.0
             }
         },
         {
@@ -16128,42 +15664,6 @@
             }
         },
         {
-            "short_name": "f1_du_int_time_fn",
-            "target_path": "/conditions/instrument_fn/f1_du_int_time_fn",
-            "source_path": "F1_quality_fn.nc:F1_du_int_Time_fn",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "adjustable integration time",
-                "units": "us",
-                "valid_max": 70.0,
-                "valid_min": 22.0
-            }
-        },
-        {
-            "short_name": "f1_du_t_start_fn",
-            "target_path": "/conditions/instrument_fn/f1_du_t_start_fn",
-            "source_path": "F1_quality_fn.nc:F1_du_t_start_fn",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 0.0,
-                "valid_min": 0.0
-            }
-        },
-        {
             "short_name": "f1_radiometric_uncertainty_fn",
             "target_path": "/conditions/instrument_fn/f1_radiometric_uncertainty_fn",
             "source_path": "F1_quality_fn.nc:F1_radiometric_uncertainty_fn",
@@ -16205,23 +15705,6 @@
                 "_FillValue": "NaN",
                 "long_name": "scene temperature for IR channel uncertainty estimate",
                 "units": "K"
-            }
-        },
-        {
-            "short_name": "s1_fee_gain_ao",
-            "target_path": "/conditions/instrument_ao/s1_fee_gain_ao",
-            "source_path": "S1_quality_ao.nc:S1_FEE_gain_ao",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "voltage gain applied to detector signal",
-                "valid_max": 1.0,
-                "valid_min": 0.5
             }
         },
         {
@@ -16476,24 +15959,6 @@
             }
         },
         {
-            "short_name": "s1_du_t_start_ao",
-            "target_path": "/conditions/instrument_ao/s1_du_t_start_ao",
-            "source_path": "S1_quality_ao.nc:S1_du_t_start_ao",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 20.0,
-                "valid_min": 0.0
-            }
-        },
-        {
             "short_name": "s1_radiometric_uncertainty_ao",
             "target_path": "/conditions/instrument_ao/s1_radiometric_uncertainty_ao",
             "source_path": "S1_quality_ao.nc:S1_radiometric_uncertainty_ao",
@@ -16556,23 +16021,6 @@
                 "_FillValue": "NaN",
                 "long_name": "solar irradiance at top of atmosphere",
                 "units": "mW m^-2 nm^-1"
-            }
-        },
-        {
-            "short_name": "s2_fee_gain_ao",
-            "target_path": "/conditions/instrument_ao/s2_fee_gain_ao",
-            "source_path": "S2_quality_ao.nc:S2_FEE_gain_ao",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "voltage gain applied to detector signal",
-                "valid_max": 1.0,
-                "valid_min": 0.5
             }
         },
         {
@@ -16827,24 +16275,6 @@
             }
         },
         {
-            "short_name": "s2_du_t_start_ao",
-            "target_path": "/conditions/instrument_ao/s2_du_t_start_ao",
-            "source_path": "S2_quality_ao.nc:S2_du_t_start_ao",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 20.0,
-                "valid_min": 0.0
-            }
-        },
-        {
             "short_name": "s2_radiometric_uncertainty_ao",
             "target_path": "/conditions/instrument_ao/s2_radiometric_uncertainty_ao",
             "source_path": "S2_quality_ao.nc:S2_radiometric_uncertainty_ao",
@@ -16907,23 +16337,6 @@
                 "_FillValue": "NaN",
                 "long_name": "solar irradiance at top of atmosphere",
                 "units": "mW m^-2 nm^-1"
-            }
-        },
-        {
-            "short_name": "s3_fee_gain_ao",
-            "target_path": "/conditions/instrument_ao/s3_fee_gain_ao",
-            "source_path": "S3_quality_ao.nc:S3_FEE_gain_ao",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "voltage gain applied to detector signal",
-                "valid_max": 1.0,
-                "valid_min": 0.5
             }
         },
         {
@@ -17175,24 +16588,6 @@
                 "_FillValue": "NaN",
                 "long_name": "viscal radiance noise",
                 "units": "mW m^-2 sr^-1 nm^-1"
-            }
-        },
-        {
-            "short_name": "s3_du_t_start_ao",
-            "target_path": "/conditions/instrument_ao/s3_du_t_start_ao",
-            "source_path": "S3_quality_ao.nc:S3_du_t_start_ao",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 20.0,
-                "valid_min": 0.0
             }
         },
         {
@@ -17558,42 +16953,6 @@
             }
         },
         {
-            "short_name": "s4_du_int_time_ao",
-            "target_path": "/conditions/instrument_ao/s4_du_int_time_ao",
-            "source_path": "S4_quality_ao.nc:S4_du_int_Time_ao",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "adjustable integration time",
-                "units": "us",
-                "valid_max": 35.0,
-                "valid_min": 11.0
-            }
-        },
-        {
-            "short_name": "s4_du_t_start_ao",
-            "target_path": "/conditions/instrument_ao/s4_du_t_start_ao",
-            "source_path": "S4_quality_ao.nc:S4_du_t_start_ao",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 28.0,
-                "valid_min": 0.0
-            }
-        },
-        {
             "short_name": "s4_radiometric_uncertainty_ao",
             "target_path": "/conditions/instrument_ao/s4_radiometric_uncertainty_ao",
             "source_path": "S4_quality_ao.nc:S4_radiometric_uncertainty_ao",
@@ -17953,42 +17312,6 @@
                 "_FillValue": "NaN",
                 "long_name": "viscal radiance noise",
                 "units": "mW m^-2 sr^-1 nm^-1"
-            }
-        },
-        {
-            "short_name": "s5_du_int_time_ao",
-            "target_path": "/conditions/instrument_ao/s5_du_int_time_ao",
-            "source_path": "S5_quality_ao.nc:S5_du_int_Time_ao",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "adjustable integration time",
-                "units": "us",
-                "valid_max": 35.0,
-                "valid_min": 11.0
-            }
-        },
-        {
-            "short_name": "s5_du_t_start_ao",
-            "target_path": "/conditions/instrument_ao/s5_du_t_start_ao",
-            "source_path": "S5_quality_ao.nc:S5_du_t_start_ao",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 28.0,
-                "valid_min": 0.0
             }
         },
         {
@@ -18354,42 +17677,6 @@
             }
         },
         {
-            "short_name": "s6_du_int_time_ao",
-            "target_path": "/conditions/instrument_ao/s6_du_int_time_ao",
-            "source_path": "S6_quality_ao.nc:S6_du_int_Time_ao",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "adjustable integration time",
-                "units": "us",
-                "valid_max": 35.0,
-                "valid_min": 11.0
-            }
-        },
-        {
-            "short_name": "s6_du_t_start_ao",
-            "target_path": "/conditions/instrument_ao/s6_du_t_start_ao",
-            "source_path": "S6_quality_ao.nc:S6_du_t_start_ao",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 28.0,
-                "valid_min": 0.0
-            }
-        },
-        {
             "short_name": "s6_radiometric_uncertainty_ao",
             "target_path": "/conditions/instrument_ao/s6_radiometric_uncertainty_ao",
             "source_path": "S6_quality_ao.nc:S6_radiometric_uncertainty_ao",
@@ -18749,42 +18036,6 @@
                 "_FillValue": "NaN",
                 "long_name": "viscal radiance noise",
                 "units": "mW m^-2 sr^-1 nm^-1"
-            }
-        },
-        {
-            "short_name": "s4_du_int_time_bo",
-            "target_path": "/conditions/instrument_bo/s4_du_int_time_bo",
-            "source_path": "S4_quality_bo.nc:S4_du_int_Time_bo",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "adjustable integration time",
-                "units": "us",
-                "valid_max": 35.0,
-                "valid_min": 11.0
-            }
-        },
-        {
-            "short_name": "s4_du_t_start_bo",
-            "target_path": "/conditions/instrument_bo/s4_du_t_start_bo",
-            "source_path": "S4_quality_bo.nc:S4_du_t_start_bo",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 28.0,
-                "valid_min": 0.0
             }
         },
         {
@@ -19150,42 +18401,6 @@
             }
         },
         {
-            "short_name": "s5_du_int_time_bo",
-            "target_path": "/conditions/instrument_bo/s5_du_int_time_bo",
-            "source_path": "S5_quality_bo.nc:S5_du_int_Time_bo",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "adjustable integration time",
-                "units": "us",
-                "valid_max": 35.0,
-                "valid_min": 11.0
-            }
-        },
-        {
-            "short_name": "s5_du_t_start_bo",
-            "target_path": "/conditions/instrument_bo/s5_du_t_start_bo",
-            "source_path": "S5_quality_bo.nc:S5_du_t_start_bo",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 28.0,
-                "valid_min": 0.0
-            }
-        },
-        {
             "short_name": "s5_radiometric_uncertainty_bo",
             "target_path": "/conditions/instrument_bo/s5_radiometric_uncertainty_bo",
             "source_path": "S5_quality_bo.nc:S5_radiometric_uncertainty_bo",
@@ -19545,42 +18760,6 @@
                 "_FillValue": "NaN",
                 "long_name": "viscal radiance noise",
                 "units": "mW m^-2 sr^-1 nm^-1"
-            }
-        },
-        {
-            "short_name": "s6_du_int_time_bo",
-            "target_path": "/conditions/instrument_bo/s6_du_int_time_bo",
-            "source_path": "S6_quality_bo.nc:S6_du_int_Time_bo",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "adjustable integration time",
-                "units": "us",
-                "valid_max": 35.0,
-                "valid_min": 11.0
-            }
-        },
-        {
-            "short_name": "s6_du_t_start_bo",
-            "target_path": "/conditions/instrument_bo/s6_du_t_start_bo",
-            "source_path": "S6_quality_bo.nc:S6_du_t_start_bo",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 28.0,
-                "valid_min": 0.0
             }
         },
         {
@@ -20230,42 +19409,6 @@
             }
         },
         {
-            "short_name": "s7_du_int_time_io",
-            "target_path": "/conditions/instrument_io/s7_du_int_time_io",
-            "source_path": "S7_quality_io.nc:S7_du_int_Time_io",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "adjustable integration time",
-                "units": "us",
-                "valid_max": 70.0,
-                "valid_min": 22.0
-            }
-        },
-        {
-            "short_name": "s7_du_t_start_io",
-            "target_path": "/conditions/instrument_io/s7_du_t_start_io",
-            "source_path": "S7_quality_io.nc:S7_du_t_start_io",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 56.0,
-                "valid_min": 0.0
-            }
-        },
-        {
             "short_name": "s7_radiometric_uncertainty_io",
             "target_path": "/conditions/instrument_io/s7_radiometric_uncertainty_io",
             "source_path": "S7_quality_io.nc:S7_radiometric_uncertainty_io",
@@ -20865,42 +20008,6 @@
                 "_FillValue": "NaN",
                 "long_name": "black body 2 noise equivalent brightness temperature",
                 "units": "K"
-            }
-        },
-        {
-            "short_name": "s8_du_int_time_io",
-            "target_path": "/conditions/instrument_io/s8_du_int_time_io",
-            "source_path": "S8_quality_io.nc:S8_du_int_Time_io",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "adjustable integration time",
-                "units": "us",
-                "valid_max": 70.0,
-                "valid_min": 0.0
-            }
-        },
-        {
-            "short_name": "s8_du_t_start_io",
-            "target_path": "/conditions/instrument_io/s8_du_t_start_io",
-            "source_path": "S8_quality_io.nc:S8_du_t_start_io",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 40.0,
-                "valid_min": 0.0
             }
         },
         {
@@ -21506,42 +20613,6 @@
             }
         },
         {
-            "short_name": "s9_du_int_time_io",
-            "target_path": "/conditions/instrument_io/s9_du_int_time_io",
-            "source_path": "S9_quality_io.nc:S9_du_int_Time_io",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "adjustable integration time",
-                "units": "us",
-                "valid_max": 70.0,
-                "valid_min": 0.0
-            }
-        },
-        {
-            "short_name": "s9_du_t_start_io",
-            "target_path": "/conditions/instrument_io/s9_du_t_start_io",
-            "source_path": "S9_quality_io.nc:S9_du_t_start_io",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 40.0,
-                "valid_min": 0.0
-            }
-        },
-        {
             "short_name": "s9_radiometric_uncertainty_io",
             "target_path": "/conditions/instrument_io/s9_radiometric_uncertainty_io",
             "source_path": "S9_quality_io.nc:S9_radiometric_uncertainty_io",
@@ -22096,42 +21167,6 @@
                 "_FillValue": "NaN",
                 "long_name": "black body 2 noise equivalent brightness temperature",
                 "units": "K"
-            }
-        },
-        {
-            "short_name": "f2_du_int_time_io",
-            "target_path": "/conditions/instrument_io/f2_du_int_time_io",
-            "source_path": "F2_quality_io.nc:F2_du_int_Time_io",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "adjustable integration time",
-                "units": "us",
-                "valid_max": 70.0,
-                "valid_min": 0.0
-            }
-        },
-        {
-            "short_name": "f2_du_t_start_io",
-            "target_path": "/conditions/instrument_io/f2_du_t_start_io",
-            "source_path": "F2_quality_io.nc:F2_du_t_start_io",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 40.0,
-                "valid_min": 0.0
             }
         },
         {
@@ -22692,42 +21727,6 @@
             }
         },
         {
-            "short_name": "f1_du_int_time_fo",
-            "target_path": "/conditions/instrument_fo/f1_du_int_time_fo",
-            "source_path": "F1_quality_fo.nc:F1_du_int_Time_fo",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "adjustable integration time",
-                "units": "us",
-                "valid_max": 70.0,
-                "valid_min": 22.0
-            }
-        },
-        {
-            "short_name": "f1_du_t_start_fo",
-            "target_path": "/conditions/instrument_fo/f1_du_t_start_fo",
-            "source_path": "F1_quality_fo.nc:F1_du_t_start_fo",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "delay in start of integration",
-                "units": "us",
-                "valid_max": 0.0,
-                "valid_min": 0.0
-            }
-        },
-        {
             "short_name": "f1_radiometric_uncertainty_fo",
             "target_path": "/conditions/instrument_fo/f1_radiometric_uncertainty_fo",
             "source_path": "F1_quality_fo.nc:F1_radiometric_uncertainty_fo",
@@ -22791,21 +21790,6 @@
             "attributes": {
                 "_FillValue": 255,
                 "long_name": "gridded pixel detector number"
-            }
-        },
-        {
-            "short_name": "l0_scan_offset_an",
-            "target_path": "/conditions/processing_an/l0_scan_offset_an",
-            "source_path": "indices_an.nc:l0_scan_offset_an",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": -2147483648,
-                "long_name": "offset between scan index and corresponding ISP scan count"
             }
         },
         {
@@ -22875,21 +21859,6 @@
             }
         },
         {
-            "short_name": "l0_scan_offset_bn",
-            "target_path": "/conditions/processing_bn/l0_scan_offset_bn",
-            "source_path": "indices_bn.nc:l0_scan_offset_bn",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": -2147483648,
-                "long_name": "offset between scan index and corresponding ISP scan count"
-            }
-        },
-        {
             "short_name": "pixel_bn",
             "target_path": "/conditions/processing_bn/pixel_bn",
             "source_path": "indices_bn.nc:pixel_bn",
@@ -22953,21 +21922,6 @@
             "attributes": {
                 "_FillValue": 255,
                 "long_name": "gridded pixel detector number"
-            }
-        },
-        {
-            "short_name": "l0_scan_offset_in",
-            "target_path": "/conditions/processing_in/l0_scan_offset_in",
-            "source_path": "indices_in.nc:l0_scan_offset_in",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": -2147483648,
-                "long_name": "offset between scan index and corresponding ISP scan count"
             }
         },
         {
@@ -23037,21 +21991,6 @@
             }
         },
         {
-            "short_name": "l0_scan_offset_fn",
-            "target_path": "/conditions/processing_fn/l0_scan_offset_fn",
-            "source_path": "indices_fn.nc:l0_scan_offset_fn",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": -2147483648,
-                "long_name": "offset between scan index and corresponding ISP scan count"
-            }
-        },
-        {
             "short_name": "pixel_fn",
             "target_path": "/conditions/processing_fn/pixel_fn",
             "source_path": "indices_fn.nc:pixel_fn",
@@ -23115,21 +22054,6 @@
             "attributes": {
                 "_FillValue": 255,
                 "long_name": "gridded pixel detector number"
-            }
-        },
-        {
-            "short_name": "l0_scan_offset_ao",
-            "target_path": "/conditions/processing_ao/l0_scan_offset_ao",
-            "source_path": "indices_ao.nc:l0_scan_offset_ao",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": -2147483648,
-                "long_name": "offset between scan index and corresponding ISP scan count"
             }
         },
         {
@@ -23199,21 +22123,6 @@
             }
         },
         {
-            "short_name": "l0_scan_offset_bo",
-            "target_path": "/conditions/processing_bo/l0_scan_offset_bo",
-            "source_path": "indices_bo.nc:l0_scan_offset_bo",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": -2147483648,
-                "long_name": "offset between scan index and corresponding ISP scan count"
-            }
-        },
-        {
             "short_name": "pixel_bo",
             "target_path": "/conditions/processing_bo/pixel_bo",
             "source_path": "indices_bo.nc:pixel_bo",
@@ -23280,21 +22189,6 @@
             }
         },
         {
-            "short_name": "l0_scan_offset_io",
-            "target_path": "/conditions/processing_io/l0_scan_offset_io",
-            "source_path": "indices_io.nc:l0_scan_offset_io",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": -2147483648,
-                "long_name": "offset between scan index and corresponding ISP scan count"
-            }
-        },
-        {
             "short_name": "pixel_io",
             "target_path": "/conditions/processing_io/pixel_io",
             "source_path": "indices_io.nc:pixel_io",
@@ -23358,21 +22252,6 @@
             "attributes": {
                 "_FillValue": 255,
                 "long_name": "gridded pixel detector number"
-            }
-        },
-        {
-            "short_name": "l0_scan_offset_fo",
-            "target_path": "/conditions/processing_fo/l0_scan_offset_fo",
-            "source_path": "indices_fo.nc:l0_scan_offset_fo",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": -2147483648,
-                "long_name": "offset between scan index and corresponding ISP scan count"
             }
         },
         {
@@ -24560,66 +23439,6 @@
             }
         },
         {
-            "short_name": "calibration_time",
-            "target_path": "/conditions/viscal/calibration_time",
-            "source_path": "viscal.nc:to_unix_time(calibration_time)",
-            "item_format": "netcdf-netCDF4py",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "long_name": "time of calibration in the UTC YYYY-MM-DDThh:mm:ss.ddddddZ CCSDS format",
-                "standard_name": "time"
-            }
-        },
-        {
-            "short_name": "monitor_sd",
-            "target_path": "/conditions/viscal/monitor_sd",
-            "source_path": "viscal.nc:monitor_SD",
-            "item_format": "netcdf-netCDF4py",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "monitor diode noise counts"
-            }
-        },
-        {
-            "short_name": "monitor_mean",
-            "target_path": "/conditions/viscal/monitor_mean",
-            "source_path": "viscal.nc:monitor_mean",
-            "item_format": "netcdf-netCDF4py",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "monitor diode average counts"
-            }
-        },
-        {
-            "short_name": "nadir_first_pixel_a",
-            "target_path": "/conditions/time_an/nadir_first_pixel_a",
-            "source_path": "time_an.nc:NADIR_FIRST_PIXEL_a",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": -2147483648,
-                "long_name": "first pixel acquisition in nadir view relative to SCANSYNC"
-            }
-        },
-        {
             "short_name": "nadir_first_scan_a",
             "target_path": "/conditions/time_an/nadir_first_scan_a",
             "source_path": "time_an.nc:Nadir_First_scan_a",
@@ -24705,21 +23524,6 @@
                 "long_name": "time at SCANSYNC of the first scan contributing to each nadir image row",
                 "standard_name": "time",
                 "units": "microseconds since 2000-01-01T00:00:00Z"
-            }
-        },
-        {
-            "short_name": "oblique_first_pixel_a",
-            "target_path": "/conditions/time_an/oblique_first_pixel_a",
-            "source_path": "time_an.nc:OBLIQUE_FIRST_PIXEL_a",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": -2147483648,
-                "long_name": "first pixel acquisition in oblique view relative to SCANSYNC"
             }
         },
         {
@@ -24811,53 +23615,6 @@
             }
         },
         {
-            "short_name": "pixsync_a",
-            "target_path": "/conditions/time_an/pixsync_a",
-            "source_path": "time_an.nc:PIXSYNC_a",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "time sampling interval for pixels along each scan",
-                "units": "us"
-            }
-        },
-        {
-            "short_name": "scansync_an",
-            "target_path": "/conditions/time_an/scansync_an",
-            "source_path": "time_an.nc:SCANSYNC",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": -2147483648,
-                "long_name": "scan period, defined as a complete rotation of the scan mirrors consisting of exactly 3670 1km (or 7340 500m) pixel acquisitions",
-                "units": "us"
-            }
-        },
-        {
-            "short_name": "nadir_first_pixel_b",
-            "target_path": "/conditions/time_bn/nadir_first_pixel_b",
-            "source_path": "time_bn.nc:NADIR_FIRST_PIXEL_b",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": -2147483648,
-                "long_name": "first pixel acquisition in nadir view relative to SCANSYNC"
-            }
-        },
-        {
             "short_name": "nadir_first_scan_b",
             "target_path": "/conditions/time_bn/nadir_first_scan_b",
             "source_path": "time_bn.nc:Nadir_First_scan_b",
@@ -24943,21 +23700,6 @@
                 "long_name": "time at SCANSYNC of the first scan contributing to each nadir image row",
                 "standard_name": "time",
                 "units": "microseconds since 2000-01-01T00:00:00Z"
-            }
-        },
-        {
-            "short_name": "oblique_first_pixel_b",
-            "target_path": "/conditions/time_bn/oblique_first_pixel_b",
-            "source_path": "time_bn.nc:OBLIQUE_FIRST_PIXEL_b",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": -2147483648,
-                "long_name": "first pixel acquisition in oblique view relative to SCANSYNC"
             }
         },
         {
@@ -25049,53 +23791,6 @@
             }
         },
         {
-            "short_name": "pixsync_b",
-            "target_path": "/conditions/time_bn/pixsync_b",
-            "source_path": "time_bn.nc:PIXSYNC_b",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "time sampling interval for pixels along each scan",
-                "units": "us"
-            }
-        },
-        {
-            "short_name": "scansync_bn",
-            "target_path": "/conditions/time_bn/scansync_bn",
-            "source_path": "time_bn.nc:SCANSYNC",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": -2147483648,
-                "long_name": "scan period, defined as a complete rotation of the scan mirrors consisting of exactly 3670 1km (or 7340 500m) pixel acquisitions",
-                "units": "us"
-            }
-        },
-        {
-            "short_name": "nadir_first_pixel_i",
-            "target_path": "/conditions/time_in/nadir_first_pixel_i",
-            "source_path": "time_in.nc:NADIR_FIRST_PIXEL_i",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": -2147483648,
-                "long_name": "first pixel acquisition in nadir view relative to SCANSYNC"
-            }
-        },
-        {
             "short_name": "nadir_first_scan_i",
             "target_path": "/conditions/time_in/nadir_first_scan_i",
             "source_path": "time_in.nc:Nadir_First_scan_i",
@@ -25181,21 +23876,6 @@
                 "long_name": "time at SCANSYNC of the first scan contributing to each nadir image row",
                 "standard_name": "time",
                 "units": "microseconds since 2000-01-01T00:00:00Z"
-            }
-        },
-        {
-            "short_name": "oblique_first_pixel_i",
-            "target_path": "/conditions/time_in/oblique_first_pixel_i",
-            "source_path": "time_in.nc:OBLIQUE_FIRST_PIXEL_i",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": -2147483648,
-                "long_name": "first pixel acquisition in oblique view relative to SCANSYNC"
             }
         },
         {
@@ -25287,38 +23967,6 @@
             }
         },
         {
-            "short_name": "pixsync_i",
-            "target_path": "/conditions/time_in/pixsync_i",
-            "source_path": "time_in.nc:PIXSYNC_i",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "time sampling interval for pixels along each scan",
-                "units": "us"
-            }
-        },
-        {
-            "short_name": "scansync_in",
-            "target_path": "/conditions/time_in/scansync_in",
-            "source_path": "time_in.nc:SCANSYNC",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "one"
-                ]
-            },
-            "attributes": {
-                "_FillValue": -2147483648,
-                "long_name": "scan period, defined as a complete rotation of the scan mirrors consisting of exactly 3670 1km (or 7340 500m) pixel acquisitions",
-                "units": "us"
-            }
-        },
-        {
             "short_name": "stac_discovery",
             "target_path": "",
             "source_path": "xfdumanifest.xml",
@@ -25349,6 +23997,15 @@
                 "mapping": "processing_history",
                 "namespaces": "namespaces",
                 "path_template": "manifest_template_path"
+            }
+        },
+        {
+            "short_name": "other_metadata",
+            "target_path": "",
+            "source_path": "",
+            "item_format": "NcToAttr",
+            "accessor_config": {
+                "mapping": "other_metadata"
             }
         }
     ],
@@ -25391,7 +24048,7 @@
             ],
             "eopf:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
-            "eopf:processing_baseline": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline)",
+            "eopf:baseline": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline)",
             "eopf:type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productType",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
@@ -25726,6 +24383,85 @@
     },
     "other_metadata": {
         "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
+        "voltage_gain_applied_to_detector_signal_s1_an": "to_float(S1_quality_an.nc:S1_FEE_gain_an)",
+        "voltage_gain_applied_to_detector_signal_s2_an": "to_float(S2_quality_an.nc:S2_FEE_gain_an)",
+        "voltage_gain_applied_to_detector_signal_s3_an": "to_float(S3_quality_an.nc:S3_FEE_gain_an)",
+        "voltage_gain_applied_to_detector_signal_s1_ao": "to_float(S1_quality_ao.nc:S1_FEE_gain_ao)",
+        "voltage_gain_applied_to_detector_signal_s2_ao": "to_float(S2_quality_ao.nc:S2_FEE_gain_ao)",
+        "voltage_gain_applied_to_detector_signal_s3_ao": "to_float(S3_quality_ao.nc:S3_FEE_gain_ao)",
+        "integration_start_delay_in_microseconds_s1_an": "to_float(S1_quality_an.nc:S1_du_t_start_an)",
+        "integration_start_delay_in_microseconds_s1_ao": "to_float(S1_quality_ao.nc:S1_du_t_start_ao)",
+        "integration_start_delay_in_microseconds_s2_an": "to_float(S2_quality_an.nc:S2_du_t_start_an)",
+        "integration_start_delay_in_microseconds_s2_ao": "to_float(S2_quality_ao.nc:S2_du_t_start_ao)",
+        "integration_start_delay_in_microseconds_s3_an": "to_float(S3_quality_an.nc:S3_du_t_start_an)",
+        "integration_start_delay_in_microseconds_s3_ao": "to_float(S3_quality_ao.nc:S3_du_t_start_ao)",
+        "integration_start_delay_in_microseconds_s4_an": "to_float(S4_quality_an.nc:S4_du_t_start_an)",
+        "integration_start_delay_in_microseconds_s4_ao": "to_float(S4_quality_ao.nc:S4_du_t_start_ao)",
+        "integration_start_delay_in_microseconds_s5_an": "to_float(S5_quality_an.nc:S5_du_t_start_an)",
+        "integration_start_delay_in_microseconds_s5_ao": "to_float(S5_quality_ao.nc:S5_du_t_start_ao)",
+        "integration_start_delay_in_microseconds_s6_an": "to_float(S6_quality_an.nc:S6_du_t_start_an)",
+        "integration_start_delay_in_microseconds_s6_ao": "to_float(S6_quality_ao.nc:S6_du_t_start_ao)",
+        "integration_start_delay_in_microseconds_s4_bn": "to_float(S4_quality_bn.nc:S4_du_t_start_bn)",
+        "integration_start_delay_in_microseconds_s4_bo": "to_float(S4_quality_bo.nc:S4_du_t_start_bo)",
+        "integration_start_delay_in_microseconds_s5_bn": "to_float(S5_quality_bn.nc:S5_du_t_start_bn)",
+        "integration_start_delay_in_microseconds_s5_bo": "to_float(S5_quality_bo.nc:S5_du_t_start_bo)",
+        "integration_start_delay_in_microseconds_s6_bn": "to_float(S6_quality_bn.nc:S6_du_t_start_bn)",
+        "integration_start_delay_in_microseconds_s6_bo": "to_float(S6_quality_bo.nc:S6_du_t_start_bo)",
+        "integration_start_delay_in_microseconds_s7_in": "to_float(S7_quality_in.nc:S7_du_t_start_in)",
+        "integration_start_delay_in_microseconds_s7_io": "to_float(S7_quality_io.nc:S7_du_t_start_io)",
+        "integration_start_delay_in_microseconds_s8_in": "to_float(S8_quality_in.nc:S8_du_t_start_in)",
+        "integration_start_delay_in_microseconds_s8_io": "to_float(S8_quality_io.nc:S8_du_t_start_io)",
+        "integration_start_delay_in_microseconds_s9_in": "to_float(S9_quality_in.nc:S9_du_t_start_in)",
+        "integration_start_delay_in_microseconds_s9_io": "to_float(S9_quality_io.nc:S9_du_t_start_io)",
+        "integration_start_delay_in_microseconds_f2_in": "to_float(F2_quality_in.nc:F2_du_t_start_in)",
+        "integration_start_delay_in_microseconds_f2_io": "to_float(F2_quality_io.nc:F2_du_t_start_io)",
+        "integration_start_delay_in_microseconds_f1_fn": "to_float(F1_quality_fn.nc:F1_du_t_start_fn)",
+        "integration_start_delay_in_microseconds_f1_fo": "to_float(F1_quality_fo.nc:F1_du_t_start_fo)",
+        "adjustable_integration_time_in_microseconds_s4_an": "to_float(S4_quality_an.nc:S4_du_int_Time_an)",
+        "adjustable_integration_time_in_microseconds_s4_ao": "to_float(S4_quality_ao.nc:S4_du_int_Time_ao)",
+        "adjustable_integration_time_in_microseconds_s4_bo": "to_float(S4_quality_bo.nc:S4_du_int_Time_bo)",
+        "adjustable_integration_time_in_microseconds_s5_an": "to_float(S5_quality_an.nc:S5_du_int_Time_an)",
+        "adjustable_integration_time_in_microseconds_s5_ao": "to_float(S5_quality_ao.nc:S5_du_int_Time_ao)",
+        "adjustable_integration_time_in_microseconds_s6_an": "to_float(S6_quality_an.nc:S6_du_int_Time_an)",
+        "adjustable_integration_time_in_microseconds_s6_ao": "to_float(S6_quality_ao.nc:S6_du_int_Time_ao)",
+        "adjustable_integration_time_in_microseconds_s4_bn": "to_float(S4_quality_bn.nc:S4_du_int_Time_bn)",
+        "adjustable_integration_time_in_microseconds_s5_bn": "to_float(S5_quality_bn.nc:S5_du_int_Time_bn)",
+        "adjustable_integration_time_in_microseconds_s5_bo": "to_float(S5_quality_bo.nc:S5_du_int_Time_bo)",
+        "adjustable_integration_time_in_microseconds_s6_bn": "to_float(S6_quality_bn.nc:S6_du_int_Time_bn)",
+        "adjustable_integration_time_in_microseconds_s6_bo": "to_float(S6_quality_bo.nc:S6_du_int_Time_bo)",
+        "adjustable_integration_time_in_microseconds_s7_in": "to_float(S7_quality_in.nc:S7_du_int_Time_in)",
+        "adjustable_integration_time_in_microseconds_s7_io": "to_float(S7_quality_io.nc:S7_du_int_Time_io)",
+        "adjustable_integration_time_in_microseconds_s8_in": "to_float(S8_quality_in.nc:S8_du_int_Time_in)",
+        "adjustable_integration_time_in_microseconds_s8_io": "to_float(S8_quality_io.nc:S8_du_int_Time_io)",
+        "adjustable_integration_time_in_microseconds_s9_in": "to_float(S9_quality_in.nc:S9_du_int_Time_in)",
+        "adjustable_integration_time_in_microseconds_s9_io": "to_float(S9_quality_io.nc:S9_du_int_Time_io)",
+        "adjustable_integration_time_in_microseconds_f2_in": "to_float(F2_quality_in.nc:F2_du_int_Time_in)",
+        "adjustable_integration_time_in_microseconds_f2_io": "to_float(F2_quality_io.nc:F2_du_int_Time_io)",
+        "adjustable_integration_time_in_microseconds_f1_fn": "to_float(F1_quality_fn.nc:F1_du_int_Time_fn)",
+        "adjustable_integration_time_in_microseconds_f1_fo": "to_float(F1_quality_fo.nc:F1_du_int_Time_fo)",
+        "L0_offset_between_scan_index_and_ISP_scan_count_an": "to_int(indices_an.nc:l0_scan_offset_an)",
+        "L0_offset_between_scan_index_and_ISP_scan_count_bn": "to_int(indices_bn.nc:l0_scan_offset_bn)",
+        "L0_offset_between_scan_index_and_ISP_scan_count_in": "to_int(indices_in.nc:l0_scan_offset_in)",
+        "L0_offset_between_scan_index_and_ISP_scan_count_fn": "to_int(indices_fn.nc:l0_scan_offset_fn)",
+        "L0_offset_between_scan_index_and_ISP_scan_count_ao": "to_int(indices_ao.nc:l0_scan_offset_ao)",
+        "L0_offset_between_scan_index_and_ISP_scan_count_bo": "to_int(indices_bo.nc:l0_scan_offset_bo)",
+        "L0_offset_between_scan_index_and_ISP_scan_count_io": "to_int(indices_io.nc:l0_scan_offset_io)",
+        "L0_offset_between_scan_index_and_ISP_scan_count_fo": "to_int(indices_fo.nc:l0_scan_offset_fo)",
+        "calibration_time": "to_unix_time(viscal.nc:calibration_time)",
+        "monitor_diode_noise_counts": "to_int(viscal.nc:monitor_SD)",
+        "monitor_diode_average_counts": "to_int(viscal.nc:monitor_mean)",
+        "a_nadir_first_pixel_acquisition_time": "time_an.nc:NADIR_FIRST_PIXEL_a",
+        "b_nadir_first_pixel_acquisition_time": "time_bn.nc:NADIR_FIRST_PIXEL_b",
+        "i_nadir_first_pixel_acquisition_time": "time_in.nc:NADIR_FIRST_PIXEL_i",
+        "a_oblique_first_pixel_acquisition_time": "time_an.nc:OBLIQUE_FIRST_PIXEL_a",
+        "b_oblique_first_pixel_acquisition_time": "time_bn.nc:OBLIQUE_FIRST_PIXEL_b",
+        "i_oblique_first_pixel_acquisition_time": "time_in.nc:OBLIQUE_FIRST_PIXEL_i",
+        "pixel_time_sampling_interval_along_scan_a_in_microseconds": "time_an.nc:PIXSYNC_a",
+        "pixel_time_sampling_interval_along_scan_b_in_microseconds": "time_bn.nc:PIXSYNC_b",
+        "pixel_time_sampling_interval_along_scan_i_in_microseconds": "time_in.nc:PIXSYNC_i",
+        "an_scan_period_in_microseconds": "time_an.nc:SCANSYNC",
+        "bn_scan_period_in_microseconds": "time_bn.nc:SCANSYNC",
+        "in_scan_period_in_microseconds": "time_in.nc:SCANSYNC",
         "data_information": {
             "measurement_accuracy": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:measurementAccuracy",
             "accuracy_reference": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:accuracyReference"

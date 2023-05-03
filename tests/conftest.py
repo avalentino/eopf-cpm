@@ -284,9 +284,9 @@ def S1_L0_EW_ZIP(request):
     return request.param
 
 
-# S2A_OPER_PRD_MSIL0P_PDMC_20220803T144026_R123_V20220803T113642_20220803T113704.SAFE
-# @glob_fixture("S2*_*_0_*.SAFE")
-@glob_fixture("S2*_OPER_PRD_*.SAFE")
+# S2B_OPER_MSI_L0__DS_2BPS_20221223T230531_S20221223T220352_N05.09
+# @glob_fixture("S2[A-Z]_OPER_MSI_L0__DS_[0-9A-Z]{4}_[0-9]{8}T[0-9]{6}_S[0-9]{8}T[0-9]{6}_N[0-9]{2}\.[0-9]{2}[^zarr]")
+@glob_fixture("S2*_OPER_MSI_L0__DS_*_*_N*[!.zarr]")
 def S2_L0(request):
     """Path to a S2 LEVEL 0 product"""
     return request.param

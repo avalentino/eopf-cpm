@@ -1,7 +1,7 @@
 {
     "recognition": {
         "filename_pattern": "S3._SR_1_SRA_BS.*SEN3",
-        "product_type": "SR_1_SRA_BS",
+        "product_type": "S3AHRL1B",
         "version": "0.0.0"
     },
     "data_mapping": [

@@ -25,6 +25,7 @@ import numpy as np
 
 from eopf.exceptions import StoreNotOpenError
 
+from ...logging import EOLogFactory
 from ..utils import (
     env_context_eopf,
     fs_match_path,
@@ -69,7 +70,7 @@ class SafeHierarchy(EOProductStore):
         raise NotImplementedError()
 
     # docstr-coverage: inherited
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         pass
 
     # docstr-coverage: inherited
@@ -98,14 +99,14 @@ class SafeHierarchy(EOProductStore):
 
         if key in ["", "/"]:
             return EOGroup()
-        raise KeyError("Invalid store group name")
+        raise KeyError(f"Invalid store group name: {key}")
 
     def __len__(self) -> int:
         return len(set(iter(self)))  # Non trivial since _child_lazy_list is lazy.
 
     def _add_child(self, child_name: str, lazy_optional_check: Optional[Callable[[], bool]] = None) -> None:
         if not child_name:
-            raise KeyError("Invalid store group name")
+            raise KeyError(f"Invalid store child name given : {child_name}")
         self._optional_child_dict[child_name] = lazy_optional_check
 
 
@@ -302,7 +303,7 @@ class EOSafeStore(EOProductStore):
             self._reverse_parameters_transformations = reverse_parameters_transformations
         # FIXME Need to think of a way to manage urlak ospath on windows. Especially with the path in the json.
         super().__init__(url)
-        self._accessor_manager = SafeMappingManager(url, store_factory, mapping_factory, self._reconversion_attrs)
+        self._mapping_manager = SafeMappingManager(url, store_factory, mapping_factory, self._reconversion_attrs)
         self._fs_map_access: Optional[fsspec.FSMap] = None
         self._custom_chunk_size: Optional[dict[str, int]] = None
         self._scale_and_mask = True
@@ -310,8 +311,8 @@ class EOSafeStore(EOProductStore):
     def __delitem__(self, key: str) -> None:
         if self.status is StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
-        for safe_path, accessor_path in self._accessor_manager.split_target_path(key):
-            mapping_match_list = self._accessor_manager.get_accessors_from_mapping(safe_path)
+        for safe_path, accessor_path in self._mapping_manager.split_target_path(key):
+            mapping_match_list = self._mapping_manager.get_accessors_from_mapping(safe_path)
             for accessor, config_accessor_path, _ in mapping_match_list:
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
@@ -329,8 +330,8 @@ class EOSafeStore(EOProductStore):
 
             eo_obj_list.append(EOGroup(attrs={EOProduct._TYPE_ATTR_STR: self.product_type}))
         last_error = None
-        for safe_path, accessor_path in self._accessor_manager.split_target_path(key):
-            mapping_match_list = self._accessor_manager.get_accessors_from_mapping(safe_path)
+        for safe_path, accessor_path in self._mapping_manager.split_target_path(key):
+            mapping_match_list = self._mapping_manager.get_accessors_from_mapping(safe_path)
             for accessor, config_accessor_path, config in mapping_match_list:
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
@@ -351,7 +352,7 @@ class EOSafeStore(EOProductStore):
             eo_obj = self._eo_object_merge(*eo_obj_list)
             if isinstance(eo_obj, EOVariable):
                 eo_obj = mask_scaled(eo_obj, scale_and_mask=self._scale_and_mask)
-                eo_obj = self._accessor_manager.rechunk(eo_obj, self._custom_chunk_size)
+                eo_obj = self._mapping_manager.rechunk(eo_obj, self._custom_chunk_size)
             return eo_obj
         except NotImplementedError as e:
             raise NotImplementedError("failed accessing key " + key + ": " + str(e)) from e
@@ -367,8 +368,8 @@ class EOSafeStore(EOProductStore):
     def __setitem__(self, key: str, value: "EOObject") -> None:
         if self.status is StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
-        for safe_path, accessor_path in self._accessor_manager.split_target_path(key):
-            mapping_match_list = self._accessor_manager.get_accessors_from_mapping(safe_path)
+        for safe_path, accessor_path in self._mapping_manager.split_target_path(key):
+            mapping_match_list = self._mapping_manager.get_accessors_from_mapping(safe_path)
             for accessor, config_accessor_path, conf in mapping_match_list:
                 value = self._reverse_apply_mapping_properties(value, conf)
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
@@ -381,14 +382,14 @@ class EOSafeStore(EOProductStore):
     # docstr-coverage: inherited
     def close(self) -> None:
         super().close()
-        self._accessor_manager.close_all()
+        self._mapping_manager.close_all()
 
     # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
         if self.status is StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
-        for safe_path, accessor_path in self._accessor_manager.split_target_path(path):
-            mapping_match_list = self._accessor_manager.get_accessors_from_mapping(safe_path)
+        for safe_path, accessor_path in self._mapping_manager.split_target_path(path):
+            mapping_match_list = self._mapping_manager.get_accessors_from_mapping(safe_path)
             for accessor, config_accessor_path, _ in mapping_match_list:
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
@@ -401,8 +402,8 @@ class EOSafeStore(EOProductStore):
     def is_variable(self, path: str) -> bool:
         if self.status is StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
-        for safe_path, accessor_path in self._accessor_manager.split_target_path(path):
-            mapping_match_list = self._accessor_manager.get_accessors_from_mapping(safe_path)
+        for safe_path, accessor_path in self._mapping_manager.split_target_path(path):
+            mapping_match_list = self._mapping_manager.get_accessors_from_mapping(safe_path)
             for accessor, config_accessor_path, _ in mapping_match_list:
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
@@ -416,8 +417,8 @@ class EOSafeStore(EOProductStore):
         if self.status is StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
         key_set: set[str] = set()
-        for safe_path, accessor_path in self._accessor_manager.split_target_path(path):
-            mapping_match_list = self._accessor_manager.get_accessors_from_mapping(safe_path)
+        for safe_path, accessor_path in self._mapping_manager.split_target_path(path):
+            mapping_match_list = self._mapping_manager.get_accessors_from_mapping(safe_path)
             for accessor, config_accessor_path, _ in mapping_match_list:
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
@@ -427,16 +428,18 @@ class EOSafeStore(EOProductStore):
 
     @property
     def product_type(self) -> str:
-        return self._accessor_manager.product_type
+        return self._mapping_manager.product_type
 
     # docstr-coverage: inherited
     def open(
         self,
         mode: str = "r",
-        storage_options: dict[str, Any] = {},
+        storage_options: Optional[dict[str, Any]] = None,
         chunk_sizes: Optional[dict[str, int]] = None,
         **kwargs: Any,
     ) -> None:
+        if storage_options is None:
+            storage_options = {}
         # Must not read the product mapping between  super.open and accessor.open
         # Otherwise Hierachy accessor are opened twice.
         super().open()
@@ -447,7 +450,7 @@ class EOSafeStore(EOProductStore):
                 client = storage_options["client_kwargs"]
                 storage_options.clear()
                 storage_options = dict(s3={"key": key, "secret": secret, "client_kwargs": client})
-        self._accessor_manager.open_all(mode, fsspec_kwargs=storage_options, **kwargs)
+        self._mapping_manager.open_all(mode, fsspec_kwargs=storage_options, **kwargs)
         self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
         self._custom_chunk_size = chunk_sizes
         self._open_kwargs = kwargs
@@ -466,8 +469,8 @@ class EOSafeStore(EOProductStore):
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
         if self.status is StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
-        for safe_path, accessor_path in self._accessor_manager.split_target_path(group_path):
-            mapping_match_list = self._accessor_manager.get_accessors_from_mapping(safe_path)
+        for safe_path, accessor_path in self._mapping_manager.split_target_path(group_path):
+            mapping_match_list = self._mapping_manager.get_accessors_from_mapping(safe_path)
             for accessor, config_accessor_path, _ in mapping_match_list:
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
@@ -701,6 +704,7 @@ class SafeMappingManager:
         mapping_factory: EOMappingFactory,
         reconversion_attrs: Any = None,
     ) -> None:
+        self._LOGGER = EOLogFactory().get_log()
         # FIXME Need to think of a way to manage urlak ospath on windows. Especially with the path in the json.
         self._url = url
         self._store_factory = store_factory
@@ -779,7 +783,6 @@ class SafeMappingManager:
                 accessor_local_path = accessor_source_split[1]
             else:
                 accessor_local_path = conf.get("local_path")
-
             accessor = self._get_accessor(
                 accessor_file_regex,
                 conf[self.CONFIG_FORMAT],
@@ -805,6 +808,7 @@ class SafeMappingManager:
             # FIXME Should probably check if the accessor is open intead of seting it to None
             # FIXME when opeing fail, otherwise we can't reopen it later with another mode.
             if accessor.status != StorageStatus.OPEN:
+                self._LOGGER.debug(f"Opening accessor : {accessor} {_accessor_config}")
                 accessor.open(mode, **_accessor_config, **kwargs)
 
     @property
@@ -859,7 +863,7 @@ class SafeMappingManager:
         file_path = self.REGEX_PATTERN.sub("PATTERN", file_path)
         file_path = file_path.replace(".*", "FILL")
         file_path = file_path.replace("*", "STAR")
-        if self.product_type in ["S2MSINOL1C", "S2MSINOL2A"]:
+        if self.product_type in ["S2MSIL1C", "S2MSIL2A"]:
             if "GRANULE" in file_path:
                 try:
                     product_name = self._reconversion_attrs["properties"]["eopf:product"]["name"]
@@ -888,7 +892,7 @@ class SafeMappingManager:
                 except KeyError:
                     datastrip = "UNKNOWN"
                 file_path = file_path.replace("PATTERNSTAR", datastrip)
-        elif self.product_type in ["S1SARSMOCN", "S1SARIWOCN"]:
+        elif self.product_type in ["S1SSMOCN", "S1SIWOCN"]:
             try:
                 file_name = self._reconversion_attrs["dataset"][:-2]
             except KeyError:
@@ -910,7 +914,6 @@ class SafeMappingManager:
         """
         if self._fs_map_access is None:
             raise StoreNotOpenError("Store must be open before access to it")
-
         mapped_store: Optional[EOProductStore]
         accessor_id = f"{item_format}:{file_path}"
         if accessor_id not in self._accessor_map:

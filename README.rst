@@ -6,16 +6,49 @@ EOPF CPM: Earth Observation Platform framework for python developers
 |docstr-coverage|
 
 
-The **EOPF Core Python Modules (EOPF-CPM)** is python package gathering the best-in-class open-source python modules in
-a harmonized framework intended for the re-engineering of the operational Level-0, Level-1 and Level-2
-processors for the instruments on-board of the Copernicus Sentinel-1, Sentinel-2, Sentinel-3 (Land) missions,
-providing features such as:
+Introduction
+=============
 
-   * Writing to different external representations, formats and file systems, starting from the in-memory representation.
-   * Reading from different external representations.
+The **EOPF Core Python Modules (EOPF-CPM)** is python package gathering the best-in-class open-source python modules in
+a harmonized framework intended for the development of image processors. Particularly the re-engineering of the
+operational Level-0, Level-1 and Level-2 processors for the instruments on-board of the Copernicus Sentinel-1, Sentinel-2, Sentinel-3 (Land) missions.
+It is providing features such as:
+
+   * A generic product representation EOProduct compatible with the UNIDATA CDM model with utilities library allowing:
+            * Writing an EOProduct to different external representations, formats and file systems.
+            * Reading an EOProduct from different external representations including the legacy file format (mostly SAFE).
    * Distributed and parallel computing based on dask.
-   * Logging and tracing.
+   * Logging and tracing tools.
    * Processors triggering and workflows definition.
+
+
+Installation
+=============
+
+See https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/installation.html for installation documentation
+
+Contributing
+============
+
+See https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/developer-guide/index.html for developer documentation
+
+
+API Reference
+=============
+
+See https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/api/eopf.html for the latest release API
+
+License
+=======
+
+EOPF CPM is licensed under the Apache License, Version 2.0. See LICENSE.txt for the full license text.
+
+
+Copyright
+=========
+
+Copyright (C)  2021-2023 ESA
+
 
 
 .. |pipeline| image:: https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/badges/main/pipeline.svg

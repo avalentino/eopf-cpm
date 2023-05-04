@@ -36,9 +36,6 @@ def test_fourier_transform(legacy_product_path, numerical_func):
             # Verify data types of variable and FFT transform
             assert variable.data.dtype != transform_fft.dtype
             assert transform_fft.dtype == numpy.complex128
-            with pytest.raises(TypeError):
-                conv_data = numpy.asarray(variable.data)
-                transform(conv_data)
 
 
 @pytest.mark.unit

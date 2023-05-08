@@ -170,7 +170,7 @@ spell-check:
     - pip install .[doc]
 
     # Check for spelling warnings.
-    - sphinx-build -b spelling docs/source docs/build/spelling
+    - sphinx-build -b spelling -d /tmp/eopf-cpm/doctrees docs/source docs/build/spelling
 
     # Is there any spell warnings?
     - SPELL_WARNINGS=`find docs/build/spelling -type f -name "*.spelling" -exec cat {} \; | wc -l`
@@ -225,7 +225,7 @@ build-doc:
     - sed -i s+'release = __version__'+"release = \"${BRANCH_NAME}\""+ docs/source/conf.py
     - grep 'release =' docs/source/conf.py
 
-    - sphinx-build docs/source docs/build/html
+    - sphinx-build -d /tmp/eopf-cpm/doctrees docs/source docs/build/html
   artifacts:
     expire_in: 1h
     paths:

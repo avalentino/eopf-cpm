@@ -192,7 +192,7 @@ class EOProduct(EOContainer):
         timeline_tag = "X"
         if attributes_dict_properties["eopf:timeline"] in ["NRT", "24H", "STC"]:
             timeline_tag = "T"
-        elif attributes_dict_properties["eopf:timeline"] in ["NTC"]:
+        elif attributes_dict_properties["eopf:timeline"] in ["NTC", "NT"]:
             timeline_tag = "S"
         else:
             raise StoreMissingAttr("Unrecognized eopf:timeline attribute, should be NRT/24H/STC/NTC")

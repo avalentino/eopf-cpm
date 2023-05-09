@@ -30,9 +30,13 @@ def rechunk_array(data: dask.array.Array, **kwargs: Any) -> dask.array.Array:
         if len(chunk_size[axis]) > 2:
             return data.rechunk({axis: -1}, block_size_limit=1e8)
     else:
-        # Rechunk the first 2 dimensions (row/columns) if needed
-        if len(chunk_size[0]) > 2 and len(chunk_size[1]) > 2:
-            return data.rechunk({0: -1, 1: -1}, block_size_limit=1e8)
+        if len(data.shape) < 2:
+            chunks = {0: -1}
+            return data.rechunk(chunks, block_size_limit=1e8)
+        else:
+            chunks = {0: -1, 1: -1}
+            if len(chunk_size[0]) > 2 and len(chunk_size[1]) > 2:
+                return data.rechunk(chunks, block_size_limit=1e8)
     # No need for rechunk
     return data
 

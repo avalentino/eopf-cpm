@@ -3,8 +3,6 @@ from typing import Any
 import dask.array
 import scipy.fft
 
-from eopf.numerical.utils import rechunk_array
-
 
 def fft(data: dask.array.Array, **kwargs: Any) -> dask.array.Array:
     """
@@ -45,9 +43,9 @@ def fft(data: dask.array.Array, **kwargs: Any) -> dask.array.Array:
         is_eov = True
     axis = kwargs.get("axis", -1)  # get a specific axis, -1 othwerise (select all)
     if is_eov:
-        rechunked_data = rechunk_array(data.data, axis=axis)  # type: ignore
+        rechunked_data = data.data.rechunk({axis: -1}, block_size_limit=1e8)  # type: ignore
     else:
-        rechunked_data = rechunk_array(data, axis=axis)
+        rechunked_data = data.rechunk({axis: -1}, block_size_limit=1e8)
     # Register scipy.fft and force dask.array to map it
     scipy_fft = dask.array.fft.fft_wrap(scipy.fft.fft)
     if is_eov:
@@ -101,9 +99,9 @@ def ifft(data: dask.array.Array, **kwargs: Any) -> dask.array.Array:
         is_eov = True
     axis = kwargs.get("axis", -1)  # get a specific axis, -1 othwerise (select all)
     if is_eov:
-        rechunked_data = rechunk_array(data.data, axis=axis)  # type: ignore
+        rechunked_data = data.data.rechunk({axis: -1}, block_size_limit=1e8)  # type: ignore
     else:
-        rechunked_data = rechunk_array(data, axis=axis)
+        rechunked_data = data.rechunk({axis: -1}, block_size_limit=1e8)
     # Register scipy.fft and force dask.array to map it
     scipy_fft = dask.array.fft.fft_wrap(scipy.fft.ifft)
     if is_eov:
@@ -161,9 +159,9 @@ def fft2d(data: dask.array.Array, **kwargs: Any) -> dask.array.Array:
         is_eov = True
     # remove chunking to be able to appy fft2
     if is_eov:
-        rechunked_data = rechunk_array(data.data)  # type: ignore
+        rechunked_data = data.data.rechunk({0: -1, 1: -1})  # type: ignore
     else:
-        rechunked_data = rechunk_array(data)
+        rechunked_data = data.rechunk({0: -1, 1: -1})
     if is_eov:
         return EOVariable(
             name=data.name,  # type: ignore
@@ -219,9 +217,9 @@ def ifft2d(data: dask.array.Array, **kwargs: Any) -> dask.array.Array:
         is_eov = True
     # remove chunking to be able to apply ifft2
     if is_eov:
-        rechunked_data = rechunk_array(data.data)  # type: ignore
+        rechunked_data = data.data.rechunk({0: -1, 1: -1})  # type: ignore
     else:
-        rechunked_data = rechunk_array(data)
+        rechunked_data = data.rechunk({0: -1, 1: -1})
     if is_eov:
         return EOVariable(
             name=data.name,  # type: ignore

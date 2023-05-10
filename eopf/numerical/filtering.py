@@ -4,8 +4,6 @@ import dask.array
 import numpy
 import scipy.signal
 
-from eopf.numerical.utils import rechunk_array
-
 
 def low_pass_filter(
     order: int, signal: Union[dask.array.Array, numpy.ndarray[Any, Any], List[Any]], **kwargs: Any
@@ -247,9 +245,11 @@ def apply_fir_filter(
     axis = kwargs.get("axes", 0)  # default set to 0 or None? axes not axis !! fftconvolve docs
     if hasattr(input_signal_1, "chunks") and hasattr(input_signal_2, "chunks"):
         if len(input_signal_1[axis].chunks) > 1:
-            input_signal_1 = rechunk_array(input_signal_1, axis=axis)  # type: ignore
+            # input_signal_1 = rechunk_array(input_signal_1, axis=axis)  # type: ignore
+            input_signal_1 = input_signal_1.rechunk({axis: -1})  # type: ignore
         if len(input_signal_2[axis].chunks) > 1:
-            input_signal_2 = rechunk_array(input_signal_2, axis=axis)  # type: ignore
+            # input_signal_2 = rechunk_array(input_signal_2, axis=axis)  # type: ignore
+            input_signal_2 = input_signal_2.rechunk({axis: -1})  # type: ignore
     return scipy.signal.fftconvolve(input_signal_1, input_signal_2, **kwargs)
     # WIP
     # if hasattr(input_signal_1, "chunks") and hasattr(input_signal_2, "chunks"):
@@ -297,5 +297,6 @@ def apply_iir_filter(
     axis = kwargs.get("axis", None)
     if hasattr(input_array, "chunks"):
         if len(input_array.chunks) > 1:
-            input_array = rechunk_array(input_array, axis=axis)
+            # input_array = rechunk_array(input_array, axis=axis)
+            input_array = input_array.rechunk({axis: -1})
     return scipy.signal.filtfilt(numerator, denominator, input_array, **kwargs)

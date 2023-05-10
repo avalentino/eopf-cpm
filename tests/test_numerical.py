@@ -7,7 +7,6 @@ from pytest_lazyfixture import lazy_fixture
 from eopf.numerical.fitting import polynomial_fitting, polynomial_fitting_parralell
 from eopf.numerical.fourier import fft, fft2d, ifft, ifft2d
 from eopf.numerical.interpolate import linear1d, nearest1d
-from eopf.numerical.utils import rechunk_array
 from eopf.product.core import EOProduct
 from eopf.product.store import EOSafeStore
 
@@ -162,7 +161,7 @@ def test_numerical_rechunking(legacy_product_path):
         product.load()
         variable = product[product.short_names["oa03_radiance"]].data
         # Rechunk on specified axis
-        chunked_variable = rechunk_array(variable, axis=0)
+        chunked_variable = variable.rechunk({0: -1})
         # Verify if variable is chunked on axis 0
         assert len(variable.chunks[0]) > 1
         # Verify if rechunked variable is not chunked on axis 0
@@ -173,7 +172,7 @@ def test_numerical_rechunking(legacy_product_path):
         # verify if data integrity is mentained.
         assert numpy.array_equal(variable, chunked_variable)
         # Rechunk on both axes
-        chunked_variable = rechunk_array(variable)
+        chunked_variable = variable.rechunk({0: -1, 1: -1})
         assert len(chunked_variable.chunks[0]) == 1 and len(chunked_variable.chunks[1]) == 1
         # Both axes rechunked, therefore input-output chunks are different
         assert variable.chunks[0] != chunked_variable.chunks[0]

@@ -1,6 +1,6 @@
 {
   "recognition":{
-     "filename_pattern":"S3.?_.+_0_.*SEN3|S3___L0_.*SAFE",
+     "filename_pattern":"S3.?_.+_0_.*SEN3|S3___L0_.*",
      "product_type":"S3___L0_",
      "version":"TODO"
   },

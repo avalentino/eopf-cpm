@@ -1,6 +1,6 @@
 {
     "recognition": {
-        "filename_pattern": "S3._SL_2_LST.*SEN3",
+        "filename_pattern": "S3._SL_2_LST.*SEN3|S3SLSLST.*",
         "product_type": "S3SLSLST",
         "version": "004"
     },

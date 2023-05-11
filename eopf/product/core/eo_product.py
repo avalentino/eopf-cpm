@@ -190,7 +190,7 @@ class EOProduct(EOContainer):
         platform_unit = attributes_dict_properties["platform"][-1]
         relative_orbit = attributes_dict_properties["sat:relative_orbit"]
         timeline_tag = "X"
-        if attributes_dict_properties["eopf:timeline"] in ["NR", "NRT", "24H", "STC"]:
+        if attributes_dict_properties["eopf:timeline"] in ["NR", "NRT", "24H", "STC", "ST"]:
             timeline_tag = "T"
         elif attributes_dict_properties["eopf:timeline"] in ["NTC", "NT"]:
             timeline_tag = "S"

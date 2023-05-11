@@ -32,6 +32,8 @@ def convert_file(
         target_kwargs = {}
     if source_kwargs is None:
         source_kwargs = {}
+    if source_filename.endswith(os.path.sep):
+        source_filename = source_filename[:-1]
     file_extension = os.path.splitext(source_filename)[-1]
     if file_extension == ".zarr":
         source_store: store.EOProductStore = store.EOZarrStore(source_filename)

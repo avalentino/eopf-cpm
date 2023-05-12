@@ -866,7 +866,7 @@ class SafeMappingManager:
         if self.product_type in ["S2MSIL1C", "S2MSIL2A"]:
             if "GRANULE" in file_path:
                 try:
-                    product_name = self._reconversion_attrs["properties"]["eopf:product"]["name"]
+                    product_name = self._reconversion_attrs["id"]
                 except KeyError:
                     product_name = ""
 
@@ -877,7 +877,7 @@ class SafeMappingManager:
                 if match:
                     # get the absolute orbit from the reconversion_attrs
                     if self._reconversion_attrs and isinstance(self._reconversion_attrs, dict):
-                        abs_orbit_number = "A" + self._reconversion_attrs["absolute_orbit_number"]
+                        abs_orbit_number = "A" + str(self._reconversion_attrs["properties"]["sat:absolute_orbit"])
                     else:
                         abs_orbit_number = "UNKNOWN"
                     # compute tile name

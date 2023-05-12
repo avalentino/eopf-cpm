@@ -1,6 +1,6 @@
 {
     "recognition": {
-        "filename_pattern": "S2._MSIL1C_.*SAFE",
+        "filename_pattern": "S2._MSIL1C_.*SAFE|S2MSIL1C.*",
         "product_type": "S2MSIL1C",
         "version": "04.00"
     },

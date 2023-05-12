@@ -577,7 +577,6 @@ class EOCogStoreLOCAL(EOProductStore):
             # write the COG file
             value._data.rio.to_raster(
                 cog_path,
-                tiled=False,
                 lock=self._lock,
                 driver=self._driver,
                 dtype=value._data.dtype,
@@ -605,7 +604,6 @@ class EOCogStoreLOCAL(EOProductStore):
                 # write the COG file
                 raster.rio.to_raster(
                     cog_path,
-                    tiled=False,
                     lock=self._lock,
                     driver="COG",
                     dtype=value._data.dtype,

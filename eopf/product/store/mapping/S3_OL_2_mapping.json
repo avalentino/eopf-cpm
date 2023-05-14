@@ -1,6 +1,6 @@
 {
   "recognition": {
-    "filename_pattern": "S3._OL_2_LFR.*SEN3",
+    "filename_pattern": "S3._OL_2_LFR.*SEN3|S3OLCLFR.*",
     "product_type": "S3OLCLFR"
   },
   "chunk_sizes": {

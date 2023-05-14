@@ -1,6 +1,6 @@
 {
     "recognition": {
-        "filename_pattern": "S3._SL_1_RBT.*SEN3",
+        "filename_pattern": "S3._SL_1_RBT.*SEN3|S3SLSRBT.*",
         "product_type": "S3SLSRBT",
         "version": "TODO"
     },

@@ -1,6 +1,6 @@
 {
   "recognition": {
-    "filename_pattern": "S3._SR_2_LAN.*SEN3",
+    "filename_pattern": "S3._SR_2_LAN.*SEN3|S3AHRL2H.*",
     "product_type": "S3AHRL2H"
   },
   "data_mapping": [

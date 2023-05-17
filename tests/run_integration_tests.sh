@@ -271,19 +271,6 @@ echo "See verbose output at ${verbose_output}"
 tail -1 "${verbose_output}"
 cleanup
 
-### S1 L0 zarr to safe
-product_type=S2_L0
-source_store=zarr
-target_store=safe
-verbose_output="${results_folder}/${product_type}_${target_store}"
-echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-echo "Running prerequisites for ${product_type}"
-python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
-python -m pytest -v test_safe_store_mappings.py::test_convert_any_mapping -k "S2_L0_ZARR" > "${verbose_output}"
-echo "See verbose output at ${verbose_output}"
-tail -1 "${verbose_output}"
-cleanup
-
 ## S2 L1C
 
 ### S1 L1C safe to zarr

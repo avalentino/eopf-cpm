@@ -272,6 +272,7 @@ tail -1 "${verbose_output}"
 cleanup
 
 ### S1 L0 zarr to safe
+product_type=S2_L0
 source_store=zarr
 target_store=safe
 verbose_output="${results_folder}/${product_type}_${target_store}"

@@ -58,10 +58,8 @@ license = {file = "LICENSE"}
 
 [project.optional-dependencies]
 cluster-plugin = [
-    "dask-kubernetes ==2022.7.0",
     "dask-jobqueue ==0.8.1",
     "dask-gateway ==2022.6.1",
-    "dask-yarn ==0.9"
 ]
 tests = [
     "pytest ==7.3.0",

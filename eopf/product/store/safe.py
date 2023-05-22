@@ -8,6 +8,7 @@ from typing import (
     TYPE_CHECKING,
     Any,
     Callable,
+    Dict,
     Hashable,
     Iterator,
     List,
@@ -24,6 +25,7 @@ import numpy as np
 
 from eopf.exceptions import StoreNotOpenError
 
+from ...logging import EOLogFactory
 from ..utils import (
     env_context_eopf,
     fs_match_path,
@@ -68,7 +70,7 @@ class SafeHierarchy(EOProductStore):
         raise NotImplementedError()
 
     # docstr-coverage: inherited
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         pass
 
     # docstr-coverage: inherited
@@ -97,18 +99,76 @@ class SafeHierarchy(EOProductStore):
 
         if key in ["", "/"]:
             return EOGroup()
-        raise KeyError("Invalid store group name")
+        raise KeyError(f"Invalid store group name: {key}")
 
     def __len__(self) -> int:
         return len(set(iter(self)))  # Non trivial since _child_lazy_list is lazy.
 
     def _add_child(self, child_name: str, lazy_optional_check: Optional[Callable[[], bool]] = None) -> None:
         if not child_name:
-            raise KeyError("Invalid store group name")
+            raise KeyError(f"Invalid store child name given : {child_name}")
         self._optional_child_dict[child_name] = lazy_optional_check
 
 
 # Safe store parameters transformations:
+
+
+def _transformation_expand_dims(eo_obj: "EOObject", parameter: Dict[str, Any]) -> "EOObject":
+    """Expand dims of EOVariables data
+
+    Parameters
+    ----------
+    eo_obj: EOObject
+
+    parameter: Union[int, Tuple[int]]
+        A list or tuple of data dimensions
+    """
+    import dask.array as da
+
+    from eopf.product.core import EOVariable
+
+    if isinstance(eo_obj, EOVariable):
+        if "axis" not in parameter or "dimensions" not in parameter:
+            raise KeyError("Missing parameters")
+        eov = EOVariable(
+            name=eo_obj.name,
+            data=da.expand_dims(eo_obj.data, axis=tuple(parameter["axis"])),
+            attrs=eo_obj.attrs,
+            dims=parameter["dimensions"],
+            parent=eo_obj.parent,
+        )
+        return eov
+    else:
+        return eo_obj
+
+
+def _transformation_squeeze(eo_obj: "EOObject", parameter: Dict[str, Any]) -> "EOObject":
+    """Squeeze EOVariables data such that dims of value 1 are removed
+
+    Parameters
+    ----------
+    eo_obj: EOObject
+
+    parameter: Union[int, Tuple[int]]
+        A list or tuple of data dimensions
+    """
+    import dask.array as da
+
+    from eopf.product.core import EOVariable
+
+    if isinstance(eo_obj, EOVariable):
+        if "axis" not in parameter or "dimensions" not in parameter:
+            raise KeyError("Missing parameters")
+        eov = EOVariable(
+            name=eo_obj.name,
+            data=da.squeeze(eo_obj.data, axis=tuple(parameter["axis"])),
+            attrs=eo_obj.attrs,
+            dims=parameter["dimensions"],
+            parent=eo_obj.parent,
+        )
+        return eov
+    else:
+        return eo_obj
 
 
 def _transformation_transpose(eo_obj: "EOObject", parameter: Union[List[int], Tuple[int]]) -> "EOObject":
@@ -211,6 +271,12 @@ class EOSafeStore(EOProductStore):
         ("sub_array", _transformation_sub_array),
         ("pack_bits", _transformation_pack_bits),
         ("transpose", _transformation_transpose),
+        ("squeeze", _transformation_squeeze),
+        ("dimensions", _transformation_dimensions),  # dimensions should be after dimension dependant tranfo
+    ]
+    DEFAULT_REVERSE_PARAMETERS_TRANSFORMATIONS_LIST: list[tuple[str, Callable[["EOObject", Any], "EOObject"]]] = [
+        ("transpose", _transformation_transpose),
+        ("expand_dims", _transformation_expand_dims),
         ("dimensions", _transformation_dimensions),  # dimensions should be after dimension dependant tranfo
     ]
 
@@ -221,6 +287,7 @@ class EOSafeStore(EOProductStore):
         store_factory: Optional[EOStoreFactory] = None,
         mapping_factory: Optional[EOMappingFactory] = None,
         parameters_transformations: Optional[list[tuple[str, Callable[["EOObject", Any], "EOObject"]]]] = None,
+        reverse_parameters_transformations: Optional[list[tuple[str, Callable[["EOObject", Any], "EOObject"]]]] = None,
     ) -> None:
         if store_factory is None:
             store_factory = EOStoreFactory(default_stores=True)
@@ -230,9 +297,13 @@ class EOSafeStore(EOProductStore):
             self._parameters_transformations = self.DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST
         else:
             self._parameters_transformations = parameters_transformations
+        if reverse_parameters_transformations is None:
+            self._reverse_parameters_transformations = self.DEFAULT_REVERSE_PARAMETERS_TRANSFORMATIONS_LIST
+        else:
+            self._reverse_parameters_transformations = reverse_parameters_transformations
         # FIXME Need to think of a way to manage urlak ospath on windows. Especially with the path in the json.
         super().__init__(url)
-        self._accessor_manager = SafeMappingManager(url, store_factory, mapping_factory, self._reconversion_attrs)
+        self._mapping_manager = SafeMappingManager(url, store_factory, mapping_factory, self._reconversion_attrs)
         self._fs_map_access: Optional[fsspec.FSMap] = None
         self._custom_chunk_size: Optional[dict[str, int]] = None
         self._scale_and_mask = True
@@ -240,8 +311,8 @@ class EOSafeStore(EOProductStore):
     def __delitem__(self, key: str) -> None:
         if self.status is StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
-        for safe_path, accessor_path in self._accessor_manager.split_target_path(key):
-            mapping_match_list = self._accessor_manager.get_accessors_from_mapping(safe_path)
+        for safe_path, accessor_path in self._mapping_manager.split_target_path(key):
+            mapping_match_list = self._mapping_manager.get_accessors_from_mapping(safe_path)
             for accessor, config_accessor_path, _ in mapping_match_list:
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
@@ -259,8 +330,8 @@ class EOSafeStore(EOProductStore):
 
             eo_obj_list.append(EOGroup(attrs={EOProduct._TYPE_ATTR_STR: self.product_type}))
         last_error = None
-        for safe_path, accessor_path in self._accessor_manager.split_target_path(key):
-            mapping_match_list = self._accessor_manager.get_accessors_from_mapping(safe_path)
+        for safe_path, accessor_path in self._mapping_manager.split_target_path(key):
+            mapping_match_list = self._mapping_manager.get_accessors_from_mapping(safe_path)
             for accessor, config_accessor_path, config in mapping_match_list:
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
@@ -281,7 +352,7 @@ class EOSafeStore(EOProductStore):
             eo_obj = self._eo_object_merge(*eo_obj_list)
             if isinstance(eo_obj, EOVariable):
                 eo_obj = mask_scaled(eo_obj, scale_and_mask=self._scale_and_mask)
-                eo_obj = self._accessor_manager.rechunk(eo_obj, self._custom_chunk_size)
+                eo_obj = self._mapping_manager.rechunk(eo_obj, self._custom_chunk_size)
             return eo_obj
         except NotImplementedError as e:
             raise NotImplementedError("failed accessing key " + key + ": " + str(e)) from e
@@ -297,9 +368,10 @@ class EOSafeStore(EOProductStore):
     def __setitem__(self, key: str, value: "EOObject") -> None:
         if self.status is StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
-        for safe_path, accessor_path in self._accessor_manager.split_target_path(key):
-            mapping_match_list = self._accessor_manager.get_accessors_from_mapping(safe_path)
-            for accessor, config_accessor_path, _ in mapping_match_list:
+        for safe_path, accessor_path in self._mapping_manager.split_target_path(key):
+            mapping_match_list = self._mapping_manager.get_accessors_from_mapping(safe_path)
+            for accessor, config_accessor_path, conf in mapping_match_list:
+                value = self._reverse_apply_mapping_properties(value, conf)
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
                 # We should catch Key Error, and throw if the object isn't set in any of the accessors
@@ -310,14 +382,14 @@ class EOSafeStore(EOProductStore):
     # docstr-coverage: inherited
     def close(self) -> None:
         super().close()
-        self._accessor_manager.close_all()
+        self._mapping_manager.close_all()
 
     # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
         if self.status is StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
-        for safe_path, accessor_path in self._accessor_manager.split_target_path(path):
-            mapping_match_list = self._accessor_manager.get_accessors_from_mapping(safe_path)
+        for safe_path, accessor_path in self._mapping_manager.split_target_path(path):
+            mapping_match_list = self._mapping_manager.get_accessors_from_mapping(safe_path)
             for accessor, config_accessor_path, _ in mapping_match_list:
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
@@ -330,8 +402,8 @@ class EOSafeStore(EOProductStore):
     def is_variable(self, path: str) -> bool:
         if self.status is StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
-        for safe_path, accessor_path in self._accessor_manager.split_target_path(path):
-            mapping_match_list = self._accessor_manager.get_accessors_from_mapping(safe_path)
+        for safe_path, accessor_path in self._mapping_manager.split_target_path(path):
+            mapping_match_list = self._mapping_manager.get_accessors_from_mapping(safe_path)
             for accessor, config_accessor_path, _ in mapping_match_list:
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
@@ -345,8 +417,8 @@ class EOSafeStore(EOProductStore):
         if self.status is StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
         key_set: set[str] = set()
-        for safe_path, accessor_path in self._accessor_manager.split_target_path(path):
-            mapping_match_list = self._accessor_manager.get_accessors_from_mapping(safe_path)
+        for safe_path, accessor_path in self._mapping_manager.split_target_path(path):
+            mapping_match_list = self._mapping_manager.get_accessors_from_mapping(safe_path)
             for accessor, config_accessor_path, _ in mapping_match_list:
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
@@ -356,16 +428,18 @@ class EOSafeStore(EOProductStore):
 
     @property
     def product_type(self) -> str:
-        return self._accessor_manager.product_type
+        return self._mapping_manager.product_type
 
     # docstr-coverage: inherited
     def open(
         self,
         mode: str = "r",
-        storage_options: dict[str, Any] = {},
+        storage_options: Optional[dict[str, Any]] = None,
         chunk_sizes: Optional[dict[str, int]] = None,
         **kwargs: Any,
     ) -> None:
+        if storage_options is None:
+            storage_options = {}
         # Must not read the product mapping between  super.open and accessor.open
         # Otherwise Hierachy accessor are opened twice.
         super().open()
@@ -376,7 +450,7 @@ class EOSafeStore(EOProductStore):
                 client = storage_options["client_kwargs"]
                 storage_options.clear()
                 storage_options = dict(s3={"key": key, "secret": secret, "client_kwargs": client})
-        self._accessor_manager.open_all(mode, fsspec_kwargs=storage_options, **kwargs)
+        self._mapping_manager.open_all(mode, fsspec_kwargs=storage_options, **kwargs)
         self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
         self._custom_chunk_size = chunk_sizes
         self._open_kwargs = kwargs
@@ -395,13 +469,77 @@ class EOSafeStore(EOProductStore):
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
         if self.status is StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
-        for safe_path, accessor_path in self._accessor_manager.split_target_path(group_path):
-            mapping_match_list = self._accessor_manager.get_accessors_from_mapping(safe_path)
+        for safe_path, accessor_path in self._mapping_manager.split_target_path(group_path):
+            mapping_match_list = self._mapping_manager.get_accessors_from_mapping(safe_path)
             for accessor, config_accessor_path, _ in mapping_match_list:
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
                 # We might want to catch Unimplemented/KeyError and throw one if none write_attrs suceed
                 accessor.write_attrs(config_accessor_path, attrs)
+
+    def _get_specific_properties(
+        self,
+        conf: dict[str, Any],
+        parameter_list: List[str],
+        specific_attr_name: str,
+    ) -> dict[str, Any]:
+        """Modify the conf such that only specific attributes are kept, those with specific_attr_name as key.
+        This is done upon applying dimension specific to eopf or to the safe
+
+        Parameters
+        ----------
+        conf: dict[str, Any]
+            dictionary to be modified
+        parameter_list: List[str]
+            list of conf keys where the filtering is carried
+        specific_attr_name: str
+            the attributes to be kept
+
+        Returns
+        -------
+        dict[str, Any]
+        """
+
+        for parameter in parameter_list:
+            if parameter in conf:
+                for k, v in conf[parameter].items():
+                    if isinstance(v, dict) and specific_attr_name in v.keys():
+                        conf[parameter][k] = v[specific_attr_name]
+
+        return conf
+
+    def _reverse_apply_mapping_properties(self, eo_obj: "EOObject", config: dict[str, Any]) -> "EOObject":
+        """Modify the eo_object according to the json data_mapping config.
+        This is done upon converting from EOZarr to legacy SAFE/SEN3
+
+        Parameters
+        ----------
+        eo_obj: EOObject
+            object to modify
+        config: dict
+            configuration to apply
+
+        Returns
+        -------
+        EOObject
+        """
+
+        # keep only eopf parameters
+        config = self._get_specific_properties(config, ["parameters"], "safe")
+
+        parameters = {}
+        if "parameters" in config:
+            parameters.update(config["parameters"])
+        if parameters == {}:
+            return eo_obj
+        for parameter_name, parameter_transformation in self._reverse_parameters_transformations:
+            try:
+                if parameter_name in parameters:
+                    eo_obj = parameter_transformation(eo_obj, parameters[parameter_name])
+            except Exception as err:
+                raise type(err)(f"Reverse applying parameter {parameter_name} failed") from err
+
+        return eo_obj
 
     def _apply_mapping_properties(self, eo_obj: "EOObject", config: dict[str, Any], debug_key: str) -> "EOObject":
         """Modify the eo_object according to the json data_mapping config.
@@ -417,10 +555,17 @@ class EOSafeStore(EOProductStore):
         -------
         EOObject
         """
+        # keep only safe parameters
+        config = self._get_specific_properties(config, ["parameters"], "eopf")
+
         # Should for example add the dims from the json config to an EOVariable.
-        if "parameters" not in config:
+        parameters = {}
+        if "parameters" in config:
+            parameters.update(config["parameters"])
+        if "attributes" in config:
+            parameters["attributes"] = config["attributes"]
+        if parameters == {}:
             return eo_obj
-        parameters = config["parameters"]
         for parameter_name, parameter_transformation in self._parameters_transformations:
             try:
                 if parameter_name in parameters:
@@ -429,6 +574,73 @@ class EOSafeStore(EOProductStore):
                 raise type(err)(f"Applying parameter {parameter_name} on [{debug_key} failed.") from err
         # add a warning if a parameter is missing from _parameters_transformations ?
         return eo_obj
+
+    def _merge_list_attrs(self, list_a: List[Any], list_b: List[Any]) -> List[Any]:
+        """Function merging two list of eop attrs recursively.
+
+        Parameters
+        ----------
+        list_a: List[Any]
+            list of attributes
+        list_b: List[Any]
+            list of attributes
+
+        Returns
+        -------
+        List[Any]
+        """
+
+        len_a = len(list_a)
+        len_b = len(list_b)
+
+        # suppose list_a has fewer elements than list_a
+        max_common_index = len_a
+        if len_a > len_b:
+            # when list_b has fewer elements than list a
+            max_common_index = len_b
+
+        # update values of common indexes
+        for i in range(max_common_index):
+            if isinstance(list_a[i], dict) and isinstance(list_b[i], dict):
+                list_a[i] = self._merge_dict_attrs(list_a[i], list_b[i])
+            elif isinstance(list_a[i], list) and isinstance(list_b[i], list):
+                list_a[i] = self._merge_list_attrs(list_a[i], list_b[i])
+            else:
+                list_a[i] = list_b[i]
+
+        # when list_b has more elements than list_a
+        for i in range(max_common_index, len_b):
+            list_a.append(list_b[i])
+
+        return list_a
+
+    def _merge_dict_attrs(self, dict_a: Dict[str, Any], dict_b: Dict[str, Any]) -> Dict[str, Any]:
+        """Function merging two dictionaries of eop attrs recursively.
+
+        Parameters
+        ----------
+        dict_a: Dict[str, Any]
+            dictionary of attributes
+        dict_b: Dict[str, Any]
+            dictionary of attributes
+
+        Returns
+        -------
+        Dict[str, Any]
+        """
+
+        for k in dict_b.keys():
+            if k in dict_a.keys():
+                if isinstance(dict_a[k], dict) and isinstance(dict_b[k], dict):
+                    dict_a[k] = self._merge_dict_attrs(dict_a[k], dict_b[k])
+                elif isinstance(dict_a[k], list) and isinstance(dict_b[k], list):
+                    dict_a[k] = self._merge_list_attrs(dict_a[k], dict_b[k])
+                else:
+                    dict_a[k] = dict_b[k]
+            else:
+                dict_a[k] = dict_b[k]
+
+        return dict_a
 
     def _eo_object_merge(self, *eo_obj_list: "EOObject") -> "EOObject":
         """Merge all eo objectect passed to this function.
@@ -448,7 +660,7 @@ class EOSafeStore(EOProductStore):
         if len(eo_obj_list) == 1:
             return eo_obj_list[0]
         dims: set[str] = set()
-        attrs = dict()
+        attrs: Dict[str, Any] = dict()
         count_eovar = 0
 
         for eo_obj in eo_obj_list:
@@ -458,7 +670,8 @@ class EOSafeStore(EOProductStore):
             if count_eovar > 1:
                 raise NotImplementedError("More than one variable were found with the same target path !")
             dims = dims.union(eo_obj.dims)
-            attrs.update(eo_obj.attrs)
+            # attrs.update(eo_obj.attrs)
+            _ = self._merge_dict_attrs(attrs, eo_obj.attrs)
 
         if count_eovar:
             return EOVariable(data=data, attrs=attrs, dims=tuple(dims))
@@ -491,6 +704,7 @@ class SafeMappingManager:
         mapping_factory: EOMappingFactory,
         reconversion_attrs: Any = None,
     ) -> None:
+        self._LOGGER = EOLogFactory().get_log()
         # FIXME Need to think of a way to manage urlak ospath on windows. Especially with the path in the json.
         self._url = url
         self._store_factory = store_factory
@@ -539,7 +753,7 @@ class SafeMappingManager:
         self,
         conf_path: str,
     ) -> Sequence[Tuple[EOProductStore, str, dict[str, Any]]]:
-        """Get all accessor corresponding to the configs of conf_path.
+        """Get all accessor corresponding to the configurations of conf_path.
         As multiple mapping car match a single conf_path, it can return multiple accessors.
         """
 
@@ -569,7 +783,6 @@ class SafeMappingManager:
                 accessor_local_path = accessor_source_split[1]
             else:
                 accessor_local_path = conf.get("local_path")
-
             accessor = self._get_accessor(
                 accessor_file_regex,
                 conf[self.CONFIG_FORMAT],
@@ -595,6 +808,7 @@ class SafeMappingManager:
             # FIXME Should probably check if the accessor is open intead of seting it to None
             # FIXME when opeing fail, otherwise we can't reopen it later with another mode.
             if accessor.status != StorageStatus.OPEN:
+                self._LOGGER.debug(f"Opening accessor : {accessor} {_accessor_config}")
                 accessor.open(mode, **_accessor_config, **kwargs)
 
     @property
@@ -649,10 +863,10 @@ class SafeMappingManager:
         file_path = self.REGEX_PATTERN.sub("PATTERN", file_path)
         file_path = file_path.replace(".*", "FILL")
         file_path = file_path.replace("*", "STAR")
-        if self.product_type in ["S2_MSIL1C", "S2_MSIL2A"]:
+        if self.product_type in ["S2MSIL1C", "S2MSIL2A"]:
             if "GRANULE" in file_path:
                 try:
-                    product_name = self._reconversion_attrs["properties"]["eopf:product"]["name"]
+                    product_name = self._reconversion_attrs["id"]
                 except KeyError:
                     product_name = ""
 
@@ -663,7 +877,7 @@ class SafeMappingManager:
                 if match:
                     # get the absolute orbit from the reconversion_attrs
                     if self._reconversion_attrs and isinstance(self._reconversion_attrs, dict):
-                        abs_orbit_number = "A" + self._reconversion_attrs["absolute_orbit_number"]
+                        abs_orbit_number = "A" + str(self._reconversion_attrs["properties"]["sat:absolute_orbit"])
                     else:
                         abs_orbit_number = "UNKNOWN"
                     # compute tile name
@@ -678,7 +892,7 @@ class SafeMappingManager:
                 except KeyError:
                     datastrip = "UNKNOWN"
                 file_path = file_path.replace("PATTERNSTAR", datastrip)
-        elif self.product_type in ["S1_OCN_SM", "S1_OCN_IW"]:
+        elif self.product_type in ["S1SSMOCN", "S1SIWOCN"]:
             try:
                 file_name = self._reconversion_attrs["dataset"][:-2]
             except KeyError:
@@ -700,7 +914,6 @@ class SafeMappingManager:
         """
         if self._fs_map_access is None:
             raise StoreNotOpenError("Store must be open before access to it")
-
         mapped_store: Optional[EOProductStore]
         accessor_id = f"{item_format}:{file_path}"
         if accessor_id not in self._accessor_map:

@@ -33,33 +33,33 @@ or::
 Testing
 =======
 
-Test are writed using `pytest`_ and provide in the ``tests`` folder.
-To run all the test, be sure to have the needed data or filter them by marks (describe below).
+Test are written using `pytest`_ and provided in the ``tests`` folder.
+To run all the tests, be sure to have the needed data or filter them by marks (described below).
 
-Also, we have some mark to help to categorized test and only run unit test or integration test.
+Also, we have some mark to help to categorize tests and only run unit tests or integration tests.
 
-- to mark unit tests, please mark them with ``@pytest.mark.integration``
-- to mark integration tests, please mark them with ``@pytest.mark.unit``
+- to mark unit tests, please mark them with ``@pytest.mark.unit``
+- to mark integration tests, please mark them with ``@pytest.mark.integration``
 - to mark tests that need an external file, please mark them with ``@pytest.mark.need_files``
 - to mark tests that need s3 storage, please mark them with ``@pytest.mark.real_s3``
 
-Our test use ``@pytest.fixture``, ``@pytest.mark.parametrize``, `hypothesis`_ decorators to make them configurable.
+Our tests use ``@pytest.fixture``, ``@pytest.mark.parametrize``, `hypothesis`_ decorators to make them configurable.
 
-`pytest`_ use the ``conftest.py`` file to provide fixture for all test without importing them.
-We also use the plugin ``pytest-lazy-fixture`` to retrieve fixture inside ``@pytest.mark.parametrize``.
+`pytest`_ uses the ``conftest.py`` file to provide fixtures for all tests without importing them.
+We also use the plugin ``pytest-lazy-fixture`` to retrieve fixtures inside ``@pytest.mark.parametrize``.
 
 External test data
 ------------------
 
-Our test data are managed as ``@pytest.fixture``.
+Our test data is managed as ``@pytest.fixture``.
 
 An environment variable ``TEST_DATA_FOLDER`` is used to retrieve them, or in ``/<project-folder>/data`` by default.
 
-Currently, external test data concern:
+Currently, external test data concerns:
 - legacy product (S3, S2, S1, etc ...)
 
-You can setup the an output folder to write data with ``TEST_OUTPUT_FOLDER``.
-If is not set, a tempory folder is used.
+You can setup an output folder to write data to by setting the ``TEST_OUTPUT_FOLDER`` environment variable.
+If it is not set, a temporary folder is used.
 
 Example
 ~~~~~~~
@@ -82,7 +82,7 @@ Example
     - ``TEST_OUTPUT_FOLDER=output_dir/ TEST_DATA_FOLDER=.data/ pytest tests``
     - ``TEST_OUTPUT_FOLDER=.data_out/ TEST_DATA_FOLDER=/home/user/data/ pytest tests -m integration``
 
-* or using default values (data comes from ``data/`` and output folder a tempory folder ``/tmp/<something>``)
+* or using default values (data comes from ``data/`` and output folder is a temporary folder ``/tmp/<something>``)
 
     - ``pytest tests -m unit``
     - ``pytest tests``
@@ -96,49 +96,48 @@ The coverage is checked using `pytest-cov`_, a pytest plugin for `coverage`_.
 Linting and formatting
 ======================
 
-To ensure that our code follow the coding guide lines, we use:
+To ensure that our code follows the coding guide lines, we use:
 
-* `flake8`_ as linter to be sure code convention are respected, with the ``.flake8`` configuration file
-* `black`_ as formatter to rewrite some coding part and uniformized it, with configuration in the ``pyproject.toml`` (section ``[tool.black]``)
-* `isort`_ as ``import`` formatter to reformat ``import`` order, with configuration in the ``pyproject.toml`` (section ``[tool.isort]``)
+* `flake8`_ as linter to be sure code conventions are respected, with the ``.flake8`` configuration file
+* `black`_ as formatter to rewrite some coding parts and uniform them, with configuration in the ``pyproject.toml`` (section ``[tool.black]``)
+* `isort`_ as ``import`` formatter to reformat the ``import`` order, with configuration in the ``pyproject.toml`` (section ``[tool.isort]``)
 
 Typing
 ======
 
-To check that our python code is well typed, we use `mypy`_, with the configuration provide in ``.mypy.ini`` file.
+To check that our python code is well typed, we use `mypy`_, with the configuration provide in the ``.mypy.ini`` file.
 
 Documentation
 =============
 
-Documentation files are prodide inside the ``docs/source`` folder.
-To build it, we use `sphinx`_ with many plugins:
+Documentation files are provided inside the ``docs/source`` folder.
+To build the documentation, we use `sphinx`_ with many plugins:
 
 * **jupyter-sphinx**: provide command to write jupyter sequence
-* **sphinx-multiversion**: helper to create the documentation for multiple version of the same package
 * **sphinxcontrib-apidoc**: generate API documentation automatically from the source code.
 
-For the code documentation, our code follow the `numpydoc`_ style
+For the source code documentation, our code follows the `numpydoc`_ style.
 
 Coverage
 --------
 
 To check documentation coverage, we use `docstr-coverage`_.
-It provide a way to specify inherited documentation for classes: ``# docstr-coverage: inherited``
+It provides a way to specify inherited documentation for classes: ``# docstr-coverage: inherited``
 
 
 Security Check
 ==============
 
-Different security check are made:
+Different security checks are made:
 
 * static code analysis: checked with `bandit`_
-* dependancies analysis: checked with `safety`_
+* dependencies analysis: checked with `safety`_
 
 
 Method / Function order
 =======================
 
-We try to follow the following scope order to have harmonized structure:
+We follow the following scope order to have a harmonized structure:
 
 * Global attributes
 * *__init__* (for classes)
@@ -150,7 +149,7 @@ We try to follow the following scope order to have harmonized structure:
 * protected staticmethod and classmethod (for classes)
 * private staticmethod and classmethod (for classes)
 
-Each scope follow the alphabetic order
+Each scope follows the alphabetic order.
 
 Git Commit Convention
 =====================

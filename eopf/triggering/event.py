@@ -37,7 +37,7 @@ class EOEventTrigger(EOTrigger, EOPFPluginCommandCLI):
     @staticmethod
     @async_cmd
     async def callback_function(kafka_server: str, kafka_topic: str) -> None:
-        """Run the EOtrigger.run for each msg find in the topic"""
+        """Run the EOTrigger.run for each message found in the topic"""
         consumer = AIOKafkaConsumer(kafka_topic, bootstrap_servers=kafka_server)
         await consumer.start()
         try:

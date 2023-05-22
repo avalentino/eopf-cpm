@@ -1,4 +1,4 @@
-"""Provide generique Exceptions and Warnings for eopf modules"""
+"""Provide generic Exceptions and Warnings for eopf modules"""
 from .errors import (
     DaskProfilerError,
     EOObjectExistError,
@@ -34,6 +34,7 @@ __all__ = [
     "StoreNotDefinedError",
     "StoreNotOpenError",
     "XmlParsingError",
+    "JSONParsingError",
     "LoggingConfigurationDirDoesNotExist",
     "LoggingConfigurationFileTypeNotSupported",
     "LoggingConfigurationNotRegistered",

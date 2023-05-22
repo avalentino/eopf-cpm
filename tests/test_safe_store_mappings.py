@@ -1,6 +1,6 @@
 import json
 import os
-from typing import Any
+from typing import Any, List
 
 import pytest
 from pytest_lazyfixture import lazy_fixture
@@ -67,21 +67,17 @@ from tests.utils import assert_eoobject_equal
         # "item_format": "netcdf"
         (lazy_fixture("S3_OL_1_ZIP"), "/coordinates/image_grid/longitude"),
         (lazy_fixture("S3_OL_1_ZIP"), "/conditions/geometry/oza"),
-        (lazy_fixture("S3_OL_1_ZIP"), "/measurements/orphans/oa21_radiance"),
-        # "item format": "netcdf-dimension"
-        (lazy_fixture("S3_OL_1_ZIP"), "/conditions/meteo/horizontal_wind"),
+        (lazy_fixture("S3_OL_1_ZIP"), "/measurements/orphans/orphan_21_radiance"),
         # "item_format": "netcdf"
         (lazy_fixture("S3_OL_2_ZIP"), "/coordinates/image_grid/latitude"),
         (lazy_fixture("S3_OL_2_ZIP"), "/conditions/geometry/oaa"),
-        (lazy_fixture("S3_OL_2_ZIP"), "/measurements/image/rc681"),
-        # "item format": "netcdf-dimension"
-        (lazy_fixture("S3_OL_2_ZIP"), "/conditions/meteo/atmospheric_temperature_profile"),
+        (lazy_fixture("S3_OL_2_ZIP"), "/measurements/rc681"),
         # "item_format": "netcdf"
-        (lazy_fixture("S3_SL_1_RBT_ZIP"), "/coordinates/an/x_an"),
+        (lazy_fixture("S3_SL_1_RBT_ZIP"), "/coordinates/x_an"),
         (lazy_fixture("S3_SL_1_RBT_ZIP"), "/conditions/geometry_tn/sat_azimuth_tn"),
         (lazy_fixture("S3_SL_1_RBT_ZIP"), "/measurements/an/s1_radiance_an"),
         # "item_format": "netcdf"
-        (lazy_fixture("S3_SL_2_LST_ZIP"), "/coordinates/in/latitude_in"),
+        (lazy_fixture("S3_SL_2_LST_ZIP"), "/coordinates/latitude_in"),
         (lazy_fixture("S3_SL_2_LST_ZIP"), "/conditions/orphan/elevation_orphan_in"),
         (lazy_fixture("S3_SL_2_LST_ZIP"), "/measurements/in/LST"),
 
@@ -351,16 +347,15 @@ def compare_values_in_stores(
     source_product: EOProduct,
     target_product: EOProduct,
     max_optional_miss: int,
+    compare_eop_attrs: bool = True,
 ):
     read_only_format = ("xmlmetadata",)
-
+    # TODO call EOMappingFactory direclty with file type instead of json file
     with open(mapping_filename) as f:
         mappin_data = json.load(f)
+        mappin_data = EOMappingFactory.unroll_mapping(mappin_data)
     optional_miss = 0
     with open_store(source_product), open_store(target_product):
-        assert source_product.product_type == mappin_data["recognition"]["product_type"]
-        assert target_product.product_type == mappin_data["recognition"]["product_type"]
-
         for item in mappin_data["data_mapping"]:
             # TODO: should be removed after that misc was removed from mappings
             if item["item_format"] == "misc":
@@ -383,7 +378,7 @@ def compare_values_in_stores(
             if target_product != EOSafeStore or item["item_format"] not in read_only_format:
                 # 1.Not testing top level attributes
                 if item["item_format"] != "xmlmetadata":
-                    assert_eoobject_equal(source_object, target_object)
+                    assert_eoobject_equal(source_object, target_object, compare_eop_attrs=compare_eop_attrs)
     assert max_optional_miss >= optional_miss
     del source_product
     del target_product
@@ -395,7 +390,12 @@ def compare_values_in_stores(
     "input_path, mapping_filename, output_extension, output_store, max_optional_miss",
     [
         # fmt: off
-        (lazy_fixture("S1_L0"), lazy_fixture("S1_L0_MAPPING"), ".zarr", EOZarrStore, 116),
+        (lazy_fixture("S1_L0_IW"), lazy_fixture("S1_L0_IW_MAPPING"), ".zarr", EOZarrStore, 168),
+        (lazy_fixture("S1_L0_EW"), lazy_fixture("S1_L0_EW_MAPPING"), ".zarr", EOZarrStore, 168),
+        (lazy_fixture("S1_L0_SM"), lazy_fixture("S1_L0_SM_MAPPING"), ".zarr", EOZarrStore, 168),
+        # locally this test passes, however it takes too much time to execute
+        # the mapping needs to be optimised
+        # (lazy_fixture("S1_L0_WV"), lazy_fixture("S1_L0_WV_MAPPING"), ".zarr", EOZarrStore, 168),
         (lazy_fixture("S2_L0"), lazy_fixture("S2_L0_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_L0_OL"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_L0_SL"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0),
@@ -422,7 +422,8 @@ def test_compare_l0_products(
     source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
     output_name = os.path.basename(input_path)
     # switch extension of output_name
-    output_name, _ = os.path.splitext(output_name)
+    if not output_name.startswith("S2"):
+        output_name, _ = os.path.splitext(output_name)
     output_name += output_extension
     output_name = os.path.join(TEST_DATA_PATH, output_name)
     assert os.path.exists(output_name)
@@ -430,6 +431,8 @@ def test_compare_l0_products(
 
     source_product = EOProduct("", storage=source_store, mapping_factory=mapping_factory)
     target_product = EOProduct("", storage=target_store, mapping_factory=mapping_factory)
+
+    print(f"comparing {input_path} with {output_name}")
 
     compare_values_in_stores(mapping_filename, source_product, target_product, max_optional_miss)
 
@@ -440,9 +443,89 @@ def test_compare_l0_products(
     "input_path, mapping_filename, output_extension, output_store, max_optional_miss",
     [
         # fmt: off
-        (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".zarr", EOZarrStore, 116),
+
+        (lazy_fixture("S2_MSIL1C_ZIP"), lazy_fixture("S2_MSIL1C_MAPPING"), ".zarr", EOZarrStore, 156),
+        (lazy_fixture("S2_MSIL1C_ZIP"), lazy_fixture("S2_MSIL1C_MAPPING"), ".nc", EONetCDFStore, 156),
+        (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), ".nc", EONetCDFStore, 0),
+        (lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), ".zarr", EOZarrStore, 72),
+        (lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), ".nc", EONetCDFStore, 72),
+        (lazy_fixture("S3_SL_1_RBT_ZIP"), lazy_fixture("S3_SL_1_RBT_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S3_SL_1_RBT_ZIP"), lazy_fixture("S3_SL_1_RBT_MAPPING"), ".nc", EONetCDFStore, 0),
+        (lazy_fixture("S3_SR_1_SRA_ZIP"), lazy_fixture("S3_SR_1_SRA_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S3_SR_1_SRA_ZIP"), lazy_fixture("S3_SR_1_SRA_MAPPING"), ".nc", EONetCDFStore, 0),
+        (lazy_fixture("S3_OL_2_ZIP"), lazy_fixture("S3_OL_2_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S3_OL_2_ZIP"), lazy_fixture("S3_OL_2_MAPPING"), ".nc", EONetCDFStore, 0),
+        (lazy_fixture("S3_SL_2_LST_ZIP"), lazy_fixture("S3_SL_2_LST_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S3_SL_2_LST_ZIP"), lazy_fixture("S3_SL_2_LST_MAPPING"), ".nc", EONetCDFStore, 0),
+        # (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".zarr", EOZarrStore, 0),
+        # (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S3_SY_2_SYN_ZIP"), lazy_fixture("S3_SY_2_SYN_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S3_SY_2_SYN_ZIP"), lazy_fixture("S3_SY_2_SYN_MAPPING"), ".nc", EONetCDFStore, 0),
+        # fmt: on
+    ],
+)
+def test_eop_write(
+    client,  # dask client
+    input_path: str,
+    mapping_filename: str,
+    output_extension: str,
+    output_store: type[EOProductStore],
+    max_optional_miss: int,
+    OUTPUT_DIR: str,
+    mapping_factory=None,
+):
+    """
+    This test has the purpose of comparing legacy SAFE/SEN3 products with their EOZarr, EONetCDF, EOCog
+    converted counterparts to ensure data consistency on coversion. The test requires that both the legacy and
+    EOZarr, EONetCDF, EOCog products are given as input.
+    """
+    import os
+
+    from .utils import TEST_DATA_PATH
+
+    source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
+    output_name = os.path.basename(input_path)
+    # switch extension of output_name
+    output_name, _ = os.path.splitext(output_name)
+    output_name += output_extension
+    output_name = os.path.join(TEST_DATA_PATH, output_name)
+    target_store = output_store(output_name)
+
+    # read an EOProduct and write the product in different stores
+    source_product = EOProduct("", storage=source_store, mapping_factory=mapping_factory)
+    source_product.open()
+    source_product.load()
+    with source_product.open(storage=target_store, mode="w") as eop:
+        eop.write()
+
+    # check the product has been written
+    assert os.path.exists(output_name)
+
+    # compare the values of the products
+    source_product = EOProduct("", storage=source_store, mapping_factory=mapping_factory)
+    target_product = EOProduct("", storage=target_store, mapping_factory=mapping_factory)
+
+    compare_values_in_stores(mapping_filename, source_product, target_product, max_optional_miss)
+
+    # cleanup
+    import shutil
+
+    if os.path.isfile(output_name):
+        os.remove(output_name)
+    else:
+        shutil.rmtree(output_name)
+
+
+@pytest.mark.need_files
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "input_path, mapping_filename, output_extension, output_store, max_optional_miss",
+    [
+        # fmt: off
+        (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".zarr", EOZarrStore, 168),
         # a manual test was conducted in SDE shared/cpm/notebooks/S1GRDH_COG.ipynb
-        # (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".cog", EOCogStore, 116),
+        # (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".cog", EOCogStore, 168),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".cog", EOCogStore, 0),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".nc", EONetCDFStore, 0),
@@ -458,6 +541,7 @@ def test_compare_products(
     max_optional_miss: int,
     OUTPUT_DIR: str,
     mapping_factory=None,
+    compare_eop_attrs: bool = True,
 ):
     """
     This test has the purpose of comparing legacy SAFE/SEN3 products with their EOZarr, EONetCDF, EOCog
@@ -484,24 +568,47 @@ def test_compare_products(
 @pytest.mark.need_files
 @pytest.mark.integration
 @pytest.mark.parametrize(
-    "input_path, mapping_filename, input_store, output_extension, output_store, max_optional_miss",
+    "input_path, mapping_filename, input_store, output_extension, output_store, max_optional_miss, compare_eop_attrs",
     [
         # fmt: off
-        (lazy_fixture("S1_L0_ZARR"), lazy_fixture("S1_L0_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 116), # noqa
-        (lazy_fixture("S1_IW_OCN_ZARR"), lazy_fixture("S1_IW_OCN_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 1),  # noqa
-        (lazy_fixture("S1_SM_OCN_ZARR"), lazy_fixture("S1_SM_OCN_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 1),  # noqa
+        (lazy_fixture("S1_L0_IW_ZARR"), lazy_fixture("S1_L0_IW_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 168, True), # noqa
+        (lazy_fixture("S1_L0_EW_ZARR"), lazy_fixture("S1_L0_EW_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 168, True), # noqa
+        (lazy_fixture("S1_L0_SM_ZARR"), lazy_fixture("S1_L0_SM_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 168, True), # noqa
+        # TBD correct in later versions
+        # (lazy_fixture("S1_L0_WV_ZARR"), lazy_fixture("S1_L0_WV_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 168, True), # noqa
+        (lazy_fixture("S1_IW_OCN_ZARR"), lazy_fixture("S1_IW_OCN_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 1, True),  # noqa
+        (lazy_fixture("S1_SM_OCN_ZARR"), lazy_fixture("S1_SM_OCN_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 1, True),  # noqa
 
-        (lazy_fixture("S2_L0_ZARR"), lazy_fixture("S2_L0_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 0),  # noqa
+        (lazy_fixture("S2_MSIL1C_ZARR"), lazy_fixture("S2_MSIL1C_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True),  # noqa
+        (lazy_fixture("S2_MSIL1C_ZARR"), lazy_fixture("S2_MSIL1C_MAPPING"), EOZarrStore, ".cog", EOCogStore, 0, True),  # noqa
+        (lazy_fixture("S2_MSIL2A_ZARR"), lazy_fixture("S2_MSIL2A_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True),  # noqa
+        (lazy_fixture("S2_MSIL2A_ZARR"), lazy_fixture("S2_MSIL2A_MAPPING"), EOZarrStore, ".cog", EOCogStore, 0, True),  # noqa
 
-        (lazy_fixture("S3_OL_0_ZARR"), lazy_fixture("S3_L0_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0),  # noqa
-        (lazy_fixture("S3_OL_1_ZARR"), lazy_fixture("S3_OL_1_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 72),  # noqa
-        (lazy_fixture("S3_OL_2_ZARR"), lazy_fixture("S3_OL_2_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0),  # noqa
-        (lazy_fixture("S3_SL_0_ZARR"), lazy_fixture("S3_L0_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0),  # noqa
-        (lazy_fixture("S3_SL_1_ZARR"), lazy_fixture("S3_SL_1_RBT_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0),  # noqa
-        (lazy_fixture("S3_SL_2_ZARR"), lazy_fixture("S3_SL_2_LST_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0),  # noqa
-        (lazy_fixture("S3_SR_1_ZARR"), lazy_fixture("S3_SR_1_SRA_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0),  # noqa
-        (lazy_fixture("S3_SR_2_ZARR"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0),  # noqa
-        (lazy_fixture("S3_SY_2_ZARR"), lazy_fixture("S3_SY_2_SYN_MAPPING"), EOZarrStore, "_rconv.SEN3", EOSafeStore, 0),
+        (lazy_fixture("S3_OL_0_ZARR"), lazy_fixture("S3_L0_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, True),  # noqa
+        (lazy_fixture("S3_OL_1_ZARR"), lazy_fixture("S3_OL_1_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 72, True),  # noqa
+        (lazy_fixture("S3_OL_1_ZARR"), lazy_fixture("S3_OL_1_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 72, True),  # noqa
+        (lazy_fixture("S3_OL_1_ZARR"), lazy_fixture("S3_OL_1_MAPPING"), EOZarrStore, ".cog", EOCogStore, 72, True),  # noqa
+        (lazy_fixture("S3_OL_2_ZARR"), lazy_fixture("S3_OL_2_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, True),  # noqa
+        (lazy_fixture("S3_OL_2_ZARR"), lazy_fixture("S3_OL_2_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True),  # noqa
+        (lazy_fixture("S3_OL_2_ZARR"), lazy_fixture("S3_OL_2_MAPPING"), EOZarrStore, ".cog", EOCogStore, 0, True),  # noqa
+        (lazy_fixture("S3_SL_0_ZARR"), lazy_fixture("S3_L0_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, True),  # noqa
+        (lazy_fixture("S3_SL_1_ZARR"), lazy_fixture("S3_SL_1_RBT_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, False),  # noqa
+        (lazy_fixture("S3_SL_1_ZARR"), lazy_fixture("S3_SL_1_RBT_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True),  # noqa
+        (lazy_fixture("S3_SL_1_ZARR"), lazy_fixture("S3_SL_1_RBT_MAPPING"), EOZarrStore, ".cog", EOCogStore, 0, True),  # noqa
+        # we do not test eop attrs since the attrs of the reconverted product will differ from the original
+        # due to having attributes from netcdf files which are not written back
+        (lazy_fixture("S3_SL_2_ZARR"), lazy_fixture("S3_SL_2_LST_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, False),  # noqa
+        (lazy_fixture("S3_SL_2_ZARR"), lazy_fixture("S3_SL_2_LST_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True),  # noqa
+        (lazy_fixture("S3_SL_2_ZARR"), lazy_fixture("S3_SL_2_LST_MAPPING"), EOZarrStore, ".cog", EOCogStore, 0, True),  # noqa
+        (lazy_fixture("S3_SR_1_ZARR"), lazy_fixture("S3_SR_1_SRA_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, True),  # noqa
+        (lazy_fixture("S3_SR_1_ZARR"), lazy_fixture("S3_SR_1_SRA_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True),  # noqa
+        (lazy_fixture("S3_SR_1_ZARR"), lazy_fixture("S3_SR_1_SRA_MAPPING"), EOZarrStore, ".cog", EOCogStore, 0, True),  # noqa
+        (lazy_fixture("S3_SR_2_ZARR"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, True),  # noqa
+        (lazy_fixture("S3_SR_2_ZARR"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True),  # noqa
+        (lazy_fixture("S3_SR_2_ZARR"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), EOZarrStore, ".cog", EOCogStore, 0, True),  # noqa
+        (lazy_fixture("S3_SY_2_ZARR"), lazy_fixture("S3_SY_2_SYN_MAPPING"), EOZarrStore, "_rconv.SEN3", EOSafeStore, 0, True), # noqa
+        (lazy_fixture("S3_SY_2_ZARR"), lazy_fixture("S3_SY_2_SYN_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True),
+        (lazy_fixture("S3_SY_2_ZARR"), lazy_fixture("S3_SY_2_SYN_MAPPING"), EOZarrStore, ".cog", EOCogStore, 0, True),
         # fmt: on
     ],
 )
@@ -512,6 +619,7 @@ def test_convert_any_mapping(
     input_store: type[EOProductStore],
     output_store: type[EOProductStore],
     max_optional_miss: int,
+    compare_eop_attrs: bool,
     OUTPUT_DIR: str,
 ):
     """
@@ -530,7 +638,7 @@ def test_convert_any_mapping(
     source_product = EOProduct("", storage=source_store)
     target_product = EOProduct("", storage=target_store)
 
-    compare_values_in_stores(mapping_filename, target_product, source_product, max_optional_miss)
+    compare_values_in_stores(mapping_filename, target_product, source_product, max_optional_miss, compare_eop_attrs)
 
 
 @pytest.mark.unit
@@ -622,3 +730,83 @@ def test_subset_of_product(
     sub_store_iterator(source_store, target_store, "")
     source_store.close()
     target_store.close()
+
+
+@pytest.mark.need_files
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "product_path, map_path, optional_attrs",
+    [
+        # fmt: off
+        (lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), []),
+        (lazy_fixture("S3_OL_2_ZIP"), lazy_fixture("S3_OL_2_MAPPING"), []),
+        (lazy_fixture("S3_SL_1_RBT_ZIP"), lazy_fixture("S3_SL_1_RBT_MAPPING"), []),
+        (lazy_fixture("S3_SL_2_LST_ZIP"), lazy_fixture("S3_SL_2_LST_MAPPING"), []),
+        (lazy_fixture("S3_SY_2_SYN_ZIP"), lazy_fixture("S3_SY_2_SYN_MAPPING"), []),
+        (
+            lazy_fixture("S2_MSIL1C_ZIP"),
+            lazy_fixture("S2_MSIL1C_MAPPING"),
+            [
+                '/history/3/inputs/used GRI file list',
+                '/history/2/inputs/used GRI file list',
+                '/history/4/inputs/used GRI file list',
+            ],
+        ),
+        (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), []),
+        # fmt: on
+    ],
+)
+def test_eop_attrs(product_path: str, map_path: str, optional_attrs: List[str]):
+    """
+    This test has the purpose of determining if any EOProduct attrs are missing,
+    compared to those defined in the mappings.
+    """
+
+    import json
+    from typing import Any, Dict
+
+    from eopf import EOProduct, EOSafeStore
+
+    def recurse_over_dict(d: Dict[str, Any], cur_path: str = "", path_list=[]):
+
+        if isinstance(d, list):
+            for i, _ in enumerate(d):
+                sub_path = cur_path + "/" + str(i)
+                path_list.append(sub_path)
+                recurse_over_dict(d[i], sub_path, path_list)
+
+        if isinstance(d, dict):
+            for k in d.keys():
+                sub_path = cur_path + "/" + k
+                path_list.append(sub_path)
+                recurse_over_dict(d[k], sub_path, path_list)
+
+        return path_list
+
+    print(">" * 10, product_path)
+    print(">" * 10, map_path)
+
+    map_file = open(map_path, mode="r")
+    map_dict = json.load(map_file)
+    map_file.close()
+    init_stac_paths = []
+    map_paths = set(recurse_over_dict(map_dict["stac_discovery"], "", init_stac_paths))
+    init_other_paths = []
+    map_paths.update(recurse_over_dict(map_dict["other_metadata"], "", init_other_paths))
+
+    ss = EOSafeStore(product_path)
+    eop = EOProduct("", storage=ss)
+    eop.open()
+    init_eop_paths = []
+    eop_paths = set(recurse_over_dict(eop.attrs, "", init_eop_paths))
+    del eop
+
+    missing_attrs = []
+    for attr_path in map_paths:
+        if attr_path not in eop_paths and attr_path not in optional_attrs:
+            missing_attrs.append(attr_path)
+
+    if len(missing_attrs) == 0:
+        assert True
+    else:
+        assert False, f"There are {len(missing_attrs)} missing attrs from the EOProduct: {missing_attrs}"

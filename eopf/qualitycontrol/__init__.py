@@ -1,4 +1,4 @@
-"""The objectif of the eopf.qualitycontrol module is to perform systematic quality control inspection
+"""The objective of the eopf.qualitycontrol module is to perform systematic quality control inspection
 of the EOProducts received as input, providing as output an EOPF-QC report.
 
 The  eopf.qualitycontrol component is designed to be used in the following modes:

@@ -21,7 +21,7 @@ class StorageStatus(enum.Enum):
 class EOProductStore(MutableMapping[str, "EOObject"]):
     """Abstract store representation to access to a files on the given URL
 
-    Inherite from MutableMapping to indexes objects with there correponding
+    Inherit from MutableMapping to indexes objects with there corresponding
     path.
 
     Parameters
@@ -126,7 +126,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
 
     @abstractmethod
     def iter(self, path: str) -> Iterator[str]:
-        """Iter over the given path
+        """Iterate over the given path
 
         Parameters
         ----------
@@ -152,7 +152,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         mode: str, optional
             mode to open the store
         **kwargs: Any
-            extra kwargs of open on librairy used
+            extra kwargs of open on library used
         """
         if self._status == StorageStatus.OPEN:
             warnings.warn(AlreadyOpen())

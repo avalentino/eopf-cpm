@@ -1,9 +1,12 @@
-.. include:: ../../README.rst
+EOPF CPM: Earth Observation Platform framework for python developers
+====================================================================
+
+.. include:: introduction.rst
 
 The **Core Python Modules ( CPM )** framework comes with the main following modules and packages:
 
 :py:mod:`eopf.product`:
-   Provides a homogenous access interface to the legacy Copernicus products and
+   Provides a homogeneous access interface to the legacy Copernicus products and
    convenience functions for reading and writing of new structured :py:class:`~eopf.product.core.eo_product.EOProduct`.
 
    .. figure:: _static/eoproduct_module.png
@@ -14,8 +17,9 @@ The **Core Python Modules ( CPM )** framework comes with the main following modu
       eopf.product module
 
 :py:mod:`eopf.computing`:
-   Provides to the re-engineered processor developers a homogenous API allowing
+   Provides to the processor developers a homogeneous API allowing
    the implementation of the parallelism features whatever the used execution context.
+   Each EOProcessor takes in input an EOProduct and produces in output an EOProduct.
 
    .. figure:: _static/eopf_computing_module.png
       :width: 700
@@ -52,7 +56,7 @@ The **Core Python Modules ( CPM )** framework comes with the main following modu
 
       eopf.qualitycontrol module
 
-The :ref:`user-guide` aims to get you using eopf cpm productively as quickly as possible.
+The :ref:`eoproduct-user-guide` aims to get you using eopf EOProducts productively as quickly as possible.
 It is designed as an entry point for new users, and it provided an introduction to eopf cpm main concepts.
 
 The :ref:`developer-guide` describe how to start and develop ``eopf`` processor or plugins.
@@ -72,9 +76,13 @@ __ https://www.apache.org/licenses/LICENSE-2.0.html
    :caption: For users
 
    Installation <installation>
-   User Guide <user-guide/index>
+   Configuration <configuration>
+   EOProduct User Guide <eoproduct-user-guide/index>
+   EOProcessors Orchestration Guide <orchestration-guide/index>
    Developer Guide <developer-guide/index>
    API Reference <api/eopf>
+   Software Reuse File <srf>
+
 
 .. toctree::
    :maxdepth: 2

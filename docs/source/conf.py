@@ -3,13 +3,9 @@
 # This file only contains a selection of the most common options. For a full
 # list see the documentation:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
-import itertools
-import os
-
-import git
 
 # -- Project information -----------------------------------------------------
-from eopf import __version__
+from eopf import __version__  # noqa
 
 # -- Path setup --------------------------------------------------------------
 
@@ -23,12 +19,17 @@ from eopf import __version__
 
 
 project = "EOPF Core Python Modules"
-copyright = "2022, ESA"
+copyright = "2023, ESA"
 author = "CSGroup"
 
 # The full version, including alpha/beta/rc tags
+#
+# The value is patched by the CI pipeline when generating the documentation.
+# The value is set to the name of the branch or the tag of the pipeline.
+# The 'release' value is used by the version selector.
+# Sphinx does not seem to support overriding theme configuration parameters
+# with multiple levels, so the value must be patched before the generation.
 release = __version__
-
 
 # -- General configuration ---------------------------------------------------
 
@@ -41,17 +42,16 @@ extensions = [
     "sphinx.ext.intersphinx",
     "jupyter_sphinx",
     "nbsphinx",
-    "sphinx_multiversion",
+    "sphinxcontrib.spelling",
 ]
 
 # Add any paths that contain templates here, relative to this directory.
-templates_path = ["_templates"]
+# templates_path = ["_templates"]
 
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
-exclude_patterns = []
-
+exclude_patterns = ["versions.json"]
 
 # -- Options for HTML output -------------------------------------------------
 
@@ -59,14 +59,27 @@ exclude_patterns = []
 # a list of builtin themes.
 #
 html_theme = "sphinx_book_theme"
-html_theme_options = dict(
-    repository_url="https://github.com/CSC-DPR/eopf-cpm",
-    repository_branch="main",
-    use_repository_button=True,
-    use_edit_page_button=False,
-    home_page_in_toc=False,
-    logo_only=True,
-)
+html_theme_options = {
+    "repository_url": "https://github.com/CSC-DPR/eopf-cpm",
+    "repository_branch": "main",
+    "use_repository_button": True,
+    "use_edit_page_button": False,
+    "home_page_in_toc": False,
+    "logo": {
+        "alt_text": "ESA",
+        "text": "EOPF CPM Documentation",
+    },
+    "switcher": {
+        "json_url": "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/versions.json",
+        # The version match must be set by the
+        # CI pipeline actually generating the documentation.
+        "version_match": release,
+        # If the documentation cannot be generated due to errors in a
+        # previously deployed versions file, disable the check of the file.
+        "check_switcher": False,
+    },
+}
+
 html_logo = "_static/EOPF_CPM_logo.png"
 html_favicon = "_static/EOPF_CPM_icon.png"
 html_title = "EOPF - Core Python Modules"
@@ -74,54 +87,14 @@ html_title = "EOPF - Core Python Modules"
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ["_static"]
-html_sidebars = {"**": ["sidebar-logo.html", "search-field.html", "sbt-sidebar-nav.html", "versioning.html"]}
-
-
-# Compute sphinx-multiversion options
-parent_path_git_repo = os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..")
-print("Git repository:", parent_path_git_repo)
-
-if ".git" in os.listdir(parent_path_git_repo):
-    git_repo = git.Repo(parent_path_git_repo)
-
-    tagNames = [t.name for t in git_repo.tags]
-    print("Processing git tags:", tagNames)
-
-    # Sort the tags by numeric value: 2.0.0 is later than 1.0.0
-    # and 0.11.0 is later than 0.9.0
-    tags = sorted(
-        map(lambda x: x.name.strip("v"), git_repo.tags),
-        key=lambda x: [int(d, base=16) for d in x.split(".")],
-        reverse=True,
-    )  # order tags for filtering
-    print("Sorted tags:", tags)
-
-    tags_filter = []
-    for version, group in itertools.islice(
-        itertools.groupby(tags, key=lambda x: x.split(".")[0]),
-        2,
-    ):  # iter over last 2 majeurs
-        for v, g in itertools.islice(
-            itertools.groupby(group, key=lambda x: x.split(".")[1]),
-            1,
-        ):  # iter over last mineur
-            first, *_ = g  # get last patch version
-            tags_filter.append(first)
-    print("Retained tags:", tags_filter)
-
-    smv_tag_whitelist = rf'^({"|".join(tags_filter)}).*$'
-    smv_remote_whitelist = "origin"
-    # All checked out branches: The branches are handled
-    # by the CI pipeline. Only main, develop and the
-    # feature branch are expected to exist
-    smv_branch_whitelist = r"^.*$"
-
-    print("smv_tag_whitelist:", smv_tag_whitelist)
-    print("smv_remote_whitelist:", smv_remote_whitelist)
-    print("smv_branch_whitelist:", smv_branch_whitelist)
-else:
-    print("Cannot find '.git' in", parent_path_git_repo)
-
+html_sidebars = {
+    "**": [
+        "navbar-logo.html",
+        "search-field.html",
+        "sbt-sidebar-nav.html",
+        "version-switcher.html",
+    ],
+}
 
 intersphinx_mapping = {
     "python": ("https://docs.python.org/3/", None),
@@ -145,3 +118,9 @@ autodoc_default_options = {
     "ignore-module-all": True,
     "undoc-members": False,
 }
+
+# sphinxcontrib-spelling
+spelling_lang = "en_GB"
+spelling_verbose = True
+spelling_warning = False
+spelling_word_list_filename = ["spelling-wordlist.txt"]

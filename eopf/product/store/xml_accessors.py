@@ -1,5 +1,4 @@
 import glob
-import warnings
 from datetime import datetime
 from pathlib import Path
 from typing import (
@@ -34,9 +33,10 @@ from eopf.formatting.formatters import (
     ToSlicedBbox,
     ToSlicedGeoJson,
 )
+from eopf.logging import EOLogFactory
 from eopf.product.core.eo_variable import EOVariable
 from eopf.product.store import EONetCDFStore, EOProductStore, StorageStatus
-from eopf.product.utils import apply_xpath, parse_xml  # to be reviewed
+from eopf.product.utils import apply_xpath, parse_xml  # TODO: to be reviewed moved
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.core.eo_object import EOObject
@@ -68,7 +68,7 @@ class XMLAnglesAccessor(EOProductStore):
         key: str
             xpath
 
-        Raise
+
         ----------
         AttributeError, it the given key doesn't match
 
@@ -85,7 +85,7 @@ class XMLAnglesAccessor(EOProductStore):
         formatter_name, formatter, xpath = EOFormatterFactory().get_formatter(key)
         xpath_result = self._root.xpath(xpath, namespaces=self._namespaces)
         if len(xpath_result) == 0:
-            raise KeyError(f"invalid xml xpath : {key}")
+            raise KeyError(f"invalid xml xpath : {key} on file {self.url}")
         if formatter_name is not None and formatter is not None:
             return EOVariable(data=formatter.format(xpath_result))
         else:
@@ -309,16 +309,20 @@ class XMLTPAccessor(EOProductStore):
         raise NotImplementedError()
 
 
+# TODO : Why it inherhit from ProductStore ?
 class XMLManifestAccessor(EOProductStore):
     KEYS = ["CF", "OM_EOP"]
 
     def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__(url)
+        self.url = next(glob.iglob(url), url)
         self._attrs: MutableMapping[str, Any] = {}
         self._parsed_xml: Optional[lxml.etree._ElementTree] = None
         self._xml_fobj: Optional[TextIO] = None
         self._product_name = str()
         self._pattern_writer: Optional[PatternWriter] = None
+        # TODO : move at parent level
+        self._LOGGER = EOLogFactory().get_log()
 
     def open(self, mode: str = "r", **kwargs: Any) -> None:
         """Open the store, the xml file and set the necessary configuration parameters
@@ -328,8 +332,9 @@ class XMLManifestAccessor(EOProductStore):
         mode: str, optional
             unused
         **kwargs: Any
-            extra kwargs through which configuration parameters are passsed
+            extra kwargs through which configuration parameters are passed
         """
+        self._LOGGER.debug(f"Opening file {self.url}")
         if mode in ["w", "w+", "a"]:
             pattern_infos = kwargs["path_template"]
             self._pattern_writer = PatternWriter.sync_writer(
@@ -384,6 +389,7 @@ class XMLManifestAccessor(EOProductStore):
         if self._metada_mapping:
             self._attrs = self.translate_attributes(self._metada_mapping)
         else:
+            # Todo provide short_name somewhere
             self._attrs = {}
 
         eog: EOGroup = EOGroup("product_metadata", attrs=self._attrs)
@@ -410,33 +416,58 @@ class XMLManifestAccessor(EOProductStore):
         internal_dict = dict()
         for key, value in attributes_dict.items():
             if key == "id":
-                self._product_name = apply_xpath(self._parsed_xml, value, self._namespaces)
-                continue
+                if self.is_valid_xpath(value):
+                    self._product_name = apply_xpath(self._parsed_xml, value, self._namespaces)
+                else:
+                    # the xpath is not valid, a warning may be raised
+                    # however, to allow reading fields from various xmls, as in the case of S2
+                    # we do not raise any warning or error
+                    self._LOGGER.debug(f"Invalid xpath/command : {key} {value} on file {self.url}")
+
             # Recursive call for nested dictionaries
             if isinstance(value, dict):
                 internal_dict[key] = self.translate_attributes(value)
                 continue
+
             # Skip non-string formatted elements (list)
             if isinstance(value, list):
                 internal_dict[key] = self.translate_list_attributes(value, key)
                 continue
-            # Directly convert value if xpath is valid
-            if self.is_valid_xpath(value):
-                internal_dict[key] = apply_xpath(self._parsed_xml, value, self._namespaces)
+
+            if isinstance(value, str) and ".nc:" in value:
+                # these attrs are treated by NcToAttr accessor
                 continue
-            else:
-                # If xpath is invalid, it may contain a conversion function reference <<to_float(xpath)>>
+
+            import re
+
+            rex = r".*\((.*)\)"
+            match = re.match(rex, value)
+            if match:
+                # the xpath is iside a formatter function
                 stac_conversion = self.stac_mapper(value)
                 if stac_conversion is not None:
                     internal_dict[key] = stac_conversion
-                    continue
                 else:
-                    # If xpath is invalid, and doesn't containt a conversion function reference
-                    warnings.warn(f"{key}:{value} is an invalid binding")
-                    raise KeyError(f"{value} is an invalid xpath expression!")
+                    # the xpath is not valid, a warning may be raised
+                    # however, to allow reading fields from various xmls, as in the case of S2
+                    # we do not raise any warning or error
+                    self._LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
+            else:
+                if self.is_valid_xpath(value):
+                    internal_dict[key] = apply_xpath(self._parsed_xml, value, self._namespaces)
+                else:
+                    # the xpath is not valid, a warning may be raised
+                    # however, to allow reading fields from various xmls, as in the case of S2
+                    # we do not raise any warning or error
+                    self._LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
+
         return internal_dict
 
-    def translate_list_attributes(self, attributes_list: List[Any], global_key: Optional[str] = None) -> Any:
+    def translate_list_attributes(
+        self,
+        attributes_list: Union[List[Any], Dict[Any, Any]],
+        global_key: Optional[str] = None,
+    ) -> Any:
         """Used to convert values from metadata mapping
 
         Parameters
@@ -452,10 +483,15 @@ class XMLManifestAccessor(EOProductStore):
         local_list_of_dicts = []
         # Iterate through input list
         for idx in attributes_list:
+            self._LOGGER.debug(f"Treating {idx}")
             local_dict = dict()
             if isinstance(idx, str):
                 converted_value = self.stac_mapper(idx)
-                return [converted_value] if converted_value is not None else [idx]
+                if converted_value is not None:
+                    local_list_of_dicts.append(converted_value)
+                else:
+                    local_list_of_dicts.append(idx)
+                continue
             if isinstance(idx, list):
                 # Recursive call for nested lists
                 local_dict[global_key] = self.translate_list_attributes(idx)
@@ -464,19 +500,40 @@ class XMLManifestAccessor(EOProductStore):
                 # Iterate over a dictionary ## maybe use local_dict[global_key] = translate_attributes(idx)
                 # In order to cover nested dictionaries inside a list
                 for key, value in idx.items():
+                    if key is None or value is None:
+                        continue
+
                     if isinstance(value, list):
                         local_dict[key] = self.translate_list_attributes(value)
                         continue
 
-                    stac_conversion = self.stac_mapper(value)
-                    local_dict[key] = stac_conversion
+                    if isinstance(value, dict):
+                        local_dict[key] = self.translate_attributes(value)
+                        continue
 
-            local_list_of_dicts.append(local_dict)
+                    stac_conversion = self.stac_mapper(value)
+                    if stac_conversion is not None:
+                        local_dict[key] = stac_conversion
+                    else:
+                        # the xpath is not valid, a warning may be raised
+                        # however, to allow reading fields from various xmls, as in the case of S2
+                        # we do not raise any warning or error
+                        self._LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
+
+            if local_dict != {}:
+                local_list_of_dicts.append(local_dict)
         return local_list_of_dicts
 
     def _get_xml_raw_data(self, xpath: str) -> Any:
         if self._parsed_xml is not None:
-            return self._parsed_xml.xpath(xpath, namespaces=self._namespaces)[0]
+            try:
+                ret = self._parsed_xml.xpath(xpath, namespaces=self._namespaces)
+                if isinstance(ret, list):
+                    return ret[0]
+                else:
+                    return ret
+            except Exception as e:
+                self._LOGGER.debug(f"Can not retrieve xpath {xpath} due to {e}.")
         else:
             return None
 
@@ -609,12 +666,23 @@ class XMLManifestAccessor(EOProductStore):
             elif formatter_name == image_size_formatter_name:
                 return formatter.format(self._get_nc_data(xpath))
             # if formatter is defined, return it
-            return formatter.format(self._get_xml_data(xpath))
+            if self.is_valid_xpath(xpath):
+                xml_data = self._get_xml_data(xpath)
+                if xml_data:
+                    return formatter.format(xml_data)
+                else:
+                    return formatter.format(xpath)
+            else:
+                self._LOGGER.debug(f"Invalid xpath {xpath}")
+                return None
         # If formatter is not defined, just read xpath and return data
-        return self._get_xml_data(xpath)
+        if self.is_valid_xpath(xpath):
+            return self._get_xml_data(xpath)
+        else:
+            return xpath
 
     def is_valid_xpath(self, path: str) -> bool:
-        """Used verify if a xpath is valid (output of querry contains any kind of data)
+        """Used verify if a xpath is valid (output of query contains any kind of data)
 
         Parameters
         ----------
@@ -696,7 +764,7 @@ class XMLManifestAccessor(EOProductStore):
 
 
 class PatternWriter:
-    """Class writing a file according to a jenja pattern.
+    """Class writing a file according to a jinja pattern.
     Prefer using the sync_writer factory to create this class as it manage
     multiple instance of this class writing the same file.
 

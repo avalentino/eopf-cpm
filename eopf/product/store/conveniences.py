@@ -1,9 +1,12 @@
+import os.path
 from functools import wraps
-from typing import Any, Callable
+from typing import Any, Callable, Optional
 
 from dask.distributed import Client, LocalCluster
 
-from eopf.product.store.abstract import EOProductStore
+import eopf.product as product
+import eopf.product.store as store
+from eopf.exceptions import MissingConfigurationParameter
 from eopf.product.utils import join_path
 
 
@@ -17,14 +20,60 @@ def format_kwargs(convert_kwargs: dict[str, Any]) -> dict[str, Any]:
     return convert_kwargs
 
 
+def convert_file(
+    source_filename: str,
+    target_filename: str = "",
+    base_dir: str = "",
+    output_extension: str = "zarr",
+    source_kwargs: Optional[dict[str, str]] = None,
+    target_kwargs: Optional[dict[str, str]] = None,
+) -> store.EOProductStore:
+    if target_kwargs is None:
+        target_kwargs = {}
+    if source_kwargs is None:
+        source_kwargs = {}
+    if source_filename.endswith(os.path.sep):
+        source_filename = source_filename[:-1]
+    file_extension = os.path.splitext(source_filename)[-1]
+    if file_extension == ".zarr":
+        source_store: store.EOProductStore = store.EOZarrStore(source_filename)
+    elif file_extension == ".nc":
+        source_store = store.EONetCDFStore(source_filename)
+    elif file_extension == ".cog":
+        source_store = store.EOCogStore(source_filename)
+    else:
+        source_store = store.EOSafeStore(source_filename)
+    if target_filename == "":
+        if base_dir == "":
+            raise MissingConfigurationParameter("Mandatory basepath if no output filename provided")
+        output_filename = os.path.join(
+            base_dir,
+            product.EOProduct("default", storage=source_store).open().get_default_file_name_no_extension()
+            + "."
+            + output_extension,
+        )
+    else:
+        output_filename = target_filename
+    # create target store based on extension
+    if output_extension == "zarr":
+        target_store: store.EOProductStore = store.EOZarrStore(output_filename)
+    elif output_extension == "nc":
+        target_store = store.EONetCDFStore(output_filename)
+    elif output_extension == "cog":
+        target_store = store.EOCogStore(output_filename)
+    else:
+        target_store = store.EOSafeStore(output_filename)
+    return convert(source_store, target_store, source_kwargs, target_kwargs)
+
+
 def convert(
-    source: EOProductStore,
-    target: EOProductStore,
-    source_kwargs: dict[str, Any] = {},
-    target_kwargs: dict[str, Any] = {},
-) -> EOProductStore:
+    source: store.EOProductStore,
+    target: store.EOProductStore,
+    source_kwargs: Optional[dict[str, str]] = None,
+    target_kwargs: Optional[dict[str, str]] = None,
+) -> store.EOProductStore:
     """Help to convert a source store format to another by
-    writting everything in the target store.
+    writing everything in the target store.
 
     `source` is open in 'r' mode, and `target` in 'w' mode.
 
@@ -33,7 +82,7 @@ def convert(
     source: EOProductStore
         store to read to retrieve data
     target: EOProductStore
-        store to write retrived data
+        store to write retrieved data
     source_kwargs: dict, optional
         specific arguments to open the source store
     target_kwargs: dict, optional
@@ -52,13 +101,18 @@ def convert(
     -------
     EOProductStore
     """
+    if target_kwargs is None:
+        target_kwargs = {}
+    if source_kwargs is None:
+        source_kwargs = {}
     from eopf.product import open_store
 
     def _pass_reconversion_attrs() -> None:
-        if target.product_type in ["S2_MSIL1C", "S2_MSIL2A", "S1_OCN_SM", "S1_OCN_IW"]:  # type: ignore
+        if target.product_type in ["S2MSIL1C", "S2MSIL2A", "S1SSMOCN", "S1SIWOCN"]:  # type: ignore
             # pass to mapping manager to handle regex urls
-            target._accessor_manager._reconversion_attrs = source[""].attrs  # type: ignore
-        elif target.product_type == "S3_L0":  # type: ignore
+            # TODO : ugly
+            target._mapping_manager._reconversion_attrs = source[""].attrs  # type: ignore
+        elif target.product_type == "S3___L0_":  # type: ignore
             # pass to the store so that it can pass it to the accessors
             import numpy as np
 
@@ -88,14 +142,14 @@ def convert(
         """Conversion from zarr to safe"""
 
         # S1 L0 conversion
-        if target.product_type in ["S1_L0", "S2_L0"]:  # type: ignore
+        if target.product_type in ["S1SIWRAW", "S1SEWRAW", "S1SWVRAW", "S1SSMRAW", "S2MSIL0_"]:  # type: ignore
             from eopf.product.core import EOProduct
             from eopf.product.store.memmap_accessors import L0Writers
 
             source_eop = EOProduct("source_product", storage=source)
             source_eop.open()
             source_eop.load()
-            if target.product_type == "S1_L0":  # type: ignore
+            if target.product_type in ["S1SIWRAW", "S1SEWRAW", "S1SWVRAW", "S1SSMRAW"]:  # type: ignore
                 L0Writers.S1L0Writer(source_eop, target.url)
             else:
                 L0Writers.S2L0Writer(source_eop, target.url)
@@ -106,14 +160,13 @@ def convert(
     target_kwargs = format_kwargs(target_kwargs.copy())
     source_kwargs.setdefault("mode", "r")
     target_kwargs.setdefault("mode", "w")
-    from eopf.product.store import EOCogStore, EOSafeStore
 
     with open_store(source, **source_kwargs), open_store(target, **target_kwargs):
-        if isinstance(target, EOSafeStore):
+        if isinstance(target, store.EOSafeStore):
             # reconversion from zarr may need some additional attrs
             _pass_reconversion_attrs()
             _reconvert()
-        elif isinstance(source, EOSafeStore) and isinstance(target, EOCogStore):
+        elif isinstance(source, store.EOSafeStore) and isinstance(target, store.EOCogStore):
             # S1 L1 needs addionat attrs for conversion to cog format
             _pass_cog_attrs()
             _convert([""])
@@ -155,8 +208,8 @@ def remote_dask_cluster(config: dict[Any, Any]) -> Any:
     ...
     >>> @remote_dask_cluster(dask_context)
     >>> def conv():
-    ...     safe_store = EOSafeStore("data/olci.SEN3")
-    ...     nc_store = EONetCDFStore("data/olci.nc")
+    ...     safe_store = store.EOSafeStore("data/olci.SEN3")
+    ...     nc_store = store.EONetCDFStore("data/olci.nc")
     ...     convert(safe_store, nc_store)
     """
 
@@ -200,7 +253,7 @@ def local_dask_cluster(cluster_config: dict[Any, Any]) -> Any:
     This wrapper can run with / without a pre-defined configuration.
     Note that the call of the wrapped function must be made inside
     the if __name__ == "__main__" if used in python standalone programs,
-    this is not required for dynamic environments like Ipython.
+    this is not required for dynamic environments like IPython.
 
     Parameters
     ----------

@@ -294,7 +294,7 @@ class EOMultiSourceRasterIOAccessor(EOProductStore):
 
 class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
     """Accessor representation to access rasters like jpg2000 or tiff from multiple files and stacking them together.
-    Optionally, one of the dimensions of the N-dimensinal raster can be folded to generate a N+1-dimensional raster.
+    Optionally, one of the dimensions of the N-dimensional raster can be folded to generate a N+1-dimensional raster.
 
     Parameters
     ----------

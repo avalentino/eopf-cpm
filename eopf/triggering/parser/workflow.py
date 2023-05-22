@@ -40,7 +40,7 @@ class Graph:
         stack.insert(0, v)
 
     def topological_sort(self) -> List[Any]:
-        """The function to do Topological Sort. It uses recursive togopologicalSortUtil()"""
+        """The function to do Topological Sort. It uses recursive ``togopologicalSortUtil()``"""
 
         # Mark all the vertices as not visited
         visited = [False] * self.V
@@ -136,7 +136,7 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
 
 @dataclass
 class WorkFlowUnitDescription(EOProcessingUnit):
-    """Dataclass use to wrap EOProcessingUnit for triggering execution"""
+    """Dataclass used to wrap EOProcessingUnit for triggering execution"""
 
     processing_unit: EOProcessingUnit
     """Wrapped EOProcessingUnit"""
@@ -156,8 +156,8 @@ class WorkFlowUnitDescription(EOProcessingUnit):
 class EOProcessorWorkFlow(EOProcessor):
     """Specific EOProcessor for triggering
 
-    It's used when workflow is a list of processing unit.
-    Inputs EOProcessingUnit are sorted at init time to be sure that the
+    It is used when the workflow is a list of processing units.
+    Input EOProcessingUnits are sorted at init time to be sure that the
     execution can be done in the correct order.
     """
 

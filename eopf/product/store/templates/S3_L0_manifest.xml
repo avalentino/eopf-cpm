@@ -20,7 +20,10 @@
             </ns1:resource>
             <ns1:resource name="S3A_OL_0_EFR__G_20210629T045003_20210629T045203_20210629T061735_0120______________SVL_O_NR_OPE.ISIP" role="L0PP Granule" />
             <ns1:resource name="S3A_TM_0_NAT____20210629T042346_20210629T060559_20210629T061722_6132_073_247______LN1_O_AL_002.SEN3" role="Orbit File" />
-            <ns1:resource name="S3A_TM_0_NAT____20210629T042346_20210629T060559_20210629T061722_6132_073_247______LN1_O_AL_002.SEN3" role="L0 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="0" start="2021-06-29T06:17:21.704741Z" stop="2021-06-29T06:17:30.769783Z">Not Available<ns1:facility name="{{ PRODUCT['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
+            <ns1:resource name="S3A_TM_0_NAT____20210629T042346_20210629T060559_20210629T061722_6132_073_247______LN1_O_AL_002.SEN3" role="L0 Product">
+                <ns1:processing name="DataProcessing" outputLevel="0" start="2021-06-29T06:17:21.704741Z" stop="2021-06-29T06:17:30.769783Z">
+                <ns1:facility name="{{ PRODUCT['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">
+                <ns1:hardware name="OPE" />
                   <ns1:software name="IPF-0" version="06.13" />
                 </ns1:facility>
                 <ns1:resource name="S3A_AX___FRO_AX_20210625T000000_20210705T000000_20210628T065158___________________EUM_O_AL_001.SEN3" role="Time Correlation File" />
@@ -32,7 +35,10 @@
                 <ns1:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0" />
               </ns1:processing>
             </ns1:resource>
-            <ns1:resource name="S3A_TM_0_NAT____20210629T042346_20210629T060557_20210629T060923_6130_073_247______LN1_O_AL_002.SEN3" role="L0 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="0" start="2021-06-29T06:09:21.517380Z" stop="2021-06-29T06:09:33.604151Z">Not Available<ns1:facility name="{{ PRODUCT['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
+            <ns1:resource name="S3A_TM_0_NAT____20210629T042346_20210629T060557_20210629T060923_6130_073_247______LN1_O_AL_002.SEN3" role="L0 Product">
+              <ns1:processing name="DataProcessing" outputLevel="0" start="2021-06-29T06:09:21.517380Z" stop="2021-06-29T06:09:33.604151Z">
+                <ns1:facility name="{{ PRODUCT['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">
+                  <ns1:hardware name="OPE" />
                   <ns1:software name="IPF-0" version="06.13" />
                 </ns1:facility>
                 <ns1:resource name="S3A_AX___FRO_AX_20210625T000000_20210705T000000_20210628T065158___________________EUM_O_AL_001.SEN3" role="Time Correlation File" />
@@ -45,7 +51,10 @@
               </ns1:processing>
             </ns1:resource>
             <ns1:resource name="S3A_TM_0_NAT____20210629T042346_20210629T060559_20210629T061722_6132_073_247______LN1_O_AL_002.SEN3" role="Orbit File" />
-            <ns1:resource name="S3A_TM_0_NAT____20210629T042346_20210629T060559_20210629T061722_6132_073_247______LN1_O_AL_002.SEN3" role="L0 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="0" start="2021-06-29T06:17:21.704741Z" stop="2021-06-29T06:17:30.769783Z">Not Available<ns1:facility name="{{ PRODUCT['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
+            <ns1:resource name="S3A_TM_0_NAT____20210629T042346_20210629T060559_20210629T061722_6132_073_247______LN1_O_AL_002.SEN3" role="L0 Product">
+              <ns1:processing name="DataProcessing" outputLevel="0" start="2021-06-29T06:17:21.704741Z" stop="2021-06-29T06:17:30.769783Z">
+                <ns1:facility name="{{ PRODUCT['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">
+                  <ns1:hardware name="OPE" />
                   <ns1:software name="IPF-0" version="06.13" />
                 </ns1:facility>
                 <ns1:resource name="S3A_AX___FRO_AX_20210625T000000_20210705T000000_20210628T065158___________________EUM_O_AL_001.SEN3" role="Time Correlation File" />
@@ -57,7 +66,10 @@
                 <ns1:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0" />
               </ns1:processing>
             </ns1:resource>
-            <ns1:resource name="S3A_TM_0_NAT____20210629T042346_20210629T060557_20210629T060923_6130_073_247______LN1_O_AL_002.SEN3" role="L0 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="0" start="2021-06-29T06:09:21.517380Z" stop="2021-06-29T06:09:33.604151Z">Not Available<ns1:facility name="{{ PRODUCT['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
+            <ns1:resource name="S3A_TM_0_NAT____20210629T042346_20210629T060557_20210629T060923_6130_073_247______LN1_O_AL_002.SEN3" role="L0 Product">
+              <ns1:processing name="DataProcessing" outputLevel="0" start="2021-06-29T06:09:21.517380Z" stop="2021-06-29T06:09:33.604151Z">
+                <ns1:facility name="{{ PRODUCT['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">
+                  <ns1:hardware name="OPE" />
                   <ns1:software name="IPF-0" version="06.13" />
                 </ns1:facility>
                 <ns1:resource name="S3A_AX___FRO_AX_20210625T000000_20210705T000000_20210628T065158___________________EUM_O_AL_001.SEN3" role="Time Correlation File" />
@@ -74,72 +86,94 @@
         </xmlData>
       </metadataWrap>
     </metadataObject>
-    <metadataObject ID="acquisitionPeriod" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Acquisition Period">Not Available<xmlData>Not Available<ns1:acquisitionPeriod>Not Available<ns1:startTime>{{ PRODUCT['properties']['start_datetime'] }}</ns1:startTime>
+    <metadataObject ID="acquisitionPeriod" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Acquisition Period">
+        <xmlData>
+          <ns1:acquisitionPeriod><ns1:startTime>{{ PRODUCT['properties']['start_datetime'] }}</ns1:startTime>
             <ns1:stopTime>{{ PRODUCT['properties']['end_datetime'] }}</ns1:stopTime>
           </ns1:acquisitionPeriod>
         </xmlData>
       </metadataWrap>
     </metadataObject>
-    <metadataObject ID="platform" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Platform Description">Not Available<xmlData>Not Available<ns1:platform>Not Available<ns1:nssdcIdentifier>{{ PRODUCT['properties']['platform'][-1] }}</ns1:nssdcIdentifier>
+    <metadataObject ID="platform" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Platform Description">
+        <xmlData>
+          <ns1:platform>
+            <ns1:nssdcIdentifier>{{ PRODUCT['properties']['platform'][-1] }}</ns1:nssdcIdentifier>
             <ns1:familyName>Not Available</ns1:familyName>
             <ns1:number>Not Available</ns1:number>
-            <ns1:instrument>Not Available<ns1:familyName abbreviation="{{ PRODUCT['properties']['instrument'] }}">Not Available</ns1:familyName>
-              <ns1:mode identifier="EO">{{ PRODUCT['properties']['eopf:product']['instrument_mode'] }}</ns1:mode>
+            <ns1:instrument>
+              <ns1:familyName abbreviation="{{ PRODUCT['properties']['instrument'] }}">Not Available</ns1:familyName>
+              <ns1:mode identifier="EO">{{ PRODUCT['properties']['eopf:instrument_mode'] }}</ns1:mode>
             </ns1:instrument>
           </ns1:platform>
         </xmlData>
       </metadataWrap>
     </metadataObject>
-    <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="General Product Information">Not Available<xmlData>Not Available<ns2:generalProductInformation>Not Available<ns2:productName>{{ PRODUCT['properties']['eopf:product']['name'] }}</ns2:productName>
-            <ns2:productType>{{ PRODUCT['properties']['eopf:product']['type'] }}</ns2:productType>
-            <ns2:timeliness>{{ PRODUCT['properties']['eopf:product']['timeliness'] }}</ns2:timeliness>
-            <ns2:baselineCollection>{{ PRODUCT['properties']['eopf:product']['collection'] }}</ns2:baselineCollection>
+    <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="General Product Information">
+        <xmlData>
+            <ns2:generalProductInformation>Not Available<ns2:productName>{{ PRODUCT['properties']['providers']['name'] }}</ns2:productName>
+            <ns2:productType>{{ PRODUCT['properties']['eopf:type'] }}</ns2:productType>
+            <ns2:timeliness>{{ PRODUCT['properties']['eopf:timeline'] }}</ns2:timeliness>
+            <ns2:baselineCollection>{{ PRODUCT['properties']['eopf:collection'] }}</ns2:baselineCollection>
             <ns2:creationTime>{{ PRODUCT['properties']['created'][:-1].replace('-','').replace(':','') }}</ns2:creationTime>
-            <ns2:productSize>{{ PRODUCT['properties']['eopf:product']['size'] }}</ns2:productSize>
-            <ns2:dumpInformation>Not Available<ns2:granuleNumber>{{ conditions['dump']['granule_number'] }}</ns2:granuleNumber>
-              <ns2:granulePosition>{{ conditions['dump']['granule_position'] }}</ns2:granulePosition>
-              <ns2:dumpStart>{{ conditions['dump']['dump_start'] }}</ns2:dumpStart>
-              <ns2:receivingGroundStation>{{ conditions['dump']['receiving_ground_station'] }}</ns2:receivingGroundStation>
-              <ns2:receivingStartTime>{{ conditions['dump']['receiving_start_time'] }}</ns2:receivingStartTime>
-              <ns2:receivingStopTime>{{ conditions['dump']['receiving_stop_time'] }}</ns2:receivingStopTime>
+            <ns2:productSize>Not Available</ns2:productSize>
+            <ns2:dumpInformation>Not Available<ns2:granuleNumber>{{ PRODUCT['dump_granule_number'] }}</ns2:granuleNumber>
+              <ns2:granulePosition>{{ PRODUCT['dump_granule_position'] }}</ns2:granulePosition>
+              <ns2:dumpStart>{{ PRODUCT['dump_start'] }}</ns2:dumpStart>
+              <ns2:receivingGroundStation>{{ PRODUCT['receiving_ground_station'] }}</ns2:receivingGroundStation>
+              <ns2:receivingStartTime>{{ PRODUCT['receiving_start_time'] }}</ns2:receivingStartTime>
+              <ns2:receivingStopTime>{{ PRODUCT['receiving_stop_time'] }}</ns2:receivingStopTime>
             </ns2:dumpInformation>
-            <ns2:dispositionMode>{{ PRODUCT['properties']['eopf:product']['disposition_mode'] }}</ns2:dispositionMode>
-            <ns2:productUnit>Not Available<ns2:type>{{ conditions['product_unit']['type'] }}</ns2:type>
-              <ns2:duration>{{ conditions['product_unit']['duration'] }}</ns2:duration>
+            <ns2:dispositionMode>Not Available</ns2:dispositionMode>
+            <ns2:productUnit>
+              <ns2:type>{{ PRODUCT['product_unit']['type'] }}</ns2:type>
+              <ns2:duration>{{ PRODUCT['product_unit']['duration'] }}</ns2:duration>
             </ns2:productUnit>
-            <ns3:packetCount>{{ PRODUCT['properties']['eopf:product']['packet_count'] }}</ns3:packetCount>
+            <ns3:packetCount>{{ PRODUCT['packet_count'] }}</ns3:packetCount>
           </ns2:generalProductInformation>
         </xmlData>
       </metadataWrap>
     </metadataObject>
-    <metadataObject ID="measurementOrbitReference" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Orbit Reference">Not Available<xmlData>Not Available<ns1:orbitReference>Not Available<ns1:orbitNumber groundTrackDirection="{{ PRODUCT['properties']['eopf:product']['ground_track_direction'] }}" type="{{ conditions['orbit_reference']['type'] }}">{{ PRODUCT['properties']['eopf:product']['absolute_orbit_number'] }}</ns1:orbitNumber>
-            <ns1:relativeOrbitNumber groundTrackDirection="descending" type="start">{{ PRODUCT['properties']['eopf:product']['relative_orbit_number'] }}</ns1:relativeOrbitNumber>
-            <ns1:passNumber groundTrackDirection="descending" type="start">{{ conditions['orbit_reference']['absolute_pass_number'] }}</ns1:passNumber>
-            <ns1:relativePassNumber groundTrackDirection="descending" type="start">{{ conditions['orbit_reference']['relative_pass_number'] }}</ns1:relativePassNumber>
-            <ns1:cycleNumber>{{ conditions['orbit_reference']['cycle_number'] }}</ns1:cycleNumber>
-            <ns1:phaseIdentifier>{{ conditions['orbit_reference']['phase_identifier'] }}</ns1:phaseIdentifier>
-            <ns1:elementSet>Not Available<ns1:ephemeris>Not Available<ns1:epoch type="UTC">{{ conditions['orbit_reference']['ephemeris']['start']['UTC'] }}</ns1:epoch>
-                <ns1:epoch type="UT1">{{ conditions['orbit_reference']['ephemeris']['start']['UT1'] }}</ns1:epoch>
-                <ns1:epoch type="TAI">{{ conditions['orbit_reference']['ephemeris']['start']['TAI'] }}</ns1:epoch>
-                <ns1:position>Not Available<ns1:x>{{ conditions['orbit_reference']['ephemeris']['start']['position']['x'] }}</ns1:x>
-                  <ns1:y>{{ conditions['orbit_reference']['ephemeris']['start']['position']['y'] }}</ns1:y>
-                  <ns1:z>{{ conditions['orbit_reference']['ephemeris']['start']['position']['z'] }}</ns1:z>
+    <metadataObject ID="measurementOrbitReference" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Orbit Reference">
+        <xmlData>
+          <ns1:orbitReference>
+            <ns1:orbitNumber groundTrackDirection="{{ PRODUCT['properties']['sat:orbit_state'] }}" type="start">{{ PRODUCT['properties']['sat:absolute_orbit'] }}</ns1:orbitNumber>
+            <ns1:relativeOrbitNumber groundTrackDirection="descending" type="start">{{ PRODUCT['properties']['sat:relative_orbit'] }}</ns1:relativeOrbitNumber>
+            <ns1:passNumber groundTrackDirection="descending" type="start">{{ PRODUCT['orbit_reference']['absolute_pass_number'] }}</ns1:passNumber>
+            <ns1:relativePassNumber groundTrackDirection="descending" type="start">{{ PRODUCT['orbit_reference']['relative_pass_number'] }}</ns1:relativePassNumber>
+            <ns1:phaseIdentifier>{{ PRODUCT['orbit_reference']['phase_identifier'] }}</ns1:phaseIdentifier>
+            <ns1:elementSet>
+              <ns1:ephemeris>
+                <ns1:epoch type="UTC">{{ PRODUCT['orbit_reference']['ephemeris']['start']['UTC'] }}</ns1:epoch>
+                <ns1:epoch type="UT1">{{ PRODUCT['orbit_reference']['ephemeris']['start']['UT1'] }}</ns1:epoch>
+                <ns1:epoch type="TAI">{{ PRODUCT['orbit_reference']['ephemeris']['start']['TAI'] }}</ns1:epoch>
+                <ns1:position>
+                  <ns1:x>{{ PRODUCT['orbit_reference']['ephemeris']['start']['position']['x'] }}</ns1:x>
+                  <ns1:y>{{ PRODUCT['orbit_reference']['ephemeris']['start']['position']['y'] }}</ns1:y>
+                  <ns1:z>{{ PRODUCT['orbit_reference']['ephemeris']['start']['position']['z'] }}</ns1:z>
                 </ns1:position>
-                <ns1:velocity>Not Available<ns1:x>{{ conditions['orbit_reference']['ephemeris']['start']['velocity']['x'] }}</ns1:x>
-                  <ns1:y>{{ conditions['orbit_reference']['ephemeris']['start']['velocity']['y'] }}</ns1:y>
-                  <ns1:z>{{ conditions['orbit_reference']['ephemeris']['start']['velocity']['z'] }}</ns1:z>
+                <ns1:velocity>
+                  <ns1:x>{{ PRODUCT['orbit_reference']['ephemeris']['start']['velocity']['x'] }}</ns1:x>
+                  <ns1:y>{{ PRODUCT['orbit_reference']['ephemeris']['start']['velocity']['y'] }}</ns1:y>
+                  <ns1:z>{{ PRODUCT['orbit_reference']['ephemeris']['start']['velocity']['z'] }}</ns1:z>
                 </ns1:velocity>
               </ns1:ephemeris>
-              <ns1:ephemeris>Not Available<ns1:epoch type="UTC">{{ conditions['orbit_reference']['ephemeris']['stop']['UTC'] }}</ns1:epoch>
-                <ns1:epoch type="UT1">{{ conditions['orbit_reference']['ephemeris']['stop']['UT1'] }}</ns1:epoch>
-                <ns1:epoch type="TAI">{{ conditions['orbit_reference']['ephemeris']['stop']['TAI'] }}</ns1:epoch>
-                <ns1:position>Not Available<ns1:x>{{ conditions['orbit_reference']['ephemeris']['stop']['position']['x'] }}</ns1:x>
-                  <ns1:y>{{ conditions['orbit_reference']['ephemeris']['stop']['position']['y'] }}</ns1:y>
-                  <ns1:z>{{ conditions['orbit_reference']['ephemeris']['stop']['position']['z'] }}</ns1:z>
+              <ns1:ephemeris>
+                <ns1:epoch type="UTC">{{ PRODUCT['orbit_reference']['ephemeris']['stop']['UTC'] }}</ns1:epoch>
+                <ns1:epoch type="UT1">{{ PRODUCT['orbit_reference']['ephemeris']['stop']['UT1'] }}</ns1:epoch>
+                <ns1:epoch type="TAI">{{ PRODUCT['orbit_reference']['ephemeris']['stop']['TAI'] }}</ns1:epoch>
+                <ns1:position>
+                  <ns1:x>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['position']['x'] }}</ns1:x>
+                  <ns1:y>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['position']['y'] }}</ns1:y>
+                  <ns1:z>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['position']['z'] }}</ns1:z>
                 </ns1:position>
-                <ns1:velocity>Not Available<ns1:x>{{ conditions['orbit_reference']['ephemeris']['stop']['velocity']['x'] }}</ns1:x>
-                  <ns1:y>{{ conditions['orbit_reference']['ephemeris']['stop']['velocity']['y'] }}</ns1:y>
-                  <ns1:z>{{ conditions['orbit_reference']['ephemeris']['stop']['velocity']['z'] }}</ns1:z>
+                <ns1:velocity>
+                  <ns1:x>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['velocity']['x'] }}</ns1:x>
+                  <ns1:y>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['velocity']['y'] }}</ns1:y>
+                  <ns1:z>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['velocity']['z'] }}</ns1:z>
                 </ns1:velocity>
               </ns1:ephemeris>
             </ns1:elementSet>
@@ -147,8 +181,15 @@
         </xmlData>
       </metadataWrap>
     </metadataObject>
-    <metadataObject ID="measurementQualityInformation" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Quality Information">Not Available<xmlData>Not Available<ns1:qualityInformation>Not Available<ns1:extension>Not Available<ns2:productQuality>Not Available<ns2:onlineQualityCheck>Not Available</ns2:onlineQualityCheck>
-                <ns3:rawDataQuality>Not Available<ns3:tooManyTransmissionErrors>Not Available</ns3:tooManyTransmissionErrors>
+    <metadataObject ID="measurementQualityInformation" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Quality Information">
+        <xmlData>
+          <ns1:qualityInformation>
+            <ns1:extension>
+              <ns2:productQuality>
+                <ns2:onlineQualityCheck>Not Available</ns2:onlineQualityCheck>
+                <ns3:rawDataQuality>
+                  <ns3:tooManyTransmissionErrors>Not Available</ns3:tooManyTransmissionErrors>
                   <ns3:transmissionErrorThreshold>Not Available</ns3:transmissionErrorThreshold>
                   <ns3:tooManyFormatErrors>Not Available</ns3:tooManyFormatErrors>
                   <ns3:formatErrorThreshold>Not Available</ns3:formatErrorThreshold>
@@ -159,7 +200,12 @@
         </xmlData>
       </metadataWrap>
     </metadataObject>
-    <metadataObject ID="measurementFrameSet" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Frame Set">Not Available<xmlData>Not Available<ns1:frameSet>Not Available<ns1:footPrint srsName="http://www.opengis.net/def/crs/EPSG/0/4326">Not Available<ns4:posList>{% for coord in PRODUCT['geometry']['coordinates'] %}{{ coord }} {% endfor %}</ns4:posList>
+    <metadataObject ID="measurementFrameSet" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Frame Set">
+        <xmlData>
+          <ns1:frameSet>
+            <ns1:footPrint srsName="http://www.opengis.net/def/crs/EPSG/0/4326">
+                <ns4:posList>{% for coord in PRODUCT['geometry']['coordinates'] %}{{ coord }} {% endfor %}</ns4:posList>
             </ns1:footPrint>
           </ns1:frameSet>
         </xmlData>

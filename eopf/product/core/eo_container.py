@@ -1,7 +1,7 @@
 import warnings
 from abc import abstractmethod
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Callable, Iterator, Optional, cast
+from typing import TYPE_CHECKING, Any, Callable, Iterator, List, Optional, cast
 
 import dask
 import dask.array as da
@@ -316,7 +316,7 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
     ) -> "EOGroup":
         """Construct and add an EOGroup to this container
 
-        If store is defined and open, the group is directly writen by the store.
+        If store is defined and open, the group is directly written by the store.
         Coordinates should be set in the given key-value pair format: {"path/under/coordinates/group" : array_like}.
         About dimension, if a value is a path under the coordinates group, the coordinates is automatically associated.
 
@@ -352,7 +352,7 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
     def add_variable(self, name: str, data: Optional[Any] = None, **kwargs: Any) -> "EOVariable":
         """Construct and add an EOVariable to this container.
 
-        If store is defined and open, the variable is directly writen by the store.
+        If store is defined and open, the variable is directly written by the store.
 
         Parameters
         ----------
@@ -650,6 +650,25 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
                 return v
         return v
 
+    def _keep_var(self, var_path: str, var_short_name: Optional[str], variables_to_be_kept: List[str]) -> bool:
+        """Determine wether a variable should be kept in the subset,
+        based on a list of variables to be kept"""
+
+        # variables from coordinates should not be removed
+        if var_path.startswith("/coordinates"):
+            return True
+
+        # check the var full path
+        if var_path in variables_to_be_kept:
+            return True
+
+        # check the var short name
+        if var_short_name is not None:
+            if var_short_name in variables_to_be_kept:
+                return True
+
+        return False
+
     def _subset(
         self,
         region: tuple[int, int, int, int],
@@ -659,15 +678,12 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
         output = self._init_similar()
         retrieved_data: EOObject
         for n, v in self.variables:
-            path = v.path
-            short_name = v.attrs.get("short_name")
-            if (
-                not path.startswith("/coordinates")
-                and variables is not None
-                and path not in variables
-                and (short_name is None or short_name not in variables)
-            ):
-                continue
+            # subsetting by list of variables
+            if (variables is not None) and (len(variables) > 0):
+                if not self._keep_var(v.path, v.attrs.get("short_name", None), variables):
+                    continue
+
+            # subsetting by region
             retrieved_data = v.subset(region, reference=reference, variables=variables)
             if len(retrieved_data) > 0:
                 output[n] = retrieved_data

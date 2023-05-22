@@ -10,12 +10,12 @@ def poly_coords_parsing(a_string: str) -> List[List[float]]:
     Parameters
     ----------
     a_string: str
-        String (xpath ouput usually) with posList coordinates (separated by a white space)
+        String (xpath output usually) with ``posList`` coordinates (separated by a white space)
 
     Returns
     ----------
     List[List[float]]
-        List containg pairs of coordinates casted to floating point representation (latitude, longitude)
+        List containing pairs of coordinates cast to floating point representation (latitude, longitude)
     """
     # remove begining and ending spaces
     a_string.strip()
@@ -34,12 +34,12 @@ def detect_pole_or_antemeridian(coordinates: List[List[float]]) -> bool:
     Parameters
     ----------
     coordinates: List[List[float]]
-        List containg pairs of coordinates (latitude, longitude)
+        List containing pairs of coordinates (latitude, longitude)
 
     Returns
     ----------
     bool:
-        True if coordinates croos pole/antemeridian at least once, False otherwise
+        True if coordinates cross pole/antemeridian at least once, False otherwise
     """
     import itertools
 

@@ -27,6 +27,10 @@ class XmlParsingError(Exception):
     """Raised when xml have different structure has expected"""
 
 
+class JSONParsingError(Exception):
+    """Raised when json have a non valid structure"""
+
+
 class LoggingConfigurationDirDoesNotExist(Exception):
     """When the preset or given logging directory does not exist"""
 
@@ -40,7 +44,7 @@ class LoggingConfigurationNotRegistered(Exception):
 
 
 class LoggingConfigurationFileIsNotValid(Exception):
-    """When a given logging configuration file .conf/.yaml can applyed"""
+    """When a given logging configuration file .conf/.yaml cannot be applied"""
 
 
 class DaskProfilerError(Exception):

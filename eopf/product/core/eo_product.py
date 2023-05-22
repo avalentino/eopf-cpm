@@ -11,6 +11,10 @@ from typing import (
     cast,
 )
 
+# TODO replace by something in compute or common utils
+import numpy as np
+
+from eopf.common import date_utils
 from eopf.exceptions import (
     InvalidProductError,
     ProductNotLoaded,
@@ -32,7 +36,7 @@ if TYPE_CHECKING:  # pragma: no cover
 
 
 class EOProduct(EOContainer):
-    """A EOProduct contains EOGroups (and throught them their EOVariables), linked to its EOProductStore (if existing).
+    """A EOProduct contains EOGroups (and through them, their EOVariables), linked to its EOProductStore (if existing).
 
     Read and write both dynamically or on demand to the EOProductStore.
     It can be used in a dictionary like manner with relative and absolute paths.
@@ -142,6 +146,63 @@ class EOProduct(EOContainer):
         """
         return self.attrs
 
+    def get_default_file_name_no_extension(self) -> str:
+        """
+        get the default filename using the convention :
+            - Take eopf:type or internal product_type (8 characters, see #97)
+            - Add "_"
+            - Take start_datetime as YYYYMMDDTHHMMSS
+            - Add "_"
+            - Take end_datetime and start_datetime and calculate the difference in seconds (between 0000 to 9999)
+            - Add "_"
+            - Take the last character of "platform"  (A or B)
+            - Take sat:relative_orbit (between 000 and 999)
+            - Add "_"
+            - Take eopf:timeline: if it is NRT or 24H or STC, add "T";  if it is NTC, add "S"
+            - Generate CRC on 3 characters
+            - Add "."
+            - Add "cog" or "nc" or "zarr" or "SAFE" depending of the chosen format
+        """
+        _req_attr_in_properties = ["start_datetime", "end_datetime", "platform", "sat:relative_orbit", "eopf:timeline"]
+        filename = ""
+        # get the product type
+        product_type: str = self.product_type
+        # get the properties attribute dict
+        attributes_dict: dict[str, Any] = self.attrs
+        if "properties" not in attributes_dict:
+            raise StoreMissingAttr("Missing [properties] in attributes")
+        attributes_dict_properties = attributes_dict["properties"]
+        for attrib in _req_attr_in_properties:
+            if attrib not in attributes_dict_properties:
+                raise StoreMissingAttr(
+                    f"Missing one required property in product to generate default filename : {attrib}",
+                )
+        start_datetime = attributes_dict_properties["start_datetime"]
+        start_datetime_str = date_utils.get_date_yyyymmddthhmmss_from_tm(
+            date_utils.get_datetime_from_utc(start_datetime),
+        )
+        end_datetime = attributes_dict_properties["end_datetime"]
+        duration_in_second = int(
+            (
+                date_utils.get_datetime_from_utc(end_datetime) - date_utils.get_datetime_from_utc(start_datetime)
+            ).total_seconds(),
+        )
+        platform_unit = attributes_dict_properties["platform"][-1]
+        relative_orbit = attributes_dict_properties["sat:relative_orbit"]
+        timeline_tag = "X"
+        if attributes_dict_properties["eopf:timeline"] in ["NR", "NRT", "24H", "STC", "ST"]:
+            timeline_tag = "T"
+        elif attributes_dict_properties["eopf:timeline"] in ["NTC", "NT"]:
+            timeline_tag = "S"
+        else:
+            raise StoreMissingAttr("Unrecognized eopf:timeline attribute, should be NRT/24H/STC/NTC")
+        crc = np.random.randint(0, 999, 1)[0]
+        filename = (
+            f"{product_type}_{start_datetime_str}_{duration_in_second:04d}_{platform_unit}{relative_orbit:03d}_"
+            f"{timeline_tag}{crc}"
+        )
+        return filename
+
     def compute(self) -> None:
         """Ensures that all eovariables are computed"""
 
@@ -239,6 +300,8 @@ class EOProduct(EOContainer):
             attributes = self.store[""].attrs
             self.attrs.update(attributes)
             self.set_type(attributes.get(self._TYPE_ATTR_STR, ""))
+            # product_type should not appers in the attrs as it not CF compliant
+            self.attrs.pop(self._TYPE_ATTR_STR, "")
         if not self._strict and mode in ["r"]:
             if "coordinates" not in self:
                 warnings.warn("No coordinate group in product read. Implicitly added.")
@@ -262,7 +325,6 @@ class EOProduct(EOContainer):
 
     def set_type(self, type: str, short_names: Optional[dict[str, str]] = None) -> None:
         self.__type = type
-        self.attrs[self._TYPE_ATTR_STR] = type
         if short_names is None:
             short_names = dict()
             if type not in ["", " ", "\x00"]:
@@ -284,7 +346,7 @@ class EOProduct(EOContainer):
 
     def tree(self, interactive: bool = True) -> None:
         """Display the hierarchy of the product.
-        Default to an interactive html representation  in interactive shell (ex : jupiterhub).
+        Default to an interactive html representation  in interactive shell (ex : JupyterHub).
         If unavailable will print to console (STDOUT).
 
         Parameters
@@ -293,7 +355,7 @@ class EOProduct(EOContainer):
             prefer an interactive html representation to a console print.
         """
         # the tree function requires loading of the entire structure
-        if not self._is_loaded:
+        if (self._store is not None) and (not self._is_loaded):
             self.load()
 
         try:  # pragma: no cover
@@ -315,8 +377,6 @@ class EOProduct(EOContainer):
 
     @property
     def product_type(self) -> str:
-        if self.__type is not self.attrs[self._TYPE_ATTR_STR]:
-            self.set_type(self.attrs[self._TYPE_ATTR_STR])
         return self.__type
 
     def validate(self) -> None:

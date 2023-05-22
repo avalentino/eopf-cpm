@@ -14,23 +14,26 @@ from eopf.product.store import (
 test_data_folder = f'{os.getenv("TEST_DATA_FOLDER")}/'
 test_only_one_product = f'{os.getenv("TEST_ONLY_ONE_PRODUCT")}/'
 product_types = {
-    "S1_L0": "S1[A|B]_IW_RAW*",
-    "S1_L1_GRDH": "S1[A|B]_IW_GRDH*",
-    "S1_L1_SLC": "S1[A|B]_IW_SLC*",
-    "S1_L2_OCN_SM": "S1[A|B]_S3_OCN*",
-    "S1_L2_OCN_IW": "S1[A|B]_IW_OCN*",
-    "S2_L0": "S2[A|B]_OPER_PRD_MSIL0*",
-    "S2_L1_C": "S2[A|B]_MSIL1C*",
-    "S2_L2_A": "S2[A|B]_MSIL2A*",
-    "S3_L0_OL": "S3[A|B]_OL_0*",
-    "S3_L1_OL": "S3[A|B]_OL_1*",
-    "S3_L2_OL": "S3[A|B]_OL_2*",
-    "S3_L2_SYN": "S3[A|B]_SY_2*",
-    "S3_L0_SL": "S3[A|B]_SL_0*",
-    "S3_L1_SL": "S3[A|B]_SL_1*",
-    "S3_L2_SL": "S3[A|B]_SL_2*",
-    "S3_L1_SR": "S3[A|B]_SR_1_SRA*",
-    "S3_L2_SR": "S3[A|B]_SR_2_LAN*",
+    "S1_L0_IW": "S1[A|B|C|D]_IW_RAW*",
+    "S1_L0_EW": "S1[A|B|C|D]_EW_RAW*",
+    "S1_L0_SM": "S1[A|B|C|D]_S[1-6]_RAW*",
+    "S1_L0_WV": "S1[A|B|C|D]_WV_RAW*",
+    "S1_L1_GRDH": "S1[A|B|C|D]_IW_GRDH*",
+    "S1_L1_SLC": "S1[A|B|C|D]_IW_SLC*",
+    "S1_L2_OCN_SM": "S1[A|B|C|D]_S3_OCN*",
+    "S1_L2_OCN_IW": "S1[A|B|C|D]_IW_OCN*",
+    "S2_L0": "S2[A|B|C|D]_OPER_MSI_L0*",
+    "S2_L1_C": "S2[A|B|C|D]_MSIL1C*",
+    "S2_L2_A": "S2[A|B|C|D]_MSIL2A*",
+    "S3_L0_OL": "S3[A|B|C|D]_OL_0*",
+    "S3_L1_OL": "S3[A|B|C|D]_OL_1*",
+    "S3_L2_OL": "S3[A|B|C|D]_OL_2*",
+    "S3_L2_SYN": "S3[A|B|C|D]_SY_2*",
+    "S3_L0_SL": "S3[A|B|C|D]_SL_0*",
+    "S3_L1_SL": "S3[A|B|C|D]_SL_1*",
+    "S3_L2_SL": "S3[A|B|C|D]_SL_2*",
+    "S3_L1_SR": "S3[A|B|C|D]_SR_1_SRA*",
+    "S3_L2_SR": "S3[A|B|C|D]_SR_2_LAN*",
 }
 
 supported_stores = {
@@ -60,7 +63,15 @@ if target_store not in supported_stores:
     os._exit(0)
 
 # check if the conversion is supported
-if input_product_type in ["S1_L0", "S3_SL_0", "S3_OL_0", "S2_L0"] and target_store in ["nc", "cog"]:
+if input_product_type in [
+    "S1_L0_IW",
+    "S1_L0_EW",
+    "S1_L0_SM",
+    "S1_L0_WV",
+    "S3_SL_0",
+    "S3_OL_0",
+    "S2_L0",
+] and target_store in ["nc", "cog"]:
     print(f"{input_product_type} to {supported_stores[target_store]} not supported")
     os._exit(0)
 
@@ -72,6 +83,8 @@ if input_product_type in ["S1_L1_SLC", "S1_L1_GRDH"] and target_store == "nc":
 if source_store == "safe":
     if input_product_type.startswith("S3"):
         input_product_regex = product_types[input_product_type] + "[SEN3|zip]"
+    elif input_product_type == "S2_L0":
+        input_product_regex = product_types[input_product_type]
     else:
         input_product_regex = product_types[input_product_type] + "[SAFE|zip]"
 elif source_store == "zarr":

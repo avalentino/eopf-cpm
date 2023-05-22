@@ -97,7 +97,7 @@ class EOProgress(object):
         bar_width: int = 100,
         report_path: str = "./eopf/tracing/progress.log",
     ) -> "EOProgress":
-        """Function to set the configuratio attributes of the EOProgress
+        """Function to set the configuration attributes of the EOProgress
 
         Parameters
         ----------

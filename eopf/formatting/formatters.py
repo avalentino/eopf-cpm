@@ -1,7 +1,7 @@
 import warnings
 from abc import ABC, abstractmethod
 from datetime import datetime
-from typing import TYPE_CHECKING, Any, Dict, List, Union
+from typing import Any, Dict, List, Union
 
 import lxml.etree
 import numpy
@@ -11,9 +11,6 @@ from pytz import UTC
 from eopf.exceptions import FormattingError
 
 from .utils import detect_pole_or_antemeridian, poly_coords_parsing, split_poly
-
-if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.core import EOVariable
 
 
 class EOAbstractFormatter(ABC):
@@ -27,11 +24,11 @@ class EOAbstractFormatter(ABC):
 
     @abstractmethod
     def format(self, input: Any) -> Any:
-        """Function that returns the formmated input"""
+        """Function that returns the formatted input"""
         raise NotImplementedError()
 
     def reverse_format(self, input: Any) -> Any:
-        """Function that returns the reverse of the formated input"""
+        """Function that returns the reverse of the formatted input"""
         return input
 
 
@@ -57,7 +54,7 @@ class ToStr(EOAbstractFormatter):
         Raises
         ----------
         FormattingError
-            When formatting can not be carried
+            When formatting can not be carried out
         """
         try:
             return str(input)
@@ -86,7 +83,7 @@ class ToFloat(EOAbstractFormatter):
         Raises
         ----------
         FormattingError
-            When formatting can not be carried
+            When formatting can not be carried out
         """
         try:
             return float(input)
@@ -115,7 +112,7 @@ class ToInt(EOAbstractFormatter):
         Raises
         ----------
         FormattingError
-            When formatting can not be carried
+            When formatting can not be carried out
         """
         try:
             if input == "N/A":
@@ -146,7 +143,7 @@ class ToBool(EOAbstractFormatter):
         Raises
         ----------
         FormattingError
-            When formatting can not be carried
+            When formatting can not be carried out
         """
         try:
             return bool(input)
@@ -160,7 +157,7 @@ class ToUNIXTimeSLSTRL1(EOAbstractFormatter):
     # docstr-coverage: inherited
     name = "to_unix_time"
 
-    def format(self, input: Any) -> "EOVariable":
+    def format(self, input: Any) -> int:
         """Convert input to unix time
 
         Parameters
@@ -175,41 +172,20 @@ class ToUNIXTimeSLSTRL1(EOAbstractFormatter):
         Raises
         ----------
         FormattingError
-            When formatting can not be carried
+            When formatting can not be carried out
         """
-        from eopf.product.core import EOVariable
-
         try:
             # compute the start and end time
             start = to_datetime(datetime.fromtimestamp(0, tz=UTC))
             end = to_datetime(input[:], utc=True)
 
             # compute and convert the time difference into microseconds
-            time_delta = numpy.array(numpy.int64((end - start) // Timedelta("1microsecond")))
+            time_delta = numpy.int64((end - start) // Timedelta("1microsecond"))
 
-            # create coresponding attributes
-            attributes = input.attrs.copy()
-            attributes["unit"] = f"microseconds since {start.strftime('%Y-%m-%dT%H:%M:%S.%fZ')}"
-            attributes["standard_name"] = "time"
-            if input.name == "ANX_time":
-                attributes["long_name"] = "Time of ascending node crossing in UTC"
-            elif input.name == "calibration_time":
-                attributes["long_name"] = "Time of calibration in UTC"
-
-            # create an EOVariable and return it
-            eov: EOVariable = EOVariable(data=time_delta, attrs=attributes)
-            return eov
+            # we need to convert to int since neither datetime nor numpy int types are serialisable
+            return int(time_delta)
         except Exception as e:
             raise FormattingError(f"{e}") from e
-
-    def reverse_format(self, input: Any) -> "EOVariable":
-        from eopf.product.core import EOVariable
-
-        date_sec = float(input.data[0] / 1000000.0)
-        # datetime get very confused by dask arrays, and think they're int, so cast it to python type.
-        date = datetime.fromtimestamp(date_sec, tz=UTC)
-        eov = EOVariable(data=numpy.array([date.strftime("%Y-%m-%dT%H:%M:%S.%fZ")]), attrs=input.attrs)
-        return eov
 
 
 class ToISO8601(EOAbstractFormatter):
@@ -234,7 +210,7 @@ class ToISO8601(EOAbstractFormatter):
         Raises
         ----------
         FormattingError
-            When formatting can not be carried
+            When formatting can not be carried out
         """
         try:
             dt_obj = datetime.strptime(input, "%Y%m%dT%H%M%S")
@@ -267,7 +243,7 @@ class ToBbox(EOAbstractFormatter):
         Raises
         ----------
         FormattingError
-            When formatting can not be carried
+            When formatting can not be carried out
         """
         import ast
 
@@ -304,7 +280,7 @@ class ToGeoJson(EOAbstractFormatter):
     # docstr-coverage: inherited
     def format(self, input: Any) -> Dict[str, Union[List[Any], str]]:
         """Computes a polygon / multipolygon coordinates in geoJson format,
-        from xml acquired coordiantes
+        from xml acquired coordinates
 
         Parameters
         ----------
@@ -313,12 +289,12 @@ class ToGeoJson(EOAbstractFormatter):
         Returns
         ----------
         List[List[float]]:
-            Returns a list of lists(tuples) containg a pair (latitude, longitude) for each point of a polygon.
+            Returns a list of lists(tuples) containing a pair (latitude, longitude) for each point of a polygon.
 
         Raises
         ----------
         FormattingError
-            When formatting can not be carried
+            When formatting can not be carried out
         """
         import ast
 
@@ -371,7 +347,7 @@ class Text(EOAbstractFormatter):
     name = "Text"
 
     def format(self, input: Any) -> Any:
-        """Silent formmater, used only for parsing the path
+        """Silent formatter, used only for parsing the path
         logic is present in stac_mapper method of XMLManifestAccessor
 
         Parameters
@@ -391,7 +367,7 @@ class IsOptional(EOAbstractFormatter):
     name = "is_optional"
 
     def format(self, input: Any) -> Any:
-        """Silent formmater, used only for parsing the path
+        """Silent formatter, used only for parsing the path
         logic is present in stac_mapper method of XMLManifestAccessor
 
         Parameters
@@ -442,6 +418,13 @@ class ToList(EOAbstractFormatter):
 
     def format(self, xpath_input: List[lxml.etree._Element]) -> Any:
         return [float(element.text) for element in xpath_input]
+
+
+class ToListStr(EOAbstractFormatter):
+    name = "to_list_str"
+
+    def format(self, xpath_input: List[lxml.etree._Element]) -> Any:
+        return [element for element in xpath_input]
 
 
 class ToProcessingHistory(EOAbstractFormatter):
@@ -605,7 +588,7 @@ class ToSlicedBbox(EOAbstractFormatter):
         Raises
         ----------
         FormattingError
-            When formatting can not be carried
+            When formatting can not be carried out
         """
         # when reconverting back to safe the input can be directly evaluated as a list
         # when converting from safe we need to parse the input
@@ -629,3 +612,32 @@ class ToSlicedBbox(EOAbstractFormatter):
         max_lat = max(ful_coordinates_list, key=lambda x: x[1])[1]  # Return tuple with biggest value on index 1
         min_lat = min(ful_coordinates_list, key=lambda x: x[1])[1]  # Return tuple with smallest value on index 1
         return [max_lon, min_lat, min_lon, max_lat]  # Order to be reviewed
+
+
+class ToNanom(EOAbstractFormatter):
+    """Formatter for float conversion"""
+
+    # docstr-coverage: inherited
+    name = "to_microm_from_nanom"
+
+    def format(self, input: Any) -> float:
+        """Convert input to float
+
+        Parameters
+        ----------
+        input: Any
+
+        Returns
+        ----------
+        float:
+            Float representation of the input
+
+        Raises
+        ----------
+        FormattingError
+            When formatting can not be carried out
+        """
+        try:
+            return float(input) * 1000
+        except Exception as e:
+            raise FormattingError(f"{e}")

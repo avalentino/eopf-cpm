@@ -180,7 +180,7 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
     index: any, optional
         index to extract on the attribute sequence
     flag_meanings: str
-        space separeted list of flag name use to convert data
+        space separated list of flag name use to convert data
     flag_values: list[int]
         list of value corresponding to flag meaning
     """
@@ -208,7 +208,7 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
         index: any, optional
             index to extract on the attribute sequence
         flag_meanings: str
-            space separeted list of flag name use to convert data
+            space separated list of flag name use to convert data
         flag_values: list[int]
             list of value corresponding to flag meaning
         **kwargs: Any

@@ -14,7 +14,7 @@ def _in_ipynb() -> bool:
 
     Returns
     ----------
-    bool    True if code is run in IPython interative shell, False otherwise
+    bool    True if code is run in IPython interactive shell, False otherwise
     """
     try:
         from IPython import get_ipython
@@ -29,11 +29,12 @@ def _in_ipynb() -> bool:
 
 
 def dask_profiler(
-    n_workers: Optional[int] = None,
-    threads_per_worker: Optional[int] = None,
+    n_workers: int = 2,
+    threads_per_worker: int = 2,
     report_name: str = "dask-report.html",
     display_report: bool = True,
     enable: bool = True,
+    mem_limit: str = "8GB",
 ) -> Any:
     """Wrapper function used to perform multi-threaded profiling (dask) on code running in dask
 
@@ -46,7 +47,11 @@ def dask_profiler(
     report_name: str
         name of dask html generated report
     display_report: bool
-        whether to display the report as embeded html in interative console such as IPython
+        whether to display the report as embedded html in interactive console such as IPython
+    enable: bool
+        enable or disable the stats gathering
+    mem_limit: str
+        dask memory limit
 
     Raises
     ----------
@@ -93,6 +98,7 @@ def dask_profiler(
                     with LocalCluster(
                         n_workers=n_workers,
                         threads_per_worker=threads_per_worker,
+                        memory_limit=mem_limit,
                     ) as cluster, Client(cluster) as client:
                         # wrap the actual execution of dask function with perfomance monitoring
                         with performance_report(filename=report_name):
@@ -127,16 +133,17 @@ def dask_profiler(
     return wrap_outer
 
 
-def single_thread_profiler(
-    report_name: Optional[str] = None,
-    enable: bool = True,
-) -> Any:
+def single_thread_profiler(report_name: Optional[str] = None, enable: bool = True, mem_limit: str = "8GB") -> Any:
     """Decorator function used to perform single threaded profiling (cProfile) on code running in dask
 
     Parameters
     ----------
     report_name: str
-        of cProfile.Stats dump file
+        name of cProfile.Stats dump file
+    enable: bool
+        enable or disable the stats gathering
+    mem_limit: str
+        dask memory limit
 
     Raises
     ----------
@@ -168,7 +175,7 @@ def single_thread_profiler(
 
     Notes
     -----
-    In Ipython environmnets one can use snakeviz to obtain a graphical representation of the returned Stats:
+    In IPython environments one can use snakeviz to obtain a graphical representation of the returned Stats:
     >>> pip install snakeviz
     >>> %load_ext snakeviz
     >>> %snakeviz stats
@@ -191,7 +198,7 @@ def single_thread_profiler(
                     n_workers=1,
                     processes=False,
                     threads_per_worker=1,
-                    memory_limit="2GB",
+                    memory_limit=mem_limit,
                 ) as cluster, Client(cluster) as client:
                     # wrap the actual execution of dask function with perfomance monitoring
                     profiler = Profile()

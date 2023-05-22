@@ -60,7 +60,10 @@ def apply_xpath(dom: Any, xpath: str, namespaces: dict[str, str]) -> str:
                         " ".join([values[idx + 1], values[idx]]) for idx in range(0, len(values) - 1, 2)
                     )
                     return f"POLYGON(({match_list}))"
-                return target[0].text
+                if target[0].text is not None:
+                    return target[0].text
+                else:
+                    return " ".join(target[0].values())
             target = [elt.text for elt in target]
         return ",".join(target)
     return target
@@ -78,7 +81,7 @@ def conv(obj: Any) -> Any:
     Returns
     ----------
     Any
-        either the obj conververted to native python data type,
+        either the obj converted to native Python data type,
         or the obj as received
     """
 
@@ -293,7 +296,7 @@ def env_context_eopf() -> ContextManager[None]:
 
 
 def fs_match_path(pattern: str, filesystem: fsspec.FSMap) -> str:
-    """Find and return the first occurence of a path matchin
+    """Find and return the first occurrence of a path matching
     a given pattern.
 
     If there is no match, pattern is return as it is.
@@ -394,7 +397,7 @@ def translate_structure(
     dom: Any,
     namespaces: dict[str, str],
 ) -> Union[dict[Any, Any], Any]:
-    """Translate the structure into the appropiate data format.
+    """Translate the structure into the appropriate data format.
 
     If the map is a dictionary, calls recursively the function in order to
     assign the values for each key.
@@ -458,7 +461,7 @@ def bbox_block(
 
     Returns
     -------
-    3-D array of shape (4,1,1) with min_x, min_y, max_x, max_y, to be mosaic'ed by map_blocks
+    3-D array of shape (4,1,1) with min_x, min_y, max_x, max_y, to be mosaicked by map_blocks
     """
     x_pos = np.tile(
         np.arange(x_block.data.shape[1]) + block_id[-1] * chunksize[1],  # type: ignore

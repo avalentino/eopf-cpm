@@ -4,8 +4,6 @@ import dask.array
 import numpy
 import scipy.signal
 
-from eopf.numerical.utils import rechunk_array
-
 
 def low_pass_filter(
     order: int, signal: Union[dask.array.Array, numpy.ndarray[Any, Any], List[Any]], **kwargs: Any
@@ -28,7 +26,7 @@ def low_pass_filter(
         Type of output: numerator/denominator ("ba"), pole-zero ("zpk"), or second-order sections ("sos").
         Default is "ba".
     fs: float
-        The sampling frequncy of the digital system.
+        The sampling frequency of the digital system.
     Return
     ----------
     List
@@ -61,7 +59,7 @@ def high_pass_filter(
         Type of output: numerator/denominator ("ba"), pole-zero ("zpk"), or second-order sections ("sos").
         Default is "ba".
     fs: float
-        The sampling frequncy of the digital system.
+        The sampling frequency of the digital system.
     Return
     ----------
     List
@@ -93,7 +91,7 @@ def bandpass_filter(
         Type of output: numerator/denominator ("ba"), pole-zero ("zpk"), or second-order sections ("sos").
         Default is "ba".
     fs: float
-        The sampling frequncy of the digital system.
+        The sampling frequency of the digital system.
     Return
     ----------
     List
@@ -125,7 +123,7 @@ def bandstop_filter(
         Type of output: numerator/denominator ("ba"), pole-zero ("zpk"), or second-order sections ("sos").
         Default is "ba".
     fs: float
-        The sampling frequncy of the digital system.
+        The sampling frequency of the digital system.
     Return
     ----------
     List
@@ -226,7 +224,7 @@ def apply_fir_filter(
     Parameters
     ----------
     input_signal_1: numpy.array
-        First input, may be the output of kernel builded fitler.
+        First input, may be the output of kernel built filter.
     input_signal_2: numpy.array / dask.array
         Second input, should have the same number of dimensions as input 1.
 
@@ -247,9 +245,11 @@ def apply_fir_filter(
     axis = kwargs.get("axes", 0)  # default set to 0 or None? axes not axis !! fftconvolve docs
     if hasattr(input_signal_1, "chunks") and hasattr(input_signal_2, "chunks"):
         if len(input_signal_1[axis].chunks) > 1:
-            input_signal_1 = rechunk_array(input_signal_1, axis=axis)  # type: ignore
+            # input_signal_1 = rechunk_array(input_signal_1, axis=axis)  # type: ignore
+            input_signal_1 = input_signal_1.rechunk({axis: -1})  # type: ignore
         if len(input_signal_2[axis].chunks) > 1:
-            input_signal_2 = rechunk_array(input_signal_2, axis=axis)  # type: ignore
+            # input_signal_2 = rechunk_array(input_signal_2, axis=axis)  # type: ignore
+            input_signal_2 = input_signal_2.rechunk({axis: -1})  # type: ignore
     return scipy.signal.fftconvolve(input_signal_1, input_signal_2, **kwargs)
     # WIP
     # if hasattr(input_signal_1, "chunks") and hasattr(input_signal_2, "chunks"):
@@ -297,5 +297,6 @@ def apply_iir_filter(
     axis = kwargs.get("axis", None)
     if hasattr(input_array, "chunks"):
         if len(input_array.chunks) > 1:
-            input_array = rechunk_array(input_array, axis=axis)
+            # input_array = rechunk_array(input_array, axis=axis)
+            input_array = input_array.rechunk({axis: -1})
     return scipy.signal.filtfilt(numerator, denominator, input_array, **kwargs)

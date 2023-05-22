@@ -3,8 +3,6 @@ from typing import Any
 import dask.array
 import scipy.fft
 
-from eopf.numerical.utils import rechunk_array
-
 
 def fft(data: dask.array.Array, **kwargs: Any) -> dask.array.Array:
     """
@@ -35,16 +33,31 @@ def fft(data: dask.array.Array, **kwargs: Any) -> dask.array.Array:
 
     Return
     ------
-    ndarray[Complex]
-        The truncated or zero-padded input, transformed along the axis indicated by axis,
+    dask.array.Array
+        A dask array onf which the fft transformation was applied
     """
-    if type(data) is not dask.array.Array:
-        raise TypeError("Input data type must be an array-like")
+    from eopf.product.core import EOVariable
+
+    is_eov: bool = False
+    if isinstance(data, EOVariable):
+        is_eov = True
     axis = kwargs.get("axis", -1)  # get a specific axis, -1 othwerise (select all)
-    rechunked_data = rechunk_array(data, **kwargs)
+    if is_eov:
+        rechunked_data = data.data.rechunk({axis: -1}, block_size_limit=1e8)  # type: ignore
+    else:
+        rechunked_data = data.rechunk({axis: -1}, block_size_limit=1e8)
     # Register scipy.fft and force dask.array to map it
     scipy_fft = dask.array.fft.fft_wrap(scipy.fft.fft)
-    return scipy_fft(rechunked_data, axis=axis)
+    if is_eov:
+        return EOVariable(
+            name=data.name,  # type: ignore
+            data=scipy_fft(rechunked_data, axis=axis, **kwargs),
+            parent=data.parent,  # type: ignore
+            attrs=data.attrs,  # type: ignore
+            dims=data.dims,  # type: ignore
+        )
+    else:
+        return scipy_fft(rechunked_data, axis=axis, **kwargs)
 
 
 def ifft(data: dask.array.Array, **kwargs: Any) -> dask.array.Array:
@@ -76,21 +89,36 @@ def ifft(data: dask.array.Array, **kwargs: Any) -> dask.array.Array:
 
     Return
     ------
-    ndarray[Complex]
-        The truncated or zero-padded input, transformed along the axis indicated by axis,
+    dask.array.Array
+        A dask array onf which the iff2 transformation was applied
     """
-    if type(data) is not dask.array.Array:
-        raise TypeError("Input data type must be an array-like")
-    axis = kwargs.get("axis", -1)
-    rechunked_data = rechunk_array(data, **kwargs)
-    # Register scipy.ifft and force dask.array to map it
-    scipy_ifft = dask.array.fft.fft_wrap(scipy.fft.ifft)
-    return scipy_ifft(rechunked_data, axis=axis)
+    from eopf.product.core import EOVariable
+
+    is_eov: bool = False
+    if isinstance(data, EOVariable):
+        is_eov = True
+    axis = kwargs.get("axis", -1)  # get a specific axis, -1 othwerise (select all)
+    if is_eov:
+        rechunked_data = data.data.rechunk({axis: -1}, block_size_limit=1e8)  # type: ignore
+    else:
+        rechunked_data = data.rechunk({axis: -1}, block_size_limit=1e8)
+    # Register scipy.fft and force dask.array to map it
+    scipy_fft = dask.array.fft.fft_wrap(scipy.fft.ifft)
+    if is_eov:
+        return EOVariable(
+            name=data.name,  # type: ignore
+            data=scipy_fft(rechunked_data, axis=axis, **kwargs),
+            parent=data.parent,  # type: ignore
+            attrs=data.attrs,  # type: ignore
+            dims=data.dims,  # type: ignore
+        )
+    else:
+        return scipy_fft(rechunked_data, axis=axis, **kwargs)
 
 
 def fft2d(data: dask.array.Array, **kwargs: Any) -> dask.array.Array:
     """
-    This function is used to Compute the 2-D discrete Fourier Transform of an EoVariable.
+    This function is used to Compute the 2-D discrete Fourier Transform of an EOVariable.
     By default, the transform is computed over the last two axes of the input array
 
     Parameters
@@ -106,13 +134,11 @@ def fft2d(data: dask.array.Array, **kwargs: Any) -> dask.array.Array:
         Axes over which to compute the FFT. If not given, the last two axes are used.
     norm: dict {“backward”, “ortho”, “forward”}
         Normalization mode. Default is “backward”
-    overwrite_x: bool
-        If True, the contents of x can be destroyed; the default is False.
-    workers: int
-        Maximum number of workers to use for parallel computation.
 
     Raises
     ----------
+    AttributeError
+        If data has less than 2 dimensions
     ValueError
         If s and axes have different length, or axes not given and len(s) != 2.
     IndexError
@@ -120,20 +146,37 @@ def fft2d(data: dask.array.Array, **kwargs: Any) -> dask.array.Array:
 
     Return
     ------
-    ndarray[Complex]
-        The truncated or zero-padded input, transformed along the axis indicated by axis,
+    dask.array.Array
+        A dask array onf which the fft2 transformation was applied
     """
-    if type(data) is not dask.array.Array:
-        raise TypeError("Input data type must be an array-like")
+    from eopf.product.core import EOVariable
+
     if len(data.shape) < 2:
         raise AttributeError("Variable size incompatible with bidimensional FT Fourier")
-    rechunked_data = rechunk_array(data)
-    return dask.array.fft.fft2(rechunked_data)
+
+    is_eov: bool = False
+    if isinstance(data, EOVariable):
+        is_eov = True
+    # remove chunking to be able to appy fft2
+    if is_eov:
+        rechunked_data = data.data.rechunk({0: -1, 1: -1})  # type: ignore
+    else:
+        rechunked_data = data.rechunk({0: -1, 1: -1})
+    if is_eov:
+        return EOVariable(
+            name=data.name,  # type: ignore
+            data=dask.array.fft.fft2(rechunked_data, **kwargs),
+            parent=data.parent,  # type: ignore
+            attrs=data.attrs,  # type: ignore
+            dims=data.dims,  # type: ignore
+        )
+    else:
+        return dask.array.fft.fft2(rechunked_data, **kwargs)
 
 
 def ifft2d(data: dask.array.Array, **kwargs: Any) -> dask.array.Array:
     """
-    This function is used to Compute the 2-D inverse discrete Fourier Transform of an EoVariable.
+    This function is used to Compute the 2-D inverse discrete Fourier Transform of an EOVariable.
     By default, the transform is computed over the last two axes of the input array
 
     Parameters
@@ -149,13 +192,11 @@ def ifft2d(data: dask.array.Array, **kwargs: Any) -> dask.array.Array:
         Axes over which to compute the FFT. If not given, the last two axes are used.
     norm: dict {“backward”, “ortho”, “forward”}
         Normalization mode. Default is “backward”
-    overwrite_x: bool
-        If True, the contents of x can be destroyed; the default is False.
-    workers: int
-        Maximum number of workers to use for parallel computation.
 
     Raises
     ----------
+    AttributeError
+        If data has less than 2 dimensions
     ValueError
         If s and axes have different length, or axes not given and len(s) != 2.
     IndexError
@@ -163,12 +204,29 @@ def ifft2d(data: dask.array.Array, **kwargs: Any) -> dask.array.Array:
 
     Return
     ------
-    ndarray[Complex]
-        The truncated or zero-padded input, transformed along the axis indicated by axis,
+    dask.array.Array
+        A dask array of which the ifft2 transformation was applied
     """
-    if type(data) is not dask.array.Array:
-        raise TypeError("Input data type must be an array-like")
+    from eopf.product.core import EOVariable
+
     if len(data.shape) < 2:
         raise AttributeError("Variable size incompatible with bidimensional FT Fourier")
-    rechunked_data = rechunk_array(data)
-    return dask.array.fft.ifft2(rechunked_data)
+
+    is_eov: bool = False
+    if isinstance(data, EOVariable):
+        is_eov = True
+    # remove chunking to be able to apply ifft2
+    if is_eov:
+        rechunked_data = data.data.rechunk({0: -1, 1: -1})  # type: ignore
+    else:
+        rechunked_data = data.rechunk({0: -1, 1: -1})
+    if is_eov:
+        return EOVariable(
+            name=data.name,  # type: ignore
+            data=dask.array.fft.ifft2(rechunked_data, **kwargs),
+            parent=data.parent,  # type: ignore
+            attrs=data.attrs,  # type: ignore
+            dims=data.dims,  # type: ignore
+        )
+    else:
+        return dask.array.fft.ifft2(rechunked_data, **kwargs)

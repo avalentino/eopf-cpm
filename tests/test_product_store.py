@@ -25,6 +25,7 @@ from eopf.product.store import (
     EOSafeStore,
     EOZarrStore,
     convert,
+    convert_file,
 )
 from eopf.product.store.cog import EOCogStore
 from eopf.product.store.grib import EOGribAccessor
@@ -483,6 +484,27 @@ def test_convert(dask_client_all, read_write_stores):
     with open_store(product, mode="w"):
         product.write()
     new_product = EOProduct("new_one", storage=convert(read_store, write_store))
+    with open_store(new_product, mode="r"):
+        new_product["measurements"]
+        new_product["coordinates"]
+
+
+@pytest.mark.unit
+@given(
+    st.sampled_from(couple_combinaison_from(elements=[EOZarrStore, EONetCDFStore])),
+)
+def test_convert_file(dask_client_all, read_write_stores):
+    cls_read_store, cls_write_store = read_write_stores
+    read_store = cls_read_store(_FILES[f"{_FORMAT[cls_read_store]}0"])
+    # write_store = cls_write_store(_FILES[f"{_FORMAT[cls_write_store]}1"])
+
+    product = init_product("a_product", storage=read_store)
+    with open_store(product, mode="w"):
+        product.write()
+    new_product = EOProduct(
+        "new_one",
+        storage=convert_file(_FILES[f"{_FORMAT[cls_read_store]}0"], _FILES[f"{_FORMAT[cls_read_store]}1"]),
+    )
     with open_store(new_product, mode="r"):
         new_product["measurements"]
         new_product["coordinates"]

@@ -38,6 +38,8 @@ class EOFormatterFactory(object):
         if default_formatters:
             from eopf.formatting.basic_formatters import (
                 IsOptional,
+                Text,
+                ToBbox,
                 ToBool,
                 ToFloat,
                 ToInt,
@@ -47,6 +49,11 @@ class EOFormatterFactory(object):
             from eopf.formatting.date_formatters import ToISO8601, ToUNIXTimeSLSTRL1
             from eopf.formatting.geometry_formatters import ToBbox, ToGeoJson
             from eopf.formatting.misc_formatters import Text, ToImageSize
+                ToISO8601,
+                ToNanom,
+                ToStr,
+                ToUNIXTimeSLSTRL1,
+            )
             from eopf.formatting.xml_formatters import (
                 ToBands,
                 ToDetectors,

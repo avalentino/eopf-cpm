@@ -7,7 +7,7 @@ from typing import Any, Callable, Optional, Union
 import fsspec
 
 from eopf.product import EOProduct
-from eopf.product.store import EOZarrStore
+from eopf.store.zarr import EOZarrStore
 
 __all__ = ["BreakMode", "eopf_breakpoint", "eopf_class_breakpoint"]
 

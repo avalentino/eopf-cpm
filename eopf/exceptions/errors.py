@@ -23,6 +23,14 @@ class StoreNotOpenError(Exception):
     """Raised when access to a closed store"""
 
 
+class AccessorNotDefinedError(Exception):
+    """Raised when accessor is None in the given context"""
+
+
+class AccessorNotOpenError(Exception):
+    """Raised when access to a closed accessor"""
+
+
 class XmlParsingError(Exception):
     """Raised when xml have different structure has expected"""
 

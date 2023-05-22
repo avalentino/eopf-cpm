@@ -5,7 +5,7 @@ from abc import ABC, abstractmethod
 from typing import Any
 
 from eopf.product import EOProduct
-from eopf.product.core.eo_variable import EOVariable
+from eopf.product.eo_variable import EOVariable
 
 
 class EOQC(ABC):

@@ -1,72 +1,14 @@
-import contextlib
 import datetime
-import os
-import platform
 import re
 from numbers import Number
-from typing import (
-    Any,
-    Callable,
-    ContextManager,
-    Iterator,
-    Mapping,
-    Optional,
-    Sequence,
-    Union,
-)
+from typing import Any, Callable, Mapping, Optional, Sequence
 
 import dask.array as da
 import fsspec
-import lxml
 import numpy as np
-import pytz
 import xarray
-from lxml import etree
 
-
-def apply_xpath(dom: Any, xpath: str, namespaces: dict[str, str]) -> str:
-    """Apply the XPath on the DOM
-
-    Parameters
-    ----------
-    dom : Any
-        The DOM to be parsed with xpath
-    xpath : str
-        The value of the corresponding XPath rule
-    namespaces : dict
-        The associated namespaces
-
-    Returns
-    -------
-    str
-        The result of the XPath
-
-    Raises
-    ------
-        KeyError: invalid xpath
-    """
-    try:
-        target = dom.xpath(xpath, namespaces=namespaces)
-    except lxml.etree.XPathEvalError:
-        raise KeyError("Invalid path " + xpath)
-
-    if isinstance(target, list):
-        # Check if it's a list of Element and not text.
-        if len(target) >= 1 and isinstance(target[0], etree._Element):
-            if len(target) == 1:
-                if target[0].tag.endswith("posList"):
-                    values = target[0].text.split(" ")
-                    match_list = ", ".join(
-                        " ".join([values[idx + 1], values[idx]]) for idx in range(0, len(values) - 1, 2)
-                    )
-                    return f"POLYGON(({match_list}))"
-                if target[0].text is not None:
-                    return target[0].text
-                else:
-                    return " ".join(target[0].values())
-            target = [elt.text for elt in target]
-        return ",".join(target)
-    return target
+from eopf.common import date_utils
 
 
 def conv(obj: Any) -> Any:
@@ -111,59 +53,13 @@ def conv(obj: Any) -> Any:
 
     # check datetime
     if isinstance(obj, datetime.datetime):
-        return convert_to_unix_time(obj)
+        return date_utils.convert_to_unix_time(obj)
 
     if isinstance(obj, bytes):
         return obj.decode()
 
     # if no conversion can be done
     return obj
-
-
-def convert_to_unix_time(date: Any) -> Any:
-    """Return whether the string can be interpreted as a date.
-
-    Parameters
-    ----------
-    date: Any
-        string or datetime to convert
-
-    Returns
-    ----------
-    int
-        unix time in microseconds
-    """
-
-    if isinstance(date, datetime.datetime):
-        if date <= get_min_datetime_for_timestamp():
-            return 0
-        return int(date.timestamp() * 1000000)  # microseconds
-
-    if isinstance(date, str):
-        import pandas as pd
-
-        start = pd.to_datetime(datetime.datetime.fromtimestamp(0, tz=pytz.UTC))
-        try:
-            end = pd.to_datetime(date)
-            # Normalize data, if date is incomplete (missing timezone)
-            if end.tzinfo is None:
-                proxy_date = datetime.datetime(
-                    end.year,
-                    end.month,
-                    end.day,
-                    end.hour,
-                    end.minute,
-                    end.second,
-                    0,
-                    pytz.UTC,
-                )
-                end = pd.to_datetime(str(proxy_date))
-        except pd.errors.OutOfBoundsDatetime:
-            # Just return string if something went wrong.
-            return str(date)
-        time_delta = (end - start) // pd.Timedelta("1microsecond")
-        return time_delta
-    raise ValueError(f"{date} cannot be converted to an accepted format!")
 
 
 def reverse_conv(data_type: Any, obj: Any) -> Any:
@@ -276,25 +172,6 @@ def encode_attr(attr: Any) -> Any:
     return dumps(attr)
 
 
-@contextlib.contextmanager
-def env_context(environ: dict[str, str]) -> Iterator[None]:
-    """Context that temporarily set the process environment variables."""
-    old_environement = os.environ.copy()
-    os.environ.update(environ)
-    try:
-        yield
-    finally:
-        os.environ.clear()
-        os.environ.update(old_environement)
-
-
-def env_context_eopf() -> ContextManager[None]:
-    import eopf
-
-    eopf_path = os.path.dirname(eopf.__file__)
-    return env_context({"EOPF_ROOT": eopf_path})
-
-
 def fs_match_path(pattern: str, filesystem: fsspec.FSMap) -> str:
     """Find and return the first occurrence of a path matching
     a given pattern.
@@ -317,28 +194,6 @@ def fs_match_path(pattern: str, filesystem: fsspec.FSMap) -> str:
         if filepath_regex.fullmatch(file_path):
             return file_path
     return pattern
-
-
-def join_path(*subpath: str, sep: str = "/") -> str:
-    """Join elements from specific separator
-
-    Parameters
-    ----------
-    *subpath: str
-    sep: str, optional
-        separator
-
-    Returns
-    -------
-    str
-    """
-    return sep.join(subpath)
-
-
-def get_min_datetime_for_timestamp() -> datetime.datetime:
-    if platform.system() == "Windows":
-        return datetime.datetime.fromtimestamp(0, tz=pytz.UTC) + datetime.timedelta(days=1)
-    return datetime.datetime.fromtimestamp(0, tz=pytz.UTC)
 
 
 def get_managed_numpy_dtype(type_: Optional[str] = None) -> tuple[type, ...]:
@@ -375,51 +230,6 @@ def regex_path_append(path1: Optional[str], path2: Optional[str]) -> Optional[st
     if path1 is None:
         return path2
     return f"{path1}/{path2}"
-
-
-def parse_xml(path: Any) -> Any:
-    """Parse an XML file and create an object
-
-    Parameters
-    ----------
-    path: str
-        Path to the directory of the product
-    Returns
-    -------
-    Any
-        ElementTree object loaded with source elements :
-    """
-    return etree.parse(path)
-
-
-def translate_structure(
-    map_value: Union[dict[Any, Any], str],
-    dom: Any,
-    namespaces: dict[str, str],
-) -> Union[dict[Any, Any], Any]:
-    """Translate the structure into the appropriate data format.
-
-    If the map is a dictionary, calls recursively the function in order to
-    assign the values for each key.
-    If the map is a string, calls `apply_xpath` function to determine the value.
-
-    Parameters
-    ----------
-    map_value : Union[dict, str]
-        Corresponds either to the xpath value, or to the dictionary of attributes
-    dom : Any
-        The DOM to be parsed with xpath
-    namespaces : dict
-        The associated namespaces
-    Returns
-    -------
-    str
-        Translated structure
-    """
-    if isinstance(map_value, dict):
-        return {attr: translate_structure(map_value[attr], dom, namespaces) for attr in map_value}
-    elif isinstance(map_value, str):
-        return apply_xpath(dom, map_value, namespaces)
 
 
 def xarray_to_data_map_block(

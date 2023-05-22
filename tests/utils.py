@@ -11,11 +11,11 @@ import pytest
 from hypothesis import strategies as st
 
 from eopf.product import EOProduct, EOVariable
-from eopf.product.core.eo_container import EOContainer
+from eopf.product.eo_container import EOContainer
 from eopf.product.utils import EOVarScaleMaskConfig
 
 if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.core.eo_object import EOObject
+    from eopf.product.eo_object import EOObject
 
 
 def assert_has_coords(obj: "EOObject", coords: list[Union[str, "EOObject"]]):
@@ -234,7 +234,7 @@ def _glob_to_url(input_dir: str, file_name_pattern: str, protocols: Optional[lis
 PARENT_DATA_PATH = os.path.abspath(os.path.join(os.path.abspath(os.path.dirname(__file__)), ".."))
 TEST_DATA_PATH = os.path.join(PARENT_DATA_PATH, os.path.abspath(os.environ.get("TEST_DATA_FOLDER", "data")))
 EMBEDED_TEST_DATA_PATH = os.path.join(PARENT_DATA_PATH, "tests", "data")
-MAPPING_PATH = os.path.join(PARENT_DATA_PATH, "eopf", "product", "store", "mapping")
+MAPPING_PATH = os.path.join(PARENT_DATA_PATH, "eopf", "store", "mapping")
 TEST_ONLY_ONE_PRODUCT = os.environ.get("TEST_ONLY_ONE_PRODUCT") in [True, "True", "true", 1, "1"]
 
 S3_TEST_DATA_PROTOCOL, S3_TEST_DATA_PATH = fsspec.core.split_protocol(os.environ.get("S3_TEST_DATA_FOLDER", ""))

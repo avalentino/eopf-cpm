@@ -17,6 +17,10 @@
 
 import datetime
 import math
+import platform
+from typing import Any
+
+import pytz
 
 
 def get_datetime_from_utc(utcstr: str) -> datetime.datetime:
@@ -103,3 +107,55 @@ def get_date_hhmmss_from_tm(p_tm: datetime.datetime) -> str:
 
 def get_date_millisecs_from_tm(p_tm: datetime.datetime) -> str:
     return str("{:03d}").format(int(p_tm.microsecond / 1000.0))
+
+
+def get_min_datetime_for_timestamp() -> datetime.datetime:
+    if platform.system() == "Windows":
+        return datetime.datetime.fromtimestamp(0, tz=pytz.UTC) + datetime.timedelta(days=1)
+    return datetime.datetime.fromtimestamp(0, tz=pytz.UTC)
+
+
+def convert_to_unix_time(date: Any) -> Any:
+    """Return whether the string can be interpreted as a date.
+
+    Parameters
+    ----------
+    date: Any
+        string or datetime to convert
+
+    Returns
+    ----------
+    int
+        unix time in microseconds
+    """
+
+    if isinstance(date, datetime.datetime):
+        if date <= get_min_datetime_for_timestamp():
+            return 0
+        return int(date.timestamp() * 1000000)  # microseconds
+
+    if isinstance(date, str):
+        import pandas as pd
+
+        start = pd.to_datetime(datetime.datetime.fromtimestamp(0, tz=pytz.UTC))
+        try:
+            end = pd.to_datetime(date)
+            # Normalize data, if date is incomplete (missing timezone)
+            if end.tzinfo is None:
+                proxy_date = datetime.datetime(
+                    end.year,
+                    end.month,
+                    end.day,
+                    end.hour,
+                    end.minute,
+                    end.second,
+                    0,
+                    pytz.UTC,
+                )
+                end = pd.to_datetime(str(proxy_date))
+        except pd.errors.OutOfBoundsDatetime:
+            # Just return string if something went wrong.
+            return str(date)
+        time_delta = (end - start) // pd.Timedelta("1microsecond")
+        return time_delta
+    raise ValueError(f"{date} cannot be converted to an accepted format!")

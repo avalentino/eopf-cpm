@@ -1,5 +1,7 @@
 """Provide generic Exceptions and Warnings for eopf modules"""
 from .errors import (
+    AccessorNotDefinedError,
+    AccessorNotOpenError,
     DaskProfilerError,
     EOObjectExistError,
     EOObjectMultipleParentError,
@@ -11,6 +13,7 @@ from .errors import (
     FormattingDecoratorMissingUri,
     FormattingError,
     InvalidProductError,
+    JSONParsingError,
     LoggingConfigurationDirDoesNotExist,
     LoggingConfigurationFileIsNotValid,
     LoggingConfigurationFileTypeNotSupported,
@@ -33,6 +36,8 @@ __all__ = [
     "MissingConfigurationParameter",
     "StoreNotDefinedError",
     "StoreNotOpenError",
+    "AccessorNotDefinedError",
+    "AccessorNotOpenError",
     "XmlParsingError",
     "JSONParsingError",
     "LoggingConfigurationDirDoesNotExist",

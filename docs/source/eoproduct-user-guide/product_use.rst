@@ -30,7 +30,7 @@ Open an external product
 ------------------------
 An external product is a product not in EOProduct format. For example it is a S2 MSI L1C Safe product.
 
-For now the store has to be manually selected and only :py:class:`~eopf.product.store.safe.EOSafeStore` is available for external SAFE products
+For now the store has to be manually selected and only :py:class:`~eopf.store.safe.EOSafeStore` is available for external SAFE products
 
 | **External product opening**
 
@@ -47,7 +47,7 @@ For now the store has to be manually selected and only :py:class:`~eopf.product.
 
 Create an EOProduct from scratch
 --------------------------------
-Creating an EOProduct is very simple, just instantiate the :py:class:`~eopf.product.core.eo_product.EOProduct` class and add the groups and subgroups that form the structure of the product, then fill these groups with variables.
+Creating an EOProduct is very simple, just instantiate the :py:class:`~eopf.product.eo_product.EOProduct` class and add the groups and subgroups that form the structure of the product, then fill these groups with variables.
 
 Let's create an example of an OLCI L1 product with the same top level structure shown before.
 
@@ -162,7 +162,7 @@ The group coordinates is so called because all its variables can be associated t
 
 The EOPF-CPM framework has a mechanism based on short names that makes it easy to retrieve and write EOProduct variables.
 This mechanism works thanks to the system of configuration files defining the EOProducts structures,
-each EOProduct tagged with its :py:attr:`~eopf.product.core.eo_product.EOProduct.product_type` has its own structure with groups, subgroups and the variables definitions,
+each EOProduct tagged with its :py:attr:`~eopf.product.eo_product.EOProduct.product_type` has its own structure with groups, subgroups and the variables definitions,
 so the short names are introduced like keywords to facilitate referencing paths towards these variables.
 
 .. jupyter-execute::

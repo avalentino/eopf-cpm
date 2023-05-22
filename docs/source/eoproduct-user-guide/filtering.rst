@@ -12,8 +12,8 @@ Indexing and Filtering
     geo
     loc
 
-To help users to retrieve a subset of :py:class:`~eopf.product.core.eo_product.EOProduct`, :py:class:`~eopf.product.core.eo_group.EOGroup`
-and :py:class:`~eopf.product.core.eo_variable.EOVariable`, a standardized mechanism is provided.
+To help users to retrieve a subset of :py:class:`~eopf.product.eo_product.EOProduct`, :py:class:`~eopf.product.eo_group.EOGroup`
+and :py:class:`~eopf.product.eo_variable.EOVariable`, a standardized mechanism is provided.
 
 .. list-table::
    :widths: 20 20 20 20 20
@@ -44,9 +44,9 @@ and :py:class:`~eopf.product.core.eo_variable.EOVariable`, a standardized mechan
 Filtering an EOProduct
 ----------------------
 
-:py:class:`~eopf.product.core.eo_product.EOProduct` is a hierarchy of :py:class:`~eopf.product.core.eo_group.EOGroup` and :py:class:`~eopf.product.core.eo_variable.EOVariable`.
+:py:class:`~eopf.product.eo_product.EOProduct` is a hierarchy of :py:class:`~eopf.product.eo_group.EOGroup` and :py:class:`~eopf.product.core.eo_variable.EOVariable`.
 In many cases it can be useful to extract a subpart of an EOProduct by providing a bounding box or a geographic region.
-For that, you can use the :py:meth:`~eopf.product.core.eo_product.EOProduct.subset`.
+For that, you can use the :py:meth:`~eopf.product.eo_product.EOProduct.subset`.
 
     .. jupyter-execute::
 
@@ -62,7 +62,7 @@ For that, you can use the :py:meth:`~eopf.product.core.eo_product.EOProduct.subs
 
         product.subset(region=(0, 3, 11, 5))
 
-:py:meth:`~eopf.product.core.eo_product.EOProduct.subset` can also be used to select only specific variables:
+:py:meth:`~eopf.product.eo_product.EOProduct.subset` can also be used to select only specific variables:
 
     .. jupyter-execute::
 

@@ -1,7 +1,7 @@
 from typing import Dict
 
 from eopf.product import EOProduct
-from eopf.product.core.eo_container import EOContainer
+from eopf.product.eo_container import EOContainer
 
 from .abstract import EOProcessingUnit
 

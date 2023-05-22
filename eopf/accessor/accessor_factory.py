@@ -1,0 +1,39 @@
+from typing import Any, Callable, Optional, Type
+
+from eopf.accessor import EOAccessor
+from eopf.logging import EOLogFactory
+
+
+class EOAccessorFactory:
+
+    item_formats: dict[str, Type[EOAccessor]] = dict()
+    store_types: set[Type[EOAccessor]] = set()
+
+    @classmethod
+    def register_accessor(cls, *args: str) -> Callable[[Type[EOAccessor]], Type[EOAccessor]]:
+        def inner_register(wrapped: Type[EOAccessor]) -> Type[EOAccessor]:
+            cls.store_types.add(wrapped)
+            for mapping in args:
+                cls.item_formats[mapping] = wrapped
+            return wrapped
+
+        return inner_register
+
+    @classmethod
+    def get_accessor(cls, file_path: str, item_format: Optional[str] = None, *args: Any, **kwargs: Any) -> EOAccessor:
+        if item_format is not None:
+            if item_format in cls.item_formats:
+                return cls.item_formats[item_format](file_path, *args, **kwargs)
+            raise KeyError(f"No registered accessor with format : {item_format}")
+        for store_type in cls.store_types:
+            if store_type.guess_can_read(file_path):
+                return store_type(file_path, *args, **kwargs)
+        raise KeyError(f"No registered accessor compatible with : {file_path}")
+
+    @classmethod
+    def list_accessors(cls) -> None:
+        logger = EOLogFactory().get_log()
+        for mapping in cls.item_formats.keys():
+            logger.info(f"{mapping}:{cls.item_formats[mapping]}")
+        for accessor in cls.store_types:
+            logger.info(f"{accessor}")

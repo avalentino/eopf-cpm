@@ -759,7 +759,7 @@ class EOCogStoreLOCAL(EOProductStore):
         """
 
         is_cogable: bool = False
-        if len(value.dims) in [2, 3, 4]:
+        if len(value.dims) > 1:
             is_cogable = True
 
         # hotfix due to https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/117

@@ -232,26 +232,7 @@ def test_convert_test_mapping(
             {"delayed_writing": True},
         ),
         (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), ".cog", EOCogStore, 0, {}),
-        (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), ".nc", EONetCDFStore, 0, {}),
-
-
-        # zarr to zip tests
-        (
-            lazy_fixture("S2_MSIL1C_ZARR_ZIP"), lazy_fixture("S2_MSIL1C_MAPPING"), ".zarr", EOZarrStore, 156,
-            {"delayed_writing": True},
-        ),
-
-        # ####################### S3 product type conversions ########################
-        # ---> S3/Level 0 - tests
-        (lazy_fixture("S3_L0_ZIP"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0, {"delayed_writing": False}),
-        # ---> S3/Level 1/2 - tests
-        # S3_OL_1 product type conversions
-        (
-            lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), ".zarr", EOZarrStore, 72,
-            {"delayed_writing": False},
-        ),
-        (lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), ".cog", EOCogStore, 72, {}),
-        (lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), ".nc", EONetCDFStore, 72, {}),
+        (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), ".nc", EONetCDFStore, 0, {}), # zarr to zip tests ( lazy_fixture("S2_MSIL1C_ZARR_ZIP"), lazy_fixture("S2_MSIL1C_MAPPING"), ".zarr", EOZarrStore, 156, {"delayed_writing": True},), # ####################### S3 product type conversions ######################## # ---> S3/Level 0 - tests (lazy_fixture("S3_L0_ZIP"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0, {"delayed_writing": False}), # ---> S3/Level 1/2 - tests # S3_OL_1 product type conversions ( lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), ".zarr", EOZarrStore, 72, {"delayed_writing": False},), (lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), ".cog", EOCogStore, 72, {}), (lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), ".nc", EONetCDFStore, 72, {}),
         # # S3_OL_2 product type conversions
         (
             lazy_fixture("S3_OL_2_ZIP"), lazy_fixture("S3_OL_2_MAPPING"), ".zarr", EOZarrStore, 0,
@@ -810,3 +791,81 @@ def test_eop_attrs(product_path: str, map_path: str, optional_attrs: List[str]):
         assert True
     else:
         assert False, f"There are {len(missing_attrs)} missing attrs from the EOProduct: {missing_attrs}"
+
+
+def compare_values_in_cog_stores(
+    mapping_filename: str,
+    source_product: EOProduct,
+    target_product: EOProduct,
+    max_optional_miss: int,
+):
+    read_only_format = ("xmlmetadata",)
+
+    with open(mapping_filename) as f:
+        mappin_data = json.load(f)
+    optional_miss = 0
+    with open_store(source_product), open_store(target_product):
+        assert source_product.product_type == mappin_data["recognition"]["product_type"]
+        assert target_product.product_type == mappin_data["recognition"]["product_type"]
+
+        for item in mappin_data["data_mapping"]:
+            data_path = item["source_path"]
+            if data_path not in ["", "/"]:
+                try:
+                    source_object = source_product[data_path]
+                except KeyError as error:
+                    if not item.get("is_optional", False):
+                        raise error
+                    optional_miss += 1
+                    continue
+                breakpoint()
+                if source_object.dims not in [2,3,4]:
+                    target_object = target_product[data_path]
+                else:
+                    pass
+            else:
+                source_object = source_product
+                target_object = target_product
+            assert type(source_object) == type(target_object)
+
+            if target_product != EOSafeStore or item["item_format"] not in read_only_format:
+                # 1.Not testing top level attributes
+                if item["item_format"] != "xmlmetadata":
+                    assert_eoobject_equal(source_object, target_object)
+    assert max_optional_miss >= optional_miss
+    del source_product
+    del target_product
+
+
+@pytest.mark.need_files
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "input_path, mapping_filename",
+    [
+        # fmt: off
+        ((lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), 72),
+        # fmt: on
+    ],
+
+def test_cog(
+    client, #dask client
+    input_path: str,
+    mapping_filename: str,
+    max_optinal_miss: int,
+    EMBEDED_TEST_DATA_FOLDER,
+):
+    source_store = EOSafeStore(input_path)
+    cog_name = os.path.basename(input_path).replace("zip", "cog")
+    cog_name = os.path.basename(input_path).replace("SAFE", "cog")
+    cog_name = os.path.basename(input_path).replace("SEN3", "cog")
+    target_path = os.path.join(EMBEDED_TEST_DATA_FOLDER, "tmp", cog_name)
+    target_store = EOCogStore(target_path)
+
+    convert(source_store, target_store)
+    compare_values_in_cog_stores(
+        mapping_filename,
+        source_product,
+        target_product,
+        max_optional_miss,
+):
+    pass

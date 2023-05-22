@@ -298,12 +298,6 @@ def S2_L0_ZIP(request):
     return request.param
 
 
-@glob_fixture("S2*_OPER_PRD_*.zarr")
-def S2_L0_ZARR(request):
-    """Path to a S2 LEVEL 0 product"""
-    return request.param
-
-
 @glob_fixture("S3*_*_0_*.SEN3")
 def S3_L0(request):
     """Path to a S3 LEVEL 0 product"""

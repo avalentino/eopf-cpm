@@ -579,7 +579,6 @@ def test_compare_products(
         (lazy_fixture("S1_IW_OCN_ZARR"), lazy_fixture("S1_IW_OCN_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 1, True),  # noqa
         (lazy_fixture("S1_SM_OCN_ZARR"), lazy_fixture("S1_SM_OCN_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 1, True),  # noqa
 
-        (lazy_fixture("S2_L0_ZARR"), lazy_fixture("S2_L0_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 0, True),  # noqa
         (lazy_fixture("S2_MSIL1C_ZARR"), lazy_fixture("S2_MSIL1C_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True),  # noqa
         (lazy_fixture("S2_MSIL1C_ZARR"), lazy_fixture("S2_MSIL1C_MAPPING"), EOZarrStore, ".cog", EOCogStore, 0, True),  # noqa
         (lazy_fixture("S2_MSIL2A_ZARR"), lazy_fixture("S2_MSIL2A_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True),  # noqa

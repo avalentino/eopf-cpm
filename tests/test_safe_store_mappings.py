@@ -840,7 +840,7 @@ def compare_values_in_cog_stores(
 @pytest.mark.need_files
 @pytest.mark.integration
 @pytest.mark.parametrize(
-    "input_path, mapping_filename",
+    "input_path, mapping_filename, max_optional_miss",
     [
         # fmt: off
         ((lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), 72),
@@ -851,7 +851,7 @@ def test_cog(
     client, #dask client
     input_path: str,
     mapping_filename: str,
-    max_optinal_miss: int,
+    max_optional_miss: int,
     EMBEDED_TEST_DATA_FOLDER,
 ):
     source_store = EOSafeStore(input_path)

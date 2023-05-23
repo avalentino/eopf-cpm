@@ -37,7 +37,7 @@ For now the store has to be manually selected and only :py:class:`~eopf.store.sa
 .. jupyter-execute::
 
     # The first thing to do is importing the Store
-    from eopf.product.store import EOSafeStore
+    from eopf.store.safe import EOSafeStore
     from eopf.product import EOProduct
     # Open a product
     input_product = "<somewhere>/S2A_MSIL1C_20220314T092031_N0400_R093_T35VPH_20220314T093837.SAFE"
@@ -167,7 +167,7 @@ so the short names are introduced like keywords to facilitate referencing paths 
 
 .. jupyter-execute::
 
-    from eopf.product.core import EOVariable
+    from eopf.product import EOVariable
     # The OLCI L1 product is supported by EOPF-CPM,
     # so we can provide a product type and start using the short name facility.
     olci_l1.attrs["product_type"] = "S3_OL_1_EFR"
@@ -182,7 +182,7 @@ defined in a similar way as the product_type attribute defined before via the at
 
 .. jupyter-execute::
 
-    from eopf.product.core import EOVariable
+    from eopf.product import EOVariable
     # The OLCI L1 product is supported by EOPF-CPM,
     olci_l1.attrs["product_type"] = "S3_OL_1_EFR"
     olci_l1.attrs["bbox"] = [52.455, 3.16201, 39.5462, 23.1664]
@@ -210,9 +210,10 @@ You can write an EOProduct in Zarr, NetCDF, CoG or in the SAFE original format. 
 .. jupyter-execute::
 
     # The first thing to do is importing the desired Store
-    from eopf.product.store import EOZarrStore, convert
+    from eopf.store.zarr import EOZarrStore
+    from eopf.store.conveniences import convert
     # utility fonction to open a store
-    from eopf.product import open_store
+    from eopf.store.conveniences import open_store
     # write an EOProduct in zarr format
     # Use the convertion for now
     try:

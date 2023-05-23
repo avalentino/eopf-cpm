@@ -44,7 +44,7 @@ and :py:class:`~eopf.product.eo_variable.EOVariable`, a standardized mechanism i
 Filtering an EOProduct
 ----------------------
 
-:py:class:`~eopf.product.eo_product.EOProduct` is a hierarchy of :py:class:`~eopf.product.eo_group.EOGroup` and :py:class:`~eopf.product.core.eo_variable.EOVariable`.
+:py:class:`~eopf.product.eo_product.EOProduct` is a hierarchy of :py:class:`~eopf.product.eo_group.EOGroup` and :py:class:`~eopf.product.eo_variable.EOVariable`.
 In many cases it can be useful to extract a subpart of an EOProduct by providing a bounding box or a geographic region.
 For that, you can use the :py:meth:`~eopf.product.eo_product.EOProduct.subset`.
 

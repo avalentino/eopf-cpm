@@ -7,7 +7,9 @@ from typing import TYPE_CHECKING, Any, Iterator
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.warnings import AlreadyOpen
 
-# if TYPE_CHECKING:  # pragma: no cover
+
+if TYPE_CHECKING:  # pragma: no cover
+    from eopf.product.eo_object import EOObject
 
 
 class AccessorStatus(enum.Enum):

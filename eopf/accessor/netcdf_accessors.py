@@ -42,7 +42,7 @@ class EONetCDFAccessor(EOAccessor):
     # docstr-coverage: inherited
     def __init__(self, url: str) -> None:
         super().__init__(url)
-        self._sub_store: Optional[EONetCDFStore] = EONetCDFStore(url=url)
+        self._sub_store: EONetCDFStore = EONetCDFStore(url=url)
 
     # docstr-coverage: inherited
     @unformatable_method()
@@ -69,7 +69,6 @@ class EONetCDFAccessor(EOAccessor):
     # docstr-coverage: inherited
     def close(self) -> None:
         self._sub_store.close()
-        self._sub_store = None
         super().close()
 
     # docstr-coverage: inherited

@@ -1,7 +1,7 @@
 Using EOVariable
 ================
 
-The :py:class:`~eopf.product.eo_variable.EOVariable` represents the `CDM`_ standard’s variable serving as data container in any :py:class:`~eopf.product.core.eo_product.EOProduct` data element;
+The :py:class:`~eopf.product.eo_variable.EOVariable` represents the `CDM`_ standard’s variable serving as data container in any :py:class:`~eopf.product.eo_product.EOProduct` data element;
 it has a data type, a set of dimensions that define its array shape, and a set of attributes.
 
 The :py:class:`~eopf.product.eo_variable.EOVariable` is designed to be compliant with Numpy enhancement proposals 13 and 18 making it compatible with Numpy universal functions.

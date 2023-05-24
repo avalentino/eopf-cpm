@@ -576,6 +576,8 @@ class EOCogStoreLOCAL(EOProductStore):
         dtype: Any
             data type of the raster
         """
+        # make sure the dimensions are consistent
+        raster.attrs["_ARRAY_DIMENSIONS"] = raster.dims
 
         # add tif suffix and make sure the path is absolute
         abs_file_path = file_path.with_suffix(".tif").resolve()

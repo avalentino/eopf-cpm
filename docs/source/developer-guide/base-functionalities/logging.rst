@@ -2,16 +2,16 @@ Logging
 =======
 
 We provide the developers of eopf-cpm the ability to dynamically define and
-map logging configurations through the :py:class:`~eopf.logging.log.EOLogFactory`. Thus, the developer can easily
+map logging configurations through the :py:class:`~eopf.logging.log.EOLogging`. Thus, the developer can easily
 create loggers with particular options. Out of the box we provide the developers with 2 logging configurations *default* and
-*file*. Nevertheless, the developers can provide their own configurations. :py:class:`~eopf.logging.log.EOLogFactory` is available in the
+*file*. Nevertheless, the developers can provide their own configurations. :py:class:`~eopf.logging.log.EOLogging` is available in the
 :py:mod:`eopf.logging` module
 
 
 .. jupyter-execute::
     :hide-output:
 
-    from eopf.logging import EOLogFactory
+    from eopf.logging import EOLogging
 
 Restrictions on the logging configurations
 ------------------------------------------
@@ -47,13 +47,13 @@ Creating your own logging configurations
 
 In order to create your own logging configurations please visit https://docs.python.org/3/library/logging.config.html .Only *.json* format is supported.
 
-Creating loggers with EOLogFactory
+Creating loggers with EOLogging
 ----------------------------------
 
 Loggers can be created by providing the *name* of the
 logger or by providing a configuration dictionary.
 If omitted the *default* value will be used.
-The EOLogFactory will first look if there is already
+The EOLogging will first look if there is already
 a Logger created with the same *name*, and return it if True.
 Otherwise, it look to see if any log configurations are
 registered with the given *name* and create a new logger
@@ -63,23 +63,23 @@ based on that configuration file.
 
     .. code-block:: python
 
-        logger = EOLogFactory().get_log()
+        logger = EOLogging().get_logger()
 
 
     .. code-block:: python
 
-        logger = EOLogFactory().get_log(name="FirstLogger")
+        logger = EOLogging().get_logger(name="FirstLogger")
 
 
     .. code-block:: python
 
-        logger = EOLogFactory().get_log(name="SecondLogger")
+        logger = EOLogging().get_logger(name="SecondLogger")
 
 
-Using loggers created with EOLogFactory
+Using loggers created with EOLogging
 ---------------------------------------
 
-Since :py:class:`~eopf.logging.log.EOLogFactory` returns standard python loggers, you can use these
+Since :py:class:`~eopf.logging.log.EOLogging` returns standard python loggers, you can use these
 loggers as you any other python logger, as exemplified below.
 
     .. code-block:: python
@@ -100,16 +100,16 @@ Loading other log configurations
 One type of logging configuration files is supported: **.json**.
 The default logging configuration directory in located at **eopf/logging/conf/**. We
 recommend that any other log configurations to be added here.
-Keep in mind that the :py:class:`~eopf.logging.log.EOLogFactory` is just a mapper of file configurations, it will
+Keep in mind that the :py:class:`~eopf.logging.log.EOLogging` is just a mapper of file configurations, it will
 not store the actual files in memory.
 
 One can see the mapped logging configurations by looking in the
-*_cfgs* attribute of the :py:class:`~eopf.logging.log.EOLogFactory`.
+*_cfgs* attribute of the :py:class:`~eopf.logging.log.EOLogging`.
 
 
     .. jupyter-execute::
 
-        EOLogFactory()._cfgs
+        EOLogging()._cfgs
 
 
 There are two options available for mapping new logging configuration:
@@ -118,24 +118,24 @@ There are two options available for mapping new logging configuration:
 
         .. code-block:: python
 
-            EOLogFactory.register_cfg("log_cfg_name", "log_cfg_file_path.json")
+            EOLogging.register_cfg("log_cfg_name", "log_cfg_file_path.json")
 
     - map all configurations from a dir and remove current ones, with **set_cfg_dir()**
 
         .. code-block:: python
 
-            EOLogFactory.set_cfg_dir("log_cfgs_dir_path")
+            EOLogging.set_cfg_dir("log_cfgs_dir_path")
 
 
 Guarding for unnecessary object creation
 ----------------------------------------
 
-:py:class:`~eopf.logging.log.EOLogFactory` is a singleton, no matter how many times one instantiates it you will get the same object.
+:py:class:`~eopf.logging.log.EOLogging` is a singleton, no matter how many times one instantiates it you will get the same object.
 
     .. jupyter-execute::
 
-        lf1 = EOLogFactory()
-        lf2 = EOLogFactory()
+        lf1 = EOLogging()
+        lf2 = EOLogging()
         print(id(lf1))
         print(id(lf2))
 
@@ -145,8 +145,8 @@ request the same name. This helps avoid creating many objects of the same type.
 
     .. jupyter-execute::
 
-        log1 = EOLogFactory().get_log(name="file")
-        log2 = EOLogFactory().get_log(name="file")
+        log1 = EOLogging().get_logger(name="file")
+        log2 = EOLogging().get_logger(name="file")
         print(id(log1))
         print(id(log2))
 

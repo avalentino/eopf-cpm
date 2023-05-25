@@ -6,7 +6,7 @@ import click
 import requests
 
 from eopf.cli import EOPFPluginCommandCLI, EOPFPluginGroupCLI, async_cmd, click_callback
-from eopf.logging import EOLogFactory
+from eopf.logging import EOLogging
 from eopf.triggering.abstract import EOTrigger
 
 
@@ -85,9 +85,9 @@ class EOLocalCLITrigger(EOTrigger, EOPFPluginCommandCLI):
         """
         # setting the logging configuration in the starting point of the triggering
         if "logging" in json_data_file and json_data_file["logging"]:
-            EOLogFactory().dict_cfg(json_data_file["logging"])
+            EOLogging().register_cfg("cli", json_data_file["logging"])
 
-        logging = EOLogFactory().get_log()
+        logging = EOLogging().get_logger()
         logging.debug(f"RUN with {json_data_file}")
 
         EOLocalCLITrigger.run(json_data_file)

@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, Any, Iterator, MutableMapping
 import numpy as np
 from jinja2 import Environment, FileSystemLoader
 
-from eopf.logging import EOLogFactory
+from eopf.logging import EOLogging
 from eopf.product.core import EOProduct
 from eopf.product.store.abstract import EOProductStore, StorageStatus
 
@@ -196,7 +196,7 @@ class S2MemMap:
 
     def __init__(self, urls: list[str]):
         # Init logger
-        self._log = EOLogFactory().get_log()
+        self._log = EOLogging().get_logger()
         self._loaded: bool = False
         self._tobesaved: bool = False
         self._n_packets: int = 0

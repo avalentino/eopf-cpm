@@ -12,7 +12,6 @@ from netCDF4 import Dataset, Group, Variable
 from eopf.exceptions import StoreNotOpenError
 from eopf.formatting import formatable_method
 from eopf.formatting.factory import reverse_formatable_method, unformatable_method
-from eopf.logging import EOLogFactory
 from eopf.product.store import EOProductStore, EOReadOnlyStore
 from eopf.product.store.zarr import EOZarrStore
 from eopf.product.utils import (
@@ -26,6 +25,11 @@ from eopf.product.utils import (
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.core.eo_object import EOObject
     from eopf.product.core.eo_variable import EOVariable
+
+from eopf.logging import EOLogging
+
+# Define the whole module LOGGER, sub logger of eopf.store
+LOGGER = EOLogging().get_logger("eopf.store.netcdf")
 
 
 class EONetCDFStore(EOProductStore):
@@ -541,7 +545,6 @@ class EONetCDFDAttrAccessor(EOReadOnlyStore):
         # the outpute dict should only contain the keys retrieved
         # by the current accessor
         self.nc_attrs: Dict[str, Any] = dict()
-        self._LOGGER = EOLogFactory().get_log()
 
     def _parse_attr_dict(self, attrs_mapping: Dict[str, Any]) -> None:
         from eopf.formatting import EOFormatterFactory
@@ -568,7 +571,7 @@ class EONetCDFDAttrAccessor(EOReadOnlyStore):
                     else:
                         self.nc_attrs[k] = data
                 else:
-                    self._LOGGER.debug(f"Can not find {var} in {file_path}")
+                    LOGGER.debug(f"Can not find {var} in {file_path}")
 
     # docstr-coverage: inherited
     @unformatable_method()

@@ -183,18 +183,6 @@
       }
     },
     {
-      "short_name": "pressure_level",
-      "target_path": "/coordinates/tiepoint_grid/pressure_level",
-      "source_path": "tie_meteo.nc:tie_pressure_levels",
-      "item_format": "netcdf-dimension",
-      "parameters":{
-        "dimensions":["pressure_level"]
-      },
-      "attributes":{
-        "long_name": "coordinates of the vertical temperature profile"
-      }
-    },
-    {
       "short_name": "tp_latitude",
       "target_path": "/coordinates/tiepoint_grid/tp_latitude",
       "source_path": "tie_geo_coordinates.nc:latitude",
@@ -219,20 +207,6 @@
         "units": "degrees_north",
         "valid_max": 90000000,
         "valid_min": -90000000
-      }
-    },
-    {
-      "short_name": "wind_vector",
-      "target_path": "/coordinates/tiepoint_grid/wind_vector",
-      "source_path": "tie_meteo.nc:wind_vectors",
-      "item_format": "netcdf-dimension",
-      "parameters": {
-        "dimensions": [
-          "wind_vector"
-        ]
-      },
-      "attributes": {
-        "long_name": "coordinates of the horizontal wind vector "
       }
     },
     {

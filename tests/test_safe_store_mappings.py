@@ -799,39 +799,102 @@ def compare_values_in_cog_stores(
     target_product: EOProduct,
     max_optional_miss: int,
 ):
+    def cartesian_product(cp: List[List[int]], set_b: List[int]) -> List[List[int]]:
+        new_cp: List[List[int]] = []
+        if len(cp) == 1:
+            for e in cp[0]:
+                for b in set_b:
+                    new_cp.append([e, b])
+        else:
+            for sub_set_a in cp:
+                for b in set_b:
+                    new_cp.append(sub_set_a + [b])
+
+        return new_cp
+
     read_only_format = ("xmlmetadata",)
 
     with open(mapping_filename) as f:
         mappin_data = json.load(f)
     optional_miss = 0
     with open_store(source_product), open_store(target_product):
-        assert source_product.product_type == mappin_data["recognition"]["product_type"]
-        assert target_product.product_type == mappin_data["recognition"]["product_type"]
 
         for item in mappin_data["data_mapping"]:
-            data_path = item["source_path"]
+            # 1.Not testing top level attributes
+            if item["item_format"] in read_only_format:
+                continue
+
+            data_path = item["target_path"]
             if data_path not in ["", "/"]:
                 try:
                     source_object = source_product[data_path]
                 except KeyError as error:
+                    # optional variables may not exist
                     if not item.get("is_optional", False):
                         raise error
                     optional_miss += 1
                     continue
-                breakpoint()
-                if source_object.dims not in [2,3,4]:
-                    target_object = target_product[data_path]
+                is_cog = True
+                if len(source_object.dims) == 1:
+                    # one dim variables are stored as netcdf, one var per file
+                    is_cog = False
                 else:
-                    pass
-            else:
-                source_object = source_product
-                target_object = target_product
-            assert type(source_object) == type(target_object)
-
-            if target_product != EOSafeStore or item["item_format"] not in read_only_format:
-                # 1.Not testing top level attributes
-                if item["item_format"] != "xmlmetadata":
+                    # hotfix due to https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/117
+                    for shp in source_object.shape[-2:]:
+                        if shp < 8:
+                            is_cog = False
+                if not is_cog:
+                    # test netcdf varibles
+                    target_object = target_product[data_path]
                     assert_eoobject_equal(source_object, target_object)
+                if is_cog:
+                    # test cog variables
+                    if len(source_object.shape) in [0, 2]:
+                        # one file per variable
+                        target_object = target_product[data_path]
+                        assert_eoobject_equal(source_object, target_object)
+                        continue
+                    if len(source_object.shape) == 3:
+                        # multiple files per variable
+                        cp = [[val] for val in range(source_object.shape[0])]
+                    else:
+                        # multiple files per variable
+                        sets: List[List[int]] = []
+                        dim_size: int
+                        for dim_size in source_object.shape[:-2]:
+                            sets.append([val for val in range(dim_size)])
+
+                        cp = [sets.pop(0)]
+                        while len(sets) > 0:
+                            cp = cartesian_product(cp, sets.pop(0))
+
+                    from ast import literal_eval
+
+                    from dask.array import allclose
+
+                    for cur_combination in cp:
+                        file_name = data_path
+                        data_slice = ""
+                        for dim_id, dim_val in enumerate(cur_combination):
+                            dim_name = source_object.dims[dim_id]
+                            if source_object.shape[dim_id] == 1:
+                                pass
+                            elif (target_product._reconversion_attrs is not None) and (
+                                dim_name in target_product._reconversion_attrs
+                            ):
+                                dim_val_meaning = target_product._reconversion_attrs[dim_name]["meanings"][dim_val]
+                                file_name += f"__{dim_val_meaning}"
+                            else:
+                                file_name += f"__{source_object.dims[dim_id]}-{dim_val}"
+                            data_slice += f"{dim_val},"
+                        data_slice.rstrip(",")
+
+                        x = source_object._data[literal_eval(data_slice)]
+                        x2 = target_product[file_name]
+                        assert allclose(x.data.compute(), x2.data.compute(), equal_nan=True)
+
+                    print(f"{data_path}")
+
     assert max_optional_miss >= optional_miss
     del source_product
     del target_product
@@ -843,12 +906,15 @@ def compare_values_in_cog_stores(
     "input_path, mapping_filename, max_optional_miss",
     [
         # fmt: off
-        ((lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), 72),
+        (lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), 72),
+        (lazy_fixture("S3_OL_2_ZIP"), lazy_fixture("S3_OL_2_MAPPING"), 72),
+        (lazy_fixture("S2_MSIL1C_ZIP"), lazy_fixture("S2_MSIL1C_MAPPING"), 156),
+        (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), 156),
         # fmt: on
     ],
-
+)
 def test_cog(
-    client, #dask client
+    client,  # dask client
     input_path: str,
     mapping_filename: str,
     max_optional_miss: int,
@@ -862,10 +928,5 @@ def test_cog(
     target_store = EOCogStore(target_path)
 
     convert(source_store, target_store)
-    compare_values_in_cog_stores(
-        mapping_filename,
-        source_product,
-        target_product,
-        max_optional_miss,
-):
-    pass
+    compare_values_in_cog_stores(mapping_filename, source_store, target_store, max_optional_miss)
+    assert True

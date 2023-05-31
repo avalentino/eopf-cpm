@@ -903,26 +903,33 @@ def compare_values_in_cog_stores(
 @pytest.mark.need_files
 @pytest.mark.integration
 @pytest.mark.parametrize(
-    "input_path, mapping_filename, max_optional_miss",
+    "store, input_path, mapping_filename, max_optional_miss",
     [
         # fmt: off
-        (lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), 72),
-        (lazy_fixture("S3_OL_2_ZIP"), lazy_fixture("S3_OL_2_MAPPING"), 72),
-        (lazy_fixture("S3_SL_1_RBT_ZIP"), lazy_fixture("S3_SL_1_RBT_MAPPING"), 72),
-        (lazy_fixture("S3_SL_2_LST_ZIP"), lazy_fixture("S3_SL_2_LST_MAPPING"), 72),
-        (lazy_fixture("S2_MSIL1C_ZIP"), lazy_fixture("S2_MSIL1C_MAPPING"), 156),
-        (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), 156),
+        (EOSafeStore,lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), 72),
+        (EOZarrStore,lazy_fixture("S3_OL_1_ZARR"), lazy_fixture("S3_OL_1_MAPPING"), 72),
+        (EOSafeStore,lazy_fixture("S3_OL_2_ZIP"), lazy_fixture("S3_OL_2_MAPPING"), 72),
+        (EOZarrStore,lazy_fixture("S3_OL_2_ZARR"), lazy_fixture("S3_OL_2_MAPPING"), 72),
+        (EOSafeStore,lazy_fixture("S3_SL_1_RBT_ZIP"), lazy_fixture("S3_SL_1_RBT_MAPPING"), 0),
+        (EOZarrStore,lazy_fixture("S3_SL_1_ZARR"), lazy_fixture("S3_SL_1_RBT_MAPPING"), 0),
+        (EOSafeStore,lazy_fixture("S3_SL_2_LST_ZIP"), lazy_fixture("S3_SL_2_LST_MAPPING"), 0),
+        (EOSafeStore,lazy_fixture("S3_SR_1_SRA_ZIP"), lazy_fixture("S3_SR_1_SRA_MAPPING"), 0),
+        (EOSafeStore,lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), 0),
+        (EOSafeStore,lazy_fixture("S3_SY_2_SYN_ZIP"), lazy_fixture("S3_SY_2_SYN_MAPPING"), 0),
+        (EOSafeStore,lazy_fixture("S2_MSIL1C_ZIP"), lazy_fixture("S2_MSIL1C_MAPPING"), 156),
+        (EOSafeStore,lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), 156),
         # fmt: on
     ],
 )
 def test_cog(
     client,  # dask client
+    store: EOProductStore,
     input_path: str,
     mapping_filename: str,
     max_optional_miss: int,
     EMBEDED_TEST_DATA_FOLDER,
 ):
-    source_store = EOSafeStore(input_path)
+    source_store = store(input_path)
     cog_name = os.path.basename(input_path).replace("zip", "cog")
     cog_name = os.path.basename(input_path).replace("SAFE", "cog")
     cog_name = os.path.basename(input_path).replace("SEN3", "cog")

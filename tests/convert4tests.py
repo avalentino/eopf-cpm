@@ -18,7 +18,7 @@ product_types = {
     "S1_L0_EW": "S1[A|B|C|D]_EW_RAW*",
     "S1_L0_SM": "S1[A|B|C|D]_S[1-6]_RAW*",
     "S1_L0_WV": "S1[A|B|C|D]_WV_RAW*",
-    "S1_L1_GRDH": "S1[A|B|C|D]_IW_GRDH*",
+    "S1_L1_GRD": "S1[A|B|C|D]_IW_GRD*",
     "S1_L1_SLC": "S1[A|B|C|D]_IW_SLC*",
     "S1_L2_OCN_SM": "S1[A|B|C|D]_S3_OCN*",
     "S1_L2_OCN_IW": "S1[A|B|C|D]_IW_OCN*",

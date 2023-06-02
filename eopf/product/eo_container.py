@@ -175,7 +175,7 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
 
         return (
             self.store is not None
-            and bool(self.store)
+            and self.store.is_open()
             and any(key == store_key for store_key in self.store.iter(self.path))
         )
 

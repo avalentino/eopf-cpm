@@ -763,7 +763,7 @@ class EOCogStoreLOCAL(EOProductStore):
         is_cogable: bool = False
         # is cogable when we have more than one dimensions
         # and the data type is not string
-        if len(value.dims) > 1 and value.dtype.kind != "S":
+        if len(value.dims) > 1:
             is_cogable = True
 
         # hotfix due to https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/117
@@ -773,6 +773,11 @@ class EOCogStoreLOCAL(EOProductStore):
                 if shp < 8:
                     is_cogable = False
                     break
+
+        # S1 L2 variables containing strings should not be converted to cog
+        # e.g. /conditions/rvl/zero_doppler_time
+        if value.data.dtype.kind == "S":
+            is_cogable = False
 
         return is_cogable
 

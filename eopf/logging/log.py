@@ -4,7 +4,20 @@ from logging.config import dictConfig
 from pathlib import Path
 from typing import Any, Optional, Union
 
-from eopf.conf import conf_loader
+from eopf.conf import conf_loader, register_requested_parameter
+from eopf.exceptions import (
+    LoggingConfigurationDirDoesNotExist,
+    LoggingConfigurationFileTypeNotSupported,
+    LoggingConfigurationNotRegistered,
+    LoggingDictConfigurationInvalid,
+)
+from eopf.exceptions.warnings import (
+    LoggingDictConfigurationIsNotValid,
+    LoggingLevelIsNoneStandard,
+    NoLoggingConfigurationFile,
+)
+
+register_requested_parameter("logging_folder", None)
 
 
 class EOLogging(object):
@@ -31,7 +44,26 @@ class EOLogging(object):
             """dictionary of logger configurations"""
             EOLogging._initialized = True
 
+<<<<<<< HEAD
     def __new__(cls) -> "EOLogging":
+=======
+        if not (self.cfg_dir and self.cfg_dir.is_dir()):
+            raise LoggingConfigurationDirDoesNotExist("The logging configuration directory must exist")
+
+        self.register_cfg_dir()
+
+    def set_default_cfg_dir(self) -> None:
+        """Set the default config dir according to the eopf configuration folder"""
+        conf = conf_loader()
+        current_conf_dir = Path(conf.logging_folder)
+        as_conf_file = len([_ for _ in current_conf_dir.glob("*.json")]) > 0
+        if as_conf_file:
+            self.cfg_dir = current_conf_dir
+        else:
+            self.cfg_dir = self.DEFAULT_CFG_DIR
+
+    def __new__(cls) -> "EOLogFactory":
+>>>>>>> 9dbfd158 (feat ( WIP) : Refactor configuration system)
         """Ensures there is only one object of EOLogFactory (singleton)"""
         if cls._instance is None:
             cls._instance = super().__new__(cls)

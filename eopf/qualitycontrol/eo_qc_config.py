@@ -89,7 +89,7 @@ class EOQCConfig(MutableMapping[str, EOQC]):
         return len(self._qclist)
 
 
-class EOPCConfigFactory:
+class EOPQCConfigFactory:
     """Quality control configuration factory. It contain one or multiple quality control configuration.
 
     Attributes

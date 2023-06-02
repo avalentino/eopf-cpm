@@ -28,8 +28,8 @@ from tests.utils import assert_eoobject_equal
         # At least One test per each product type and accessor used in the mapping file
 
         # "item_format": "xmlmultisource",
-        (lazy_fixture("S1_L1"), "/coordinates/images/polarisation"),
-        # (lazy_fixture("S1_L1_ZIP"), "/coordinates/images/polarisation"),
+        (lazy_fixture("S1_L1_GRD"), "/coordinates/images/polarisation"),
+        # (lazy_fixture("S1_L1_GRD_ZIP"), "/coordinates/images/polarisation"),
 
         # "item_format": "netcdf"
         (lazy_fixture("S1_IW_OCN_ZIP"), "/measurements/osw/ambiguity_factor"),
@@ -504,9 +504,8 @@ def test_eop_write(
     "input_path, mapping_filename, output_extension, output_store, max_optional_miss",
     [
         # fmt: off
-        (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".zarr", EOZarrStore, 168),
-        # a manual test was conducted in SDE shared/cpm/notebooks/S1GRDH_COG.ipynb
-        # (lazy_fixture("S1_L1_ZIP"), lazy_fixture("S1_L1_MAPPING"), ".cog", EOCogStore, 168),
+        (lazy_fixture("S1_L1_GRD_ZIP"), lazy_fixture("S1_L1_GRD_MAPPING"), ".zarr", EOZarrStore, 168),
+        (lazy_fixture("S1_L1_SLC_ZIP"), lazy_fixture("S1_L1_SLC_MAPPING"), ".zarr", EOZarrStore, 168),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".cog", EOCogStore, 0),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".nc", EONetCDFStore, 0),
@@ -626,7 +625,7 @@ def test_convert_any_mapping(
 @pytest.mark.parametrize(
     "mapping_filename",
     [
-        lazy_fixture("S1_L1_MAPPING"),
+        lazy_fixture("S1_L1_GRD_MAPPING"),
         lazy_fixture("S1_IW_OCN_MAPPING"),
         lazy_fixture("S1_SM_OCN_MAPPING"),
         lazy_fixture("S2_MSIL1C_MAPPING"),
@@ -835,7 +834,7 @@ def compare_values_in_cog_stores(
                     optional_miss += 1
                     continue
                 is_cog = True
-                if len(source_object.dims) == 1:
+                if len(source_object.dims) == 1 or source_object.dtype.kind == "S":
                     # one dim variables are stored as netcdf, one var per file
                     is_cog = False
                 else:
@@ -906,18 +905,28 @@ def compare_values_in_cog_stores(
     "store, input_path, mapping_filename, max_optional_miss",
     [
         # fmt: off
-        (EOSafeStore,lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), 72),
-        (EOZarrStore,lazy_fixture("S3_OL_1_ZARR"), lazy_fixture("S3_OL_1_MAPPING"), 72),
-        (EOSafeStore,lazy_fixture("S3_OL_2_ZIP"), lazy_fixture("S3_OL_2_MAPPING"), 72),
-        (EOZarrStore,lazy_fixture("S3_OL_2_ZARR"), lazy_fixture("S3_OL_2_MAPPING"), 72),
-        (EOSafeStore,lazy_fixture("S3_SL_1_RBT_ZIP"), lazy_fixture("S3_SL_1_RBT_MAPPING"), 0),
-        (EOZarrStore,lazy_fixture("S3_SL_1_ZARR"), lazy_fixture("S3_SL_1_RBT_MAPPING"), 0),
-        (EOSafeStore,lazy_fixture("S3_SL_2_LST_ZIP"), lazy_fixture("S3_SL_2_LST_MAPPING"), 0),
-        (EOSafeStore,lazy_fixture("S3_SR_1_SRA_ZIP"), lazy_fixture("S3_SR_1_SRA_MAPPING"), 0),
-        (EOSafeStore,lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), 0),
-        (EOSafeStore,lazy_fixture("S3_SY_2_SYN_ZIP"), lazy_fixture("S3_SY_2_SYN_MAPPING"), 0),
-        (EOSafeStore,lazy_fixture("S2_MSIL1C_ZIP"), lazy_fixture("S2_MSIL1C_MAPPING"), 156),
-        (EOSafeStore,lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), 156),
+        (EOSafeStore, lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), 72),
+        (EOZarrStore, lazy_fixture("S3_OL_1_ZARR"), lazy_fixture("S3_OL_1_MAPPING"), 72),
+        (EOSafeStore, lazy_fixture("S3_OL_2_ZIP"), lazy_fixture("S3_OL_2_MAPPING"), 72),
+        (EOZarrStore, lazy_fixture("S3_OL_2_ZARR"), lazy_fixture("S3_OL_2_MAPPING"), 72),
+        (EOSafeStore, lazy_fixture("S3_SL_1_RBT_ZIP"), lazy_fixture("S3_SL_1_RBT_MAPPING"), 0),
+        (EOZarrStore, lazy_fixture("S3_SL_1_ZARR"), lazy_fixture("S3_SL_1_RBT_MAPPING"), 0),
+        (EOSafeStore, lazy_fixture("S3_SL_2_LST_ZIP"), lazy_fixture("S3_SL_2_LST_MAPPING"), 0),
+        (EOZarrStore, lazy_fixture("S3_SL_2_ZARR"), lazy_fixture("S3_SL_2_LST_MAPPING"), 0),
+        (EOSafeStore, lazy_fixture("S3_SY_2_SYN_ZIP"), lazy_fixture("S3_SY_2_SYN_MAPPING"), 0),
+        (EOZarrStore, lazy_fixture("S3_SY_2_ZARR"), lazy_fixture("S3_SY_2_SYN_MAPPING"), 0),
+        (EOSafeStore, lazy_fixture("S2_MSIL1C_ZIP"), lazy_fixture("S2_MSIL1C_MAPPING"), 156),
+        (EOZarrStore, lazy_fixture("S2_MSIL1C_ZARR"), lazy_fixture("S2_MSIL1C_MAPPING"), 156),
+        (EOSafeStore, lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), 156),
+        (EOZarrStore, lazy_fixture("S2_MSIL2A_ZARR"), lazy_fixture("S2_MSIL2A_MAPPING"), 156),
+        (EOSafeStore, lazy_fixture("S1_L1_GRD_ZIP"), lazy_fixture("S1_L1_GRD_MAPPING"), 168),
+        (EOZarrStore, lazy_fixture("S1_L1_GRD_ZARR"), lazy_fixture("S1_L1_GRD_MAPPING"), 168),
+        (EOSafeStore, lazy_fixture("S1_L1_SLC_ZIP"), lazy_fixture("S1_L1_SLC_MAPPING"), 168),
+        (EOZarrStore, lazy_fixture("S1_L1_SLC_ZARR"), lazy_fixture("S1_L1_SLC_MAPPING"), 168),
+        (EOSafeStore, lazy_fixture("S1_SM_OCN_ZIP"), lazy_fixture("S1_SM_OCN_MAPPING"), 0),
+        (EOZarrStore, lazy_fixture("S1_SM_OCN_ZARR"), lazy_fixture("S1_SM_OCN_MAPPING"), 0),
+        (EOSafeStore, lazy_fixture("S1_IW_OCN_ZIP"), lazy_fixture("S1_IW_OCN_MAPPING"), 0),
+        (EOZarrStore, lazy_fixture("S1_IW_OCN_ZARR"), lazy_fixture("S1_IW_OCN_MAPPING"), 0),
         # fmt: on
     ],
 )

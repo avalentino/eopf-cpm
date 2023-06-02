@@ -761,7 +761,9 @@ class EOCogStoreLOCAL(EOProductStore):
         """
 
         is_cogable: bool = False
-        if len(value.dims) > 1:
+        # is cogable when we have more than one dimensions
+        # and the data type is not string
+        if len(value.dims) > 1 and value.dtype.kind != "S":
             is_cogable = True
 
         # hotfix due to https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/117

@@ -21,17 +21,16 @@ from typing import (
 
 import fsspec
 import numpy as np
-from eopf.accessor.abstract import EOAccessor
-
-from eopf.exceptions import StoreNotOpenError
 
 # Warning : do not remove this is the factory registry mecanism
 from eopf.accessor import EOAccessorFactory
-
+from eopf.accessor.abstract import EOAccessor
 from eopf.accessor.safe_accessor import SafeHierarchy
 from eopf.common import env_utils
-
+from eopf.exceptions import StoreNotOpenError
 from eopf.logging import EOLogFactory
+from eopf.product import EOGroup, EOVariable
+from eopf.product.eo_object import EOObject
 from eopf.product.utils import (
     fs_match_path,
     join_eo_path_optional,
@@ -43,11 +42,11 @@ from eopf.product.utils import (
     xarray_to_data_map_block,
 )
 from eopf.store.abstract import EOProductStore, StorageStatus
-from .mapping_factory import EOMappingFactory
 
 from eopf.logging import EOLogging
 from eopf.product import EOVariable, EOGroup
 from eopf.product.eo_object import EOObject
+from .mapping_factory import EOMappingFactory
 
 
 def transformation_expand_dims(eo_obj: EOObject, parameter: Dict[str, Any]) -> EOObject:
@@ -61,6 +60,7 @@ def transformation_expand_dims(eo_obj: EOObject, parameter: Dict[str, Any]) -> E
         A list or tuple of data dimensions
     """
     import dask.array as da
+
     from eopf.product import EOVariable
 
     if isinstance(eo_obj, EOVariable):
@@ -89,6 +89,7 @@ def transformation_squeeze(eo_obj: EOObject, parameter: Dict[str, Any]) -> EOObj
         A list or tuple of data dimensions
     """
     import dask.array as da
+
     from eopf.product import EOVariable
 
     if isinstance(eo_obj, EOVariable):
@@ -117,6 +118,7 @@ def transformation_transpose(eo_obj: EOObject, parameter: Union[List[int], Tuple
         A list or tuple of data dimensions
     """
     import dask.array as da
+
     from eopf.product import EOVariable
 
     if isinstance(eo_obj, EOVariable):

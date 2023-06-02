@@ -12,7 +12,6 @@ from eopf.product import EOProduct
 from eopf.store.safe import EOSafeStore
 
 
-
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "legacy_product_path, numerical_func",

@@ -2,9 +2,7 @@
 from .product import EOProduct
 from .store.cog import EOCogStore
 from .store.conveniences import convert, remote_dask_cluster
-
 from .store.netcdf import EONetCDFStore
-
 from .store.safe import EOSafeStore
 from .store.zarr import EOZarrStore
 

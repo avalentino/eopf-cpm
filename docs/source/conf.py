@@ -40,13 +40,14 @@ extensions = [
     "sphinxcontrib.apidoc",
     "sphinx.ext.napoleon",
     "sphinx.ext.intersphinx",
+    "sphinx_togglebutton",
     "jupyter_sphinx",
     "nbsphinx",
     "sphinxcontrib.spelling",
 ]
 
 # Add any paths that contain templates here, relative to this directory.
-# templates_path = ["_templates"]
+templates_path = ["_templates"]
 
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
@@ -57,14 +58,18 @@ exclude_patterns = ["versions.json"]
 
 # The theme to use for HTML and HTML Help pages.  See the documentation for
 # a list of builtin themes.
-#
 html_theme = "sphinx_book_theme"
 html_theme_options = {
-    "repository_url": "https://github.com/CSC-DPR/eopf-cpm",
+    "article_footer_items": ["help-feedback.html", "prev-next.html"],
     "repository_branch": "main",
+    "repository_provider": "gitlab",
+    "repository_url": "https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/",
     "use_repository_button": True,
-    "use_edit_page_button": False,
+    "use_edit_page_button": True,
+    # The 'open issue' button is not yet supported for GitLab
+    # "use_issues_button": True,
     "home_page_in_toc": False,
+    "path_to_docs": "docs/source",
     "logo": {
         "alt_text": "ESA",
         "text": "EOPF CPM Documentation",

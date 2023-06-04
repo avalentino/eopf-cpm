@@ -7,7 +7,11 @@ from dask.distributed import Client, LocalCluster
 import eopf.product as product
 import eopf.product.store as store
 from eopf.exceptions import MissingConfigurationParameter
+from eopf.logging import EOLogging
 from eopf.product.utils import join_path
+
+# get the module LOGGER
+LOGGER = EOLogging().get_logger("eopf.store.conveniences")
 
 
 def format_kwargs(convert_kwargs: dict[str, Any]) -> dict[str, Any]:
@@ -162,6 +166,7 @@ def convert(
     target_kwargs.setdefault("mode", "w")
 
     with open_store(source, **source_kwargs), open_store(target, **target_kwargs):
+        LOGGER.info(f"Converting {source} to {target}")
         if isinstance(target, store.EOSafeStore):
             # reconversion from zarr may need some additional attrs
             _pass_reconversion_attrs()

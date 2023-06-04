@@ -1,10 +1,10 @@
 from typing import Any
 
 from eopf.computing import EOProcessingUnit
-from eopf.logging import EOLogFactory
+from eopf.logging import EOLogging
 from eopf.product import EOProduct
 
-logger = EOLogFactory().get_log()
+logger = EOLogging().get_logger()
 
 
 class QC_Relative_orbit(EOProcessingUnit):

@@ -1,4 +1,5 @@
 """Earth Observation Platform Core Python Modules"""
+from .logging import EOLogging
 from .product.core import EOProduct
 from .product.store import (
     EOCogStore,

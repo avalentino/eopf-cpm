@@ -20,7 +20,7 @@ from eopf import __version__  # noqa
 
 project = "EOPF Core Python Modules"
 copyright = "2023, ESA"
-author = "CSGroup"
+author = "CS GROUP"
 
 # The full version, including alpha/beta/rc tags
 #
@@ -71,9 +71,11 @@ html_theme_options = {
     "home_page_in_toc": False,
     "path_to_docs": "docs/source",
     "logo": {
-        "alt_text": "ESA",
+        # The logo image attributes must be set directly in the
+        # _templates/navbar-logo.html template
         "text": "EOPF CPM Documentation",
     },
+    "primary_sidebar_end": ["navbar-footer.html"],
     "switcher": {
         "json_url": "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/versions.json",
         # The version match must be set by the
@@ -85,8 +87,11 @@ html_theme_options = {
     },
 }
 
-html_logo = "_static/EOPF_CPM_logo.png"
+# The logo image attributes must be set directly in the
+# _static/navbar-logo.html template
+# html_logo = "_static/EOPF_CPM_logo.png"
 html_favicon = "_static/EOPF_CPM_icon.png"
+html_last_updated_fmt = "%d/%m/%Y %H:%M"
 html_title = "EOPF - Core Python Modules"
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,

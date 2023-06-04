@@ -810,13 +810,14 @@ def compare_values_in_cog_stores(
 
         return new_cp
 
+    # items of the mapping which should be checked
     read_only_format = ("xmlmetadata",)
 
     with open(mapping_filename) as f:
         mappin_data = json.load(f)
     optional_miss = 0
     with open_store(source_product), open_store(target_product):
-
+        # loop over each element of the mapping
         for item in mappin_data["data_mapping"]:
             # 1.Not testing top level attributes
             if item["item_format"] in read_only_format:
@@ -824,6 +825,7 @@ def compare_values_in_cog_stores(
 
             data_path = item["target_path"]
             if data_path not in ["", "/"]:
+                # get data from the source product
                 try:
                     source_object = source_product[data_path]
                 except KeyError as error:
@@ -832,6 +834,8 @@ def compare_values_in_cog_stores(
                         raise error
                     optional_miss += 1
                     continue
+
+                # determine if variable will be cog or netcdf
                 is_cog = True
                 if len(source_object.dims) == 1 or source_object.dtype.kind == "S":
                     # one dim variables are stored as netcdf, one var per file
@@ -862,14 +866,16 @@ def compare_values_in_cog_stores(
                         for dim_size in source_object.shape[:-2]:
                             sets.append([val for val in range(dim_size)])
 
+                        # compute a cartesian product of the dims
+                        # in order to determine the cog files
                         cp = [sets.pop(0)]
                         while len(sets) > 0:
                             cp = cartesian_product(cp, sets.pop(0))
 
                     from ast import literal_eval
-
                     from dask.array import allclose
 
+                    # for each combination of dims compare the values
                     for cur_combination in cp:
                         file_name = data_path
                         data_slice = ""
@@ -887,11 +893,9 @@ def compare_values_in_cog_stores(
                             data_slice += f"{dim_val},"
                         data_slice.rstrip(",")
 
-                        x = source_object._data[literal_eval(data_slice)]
-                        x2 = target_product[file_name]
-                        assert allclose(x.data.compute(), x2.data.compute(), equal_nan=True)
-
-                    print(f"{data_path}")
+                        source_data = source_object._data[literal_eval(data_slice)]
+                        cog_data = target_product[file_name]
+                        assert allclose(source_data.data.compute(), cog_data.data.compute(), equal_nan=True)
 
     assert max_optional_miss >= optional_miss
     del source_product
@@ -946,4 +950,3 @@ def test_cog(
 
     convert(source_store, target_store)
     compare_values_in_cog_stores(mapping_filename, source_store, target_store, max_optional_miss)
-    assert True

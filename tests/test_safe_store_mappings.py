@@ -28,7 +28,7 @@ from tests.utils import assert_eoobject_equal
         # At least One test per each product type and accessor used in the mapping file
 
         # "item_format": "xmlmultisource",
-        (lazy_fixture("S1_L1_GRD"), "/coordinates/images/polarisation"),
+        (lazy_fixture("S1_L1_GRD_ZIP"), "/coordinates/images/polarisation"),
         # (lazy_fixture("S1_L1_GRD_ZIP"), "/coordinates/images/polarisation"),
 
         # "item_format": "netcdf"

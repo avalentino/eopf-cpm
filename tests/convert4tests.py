@@ -75,7 +75,7 @@ if input_product_type in [
     print(f"{input_product_type} to {supported_stores[target_store]} not supported")
     os._exit(0)
 
-if input_product_type in ["S1_L1_SLC", "S1_L1_GRDH"] and target_store == "nc":
+if input_product_type in ["S1_L1_SLC", "S1_L1_GRD"] and target_store == "nc":
     print(f"{input_product_type} to {supported_stores[target_store]} not supported")
     os._exit(0)
 

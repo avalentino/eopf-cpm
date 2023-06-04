@@ -873,6 +873,7 @@ def compare_values_in_cog_stores(
                             cp = cartesian_product(cp, sets.pop(0))
 
                     from ast import literal_eval
+
                     from dask.array import allclose
 
                     # for each combination of dims compare the values

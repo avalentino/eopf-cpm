@@ -525,6 +525,40 @@
          "target_path":"/measurements/osw/cartesian_spectra_imaginary",
          "source_path":"measurement/.*nc:oswCartSpecIm",
          "item_format":"netcdf",
+         "parameters": {
+            "dimensions": {
+                "eopf": [
+                    "oswAzSize",
+                    "oswRaSize",
+                    "oswLag",
+                    "oswKyBinSize",
+                    "oswKxBinSize"
+                ],
+                "safe": [
+                    "oswAzSize",
+                    "oswRaSize",
+                    "oswKyBinSize",
+                    "oswKxBinSize",
+                    "oswLag"
+                ]
+            },
+            "transpose": {
+                "eopf": [
+                    0,
+                    1,
+                    4,
+                    2,
+                    3
+                ],
+                "safe": [
+                    0,
+                    1,
+                    3,
+                    4,
+                    2
+                ]
+            }
+         },
          "target_attributes":{
             "_FillValue":"-999.0",
             "units":"m^4",
@@ -537,6 +571,40 @@
          "target_path":"/measurements/osw/cartesian_spectra_real",
          "source_path":"measurement/.*nc:oswCartSpecRe",
          "item_format":"netcdf",
+         "parameters": {
+            "dimensions": {
+                "eopf": [
+                    "oswAzSize",
+                    "oswRaSize",
+                    "oswLag",
+                    "oswKyBinSize",
+                    "oswKxBinSize"
+                ],
+                "safe": [
+                    "oswAzSize",
+                    "oswRaSize",
+                    "oswKyBinSize",
+                    "oswKxBinSize",
+                    "oswLag"
+                ]
+            },
+            "transpose": {
+                "eopf": [
+                    0,
+                    1,
+                    4,
+                    2,
+                    3
+                ],
+                "safe": [
+                    0,
+                    1,
+                    3,
+                    4,
+                    2
+                ]
+            }
+         },
          "target_attributes":{
             "_FillValue":"-999.0",
             "units":"m^4",

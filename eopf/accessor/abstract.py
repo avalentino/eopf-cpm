@@ -2,13 +2,10 @@ import enum
 import warnings
 from abc import abstractmethod
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Iterator
+from typing import Any, Iterator
 
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.warnings import AlreadyOpen
-
-if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_object import EOObject
 
 
 class AccessorStatus(enum.Enum):
@@ -18,7 +15,7 @@ class AccessorStatus(enum.Enum):
     CLOSE = "close"
 
 
-class EOAccessor(MutableMapping[str, "EOObject"]):
+class EOAccessor(MutableMapping[str, Any]):
     """Abstract accessor representation to access to a data
 
 

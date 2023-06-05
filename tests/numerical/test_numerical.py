@@ -7,7 +7,6 @@ from pytest_lazyfixture import lazy_fixture
 from eopf.numerical.fitting import polynomial_fitting, polynomial_fitting_parralell
 from eopf.numerical.fourier import fft, fft2d, ifft, ifft2d
 from eopf.numerical.interpolate import linear1d, nearest1d
-from eopf.numerical.utils import rechunk_array, wrap_numerical
 from eopf.product import EOProduct
 from eopf.store.safe import EOSafeStore
 

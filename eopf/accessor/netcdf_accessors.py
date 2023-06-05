@@ -1,7 +1,7 @@
 import os
 import pathlib
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional
+from typing import TYPE_CHECKING, Any, Dict, Iterator
 
 import fsspec
 from netCDF4 import Dataset

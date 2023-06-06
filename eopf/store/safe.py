@@ -28,6 +28,7 @@ from eopf.accessor.abstract import EOAccessor
 from eopf.accessor.safe_accessor import SafeHierarchy
 from eopf.common import env_utils
 from eopf.exceptions import StoreNotOpenError
+from eopf.logging import EOLogging
 from eopf.product import EOGroup, EOVariable
 from eopf.product.eo_object import EOObject
 from eopf.product.utils import (
@@ -241,7 +242,10 @@ class EOSafeStore(EOProductStore):
         # FIXME Need to think of a way to manage urlak ospath on windows. Especially with the path in the json.
         super().__init__(url)
         self._mapping_manager = SafeMappingManager(
-            url, self._accessor_factory, mapping_factory, self._reconversion_attrs
+            url,
+            self._accessor_factory,
+            mapping_factory,
+            self._reconversion_attrs,
         )
         self._fs_map_access: Optional[fsspec.FSMap] = None
         self._custom_chunk_size: Optional[dict[str, int]] = None

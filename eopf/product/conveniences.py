@@ -1,7 +1,11 @@
 from typing import Any, Optional, Union
 
+from eopf.logging import EOLogging
 from eopf.product import EOProduct
 from eopf.store import EOProductStore
+
+# define the LOGGER for the whole module
+LOGGER = EOLogging().get_logger("eopf.product.conveniences")
 
 
 def init_product(

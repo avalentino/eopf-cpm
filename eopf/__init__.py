@@ -1,4 +1,5 @@
 """Earth Observation Platform Core Python Modules"""
+from .logging import EOLogging
 from .product import EOProduct
 from .store.cog import EOCogStore
 from .store.conveniences import convert, remote_dask_cluster

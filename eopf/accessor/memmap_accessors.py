@@ -10,8 +10,8 @@ from jinja2 import Environment, FileSystemLoader
 
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus, EOAccessor
-from eopf.product import EOProduct, EOVariable
 from eopf.logging.log import EOLogging
+from eopf.product import EOProduct, EOVariable
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject

@@ -22,7 +22,6 @@ import numpy as np
 import xarray as xr
 from jinja2 import Environment, FileSystemLoader
 
-from eopf.common import xml_utils
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
 from eopf.common import xml_utils
@@ -406,7 +405,7 @@ class XMLManifestAccessor(EOAccessor):
             if key == "id":
                 try:
                     self._product_name = xml_utils.filter_pos_list(
-                        xml_utils.apply_xpath(self._parsed_xml, value, self._namespaces)
+                        xml_utils.apply_xpath(self._parsed_xml, value, self._namespaces),
                     )
                 except KeyError:
                     # the xpath is not valid, a warning may be raised
@@ -445,7 +444,7 @@ class XMLManifestAccessor(EOAccessor):
             else:
                 try:
                     xpath_result = xml_utils.filter_pos_list(
-                        xml_utils.apply_xpath(self._parsed_xml, value, self._namespaces)
+                        xml_utils.apply_xpath(self._parsed_xml, value, self._namespaces),
                     )
                     internal_dict[key] = xml_utils.filter_pos_list(xpath_result)
                 except KeyError as e:

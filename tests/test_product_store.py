@@ -15,6 +15,7 @@ from hypothesis import given
 from netCDF4 import Dataset
 from pytest_lazyfixture import lazy_fixture
 
+from eopf.conf import EOPFConfiguration
 from eopf.exceptions import StoreNotOpenError
 from eopf.exceptions.warnings import AlreadyOpen
 from eopf.product.conveniences import init_product, open_store
@@ -62,9 +63,17 @@ _FILES = {
 }
 
 
+@pytest.fixture
+def FOLDER_WITH_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
+    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "config")
+
+
 # needed because Netcdf4 have no convenience way to test without create a file ...
 @pytest.fixture(autouse=True)
-def cleanup_files():
+def setup_and_cleanup_files(FOLDER_WITH_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
+    conf = EOPFConfiguration()
+    conf.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
+    conf.register_requested_param("logging_folder", EMBEDED_TEST_DATA_FOLDER)
     yield
     for file in _FILES.values():
         if os.path.isfile(file):
@@ -74,6 +83,7 @@ def cleanup_files():
                 pass
         if os.path.isdir(file):
             shutil.rmtree(file)
+    conf.clear()
 
 
 @pytest.fixture

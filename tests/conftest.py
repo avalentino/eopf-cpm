@@ -16,6 +16,8 @@ from distributed.utils_test import (  # noqa # pylint: disable=unused-import
 )
 from hypothesis import HealthCheck, settings
 
+from eopf.conf import EOPFConfiguration
+
 from .utils import EMBEDED_TEST_DATA_PATH, MAPPING_PATH, TEST_DATA_PATH, glob_fixture
 
 # ----------------------------------#
@@ -698,3 +700,18 @@ def TRIGGER_JSON_FILE(dask_client_all, EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR, S3_
         json.dump(data, f)
 
     return output_name
+
+
+@pytest.fixture
+def FOLDER_WITH_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
+    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "config")
+
+
+@pytest.fixture(autouse=True)
+def setup_and_cleanup_files(FOLDER_WITH_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
+    conf = EOPFConfiguration()
+    conf.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
+    conf.register_requested_param("logging_folder", EMBEDED_TEST_DATA_FOLDER)
+    conf.register_requested_param("qualitycontrol_folder", os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"))
+    yield
+    conf.clear()

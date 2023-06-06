@@ -57,6 +57,7 @@ class EOPFConfiguration:
             self._default_configuration_folder = os.path.expanduser(os.path.join("~", ".eopf"))
             self.secrets_file = os.path.join(self._default_configuration_folder, "secrets.json")
             self._param_list_available: List[str] = []
+            self._param_file_list: List[str] = []
             self._param_list_requested_mandatory: List[str] = []
             self._param_list_requested_optional: List[str] = []
             self._default_configuration_initialized = False
@@ -76,7 +77,8 @@ class EOPFConfiguration:
             return self.__getattribute__(item)
         except AttributeError:
             raise MissingConfigurationParameter(
-                f"Missing configuration parameter {item}, availables : {self._param_list_available}"
+                f"Missing configuration parameter {item} in files {self._param_file_list}, "
+                f"availables : {self._param_list_available}"
             )
 
     def set_default_configuration_folder(self, conf_folder: str) -> None:
@@ -128,6 +130,7 @@ class EOPFConfiguration:
         filename, kind = self.default_config_file()
         try:
             self._loader[kind](filename)
+            self._param_file_list.append(filename)
         except Exception as e:
             raise EOPCConfigFactoryNoDefaultConfiguration(f"Error loading configuration file {filename} : {e}")
         self._default_configuration_initialized = True
@@ -158,6 +161,7 @@ class EOPFConfiguration:
                         found = True
                 if not found:
                     raise EOPCConfigFactoryNoDefaultConfiguration(f"No loader found for {config_file}")
+            self._param_file_list.append(config_file)
         except Exception as e:
             raise EOPCConfigFactoryNoDefaultConfiguration(f"Error loading configuration file {config_file} : {e}")
 
@@ -183,7 +187,7 @@ class EOPFConfiguration:
         for param in self._param_list_requested_mandatory:
             if param not in self._param_list_available:
                 raise MissingConfigurationParameter(
-                    f"Missing parameter {param} in configuration {self.default_config_file()}"
+                    f"Missing parameter {param} in configuration files {self._param_file_list}"
                 )
 
     @classmethod

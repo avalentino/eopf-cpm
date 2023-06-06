@@ -22,6 +22,7 @@ import numpy as np
 import xarray as xr
 from jinja2 import Environment, FileSystemLoader
 
+from eopf.common import xml_utils
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
 from eopf.common import xml_utils
@@ -624,7 +625,7 @@ class XMLManifestAccessor(EOAccessor):
                 try:
                     data = self._get_xml_data(xpath)
                 except Exception as e:
-                    self._LOGGER.debug(f"Invalid xpath {xpath} : {e}")
+                    LOGGER.debug(f"Invalid xpath {xpath} : {e}")
                     data = None
                 if data is None:
                     # If xpath cannot be read, check for nested wrapper
@@ -635,7 +636,7 @@ class XMLManifestAccessor(EOAccessor):
                             # Return nested wrapper if it contains data
                             return wf.format(nested_data)  # type: ignore
                     except Exception as e:
-                        self._LOGGER.debug(f"Invalid xpath {wxpth} : {e}")
+                        LOGGER.debug(f"Invalid xpath {wxpth} : {e}")
                     # Else, if there is no nested wrapper and data is empty, return is_optional()
                     return formatter.format(xpath)
                 # Return data if found
@@ -656,7 +657,7 @@ class XMLManifestAccessor(EOAccessor):
         try:
             return self._get_xml_data(xpath)
         except Exception as e:
-            self._LOGGER.debug(f"Invalid xpath {xpath} : {e}")
+            LOGGER.debug(f"Invalid xpath {xpath} : {e}")
             return xpath
 
     def __iter__(self) -> Iterator[str]:

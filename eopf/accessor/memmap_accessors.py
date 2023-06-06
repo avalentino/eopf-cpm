@@ -10,9 +10,8 @@ from jinja2 import Environment, FileSystemLoader
 
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus, EOAccessor
-from eopf.logging import EOLogFactory
 from eopf.product import EOProduct, EOVariable
-
+from eopf.logging.log import EOLogging
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -198,7 +197,7 @@ class S2MemMap:
 
     def __init__(self, urls: list[str]):
         # Init logger
-        self._log = EOLogging().get_logger()
+        self._log = EOLogging().get_logger(name="eopf.accessor.memmap_accessor")
         self._loaded: bool = False
         self._tobesaved: bool = False
         self._n_packets: int = 0

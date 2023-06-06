@@ -205,7 +205,7 @@ class EOProcessingUnit(ABC):
 
     def __init__(self, identifier: Any = "") -> None:
         self._identifier = identifier or str(id(self))
-        self.log = EOLogging().get_logger()
+        self.logger = EOLogFactory().get_log()
 
     @abstractmethod
     def run(self, *inputs: EOProduct, **kwargs: Any) -> EOProduct:  # pragma: no cover

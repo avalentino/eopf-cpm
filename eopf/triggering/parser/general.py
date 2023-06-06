@@ -8,10 +8,15 @@ from eopf.exceptions import (
     EOTriggeringConfigurationError,
     MissingConfigurationParameter,
 )
+from eopf.logging import EOLogFactory
 
 
 class ParseLoader(ABC):
     """Abstract class to Parse triggering payload data"""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.logger = EOLogFactory().get_log()
 
     def load(self, data_to_parse: Any) -> Any:
         """Load the data to provide a full plain dict object (follow link).
@@ -157,7 +162,8 @@ class EOProcessParser(ParseLoader):
 
     """
 
-    def __init__(self, *parsers: EOTriggeringKeyParser) -> None:
+    def __init__(self, *parsers: type[EOTriggeringKeyParser]) -> None:
+        super().__init__()
         self.parsers = {parser.KEY: parser for parser in parsers}
 
     def parse(self, data_to_parse: Any, result: dict[str, Any] = {}, **kwargs: Any) -> Any:
@@ -169,7 +175,7 @@ class EOProcessParser(ParseLoader):
                         data_to_parse,
                         result=result,
                     )
-                result[parse_name] = parser.parse(
+                result[parse_name] = parser().parse(
                     data_to_parse, **{key: res for key, res in result.items() if key in parser.NEEDS}
                 )
         return result

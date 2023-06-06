@@ -747,7 +747,7 @@ class SafeMappingManager:
         self._is_compressed = False
 
     def __del__(self) -> None:
-        if self._temp_dir:
+        if self._temp_dir is not None:
             self._temp_dir.cleanup()
             self._temp_dir = None
             self._top_level = None

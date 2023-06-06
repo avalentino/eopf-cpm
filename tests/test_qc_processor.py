@@ -24,11 +24,7 @@ class QC01Unit(EOProcessingUnit):
 
 @pytest.fixture
 def config_folder(EMBEDED_TEST_DATA_FOLDER):
-    with mock.patch(
-        "eopf.conf.EOPFConfiguration.qualitycontrol",
-        new_callable=mock.PropertyMock(return_value=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")),
-    ):
-        yield
+    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")
 
 
 @pytest.fixture

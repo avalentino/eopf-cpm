@@ -5,6 +5,7 @@ from eopf.logging.log import EOLogging
 
 LOGGER = EOLogging().get_logger(name="eopf.accessor.factory")
 
+
 class EOAccessorFactory:
 
     item_formats: dict[str, Type[EOAccessor]] = dict()

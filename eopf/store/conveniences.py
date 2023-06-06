@@ -11,11 +11,15 @@ from eopf import EOProduct
 from eopf.accessor.memmap_accessors import L0Writers
 from eopf.common import path_utils
 from eopf.exceptions import MissingConfigurationParameter
+from eopf.logging import EOLogging
 from eopf.store import EOProductStore
 from eopf.store.cog import EOCogStore
 from eopf.store.netcdf import EONetCDFStore
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
+
+# get the module LOGGER
+LOGGER = EOLogging().get_logger("eopf.store.conveniences")
 
 
 def format_kwargs(convert_kwargs: dict[str, Any]) -> dict[str, Any]:

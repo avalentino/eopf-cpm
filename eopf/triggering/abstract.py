@@ -4,7 +4,7 @@ from abc import ABC
 from typing import Any
 
 from eopf.computing.abstract import EOProcessingUnit, EOProcessor
-from eopf.logging import EOLogFactory
+from eopf.logging import EOLogging
 from eopf.product.eo_product import EOProduct
 
 from .conf.dask_configuration import DaskContext

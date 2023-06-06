@@ -1,8 +1,9 @@
 from typing import Any, Callable, Optional, Type
 
 from eopf.accessor import EOAccessor
-from eopf.logging import EOLogFactory
+from eopf.logging.log import EOLogging
 
+LOGGER = EOLogging().get_logger(name="eopf.accessor.factory")
 
 class EOAccessorFactory:
 
@@ -32,8 +33,7 @@ class EOAccessorFactory:
 
     @classmethod
     def list_accessors(cls) -> None:
-        logger = EOLogFactory().get_log()
         for mapping in cls.item_formats.keys():
-            logger.info(f"{mapping}:{cls.item_formats[mapping]}")
+            LOGGER.info(f"{mapping}:{cls.item_formats[mapping]}")
         for accessor in cls.store_types:
-            logger.info(f"{accessor}")
+            LOGGER.info(f"{accessor}")

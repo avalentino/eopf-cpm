@@ -28,7 +28,6 @@ from eopf.accessor.abstract import EOAccessor
 from eopf.accessor.safe_accessor import SafeHierarchy
 from eopf.common import env_utils
 from eopf.exceptions import StoreNotOpenError
-from eopf.logging import EOLogFactory
 from eopf.product import EOGroup, EOVariable
 from eopf.product.eo_object import EOObject
 from eopf.product.utils import (

@@ -9,13 +9,14 @@ from netCDF4 import Dataset
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.formatting import formatable_method
 from eopf.formatting.factory import reverse_formatable_method, unformatable_method
-from eopf.logging import EOLogFactory
 from eopf.product.utils import decode_all_attrs
 from eopf.store.netcdf import EONetCDFStore
+from eopf.logging.log import EOLogging
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
 
+LOGGER = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
 
 @EOAccessorFactory.register_accessor("netcdf")
 class EONetCDFAccessor(EOAccessor):
@@ -231,7 +232,6 @@ class EONetCDFDAttrAccessor(EOAccessor):
         # the outpute dict should only contain the keys retrieved
         # by the current accessor
         self.nc_attrs: Dict[str, Any] = dict()
-        self._LOGGER = EOLogFactory().get_log()
 
     def _parse_attr_dict(self, attrs_mapping: Dict[str, Any]) -> None:
         from eopf.formatting import EOFormatterFactory
@@ -258,7 +258,7 @@ class EONetCDFDAttrAccessor(EOAccessor):
                     else:
                         self.nc_attrs[k] = data
                 else:
-                    self._LOGGER.debug(f"Can not find {var} in {file_path}")
+                    LOGGER.debug(f"Can not find {var} in {file_path}")
 
     # docstr-coverage: inherited
     @unformatable_method()

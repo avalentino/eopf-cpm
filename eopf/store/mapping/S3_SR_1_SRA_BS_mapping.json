@@ -1214,7 +1214,7 @@
         "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)"
       },
      "manifest_template_path": {
-        "template_folder": "$EOPF_ROOT/product/store/templates",
+        "template_folder": "$EOPF_ROOT/store/templates",
         "template_name": "S3_SR_1_SRA_BS_manifest.xml"
       },
       "namespaces": {

@@ -435,7 +435,7 @@
   },
 
   "manifest_template_path": {
-     "template_folder": "$EOPF_ROOT/product/store/templates",
+     "template_folder": "$EOPF_ROOT/store/templates",
      "template_name": "S3_L0_manifest.xml"
    },
   "namespaces":{

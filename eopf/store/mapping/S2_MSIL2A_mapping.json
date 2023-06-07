@@ -3047,19 +3047,19 @@
         "xsi": "http://www.w3.org/2001/XMLSchema-instance"
     },
     "manifest_template_path": {
-        "template_folder": "$EOPF_ROOT/product/store/templates",
+        "template_folder": "$EOPF_ROOT/store/templates",
         "template_name": "S2_MSIL2A_manifest.xml"
     },
     "MTD_DS_template_path": {
-        "template_folder": "$EOPF_ROOT/product/store/templates",
+        "template_folder": "$EOPF_ROOT/store/templates",
         "template_name": "S2_MSIL2A_MTD_DS.xml"
     },
     "MTD_MSIL2A_template_path": {
-        "template_folder": "$EOPF_ROOT/product/store/templates",
+        "template_folder": "$EOPF_ROOT/store/templates",
         "template_name": "S2_MSIL2A_MTD_MSIL2A.xml"
     },
     "MTD_TL_template_path": {
-        "template_folder": "$EOPF_ROOT/product/store/templates",
+        "template_folder": "$EOPF_ROOT/store/templates",
         "template_name": "S2_MSIL2A_MTD_TL.xml"
     }
 }

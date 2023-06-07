@@ -1552,11 +1552,11 @@
       "xmlns": "https://psd-14.sentinel2.eo.esa.int/PSD/Inventory_Metadata.xsd"
   },
   "MTD_DS_template_path": {
-    "template_folder": "$EOPF_ROOT/product/store/templates",
+    "template_folder": "$EOPF_ROOT/store/templates",
     "template_name": "S2_MSIL0C_MTD_DS.xml"
   },
   "MTD_Inventory_Metadata_template_path": {
-    "template_folder": "$EOPF_ROOT/product/store/templates",
+    "template_folder": "$EOPF_ROOT/store/templates",
     "template_name": "S2_L0_manifest.xml"
   }
 }

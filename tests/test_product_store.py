@@ -15,7 +15,6 @@ from hypothesis import given
 from netCDF4 import Dataset
 from pytest_lazyfixture import lazy_fixture
 
-from eopf.conf import EOPFConfiguration
 from eopf.exceptions import StoreNotOpenError
 from eopf.exceptions.warnings import AlreadyOpen
 from eopf.product.conveniences import init_product, open_store
@@ -71,9 +70,6 @@ def FOLDER_WITH_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
 # needed because Netcdf4 have no convenience way to test without create a file ...
 @pytest.fixture(autouse=True)
 def setup_and_cleanup_files(FOLDER_WITH_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
-    conf = EOPFConfiguration()
-    conf.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
-    conf.register_requested_param("logging_folder", EMBEDED_TEST_DATA_FOLDER)
     yield
     for file in _FILES.values():
         if os.path.isfile(file):
@@ -83,7 +79,6 @@ def setup_and_cleanup_files(FOLDER_WITH_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
                 pass
         if os.path.isdir(file):
             shutil.rmtree(file)
-    conf.clear()
 
 
 @pytest.fixture
@@ -593,17 +588,21 @@ def test_rasters(dask_client_all, store_cls: type[EORasterIOAccessor], format_fi
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "product, fakefilename, open_kwargs",
+    "product_name, product_storage, fakefilename, open_kwargs",
     [
-        (EOProduct("", storage="s3://a_simple_zarr.zarr"), lazy_fixture("zarr_file"), S3_CONFIG_FAKE),
+        ("", "s3://a_simple_zarr.zarr", lazy_fixture("zarr_file"), S3_CONFIG_FAKE),
         (
-            EOProduct("", storage="zip::s3://a_simple_zarr.zarr"),
+            "",
+            "zip::s3://a_simple_zarr.zarr",
             lazy_fixture("zarr_file"),
             dict(s3=S3_CONFIG_FAKE),
         ),
     ],
 )
-def test_zarr_open_on_different_fs(client, product: EOProduct, fakefilename: str, open_kwargs: dict[str, Any]):
+def test_zarr_open_on_different_fs(
+    client, product_name: str, product_storage: str, fakefilename: str, open_kwargs: dict[str, Any]
+):
+    product: EOProduct = EOProduct(product_name, storage=product_storage)
     with patch("dask.array.core.get_mapper") as mock_dask:
         with patch("fsspec.get_mapper") as mock_zarr:
             mock_dask.return_value = fsspec.FSMap(fakefilename, LocalFileSystem())

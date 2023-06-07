@@ -9,4 +9,4 @@ from .store.zarr import EOZarrStore
 
 # More features to be imported and listed here
 __all__ = ["EOProduct", "EOSafeStore", "EOZarrStore", "EONetCDFStore", "EOCogStore", "convert", "remote_dask_cluster"]
-__version__ = "1.2.2"
+__version__ = "1.3.0"

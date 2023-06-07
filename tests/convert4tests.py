@@ -3,7 +3,11 @@ import os
 import sys
 from time import perf_counter
 
-from eopf.store import EOCogStore, EONetCDFStore, EOSafeStore, EOZarrStore, convert
+from eopf.store.cog import EOCogStore
+from eopf.store.conveniences import convert
+from eopf.store.netcdf import EONetCDFStore
+from eopf.store.safe import EOSafeStore
+from eopf.store.zarr import EOZarrStore
 
 test_data_folder = f'{os.getenv("TEST_DATA_FOLDER")}/'
 test_only_one_product = f'{os.getenv("TEST_ONLY_ONE_PRODUCT")}/'

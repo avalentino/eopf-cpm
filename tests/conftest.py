@@ -708,7 +708,7 @@ def FOLDER_WITH_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
 
 
 @pytest.fixture(autouse=True)
-def setup_and_cleanup_files(FOLDER_WITH_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
+def setup_log_and_conf(FOLDER_WITH_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
     conf = EOPFConfiguration()
     conf.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
     conf.register_requested_param("logging_folder", EMBEDED_TEST_DATA_FOLDER)

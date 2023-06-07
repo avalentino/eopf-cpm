@@ -25,7 +25,6 @@ import numpy as np
 
 from eopf.exceptions import StoreNotOpenError
 
-from ...logging import EOLogFactory
 from ..utils import (
     env_context_eopf,
     fs_match_path,
@@ -44,6 +43,11 @@ from .store_factory import EOStoreFactory
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.core import EOVariable
     from eopf.product.core.eo_object import EOObject
+
+from eopf.logging import EOLogging
+
+# Define the whole module LOGGER, sub logger of eopf.store
+LOGGER = EOLogging().get_logger("eopf.store.safe")
 
 
 class SafeHierarchy(EOProductStore):
@@ -704,7 +708,6 @@ class SafeMappingManager:
         mapping_factory: EOMappingFactory,
         reconversion_attrs: Any = None,
     ) -> None:
-        self._LOGGER = EOLogFactory().get_log()
         # FIXME Need to think of a way to manage urlak ospath on windows. Especially with the path in the json.
         self._url = url
         self._store_factory = store_factory
@@ -808,7 +811,7 @@ class SafeMappingManager:
             # FIXME Should probably check if the accessor is open intead of seting it to None
             # FIXME when opeing fail, otherwise we can't reopen it later with another mode.
             if accessor.status != StorageStatus.OPEN:
-                self._LOGGER.debug(f"Opening accessor : {accessor} {_accessor_config}")
+                LOGGER.debug(f"Opening accessor : {accessor} {_accessor_config}")
                 accessor.open(mode, **_accessor_config, **kwargs)
 
     @property

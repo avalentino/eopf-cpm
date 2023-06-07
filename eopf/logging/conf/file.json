@@ -15,7 +15,7 @@
             "backupCount": "60",
             "formatter": "file",
             "level": "DEBUG",
-            "filename": "./eopf/logging/cpm.log"
+            "filename": "cpm.log"
         }
     },
 

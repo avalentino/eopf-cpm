@@ -19,8 +19,8 @@ Moreover, we provide a dask logging configuration file in the eopf.logging.conf 
 which we can be used to configure dask logging. Thus, providing a uniform logging system for all eopf-cpm usage.
 """
 
-from .log import EOLogFactory
+from .log import EOLogging
 
 __all__ = [
-    "EOLogFactory",
+    "EOLogging",
 ]

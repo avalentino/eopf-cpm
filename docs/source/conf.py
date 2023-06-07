@@ -20,7 +20,7 @@ from eopf import __version__  # noqa
 
 project = "EOPF Core Python Modules"
 copyright = "2023, ESA"
-author = "CSGroup"
+author = "CS GROUP"
 
 # The full version, including alpha/beta/rc tags
 #
@@ -40,13 +40,14 @@ extensions = [
     "sphinxcontrib.apidoc",
     "sphinx.ext.napoleon",
     "sphinx.ext.intersphinx",
+    "sphinx_togglebutton",
     "jupyter_sphinx",
     "nbsphinx",
     "sphinxcontrib.spelling",
 ]
 
 # Add any paths that contain templates here, relative to this directory.
-# templates_path = ["_templates"]
+templates_path = ["_templates"]
 
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
@@ -57,18 +58,24 @@ exclude_patterns = ["versions.json"]
 
 # The theme to use for HTML and HTML Help pages.  See the documentation for
 # a list of builtin themes.
-#
 html_theme = "sphinx_book_theme"
 html_theme_options = {
-    "repository_url": "https://github.com/CSC-DPR/eopf-cpm",
+    "article_footer_items": ["help-feedback.html", "prev-next.html"],
     "repository_branch": "main",
+    "repository_provider": "gitlab",
+    "repository_url": "https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/",
     "use_repository_button": True,
-    "use_edit_page_button": False,
+    "use_edit_page_button": True,
+    # The 'open issue' button is not yet supported for GitLab
+    # "use_issues_button": True,
     "home_page_in_toc": False,
+    "path_to_docs": "docs/source",
     "logo": {
-        "alt_text": "ESA",
+        # The logo image attributes must be set directly in the
+        # _templates/navbar-logo.html template
         "text": "EOPF CPM Documentation",
     },
+    "primary_sidebar_end": ["navbar-footer.html"],
     "switcher": {
         "json_url": "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/versions.json",
         # The version match must be set by the
@@ -80,8 +87,11 @@ html_theme_options = {
     },
 }
 
-html_logo = "_static/EOPF_CPM_logo.png"
+# The logo image attributes must be set directly in the
+# _static/navbar-logo.html template
+# html_logo = "_static/EOPF_CPM_logo.png"
 html_favicon = "_static/EOPF_CPM_icon.png"
+html_last_updated_fmt = "%d/%m/%Y %H:%M"
 html_title = "EOPF - Core Python Modules"
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,

@@ -4,7 +4,7 @@ from abc import ABC
 from typing import Any
 
 from eopf.computing.abstract import EOProcessingUnit, EOProcessor
-from eopf.logging import EOLogFactory
+from eopf.logging import EOLogging
 from eopf.product.core.eo_product import EOProduct
 
 from .conf.dask_configuration import DaskContext
@@ -14,7 +14,7 @@ from .parser.io import EOIOParser, ModificationMode
 from .parser.logging import EOLoggingConfParser
 from .parser.workflow import EOBreakPointParser, EOTriggerWorkflowParser
 
-logger = EOLogFactory().get_log()
+logger = EOLogging().get_logger()
 
 
 class EOTrigger(ABC):

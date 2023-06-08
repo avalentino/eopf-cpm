@@ -10,6 +10,7 @@ from eopf.exceptions import (
     LoggingConfigurationFileTypeNotSupported,
     LoggingConfigurationNotRegistered,
     LoggingDictConfigurationInvalid,
+    EOPCConfigFactoryNoDefaultConfiguration,
 )
 from eopf.exceptions.warnings import (
     LoggingDictConfigurationIsNotValid,

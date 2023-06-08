@@ -7,7 +7,7 @@ import pkg_resources
 
 from eopf.common import file_utils
 from eopf.conf import conf_loader, register_requested_parameter
-from eopf.exceptions import MissingConfigurationParameter
+from eopf.exceptions import MissingConfigurationParameter, EOPCConfigFactoryNoDefaultConfiguration
 
 register_requested_parameter("mapping_folder", None)
 
@@ -28,7 +28,7 @@ class EOMappingFactory:
             path_directory = Path(conf.mapping_folder)
             for mapping_path in path_directory.glob("*.json"):
                 self.register_mapping(str(mapping_path))
-        except MissingConfigurationParameter:
+        except (MissingConfigurationParameter, EOPCConfigFactoryNoDefaultConfiguration):
             # mapping has not been provided in configuration
             pass
 

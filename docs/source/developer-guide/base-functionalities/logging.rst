@@ -107,7 +107,7 @@ One can see the mapped logging configurations by looking in the
 *_cfgs* attribute of the :py:class:`~eopf.logging.log.EOLogging`.
 
 
-    .. jupyter-execute::
+    ..
 
         EOLogging()._cfgs
 
@@ -116,13 +116,13 @@ There are two options available for mapping new logging configuration:
 
     - map one configuration, with **register_cfg()**
 
-        .. code-block:: python
+        ..
 
             EOLogging.register_cfg("log_cfg_name", "log_cfg_file_path.json")
 
     - map all configurations from a dir and remove current ones, with **set_cfg_dir()**
 
-        .. code-block:: python
+        ..
 
             EOLogging.set_cfg_dir("log_cfgs_dir_path")
 
@@ -132,7 +132,7 @@ Guarding for unnecessary object creation
 
 :py:class:`~eopf.logging.log.EOLogging` is a singleton, no matter how many times one instantiates it you will get the same object.
 
-    .. jupyter-execute::
+    ..
 
         lf1 = EOLogging()
         lf2 = EOLogging()
@@ -143,7 +143,7 @@ Guarding for unnecessary object creation
 Python Loggers are indexed by their name, so if you need a logger multiple times just
 request the same name. This helps avoid creating many objects of the same type.
 
-    .. jupyter-execute::
+    ..
 
         log1 = EOLogging().get_logger(name="file")
         log2 = EOLogging().get_logger(name="file")

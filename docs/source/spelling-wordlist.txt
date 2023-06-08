@@ -54,6 +54,7 @@ eo
 eopf
 eoproduct
 eovariable
+EOZarrStore
 filesystem
 filesystems
 formatter
@@ -96,6 +97,7 @@ kwargs
 lakeFS
 lat
 lon
+lf
 lifecycle
 middleware
 Minio
@@ -111,6 +113,7 @@ natively
 ncloc
 ndarray
 netCDF
+netcdf
 nfs
 nginx
 Normalization
@@ -140,6 +143,7 @@ py
 pybind
 pytest
 Pythonic
+qc
 raster
 rasters
 rclone

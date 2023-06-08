@@ -1,3 +1,4 @@
+import json
 import os
 from typing import Any
 from unittest import mock
@@ -277,6 +278,9 @@ def test_write_report(store_type, eoqcProcessor, write_report, report_path):
         if write_report and report_path is not None:
             eoqcProcessor.run(eoproduct=product, update_attrs=False, write_report=write_report, report_path=report_path)
             assert os.path.isfile(os.path.join(report_path, "QC_report_my_product.json")) is True
+            with open(os.path.join(report_path, "QC_report_my_product.json"), "r") as f:
+                json_data = json.load(f)
+                assert "QC_config_version" in json_data.keys()
             os.remove(os.path.join(report_path, "QC_report_my_product.json"))
         else:
             with pytest.raises(ValueError):

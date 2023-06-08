@@ -147,6 +147,7 @@ class EOQCProcessor(EOProcessor):
         report: dict[str, Any] = {}
         report["Product_name"] = eoproduct.name
         report["Product_type"] = eoproduct.product_type
+        report["QC_config_version"] = qc_config.version
         try:
             report["Start_sensing_time"] = eoproduct.attrs["properties"]["start_datetime"]
             report["Stop_sensing_time"] = eoproduct.attrs["properties"]["end_datetime"]

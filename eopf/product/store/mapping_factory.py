@@ -7,7 +7,10 @@ import pkg_resources
 
 from eopf.common import file_utils
 from eopf.conf import conf_loader, register_requested_parameter
-from eopf.exceptions import MissingConfigurationParameter, EOPCConfigFactoryNoDefaultConfiguration
+from eopf.exceptions import (
+    EOPCConfigFactoryNoDefaultConfiguration,
+    MissingConfigurationParameter,
+)
 
 register_requested_parameter("mapping_folder", None)
 

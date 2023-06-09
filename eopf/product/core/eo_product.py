@@ -434,7 +434,7 @@ class EOProduct(EOContainer):
         return True
 
     def _repr_html_(self) -> str:
-        from ..formatting import renderer
+        from ..rendering import renderer
 
         return renderer("product.html", product=self)
 

@@ -71,7 +71,7 @@ class EOGroup(EOContainer, EOObject):
         return f"[EOGroup]{hex(id(self))}"
 
     def _repr_html_(self) -> str:  # pragma: no cover
-        from ..formatting import renderer
+        from ..rendering import renderer
 
         return renderer("group.html", group=self)
 

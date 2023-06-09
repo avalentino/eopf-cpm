@@ -11,7 +11,10 @@ from netCDF4 import Dataset, Group, Variable
 
 from eopf.exceptions import StoreNotOpenError
 from eopf.formatting import formatable_method
-from eopf.formatting.factory import reverse_formatable_method, unformatable_method
+from eopf.formatting.formatters_factory import (
+    reverse_formatable_method,
+    unformatable_method,
+)
 from eopf.product.store import EOProductStore, EOReadOnlyStore
 from eopf.product.store.zarr import EOZarrStore
 from eopf.product.utils import (

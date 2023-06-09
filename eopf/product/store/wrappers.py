@@ -7,7 +7,7 @@ import xarray
 
 from eopf.exceptions import StoreNotOpenError
 from eopf.formatting import formatable_method
-from eopf.formatting.factory import unformatable_method
+from eopf.formatting.formatters_factory import unformatable_method
 from eopf.product.core import EOVariable
 from eopf.product.core.eo_group import EOGroup
 from eopf.product.core.eo_object import EOObject

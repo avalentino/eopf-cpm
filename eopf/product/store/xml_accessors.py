@@ -25,10 +25,9 @@ from lxml.etree import _ElementUnicodeResult
 
 from eopf.exceptions import StoreNotOpenError, XmlManifestNetCDFError, XmlParsingError
 from eopf.formatting import EOFormatterFactory
-from eopf.formatting.formatters import (
-    IsOptional,
-    Text,
-    ToImageSize,
+from eopf.formatting.basic_formatters import IsOptional
+from eopf.formatting.misc_formatters import Text, ToImageSize
+from eopf.formatting.xml_formatters import (
     ToProcessingHistory,
     ToSlicedBbox,
     ToSlicedGeoJson,

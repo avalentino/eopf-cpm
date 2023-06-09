@@ -4,7 +4,7 @@ from typing import Any, Callable, Optional, TypeVar, Union
 
 from eopf.exceptions import FormattingDecoratorMissingUri
 from eopf.exceptions.warnings import FormatterAlreadyRegistered
-from eopf.formatting.formatters import EOAbstractFormatter
+from eopf.formatting.abstract import EOAbstractFormatter
 
 
 class EOFormatterFactory(object):
@@ -26,7 +26,7 @@ class EOFormatterFactory(object):
     >>> def get_the_data(path):
     ...     ...
     >>> def formatter_func():
-    >>>     formatter, path = EOAbstractFormatter().get_formatter("to_str(/tmp/some_file.nc)")
+    >>>     formatter, path = EOFormatterFactory().get_formatter("to_str(/tmp/some_file.nc)")
     >>>     the_data = get_the_data(path)
     >>>     if formatter:
     ...         return formatter(the_data)
@@ -36,27 +36,26 @@ class EOFormatterFactory(object):
     def __init__(self, default_formatters: bool = True) -> None:
         self._formatters: dict[str, type[EOAbstractFormatter]] = dict()
         if default_formatters:
-            from eopf.formatting.formatters import (
+            from eopf.formatting.basic_formatters import (
                 IsOptional,
-                Text,
-                ToBands,
-                ToBbox,
                 ToBool,
-                ToDetectors,
                 ToFloat,
-                ToGeoJson,
-                ToImageSize,
                 ToInt,
-                ToISO8601,
+                ToNanom,
+                ToStr,
+            )
+            from eopf.formatting.date_formatters import ToISO8601, ToUNIXTimeSLSTRL1
+            from eopf.formatting.geometry_formatters import ToBbox, ToGeoJson
+            from eopf.formatting.misc_formatters import Text, ToImageSize
+            from eopf.formatting.xml_formatters import (
+                ToBands,
+                ToDetectors,
                 ToList,
                 ToListStr,
                 ToMean,
-                ToNanom,
                 ToProcessingHistory,
                 ToSlicedBbox,
                 ToSlicedGeoJson,
-                ToStr,
-                ToUNIXTimeSLSTRL1,
             )
 
             self.register_formatter(ToStr)

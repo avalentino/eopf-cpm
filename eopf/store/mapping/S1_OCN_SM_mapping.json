@@ -1236,8 +1236,7 @@
      "flag_meanings":"HH+HV HH HV VV+VH VV VH"
   },
   "store_cls":{
-     "netcdf":"eopf.product.store.netcdf.EONetCDFStore",
-     "netcdf_string_to_time":"eopf.product.store.netcdf.EONetcdfStringToTimeAccessor"
+     "netcdf":"eopf.store.netcdf.EONetCDFStore"
   },
   "attr_name":{
      "polarisation":"polarisation"

@@ -163,4 +163,5 @@ class PathToAttrAccessor(EOAccessor):
             raise KeyError
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
-        raise NotImplementedError()
+	# this a read-only accessor
+        pass 

@@ -48,6 +48,11 @@ from .utils import (
     assert_has_coords,
     couple_combinaison_from,
     glob_fixture,
+    S3_TEST_DATA_PROTOCOL,
+    S3_TEST_DATA_PATH,
+    S3_OUTPUT_DATA_PROTOCOL,
+    S3_OUTPUT_DATA_PATH,
+    S3_OUTPUT_CONFIG_REAL,
 )
 
 _FILES = {
@@ -610,16 +615,20 @@ def test_zarr_open_on_different_fs(client, product: EOProduct, fakefilename: str
 @pytest.mark.parametrize(
     "store, path, open_kwargs",
     [
-        (EOZarrStore, "zip::s3://eopf/cpm/test_data/olci_zarr_test.zip", dict(s3=S3_CONFIG_REAL)),
-        (EOZarrStore, "s3://eopf/cpm/test_data/olci_zarr_test.zarr/", S3_CONFIG_REAL),
-        (EONetCDFStore, "s3://eopf/cpm/test_data/olci_netcdf_test.nc", S3_CONFIG_REAL),
+        (
+            EOZarrStore,
+            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip",
+            dict(s3=S3_CONFIG_REAL),
+        ),
+        (EOZarrStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr/", S3_CONFIG_REAL),
+        (EONetCDFStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_netcdf_test.nc", S3_CONFIG_REAL),
         (
             EOSafeStore,
-            "zip::s3://eopf/cpm/test_data/"
+            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/"
             + "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip",
             dict(s3=S3_CONFIG_REAL),
         ),
-        (EOCogStore, "s3://eopf/cpm/test_data/OLCI_COG", S3_CONFIG_REAL),
+        (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG", S3_CONFIG_REAL),
     ],
 )
 def test_read_real_s3(dask_client_all, store: type, path: str, open_kwargs: dict[str, Any]):
@@ -632,12 +641,16 @@ def test_read_real_s3(dask_client_all, store: type, path: str, open_kwargs: dict
 @pytest.mark.parametrize(
     "w_store, w_path, w_kwargs",
     [
-        (EOZarrStore, "s3://eopf/cpm/test_data/tmp/olci_zarr_test_cpy.zarr/", S3_CONFIG_REAL),
+        (
+            EOZarrStore,
+            f"{S3_OUTPUT_DATA_PROTOCOL}://{S3_OUTPUT_DATA_PATH}/tmp/olci_zarr_test_cpy.zarr/",
+            S3_OUTPUT_CONFIG_REAL,
+        ),
     ],
 )
 @pytest.mark.real_s3
 def test_write_real_s3(dask_client_all, w_store: type, w_path: str, w_kwargs: dict[str, Any]):
-    in_store = EOZarrStore("zip::s3://eopf/cpm/test_data/olci_zarr_test.zip")
+    in_store = EOZarrStore(f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip")
     out_store = w_store(w_path)
     convert(
         in_store,
@@ -706,7 +719,7 @@ def test_patch_cog_store(store_cls: type[EOCogStore], format_file: str):
 @pytest.mark.parametrize(
     "store, path, storage_options",
     [
-        (EOCogStore, "s3://eopf/cpm/test_data/OLCI_COG", S3_CONFIG_REAL),
+        (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG", S3_CONFIG_REAL),
     ],
 )
 def test_s3_reading_cog_store(dask_client_all, store: type, path: str, storage_options: dict[str, Any]):

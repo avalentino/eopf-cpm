@@ -237,7 +237,13 @@ EMBEDED_TEST_DATA_PATH = os.path.join(PARENT_DATA_PATH, "tests", "data")
 MAPPING_PATH = os.path.join(PARENT_DATA_PATH, "eopf", "product", "store", "mapping")
 TEST_ONLY_ONE_PRODUCT = os.environ.get("TEST_ONLY_ONE_PRODUCT") in [True, "True", "true", 1, "1"]
 
+S3_CI_TEST_DATA_PROTOCOL, S3_CI_TEST_DATA_PATH = fsspec.core.split_protocol(
+    os.environ.get("S3_CI_TEST_DATA_FOLDER", "")
+)
 S3_TEST_DATA_PROTOCOL, S3_TEST_DATA_PATH = fsspec.core.split_protocol(os.environ.get("S3_TEST_DATA_FOLDER", ""))
+
+S3_OUTPUT_DATA_PROTOCOL, S3_OUTPUT_DATA_PATH = fsspec.core.split_protocol(os.environ.get("S3_OUTPUT_DATA_FOLDER", ""))
+
 S3_CONFIG_FAKE = dict(
     key="aaaa",
     secret="bbbbb",
@@ -247,6 +253,11 @@ S3_CONFIG_REAL = dict(
     key=os.environ.get("S3_KEY"),
     secret=os.environ.get("S3_SECRET"),
     client_kwargs=dict(endpoint_url=os.environ.get("S3_URL"), region_name=os.environ.get("S3_REGION")),
+)
+S3_OUTPUT_CONFIG_REAL = dict(
+    key=os.environ.get("S3_OUTPUT_KEY"),
+    secret=os.environ.get("S3_OUTPUT_SECRET"),
+    client_kwargs=dict(endpoint_url=os.environ.get("S3_OUTPUT_URL"), region_name=os.environ.get("S3_OUTPUT_REGION")),
 )
 
 
@@ -269,13 +280,13 @@ def load_file_from_s3(filename, data_mapper, dest_path):
     if not os.path.isfile(real_dest_path):
         os.makedirs(dir_file_name, exist_ok=True)
         data_mapper.fs.get(real_path, real_dest_path)
-        logging.debug(f"COPY {S3_TEST_DATA_PROTOCOL}://{real_path} IN {real_dest_path}")
+        logging.debug(f"COPY {S3_CI_TEST_DATA_PROTOCOL}://{real_path} IN {real_dest_path}")
 
 
 def load_data():
-    if S3_TEST_DATA_PROTOCOL == "s3":
+    if S3_CI_TEST_DATA_PROTOCOL == "s3":
         logging.debug("Data folder configuration found for S3 storage.")
-        data_mapper = fsspec.get_mapper(f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}", **S3_CONFIG_REAL)
+        data_mapper = fsspec.get_mapper(f"{S3_CI_TEST_DATA_PROTOCOL}://{S3_CI_TEST_DATA_PATH}", **S3_CONFIG_REAL)
         os.makedirs(TEST_DATA_PATH, exist_ok=True)
         with concurrent.futures.ThreadPoolExecutor() as executor:
             pool = [executor.submit(load_file_from_s3, file, data_mapper, TEST_DATA_PATH) for file in data_mapper]

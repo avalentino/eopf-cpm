@@ -27,7 +27,7 @@ from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import EOAccessor
 from eopf.accessor.safe_accessor import SafeHierarchy
 from eopf.common import env_utils
-from eopf.exceptions import StoreNotOpenError
+from eopf.exceptions import StoreNotOpenError, InvalidProductError
 from eopf.logging import EOLogging
 from eopf.product import EOGroup, EOVariable
 from eopf.product.eo_object import EOObject
@@ -723,6 +723,11 @@ class SafeMappingManager:
                 accessor_local_path = accessor_source_split[1]
             else:
                 accessor_local_path = conf.get("local_path")
+            LOGGER.debug(
+                f"Fetching accessor for : {accessor_file_regex}, {conf[self.CONFIG_FORMAT]}, "
+                f"{conf[self.CONFIG_ACCESSOR_ID]} , {conf[self.CONFIG_ACCESSOR_CONFIG]},"
+                f" {conf.get(self.CONFIG_OPTIONAL, False)}"
+            )
             accessor = self._get_accessor(
                 accessor_file_regex,
                 conf[self.CONFIG_FORMAT],
@@ -981,7 +986,13 @@ class SafeMappingManager:
             accessor_file_regex = regex_path_append(self._top_level, file_path)
             if accessor_file_regex is None:
                 raise ValueError("Invalid regex path.")
+            LOGGER.debug(f"Fetching files with regex : {accessor_file_regex} in {self._fs_map_access.root}")
             accessor_file = fs_match_path(accessor_file_regex, self._fs_map_access)
+            LOGGER.debug(f"Found : {accessor_file}")
+            if accessor_file == accessor_file_regex:
+                raise InvalidProductError(
+                    f"Impossible to find a file with pattern : {accessor_file_regex} in {self._fs_map_access.root}"
+                )
         accessor_id = f"{item_format}:{accessor_file}"
         if accessor_id in self._accessor_map and accessor_config_id in self._accessor_map[accessor_id]:
             return self._accessor_map[accessor_id][accessor_config_id][0]

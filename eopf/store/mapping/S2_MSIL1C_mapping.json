@@ -1801,7 +1801,7 @@
         },
         {
             "short_name": "stac_discovery",
-            "source_path": "/GRANULE/[^/]*/MTD_TL.xml",
+            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
             "target_path": "",
             "item_format": "xmlmetadata",
             "accessor_config": {
@@ -1812,7 +1812,7 @@
         },
         {
             "short_name": "other_metadata",
-            "source_path": "/GRANULE/[^/]*/MTD_TL.xml",
+            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
             "target_path": "",
             "item_format": "xmlmetadata",
             "accessor_config": {
@@ -1823,7 +1823,7 @@
         },
         {
             "short_name": "stac_discovery",
-            "source_path": "/DATASTRIP/[^/]*/MTD_DS.xml",
+            "source_path": "DATASTRIP/[^/]*/MTD_DS.xml",
             "target_path": "",
             "item_format": "xmlmetadata",
             "accessor_config": {
@@ -1834,7 +1834,7 @@
         },
         {
             "short_name": "other_metadata",
-            "source_path": "/DATASTRIP/[^/]*/MTD_DS.xml",
+            "source_path": "DATASTRIP/[^/]*/MTD_DS.xml",
             "target_path": "",
             "item_format": "xmlmetadata",
             "accessor_config": {

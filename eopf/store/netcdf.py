@@ -1,30 +1,22 @@
-import itertools as it
-import os
 import pathlib
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Iterator, Optional, Union
 
 import fsspec
 import kerchunk.hdf
-import numpy as np
-from netCDF4 import Dataset, Group, Variable
+
 
 from eopf.exceptions import StoreNotOpenError
 from eopf.formatting import formatable_method
 from eopf.formatting.factory import reverse_formatable_method, unformatable_method
 from eopf.product.utils import (
-    EOVarScaleMaskConfig,
-    apply_mask_and_scale,
     decode_all_attrs,
-    encode_all_attrs,
-    unscale_and_fill,
 )
 from eopf.store import EOProductStore
 from eopf.store.zarr import EOZarrStore
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
-    from eopf.product.eo_variable import EOVariable
 
 from eopf.logging import EOLogging
 
@@ -54,7 +46,7 @@ class EONetCDFStore(EOProductStore):
     def __init__(self, url: str) -> None:
         # Define the whole module LOGGER, sub logger of eopf.store
         self.LOGGER = EOLogging().get_logger("eopf.store.netcdf")
-        self._sub_store: Optional[EOProductStore] = None
+        self._sub_store: Optional[Any] = None
         super().__init__(url)
 
     # docstr-coverage: inherited
@@ -88,7 +80,9 @@ class EONetCDFStore(EOProductStore):
     # docstr-coverage: inherited
     def open(self, mode: str = "r", **kwargs: Any) -> None:
         if mode == "r":
-            self._sub_store = self._open_with_zarr(mode, **kwargs)
+            sub_store = self._open_with_zarr(mode, **kwargs)
+            if sub_store is not None:
+                self._sub_store = self._open_with_zarr(mode, **kwargs)
         else:
             self._sub_store = self._open_with_netcdf4py(mode, **kwargs)
         super().open(mode)
@@ -123,14 +117,16 @@ class EONetCDFStore(EOProductStore):
     def guess_can_read(file_path: str) -> bool:
         return pathlib.Path(file_path).suffix in [".nc"]
 
-    def _open_with_netcdf4py(self, mode: str = "r", **kwargs: Any) -> EOProductStore:
+    def _open_with_netcdf4py(self, mode: str = "r", **kwargs: Any) -> "EONetCDFAccessorNCpy":
+        from eopf.accessor.netcdf_accessors import EONetCDFAccessorNCpy
+
         url = self.url
 
-        sub_store = EONetCDFStoreNCpy(url)
+        sub_store = EONetCDFAccessorNCpy(url)
         sub_store.open(mode, **kwargs)
         return sub_store
 
-    def _open_with_zarr(self, mode: str = "r", **kwargs: Any) -> EOProductStore:
+    def _open_with_zarr(self, mode: str = "r", **kwargs: Any) -> Union["EOProductStore", "EONetCDFAccessorNCpy"]:
         """Use kerchunk library to generate a json like string that can be used to read the netcdf file like a zarr.
         This allows parallel reading even with files on a S3.
         Parameters

@@ -306,3 +306,39 @@ def bbox_block(
         i_min = j_min = max_index
         i_max = j_max = min_index
     return np.array([i_min, j_min, i_max, j_max]).reshape((4, 1, 1))
+
+
+def dtype_convert(value: "EOVariable") -> "EOVariable":
+    """
+    NetCDF4 does not support many data types, this conversions have to be carried to supported data types
+
+    Parameters
+    ----------
+    value: EOVariable
+
+    Returns
+    ---------
+    EOVariable
+    """
+    from eopf.product import EOVariable
+
+    # convert bool to uint8
+    if value.dtype == np.dtype("bool"):
+        return value.astype(np.uint8)
+    # convert datetime to unix time float 32
+    elif value.dtype == np.dtype("datetime64[us]"):
+        return value.astype("datetime64[s]").astype(np.uint32)
+    # convert complex numbers to real and imaginary parts
+    elif value.dtype == np.dtype("complex64"):
+        data_computed = value.data.compute()
+        data = np.array([np.real(data_computed.data), np.imag(data_computed.data)])
+        if hasattr(data_computed, "mask"):
+            mask = np.resize(data_computed.mask, data.shape)
+        else:
+            mask = None
+        attrs = value.attrs
+        attrs["_ARRAY_DIMENSIONS"] += ("real_imag",)
+        val = EOVariable(data=np.ma.masked_array(data=data, mask=mask), attrs=attrs)
+        return val
+    else:
+        return value

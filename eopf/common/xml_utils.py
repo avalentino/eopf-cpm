@@ -150,9 +150,7 @@ def get_values_as_xr_dataarray(dom: Any, xpath: str, namespaces: dict[str, str])
     xr.DataArray
     """
     reenlist = dom.xpath(xpath, namespaces=namespaces)
-    print(f"Reeen : {reenlist} {xpath} {dom}")
     reenlist = dom.xpath("VALUES", namespaces=namespaces)
-    print(f"Reeen2 : {reenlist} {xpath} {dom}")
     # Convert every value from xml to a floating point representation
     array = [[float(i) for i in x.text.split()] for x in reenlist]
     # Create 2d DataArray

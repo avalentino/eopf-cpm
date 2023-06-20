@@ -127,7 +127,6 @@ zarr = "eopf.store.zarr:EOZarrStore"
 safe = "eopf.store.safe:EOSafeStore"
 cogs = "eopf.store.cog:EOCogStore"
 netcdf = "eopf.store.netcdf:EONetCDFStore"
-netcdf-netCDF4py = "eopf.store.netcdf:EONetCDFStoreNCpy"
 
 [project.entry-points."eopf.store.mapping_folder"]
 default = "eopf.store.mapping"

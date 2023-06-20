@@ -989,10 +989,6 @@ class SafeMappingManager:
             LOGGER.debug(f"Fetching files with regex : {accessor_file_regex} in {self._fs_map_access.root}")
             accessor_file = fs_match_path(accessor_file_regex, self._fs_map_access)
             LOGGER.debug(f"Found : {accessor_file}")
-            if accessor_file == accessor_file_regex:
-                raise InvalidProductError(
-                    f"Impossible to find a file with pattern : {accessor_file_regex} in {self._fs_map_access.root}"
-                )
         accessor_id = f"{item_format}:{accessor_file}"
         if accessor_id in self._accessor_map and accessor_config_id in self._accessor_map[accessor_id]:
             return self._accessor_map[accessor_id][accessor_config_id][0]

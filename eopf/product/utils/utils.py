@@ -1,7 +1,7 @@
 import datetime
 import re
 from numbers import Number
-from typing import Any, Callable, Mapping, Optional, Sequence
+from typing import TYPE_CHECKING, Any, Callable, Mapping, Optional, Sequence
 
 import dask.array as da
 import fsspec
@@ -9,6 +9,9 @@ import numpy as np
 import xarray
 
 from eopf.common import date_utils
+
+if TYPE_CHECKING:  # pragma: no cover
+    from eopf.product.eo_variable import EOVariable
 
 
 def conv(obj: Any) -> Any:

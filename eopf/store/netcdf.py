@@ -5,18 +5,16 @@ from typing import TYPE_CHECKING, Any, Iterator, Optional, Union
 import fsspec
 import kerchunk.hdf
 
-
 from eopf.exceptions import StoreNotOpenError
 from eopf.formatting import formatable_method
 from eopf.formatting.factory import reverse_formatable_method, unformatable_method
-from eopf.product.utils import (
-    decode_all_attrs,
-)
+from eopf.product.utils import decode_all_attrs
 from eopf.store import EOProductStore
 from eopf.store.zarr import EOZarrStore
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
+    from eopf.accessor.netcdf_accessors import EONetCDFAccessorNCpy
 
 from eopf.logging import EOLogging
 

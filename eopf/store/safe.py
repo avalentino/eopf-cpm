@@ -27,7 +27,7 @@ from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import EOAccessor
 from eopf.accessor.safe_accessor import SafeHierarchy
 from eopf.common import env_utils
-from eopf.exceptions import StoreNotOpenError, InvalidProductError
+from eopf.exceptions import StoreNotOpenError
 from eopf.logging import EOLogging
 from eopf.product import EOGroup, EOVariable
 from eopf.product.eo_object import EOObject
@@ -986,7 +986,7 @@ class SafeMappingManager:
             accessor_file_regex = regex_path_append(self._top_level, file_path)
             if accessor_file_regex is None:
                 raise ValueError("Invalid regex path.")
-            LOGGER.debug(f"Fetching files with regex : {accessor_file_regex} in {self._fs_map_access.root}")
+            LOGGER.debug(f"Fetching files with regex : {accessor_file_regex} in {self._fs_map_access}")
             accessor_file = fs_match_path(accessor_file_regex, self._fs_map_access)
             LOGGER.debug(f"Found : {accessor_file}")
         accessor_id = f"{item_format}:{accessor_file}"

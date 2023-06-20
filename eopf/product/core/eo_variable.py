@@ -596,7 +596,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         return str(self)
 
     def _repr_html_(self) -> str:
-        from ..formatting import renderer
+        from ..rendering import renderer
 
         return renderer("variable.html", variable=self)
 

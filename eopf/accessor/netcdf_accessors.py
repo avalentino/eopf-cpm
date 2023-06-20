@@ -6,21 +6,20 @@ from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Union
 
 import fsspec
 import numpy as np
-
-from eopf.exceptions import AccessorNotOpenError
-from netCDF4 import Dataset, Variable, Group
+from netCDF4 import Dataset, Group, Variable
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
+from eopf.exceptions import AccessorNotOpenError
 from eopf.formatting import formatable_method
 from eopf.formatting.factory import reverse_formatable_method, unformatable_method
 from eopf.logging.log import EOLogging
 from eopf.product.utils import (
-    decode_all_attrs,
-    apply_mask_and_scale,
-    unscale_and_fill,
     EOVarScaleMaskConfig,
-    encode_all_attrs,
+    apply_mask_and_scale,
+    decode_all_attrs,
     dtype_convert,
+    encode_all_attrs,
+    unscale_and_fill,
 )
 from eopf.store.netcdf import EONetCDFStore
 

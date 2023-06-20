@@ -61,7 +61,7 @@ def test_register_cfg_with_incorrect_file_extension():
     """Test that when setting the cfg dir with a non-existent dir it raises LoggingConfigurationDirDoesNotExist"""
 
     test_factory = EOLogging()
-    test_file_path = Path(__file__).parent / "data" / "log_conf.jso"
+    test_file_path = Path(__file__).parent / "data" / "logging" / "log_conf.jso"
     with pytest.raises(LoggingConfigurationFileTypeNotSupported):
         test_factory.register_cfg("invalid", cfg_path=test_file_path)
 

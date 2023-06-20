@@ -10,8 +10,6 @@ from eopf.product import EOProduct
 
 from .general import EOTriggeringKeyParser, parse_store_params
 
-logger = EOLogging().get_logger()
-
 
 class Graph:
     """Class to represent a graph of Processing units"""
@@ -99,6 +97,10 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
     MANDATORY_KEYS = ("module", "processing_unit")
     OPTIONAL_KEYS = ("name", "parameters", "inputs")
 
+    def __init__(self) -> None:
+        super().__init__()
+        self.LOGGER = EOLogging().get_logger()
+
     def _parse(
         self,
         data_to_parse: Any,
@@ -125,7 +127,7 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
         return processing_unit, errors
 
     def parse(self, data_to_parse: Union[str, dict[str, Any]], **kwargs: Any) -> Any:
-        logger.debug(f" >> {EOTriggerWorkflowParser.parse.__qualname__}")
+        self.LOGGER.debug(f" >> {EOTriggerWorkflowParser.parse.__qualname__}")
         result = super().parse(data_to_parse, **kwargs)
         if len(result) == 1:
             return result[0]
@@ -192,7 +194,7 @@ class EOProcessorWorkFlow(EOProcessor):
     def run(self, *inputs: EOProduct, **kwargs: Any) -> EOProduct:
         available_products = {product.name: product for product in inputs}
         for unit_description in self.workflow:
-            logger.info(f"RUN {unit_description.processing_unit}")
+            self.logger.info(f"RUN {unit_description.processing_unit}")
             prod = unit_description.run(*(available_products[prod_name] for prod_name in unit_description.inputs))
             available_products[unit_description.identifier] = prod
         return prod

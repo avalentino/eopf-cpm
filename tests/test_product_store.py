@@ -1,7 +1,7 @@
 import os
 import os.path
 import shutil
-from typing import Any, Optional
+from typing import Any, Optional, Type
 from unittest.mock import patch
 
 import fsspec
@@ -217,36 +217,38 @@ def test_load_product_from_zarr(dask_client_all, zarr_file: str):
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "store, readable, writable, listable, erasable",
+    "store, file, readable, writable, listable, erasable",
     [
-        (EOZarrStore(zarr.MemoryStore()), True, True, True, True),
-        (EONetCDFStore(_FILES["netcdf"]), True, True, True, True),
-        (EORasterIOAccessor("a.jp2"), True, True, True, False),
+        (EOZarrStore, zarr.MemoryStore(), True, True, True, True),
+        (EONetCDFStore, _FILES["netcdf"], True, True, True, True),
+        (EORasterIOAccessor, "a.jp2", True, True, True, False),
     ],
 )
-def test_check_capabilities(store, readable, writable, listable, erasable):
-    assert store.is_readable == readable
-    assert store.is_writeable == writable
-    assert store.is_listable == listable
-    assert store.is_erasable == erasable
+def test_check_capabilities(store, file, readable, writable, listable, erasable):
+    store_instance = store(file)
+    assert store_instance.is_readable == readable
+    assert store_instance.is_writeable == writable
+    assert store_instance.is_listable == listable
+    assert store_instance.is_erasable == erasable
 
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "store, decoder_type",
+    "store, file, decoder_type",
     [
-        (EOZarrStore(zarr.MemoryStore()), zarr.open),
-        (EONetCDFStore(_FILES["netcdf"]), Netcdfdecoder),
+        (EOZarrStore, zarr.MemoryStore(), zarr.open),
+        (EONetCDFStore, _FILES["netcdf"], Netcdfdecoder),
     ],
 )
-def test_write_stores(dask_client_all, store: EOProductStore, decoder_type: Any):
-    with open_store(store, mode="w"):
-        store["a_group"] = EOGroup()
-        store.write_attrs("a_group", attrs={"description": "value"})
-        store["a_group/a_variable"] = EOVariable(data=[])
-        store["coordinates/a_coord"] = EOVariable(data=[1, 2, 3], dims=["a"])
+def test_write_stores(dask_client_all, store: Type[EOProductStore], file, decoder_type: Any):
+    store_instance = store(file)
+    with open_store(store_instance, mode="w"):
+        store_instance["a_group"] = EOGroup()
+        store_instance.write_attrs("a_group", attrs={"description": "value"})
+        store_instance["a_group/a_variable"] = EOVariable(data=[])
+        store_instance["coordinates/a_coord"] = EOVariable(data=[1, 2, 3], dims=["a"])
 
-    decoder = decoder_type(store.url, mode="r")
+    decoder = decoder_type(store_instance.url, mode="r")
     assert dict(decoder["a_group"].attrs) == {"description": "value"}
 
     assert decoder["a_group"] is not None
@@ -255,24 +257,25 @@ def test_write_stores(dask_client_all, store: EOProductStore, decoder_type: Any)
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "store",
+    "store, file",
     [
-        EOZarrStore(zarr.MemoryStore()),
-        EONetCDFStore(_FILES["netcdf"]),
+        (EOZarrStore, zarr.MemoryStore()),
+        (EONetCDFStore, _FILES["netcdf"]),
     ],
 )
-def test_read_stores(dask_client_all, store: EOProductStore):
-    with open_store(store, mode="w"):
-        store["a_group"] = EOGroup()
-        store["a_group/a_variable"] = EOVariable(data=[])
+def test_read_stores(dask_client_all, store: Type[EOProductStore], file):
+    store_instance = store(file)
+    with open_store(store_instance, mode="w"):
+        store_instance["a_group"] = EOGroup()
+        store_instance["a_group/a_variable"] = EOVariable(data=[])
 
-    with open_store(store, mode="r"):
-        assert isinstance(store["a_group"], EOGroup)
-        assert isinstance(store["a_group/a_variable"], EOVariable)
-        assert len(store) == 1
-        assert "a_group" in [_ for _ in store]
+    with open_store(store_instance, mode="r"):
+        assert isinstance(store_instance["a_group"], EOGroup)
+        assert isinstance(store_instance["a_group/a_variable"], EOVariable)
+        assert len(store_instance) == 1
+        assert "a_group" in [_ for _ in store_instance]
         with pytest.raises(KeyError):
-            store["invalid_key"]
+            store_instance["invalid_key"]
 
 
 @pytest.mark.unit
@@ -345,41 +348,43 @@ def test_store_must_be_open_write_method(store_cls):
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "store",
+    "store, file",
     [
-        EOZarrStore(_FILES["zarr"]),
-        EONetCDFStore(_FILES["netcdf"]),
+        (EOZarrStore, _FILES["zarr"]),
+        (EONetCDFStore, _FILES["netcdf"]),
     ],
 )
-def test_store_structure(dask_client_all, store: EOProductStore):
-    with open_store(store, mode="w"):
-        store["a_group"] = EOGroup()
-        store["another_one"] = EOGroup()
-        store["a_final_one"] = EOGroup()
+def test_store_structure(dask_client_all, store: Type[EOProductStore], file):
+    store_instance = store(file)
+    with open_store(store_instance, mode="w"):
+        store_instance["a_group"] = EOGroup()
+        store_instance["another_one"] = EOGroup()
+        store_instance["a_final_one"] = EOGroup()
 
-        assert isinstance(store["a_group"], EOGroup)
-        assert isinstance(store["another_one"], EOGroup)
-        assert isinstance(store["a_final_one"], EOGroup)
+        assert isinstance(store_instance["a_group"], EOGroup)
+        assert isinstance(store_instance["another_one"], EOGroup)
+        assert isinstance(store_instance["a_final_one"], EOGroup)
 
-        assert store.is_group("another_one")
-        assert not store.is_variable("another_one")
+        assert store_instance.is_group("another_one")
+        assert not store_instance.is_variable("another_one")
 
 
 @pytest.mark.unit
 @pytest.mark.filterwarnings("error")
 @pytest.mark.parametrize(
-    "store, exceptions",
+    "store, file, exceptions",
     [
-        (EOZarrStore(zarr.MemoryStore()), (AlreadyOpen, StoreNotOpenError)),
-        (EONetCDFStore(_FILES["netcdf"]), (AlreadyOpen, StoreNotOpenError)),
+        (EOZarrStore, zarr.MemoryStore(), (AlreadyOpen, StoreNotOpenError)),
+        (EONetCDFStore, _FILES["netcdf"], (AlreadyOpen, StoreNotOpenError)),
     ],
 )
-def test_open_close_already(store, exceptions):
-    with open_store(store, mode="w"):
+def test_open_close_already(store, file, exceptions):
+    store_instance = store(file)
+    with open_store(store_instance, mode="w"):
         with pytest.raises(exceptions[0]):
-            store.open()
+            store_instance.open()
     with pytest.raises(exceptions[1]):
-        store.close()
+        store_instance.close()
 
 
 @pytest.mark.unit

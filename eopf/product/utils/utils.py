@@ -23,11 +23,6 @@ import pytz
 import xarray
 from lxml import etree
 
-from eopf.logging.log import EOLogging
-
-# define the module LOGGER
-LOGGER = EOLogging().get_logger(name="eopf.product.utils")
-
 
 def apply_xpath(dom: Any, xpath: str, namespaces: dict[str, str]) -> str:
     """Apply the XPath on the DOM

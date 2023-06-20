@@ -31,9 +31,6 @@ if TYPE_CHECKING:  # pragma: no cover
 
 from eopf.logging import EOLogging
 
-# Define the whole module LOGGER, sub logger of eopf.store
-LOGGER = EOLogging().get_logger("eopf.store.netcdf")
-
 
 class EONetCDFStore(EOProductStore):
     """
@@ -58,6 +55,8 @@ class EONetCDFStore(EOProductStore):
 
     # docstr-coverage: inherited
     def __init__(self, url: str) -> None:
+        # Define the whole module LOGGER, sub logger of eopf.store
+        self.LOGGER = EOLogging().get_logger("eopf.store.netcdf")
         self._sub_store: Optional[EOProductStore] = None
         super().__init__(url)
 
@@ -548,6 +547,7 @@ class EONetCDFDAttrAccessor(EOReadOnlyStore):
         # the outpute dict should only contain the keys retrieved
         # by the current accessor
         self.nc_attrs: Dict[str, Any] = dict()
+        self.LOGGER = EOLogging().get_logger()
 
     def _parse_attr_dict(self, attrs_mapping: Dict[str, Any]) -> None:
         from eopf.formatting import EOFormatterFactory
@@ -574,7 +574,7 @@ class EONetCDFDAttrAccessor(EOReadOnlyStore):
                     else:
                         self.nc_attrs[k] = data
                 else:
-                    LOGGER.debug(f"Can not find {var} in {file_path}")
+                    self.LOGGER.debug(f"Can not find {var} in {file_path}")
 
     # docstr-coverage: inherited
     @unformatable_method()

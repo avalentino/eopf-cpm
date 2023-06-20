@@ -5,9 +5,6 @@ from eopf.logging import EOLogging
 from eopf.product.core import EOProduct
 from eopf.product.store.abstract import EOProductStore
 
-# define the LOGGER for the whole module
-LOGGER = EOLogging().get_logger("eopf.product.conveniences")
-
 
 def init_product(
     product_name: str, *, storage: Optional[Union[str, EOProductStore]] = None, **kwargs: Any
@@ -67,7 +64,8 @@ def open_store(
     --------
     EOProductStore.open
     """
-
+    # define the LOGGER for the whole module
+    LOGGER = EOLogging().get_logger("eopf.product.conveniences")
     try:
         LOGGER.debug(f"Opening store {str(store_or_product)}")
         store_or_product.open(mode=mode, **kwargs)

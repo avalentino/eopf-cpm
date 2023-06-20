@@ -14,8 +14,6 @@ from .parser.io import EOIOParser, ModificationMode
 from .parser.logging import EOLoggingConfParser
 from .parser.workflow import EOBreakPointParser, EOTriggerWorkflowParser
 
-logger = EOLogging().get_logger()
-
 
 class EOTrigger(ABC):
     """Abstract base class provide to implement trigger interface"""
@@ -41,6 +39,7 @@ class EOTrigger(ABC):
             dict of metadata to find and run the processing unit, create the output product
             and write it.
         """
+        logger = EOLogging().get_logger()
         logger.debug(f" >> {EOTrigger.run.__qualname__}")
 
         (processing_unit, io_config, dask_context, logging_config) = EOTrigger.extract_from_payload(payload)

@@ -65,7 +65,7 @@ class EOLogging(object):
     def set_default_cfg_dir(self) -> None:
         """Set the default config dir according to the eopf configuration folder"""
         conf = conf_loader()
-        current_conf_dir = Path(conf.logging)
+        current_conf_dir = Path(conf.logging_folder)
         as_conf_file = len([_ for _ in current_conf_dir.glob("*.json")]) > 0
         if as_conf_file:
             self.cfg_dir = current_conf_dir

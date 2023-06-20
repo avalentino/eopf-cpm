@@ -11,6 +11,16 @@ HOW TO USE AN EOPRODUCT
     :hide-code:
 
     import numpy as np
+    import os
+    from pathlib import Path
+    from eopf.conf import EOPFConfiguration
+
+    test_data_folder = (Path(os.getcwd()).parent.parent / "tests" / "data" ).absolute()
+    print(test_data_folder)
+    conf = EOPFConfiguration()
+    conf.set_default_configuration_folder(str(test_data_folder / "config"))
+    conf.register_requested_param("logging_folder", str(test_data_folder / "logging"))
+
 
 
 .. hint::

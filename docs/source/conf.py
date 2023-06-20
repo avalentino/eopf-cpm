@@ -10,7 +10,7 @@ from eopf.conf import EOPFConfiguration
 # -- Project information -----------------------------------------------------
 from eopf import __version__  # noqa
 
-test_data_folder = (Path(__file__).parent.parent / "tests" / "data").absolute()
+test_data_folder = (Path(__file__).parent.parent / "tests" / "data" / "logging").absolute()
 
 conf = EOPFConfiguration()
 conf.set_default_configuration_folder(str(test_data_folder / "config"))

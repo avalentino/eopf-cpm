@@ -16,6 +16,7 @@ from .parser.workflow import EOBreakPointParser, EOTriggerWorkflowParser
 
 logger = EOLogging().get_logger()
 
+
 class EOTrigger(ABC):
     """Abstract base class provide to implement trigger interface"""
 

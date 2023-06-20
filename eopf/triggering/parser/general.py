@@ -8,7 +8,7 @@ from eopf.exceptions import (
     EOTriggeringConfigurationError,
     MissingConfigurationParameter,
 )
-from eopf.logging import EOLogFactory
+from eopf.logging import EOLogging
 
 
 class ParseLoader(ABC):
@@ -16,7 +16,7 @@ class ParseLoader(ABC):
 
     def __init__(self) -> None:
         super().__init__()
-        self.logger = EOLogFactory().get_log()
+        self.logger = EOLogging().get_logger()
 
     def load(self, data_to_parse: Any) -> Any:
         """Load the data to provide a full plain dict object (follow link).

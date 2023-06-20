@@ -1,16 +1,27 @@
+import itertools
 import os
 import pathlib
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Dict, Iterator
+from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Union
 
 import fsspec
-from netCDF4 import Dataset
+import numpy as np
+
+from eopf.exceptions import AccessorNotOpenError
+from netCDF4 import Dataset, Variable, Group
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.formatting import formatable_method
 from eopf.formatting.factory import reverse_formatable_method, unformatable_method
 from eopf.logging.log import EOLogging
-from eopf.product.utils import decode_all_attrs
+from eopf.product.utils import (
+    decode_all_attrs,
+    apply_mask_and_scale,
+    unscale_and_fill,
+    EOVarScaleMaskConfig,
+    encode_all_attrs,
+    dtype_convert,
+)
 from eopf.store.netcdf import EONetCDFStore
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -341,3 +352,226 @@ class EONetCDFDAttrAccessor(EOAccessor):
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
         # FIXME this should be removed and safe store should not check write mode for writing
         return
+
+
+@EOAccessorFactory.register_accessor("netcdf-netCDF4py")
+class EONetCDFAccessorNCpy(EOAccessor):
+    """
+    Store representation to access NetCDF format of the given URL with netCDF4
+
+    Parameters
+    ----------
+    url: str
+        path url or the target store
+
+    Attributes
+    ----------
+    url: str
+        path url or the target store
+    compression: integer/string
+        Select compression algorithm
+    complevel: int [1-9]
+        level of the compression
+    shuffle: bool
+        enable/disable hdf5 shuffle
+    """
+
+    def __delitem__(self, key: str) -> None:
+        pass
+
+    RESTRICTED_ATTR_KEY = ("_FillValue",)
+
+    # docstr-coverage: inherited
+    def __init__(self, url: str) -> None:
+        url = os.path.expanduser(url)
+        super().__init__(url)
+        self._root: Optional[Dataset] = None
+        self.compression: bool = True
+        self.complevel: int = 4
+        self.shuffle: bool = True
+        self._scale_and_mask = True
+
+    @formatable_method()
+    def __getitem__(self, key: str) -> "EOObject":
+        if self._root is None:
+            raise ("Store must be open before access to it")
+
+        from eopf.product import EOGroup, EOVariable
+
+        try:
+            obj = self._select_node(key)
+        except IndexError as e:  # if key is invalid, netcdf4 raise IndexError ...
+            raise KeyError(e)
+        attrs = decode_all_attrs(obj.__dict__)
+        if self.is_group(key):
+            return EOGroup(attrs=attrs)
+        raw_eovar = EOVariable(data=obj[:], attrs=attrs, dims=obj.dimensions)
+        # manually apply msk and scalling
+        # is equivalent to netcdf default mask_and_scale behaviour.
+        return apply_mask_and_scale(raw_eovar, scale_and_mask=self._scale_and_mask)
+
+    def __iter__(self) -> Iterator[str]:
+        if self._root is None:
+            raise AccessorNotOpenError("Store must be open before access to it")
+        return itertools.chain(iter(self._root.groups), iter(self._root.variables))
+
+    def __len__(self) -> int:
+        if self._root is None:
+            raise AccessorNotOpenError("Store must be open before access to it")
+        return len(self._root.groups) + len(self._root.variables)
+
+    @reverse_formatable_method()
+    def __setitem__(self, key: str, value: "EOObject") -> None:
+        from eopf.product import EOGroup, EOVariable
+
+        if self._root is None:
+            raise AccessorNotOpenError("Store must be open before access to it")
+        if isinstance(value, EOGroup):
+            self._root.createGroup(key)
+            self.write_attrs(key, value.attrs)
+        elif isinstance(value, EOVariable):
+            # Convert to supported data type
+            value = dtype_convert(value)
+            # Recover / create dimensions from target product
+            for idx, dim in enumerate(value.dims):
+                if dim not in self._root.dimensions:
+                    self._root.createDimension(dim, size=value._data.shape[idx])
+                if len(self._root.dimensions[dim]) != value._data.shape[idx]:
+                    raise ValueError(
+                        "Netdf4 format does not support mutiples dimensions with the same name and different size.",
+                    )
+            # Manually apply scaling and filling for cross compatibility
+            # as while very close there are some subtle difference
+            # to default behaviours when writing.
+            value = unscale_and_fill(value, trim_private=True)
+            data = value.data
+            dtype = value.dtype
+            if np.issubdtype(value.dtype, np.character):
+                data = np.asarray(data, dtype="S")
+                dtype = f"S{dtype.itemsize}"  # type: ignore[union-attr]
+            # Create and write EOVariable
+            variable: Variable = self._root.createVariable(
+                key,
+                dtype,
+                dimensions=value.dims,
+                zlib=self.compression,
+                complevel=self.complevel,
+                shuffle=self.shuffle,
+                fill_value=EOVarScaleMaskConfig(value).fill_value,
+            )
+
+            variable.set_auto_maskandscale(False)
+            self.write_attrs(key, value.attrs, value.data.dtype)
+            variable[:] = data
+        else:
+            raise TypeError("Only EOGroup and EOVariable can be set")
+
+    # docstr-coverage: inherited
+    def close(self) -> None:
+        if self._root is None:
+            raise AccessorNotOpenError("Store must be open before access to it")
+        super().close()
+        self._root.close()
+        self._root = None
+
+    # docstr-coverage: inherited
+    @staticmethod
+    def guess_can_read(file_path: str) -> bool:
+        """Determines if a given file path can be read with the current store
+
+        Parameters
+        ----------
+        file_path: str
+            Path to netCDF4 file
+        Return
+        ------
+        Boolean
+        """
+        return False  # We don't want this store to be our default netcdf store.
+
+    # docstr-coverage: inherited
+    @unformatable_method()
+    def is_group(self, path: str) -> bool:
+        if self._root is None:
+            raise AccessorNotOpenError("Store must be open before access to it")
+        current_node = self._select_node(path)
+        return isinstance(current_node, (Group, Dataset))
+
+    # docstr-coverage: inherited
+    @unformatable_method()
+    def is_variable(self, path: str) -> bool:
+        if self._root is None:
+            raise AccessorNotOpenError("Store must be open before access to it")
+        current_node = self._select_node(path)
+        return isinstance(current_node, Variable)
+
+    # docstr-coverage: inherited
+    @unformatable_method()
+    def iter(self, path: str) -> Iterator[str]:
+        if self._root is None:
+            raise AccessorNotOpenError("Store must be open before access to it")
+        current_node = self._select_node(path)
+        return itertools.chain(iter(current_node.groups), iter(current_node.variables))
+
+    # docstr-coverage: inherited
+    def open(self, mode: str = "r", mask_and_scale: bool = True, **kwargs: Any) -> None:
+        super().open()
+        if self.url.startswith("s3:"):
+            # Get a local url to a read only local cache of the s3 file.
+            if mode != "r":
+                raise OSError("Netcdf Store can't write to S3.")
+            storage_options = kwargs.pop("storage_options", dict())
+            self.url = fsspec.open_local(
+                "filecache::" + self.url,
+                mode,
+                s3=storage_options,
+                filecache={"cache_storage": "TMP"},
+            )
+        # Overwrite compression / scale parameters if given by user
+        self.compression = kwargs.pop("netcdf_compression", self.compression)
+        self.complevel = kwargs.pop("netcdf_comp_level", self.complevel)
+        self.shuffle = kwargs.pop("netcdf_shuffle", self.shuffle)
+        try:
+            self._root = Dataset(self.url, mode, **kwargs)
+        except PermissionError:
+            if pathlib.Path.exists(pathlib.Path(self.url)):
+                mode = "a"
+                self._root = Dataset(self.url, mode, **kwargs)
+            else:
+                raise
+        self._root.set_auto_maskandscale(False)
+        self._scale_and_mask = mask_and_scale
+
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}, data_type: Any = int) -> None:
+        """
+        This method is used to update attributes in the store
+
+        Raises
+        ------
+        StoreNotOpenError
+            If the store is closed
+        """
+        if self._root is None:
+            raise AccessorNotOpenError("Store must be open before access to it")
+        current_node = self._select_node(group_path)
+
+        conv_attr = encode_all_attrs(attrs, data_type)
+        current_node.setncatts(conv_attr)
+
+    def _select_node(self, key: str) -> Union[Dataset, Group, Variable]:
+        """Retrieve and return the netcdf4 object corresponding to the node at the given path
+
+        Returns
+        ----------
+        Union of Dataset, Group, Variable
+
+        Raises
+        ------
+        StoreNotOpenError
+            If the store is closed
+        """
+        if self._root is None:
+            raise AccessorNotOpenError("Store must be open before access to it")
+        if key in ["/", ""]:
+            return self._root
+        return self._root[key]

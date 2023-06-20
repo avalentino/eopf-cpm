@@ -443,9 +443,11 @@ class XMLManifestAccessor(EOAccessor):
                     self.LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
             else:
                 try:
-                    xpath_result = xml_utils.filter_pos_list(
-                        xml_utils.apply_xpath(self._parsed_xml, value, self._namespaces),
-                    )
+                    xpath_result = xml_utils.apply_xpath(self._parsed_xml, value, self._namespaces)
+                    if xpath_result is None:
+                        raise KeyError(f"No result for {value} in {self.url}")
+                    if isinstance(xpath_result, list) and len(xpath_result) == 0:
+                        raise KeyError(f"No result for {value} in {self.url}")
                     internal_dict[key] = xml_utils.filter_pos_list(xpath_result)
                 except KeyError as e:
                     # the xpath is not valid, a warning may be raised
@@ -735,6 +737,7 @@ class PatternWriter:
         self._url = url
         self._context_data: dict[str, dict[str, Any]] = dict()  # dict of attributes by group path
         self._ref_count: int = 1
+        self._buitin_open = open
 
     def __del__(self) -> None:
         if self._ref_count != 0:
@@ -756,7 +759,7 @@ class PatternWriter:
         """Write the file. Automatically called when all writers on an url are closed or deleted."""
         output = self._template.render(self._context_data)
 
-        with open(self._url, "w") as f:
+        with self._buitin_open(self._url, "w") as f:
             f.write(output)
 
     @classmethod

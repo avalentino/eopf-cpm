@@ -41,8 +41,6 @@ if TYPE_CHECKING:  # pragma: no cover
 
 from eopf.logging.log import EOLogging
 
-LOGGER = EOLogging().get_logger(name="eopf.accessor.xml_accessor")
-
 
 class XMLAnglesAccessor(EOProductStore):
     def __init__(self, url: str, **kwargs: Any) -> None:
@@ -323,6 +321,7 @@ class XMLManifestAccessor(EOProductStore):
         self._xml_fobj: Optional[TextIO] = None
         self._product_name = str()
         self._pattern_writer: Optional[PatternWriter] = None
+        self.LOGGER = EOLogging().get_logger(name="eopf.accessor.xml_accessor")
 
     def open(self, mode: str = "r", **kwargs: Any) -> None:
         """Open the store, the xml file and set the necessary configuration parameters
@@ -334,7 +333,7 @@ class XMLManifestAccessor(EOProductStore):
         **kwargs: Any
             extra kwargs through which configuration parameters are passed
         """
-        LOGGER.debug(f"Opening file {self.url}")
+        self.LOGGER.debug(f"Opening file {self.url}")
         if mode in ["w", "w+", "a"]:
             pattern_infos = kwargs["path_template"]
             self._pattern_writer = PatternWriter.sync_writer(
@@ -422,7 +421,7 @@ class XMLManifestAccessor(EOProductStore):
                     # the xpath is not valid, a warning may be raised
                     # however, to allow reading fields from various xmls, as in the case of S2
                     # we do not raise any warning or error
-                    LOGGER.debug(f"Invalid xpath/command : {key} {value} on file {self.url}")
+                    self.LOGGER.debug(f"Invalid xpath/command : {key} {value} on file {self.url}")
 
             # Recursive call for nested dictionaries
             if isinstance(value, dict):
@@ -451,7 +450,7 @@ class XMLManifestAccessor(EOProductStore):
                     # the xpath is not valid, a warning may be raised
                     # however, to allow reading fields from various xmls, as in the case of S2
                     # we do not raise any warning or error
-                    LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
+                    self.LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
             else:
                 if self.is_valid_xpath(value):
                     internal_dict[key] = apply_xpath(self._parsed_xml, value, self._namespaces)
@@ -459,7 +458,7 @@ class XMLManifestAccessor(EOProductStore):
                     # the xpath is not valid, a warning may be raised
                     # however, to allow reading fields from various xmls, as in the case of S2
                     # we do not raise any warning or error
-                    LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
+                    self.LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
 
         return internal_dict
 
@@ -483,7 +482,7 @@ class XMLManifestAccessor(EOProductStore):
         local_list_of_dicts = []
         # Iterate through input list
         for idx in attributes_list:
-            LOGGER.debug(f"Treating {idx}")
+            self.LOGGER.debug(f"Treating {idx}")
             local_dict = dict()
             if isinstance(idx, str):
                 converted_value = self.stac_mapper(idx)
@@ -518,7 +517,7 @@ class XMLManifestAccessor(EOProductStore):
                         # the xpath is not valid, a warning may be raised
                         # however, to allow reading fields from various xmls, as in the case of S2
                         # we do not raise any warning or error
-                        LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
+                        self.LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
 
             if local_dict != {}:
                 local_list_of_dicts.append(local_dict)
@@ -533,7 +532,7 @@ class XMLManifestAccessor(EOProductStore):
                 else:
                     return ret
             except Exception as e:
-                LOGGER.debug(f"Can not retrieve xpath {xpath} due to {e}.")
+                self.LOGGER.debug(f"Can not retrieve xpath {xpath} due to {e}.")
         else:
             return None
 
@@ -673,7 +672,7 @@ class XMLManifestAccessor(EOProductStore):
                 else:
                     return formatter.format(xpath)
             else:
-                LOGGER.debug(f"Invalid xpath {xpath}")
+                self.LOGGER.debug(f"Invalid xpath {xpath}")
                 return None
         # If formatter is not defined, just read xpath and return data
         if self.is_valid_xpath(xpath):

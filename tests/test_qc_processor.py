@@ -12,7 +12,7 @@ from eopf.product.conveniences import open_store
 from eopf.product.core.eo_product import EOProduct
 from eopf.product.store.safe import EOSafeStore
 from eopf.qualitycontrol.eo_qc import EOQCFormula, EOQCProcessingUnit, EOQCValidRange
-from eopf.qualitycontrol.eo_qc_config import EOPCConfigFactory, EOQCConfig
+from eopf.qualitycontrol.eo_qc_config import EOPQCConfigFactory, EOQCConfig
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 
 
@@ -25,11 +25,7 @@ class QC01Unit(EOProcessingUnit):
 
 @pytest.fixture
 def config_folder(EMBEDED_TEST_DATA_FOLDER):
-    with mock.patch(
-        "eopf.conf.EOPFConfiguration.qualitycontrol",
-        new_callable=mock.PropertyMock(return_value=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")),
-    ):
-        yield
+    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")
 
 
 @pytest.fixture
@@ -122,7 +118,7 @@ def eoqcConfig(sample_config_path):
 
 @pytest.fixture
 def eoqcConfigFactory(config_folder):
-    qc_configFactory = EOPCConfigFactory()
+    qc_configFactory = EOPQCConfigFactory()
     return qc_configFactory
 
 

@@ -46,9 +46,6 @@ if TYPE_CHECKING:  # pragma: no cover
 
 from eopf.logging import EOLogging
 
-# Define the whole module LOGGER, sub logger of eopf.store
-LOGGER = EOLogging().get_logger("eopf.store.safe")
-
 
 class SafeHierarchy(EOProductStore):
     """A very simple Store implementation allowing to iterate over a group direct child."""
@@ -708,6 +705,8 @@ class SafeMappingManager:
         mapping_factory: EOMappingFactory,
         reconversion_attrs: Any = None,
     ) -> None:
+        # Define the whole module LOGGER, sub logger of eopf.store
+        self.LOGGER = EOLogging().get_logger("eopf.store.safe")
         # FIXME Need to think of a way to manage urlak ospath on windows. Especially with the path in the json.
         self._url = url
         self._store_factory = store_factory
@@ -747,7 +746,7 @@ class SafeMappingManager:
         self._is_compressed = False
 
     def __del__(self) -> None:
-        if self._temp_dir:
+        if self._temp_dir is not None:
             self._temp_dir.cleanup()
             self._temp_dir = None
             self._top_level = None
@@ -811,7 +810,7 @@ class SafeMappingManager:
             # FIXME Should probably check if the accessor is open intead of seting it to None
             # FIXME when opeing fail, otherwise we can't reopen it later with another mode.
             if accessor.status != StorageStatus.OPEN:
-                LOGGER.debug(f"Opening accessor : {accessor} {_accessor_config}")
+                self.LOGGER.debug(f"Opening accessor : {accessor} {_accessor_config}")
                 accessor.open(mode, **_accessor_config, **kwargs)
 
     @property

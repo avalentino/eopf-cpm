@@ -4,46 +4,103 @@
 How to configure the EOPF CPM
 #############################
 
+Configuration in CPM is handled through a singleton in :py:class:`~eopf.conf.EOPFConfiguration`
+
 You can use different way to configure the eopf:
 
-    - using ini file with ``eopf`` section
-    - using ``pyproject.toml`` with ``tool.eopf`` section
+    - using the default ``eopf.toml`` file, located by default in ``~/.eopf``
+    - using any configuration file in ``TOML``, ``INI`` and registering it to the configuration module
     - using environment variable setting the value in upper case
       and prefixing it by ``EOPF_``
-      (example: ``configuration_folder`` => ``EOPF_CONFIGURATION_FOLDER``)
+      (example: ``logging_level`` => ``EOPF_LOGGING_LEVEL``)
 
-You can configure:
+Secrets ( for example S3 access information ) are loaded from the file ``secrets.json`` in the ``default_configuration_folder``
 
-    - ``configuration_folder``: folder containing all modules configuration
-      for ``qualitycontrol`` or ``logging`` for example.
-      By default, ``configuration_folder`` is ``~/.eopf``.
+You can configure the ``default_configuration_folder`` containing the ``eopf.toml`` and ``secrets.json`` files.
+By default, ``default_configuration_folder`` is ``~/.eopf``.
+Note that any change on this folder after first load will re-trigger the loading of the default file at next configuration request and will potentially overwrite existing parameters.
+Indeed policy is to overwrite existing value by the latest provided.
 
-Examples
---------
+Configuration module behaviour
+-----------------------------------
 
-INI file
+Parameter name policy
+~~~~~~~~~~~~~~~~~~~~~~~
+
+input parameter name from configuration files will be modified :
+
+- ``-`` will be replaced by ``_``
+- ``.`` will be replaced by ``_``
+- Dictionaries ( for configuration format allowing them ) will be flatten out and each key will become a prefix , for example ``logging_level``
+
+Registering additional configuration files
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Any additional configuration file can be registered like that::
+    EOConfiguration().load("conf_file.toml")
+
+Note that this will trigger the default parameter loading before loading this file
+
+Retrieving parameters
+~~~~~~~~~~~~~~~~~~~~~
+
+Once loaded parameters are view as attributes of the configuration singleton::
+
+    EOConfiguration().logging_level
+
+Requesting a non existant parameter will trigger a :py:class:`~eopf.exceptions.errors.MissingConfigurationParameter` that can be handled by your software.
+
+Additionally you can check if a parameter is available before the request ::
+
+    EOConfiguration().has_value("logging_level")
+
+Registering requested parameters
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In order to validate that all needed parameters are available in the configuration files you can register, at the beginning of your module file, the parameters you will request on the configuration::
+
+    EOConfiguration().register_requested_param(param_name = "logging_level", param_default_value = "DEBUG") # will be optional with DEBUG default value
+    EOConfiguration().register_requested_param(param_name = "logging_conf_folder") # will be mandatory
+    EOConfiguration().register_requested_param(param_name = "mapping_folder", param_is_optional = True) # will be optional, handling of missing to be done by caller
+
+Thus before executing the critical code you can verify that all mandatory parameters have been provided by the configuration files::
+
+    EOConfiguration().verify()
+
+
+This call will raise :py:class:`~eopf.exceptions.errors.MissingConfigurationParameter` in case one mandatory parameter haven't been provided by the configuration
+
+
+File examples
+-------------
+
+``INI`` file
 ~~~~~~~~
 For user that use ``INI`` file to configure tools and library
 
 .. code-block:: ini
 
-   [eopf]
-   configuration-folder = /home/user/project/config
+   [logging]
+   level = "DEBUG"
 
-``pyproject.toml`` file
+``TOML`` file
 ~~~~~~~~~~~~~~~~~~~~~~~
-For python developer that use ``pyproject.toml`` as project configuration
+For python developer that use ``TOML`` as project configuration
 
 .. code-block:: toml
 
-   [tool.eopf]
-   configuration-folder = "/home/user/project/config"
+   [logging]
+   level = "DEBUG"
 
 
 Environment variable
 ~~~~~~~~~~~~~~~~~~~~
-Easy way for all other users that are not familiar with ``INI`` file or ``pyproject.toml``
+Easy way for all other users that are not familiar with ``INI`` file or ``TOML``
 
 .. code-block:: bash
 
-    EOPF_CONFIGURATION_FOLDER="./config" eopf trigger local trigger.json
+    EOPF_LOGGING_LEVEL="DEBUG"
+
+
+
+

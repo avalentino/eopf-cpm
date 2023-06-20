@@ -2,125 +2,234 @@ import configparser
 import enum
 import json
 import os
-import shutil
 from functools import cache
-from typing import Any, Dict, Mapping
+from typing import Any, Dict, List, Mapping, Optional
 
 import toml
 
 
 class ConfigFileType(enum.Enum):
-    TOML = "toml"
-    INI = "ini"
+    TOML = ".toml"
+    INI = ".ini"
+    JSON = ".json"
+
+
+def register_requested_parameter(
+    param_name: str, param_default_value: Optional[Any] = None, param_is_optional: bool = False
+) -> None:
+    """ "
+    To be used as decorator to register requested parameters
+    """
+    EOPFConfiguration().register_requested_param(param_name, param_default_value, param_is_optional)
 
 
 class EOPFConfiguration:
     """Store and manage current configurations folders
 
-    You can use different way to manage settings:
+    Default settings and secrets:
+        - Looking for eopf.toml in the default_directory ( ~/.eopf by default but can be modified)
+        - Automaticcaly loaded if the list of available parameter is requested or if a parameter is requested,
+            for example conf.logging_level
 
-        - using ini file with ``eopf`` section
-        - using ``pyproject.toml`` with ``tool.eopf`` section
-        - using environment variable setting the value in upper case
-          and prefixing it by ``EOPF_``
-          (example: ``configuration_folder`` => ``EOPF_CONFIGURATION_FOLDER``)
+    Dict parameters are flattened :
+     { logging : {level : "DEBUG" } will become conf.logging_level = "DEBUG"
 
-    You can configure:
+    To reset all the configurations:
+     conf.clear()
 
-        - configuration_folder: folder containing all modules configuration
-          for ``qualitycontrol`` or ``logging`` for example.
+    To load an additional configuration file:
+     conf.load("file.ini", ConfigType.INI)
 
-    Parameters
-    ----------
-    config_file: str, optional
-        path to ``.ini`` file that store settings
+    Secrets are stored in conf.secrets and loaded from the <default_dir>/secrets.json file
+
+
     """
 
-    def __init__(self, config_file: str = "") -> None:
-        self.configuration_folder = os.path.expanduser(os.path.join("~", ".eopf"))
-        self.secrets_file = os.path.join(self.configuration_folder, ".secrets.json")
-        self.load(config_file=config_file)
-        if not os.path.isdir(self.configuration_folder):
-            self.setup()
+    _instance: Optional["EOPFConfiguration"] = None
+    _initialized: bool = False
+
+    def __init__(self) -> None:
+        if not EOPFConfiguration._initialized:
+            self._loader = {
+                ConfigFileType.TOML: self._load_toml,
+                ConfigFileType.INI: self._load_ini,
+            }
+            self._default_configuration_folder = os.path.expanduser(os.path.join("~", ".eopf"))
+            self.secrets_file = os.path.join(self._default_configuration_folder, "secrets.json")
+            self._param_list_available: List[str] = []
+            self._param_file_list: List[str] = []
+            self._param_list_requested_mandatory: List[str] = []
+            self._param_list_requested_optional: List[str] = []
+            self._default_configuration_initialized = False
+            EOPFConfiguration._initialized = True
+
+    def __new__(cls, *args: List[Any], **kwargs: Dict[str, Any]) -> "EOPFConfiguration":
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+        return cls._instance
+
+    def __getattr__(self, item: str) -> Any:
+        from eopf.exceptions.errors import MissingConfigurationParameter
+
+        if not self._default_configuration_initialized:
+            self.load_default_configuration_file()
+        try:
+            return self.__getattribute__(item)
+        except AttributeError:
+            raise MissingConfigurationParameter(
+                f"Missing configuration parameter {item} in files {self._param_file_list}, "
+                f"availables : {self._param_list_available}"
+            )
+
+    def set_default_configuration_folder(self, conf_folder: str) -> None:
+        """
+        Configuration folder to find defaults configuration files
+        """
+        self._default_configuration_folder = conf_folder
+        self.secrets_file = os.path.join(self._default_configuration_folder, "secrets.json")
+        self._default_configuration_initialized = False
 
     @property
-    def config_files(self) -> tuple[tuple[str, ConfigFileType], ...]:
+    def default_configuration_folder(self) -> str:
+        return self._default_configuration_folder
+
+    def default_config_file(self) -> tuple[str, ConfigFileType]:
         """supported default configuration file"""
-        return (
-            (".eopf.ini", ConfigFileType.INI),
-            ("setup.cfg", ConfigFileType.INI),
-            ("pyproject.toml", ConfigFileType.TOML),
-        )
-
-    @property
-    def configurable_modules(self) -> tuple[str, ...]:
-        """modules that can have a configuration"""
-        return (self.qualitycontrol, self.logging, self.mapping)
-
-    @property
-    def configurable_values(self) -> tuple[str, ...]:
-        """name of the configurable values"""
-        return ("configuration-folder",)
-
-    @property
-    def logging(self) -> str:
-        """path of the folder to configure logging"""
-        return os.path.join(self.configuration_folder, "logging")
-
-    @property
-    def mapping(self) -> str:
-        """path of the folder to configure mapping"""
-        return os.path.join(self.configuration_folder, "mapping")
-
-    @property
-    def qualitycontrol(self) -> str:
-        """path of the folder to configure qualitycontrol"""
-        return os.path.join(self.configuration_folder, "qualitycontrol")
+        return os.path.join(self._default_configuration_folder, "eopf.toml"), ConfigFileType.TOML
 
     @property
     def secrets(self) -> Dict[Any, Any]:
         """load the secrets json file"""
-        fid = open(self.secrets_file, "r")
-        secrets = json.load(fid)
-        fid.close()
+        from eopf.exceptions.errors import EOPCConfigFactoryNoDefaultConfiguration
+
+        try:
+            fid = open(self.secrets_file, "r")
+            secrets = json.load(fid)
+            fid.close()
+        except Exception as e:
+            raise EOPCConfigFactoryNoDefaultConfiguration(f"Error loading configuration file {self.secrets_file} : {e}")
 
         return secrets
 
-    def load(self, config_file: str = "") -> None:
-        """Parse and load the given ``.ini`` configuration file.
+    @property
+    def param_list_available(self) -> list[str]:
+        if not self._default_configuration_initialized:
+            self.load_default_configuration_file()
+        return self._param_list_available
 
-        If not file is given, try to retrieve one configuration
-        over the following possible files:
-
-            - ``.eopf.ini``
-            - ``setup.cfg``
-            - ``pyproject.toml``
-
-        In the case that there is no configuration, default values
-        are used.
+    def load_default_configuration_file(self) -> None:
+        """Parse and load the default ``eopf.toml`` configuration file.
 
         Parameters
         ----------
-        config_files: str, optional
-            path to ``.ini`` file that store settings
         """
-        loader = {
-            ConfigFileType.TOML: self._load_toml,
-            ConfigFileType.INI: self._load_ini,
-        }
-        self._load_environ()
-        if not config_file:
-            for filename, kind in self.config_files:
-                fullpath_file = os.path.join(os.path.curdir, filename)
-                if os.path.isfile(fullpath_file):
-                    loader[kind](fullpath_file)
-        else:
-            self._load_ini(config_file)
+        from eopf.exceptions.errors import EOPCConfigFactoryNoDefaultConfiguration
 
-    def _load_dict(self, entry_dict: Mapping[str, Any]) -> None:
-        for config_value in self.configurable_values:
-            if config_value in entry_dict:
-                setattr(self, config_value.replace("-", "_"), entry_dict[config_value])
+        self._load_environ()
+
+        filename, kind = self.default_config_file()
+        try:
+            self._loader[kind](filename)
+            self._param_file_list.append(filename)
+        except Exception as e:
+            raise EOPCConfigFactoryNoDefaultConfiguration(f"Error loading configuration file {filename} : {e}")
+        self._default_configuration_initialized = True
+
+    def load(self, config_file: str, config_type: Optional[ConfigFileType] = None) -> None:
+        """Parse and load the given configuration file.
+
+        Parameters
+        ----------
+        config_file: str
+            path to config file that store settings
+        config_type: ConfigFileType, optional
+            type of the config file given if not provided will use extension
+        """
+        from eopf.exceptions.errors import EOPCConfigFactoryNoDefaultConfiguration
+
+        if not self._default_configuration_initialized:
+            self.load_default_configuration_file()
+        try:
+            if config_type is not None:
+                self._loader[config_type](config_file)
+            else:
+                extension = os.path.splitext(config_file)[1]
+                found: bool = False
+                for config_type in ConfigFileType:
+                    if config_type.value == extension:
+                        self._loader[config_type](config_file)
+                        found = True
+                if not found:
+                    raise EOPCConfigFactoryNoDefaultConfiguration(f"No loader found for {config_file}")
+            self._param_file_list.append(config_file)
+        except Exception as e:
+            raise EOPCConfigFactoryNoDefaultConfiguration(f"Error loading configuration file {config_file} : {e}")
+
+    def register_requested_param(
+        self, param_name: str, param_default_value: Optional[Any] = None, param_is_optional: bool = False
+    ) -> None:
+        if param_default_value is None:
+            if param_is_optional:
+                self._param_list_requested_optional.append(param_name)
+            else:
+                self._param_list_requested_mandatory.append(param_name)
+        else:
+            self._param_list_requested_optional.append(param_name)
+            setattr(self, param_name.replace("-", "_").replace(".", "_"), param_default_value)
+            self._param_list_available.append(param_name.replace("-", "_"))
+
+    def has_value(self, param_name: str) -> bool:
+        return param_name in self._param_list_available
+
+    def verify_available(self) -> None:
+        from eopf.exceptions.errors import MissingConfigurationParameter
+
+        for param in self._param_list_requested_mandatory:
+            if param not in self._param_list_available:
+                raise MissingConfigurationParameter(
+                    f"Missing parameter {param} in configuration files {self._param_file_list}"
+                )
+
+    @classmethod
+    def clear(cls) -> None:
+        """
+        Will clear all the configurations and states
+        Basically only for testing purpose to reset state between tests
+
+        Returns
+        -------
+
+        """
+        cls._instance = None
+        cls._initialized = False
+
+    def export_list_of_requested(self, filename: str) -> None:
+        """
+
+        Parameters
+        ----------
+        filename : filename to export to in toml
+
+        Returns
+        -------
+
+        """
+        out_dict = {}
+        for var in self._param_list_requested_optional:
+            out_dict[var] = "optional"
+        for var in self._param_list_requested_mandatory:
+            out_dict[var] = "mandatory"
+
+        with open(filename, "w") as toml_file:
+            toml.dump(out_dict, toml_file)
+
+    def _load_dict(self, entry_dict: Mapping[str, Any], prefix: str = "") -> None:
+        for config_value in entry_dict:
+            if isinstance(entry_dict[config_value], dict):
+                self._load_dict(entry_dict[config_value], prefix + config_value + "_")
+            else:
+                setattr(self, prefix + config_value.replace("-", "_").replace(".", "_"), entry_dict[config_value])
+                self._param_list_available.append(prefix + config_value.replace("-", "_").replace(".", "_"))
 
     def _load_environ(self) -> None:
         self._load_dict(
@@ -134,39 +243,29 @@ class EOPFConfiguration:
     def _load_ini(self, filename: str) -> None:
         base_config_data = configparser.ConfigParser()
         base_config_data.read(filenames=[filename])
-        self._load_dict(base_config_data["eopf"])
+        print({s: dict(base_config_data.items(s)) for s in base_config_data.sections()})
+        self._load_dict({s: dict(base_config_data.items(s)) for s in base_config_data.sections()})
 
     def _load_toml(self, filename: str) -> None:
+        print(f"Loading : {filename}")
         with open(filename) as f:
             base_config_data = toml.load(f)
-        base_config_data = base_config_data.get("tool", {}).get("eopf", {})
+        print(f"dict : {base_config_data}")
         self._load_dict(base_config_data)
-
-    def setup(self) -> None:
-        """Generate all folder hierarchy's for each configuration
-        per module
-        """
-        os.makedirs(self.configuration_folder)
-
-        for module in self.configurable_modules:
-            os.mkdir(module)
-            if module == self.qualitycontrol:
-                shutil.copyfile(
-                    f"{os.path.dirname(__file__)}/qualitycontrol/configs/common_qc.json",
-                    f"{module}/common_qc.json",
-                )
-
-        # create an empty file for secrets or use the old one
-        open(self.secrets_file, "a").close()
 
 
 @cache
-def conf_loader(config_file: str = "") -> EOPFConfiguration:
+def conf_loader(config_file: Optional[str] = None, config_type: Optional[ConfigFileType] = None) -> EOPFConfiguration:
     """Cached configuration loader
 
     Parameters
     ----------
     config_file: str, optional
         path to ``.ini`` file that store settings
+    config_type: ConfigFileType, optional
+       type of the config file given if not provided will use extension
     """
-    return EOPFConfiguration(config_file=config_file)
+    conf = EOPFConfiguration()
+    if config_file is not None:
+        conf.load(config_file, config_type)
+    return conf

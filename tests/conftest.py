@@ -698,3 +698,25 @@ def TRIGGER_JSON_FILE(dask_client_all, EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR, S3_
         json.dump(data, f)
 
     return output_name
+
+
+@pytest.fixture
+def FOLDER_WITH_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
+    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "config")
+
+
+@pytest.fixture
+def FOLDER_WITH_LOGGING_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
+    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "logging")
+
+
+@pytest.fixture(autouse=True)
+def setup_log_and_conf(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
+    from eopf.conf import EOPFConfiguration
+
+    conf = EOPFConfiguration()
+    conf.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
+    conf.register_requested_param("logging_folder", FOLDER_WITH_LOGGING_CONFIGS)
+    conf.register_requested_param("qualitycontrol_folder", os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"))
+    yield
+    conf.clear()

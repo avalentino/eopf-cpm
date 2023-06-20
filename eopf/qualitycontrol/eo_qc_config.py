@@ -46,6 +46,7 @@ class EOQCConfig(MutableMapping[str, EOQC]):
             self.id = qc_config["id"]
             self.default = qc_config["default"]
             self.product_type = qc_config["product_type"]
+            self.version = qc_config["version"]
             if qc_config.get("common_qc", False) is not False:
                 common_qc_paths = os.path.join(conf.qualitycontrol, qc_config["common_qc"])
                 with open(common_qc_paths, "r") as w:

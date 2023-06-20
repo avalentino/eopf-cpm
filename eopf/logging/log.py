@@ -5,18 +5,6 @@ from pathlib import Path
 from typing import Any, Optional, Union
 
 from eopf.conf import conf_loader, register_requested_parameter
-from eopf.exceptions import (
-    EOPCConfigFactoryNoDefaultConfiguration,
-    LoggingConfigurationDirDoesNotExist,
-    LoggingConfigurationFileTypeNotSupported,
-    LoggingConfigurationNotRegistered,
-    LoggingDictConfigurationInvalid,
-)
-from eopf.exceptions.warnings import (
-    LoggingDictConfigurationIsNotValid,
-    LoggingLevelIsNoneStandard,
-    NoLoggingConfigurationFile,
-)
 
 register_requested_parameter("logging_folder", None)
 

@@ -245,6 +245,7 @@ class EONetCDFDAttrAccessor(EOAccessor):
         # the outpute dict should only contain the keys retrieved
         # by the current accessor
         self.nc_attrs: Dict[str, Any] = dict()
+        self.LOGGER = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
 
     def _parse_attr_dict(self, attrs_mapping: Dict[str, Any]) -> None:
         from eopf.formatting import EOFormatterFactory

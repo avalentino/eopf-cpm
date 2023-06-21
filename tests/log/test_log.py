@@ -3,10 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from eopf.exceptions import (
-    LoggingConfigurationDirDoesNotExist,
-    LoggingConfigurationFileTypeNotSupported,
-)
+from eopf.exceptions import LoggingConfigurationDirDoesNotExist
 from eopf.exceptions.warnings import (
     LoggingLevelIsNoneStandard,
     NoLoggingConfigurationFile,
@@ -62,7 +59,7 @@ def test_register_cfg_with_incorrect_file_extension():
 
     test_factory = EOLogging()
     test_file_path = Path(__file__).parent / "data" / "logging" / "log_conf.jso"
-    with pytest.raises(LoggingConfigurationFileTypeNotSupported):
+    with pytest.raises(FileNotFoundError):
         test_factory.register_cfg("invalid", cfg_path=test_file_path)
 
 

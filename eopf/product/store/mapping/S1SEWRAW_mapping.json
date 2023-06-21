@@ -1,112 +1,10 @@
 {
     "recognition":{
-       "filename_pattern":"S1[A|B|C|D]_EW_RAW_.*SAFE",
+       "filename_pattern":"S1[A-D]_EW_RAW__0S.*SAFE",
        "product_type":"S1SEWRAW",
        "version":"TODO"
     },
     "data_mapping":[
-       {
-          "short_name":"packet_version",
-          "source_path":"s1*-??-*[!annot|index].dat:(0,3,3)",
-          "target_path":"/conditions/packet_version",
-          "item_format":"L0packetlist",
-          "accessor_config":{
-             "target_type":"l0_mapping/types/scalar_uint8"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"packet version number"
-             },
-             "dimensions":[
-                "one"
-             ]
-          }
-       },
-       {
-          "short_name":"packet_type",
-          "source_path":"s1*-??-*[!annot|index].dat:(3,4,1)",
-          "target_path":"/conditions/packet_type",
-          "item_format":"L0packetlist",
-          "accessor_config":{
-             "target_type":"l0_mapping/types/scalar_bool"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"packet type"
-             },
-             "dimensions":[
-                "one"
-             ]
-          }
-       },
-       {
-          "short_name":"secondary_header_flag",
-          "source_path":"s1*-??-*[!annot|index].dat:(4,5,1)",
-          "target_path":"/conditions/secondary_header_flag",
-          "item_format":"L0packetlist",
-          "accessor_config":{
-             "target_type":"l0_mapping/types/scalar_bool"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"secondary  header flag"
-             },
-             "dimensions":[
-                "one"
-             ]
-          }
-       },
-       {
-          "short_name":"PID",
-          "source_path":"s1*-??-*[!annot|index].dat:(5,12,7)",
-          "target_path":"/conditions/PID",
-          "item_format":"L0packetlist",
-          "accessor_config":{
-             "target_type":"l0_mapping/types/scalar_uint8"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"application process PID"
-             },
-             "dimensions":[
-                "one"
-             ]
-          }
-       },
-       {
-          "short_name":"PCAT",
-          "source_path":"s1*-??-*[!annot|index].dat:(12,16,4)",
-          "target_path":"/conditions/pcat",
-          "item_format":"L0packetlist",
-          "accessor_config":{
-             "target_type":"l0_mapping/types/scalar_uint8"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"pcat"
-             },
-             "dimensions":[
-                "one"
-             ]
-          }
-       },
-       {
-          "short_name":"sequence_flag",
-          "source_path":"s1*-??-*[!annot|index].dat:(16,18,2)",
-          "target_path":"/conditions/sequence_flag",
-          "item_format":"L0packetlist",
-          "accessor_config":{
-             "target_type":"l0_mapping/types/scalar_uint8"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"sequence flag"
-             },
-             "dimensions":[
-                "one"
-             ]
-          }
-       },
        {
           "short_name":"packet_sequence_count_hh",
           "source_path":"s1*-hh-*[!annot|index].dat:(18,32,14)",
@@ -121,14 +19,14 @@
                 "long_name":"packet sequence count"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
        {
           "short_name":"packet_data_length_hh",
           "source_path":"s1*-hh-*[!annot|index].dat:(32,48,16)",
-          "target_path":"/conditions/hh/packet_data_length",
+          "target_path":"/conditions/hh/packet_data_length_hh",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -139,14 +37,14 @@
                 "long_name":"packet data length"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
        {
           "short_name":"packet_sequence_count_hv",
           "source_path":"s1*-hv-*[!annot|index].dat:(18,32,14)",
-          "target_path":"/conditions/hv/packet_sequence_count",
+          "target_path":"/conditions/hv/packet_sequence_count_hv",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -157,14 +55,14 @@
                 "long_name":"packet sequence count"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
        {
           "short_name":"packet_data_length_hv",
           "source_path":"s1*-hv-*[!annot|index].dat:(32,48,16)",
-          "target_path":"/conditions/hv/packet_data_length",
+          "target_path":"/conditions/hv/packet_data_length_hv",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -175,14 +73,14 @@
                 "long_name":"packet data length"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
        {
           "short_name":"packet_sequence_count_vv",
           "source_path":"s1*-vv-*[!annot|index].dat:(18,32,14)",
-          "target_path":"/conditions/hh/packet_sequence_count",
+          "target_path":"/conditions/hh/packet_sequence_count_vv",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -193,14 +91,14 @@
                 "long_name":"packet sequence count"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
        {
           "short_name":"packet_data_length_vv",
           "source_path":"s1*-vv-*[!annot|index].dat:(32,48,16)",
-          "target_path":"/conditions/vv/packet_data_length",
+          "target_path":"/conditions/vv/packet_data_length_vv",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -211,14 +109,14 @@
                 "long_name":"packet data length"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
        {
           "short_name":"packet_sequence_count_vh",
           "source_path":"s1*-vh-*[!annot|index].dat:(18,32,14)",
-          "target_path":"/conditions/vh/packet_sequence_count",
+          "target_path":"/conditions/vh/packet_sequence_count_vh",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -229,14 +127,14 @@
                 "long_name":"packet sequence count"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
        {
           "short_name":"packet_data_length_vh",
           "source_path":"s1*-vh-*[!annot|index].dat:(32,48,16)",
-          "target_path":"/conditions/hh/packet_data_length",
+          "target_path":"/conditions/hh/packet_data_length_vh",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -247,14 +145,14 @@
                 "long_name":"packet data length"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
        {
           "short_name":"coarse_time_hh",
           "source_path":"s1*-hh-*[!annot|index].dat:(48,80,32)",
-          "target_path":"/coordinates/hh/coarse_time",
+          "target_path":"/coordinates/coarse_time_hh",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -265,14 +163,14 @@
                 "long_name":"coarse time"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
        {
           "short_name":"fine_time_hh",
           "source_path":"s1*-hh-*[!annot|index].dat:(80,96,16)",
-          "target_path":"/coordinates/hh/fine_time",
+          "target_path":"/coordinates/fine_time_hh",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -283,14 +181,14 @@
                 "long_name":"fine time"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
        {
           "short_name":"coarse_time_hv",
           "source_path":"s1*-hv-*[!annot|index].dat:(48,80,32)",
-          "target_path":"/coordinates/hv/coarse_time",
+          "target_path":"/coordinates/coarse_time_hv",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -301,14 +199,14 @@
                 "long_name":"coarse time"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
        {
           "short_name":"fine_time_hv",
           "source_path":"s1*-hv-*[!annot|index].dat:(80,96,16)",
-          "target_path":"/coordinates/hv/fine_time",
+          "target_path":"/coordinates/fine_time_hv",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -319,14 +217,14 @@
                 "long_name":"fine time"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
        {
           "short_name":"coarse_time_vv",
           "source_path":"s1*-vv-*[!annot|index].dat:(48,80,32)",
-          "target_path":"/coordinates/vv/coarse_time",
+          "target_path":"/coordinates/coarse_time_vv",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -337,14 +235,14 @@
                 "long_name":"coarse time"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
        {
           "short_name":"fine_time_vv",
           "source_path":"s1*-vv-*[!annot|index].dat:(80,96,16)",
-          "target_path":"/coordinates/vv/fine_time",
+          "target_path":"/coordinates/fine_time_vv",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -355,14 +253,14 @@
                 "long_name":"fine time"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
        {
           "short_name":"coarse_time_vh",
           "source_path":"s1*-vh-*[!annot|index].dat:(48,80,32)",
-          "target_path":"/coordinates/vh/coarse_time",
+          "target_path":"/coordinates/coarse_time_vh",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -373,14 +271,14 @@
                 "long_name":"coarse time"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
        {
           "short_name":"fine_time_vh",
           "source_path":"s1*-vh-*[!annot|index].dat:(80,96,16)",
-          "target_path":"/coordinates/vh/fine_time",
+          "target_path":"/coordinates/fine_time_vh",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -391,171 +289,14 @@
                 "long_name":"fine time"
              },
              "dimensions":[
-                "packet_number_vh"
-             ]
-          }
-       },
-       {
-          "short_name":"sync_marker",
-          "source_path":"s1*-??-*[!annot|index].dat:(96,128,32)",
-          "target_path":"/conditions/sync_marker",
-          "item_format":"L0packetlist",
-          "accessor_config":{
-             "target_type":"l0_mapping/types/scalar_uint32"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"sync marker"
-             },
-             "dimensions":[
-                "one"
-             ]
-          }
-       },
-       {
-          "short_name":"datatake_id",
-          "source_path":"s1*-??-*[!annot|index].dat:(128,160,32)",
-          "target_path":"/conditions/datatake_id",
-          "item_format":"L0packetlist",
-          "accessor_config":{
-             "target_type":"l0_mapping/types/scalar_uint32"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"datatake id"
-             },
-             "dimensions":[
-                "one"
-             ]
-          }
-       },
-       {
-          "short_name":"ecc_number",
-          "source_path":"s1*-??-*[!annot|index].dat:(160,168,8)",
-          "target_path":"/conditions/ecc_number",
-          "item_format":"L0packetlist",
-          "accessor_config":{
-             "target_type":"l0_mapping/types/scalar_uint8"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"ecc number"
-             },
-             "dimensions":[
-                "one"
-             ]
-          }
-       },
-       {
-          "short_name":"test_mode",
-          "source_path":"s1*-??-*[!annot|index].dat:(169,172,3)",
-          "target_path":"/conditions/test_mode",
-          "item_format":"L0packetlist",
-          "accessor_config":{
-             "target_type":"l0_mapping/types/scalar_uint8"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"test mode"
-             },
-             "dimensions":[
-                "one"
-             ]
-          }
-       },
-       {
-          "short_name":"rx_channel_hh",
-          "source_path":"s1*-hh-*[!annot|index].dat:(172,176,4)",
-          "target_path":"/conditions/hh/rx_channel",
-          "is_optional":true,
-          "item_format":"L0packetlist",
-          "accessor_config":{
-             "target_type":"l0_mapping/types/scalar_uint8"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"rxchannel id hh"
-             },
-             "dimensions":[
-                "one"
-             ]
-          }
-       },
-       {
-          "short_name":"rx_channel_hv",
-          "source_path":"s1*-hv-*[!annot|index].dat:(172,176,4)",
-          "target_path":"/conditions/hv/rx_channel",
-          "is_optional":true,
-          "item_format":"L0packetlist",
-          "accessor_config":{
-             "target_type":"l0_mapping/types/scalar_uint8"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"rxchannel id hv"
-             },
-             "dimensions":[
-                "one"
-             ]
-          }
-       },
-       {
-          "short_name":"rx_channel_vv",
-          "source_path":"s1*-vv-*[!annot|index].dat:(172,176,4)",
-          "target_path":"/conditions/vv/rx_channel",
-          "is_optional":true,
-          "item_format":"L0packetlist",
-          "accessor_config":{
-             "target_type":"l0_mapping/types/scalar_uint8"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"rxchannel id vv"
-             },
-             "dimensions":[
-                "one"
-             ]
-          }
-       },
-       {
-          "short_name":"rx_channel_vh",
-          "source_path":"s1*-??-*[!annot|index].dat:(172,176,4)",
-          "target_path":"/conditions/vh/rx_channel",
-          "item_format":"L0packetlist",
-          "is_optional":true,
-          "accessor_config":{
-             "target_type":"l0_mapping/types/scalar_uint8"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"rxchannel id vh"
-             },
-             "dimensions":[
-                "one"
-             ]
-          }
-       },
-       {
-          "short_name":"instrument_configuration_id",
-          "source_path":"s1*-??-*[!annot|index].dat:(176,208,32)",
-          "target_path":"/conditions/instrument_configuration_id",
-          "item_format":"L0packetlist",
-          "accessor_config":{
-             "target_type":"l0_mapping/types/scalar_uint32"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"instrument configuration id"
-             },
-             "dimensions":[
-                "one"
+                "packet_total_number_vh"
              ]
           }
        },
        {
           "short_name":"dataword_index_hh",
           "source_path":"s1*-hh-*[!annot|index].dat:(208,216,8)",
-          "target_path":"/coordinates/hh/dataword_index",
+          "target_path":"/coordinates/dataword_index_hh",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -563,17 +304,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"dataword index"
+                "long_name":"data word index"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
        {
           "short_name":"dataword_index_hv",
           "source_path":"s1*-hv-*[!annot|index].dat:(208,216,8)",
-          "target_path":"/coordinates/hv/dataword_index",
+          "target_path":"/coordinates/dataword_index_hv",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -581,17 +322,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"dataword index"
+                "long_name":"data word index"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
        {
           "short_name":"dataword_index_vv",
           "source_path":"s1*-vv-*[!annot|index].dat:(208,216,8)",
-          "target_path":"/coordinates/vv/dataword_index",
+          "target_path":"/coordinates/dataword_index_vv",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -599,17 +340,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"dataword index"
+                "long_name":"data word index"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
        {
           "short_name":"dataword_index_vh",
           "source_path":"s1*-vh-*[!annot|index].dat:(208,216,8)",
-          "target_path":"/coordinates/vh/dataword_index",
+          "target_path":"/coordinates/dataword_index_vh",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -617,17 +358,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"dataword index"
+                "long_name":"data word index"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
        {
           "short_name":"dataword_hh",
           "source_path":"s1*-hh-*[!annot|index].dat:(216,232,16)",
-          "target_path":"/coordinates/hh/dataword",
+          "target_path":"/coordinates/dataword_hh",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -635,17 +376,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"dataword"
+                "long_name":"data word"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
        {
           "short_name":"dataword_hv",
           "source_path":"s1*-hv-*[!annot|index].dat:(216,232,16)",
-          "target_path":"/coordinates/hv/dataword",
+          "target_path":"/coordinates/dataword_hv",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -653,17 +394,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"dataword"
+                "long_name":"data word"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
        {
           "short_name":"dataword_vv",
           "source_path":"s1*-vv-*[!annot|index].dat:(216,232,16)",
-          "target_path":"/coordinates/vv/dataword",
+          "target_path":"/coordinates/dataword_vv",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -671,17 +412,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"dataword"
+                "long_name":"data word"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
        {
           "short_name":"dataword_vh",
           "source_path":"s1*-vh-*[!annot|index].dat:(216,232,16)",
-          "target_path":"/coordinates/hh/dataword",
+          "target_path":"/coordinates/dataword_vh",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -689,17 +430,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"dataword"
+                "long_name":"data word"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
        {
           "short_name":"space_packet_count_hh",
           "source_path":"s1*-hh-*[!annot|index].dat:(232,264,32)",
-          "target_path":"/conditions/hh/space_packet_count",
+          "target_path":"/conditions/hh/space_packet_count_hh",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -707,17 +448,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"space packet count"
+                "long_name":"source packet count"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
        {
           "short_name":"space_packet_count_hv",
           "source_path":"s1*-hv-*[!annot|index].dat:(232,264,32)",
-          "target_path":"/conditions/hv/space_packet_count",
+          "target_path":"/conditions/hv/space_packet_count_hv",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -725,17 +466,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"space packet count"
+                "long_name":"source packet count"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
        {
           "short_name":"space_packet_count_vv",
           "source_path":"s1*-vv-*[!annot|index].dat:(232,264,32)",
-          "target_path":"/conditions/vv/space_packet_count",
+          "target_path":"/conditions/vv/space_packet_count_vv",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -743,17 +484,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"space packet count"
+                "long_name":"source packet count"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
        {
           "short_name":"space_packet_count_vh",
           "source_path":"s1*-vh-*[!annot|index].dat:(232,264,32)",
-          "target_path":"/conditions/vh/space_packet_count",
+          "target_path":"/conditions/vh/space_packet_count_vh",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -761,17 +502,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"space packet count"
+                "long_name":"source packet count"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
        {
           "short_name":"pri_count_hh",
           "source_path":"s1*-hh-*[!annot|index].dat:(264,296,32)",
-          "target_path":"/conditions/hh/pri_count",
+          "target_path":"/conditions/hh/pri_count_hh",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -779,17 +520,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"pri count"
+                "long_name":"pulse repetition interval count"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
        {
           "short_name":"pri_count_hv",
           "source_path":"s1*-hv-*[!annot|index].dat:(264,296,32)",
-          "target_path":"/conditions/hv/pri_count",
+          "target_path":"/conditions/hv/pri_count_hv",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -797,17 +538,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"pri count"
+                "long_name":"pulse repetition interval count"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
        {
           "short_name":"pri_count_vv",
           "source_path":"s1*-vv-*[!annot|index].dat:(264,296,32)",
-          "target_path":"/conditions/vv/pri_count",
+          "target_path":"/conditions/vv/pri_count_vv",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -815,17 +556,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"pri count"
+                "long_name":"pulse repetition interval count"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
        {
           "short_name":"pri_count_vh",
           "source_path":"s1*-vh-*[!annot|index].dat:(264,296,32)",
-          "target_path":"/conditions/vh/pri_count",
+          "target_path":"/conditions/vh/pri_count_vh",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -833,17 +574,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"pri count"
+                "long_name":"pulse repetition interval count"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
        {
           "short_name":"error_flag_hh",
           "source_path":"s1*-hh-*[!annot|index].dat:(296,297,1)",
-          "target_path":"/conditions/hh/error_flag",
+          "target_path":"/quality/error_flag_hh",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -851,17 +592,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"error flag"
+                "long_name":"parity error flag (0: nominal condition; 1: packet should be discarded)"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
        {
           "short_name":"error_flag_hv",
           "source_path":"s1*-hv-*[!annot|index].dat:(296,297,1)",
-          "target_path":"/conditions/hv/error_flag",
+          "target_path":"/quality/error_flag_hv",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -869,17 +610,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"error flag"
+                "long_name":"parity error flag (0: nominal condition; 1: packet should be discarded)"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
        {
           "short_name":"error_flag_vv",
           "source_path":"s1*-vv-*[!annot|index].dat:(296,297,1)",
-          "target_path":"/conditions/vv/error_flag",
+          "target_path":"/quality/error_flag_vv",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -887,17 +628,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"error flag"
+                "long_name":"parity error flag (0: nominal condition; 1: packet should be discarded)"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
        {
           "short_name":"error_flag_vh",
           "source_path":"s1*-vh-*[!annot|index].dat:(296,297,1)",
-          "target_path":"/conditions/vh/error_flag",
+          "target_path":"/quality/error_flag_vh",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -905,10 +646,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"error flag"
+                "long_name":"parity error flag (0: nominal condition; 1: packet should be discarded)"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
@@ -923,10 +664,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"baq mode"
+                "long_name":"block adaptive quantization mode"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
@@ -941,10 +682,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"baq length"
+                "long_name":"block adaptive quantization length"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
@@ -959,10 +700,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"baq mode"
+                "long_name":"block adaptive quantization mode"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
@@ -977,10 +718,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"baq length"
+                "long_name":"block adaptive quantization length"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
@@ -995,10 +736,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"baq mode"
+                "long_name":"block adaptive quantization mode"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
@@ -1013,10 +754,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"baq length"
+                "long_name":"block adaptive quantization length"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
@@ -1031,10 +772,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"baq mode"
+                "long_name":"block adaptive quantization mode"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
@@ -1049,10 +790,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"baq length"
+                "long_name":"block adaptive quantization length"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
@@ -1070,7 +811,7 @@
                 "long_name":"range decimation"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
@@ -1088,7 +829,7 @@
                 "long_name":"range decimation"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
@@ -1106,7 +847,7 @@
                 "long_name":"range decimation"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
@@ -1124,7 +865,7 @@
                 "long_name":"range decimation"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
@@ -1139,10 +880,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"rx_gain"
+                "long_name":"receive gain"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
@@ -1157,10 +898,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"rx_gain"
+                "long_name":"receive gain"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
@@ -1175,10 +916,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"rx_gain"
+                "long_name":"receive gain"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
@@ -1193,10 +934,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"rx_gain"
+                "long_name":"receive gain"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
@@ -1211,10 +952,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"tx ramp rate"
+                "long_name":"transmit ramp rate"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
@@ -1229,10 +970,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"tx ramp rate"
+                "long_name":"transmit ramp rate"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
@@ -1247,10 +988,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"tx ramp rate"
+                "long_name":"transmit ramp rate"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
@@ -1265,10 +1006,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"tx ramp rate"
+                "long_name":"transmit ramp rate"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
@@ -1283,10 +1024,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"tx pulse start frequency"
+                "long_name":"transmit pulse start frequency"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
@@ -1301,10 +1042,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"tx pulse start frequency"
+                "long_name":"transmit pulse start frequency"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
@@ -1319,10 +1060,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"tx pulse start frequency"
+                "long_name":"transmit pulse start frequency"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
@@ -1337,10 +1078,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"tx pulse start frequency"
+                "long_name":"transmit pulse start frequency"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
@@ -1355,10 +1096,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"tx pulse length"
+                "long_name":"transmit pulse length"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
@@ -1373,10 +1114,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"tx pulse length"
+                "long_name":"transmit pulse length"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
@@ -1391,10 +1132,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"tx pulse length"
+                "long_name":"transmit pulse length"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
@@ -1409,10 +1150,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"tx pulse length"
+                "long_name":"transmit pulse length"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
@@ -1430,7 +1171,7 @@
                 "long_name":"rank"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
@@ -1448,7 +1189,7 @@
                 "long_name":"rank"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
@@ -1466,7 +1207,7 @@
                 "long_name":"rank"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
@@ -1484,7 +1225,7 @@
                 "long_name":"rank"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
@@ -1499,10 +1240,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"pri"
+                "long_name":"pulse repetition interval"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
@@ -1517,10 +1258,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"pri"
+                "long_name":"pulse repetition interval"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
@@ -1535,10 +1276,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"pri"
+                "long_name":"pulse repetition interval"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
@@ -1553,10 +1294,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"pri"
+                "long_name":"pulse repetition interval"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
@@ -1571,10 +1312,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"swst"
+                "long_name":"sampling window start time"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
@@ -1589,10 +1330,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"swst"
+                "long_name":"sampling window start time"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
@@ -1607,10 +1348,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"swst"
+                "long_name":"sampling window start time"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
@@ -1625,10 +1366,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"swst"
+                "long_name":"sampling window start time"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
@@ -1643,10 +1384,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"swl"
+                "long_name":"sampling window length"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
@@ -1661,10 +1402,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"swl"
+                "long_name":"sampling window length"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
@@ -1679,10 +1420,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"swl"
+                "long_name":"sampling window length"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
@@ -1697,10 +1438,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"swl"
+                "long_name":"sampling window length"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
@@ -1715,11 +1456,11 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"ssb message"
+                "long_name":"setting selector bus message"
              },
              "dimensions":[
-                "packet_number_hh",
-                "sbb_msg_num"
+                "packet_total_number_hh",
+                "ssb_msg_num"
              ]
           }
        },
@@ -1734,11 +1475,11 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"ssb message"
+                "long_name":"setting selector bus message"
              },
              "dimensions":[
-                "packet_number_hv",
-                "sbb_msg_num"
+                "packet_total_number_hv",
+                "ssb_msg_num"
              ]
           }
        },
@@ -1753,11 +1494,11 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"ssb message"
+                "long_name":"setting selector bus message"
              },
              "dimensions":[
-                "packet_number_vv",
-                "sbb_msg_num"
+                "packet_total_number_vv",
+                "ssb_msg_num"
              ]
           }
        },
@@ -1772,11 +1513,11 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"ssb message"
+                "long_name":"setting selector bus message"
              },
              "dimensions":[
-                "packet_number_vh",
-                "sbb_msg_num"
+                "packet_total_number_vh",
+                "ssb_msg_num"
              ]
           }
        },
@@ -1791,10 +1532,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"number_of_quads"
+                "long_name":"number of quads"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
@@ -1809,10 +1550,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"number_of_quads"
+                "long_name":"number of quads"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
@@ -1827,10 +1568,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"number_of_quads"
+                "long_name":"number of quads"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
@@ -1845,17 +1586,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"number_of_quads"
+                "long_name":"number of quads"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
        {
           "short_name":"user_data_hh",
           "source_path":"s1*-hh-*[!annot|index].dat:(544,None,-1)",
-          "target_path":"/measurements/hh/user_data",
+          "target_path":"/measurements/user_data_hh",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -1866,7 +1607,7 @@
                 "long_name":"user data packet"
              },
              "dimensions":[
-                "packet_number_hh",
+                "packet_total_number_hh",
                 "max_data_length_hh"
              ]
           }
@@ -1874,7 +1615,7 @@
        {
           "short_name":"user_data_hv",
           "source_path":"s1*-hv-*[!annot|index].dat:(544,None,-1)",
-          "target_path":"/measurements/hv/user_data",
+          "target_path":"/measurements/user_data_hv",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -1885,7 +1626,7 @@
                 "long_name":"user data packet"
              },
              "dimensions":[
-                "packet_number_hv",
+                "packet_total_number_hv",
                 "max_data_length_hv"
              ]
           }
@@ -1893,7 +1634,7 @@
        {
           "short_name":"user_data_vv",
           "source_path":"s1*-vv-*[!annot|index].dat:(544,None,-1)",
-          "target_path":"/measurements/vv/user_data",
+          "target_path":"/measurements/user_data_vv",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -1904,7 +1645,7 @@
                 "long_name":"user data packet"
              },
              "dimensions":[
-                "packet_number_vv",
+                "packet_total_number_vv",
                 "max_data_length_vv"
              ]
           }
@@ -1912,7 +1653,7 @@
        {
           "short_name":"user_data_vh",
           "source_path":"s1*-vh-*[!annot|index].dat:(544,None,-1)",
-          "target_path":"/measurements/vh/user_data",
+          "target_path":"/measurements/user_data_vh",
           "is_optional":true,
           "item_format":"L0packetlist",
           "accessor_config":{
@@ -1923,7 +1664,7 @@
                 "long_name":"user data packet"
              },
              "dimensions":[
-                "packet_number_vh",
+                "packet_total_number_vh",
                 "max_data_length_vh"
              ]
           }
@@ -1931,7 +1672,7 @@
        {
           "short_name":"sensing_time_days_hh",
           "source_path":"s1*-hh-*-annot.dat:(0,16,26)",
-          "target_path":"/coordinates/sensing_time/hh/days",
+          "target_path":"/coordinates/sensing_time_days_hh",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -1939,17 +1680,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"sensing time days"
+                "long_name":"sensing time days elapsed since 01-01-2000"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
        {
           "short_name":"sensing_time_days_hv",
           "source_path":"s1*-hv-*-annot.dat:(0,16,26)",
-          "target_path":"/coordinates/sensing_time/hv/days",
+          "target_path":"/coordinates/sensing_time_days_hv",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -1957,17 +1698,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"sensing time days"
+                "long_name":"sensing time days elapsed since 01-01-2000"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
        {
           "short_name":"sensing_time_days_vv",
           "source_path":"s1*-vv-*-annot.dat:(0,16,26)",
-          "target_path":"/coordinates/sensing_time/vv/days",
+          "target_path":"/coordinates/sensing_time_days_vv",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -1975,17 +1716,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"sensing time days"
+                "long_name":"sensing time days elapsed since 01-01-2000"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
        {
           "short_name":"sensing_time_days_vh",
           "source_path":"s1*-vh-*-annot.dat:(0,16,26)",
-          "target_path":"/coordinates/sensing_time/vh/days",
+          "target_path":"/coordinates/sensing_time_days_vh",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -1993,17 +1734,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"sensing time days"
+                "long_name":"sensing time days elapsed since 01-01-2000"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
        {
           "short_name":"sensing_time_millisec_hh",
           "source_path":"s1*-hh-*-annot.dat:(16,48,26)",
-          "target_path":"/coordinates/sensing_time/hh/millisec",
+          "target_path":"/coordinates/sensing_time_millisec_hh",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2011,17 +1752,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"sensing time millisec"
+                "long_name":"sensing time milliseconds elapsed since the beginning of day"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
        {
           "short_name":"sensing_time_millisec_hv",
           "source_path":"s1*-hv-*-annot.dat:(16,48,26)",
-          "target_path":"/coordinates/sensing_time/hv/millisec",
+          "target_path":"/coordinates/sensing_time_millisec_hv",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2029,17 +1770,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"sensing time millisec"
+                "long_name":"sensing time milliseconds elapsed since the beginning of day"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
        {
           "short_name":"sensing_time_millisec_vv",
           "source_path":"s1*-vv-*-annot.dat:(16,48,26)",
-          "target_path":"/coordinates/sensing_time/vv/millisec",
+          "target_path":"/coordinates/sensing_time_millisec_vv",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2047,17 +1788,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"sensing time millisec"
+                "long_name":"sensing time milliseconds elapsed since the beginning of day"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
        {
           "short_name":"sensing_time_millisec_vh",
           "source_path":"s1*-vh-*-annot.dat:(16,48,26)",
-          "target_path":"/coordinates/sensing_time/vh/millisec",
+          "target_path":"/coordinates/sensing_time_millisec_vh",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2065,17 +1806,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"sensing time millisec"
+                "long_name":"sensing time milliseconds elapsed since the beginning of day"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
        {
           "short_name":"sensing_time_microsec_hh",
           "source_path":"s1*-hh-*-annot.dat:(48,64,26)",
-          "target_path":"/coordinates/sensing_time/hh/microsec",
+          "target_path":"/coordinates/sensing_time_microsec_hh",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2083,17 +1824,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"sensing time microsec"
+                "long_name":"sensing time microseconds"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
        {
           "short_name":"sensing_time_microsec_hv",
           "source_path":"s1*-hv-*-annot.dat:(48,64,26)",
-          "target_path":"/coordinates/sensing_time/hv/microsec",
+          "target_path":"/coordinates/sensing_time_microsec_hv",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2101,17 +1842,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"sensing time microsec"
+                "long_name":"sensing time microseconds"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
        {
           "short_name":"sensing_time_microsec_vv",
           "source_path":"s1*-vv-*-annot.dat:(48,64,26)",
-          "target_path":"/coordinates/sensing_time/vv/microsec",
+          "target_path":"/coordinates/sensing_time_microsec_vv",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2119,17 +1860,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"sensing time microsec"
+                "long_name":"sensing time microseconds"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
        {
           "short_name":"sensing_time_microsec_vh",
           "source_path":"s1*-vh-*-annot.dat:(48,64,26)",
-          "target_path":"/coordinates/sensing_time/vh/microsec",
+          "target_path":"/coordinates/sensing_time_microsec_vh",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2137,17 +1878,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"sensing time microsec"
+                "long_name":"sensing time microseconds"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
        {
           "short_name":"downlink_time_days_hh",
           "source_path":"s1*-hh-*-annot.dat:(64,80,26)",
-          "target_path":"/coordinates/downlink_time/hh/days",
+          "target_path":"/coordinates/downlink_time_days_hh",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2155,17 +1896,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"downlink time days"
+                "long_name":"downlink time days elapsed since 20000101"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
        {
           "short_name":"downlink_time_days_hv",
           "source_path":"s1*-hv-*-annot.dat:(64,80,26)",
-          "target_path":"/coordinates/downlink_time/hv/days",
+          "target_path":"/coordinates/downlink_time_days_hv",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2173,17 +1914,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"downlink time days"
+                "long_name":"downlink time days elapsed since 20000101"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
        {
           "short_name":"downlink_time_days_vv",
           "source_path":"s1*-vv-*-annot.dat:(64,80,26)",
-          "target_path":"/coordinates/downlink_time/vv/days",
+          "target_path":"/coordinates/downlink_time_days_vv",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2191,17 +1932,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"downlink time days"
+                "long_name":"downlink time days elapsed since 20000101"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
        {
           "short_name":"downlink_time_days_vh",
           "source_path":"s1*-vh-*-annot.dat:(64,80,26)",
-          "target_path":"/coordinates/downlink_time/vh/days",
+          "target_path":"/coordinates/downlink_time_days_vh",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2209,17 +1950,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"downlink time days"
+                "long_name":"downlink time days elapsed since 20000101"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
        {
           "short_name":"downlink_time_millisec_hh",
           "source_path":"s1*-hh-*-annot.dat:(80,112,26)",
-          "target_path":"/coordinates/downlink_time/hh/millisec",
+          "target_path":"/coordinates/downlink_time_millisec_hh",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2227,17 +1968,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"downlink time millisec"
+                "long_name":"downlink time milliseconds elapsed since the beginning of day"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
        {
           "short_name":"downlink_time_millisec_hv",
           "source_path":"s1*-hv-*-annot.dat:(80,112,26)",
-          "target_path":"/coordinates/downlink_time/hv/millisec",
+          "target_path":"/coordinates/downlink_time_millisec_hv",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2245,17 +1986,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"downlink time millisec"
+                "long_name":"downlink time milliseconds elapsed since the beginning of day"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
        {
           "short_name":"downlink_time_millisec_vv",
           "source_path":"s1*-vv-*-annot.dat:(80,112,26)",
-          "target_path":"/coordinates/downlink_time/vv/millisec",
+          "target_path":"/coordinates/downlink_time_millisec_vv",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2263,17 +2004,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"downlink time millisec"
+                "long_name":"downlink time milliseconds elapsed since the beginning of day"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
        {
           "short_name":"downlink_time_millisec_vh",
           "source_path":"s1*-vh-*-annot.dat:(80,112,26)",
-          "target_path":"/coordinates/downlink_time/vh/millisec",
+          "target_path":"/coordinates/downlink_time_millisec_vh",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2281,17 +2022,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"sensing time millisec"
+                "long_name":"sensing time milliseconds elapsed since the beginning of day"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
        {
           "short_name":"downlink_time_microsec_hh",
           "source_path":"s1*-hh-*-annot.dat:(112,128,26)",
-          "target_path":"/coordinates/downlink_time/hh/microsec",
+          "target_path":"/coordinates/downlink_time_microsec_hh",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2299,17 +2040,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"sensing time microsec"
+                "long_name":"sensing time microseconds"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
        {
           "short_name":"downlink_time_microsec_hv",
           "source_path":"s1*-hv-*-annot.dat:(112,128,26)",
-          "target_path":"/coordinates/downlink_time/hv/microsec",
+          "target_path":"/coordinates/downlink_time_microsec_hv",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2317,17 +2058,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"downlink time microsec"
+                "long_name":"downlink time microseconds"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
        {
           "short_name":"downlink_time_microsec_vv",
           "source_path":"s1*-vv-*-annot.dat:(112,128,26)",
-          "target_path":"/coordinates/downlink_time/vv/microsec",
+          "target_path":"/coordinates/downlink_time_microsec_vv",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2335,17 +2076,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"downlink time microsec"
+                "long_name":"downlink time microseconds"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
        {
           "short_name":"downlink_time_microsec_vh",
           "source_path":"s1*-vh-*-annot.dat:(112,128,26)",
-          "target_path":"/coordinates/downlink_time/vh/microsec",
+          "target_path":"/coordinates/downlink_time_microsec_vh",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2353,10 +2094,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"downlink time microsec"
+                "long_name":"downlink time microseconds"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
@@ -2371,10 +2112,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"frames hh"
+                "long_name":"number of transfer frames containing the current packet hh"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
@@ -2389,10 +2130,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"frames hv"
+                "long_name":"number of transfer frames containing the current packet hv"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
@@ -2407,10 +2148,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"frames vv"
+                "long_name":"number of transfer frames containing the current packet vv"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
@@ -2425,10 +2166,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"frames vh"
+                "long_name":"number of transfer frames containing the current packet vh"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
@@ -2443,10 +2184,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"missing frames hh"
+                "long_name":"number of missing transfer frames containing the current packet hh"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
@@ -2461,10 +2202,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"missing frames hv"
+                "long_name":"number of missing transfer frames containing the current packet hv"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
@@ -2479,10 +2220,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"missing frames vv"
+                "long_name":"number of missing transfer frames containing the current packet vv"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
@@ -2497,17 +2238,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"missing frames vh"
+                "long_name":"number of missing transfer frames containing the current packet vh"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
        {
           "short_name":"crc_flag_hh",
           "source_path":"s1*-hh-*-annot.dat:(176,184,26)",
-          "target_path":"/conditions/hh/crc_flag",
+          "target_path":"/quality/crc_flag_hh",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2515,17 +2256,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"crc flag hh"
+                "long_name":"crc error flag indicating detection of crc error in packet hh"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
        {
           "short_name":"crc_flag_hv",
           "source_path":"s1*-hv-*-annot.dat:(176,184,26)",
-          "target_path":"/conditions/hv/crc_flag",
+          "target_path":"/quality/crc_flag_hv",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2533,17 +2274,17 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"crc flag hv"
+                "long_name":"crc error flag indicating detection of crc error in packet hv"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
        {
           "short_name":"crc_flag_vv",
           "source_path":"s1*-vv-*-annot.dat:(176,184,26)",
-          "target_path":"/conditions/vv/crc_flag",
+          "target_path":"/quality/crc_flag_vv",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2551,16 +2292,16 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"crc flag vv"
+                "long_name":"crc error flag indicating detection of crc error in packet vv"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },       {
           "short_name":"crc_flag_vh",
           "source_path":"s1*-vh-*-annot.dat:(176,184,26)",
-          "target_path":"/conditions/vh/crc_flag",
+          "target_path":"/quality/crc_flag_vh",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2568,10 +2309,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"crc flag vh"
+                "long_name":"crc error flag indicating detection of crc error in packet vh"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
@@ -2586,10 +2327,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"vcid present flag hh"
+                "long_name":"flag set to 1 if vcid field contains vcid, 0 otherwise (hh)"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
@@ -2604,10 +2345,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"vcid present flag hv"
+                "long_name":"flag set to 1 if vcid field contains vcid, 0 otherwise (hv)"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },      {
@@ -2621,10 +2362,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"vcid present flag vv"
+                "long_name":"flag set to 1 if vcid field contains vcid, 0 otherwise (vv)"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },      {
@@ -2638,10 +2379,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"vcid present flag vh"
+                "long_name":"flag set to 1 if vcid field contains vcid, 0 otherwise (vh)"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
@@ -2656,10 +2397,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"vcid hh"
+                "long_name":"virtual channel identifier for which the hh packet was multiplexed onto"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
@@ -2674,10 +2415,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"vcid hv"
+                "long_name":"virtual channel identifier for which the hv packet was multiplexed onto"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
@@ -2692,10 +2433,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"vcid vv"
+                "long_name":"virtual channel identifier for which the vv packet was multiplexed onto"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
@@ -2710,10 +2451,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"vcid vh"
+                "long_name":"virtual channel identifier for which the vh packet was multiplexed onto"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
@@ -2728,10 +2469,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"channel hh from annotation"
+                "long_name":"hh channel information: 01 (binary) = C1, 10 (binary) = C2"
              },
              "dimensions":[
-                "packet_number_hh"
+                "packet_total_number_hh"
              ]
           }
        },
@@ -2746,10 +2487,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"channel hv from annotation"
+                "long_name":"hv channel information: 01 (binary) = C1, 10 (binary) = C2"
              },
              "dimensions":[
-                "packet_number_hv"
+                "packet_total_number_hv"
              ]
           }
        },
@@ -2764,10 +2505,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"channel vv from annotation"
+                "long_name":"vv channel information: 01 (binary) = C1, 10 (binary) = C2"
              },
              "dimensions":[
-                "packet_number_vv"
+                "packet_total_number_vv"
              ]
           }
        },
@@ -2782,10 +2523,10 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"channel vh from annotation"
+                "long_name":"vh channel information: 01 (binary) = C1, 10 (binary) = C2"
              },
              "dimensions":[
-                "packet_number_vh"
+                "packet_total_number_vh"
              ]
           }
        },
@@ -2801,7 +2542,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index date and time JDM1950 hh"
+                "long_name":"acquisition time of the first hh packet of the block (UTC, expressed as MJD 1950)"
              },
              "dimensions":[
                 "index_number_hh"
@@ -2819,7 +2560,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index delta time hh"
+                "long_name":"delta time between hh packets (applicable within current block but variable among blocks) expressed in milliseconds and fractions"
              },
              "dimensions":[
                 "index_number_hh"
@@ -2837,7 +2578,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index delta size hh"
+                "long_name":"size in bytes of the hh packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)"
              },
              "dimensions":[
                 "index_number_hh"
@@ -2845,9 +2586,9 @@
           }
        },
        {
-          "short_name":"index_data_units_offset_hh",
+          "short_name":"index_data_offset_hh",
           "source_path":"s1*-hh-*-index.dat:(160,192,36)",
-          "target_path":"/conditions/index/hh/data_units_offset",
+          "target_path":"/conditions/index/hh/data_offset",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2855,7 +2596,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index data units offset hh"
+                "long_name":"offset (expressed as number of packets) of the first hh packet of the block from the start of data object"
              },
              "dimensions":[
                 "index_number_hh"
@@ -2873,7 +2614,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index byte offset hh"
+                "long_name":"offset (expressed as number of bytes) of the first hh packet of the block from the start of data object"
              },
              "dimensions":[
                 "index_number_hh"
@@ -2891,7 +2632,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index variable size flag hh"
+                "long_name":"flag set to 1 if the hh packet size is variable"
              },
              "dimensions":[
                 "index_number_hh"
@@ -2910,7 +2651,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index date and time JDM1950 vh"
+                "long_name":"acquisition time of the first vh packet of the block (UTC, expressed as MJD 1950))"
              },
              "dimensions":[
                 "index_number_vh"
@@ -2928,7 +2669,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index delta time vh"
+                "long_name":"delta time between vh packets (applicable within current block but variable among blocks) expressed in milliseconds and fractions"
              },
              "dimensions":[
                 "index_number_vh"
@@ -2946,7 +2687,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index delta size vh"
+                "long_name":"size in bytes of the vh packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)"
              },
              "dimensions":[
                 "index_number_vh"
@@ -2954,9 +2695,9 @@
           }
        },
        {
-          "short_name":"index_data_units_offset_vh",
+          "short_name":"index_data_offset_vh",
           "source_path":"s1*-vh-*-index.dat:(160,192,36)",
-          "target_path":"/conditions/index/vh/data_units_offset",
+          "target_path":"/conditions/index/vh/data_offset",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -2964,7 +2705,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index data units offset vh"
+                "long_name":"offset (expressed as number of packets) of the first vh packet of the block from the start of data object"
              },
              "dimensions":[
                 "index_number_vh"
@@ -2982,7 +2723,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index byte offset vh"
+                "long_name":"offset (expressed as number of bytes) of the first vh packet of the block from the start of data object"
              },
              "dimensions":[
                 "index_number_vh"
@@ -3000,7 +2741,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index variable size flag vh"
+                "long_name":"flag set to 1 if the vh packet size is variable"
              },
              "dimensions":[
                 "index_number_vh"
@@ -3019,7 +2760,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index date and time JDM1950 vv"
+                "long_name":"acquisition time of the first vv packet of the block (UTC, expressed as MJD 1950)"
              },
              "dimensions":[
                 "index_number_vv"
@@ -3037,7 +2778,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index delta time vv"
+                "long_name":"delta time between vv packets (applicable within current block but variable among blocks) expressed in milliseconds and fractions"
              },
              "dimensions":[
                 "index_number_vv"
@@ -3055,7 +2796,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index delta size vv"
+                "long_name":"size in bytes of the vv packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)"
              },
              "dimensions":[
                 "index_number_vv"
@@ -3063,9 +2804,9 @@
           }
        },
        {
-          "short_name":"index_data_units_offset_vv",
+          "short_name":"index_data_offset_vv",
           "source_path":"s1*-vv-*-index.dat:(160,192,36)",
-          "target_path":"/conditions/index/vv/data_units_offset",
+          "target_path":"/conditions/index/vv/data_offset",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -3073,7 +2814,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index data units offset vv"
+                "long_name":"offset (expressed as number of packets) of the first vv packet of the block from the start of data object"
              },
              "dimensions":[
                 "index_number_vv"
@@ -3091,7 +2832,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index byte offset vv"
+                "long_name":"offset (expressed as number of bytes) of the first vv packet of the block from the start of data object"
              },
              "dimensions":[
                 "index_number_vv"
@@ -3109,7 +2850,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index variable size flag vv"
+                "long_name":"flag set to 1 if the vv packet size is variable"
              },
              "dimensions":[
                 "index_number_vv"
@@ -3128,7 +2869,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index date and time JDM1950 hv"
+                "long_name":"acquisition time of the first hv packet of the block (UTC, expressed as MJD 1950)"
              },
              "dimensions":[
                 "index_number_hv"
@@ -3146,7 +2887,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index delta time hv"
+                "long_name":"delta time between hv packets (applicable within current block but variable among blocks) expressed in milliseconds and fractions"
              },
              "dimensions":[
                 "index_number_hv"
@@ -3164,7 +2905,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index delta size hv"
+                "long_name":"size in bytes of the hv packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)"
              },
              "dimensions":[
                 "index_number_hv"
@@ -3172,9 +2913,9 @@
           }
        },
        {
-          "short_name":"index_data_units_offset_hv",
+          "short_name":"index_data_offset_hv",
           "source_path":"s1*-hv-*-index.dat:(160,192,36)",
-          "target_path":"/conditions/index/hv/data_units_offset",
+          "target_path":"/conditions/index/hv/data_offset",
           "is_optional":true,
           "item_format":"L0annotationlist",
           "accessor_config":{
@@ -3182,7 +2923,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index data units offset hv"
+                "long_name":"offset (expressed as number of packets) of the first hv packet of the block from the start of data object"
              },
              "dimensions":[
                 "index_number_hv"
@@ -3200,7 +2941,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index byte offset hv"
+                "long_name":"offset (expressed as number of bytes) of the first hv packet of the block from the start of data object"
              },
              "dimensions":[
                 "index_number_hv"
@@ -3218,7 +2959,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"index variable size flag hv"
+                "long_name":"flag set to 1 if the hv packet size is variable"
              },
              "dimensions":[
                 "index_number_hv"
@@ -3238,19 +2979,19 @@
           }
        },
        {
-          "short_name":"metadata",
-          "target_path":"conditions",
-          "source_path":"manifest.safe:conditions",
+          "short_name":"other_metadata",
+          "target_path":"",
+          "source_path":"manifest.safe",
           "item_format":"xmlmetadata",
           "accessor_config":{
-             "mapping":"conditions_metadata",
+             "mapping":"other_metadata",
              "namespaces":"namespaces",
              "path_template": "manifest_template_path"
           }
        },
        {
           "short_name":"processing_history",
-          "target_path":"conditions",
+          "target_path":"",
           "source_path":"manifest.safe:conditions",
           "item_format":"xmlmetadata",
           "accessor_config":{
@@ -3294,8 +3035,13 @@
     "stac_discovery":{
        "type":"Text(Feature)",
        "stac_version":"Text(1.0.0)",
-       "stac_extensions":[
-          "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)"
+ 	     "stac_extensions": [
+          "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
+          "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
+          "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
+          "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
+          "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
+          "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
        ],
        "id":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productClassDescription",
        "geometry":"to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/s1-level0:frameSet/s1-level0:frame/s1-level0:footPrint/gml:coordinates)",
@@ -3304,46 +3050,36 @@
           "datetime":"Text(null)",
           "start_datetime":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s1-level0:acquisitionPeriod/s1-level0:startTime",
           "end_datetime":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s1-level0:acquisitionPeriod/s1-level0:stopTime",
-          "start_datetime_anx":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s1-level0:acquisitionPeriod/s1-level0:extension/s1:timeANX/s1:startTimeANX",
-          "stop_datetime_anx":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s1-level0:acquisitionPeriod/s1-level0:extension/s1:timeANX/s1:stopTimeANX",
+          "created":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:resource[@role='Level-0*']/safe:processing/@stop",
+          "sat:platform_international_designator":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:nssdcIdentifier"
+          "sat:anx_datetime":"metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:extension/s1:orbitProperties/s1:ascendingNodeTime",
+          "sat:relative_orbit":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:relativeOrbitNumber[@type='start'])",
+          "sat:absolute_orbit":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:orbitNumber[@type='start'])",
+          "sat:orbit_state":"metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:extension/s1:orbitProperties/s1:pass",
+          "processing:level":"Text(L0)",
+          "processing:facility":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/processing/facility/@name",
+          "processing:sofware":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/processing/software/@name",
           "platform":"concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:number)",
           "instrument":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:instrument/s1-level0:familyName",
-          "instrument_mode":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:instrument/s1-level0:extension/s1sar:instrumentMode/s1sar:mode",
+          "mission":"Text(Sentinel-1)",
+          "eopf:instrument_mode":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:instrument/s1-level0:extension/s1sar:instrumentMode/s1sar:mode",
+          "eopf:instrument_swath":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:instrument/s1-level0:extension/s1sar:instrumentMode/s1sar:swathNumber",
+          "eopf:type":"Text(S1SWVRAW)",
+          "eopf:data_take_id":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:missionDataTakeID)",
           "providers":[
              {
-                "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/processing/resource[@role='L0 Product']/processing/facility/@name",
+                "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/processing/facility/@site",
                 "roles":[
                    "Text(processor)"
                 ]
              },
              {
-                "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/processing/resource[@role='L0 Product']/processing/facility/@organisation",
+                "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/processing/facility/@organisation",
                 "roles":[
                    "Text(producer)"
                 ]
              }
           ],
-          "eopf:product":{
-             "name":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productClassDescription",
-             "class":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productClass",
-             "consolidation":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productConsolidation",
-             "cal_isp_present":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:calISPPresent",
-             "noise_isp_present":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:noiseISPPresent",
-             "instrument_configuration_id":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:instrumentConfigurationID)",
-             "mission_data_take_id":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:missionDataTakeID)",
-             "circulation_flag":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:circulationFlag)",
-             "slice_product_flag":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:sliceProductFlag",
-             "slice_number":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:sliceNumber)",
-             "theoretical_slice_len":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:theoreticalSliceLength)",
-             "slice_overlap":"to_float(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:sliceOverlap)",
-             "echo_compression_Type":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:echoCompressionType",
-             "noise_compression_Type":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:noiseCompressionType",
-             "cal_compression_Type":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:calCompressionType",
-             "absolute_orbit_number_start":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:orbitNumber[@type='start'])",
-             "absolute_orbit_number_stop":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:orbitNumber[@type='stop'])",
-             "relative_orbit_number_start":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:relativeOrbitNumber[@type='start'])",
-             "relative_orbit_number_stop":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:relativeOrbitNumber[@type='stop'])"
-          }
        },
        "links":[
           {
@@ -3356,20 +3092,43 @@
 
        ]
     },
-    "conditions_metadata":{
+    "other_metadata":{
+       "consolidation":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productConsolidation",
+       "cal_isp_present":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:calISPPresent",
+       "noise_isp_present":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:noiseISPPresent",
+       "instrument_configuration_id":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:instrumentConfigurationID)",
+       "circulation_flag":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:circulationFlag)",
+       "slice_product_flag":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:sliceProductFlag",
+       "slice_number":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:sliceNumber",
+       "total_number_of_slices":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:totalNumberOfSlices",
+       "theoretical_length_of_slice_in_seconds":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:theoreticalSliceLength",
+       "slice_overlap_in_seconds":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:sliceOverlap",
+       "data_take_start_time":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:dataTakeStartTime",
+       "echo_compression_type":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:echoCompressionType",
+       "noise_compression_type":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:noiseCompressionType",
+       "cal_compression_type":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:calCompressionType",
+       "first_burst_cycle_number":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:firstBurstCycleNumber",
+       "history":"to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing)",
+			 "packet_version_number":"s1*-??-*[!annot|index].dat:(0,3,3)",
+			 "packet_type":"s1*-??-*[!annot|index].dat:(3,4,1)",
+			 "header_flag":"s1*-??-*[!annot|index].dat:(4,5,1)",
+			 "application_process_identifer":"s1*-??-*[!annot|index].dat:(5,12,7)",
+			 "packet_category":"s1*-??-*[!annot|index].dat:(12,16,4)",
+			 "sequence_flag":"s1*-??-*[!annot|index].dat:(16,18,2)",
+			 "synchronisation_marker":"s1*-??-*[!annot|index].dat:(96,128,32)",
+			 "event_control_code":"s1*-??-*[!annot|index].dat:(160,168,8)",
+			 "test_mode":"s1*-??-*[!annot|index].dat:(169,172,3)",
+			 "hh_receive_channel_id":"s1*-hh-*[!annot|index].dat:(172,176,4)",
+			 "hv_receive_channel_id":"s1*-hv-*[!annot|index].dat:(172,176,4)",
+			 "vv_receive_channel_id":"s1*-vv-*[!annot|index].dat:(172,176,4)",
+			 "vh_receive_channel_id":"s1*-vh-*[!annot|index].dat:(172,176,4)",
+			 "instrument_configuration_id":"s1*-??-*[!annot|index].dat:(176,208,32)",
        "orbit_reference":{
           "cycle_number":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:cycleNumber)",
           "phase_identifier":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:phaseIdentifier)",
-          "orbit_pass":"metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:extension/s1:orbitProperties/s1:pass",
-          "ascending_node_time":"metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:extension/s1:orbitProperties/s1:ascendingNodeTime"
+          "start_datetime_anx":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s1-level0:acquisitionPeriod/s1-level0:extension/s1:timeANX/s1:startTimeANX",
+          "stop_datetime_anx":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s1-level0:acquisitionPeriod/s1-level0:extension/s1:timeANX/s1:stopTimeANX"
        },
-       "platform":{
-          "nssdc_identifier":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:nssdcIdentifier"
-       }
-    },
-    "processing_history":{
-       "id":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:productClassDescription",
-       "history":"to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing)"
     },
     "manifest_template_path": {
        "template_folder": "$EOPF_ROOT/product/store/templates",

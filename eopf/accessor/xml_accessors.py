@@ -28,13 +28,13 @@ from eopf.common import xml_utils
 from eopf.exceptions import XmlManifestNetCDFError, XmlParsingError
 from eopf.exceptions.errors import AccessorNotOpenError
 from eopf.formatting import EOFormatterFactory
-from eopf.formatting.formatters import IsOptional, Text, ToImageSize
+from eopf.formatting.basic_formatters import IsOptional
+from eopf.formatting.misc_formatters import Text, ToImageSize
 from eopf.formatting.xml_formatters import (
     ToProcessingHistory,
     ToSlicedBbox,
     ToSlicedGeoJson,
 )
-from eopf.logging import EOLogFactory
 from eopf.product.eo_variable import EOVariable
 from eopf.store.netcdf import EONetCDFStore
 
@@ -449,7 +449,7 @@ class XMLManifestAccessor(EOAccessor):
                     if isinstance(xpath_result, list) and len(xpath_result) == 0:
                         raise KeyError(f"No result for {value} in {self.url}")
                     internal_dict[key] = xml_utils.filter_pos_list(xpath_result)
-                except KeyError as e:
+                except KeyError:
                     # the xpath is not valid, a warning may be raised
                     # however, to allow reading fields from various xmls, as in the case of S2
                     # we do not raise any warning or error
@@ -626,7 +626,7 @@ class XMLManifestAccessor(EOAccessor):
                 try:
                     data = self._get_xml_data(xpath)
                 except Exception as e:
-                    LOGGER.debug(f"Invalid xpath {xpath} : {e}")
+                    self.LOGGER.debug(f"Invalid xpath {xpath} : {e}")
                     data = None
                 if data is None:
                     # If xpath cannot be read, check for nested wrapper
@@ -637,7 +637,7 @@ class XMLManifestAccessor(EOAccessor):
                             # Return nested wrapper if it contains data
                             return wf.format(nested_data)  # type: ignore
                     except Exception as e:
-                        LOGGER.debug(f"Invalid xpath {wxpth} : {e}")
+                        self.LOGGER.debug(f"Invalid xpath {wxpth} : {e}")
                     # Else, if there is no nested wrapper and data is empty, return is_optional()
                     return formatter.format(xpath)
                 # Return data if found
@@ -651,14 +651,14 @@ class XMLManifestAccessor(EOAccessor):
                     return formatter.format(xml_data)
                 else:
                     return formatter.format(xpath)
-            else:
-                self.LOGGER.debug(f"Invalid xpath {xpath}")
+            except Exception as e:
+                self.LOGGER.debug(f"Invalid xpath {xpath} : {e}")
                 return None
         # If formatter is not defined, just read xpath and return data
         try:
             return self._get_xml_data(xpath)
         except Exception as e:
-            LOGGER.debug(f"Invalid xpath {xpath} : {e}")
+            self.LOGGER.debug(f"Invalid xpath {xpath} : {e}")
             return xpath
 
     def __iter__(self) -> Iterator[str]:

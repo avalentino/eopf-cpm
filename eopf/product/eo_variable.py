@@ -22,7 +22,7 @@ from xarray.core.types import ErrorOptionsWithWarn
 
 from eopf.product.eo_mixins import EOVariableOperatorsMixin
 from eopf.product.eo_object import _DIMENSIONS_NAME, EOObject
-from eopf.product.formatting import renderer
+
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_container import EOContainer
@@ -597,6 +597,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         return str(self)
 
     def _repr_html_(self) -> str:
+        from eopf.product.rendering import renderer
+
         return renderer("variable.html", variable=self)
 
 

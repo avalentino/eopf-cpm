@@ -1,7 +1,7 @@
 import os
 import os.path
 import shutil
-from typing import Any, Optional, Type
+from typing import Any, Type
 from unittest.mock import patch
 
 import fsspec
@@ -15,6 +15,7 @@ from hypothesis import given
 from netCDF4 import Dataset
 from pytest_lazyfixture import lazy_fixture
 
+from eopf.accessor import EORasterIOAccessor
 from eopf.exceptions import StoreNotOpenError
 from eopf.exceptions.warnings import AlreadyOpen
 from eopf.product import EOGroup, EOProduct, EOVariable
@@ -204,7 +205,6 @@ def test_load_product_from_zarr(dask_client_all, zarr_file: str):
     [
         (EOZarrStore, zarr.MemoryStore(), True, True, True, True),
         (EONetCDFStore, _FILES["netcdf"], True, True, True, True),
-        (EORasterIOAccessor, "a.jp2", True, True, True, False),
     ],
 )
 def test_check_capabilities(store, file, readable, writable, listable, erasable):

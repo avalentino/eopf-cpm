@@ -1,5 +1,7 @@
 from abc import ABC, abstractmethod
-from typing import Any
+from typing import Any, List
+
+import lxml.etree
 
 
 class EOAbstractFormatter(ABC):
@@ -19,7 +21,6 @@ class EOAbstractFormatter(ABC):
     def reverse_format(self, input: Any) -> Any:
         """Function that returns the reverse of the formatted input"""
         return input
-<<<<<<< HEAD
 
 
 class EOAbstractXMLFormatter(EOAbstractFormatter):
@@ -31,5 +32,3 @@ class EOAbstractXMLFormatter(EOAbstractFormatter):
     def format(self, input: List[lxml.etree._Element]) -> Any:
         """Function that returns the formatted input"""
         raise NotImplementedError()
-=======
->>>>>>> c05bc9b3 (feat: BIG refactor)

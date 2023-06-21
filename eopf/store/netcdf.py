@@ -1,19 +1,33 @@
+import itertools
+import os
 import pathlib
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Iterator, Optional, Union
+from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Union
 
 import fsspec
 import kerchunk.hdf
+import numpy as np
+from netCDF4 import Dataset, Group, Variable
 
 from eopf.exceptions import StoreNotOpenError
 from eopf.formatting import formatable_method
-from eopf.formatting.factory import reverse_formatable_method, unformatable_method
-from eopf.product.utils import decode_all_attrs
-from eopf.store import EOProductStore
+from eopf.formatting.formatters_factory import (
+    reverse_formatable_method,
+    unformatable_method,
+)
+from eopf.product.utils import (
+    EOVarScaleMaskConfig,
+    apply_mask_and_scale,
+    decode_all_attrs,
+    encode_all_attrs,
+    unscale_and_fill,
+)
+from eopf.store import EOProductStore, EOReadOnlyStore
 from eopf.store.zarr import EOZarrStore
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
+    from eopf.product.eo_variable import EOVariable
     from eopf.accessor.netcdf_accessors import EONetCDFAccessorNCpy
 
 from eopf.logging import EOLogging
@@ -214,7 +228,7 @@ class EONetCDFStoreNCpy(EOProductStore):
     def __iter__(self) -> Iterator[str]:
         if self._root is None:
             raise StoreNotOpenError("Store must be open before access to it")
-        return it.chain(iter(self._root.groups), iter(self._root.variables))
+        return itertools.chain(iter(self._root.groups), iter(self._root.variables))
 
     def __len__(self) -> int:
         if self._root is None:
@@ -347,7 +361,7 @@ class EONetCDFStoreNCpy(EOProductStore):
         if self._root is None:
             raise StoreNotOpenError("Store must be open before access to it")
         current_node = self._select_node(path)
-        return it.chain(iter(current_node.groups), iter(current_node.variables))
+        return itertools.chain(iter(current_node.groups), iter(current_node.variables))
 
     # docstr-coverage: inherited
     def open(self, mode: str = "r", mask_and_scale: bool = True, **kwargs: Any) -> None:
@@ -436,7 +450,7 @@ class EONetCDFDimensionAccessor(EOReadOnlyStore):
     # docstr-coverage: inherited
     @formatable_method()
     def __getitem__(self, key: str) -> "EOObject":
-        from eopf.product.core import EOVariable
+        from eopf.product import EOVariable
 
         if key in self._ds.dimensions:
             dim = self._ds.dimensions[key]
@@ -570,7 +584,7 @@ class EONetCDFDAttrAccessor(EOReadOnlyStore):
     # docstr-coverage: inherited
     @unformatable_method()
     def __getitem__(self, key: str) -> "EOObject":
-        from eopf.product.core import EOGroup
+        from eopf.product import EOGroup
 
         self._parse_attr_dict(self._attrs_mapping)
         eog: EOGroup = EOGroup("product_metadata", attrs=self.nc_attrs)

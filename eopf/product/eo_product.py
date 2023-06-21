@@ -30,7 +30,6 @@ from ..store.store_factory import EOStoreFactory
 from .eo_container import EOContainer
 from .eo_group import EOGroup
 from .eo_variable import EOVariable
-from .formatting import renderer
 
 if TYPE_CHECKING:  # pragma: no cover
     from .eo_object import EOObject
@@ -433,6 +432,8 @@ class EOProduct(EOContainer):
         return True
 
     def _repr_html_(self) -> str:
+        from eopf.product.rendering import renderer
+
         return renderer("product.html", product=self)
 
     def _subset(

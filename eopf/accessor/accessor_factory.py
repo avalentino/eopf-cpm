@@ -3,13 +3,14 @@ from typing import Any, Callable, Optional, Type
 from eopf.accessor import EOAccessor
 from eopf.logging.log import EOLogging
 
-LOGGER = EOLogging().get_logger(name="eopf.accessor.factory")
-
 
 class EOAccessorFactory:
 
     item_formats: dict[str, Type[EOAccessor]] = dict()
     store_types: set[Type[EOAccessor]] = set()
+
+    def __init__(self):
+        self.LOGGER = EOLogging().get_logger(name="eopf.accessor.factory")
 
     @classmethod
     def register_accessor(cls, *args: str) -> Callable[[Type[EOAccessor]], Type[EOAccessor]]:
@@ -35,6 +36,6 @@ class EOAccessorFactory:
     @classmethod
     def list_accessors(cls) -> None:
         for mapping in cls.item_formats.keys():
-            LOGGER.info(f"{mapping}:{cls.item_formats[mapping]}")
+            self.LOGGER.info(f"{mapping}:{cls.item_formats[mapping]}")
         for accessor in cls.store_types:
-            LOGGER.info(f"{accessor}")
+            self.LOGGER.info(f"{accessor}")

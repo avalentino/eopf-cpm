@@ -43,9 +43,6 @@ from eopf.product.utils import (
 )
 from eopf.store.abstract import EOProductStore, StorageStatus
 
-from eopf.logging import EOLogging
-from eopf.product import EOVariable, EOGroup
-from eopf.product.eo_object import EOObject
 from .mapping_factory import EOMappingFactory
 
 
@@ -696,6 +693,8 @@ class SafeMappingManager:
         """Get all accessor corresponding to the configurations of conf_path.
         As multiple mapping car match a single conf_path, it can return multiple accessor.
         """
+        # Define the logger for the whole module
+        LOGGER = EOLogging().get_logger("eopf.store.safe")
 
         def _parse_local_path(local_path: str) -> Any:
             if local_path and isinstance(local_path, str):
@@ -980,6 +979,8 @@ class SafeMappingManager:
         accessor_optional: bool = False,
     ) -> Optional[EOAccessor]:
         """Get an accessor from the opened accessor dictionary. If it's not present a new one is added."""
+        # Define the logger for the whole module
+        LOGGER = EOLogging().get_logger("eopf.store.safe")
         if item_format == SafeHierarchy.SAFE_HIERARCHY_FORMAT:
             accessor_file = file_path  # hierarchy safe store don't use regex.
         else:

@@ -18,9 +18,6 @@ from eopf.store.netcdf import EONetCDFStore
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
 
-# get the module LOGGER
-LOGGER = EOLogging().get_logger("eopf.store.conveniences")
-
 
 def format_kwargs(convert_kwargs: dict[str, Any]) -> dict[str, Any]:
     mandatory_storage_keys = ["key", "secret", "client_kwargs"]
@@ -175,7 +172,7 @@ def convert(
         # get the module LOGGER
         LOGGER = EOLogging().get_logger("eopf.store.conveniences")
         LOGGER.info(f"Converting {source} to {target}")
-        if isinstance(target, store.EOSafeStore):
+        if isinstance(target, store.safe.EOSafeStore):
             # reconversion from zarr may need some additional attrs
             _pass_reconversion_attrs()
             _reconvert()

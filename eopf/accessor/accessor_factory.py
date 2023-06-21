@@ -9,7 +9,7 @@ class EOAccessorFactory:
     item_formats: dict[str, Type[EOAccessor]] = dict()
     store_types: set[Type[EOAccessor]] = set()
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.LOGGER = EOLogging().get_logger(name="eopf.accessor.factory")
 
     @classmethod
@@ -35,7 +35,8 @@ class EOAccessorFactory:
 
     @classmethod
     def list_accessors(cls) -> None:
+        logger = EOLogging().get_logger(name="eopf.accessor.factory")
         for mapping in cls.item_formats.keys():
-            self.LOGGER.info(f"{mapping}:{cls.item_formats[mapping]}")
+            logger.info(f"{mapping}:{cls.item_formats[mapping]}")
         for accessor in cls.store_types:
-            self.LOGGER.info(f"{accessor}")
+            logger.info(f"{accessor}")

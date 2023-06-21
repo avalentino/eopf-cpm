@@ -23,7 +23,6 @@ from xarray.core.types import ErrorOptionsWithWarn
 from eopf.product.eo_mixins import EOVariableOperatorsMixin
 from eopf.product.eo_object import _DIMENSIONS_NAME, EOObject
 
-
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_container import EOContainer
 

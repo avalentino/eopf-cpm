@@ -16,7 +16,7 @@ from netCDF4 import Dataset
 from pytest_lazyfixture import lazy_fixture
 
 from eopf.accessor import EORasterIOAccessor
-from eopf.exceptions import StoreNotOpenError
+from eopf.exceptions import AccessorNotOpenError, StoreNotOpenError
 from eopf.exceptions.warnings import AlreadyOpen
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product
@@ -518,7 +518,7 @@ def test_rasters(dask_client_all, store_cls: type[EORasterIOAccessor], format_fi
                 with pytest.raises(NotImplementedError):
                     [i for i in raster.iter("not_implemeted")]
 
-            with pytest.raises(StoreNotOpenError):
+            with pytest.raises(AccessorNotOpenError):
                 raster.close()
 
 

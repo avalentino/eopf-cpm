@@ -11,7 +11,10 @@ from netCDF4 import Dataset, Group, Variable
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.exceptions import AccessorNotOpenError
 from eopf.formatting import formatable_method
-from eopf.formatting.formatters_factory import unformatable_method, reverse_formatable_method
+from eopf.formatting.formatters_factory import (
+    reverse_formatable_method,
+    unformatable_method,
+)
 from eopf.logging.log import EOLogging
 from eopf.product.utils import (
     EOVarScaleMaskConfig,

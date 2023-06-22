@@ -5,7 +5,7 @@ from typing import Any
 
 from eopf.computing.abstract import EOProcessingUnit, EOProcessor
 from eopf.logging import EOLogging
-from eopf.product.core.eo_product import EOProduct
+from eopf.product.eo_product import EOProduct
 
 from .conf.dask_configuration import DaskContext
 from .parser.dask_context import EODaskContextParser

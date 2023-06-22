@@ -10,7 +10,7 @@ from click.testing import CliRunner
 from fastapi.testclient import TestClient
 
 from eopf.product.conveniences import init_product
-from eopf.product.store.store_factory import EOStoreFactory
+from eopf.store.store_factory import EOStoreFactory
 from eopf.triggering import EOCLITrigger, EOEventTrigger, EOWebTrigger
 from eopf.triggering.abstract import EOTrigger
 from eopf.triggering.conf.dask_configuration import DaskContext

@@ -1,18 +1,18 @@
 Using EOVariable
 ================
 
-The :py:class:`~eopf.product.core.eo_variable.EOVariable` represents the `CDM`_ standard’s variable serving as data container in any :py:class:`~eopf.product.core.eo_product.EOProduct` data element;
+The :py:class:`~eopf.product.eo_variable.EOVariable` represents the `CDM`_ standard’s variable serving as data container in any :py:class:`~eopf.product.eo_product.EOProduct` data element;
 it has a data type, a set of dimensions that define its array shape, and a set of attributes.
 
-The :py:class:`~eopf.product.core.eo_variable.EOVariable` is designed to be compliant with Numpy enhancement proposals 13 and 18 making it compatible with Numpy universal functions.
+The :py:class:`~eopf.product.eo_variable.EOVariable` is designed to be compliant with Numpy enhancement proposals 13 and 18 making it compatible with Numpy universal functions.
 
-:py:class:`~eopf.product.core.eo_variable.EOVariable` class uses the multi-dimensional DataArray structure from the Xarray library as a data container, and it provides the same partitioning/chunking mechanism functions (chunk, map_chunk, chunksizes, chunks, sizes).
+:py:class:`~eopf.product.eo_variable.EOVariable` class uses the multi-dimensional DataArray structure from the Xarray library as a data container, and it provides the same partitioning/chunking mechanism functions (chunk, map_chunk, chunksizes, chunks, sizes).
 
 EOVariables and Dask arrays
 ---------------------------
 
 EOPF-CPM uses Dask_, a flexible library for parallel computing in Python.
-:py:class:`~eopf.product.core.eo_variable.EOVariable` data container is also a
+:py:class:`~eopf.product.eo_variable.EOVariable` data container is also a
 Dask array which is organized in chunks, smaller data blocks.
 These chunks are key to Dask parallel and distributed computing.
 In many cases all chunks of a Dask array can be processed concurrently, Therefore, the choice of chunk sizes for EOProduct variables is essential for performance.
@@ -26,7 +26,7 @@ In many cases all chunks of a Dask array can be processed concurrently, Therefor
 
 Numerical operations
 --------------------
-    :py:class:`~eopf.product.core.eo_variable.EOVariable` class provides a
+    :py:class:`~eopf.product.eo_variable.EOVariable` class provides a
     collection of Mixin operators and functions attempting to be compliant with the Python array API standard,
     these functions allow users to perform numerical operations directly with EOVariables as shown below:
 
@@ -44,14 +44,14 @@ Numerical operations
         variable
 
     Since the data container of the obtained variable is a dask array, nothing is computed yet and all previous operations are delayed,
-    to actually apply the previous operations, you have to call the :py:meth:`~eopf.product.core.eo_variable.EOVariable.compute` method.
+    to actually apply the previous operations, you have to call the :py:meth:`~eopf.product.eo_variable.EOVariable.compute` method.
 
     .. jupyter-execute::
 
         variable.compute()
 
 
-The data of an EOVariable is accessible directly with the :py:attr:`~eopf.product.core.eo_variable.EOVariable.data` property:
+The data of an EOVariable is accessible directly with the :py:attr:`~eopf.product.eo_variable.EOVariable.data` property:
 
     .. jupyter-execute::
 
@@ -82,14 +82,14 @@ Chunking of EOVariable
 
 As :py:class:`xarray.DataArray`, we provide some convenience way to work with chunks over EOVariable.
 
-You can retrieve the chunking of :py:class:`~eopf.product.core.eo_variable.EOVariable`
-with the property :py:attr:`~eopf.product.core.eo_variable.EOVariable.chunks`
+You can retrieve the chunking of :py:class:`~eopf.product.eo_variable.EOVariable`
+with the property :py:attr:`~eopf.product.eo_variable.EOVariable.chunks`
 
     .. jupyter-execute::
 
         variable.chunks
 
-you also can set the chunking with :py:meth:`~eopf.product.core.eo_variable.EOVariable.chunk`
+you also can set the chunking with :py:meth:`~eopf.product.eo_variable.EOVariable.chunk`
 
     .. jupyter-execute::
 
@@ -99,7 +99,7 @@ you also can set the chunking with :py:meth:`~eopf.product.core.eo_variable.EOVa
 Plotting an EOVariable
 -----------------------
 
-    :py:class:`~eopf.product.core.eo_variable.EOVariable` provide a :py:meth:`~eopf.product.core.eo_variable.EOVariable.plot` method, to plot them, it use :py:mod:`~matplotlib.pyplot`:
+    :py:class:`~eopf.product.eo_variable.EOVariable` provide a :py:meth:`~eopf.product.eo_variable.EOVariable.plot` method, to plot them, it use :py:mod:`~matplotlib.pyplot`:
 
     .. jupyter-execute::
 

@@ -2,8 +2,8 @@ import contextlib
 from typing import Any, Iterator, Optional, Union
 
 from eopf.logging import EOLogging
-from eopf.product.core import EOProduct
-from eopf.product.store.abstract import EOProductStore
+from eopf.product import EOProduct
+from eopf.store import EOProductStore
 
 
 def init_product(

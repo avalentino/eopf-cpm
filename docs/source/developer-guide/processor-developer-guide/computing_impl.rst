@@ -2,7 +2,7 @@ How to develop new processor based on CPM
 =========================================
 
 EOPF-CPM provide abstract classes to help users to write algorithm with EO Object
-(:py:class:`~eopf.product.core.eo_product.EOProduct`, :py:class:`~eopf.product.core.eo_group.EOGroup`, :py:class:`~eopf.product.core.eo_variable.EOVariable`).
+(:py:class:`~eopf.product.eo_product.EOProduct`, :py:class:`~eopf.product.eo_group.EOGroup`, :py:class:`~eopf.product.eo_variable.EOVariable`).
 
 
 Concepts

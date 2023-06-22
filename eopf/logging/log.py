@@ -114,7 +114,7 @@ class EOLogging(object):
                     self._cfgs[cfg_name] = cfg_file_path
             except Exception as e:
                 raise LoggingDictConfigurationInvalid(
-                    f"Can not setup dict given logging configuration due to: {e} in file {cfg_file_path}"
+                    f"Can not setup dict given logging configuration due to: {e} in file {cfg_file_path}",
                 )
 
     def register_cfg_dir(self) -> None:

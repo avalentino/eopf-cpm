@@ -226,7 +226,11 @@ def test_abstract_processing_unit(product, kwargs, processing_unit_type: Type[EO
     ],
 )
 def test_abstract_processor(
-    product, kwargs, processing_unit_type: Type[EOProcessingUnit], expected_product, expected_id
+    product,
+    kwargs,
+    processing_unit_type: Type[EOProcessingUnit],
+    expected_product,
+    expected_id,
 ):
     processing_unit = processing_unit_type("identifier")
     assert str(processing_unit) == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"

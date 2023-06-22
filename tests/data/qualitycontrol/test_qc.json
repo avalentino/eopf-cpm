@@ -45,7 +45,7 @@
       {
         "check_id": "check_2",
         "check_version": "0.0.1",
-        "module": "tests.test_qc_processor",
+        "module": "tests.qualitycontrol.test_qc_processor",
         "processing_unit": "QC01Unit",
         "parameters": {
           "threshold": 23,

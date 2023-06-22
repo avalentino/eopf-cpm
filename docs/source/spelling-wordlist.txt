@@ -4,6 +4,7 @@ analog
 analytics
 api
 apidoc
+ba
 backend
 breakpoint
 Bundler
@@ -55,6 +56,9 @@ eopf
 eoproduct
 eovariable
 EOZarrStore
+eovariables
+EOVariable
+fft
 filesystem
 filesystems
 formatter
@@ -96,6 +100,7 @@ kubernetes
 kwargs
 lakeFS
 lat
+len
 lon
 lf
 lifecycle
@@ -125,6 +130,7 @@ OData
 oidc
 ok
 Onda
+onf
 pandoc
 param
 params
@@ -174,6 +180,7 @@ submodules
 subpackage
 subpackages
 sos
+ss
 swimlane
 swimlanes
 synchronized
@@ -200,3 +207,5 @@ yml
 Zarr
 zarr
 Zeebee
+zs
+zpk

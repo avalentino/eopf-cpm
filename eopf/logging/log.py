@@ -124,7 +124,6 @@ class EOLogging(object):
                 try:
                     with open(cfg_file_path, "r") as f:
                         yaml_cfg = yaml.load(f, Loader=SafeLoader)
-                        print(yaml_cfg)
                         EOLogging._dict_cfg(yaml_cfg)
                         self._cfgs[cfg_name] = cfg_file_path
                 except Exception as e:
@@ -246,6 +245,5 @@ class EOLogging(object):
             if level_str not in ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]:
                 raise LoggingLevelIsNoneStandard("The given log level is set to a value which is none Python standard")
             logger.setLevel(level_str)
-            print(level_str)
 
         return logger

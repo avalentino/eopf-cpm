@@ -3,7 +3,8 @@ import enum
 import json
 import os
 from functools import cache
-from typing import Any, Dict, List, Mapping, Optional
+from pathlib import Path
+from typing import Any, Dict, List, Mapping, Optional, Union
 
 import toml
 
@@ -49,6 +50,7 @@ class EOPFConfiguration:
 
     _instance: Optional["EOPFConfiguration"] = None
     _initialized: bool = False
+    DEFAULT_CFG_DIR: Path = Path(__file__).parent / "default"
 
     def __init__(self) -> None:
         if not EOPFConfiguration._initialized:
@@ -56,7 +58,7 @@ class EOPFConfiguration:
                 ConfigFileType.TOML: self._load_toml,
                 ConfigFileType.INI: self._load_ini,
             }
-            self._default_configuration_folder = os.path.expanduser(os.path.join("~", ".eopf"))
+            self._default_configuration_folder: Union[Path, str] = self.DEFAULT_CFG_DIR
             self.secrets_file = os.path.join(self._default_configuration_folder, "secrets.json")
             self._param_list_available: List[str] = []
             self._param_file_list: List[str] = []
@@ -83,7 +85,7 @@ class EOPFConfiguration:
                 f"availables : {self._param_list_available}",
             )
 
-    def set_default_configuration_folder(self, conf_folder: str) -> None:
+    def set_default_configuration_folder(self, conf_folder: Union[Path, str]) -> None:
         """
         Configuration folder to find defaults configuration files
         """
@@ -92,7 +94,7 @@ class EOPFConfiguration:
         self._default_configuration_initialized = False
 
     @property
-    def default_configuration_folder(self) -> str:
+    def default_configuration_folder(self) -> Union[Path, str]:
         return self._default_configuration_folder
 
     def default_config_file(self) -> tuple[str, ConfigFileType]:

@@ -3,8 +3,8 @@
     "loggers": {
         "eopf": {
             "handlers": ["console"],
-            "level" : "DEBUG",
-            "propagate" : 0
+            "level" : "INFO",
+            "propagate" : 1
         }
     },
     "formatters": {
@@ -30,7 +30,7 @@
     },
 
     "root": {
-        "level": "DEBUG",
+        "level": "INFO",
         "handlers": ["file", "console"]
     }
 }

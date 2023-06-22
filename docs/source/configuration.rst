@@ -100,7 +100,3 @@ Easy way for all other users that are not familiar with ``INI`` file or ``TOML``
 .. code-block:: bash
 
     EOPF_LOGGING_LEVEL="DEBUG"
-
-
-
-

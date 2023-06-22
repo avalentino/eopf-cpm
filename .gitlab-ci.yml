@@ -91,7 +91,7 @@ unit-tests:
     --cov-report=xml:${REPORTS}/coverage.xml
     --s3
     -m unit
-    --durations=0 
+    --durations=0
     --error-for-skips
   artifacts:
     expire_in: 1h

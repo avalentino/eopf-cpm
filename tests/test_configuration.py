@@ -96,7 +96,8 @@ def test_export_list_of_requetsed(CONFIGURATION_FOLDER):
         config = EOPFConfiguration()
         config.register_requested_param("foo", "bar")
         config.register_requested_param(
-            "foo", param_is_optional=True
+            "foo",
+            param_is_optional=True,
         )  # in case the user wants to handle the missing case
         config.register_requested_param("foo1")
         config.export_list_of_requested(os.path.join(CONFIGURATION_FOLDER, "eopf.toml"))

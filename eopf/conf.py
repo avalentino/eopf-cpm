@@ -15,7 +15,9 @@ class ConfigFileType(enum.Enum):
 
 
 def register_requested_parameter(
-    param_name: str, param_default_value: Optional[Any] = None, param_is_optional: bool = False
+    param_name: str,
+    param_default_value: Optional[Any] = None,
+    param_is_optional: bool = False,
 ) -> None:
     """ "
     To be used as decorator to register requested parameters
@@ -78,7 +80,7 @@ class EOPFConfiguration:
         except AttributeError:
             raise MissingConfigurationParameter(
                 f"Missing configuration parameter {item} in files {self._param_file_list}, "
-                f"availables : {self._param_list_available}"
+                f"availables : {self._param_list_available}",
             )
 
     def set_default_configuration_folder(self, conf_folder: str) -> None:
@@ -166,7 +168,10 @@ class EOPFConfiguration:
             raise EOPCConfigFactoryNoDefaultConfiguration(f"Error loading configuration file {config_file} : {e}")
 
     def register_requested_param(
-        self, param_name: str, param_default_value: Optional[Any] = None, param_is_optional: bool = False
+        self,
+        param_name: str,
+        param_default_value: Optional[Any] = None,
+        param_is_optional: bool = False,
     ) -> None:
         if param_default_value is None:
             if param_is_optional:
@@ -187,7 +192,7 @@ class EOPFConfiguration:
         for param in self._param_list_requested_mandatory:
             if param not in self._param_list_available:
                 raise MissingConfigurationParameter(
-                    f"Missing parameter {param} in configuration files {self._param_file_list}"
+                    f"Missing parameter {param} in configuration files {self._param_file_list}",
                 )
 
     @classmethod

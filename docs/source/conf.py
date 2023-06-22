@@ -5,10 +5,9 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 from pathlib import Path
 
-from eopf.conf import EOPFConfiguration
-
 # -- Project information -----------------------------------------------------
 from eopf import __version__  # noqa
+from eopf.conf import EOPFConfiguration
 
 test_data_folder = (Path(__file__).parent.parent / "tests" / "data" / "logging").absolute()
 

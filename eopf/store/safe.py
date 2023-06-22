@@ -725,7 +725,7 @@ class SafeMappingManager:
             LOGGER.debug(
                 f"Fetching accessor for : {accessor_file_regex}, {conf[self.CONFIG_FORMAT]}, "
                 f"{conf[self.CONFIG_ACCESSOR_ID]} , {conf[self.CONFIG_ACCESSOR_CONFIG]},"
-                f" {conf.get(self.CONFIG_OPTIONAL, False)}"
+                f" {conf.get(self.CONFIG_OPTIONAL, False)}",
             )
             accessor = self._get_accessor(
                 accessor_file_regex,

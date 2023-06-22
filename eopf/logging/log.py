@@ -246,6 +246,8 @@ class EOLogging(object):
             if level_str not in ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]:
                 raise LoggingLevelIsNoneStandard("The given log level is set to a value which is none Python standard")
             logger.setLevel(level_str)
-            print(level_str)
+        else:
+            # if none of the above set the level to critical
+            logger.setLevel(CRITICAL)
 
         return logger

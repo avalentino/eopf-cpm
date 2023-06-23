@@ -12,7 +12,7 @@ username = "admin"
 password = "secretpassword"
 
 [logging]
-level = "debug"
+level = "critical"
 enabled = true
 file = "/path/to/logfile.txt"
 

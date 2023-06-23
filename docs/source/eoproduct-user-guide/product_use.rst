@@ -13,7 +13,7 @@ HOW TO USE AN EOPRODUCT
     import numpy as np
     import os
     from pathlib import Path
-    from eopf.conf import EOPFConfiguration
+    from eopf.config.conf import EOPFConfiguration
 
     test_data_folder = (Path(os.getcwd()).parent.parent / "tests" / "data" ).absolute()
     print(test_data_folder)

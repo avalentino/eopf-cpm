@@ -222,6 +222,7 @@ class EOSafeStore(EOProductStore):
         parameters_transformations: Optional[list[tuple[str, Callable[["EOObject", Any], "EOObject"]]]] = None,
         reverse_parameters_transformations: Optional[list[tuple[str, Callable[["EOObject", Any], "EOObject"]]]] = None,
     ) -> None:
+        self.LOGGER = EOLogging().get_logger("eopf.store.safe")
         if accessor_factory is None:
             self._accessor_factory: EOAccessorFactory = EOAccessorFactory()
         else:
@@ -260,7 +261,6 @@ class EOSafeStore(EOProductStore):
                 del accessor[config_accessor_path]
 
     def __getitem__(self, key: str) -> "EOObject":
-
         if self.status is StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
         eo_obj_list: list[EOObject] = list()
@@ -693,8 +693,6 @@ class SafeMappingManager:
         """Get all accessor corresponding to the configurations of conf_path.
         As multiple mapping car match a single conf_path, it can return multiple accessor.
         """
-        # Define the logger for the whole module
-        LOGGER = EOLogging().get_logger("eopf.store.safe")
 
         def _parse_local_path(local_path: str) -> Any:
             if local_path and isinstance(local_path, str):
@@ -722,7 +720,7 @@ class SafeMappingManager:
                 accessor_local_path = accessor_source_split[1]
             else:
                 accessor_local_path = conf.get("local_path")
-            LOGGER.debug(
+            self.LOGGER.debug(
                 f"Fetching accessor for : {accessor_file_regex}, {conf[self.CONFIG_FORMAT]}, "
                 f"{conf[self.CONFIG_ACCESSOR_ID]} , {conf[self.CONFIG_ACCESSOR_CONFIG]},"
                 f" {conf.get(self.CONFIG_OPTIONAL, False)}",
@@ -752,7 +750,6 @@ class SafeMappingManager:
             # FIXME Should probably check if the accessor is open intead of seting it to None
             # FIXME when opeing fail, otherwise we can't reopen it later with another mode.
             if accessor.status != StorageStatus.OPEN:
-                self.LOGGER.debug(f"Opening accessor : {accessor} {_accessor_config}")
                 accessor.open(mode, **_accessor_config, **kwargs)
 
     @property
@@ -980,16 +977,14 @@ class SafeMappingManager:
     ) -> Optional[EOAccessor]:
         """Get an accessor from the opened accessor dictionary. If it's not present a new one is added."""
         # Define the logger for the whole module
-        LOGGER = EOLogging().get_logger("eopf.store.safe")
         if item_format == SafeHierarchy.SAFE_HIERARCHY_FORMAT:
             accessor_file = file_path  # hierarchy safe store don't use regex.
         else:
             accessor_file_regex = regex_path_append(self._top_level, file_path)
             if accessor_file_regex is None:
                 raise ValueError("Invalid regex path.")
-            LOGGER.debug(f"Fetching files with regex : {accessor_file_regex} in {self._fs_map_access}")
+            self.LOGGER.debug(f"Fetching files with regex : {accessor_file_regex} in {self._fs_map_access}")
             accessor_file = fs_match_path(accessor_file_regex, self._fs_map_access)
-            LOGGER.debug(f"Found : {accessor_file}")
         accessor_id = f"{item_format}:{accessor_file}"
         if accessor_id in self._accessor_map and accessor_config_id in self._accessor_map[accessor_id]:
             return self._accessor_map[accessor_id][accessor_config_id][0]

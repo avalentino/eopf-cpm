@@ -2,6 +2,7 @@ import contextlib
 from typing import Any, Iterator
 
 from eopf.accessor import EOAccessor
+from eopf.logging import EOLogging
 
 
 @contextlib.contextmanager
@@ -29,9 +30,9 @@ def open_accessor(accessor: EOAccessor, mode: str = "r", **kwargs: Any) -> Itera
     --------
     EOProductStore.open
     """
-
+    logger = EOLogging().get_logger("eopf.accessor.conveniences")
     try:
-        print(f"Opening : {accessor}")
+        logger.debug(f"Opening : {accessor}")
         accessor.open(mode=mode, **kwargs)
         yield accessor
     finally:

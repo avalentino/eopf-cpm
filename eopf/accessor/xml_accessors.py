@@ -142,7 +142,6 @@ class XMLAnglesAccessor(EOAccessor):
 
     def __len__(self) -> int:
         """Has no functionality within this accessor"""
-        print(f"status {self.status} {self.status}")
         if self.status != AccessorStatus.OPEN:
             raise AccessorNotOpenError()
         return 0

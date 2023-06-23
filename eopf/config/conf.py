@@ -250,14 +250,11 @@ class EOPFConfiguration:
     def _load_ini(self, filename: str) -> None:
         base_config_data = configparser.ConfigParser()
         base_config_data.read(filenames=[filename])
-        print({s: dict(base_config_data.items(s)) for s in base_config_data.sections()})
         self._load_dict({s: dict(base_config_data.items(s)) for s in base_config_data.sections()})
 
     def _load_toml(self, filename: str) -> None:
-        print(f"Loading : {filename}")
         with open(filename) as f:
             base_config_data = toml.load(f)
-        print(f"dict : {base_config_data}")
         self._load_dict(base_config_data)
 
 

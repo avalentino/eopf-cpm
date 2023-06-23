@@ -7,7 +7,7 @@ from pathlib import Path
 
 # -- Project information -----------------------------------------------------
 from eopf import __version__  # noqa
-from eopf.conf import EOPFConfiguration
+from eopf.config.conf import EOPFConfiguration
 
 test_data_folder = (Path(__file__).parent.parent / "tests" / "data" / "logging").absolute()
 

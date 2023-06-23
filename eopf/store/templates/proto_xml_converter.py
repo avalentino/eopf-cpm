@@ -6,6 +6,7 @@ from xml.etree.ElementTree import ElementTree
 
 from eopf.common import xml_utils
 from eopf.formatting import EOFormatterFactory
+from eopf.logging import EOLogging
 
 # main config
 from eopf.store.mapping_factory import EOMappingFactory
@@ -32,6 +33,7 @@ def set_xml_by_xpath(tree: Any, namespaces: dict[str, str], xpath: str, data: st
     xpath
     data
     """
+    logger = EOLogging().get_logger("eopf.store")
     path_list = xpath.split("/@")
     for node in xml_utils.apply_xpath(tree, path_list[0], namespaces=namespaces):
         # a/@b means attrib b of a. If there is no /@ it's not an attrib but the content (text) of the node.
@@ -41,7 +43,7 @@ def set_xml_by_xpath(tree: Any, namespaces: dict[str, str], xpath: str, data: st
             node.attrib[path_list[1]] = data
         else:
             # Not supposed to happen
-            print("FAIL", xpath, data)
+            logger.info("FAIL", xpath, data)
 
 
 def _to_str_path(attr_path_list: list[str]) -> str:
@@ -60,6 +62,7 @@ def to_jinja_pattern(attr_path_list: list[str], pattern_type: Optional[str] = ""
     -------
 
     """
+    logger = EOLogging().get_logger("eopf.store")
     jinja_attr_path = _to_str_path(attr_path_list)
     if pattern_type in [None, "", "to_int", "to_float"]:
         return "{{ " + jinja_attr_path + " }}"
@@ -68,18 +71,18 @@ def to_jinja_pattern(attr_path_list: list[str], pattern_type: Optional[str] = ""
     if pattern_type in ["to_ISO8601"]:
         return "{{ " + jinja_attr_path + "[:-1].replace('-','').replace(':','') }}"
     if pattern_type in ["is_optional"]:
-        print("MISS", jinja_attr_path, pattern_type)
+        logger.info("MISS", jinja_attr_path, pattern_type)
         # A sign the mapping should have multiple pattern?
-        print("    suggestion : If the xpath is present add :")
-        print("    {{ " + jinja_attr_path + " }}")
+        logger.info("    suggestion : If the xpath is present add :")
+        logger.info("    {{ " + jinja_attr_path + " }}")
         return ""
     if pattern_type in ["to_bbox", "to_imageSize"]:
-        print("SKIP", jinja_attr_path, pattern_type)
+        logger.info("SKIP", jinja_attr_path, pattern_type)
         return ""
     if pattern_type in ["Text"]:
-        print("SKIP", jinja_attr_path, pattern_type)
+        logger.info("SKIP", jinja_attr_path, pattern_type)
         return ""
-    print("UNKN", jinja_attr_path, pattern_type)
+    logger.info("UNKN", jinja_attr_path, pattern_type)
     return ""
 
 
@@ -90,6 +93,7 @@ def _convert_tree_to_template_impl(
     namespaces: dict[str, str],
     format_factory: EOFormatterFactory,
 ) -> None:
+    logger = EOLogging().get_logger("eopf.store")
     if isinstance(attributes_mapping, dict):
         for key, attr_mapping in attributes_mapping.items():
             _convert_tree_to_template_impl(
@@ -111,10 +115,14 @@ def _convert_tree_to_template_impl(
     else:
         pattern_type, _, xpath = format_factory.get_formatter(attributes_mapping)
         if xpath.startswith("concat"):  # not recognised by the formater factory.
-            print("MISS", attr_path_list, "concat")  # size of each part of the concat is unknown -> can't (auto?) slipt
+            logger.info(
+                "MISS", attr_path_list, "concat"
+            )  # size of each part of the concat is unknown -> can't (auto?) slipt
             jinja_attr_path = _to_str_path(attr_path_list)
-            print("    suggestion : if all concatened size is predictable replace the concat parts by something like:")
-            print("    1) {{ " + jinja_attr_path + "[:-1] }}  2) {{ " + jinja_attr_path + "[-1] }}")
+            logger.info(
+                "    suggestion : if all concatened size is predictable replace the concat parts by something like:"
+            )
+            logger.info("    1) {{ " + jinja_attr_path + "[:-1] }}  2) {{ " + jinja_attr_path + "[-1] }}")
             return
         pattern = to_jinja_pattern(attr_path_list, pattern_type)
         if pattern:

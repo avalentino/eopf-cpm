@@ -10,7 +10,7 @@ from pytest_lazyfixture import lazy_fixture
 
 from eopf.computing import EOProcessingStep, EOProcessingUnit, EOProcessor
 from eopf.computing.abstract import EOBlockProcessingStep, EOOverlapProcessingStep
-from eopf.conf import EOPFConfiguration
+from eopf.config.conf import EOPFConfiguration
 from eopf.product import EOProduct
 from eopf.product.conveniences import init_product
 

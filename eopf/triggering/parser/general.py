@@ -3,7 +3,7 @@ import os
 from abc import ABC, abstractmethod
 from typing import Any, Iterator, Sequence
 
-from eopf.conf import conf_loader
+from eopf.config.conf import conf_loader
 from eopf.exceptions import (
     EOTriggeringConfigurationError,
     MissingConfigurationParameter,

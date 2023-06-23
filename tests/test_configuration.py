@@ -3,7 +3,7 @@ from unittest import mock
 
 import pytest
 
-from eopf.conf import EOPFConfiguration
+from eopf.config.conf import EOPFConfiguration
 
 
 @pytest.fixture

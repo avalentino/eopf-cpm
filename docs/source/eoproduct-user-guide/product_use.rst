@@ -13,9 +13,9 @@ HOW TO USE AN EOPRODUCT
     import numpy as np
     import os
     from pathlib import Path
-    from eopf.conf import EOPFConfiguration
+    from eopf.config.conf import EOPFConfiguration
 
-    test_data_folder = (Path(os.getcwd()).parent.parent / "tests" / "data" ).absolute()
+    test_data_folder = (Path(os.getcwd()) / "tests" / "data" ).absolute()
     print(test_data_folder)
     conf = EOPFConfiguration()
     conf.set_default_configuration_folder(str(test_data_folder / "config"))

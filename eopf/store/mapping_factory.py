@@ -6,7 +6,7 @@ from typing import Any, Dict, Optional
 import pkg_resources
 
 from eopf.common import file_utils
-from eopf.conf import conf_loader, register_requested_parameter
+from eopf.config.conf import conf_loader, register_requested_parameter
 from eopf.exceptions import (
     EOPCConfigFactoryNoDefaultConfiguration,
     MissingConfigurationParameter,
@@ -37,8 +37,6 @@ class EOMappingFactory:
 
         for resource in pkg_resources.iter_entry_points("eopf.store.mapping_folder"):
             module, _, folder = resource.module_name.rpartition(".")
-            print(module)
-            print(folder)
             path_directory = Path(pkg_resources.resource_filename(module, folder))
             for mapping_path in path_directory.glob("*.json"):
                 self.register_mapping(str(mapping_path))

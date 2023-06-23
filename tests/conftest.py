@@ -712,7 +712,7 @@ def FOLDER_WITH_LOGGING_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
 
 @pytest.fixture(autouse=True)
 def setup_log_and_conf(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
-    from eopf.conf import EOPFConfiguration
+    from eopf.config.conf import EOPFConfiguration
 
     conf = EOPFConfiguration()
     conf.set_default_configuration_folder(FOLDER_WITH_CONFIGS)

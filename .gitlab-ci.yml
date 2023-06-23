@@ -85,6 +85,8 @@ unit-tests:
   - >-
     echo \"TEST_DATA_FOLDER : ${TEST_DATA_FOLDER}\"
   - >-
+    echo \"S3_OUTPUT_TEST_DATA_FOLDER : ${S3_OUTPUT_TEST_DATA_FOLDER}\"
+  - >-
     python -m pytest
     --cov=${SOURCES}
     --junit-xml=${REPORTS}/TEST-pytests.xml

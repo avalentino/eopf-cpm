@@ -30,15 +30,15 @@ from tests.decoder import Netcdfdecoder
 from tests.utils import (
     S3_CONFIG_FAKE,
     S3_CONFIG_REAL,
+    S3_OUTPUT_CONFIG_REAL,
+    S3_OUTPUT_TEST_DATA_PATH,
+    S3_OUTPUT_TEST_DATA_PROTOCOL,
+    S3_TEST_DATA_PATH,
+    S3_TEST_DATA_PROTOCOL,
     assert_contain,
     assert_has_coords,
     couple_combinaison_from,
     glob_fixture,
-    S3_TEST_DATA_PATH,
-    S3_TEST_DATA_PROTOCOL,
-    S3_OUTPUT_TEST_DATA_PROTOCOL,
-    S3_OUTPUT_TEST_DATA_PATH,
-    S3_OUTPUT_CONFIG_REAL,
 )
 
 _FILES = {
@@ -569,7 +569,7 @@ def test_zarr_open_on_different_fs(
             f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip",
             dict(s3=S3_CONFIG_REAL),
         ),
-        (EOZarrStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr/", S3_CONFIG_REAL),
+        (EOZarrStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr", S3_CONFIG_REAL),
         (EONetCDFStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_netcdf_test.nc", S3_CONFIG_REAL),
         (
             EOSafeStore,

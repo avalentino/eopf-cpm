@@ -128,7 +128,7 @@ for product in input_products:
     if output_product_path[-4:] in ["SAFE", "SEN3"]:
         output_product_path = output_product_path[:-4] + target_store
     elif output_product_path[-4:] == "zarr":
-        if os.path.basename(input_product_path).startswith(["S1", "S2"]):
+        if os.path.basename(input_product_path)[:2] in ["S1", "S2"]:
             output_product_path = input_product_path[:-4] + "SAFE"
         else:
             output_product_path = input_product_path[:-4] + "SEN3"

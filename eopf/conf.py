@@ -75,6 +75,8 @@ class EOPFConfiguration:
 
         if not self._default_configuration_initialized:
             self.load_default_configuration_file()
+        # Environment will always override values
+        self._load_environ()
         try:
             return self.__getattribute__(item)
         except AttributeError:
@@ -126,8 +128,6 @@ class EOPFConfiguration:
         ----------
         """
         from eopf.exceptions.errors import EOPCConfigFactoryNoDefaultConfiguration
-
-        self._load_environ()
 
         filename, kind = self.default_config_file()
         try:

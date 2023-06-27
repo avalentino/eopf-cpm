@@ -281,15 +281,15 @@ def load_file_from_s3(filename, data_mapper, dest_path):
 
 def load_data():
     if S3_TEST_DATA_PROTOCOL == "s3":
-        logging.info(f"Data folder configuration found for S3 storage: {S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}")
+        print(f"Data folder configuration found for S3 storage: {S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}")
         data_mapper = fsspec.get_mapper(f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}", **S3_CONFIG_REAL)
         os.makedirs(TEST_DATA_PATH, exist_ok=True)
         with concurrent.futures.ThreadPoolExecutor() as executor:
             pool = [executor.submit(load_file_from_s3, file, data_mapper, TEST_DATA_PATH) for file in data_mapper]
             concurrent.futures.wait(pool)
-        logging.info("Finished S3 data retrieval")
+        print("Finished S3 data retrieval")
     else:
-        logging.debug("No Data folder configuration for S3 storage.")
+        print("No Data folder configuration for S3 storage.")
 
 
 # used at import time to prevent @glob_fixture to be loaded before the data is loaded

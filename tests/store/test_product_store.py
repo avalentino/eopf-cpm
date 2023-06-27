@@ -678,6 +678,7 @@ def test_s3_reading_cog_store(dask_client_all, store: type, path: str, storage_o
     product = EOProduct("s3_test_product", storage=cog_store)
     with product.open(storage_options=storage_options):
         product.load()
+        print(*product)
         # Test getitem
         assert isinstance(product["conditions/geometry/altitude"], EOVariable)
         assert isinstance(product["conditions/geometry"], EOGroup)

@@ -88,10 +88,7 @@ class MemMap:
     def savebuffer(self) -> None:
         try:
             with open(self.url, "wb") as f:
-                try:
-                    self._buffer.tofile(f)
-                except:
-                    breakpoint()
+                self._buffer.tofile(f)
         except IOError as e:
             raise IOError(f"Error While Opening {self.url}, {e}!")
 
@@ -1103,7 +1100,7 @@ class L0Writers:
                 np.asarray(source["/conditions/band" + name + "/dfep/channel"].data),
                 "uint8",
             )
-            ispdat.writekey(160, 3, np.asarray(source["/conditions/packet_version"].data), "s_uint8")
+            ispdat.writekey(160, 3, np.asarray(source["/conditions/packet_version_number"].data), "s_uint8")
             ispdat.writekey(163, 1, np.asarray(source["/conditions/packet_type"].data), "s_bool")
             ispdat.writekey(
                 164,
@@ -1219,17 +1216,17 @@ class L0Writers:
             ispdat_hh = MemMap(str(out_dir.joinpath(file_name)))
             ispdat_hh.buildbuffer(np.asarray(source["/conditions/hh/packet_data_length_hh"].data))
 
-            ispdat_hh.writekey(0, 3, np.asarray(source["/conditions/packet_version"].data), "s_uint8")
-            ispdat_hh.writekey(3, 1, np.asarray(source["/conditions/packet_type"].data), "s_bool")
+            ispdat_hh.writekey(0, 3, np.asarray(source.attrs["packet_version_number"]), "s_uint8")
+            ispdat_hh.writekey(3, 1, np.asarray(source.attrs["packet_type"]), "s_bool")
             ispdat_hh.writekey(
                 4,
                 1,
-                np.asarray(source["/conditions/secondary_header_flag"].data),
+                np.asarray(source.attrs["header_flag"]),
                 "s_bool",
             )
-            ispdat_hh.writekey(5, 7, np.asarray(source["/conditions/PID"].data), "s_uint8")
-            ispdat_hh.writekey(12, 4, np.asarray(source["/conditions/pcat"].data), "s_uint8")
-            ispdat_hh.writekey(16, 2, np.asarray(source["/conditions/sequence_flag"].data), "s_uint8")
+            ispdat_hh.writekey(5, 7, np.asarray(source.attrs["application_process_identifer"]), "s_uint8")
+            ispdat_hh.writekey(12, 4, np.asarray(source.attrs["packet_category"]), "s_uint8")
+            ispdat_hh.writekey(16, 2, np.asarray(source.attrs["sequence_flag"]), "s_uint8")
             ispdat_hh.writekey(
                 18,
                 14,
@@ -1244,15 +1241,15 @@ class L0Writers:
             )
             ispdat_hh.writekey(48, 32, np.asarray(source["/coordinates/coarse_time_hh"].data), "uint32")
             ispdat_hh.writekey(80, 16, np.asarray(source["/coordinates/fine_time_hh"].data), "uint16")
-            ispdat_hh.writekey(96, 32, np.asarray(source["/conditions/sync_marker"].data), "s_uint32")
-            ispdat_hh.writekey(128, 32, np.asarray(source["/conditions/datatake_id"].data), "s_uint32")
-            ispdat_hh.writekey(160, 8, np.asarray(source["/conditions/ecc_number"].data), "s_uint8")
-            ispdat_hh.writekey(169, 3, np.asarray(source["/conditions/test_mode"].data), "s_uint8")
-            ispdat_hh.writekey(172, 4, np.asarray(source["/conditions/hh/rx_channel"].data), "s_uint8")
+            ispdat_hh.writekey(96, 32, np.asarray(source.attrs["synchronisation_marker"]), "s_uint32")
+            ispdat_hh.writekey(128, 32, np.asarray(source.attrs["eopf:data_take_id"]), "s_uint32")
+            ispdat_hh.writekey(160, 8, np.asarray(source.attrs["event_control_code"]), "s_uint8")
+            ispdat_hh.writekey(169, 3, np.asarray(source.attrs["test_mode"]), "s_uint8")
+            ispdat_hh.writekey(172, 4, np.asarray(source.attrs["hh_receive_channel_id"]), "s_uint8")
             ispdat_hh.writekey(
                 176,
                 32,
-                np.asarray(source["/conditions/instrument_configuration_id"].data),
+                np.asarray(source.attrs["instrument_configuration_id"]),
                 "s_uint32",
             )
             ispdat_hh.writekey(
@@ -1459,17 +1456,17 @@ class L0Writers:
             ispdat_hv = MemMap(str(out_dir.joinpath(file_name)))
             ispdat_hv.buildbuffer(np.asarray(source["/conditions/hv/packet_data_length_hv"].data))
 
-            ispdat_hv.writekey(0, 3, np.asarray(source["/conditions/packet_version"].data), "s_uint8")
-            ispdat_hv.writekey(3, 1, np.asarray(source["/conditions/packet_type"].data), "s_bool")
+            ispdat_hv.writekey(0, 3, np.asarray(source.attrs["packet_version_number"]), "s_uint8")
+            ispdat_hv.writekey(3, 1, np.asarray(source.attrs["packet_type"]), "s_bool")
             ispdat_hv.writekey(
                 4,
                 1,
-                np.asarray(source["/conditions/secondary_header_flag"].data),
+                np.asarray(source.attrs["header_flag"]),
                 "s_bool",
             )
-            ispdat_hv.writekey(5, 7, np.asarray(source["/conditions/PID"].data), "s_uint8")
-            ispdat_hv.writekey(12, 4, np.asarray(source["/conditions/pcat"].data), "s_uint8")
-            ispdat_hv.writekey(16, 2, np.asarray(source["/conditions/sequence_flag"].data), "s_uint8")
+            ispdat_hv.writekey(5, 7, np.asarray(source.attrs["application_process_identifer"]), "s_uint8")
+            ispdat_hv.writekey(12, 4, np.asarray(source.attrs["packet_category"]), "s_uint8")
+            ispdat_hv.writekey(16, 2, np.asarray(source.attrs["sequence_flag"]), "s_uint8")
             ispdat_hv.writekey(
                 18,
                 14,
@@ -1484,15 +1481,15 @@ class L0Writers:
             )
             ispdat_hv.writekey(48, 32, np.asarray(source["/coordinates/hv/coarse_time"].data), "uint32")
             ispdat_hv.writekey(80, 16, np.asarray(source["/coordinates/hv/fine_time"].data), "uint16")
-            ispdat_hv.writekey(96, 32, np.asarray(source["/conditions/sync_marker"].data), "s_uint32")
-            ispdat_hv.writekey(128, 32, np.asarray(source["/conditions/datatake_id"].data), "s_uint32")
-            ispdat_hv.writekey(160, 8, np.asarray(source["/conditions/ecc_number"].data), "s_uint8")
-            ispdat_hv.writekey(169, 3, np.asarray(source["/conditions/test_mode"].data), "s_uint8")
-            ispdat_hv.writekey(172, 4, np.asarray(source["/conditions/hv/rx_channel"].data), "s_uint8")
+            ispdat_hv.writekey(96, 32, np.asarray(source.attrs["synchronisation_marker"]), "s_uint32")
+            ispdat_hv.writekey(128, 32, np.asarray(source.attrs["eopf:data_take_id"]), "s_uint32")
+            ispdat_hv.writekey(160, 8, np.asarray(source.attrs["event_control_code"]), "s_uint8")
+            ispdat_hv.writekey(169, 3, np.asarray(source.attrs["test_mode"]), "s_uint8")
+            ispdat_hv.writekey(172, 4, np.asarray(source.attrs["hv_receive_channel_id"]), "s_uint8")
             ispdat_hv.writekey(
                 176,
                 32,
-                np.asarray(source["/conditions/instrument_configuration_id"].data),
+                np.asarray(source.attrs["instrument_configuration_id"]),
                 "s_uint32",
             )
             ispdat_hv.writekey(
@@ -1700,17 +1697,17 @@ class L0Writers:
             ispdat_vv = MemMap(str(out_dir.joinpath(file_name)))
             ispdat_vv.buildbuffer(np.asarray(source["/conditions/vv/packet_data_length_vv"].data))
 
-            ispdat_vv.writekey(0, 3, np.asarray(source["/conditions/packet_version"].data), "s_uint8")
-            ispdat_vv.writekey(3, 1, np.asarray(source["/conditions/packet_type"].data), "s_bool")
+            ispdat_vv.writekey(0, 3, np.asarray(source.attrs["packet_version_number"]), "s_uint8")
+            ispdat_vv.writekey(3, 1, np.asarray(source.attrs["packet_type"]), "s_bool")
             ispdat_vv.writekey(
                 4,
                 1,
-                np.asarray(source["/conditions/secondary_header_flag"].data),
+                np.asarray(source.attrs["header_flag"]),
                 "s_bool",
             )
-            ispdat_vv.writekey(5, 7, np.asarray(source["/conditions/PID"].data), "s_uint8")
-            ispdat_vv.writekey(12, 4, np.asarray(source["/conditions/pcat"].data), "s_uint8")
-            ispdat_vv.writekey(16, 2, np.asarray(source["/conditions/sequence_flag"].data), "s_uint8")
+            ispdat_vv.writekey(5, 7, np.asarray(source.attrs["application_process_identifer"]), "s_uint8")
+            ispdat_vv.writekey(12, 4, np.asarray(source.attrs["packet_category"]), "s_uint8")
+            ispdat_vv.writekey(16, 2, np.asarray(source.attrs["sequence_flag"]), "s_uint8")
             ispdat_vv.writekey(
                 18,
                 14,
@@ -1725,15 +1722,15 @@ class L0Writers:
             )
             ispdat_vv.writekey(48, 32, np.asarray(source["/coordinates/vv/coarse_time"].data), "uint32")
             ispdat_vv.writekey(80, 16, np.asarray(source["/coordinates/vv/fine_time"].data), "uint16")
-            ispdat_vv.writekey(96, 32, np.asarray(source["/conditions/sync_marker"].data), "s_uint32")
-            ispdat_vv.writekey(128, 32, np.asarray(source["/conditions/datatake_id"].data), "s_uint32")
-            ispdat_vv.writekey(160, 8, np.asarray(source["/conditions/ecc_number"].data), "s_uint8")
-            ispdat_vv.writekey(169, 3, np.asarray(source["/conditions/test_mode"].data), "s_uint8")
-            ispdat_vv.writekey(172, 4, np.asarray(source["/conditions/vv/rx_channel"].data), "s_uint8")
+            ispdat_vv.writekey(96, 32, np.asarray(source.attrs["synchronisation_marker"]), "s_uint32")
+            ispdat_vv.writekey(128, 32, np.asarray(source.attrs["eopf:data_take_id"]), "s_uint32")
+            ispdat_vv.writekey(160, 8, np.asarray(source.attrs["event_control_code"]), "s_uint8")
+            ispdat_vv.writekey(169, 3, np.asarray(source.attrs["test_mode"]), "s_uint8")
+            ispdat_vv.writekey(172, 4, np.asarray(source.attrs["vv_receive_channel_id"]), "s_uint8")
             ispdat_vv.writekey(
                 176,
                 32,
-                np.asarray(source["/conditions/instrument_configuration_id"].data),
+                np.asarray(source.attrs["instrument_configuration_id"]),
                 "s_uint32",
             )
             ispdat_vv.writekey(
@@ -1941,17 +1938,17 @@ class L0Writers:
             ispdat_vh = MemMap(str(out_dir.joinpath(file_name)))
             ispdat_vh.buildbuffer(np.asarray(source["/conditions/vh/packet_data_length_vh"].data))
 
-            ispdat_vh.writekey(0, 3, np.asarray(source["/conditions/packet_version"].data), "s_uint8")
-            ispdat_vh.writekey(3, 1, np.asarray(source["/conditions/packet_type"].data), "s_bool")
+            ispdat_vh.writekey(0, 3, np.asarray(source.attrs["packet_version_number"]), "s_uint8")
+            ispdat_vh.writekey(3, 1, np.asarray(source.attrs["packet_type"]), "s_bool")
             ispdat_vh.writekey(
                 4,
                 1,
-                np.asarray(source["/conditions/secondary_header_flag"].data),
+                np.asarray(source.attrs["header_flag"]),
                 "s_bool",
             )
-            ispdat_vh.writekey(5, 7, np.asarray(source["/conditions/PID"].data), "s_uint8")
-            ispdat_vh.writekey(12, 4, np.asarray(source["/conditions/pcat"].data), "s_uint8")
-            ispdat_vh.writekey(16, 2, np.asarray(source["/conditions/sequence_flag"].data), "s_uint8")
+            ispdat_vh.writekey(5, 7, np.asarray(source.attrs["application_process_identifer"]), "s_uint8")
+            ispdat_vh.writekey(12, 4, np.asarray(source.attrs["packet_category"]), "s_uint8")
+            ispdat_vh.writekey(16, 2, np.asarray(source.attrs["sequence_flag"]), "s_uint8")
             ispdat_vh.writekey(
                 18,
                 14,
@@ -1966,15 +1963,15 @@ class L0Writers:
             )
             ispdat_vh.writekey(48, 32, np.asarray(source["/coordinates/vh/coarse_time"].data), "uint32")
             ispdat_vh.writekey(80, 16, np.asarray(source["/coordinates/vh/fine_time"].data), "uint16")
-            ispdat_vh.writekey(96, 32, np.asarray(source["/conditions/sync_marker"].data), "s_uint32")
-            ispdat_vh.writekey(128, 32, np.asarray(source["/conditions/datatake_id"].data), "s_uint32")
-            ispdat_vh.writekey(160, 8, np.asarray(source["/conditions/ecc_number"].data), "s_uint8")
-            ispdat_vh.writekey(169, 3, np.asarray(source["/conditions/test_mode"].data), "s_uint8")
-            ispdat_vh.writekey(172, 4, np.asarray(source["/conditions/vh/rx_channel"].data), "s_uint8")
+            ispdat_vh.writekey(96, 32, np.asarray(source.attrs["synchronisation_marker"]), "s_uint32")
+            ispdat_vh.writekey(128, 32, np.asarray(source.attrs["eopf:data_take_id"]), "s_uint32")
+            ispdat_vh.writekey(160, 8, np.asarray(source.attrs["event_control_code"]), "s_uint8")
+            ispdat_vh.writekey(169, 3, np.asarray(source.attrs["test_mode"]), "s_uint8")
+            ispdat_vh.writekey(172, 4, np.asarray(source.attrs["vh_receive_channel_id"]), "s_uint8")
             ispdat_vh.writekey(
                 176,
                 32,
-                np.asarray(source["/conditions/instrument_configuration_id"].data),
+                np.asarray(source.attrs["instrument_configuration_id"]),
                 "s_uint32",
             )
             ispdat_vh.writekey(

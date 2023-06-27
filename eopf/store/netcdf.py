@@ -157,6 +157,17 @@ class EONetCDFStore(EOProductStore):
             # It's obviously read only.
             try:
                 zarr_compatible_data = kerchunk.hdf.SingleHdf5ToZarr(open_file, self.url).translate()
+                # remove prefix _nc4_non_coord_ automatiically appended by hdf5 library
+                # to keep the same key name
+                # see https://docs.unidata.ucar.edu/netcdf-c/current/file_format_specifications.html
+                k_to_change = []
+                for k in zarr_compatible_data["refs"].keys():
+                    if k.startswith("_nc4_non_coord_"):
+                        k_to_change.append(k)
+                for k in k_to_change:
+                    new_k = k.removeprefix("_nc4_non_coord_")
+                    zarr_compatible_data["refs"][new_k] = zarr_compatible_data["refs"].pop(k)
+
             except (OSError, TypeError):
                 # Kerchunk fail on small netcdf files (< 2Kio) with OSError
                 # Seems to be caused by it always requesting the first 2kio to parse the matadata.

@@ -581,9 +581,11 @@ def test_zarr_open_on_different_fs(
     ],
 )
 def test_read_real_s3(dask_client_all, store: type, path: str, open_kwargs: dict[str, Any]):
+    print(f"Opening : {path}")
     product = EOProduct("s3_test_product", storage=store(path))
     with product.open(storage_options=open_kwargs):
         product.load()
+        print(*product)
 
 
 @pytest.mark.unit

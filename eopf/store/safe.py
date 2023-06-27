@@ -693,8 +693,6 @@ class SafeMappingManager:
         """Get all accessor corresponding to the configurations of conf_path.
         As multiple mapping car match a single conf_path, it can return multiple accessor.
         """
-        # Define the logger for the whole module
-        LOGGER = EOLogging().get_logger("eopf.store.safe")
 
         def _parse_local_path(local_path: str) -> Any:
             if local_path and isinstance(local_path, str):
@@ -987,7 +985,7 @@ class SafeMappingManager:
                 raise ValueError("Invalid regex path.")
             self.LOGGER.debug(f"Fetching files with regex : {accessor_file_regex} in {self._fs_map_access}")
             accessor_file = fs_match_path(accessor_file_regex, self._fs_map_access)
-            LOGGER.debug(f"Found : {accessor_file}")
+            self.LOGGER.debug(f"Found : {accessor_file}")
         accessor_id = f"{item_format}:{accessor_file}"
         if accessor_id in self._accessor_map and accessor_config_id in self._accessor_map[accessor_id]:
             return self._accessor_map[accessor_id][accessor_config_id][0]

@@ -1,10 +1,12 @@
 import glob
+import logging
 import os
 import pathlib
 import warnings
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Iterator, List, Optional, Union
 
+import dask
 import numpy as np
 import rasterio
 import rioxarray
@@ -13,6 +15,7 @@ import xarray
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.common import xml_utils
 from eopf.exceptions import AccessorNotOpenError
+from eopf.logging import EOLogging
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -43,7 +46,7 @@ class EORasterIOAccessor(EOAccessor):
 
     def __init__(self, url: str) -> None:
         super().__init__(url)
-        self._ref: Optional[Any] = None
+        self._ref: Optional[xarray.Dataset | xarray.DataArray | list[xarray.Dataset] | bool] = None
         self._mode: Optional[str] = None
 
     def __getitem__(self, key: str) -> Any:
@@ -167,10 +170,15 @@ class EORasterIOAccessor(EOAccessor):
         if isinstance(self._ref, (list, xarray.Dataset)):
             raise NotImplementedError
 
+        if isinstance(self._ref, bool):
+            raise NotImplementedError
+
         if path in ["", "/"]:
             return self._ref
-
-        if path in ["value", "/value"]:
+        if (isinstance(self._ref, xarray.Variable) or isinstance(self._ref, xarray.DataArray)) and path in [
+            "value",
+            "/value",
+        ]:
             return self._ref.variable
 
         if any(path.startswith(key) for key in ["coordinates", "/coordinates"]):
@@ -200,6 +208,7 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
     """
 
     def __init__(self, url: str):
+        self.LOGGER: logging.Logger = EOLogging().get_logger("eopf.accessor.rasterio")
         super().__init__("")
         self.urls: List[str] = [p for p in glob.iglob(url)]
         self._source_order: List[str] = []
@@ -220,20 +229,38 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         self._sort_source_urls()
         self._stores = [EORasterIOAccessor(url) for url in self.urls]
         for store in self._stores:
+            self.LOGGER.debug(f"Opening : {store.url}")
             # FIXME: rioxarray fails to open the raster in case of complex data if chunks != None
             store.open(mode)
 
     def _get_ndarray_from_stores(self) -> np.typing.NDArray[Any]:
         ndarray_list = [store["value"] for store in self._stores]
         padded_shape = np.stack([arr.shape for arr in ndarray_list]).max(axis=0)
+        # Shortcut with only one raster
+        if len(ndarray_list) == 1:
+            pad_width = []
+            pad_width.append([0, padded_shape - ndarray_list[0].shape])
+            return np.pad(ndarray_list[0], pad_width, constant_values=np.nan)
+
         pad_width_list = []
+        has_only_zero_padding: bool = True
         for ndarray in ndarray_list:
             pad_width = []
             for nth_dim_pad, nth_dim_shape in zip(padded_shape, ndarray.shape):
                 pad_width.append([0, nth_dim_pad - nth_dim_shape])
+                if (nth_dim_pad - nth_dim_shape) != 0:
+                    has_only_zero_padding = False
             pad_width_list.append(pad_width)
-        return np.concatenate(
-            [np.pad(arr, pad_width, constant_values=np.nan) for arr, pad_width in zip(ndarray_list, pad_width_list)],
+
+        # No need to pad, only 0 paddings
+        if has_only_zero_padding:
+            return dask.array.concatenate(ndarray_list)
+        # Most RAM intensive task
+        return dask.array.concatenate(
+            [
+                dask.array.pad(arr, pad_width, constant_values=np.nan)
+                for arr, pad_width in zip(ndarray_list, pad_width_list)
+            ],
         )
 
     def __getitem__(self, key: str) -> "EOObject":
@@ -310,6 +337,9 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
     url: str
         path or url to access
     """
+
+    def __init__(self, url: str) -> None:
+        super().__init__(url)
 
     def open(self, mode: str = "r", **kwargs: Any) -> None:
         super().open(**kwargs)

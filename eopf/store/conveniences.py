@@ -114,6 +114,8 @@ def convert(
         target_kwargs = {}
     if source_kwargs is None:
         source_kwargs = {}
+    LOGGER = EOLogging().get_logger("eopf.store.convert")
+
 
     def _pass_reconversion_attrs() -> None:
         if target.product_type in ["S2MSIL1C", "S2MSIL2A", "S1SSMOCN", "S1SIWOCN"]:  # type: ignore
@@ -139,8 +141,10 @@ def convert(
         if len(level) == 1:
             node_path = ""
             target.write_attrs(node_path, source[node_path].attrs)
+            LOGGER.debug(f"Getting attributes: {source[node_path].attrs}")
         else:
             node_path = path_utils.join_path(*level, sep=source.sep)
+            LOGGER.debug(f"converting: {node_path} to {path_utils.join_path(*level, sep=target.sep)}")
             target[path_utils.join_path(*level, sep=target.sep)] = source[node_path]
         if source.is_group(node_path):
             for sublevel in source.iter(path_utils.join_path(*level, sep=source.sep)):
@@ -222,6 +226,7 @@ def remote_dask_cluster(config: dict[Any, Any]) -> Any:
     ...     nc_store = store.EONetCDFStore("data/olci.nc")
     ...     convert(safe_store, nc_store)
     """
+    logger = EOLogging().get_logger("eopf.store.conveniences")
 
     def wrap_outer(fn: Callable[[Any, Any], Any]) -> Any:
         @wraps(fn)
@@ -241,11 +246,11 @@ def remote_dask_cluster(config: dict[Any, Any]) -> Any:
                 if len(gateway.list_clusters()) > 0:
                     cluster = gateway.connect(gateway.list_clusters()[0].name)
                     cluster_addr = f"{gateway_url}/clusters/{gateway.list_clusters()[0].name}/status"
-                    print(f"A cluster was found, reusing, open dashboard at: {cluster_addr}")
+                    logger.info(f"A cluster was found, reusing, open dashboard at: {cluster_addr}")
                 else:
                     cluster = gateway.new_cluster(image=processor_image, worker_memory=worker_mem)
                     cluster_addr = f"{gateway_url}/clusters/{gateway.list_clusters()[0].name}/status"
-                    print(f"Cluster created, open dashboard at: {cluster_addr}")
+                    logger.info(f"Cluster created, open dashboard at: {cluster_addr}")
                 cluster.scale(workers)
                 client = cluster.get_client()
                 client.__enter__()
@@ -293,6 +298,7 @@ def local_dask_cluster(cluster_config: dict[Any, Any]) -> Any:
     ...     output_path = <...>
     ...     conv_to_zarr(input_path, output_path)
     """
+    logger = EOLogging().get_logger("eopf.store.conveniences")
 
     def wrap_outer(fn: Callable[[Any, Any], Any]) -> Any:
         @wraps(fn)
@@ -307,7 +313,7 @@ def local_dask_cluster(cluster_config: dict[Any, Any]) -> Any:
             ) as cluster, Client(
                 cluster,
             ) as client:  # noqa
-                print(f"Dask dashboard address: {client.dashboard_link}")
+                logger.info(f"Dask dashboard address: {client.dashboard_link}")
                 return fn(*args, **kwargs)
 
         return wrap_inner

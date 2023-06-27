@@ -1,0 +1,10 @@
+# Example TOML Configuration File
+
+[general]
+title = "My Application"
+version = 1.0
+description = "An example configuration file with complex structures."
+
+[logging]
+level = "INFO"
+

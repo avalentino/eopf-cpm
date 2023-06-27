@@ -6,7 +6,7 @@ from typing import Any, Dict, Optional
 import pkg_resources
 
 from eopf.common import file_utils
-from eopf.conf import conf_loader, register_requested_parameter
+from eopf.config.conf import conf_loader, register_requested_parameter
 from eopf.exceptions import (
     EOPCConfigFactoryNoDefaultConfiguration,
     MissingConfigurationParameter,

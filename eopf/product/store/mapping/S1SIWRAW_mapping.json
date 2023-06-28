@@ -2969,10 +2969,9 @@
          "short_name": "stac_discovery",
          "target_path": "",
          "source_path": "s1*-??-*[!annot|index].dat",
-         "item_format": "L0annotationlist",
+         "item_format": "MemMapToAttrAccessor",
          "accessor_config": {
-            "mapping": "stac_discovery",
-            "target_type": "annotation_mapping/types/bool"
+            "mapping": "stac_discovery"
          }
       },
       {
@@ -2995,6 +2994,15 @@
             "mapping": "other_metadata",
             "namespaces": "namespaces",
             "path_template": "manifest_template_path"
+         }
+      },
+      {
+         "short_name": "other_metadata",
+         "target_path": "",
+         "source_path": "s1*-??-*[!annot|index].dat",
+         "item_format": "MemMapToAttrAccessor",
+         "accessor_config": {
+            "mapping": "other_metadata"
          }
       },
       {

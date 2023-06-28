@@ -3,7 +3,7 @@ import errno
 import glob
 import os
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Iterator, MutableMapping
+from typing import TYPE_CHECKING, Any, Dict, Iterator, MutableMapping
 
 import numpy as np
 from jinja2 import Environment, FileSystemLoader
@@ -2191,3 +2191,131 @@ class L0Writers:
             return True
         except KeyError:
             return False
+
+
+class MemMapToAttrAccessor(EOProductStore):
+
+    DAT_FILE_IDENTIFIER = ".dat"
+
+    def __init__(self, url: str, **kwargs: Any) -> None:
+        if hasattr(self, "url"):
+            return
+
+        url = next(glob.iglob(url), url)
+        self.url = url
+        self._log = EOLogging().get_logger()
+        self._dat_attrs: Dict[str, Any] = {}
+        super().__init__(url)
+
+    def open(self, mode: str = "r", **kwargs: Any) -> None:
+        try:
+            self._attrs_mapping = kwargs["mapping"]
+        except KeyError as e:
+            raise TypeError(f"Missing configuration parameter: {e}")
+
+        if self._status == StorageStatus.OPEN:
+            return
+
+        if mode == "r" and not os.path.isfile(self.url):
+            raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
+
+        super().open(mode=mode)
+
+    def close(self) -> None:
+        return super().close()
+
+    def _get_data(self, file_path: str, key: str) -> Any:
+        from ast import literal_eval
+
+        try:
+            slice_key = slice(*literal_eval(key))
+        except Exception as e:
+            raise IOError(f"Can not read slice {key} due to {e}")
+        length_in_bits = slice_key.stop - slice_key.start
+
+        # retrieve raw data
+        ndarray = np.fromfile(file_path, dtype=np.dtype("B"), count=length_in_bits, offset=slice_key.start)
+        if len(ndarray.shape) == 0:
+            raise KeyError
+
+        return ndarray
+
+    def _parse_attr_dict(self, attrs_mapping: Dict[str, Any]) -> None:
+        from eopf.formatting import EOFormatterFactory
+
+        # loop over the attrs defined in the mapping
+        for k in attrs_mapping:
+            # identify just the paths that should be reconverd from netcdf files
+
+            if isinstance(attrs_mapping[k], dict):
+                # go inside sub dictionaries
+                self._parse_attr_dict(attrs_mapping[k])
+            if isinstance(attrs_mapping[k], str) and self.DAT_FILE_IDENTIFIER in attrs_mapping[k]:
+                # dat retrieval case
+                # check if any formatter is applied
+                _, formatter, mapping_path = EOFormatterFactory().get_formatter(attrs_mapping[k])
+                # retrieve the data
+                file, key = mapping_path.split(":")
+                file_regex_path = str(Path(self.url).parent.joinpath(file))
+
+                file_path = next(glob.iglob(file_regex_path), file_regex_path)
+                if Path(file_path).is_file():
+                    if formatter is not None:
+                        res = formatter.format(self._get_data(file_path, key))
+                    else:
+                        res = self._get_data(file_path, key)
+                    self._dat_attrs[k] = res
+                else:
+                    self._dat_attrs[k] = None
+            else:
+                # do nothing as this neither a sub-dict nor a dat file
+                pass
+
+    def __getitem__(self, _: Any) -> "EOObject":
+        """
+        This method is used to return an EOGroup with attrs retrieved from .dat files
+
+        Parameters
+        ----------
+        key: str
+            xpath
+
+        Raise
+        ----------
+        AttributeError, it the given key doesn't match
+
+        Return
+        ----------
+        EOVariable
+        """
+        from eopf.product.core import EOGroup
+
+        self._parse_attr_dict(self._attrs_mapping)
+        eog: EOGroup = EOGroup("product_metadata", attrs=self._dat_attrs)
+
+        return eog
+
+    def __iter__(self) -> Iterator[str]:
+        """Has no functionality within this store"""
+        yield from ()
+
+    def __len__(self) -> int:
+        """Has no functionality within this accessor"""
+        return 0
+
+    def __setitem__(self, key: Any, value: Any) -> None:
+        """Has no functionality within this store"""
+        pass
+
+    def is_group(self, path: str) -> bool:
+        return False
+
+    def is_variable(self, path: str) -> bool:
+        return True
+
+    def iter(self, path: str) -> Iterator[str]:
+        """Has no functionality within this store"""
+        yield from ()
+
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+        raise NotImplementedError()

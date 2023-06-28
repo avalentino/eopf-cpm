@@ -145,6 +145,7 @@ xmlmultisource = "eopf.product.store.xml_accessors:XMLMultiSourceAccessor"
 folded_multi_source_raster = "eopf.product.store.rasterio:EOFoldedMultiSourceRasterIOAccessor"
 S2L0packetlist = "eopf.product.store.memmap_accessors:S2MemMapAccessor"
 NcToAttr = "eopf.product.store.netcdf:EONetCDFDAttrAccessor"
+MemMapToAttrAccessor = "eopf.product.store.memmap_accessors:MemMapToAttrAccessor"
 
 [project.entry-points."eopf.store.mapping_folder"]
 default = "eopf.product.store.mapping"

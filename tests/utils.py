@@ -17,7 +17,7 @@ from eopf.product.utils import EOVarScaleMaskConfig
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
 
-from data_retrieval import *
+from .data_retrieval import *
 
 
 def assert_has_coords(obj: "EOObject", coords: list[Union[str, "EOObject"]]):

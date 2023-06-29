@@ -26,15 +26,17 @@ from eopf.store.conveniences import convert, convert_file, open_store
 from eopf.store.netcdf import EONetCDFStore
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
-from tests.decoder import Netcdfdecoder
-from tests.utils import (
+from tests.data_retrieval import (
     S3_CONFIG_FAKE,
-    S3_CONFIG_REAL,
-    S3_OUTPUT_CONFIG_REAL,
-    S3_OUTPUT_TEST_DATA_PATH,
-    S3_OUTPUT_TEST_DATA_PROTOCOL,
     S3_TEST_DATA_PATH,
     S3_TEST_DATA_PROTOCOL,
+    S3_CONFIG_REAL,
+    S3_OUTPUT_TEST_DATA_PROTOCOL,
+    S3_OUTPUT_TEST_DATA_PATH,
+    S3_OUTPUT_CONFIG_REAL,
+)
+from tests.decoder import Netcdfdecoder
+from tests.utils import (
     assert_contain,
     assert_has_coords,
     couple_combinaison_from,

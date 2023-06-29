@@ -1,11 +1,9 @@
-import concurrent.futures
 import glob
 import logging
 import os
 from typing import TYPE_CHECKING, Any, Optional, Union
 
 import dask
-import fsspec
 import numpy as np
 import pytest
 from hypothesis import strategies as st
@@ -13,11 +11,10 @@ from hypothesis import strategies as st
 from eopf.product import EOProduct, EOVariable
 from eopf.product.eo_container import EOContainer
 from eopf.product.utils import EOVarScaleMaskConfig
+from tests.data_retrieval import TEST_DATA_PATH, TEST_ONLY_ONE_PRODUCT
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
-
-from .data_retrieval import *
 
 
 def assert_has_coords(obj: "EOObject", coords: list[Union[str, "EOObject"]]):

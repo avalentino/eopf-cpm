@@ -130,6 +130,7 @@ class EOLogging(object):
                     raise LoggingDictConfigurationInvalid(
                         f"Can not setup dict given logging configuration due to: {e} in file {cfg_file_path}",
                     )
+
     def register_cfg_dir(self) -> None:
         """Removes current logger configurations and registers new configurations from cfg_dir
 

@@ -16,8 +16,8 @@ from distributed.utils_test import (  # noqa # pylint: disable=unused-import
 )
 from hypothesis import HealthCheck, settings
 
+from .data_retrieval import EMBEDED_TEST_DATA_PATH, MAPPING_PATH, TEST_DATA_PATH
 from .utils import glob_fixture
-from .data_retrieval import *
 
 # ----------------------------------#
 # --- pytest command line options --#

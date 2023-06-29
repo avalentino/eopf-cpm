@@ -116,7 +116,6 @@ def convert(
         source_kwargs = {}
     LOGGER = EOLogging().get_logger("eopf.store.convert")
 
-
     def _pass_reconversion_attrs() -> None:
         if target.product_type in ["S2MSIL1C", "S2MSIL2A", "S1SSMOCN", "S1SIWOCN"]:  # type: ignore
             # pass to mapping manager to handle regex urls

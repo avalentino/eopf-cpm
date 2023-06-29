@@ -517,6 +517,8 @@ def test_eop_write(
         # fmt: off
         (lazy_fixture("S1_L1_GRD_ZIP"), lazy_fixture("S1_L1_GRD_MAPPING"), ".zarr", EOZarrStore, 168),
         (lazy_fixture("S1_L1_SLC_ZIP"), lazy_fixture("S1_L1_SLC_MAPPING"), ".zarr", EOZarrStore, 168),
+        (lazy_fixture("S1_SM_OCN_ZIP"), lazy_fixture("S1_SM_OCN_MAPPING"), ".SAFE", EOSafeStore, 0),
+        (lazy_fixture("S1_IW_OCN_ZIP"), lazy_fixture("S1_IW_OCN_MAPPING"), ".SAFE", EOSafeStore, 0),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".nc", EONetCDFStore, 0),
         # fmt: on
@@ -538,6 +540,8 @@ def test_compare_products(
     converted counterparts to ensure data consistency on coversion. The test requires that both the legacy and
     EOZarr, EONetCDF, EOCog products are given as input.
     """
+    from shutil import rmtree
+
     from ..utils import TEST_DATA_PATH
 
     source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
@@ -554,6 +558,8 @@ def test_compare_products(
 
     compare_values_in_stores(mapping_filename, source_product, target_product, max_optional_miss)
 
+    rmtree(output_name)
+
 
 @pytest.mark.need_files
 @pytest.mark.integration
@@ -566,8 +572,6 @@ def test_compare_products(
         (lazy_fixture("S1_L0_SM_ZARR"), lazy_fixture("S1_L0_SM_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 168, True), # noqa
         # TBD correct in later versions
         # (lazy_fixture("S1_L0_WV_ZARR"), lazy_fixture("S1_L0_WV_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 168, True), # noqa
-        (lazy_fixture("S1_IW_OCN_ZARR"), lazy_fixture("S1_IW_OCN_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 1, True),  # noqa
-        (lazy_fixture("S1_SM_OCN_ZARR"), lazy_fixture("S1_SM_OCN_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 1, True),  # noqa
 
         (lazy_fixture("S2_MSIL1C_ZARR"), lazy_fixture("S2_MSIL1C_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True),  # noqa
         (lazy_fixture("S2_MSIL2A_ZARR"), lazy_fixture("S2_MSIL2A_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True),  # noqa

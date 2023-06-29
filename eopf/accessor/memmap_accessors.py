@@ -2175,7 +2175,7 @@ class L0Writers:
             ispidx_vh.reset()
 
         cur_file_path = Path(__file__).absolute()
-        templates_folder_path = cur_file_path.parent.joinpath("templates")
+        templates_folder_path = cur_file_path.parent.parent / "store" / "templates"
         env = Environment(loader=FileSystemLoader(templates_folder_path), autoescape=True)
         templateS1L0 = env.get_template("S1_L0_manifest.xml")
         attrs = {"PRODUCT": source.attrs, "conditions": source["conditions"].attrs}

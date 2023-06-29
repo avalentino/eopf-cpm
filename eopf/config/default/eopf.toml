@@ -7,4 +7,3 @@ description = "An example configuration file with complex structures."
 
 [logging]
 level = "INFO"
-

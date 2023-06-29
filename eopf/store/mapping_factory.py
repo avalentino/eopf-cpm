@@ -37,6 +37,8 @@ class EOMappingFactory:
 
         for resource in pkg_resources.iter_entry_points("eopf.store.mapping_folder"):
             module, _, folder = resource.module_name.rpartition(".")
+            print(module)
+            print(folder)
             path_directory = Path(pkg_resources.resource_filename(module, folder))
             for mapping_path in path_directory.glob("*.json"):
                 self.register_mapping(str(mapping_path))

@@ -77,6 +77,7 @@ class EOCogStore(EOProductStore):
                 endpoint_url=new_endpoint,
                 region_name=self.storage_options["client_kwargs"]["region_name"],
             ),
+            use_ssl=False,
         )
 
         # Initialize s3 session
@@ -93,11 +94,11 @@ class EOCogStore(EOProductStore):
         if self.url.startswith("zip"):
             # for ZIP, opened with a dict(s3=credentials)
             self._url_name = self.url.replace("zip::", "")
-            self.url = fsspec.open(self.url, mode, s3=self.storage_options)
+            self.url = fsspec.open(self.url, mode, s3=self.storage_options, use_ssl=False)
             self._is_zip = True
         else:
             # For standard storage, opened with a hasable dict.
-            self.url = fsspec.open(self.url, mode, **self.storage_options)
+            self.url = fsspec.open(self.url, mode, **self.storage_options, use_ssl=False)
         # Get mapper
         self.mapper = self.url.fs.get_mapper(self.url.path)
 

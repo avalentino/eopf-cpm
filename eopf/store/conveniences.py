@@ -114,7 +114,6 @@ def convert(
         target_kwargs = {}
     if source_kwargs is None:
         source_kwargs = {}
-
     LOGGER = EOLogging().get_logger("eopf.store.convert")
 
     def _pass_reconversion_attrs() -> None:

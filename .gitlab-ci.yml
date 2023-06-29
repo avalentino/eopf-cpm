@@ -81,6 +81,14 @@ unit-tests:
   - pip install .[tests] .[notebook]
   script:
   - >-
+    echo \"S3_TEST_DATA_FOLDER : ${S3_TEST_DATA_FOLDER}\"
+  - >-
+    echo \"TEST_DATA_FOLDER : ${TEST_DATA_FOLDER}\"
+  - >-
+    echo \"S3_OUTPUT_TEST_DATA_FOLDER : ${S3_OUTPUT_TEST_DATA_FOLDER}\"
+  - >-
+    python tests/data_retrieval.py
+  - >-
     python -m pytest
     --cov=${SOURCES}
     --junit-xml=${REPORTS}/TEST-pytests.xml
@@ -112,6 +120,8 @@ integration-tests:
   dependencies:
   - unit-tests
   script:
+  - >-
+    python tests/data_retrieval.py
   - >-
     python -m pytest
     --cov=${SOURCES}

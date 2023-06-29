@@ -2196,6 +2196,7 @@ class L0Writers:
 class MemMapToAttrAccessor(EOProductStore):
 
     DAT_FILE_IDENTIFIER = ".dat"
+    MAPPING_PATH_DELIMITER = ":"
 
     def __init__(self, url: str, **kwargs: Any) -> None:
         if hasattr(self, "url"):
@@ -2210,6 +2211,7 @@ class MemMapToAttrAccessor(EOProductStore):
     def open(self, mode: str = "r", **kwargs: Any) -> None:
         try:
             self._attrs_mapping = kwargs["mapping"]
+            self._types_mapping = kwargs["types_mapping"]
         except KeyError as e:
             raise TypeError(f"Missing configuration parameter: {e}")
 
@@ -2224,51 +2226,102 @@ class MemMapToAttrAccessor(EOProductStore):
     def close(self) -> None:
         return super().close()
 
-    def _get_data(self, file_path: str, key: str) -> Any:
+    def _get_data(self, file_path: str, key: str, target_type: str) -> Any:
         from ast import literal_eval
 
         try:
             slice_key = slice(*literal_eval(key))
         except Exception as e:
             raise IOError(f"Can not read slice {key} due to {e}")
-        length_in_bits = slice_key.stop - slice_key.start
 
-        # retrieve raw data
-        ndarray = np.fromfile(file_path, dtype=np.dtype("B"), count=length_in_bits, offset=slice_key.start)
-        if len(ndarray.shape) == 0:
-            raise KeyError
+        with open(file_path, "rb") as f:
+            file_size = np.fromfile(f, np.dtype("B")).size
 
-        return ndarray
+        offset_in_bits = slice_key.start
+        length_in_bits = slice_key.stop - offset_in_bits
+        packet_length = slice_key.step
+
+        n_packets = file_size // packet_length
+        if target_type == "bytearray":
+            start_byte = offset_in_bits // 8
+            parameter = np.zeros((n_packets, length_in_bits // 8), dtype="uint8")
+            end_byte = length_in_bits // 8 + start_byte
+            offset = start_byte
+            count = end_byte - start_byte
+
+            with open(self.url, "rb") as f:
+                for k in range(n_packets):
+                    parameter[
+                        k,
+                    ] = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
+                    offset = packet_length - count
+
+            return parameter
+
+        else:
+            if target_type[:2] == "s_":
+                # for scalars
+                output_packets = 1
+                output_type = target_type[2:]
+
+            parameter = np.zeros(output_packets, dtype=output_type)
+            start_byte = offset_in_bits // 8
+            end_byte = (offset_in_bits + length_in_bits - 1) // 8 + 1
+            shift = end_byte * 8 - (offset_in_bits + length_in_bits)
+            mask = np.sum(2 ** np.arange(length_in_bits))
+            offset = start_byte
+            count = end_byte - start_byte
+
+            with open(file_path, "rb") as f:
+                data = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
+                parameter[0] = (int.from_bytes(data, "big") >> shift) & mask
+                return parameter
+
+        # # retrieve raw data
+        # ndarray = np.fromfile(file_path, dtype=target_type, count=length_in_bits, offset=slice_key.start)
+        # if len(ndarray.shape) == 0:
+        #     raise KeyError
+
+        # return ndarray
 
     def _parse_attr_dict(self, attrs_mapping: Dict[str, Any]) -> None:
         from eopf.formatting import EOFormatterFactory
 
-        # loop over the attrs defined in the mapping
+        # loop over each attr in the attrs_mapping
         for k in attrs_mapping:
-            # identify just the paths that should be reconverd from netcdf files
-
             if isinstance(attrs_mapping[k], dict):
-                # go inside sub dictionaries
+                # recursively parse sub dictionaries of attrs
                 self._parse_attr_dict(attrs_mapping[k])
             if isinstance(attrs_mapping[k], str) and self.DAT_FILE_IDENTIFIER in attrs_mapping[k]:
-                # dat retrieval case
+                # .dat retrieval case
                 # check if any formatter is applied
                 _, formatter, mapping_path = EOFormatterFactory().get_formatter(attrs_mapping[k])
-                # retrieve the data
-                file, key = mapping_path.split(":")
-                file_regex_path = str(Path(self.url).parent.joinpath(file))
 
+                # parse the mapping path
+                file_regex, key, mapping_type = mapping_path.split(self.MAPPING_PATH_DELIMITER)
+                product_path = Path(self.url).parent
+                file_regex_path = str(product_path.joinpath(file_regex))
+
+                # determine the appropiate type to be used in code based on the
+                # typing annotation defined in the mapping
+                target_type = self._types_mapping[mapping_type]
+
+                # search for files that match the file_regex_path in current product
                 file_path = next(glob.iglob(file_regex_path), file_regex_path)
+
                 if Path(file_path).is_file():
+                    # if at least one file exists as per the file_regex_path
                     if formatter is not None:
-                        res = formatter.format(self._get_data(file_path, key))
+                        # apply formatters if specified
+                        res = formatter.format(self._get_data(file_path, key, target_type))
                     else:
-                        res = self._get_data(file_path, key)
+                        res = self._get_data(file_path, key, target_type)
                     self._dat_attrs[k] = res
                 else:
+                    # if the file does not exist do not populate the attr value
                     self._dat_attrs[k] = None
             else:
-                # do nothing as this neither a sub-dict nor a dat file
+                # do nothing as this type of data can not be processed by current accessor
                 pass
 
     def __getitem__(self, _: Any) -> "EOObject":

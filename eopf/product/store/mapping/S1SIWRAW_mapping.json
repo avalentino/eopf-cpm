@@ -3004,7 +3004,7 @@
          "item_format": "MemMapToAttrAccessor",
          "accessor_config": {
             "mapping": "other_metadata",
-            "types_mapping": "annotation_mapping/types"
+            "types_mapping": "l0_mapping/types"
          }
       },
       {

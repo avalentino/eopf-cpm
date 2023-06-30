@@ -48,7 +48,7 @@
                      <ns3:sliceOverlap>{{ PRODUCT['slice_overlap_in_seconds'] }}</ns3:sliceOverlap>
                      <ns3:echoCompressionType>{{ PRODUCT['echo_compression_type'] }}</ns3:echoCompressionType>
                      <ns3:noiseCompressionType>{{ PRODUCT['noise_compression_type'] }}</ns3:noiseCompressionType>
-                     <ns3:calCompressionType>{{ PRODUCT['properties']['cal_compression_type'] }}</ns3:calCompressionType>
+                     <ns3:calCompressionType>{{ PRODUCT['cal_compression_type'] }}</ns3:calCompressionType>
                      <ns3:transmitterReceiverPolarisation dataObjectID="measurementData1">Not Available</ns3:transmitterReceiverPolarisation>
                      <ns3:transmitterReceiverPolarisation dataObjectID="measurementData2">Not Available</ns3:transmitterReceiverPolarisation>
                      <ns3:packetStoreID dataObjectID="measurementData1">Not Available</ns3:packetStoreID>

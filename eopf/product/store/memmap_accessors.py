@@ -2218,7 +2218,8 @@ class MemMapToAttrAccessor(EOProductStore):
         if self._status == StorageStatus.OPEN:
             return
 
-        if mode == "r" and not os.path.isfile(self.url):
+        # check the existence of the product when reading
+        if mode == "r" and not Path(self.url).parent.is_dir():
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
         super().open(mode=mode)
@@ -2229,19 +2230,19 @@ class MemMapToAttrAccessor(EOProductStore):
     def _get_data(self, file_path: str, key: str, target_type: str) -> Any:
         from ast import literal_eval
 
+        # create the slice from the key
         try:
             slice_key = slice(*literal_eval(key))
         except Exception as e:
             raise IOError(f"Can not read slice {key} due to {e}")
 
-        with open(file_path, "rb") as f:
-            file_size = np.fromfile(f, np.dtype("B")).size
-
+        # compute necessary markers
+        file_size = os.path.getsize(file_path)
         offset_in_bits = slice_key.start
         length_in_bits = slice_key.stop - offset_in_bits
         packet_length = slice_key.step
-
         n_packets = file_size // packet_length
+
         if target_type == "bytearray":
             start_byte = offset_in_bits // 8
             parameter = np.zeros((n_packets, length_in_bits // 8), dtype="uint8")
@@ -2256,11 +2257,8 @@ class MemMapToAttrAccessor(EOProductStore):
                     ] = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
                     offset = packet_length - count
 
-            return parameter
-
         else:
             if target_type[:2] == "s_":
-                # for scalars
                 output_packets = 1
                 output_type = target_type[2:]
 
@@ -2275,14 +2273,10 @@ class MemMapToAttrAccessor(EOProductStore):
             with open(file_path, "rb") as f:
                 data = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
                 parameter[0] = (int.from_bytes(data, "big") >> shift) & mask
-                return parameter
 
-        # # retrieve raw data
-        # ndarray = np.fromfile(file_path, dtype=target_type, count=length_in_bits, offset=slice_key.start)
-        # if len(ndarray.shape) == 0:
-        #     raise KeyError
-
-        # return ndarray
+        if len(parameter.shape) == 0:
+            raise KeyError
+        return parameter
 
     def _parse_attr_dict(self, attrs_mapping: Dict[str, Any]) -> None:
         from eopf.formatting import EOFormatterFactory

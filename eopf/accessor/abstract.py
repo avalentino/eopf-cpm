@@ -1,11 +1,14 @@
 import enum
 import warnings
-from abc import abstractmethod
+from abc import abstractmethod, ABC
 from collections.abc import MutableMapping
-from typing import Any, Iterator
+from typing import Any, Iterator, TYPE_CHECKING
 
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.warnings import AlreadyOpen
+
+if TYPE_CHECKING:  # pragma: no cover
+    from eopf.product.eo_object import EOObject
 
 
 class AccessorStatus(enum.Enum):
@@ -33,6 +36,7 @@ class EOAccessor(MutableMapping[str, Any]):
     def __init__(self, url: str) -> None:
         self.url = url
         self._status = AccessorStatus.CLOSE
+        self._mode = ""
 
     def __del__(self) -> None:
         if self._status != AccessorStatus.CLOSE:
@@ -82,6 +86,7 @@ class EOAccessor(MutableMapping[str, Any]):
         if self._status == AccessorStatus.OPEN:
             warnings.warn(AlreadyOpen())
         self._status = AccessorStatus.OPEN
+        self._mode = mode
 
     def close(self) -> None:
         """Close the store"""
@@ -175,3 +180,21 @@ class EOAccessor(MutableMapping[str, Any]):
         AccessorNotOpenError
             If the store is closed
         """
+
+
+class EOReadOnlyAccessor(EOAccessor):
+    def __setitem__(self, k: str, v: "EOObject") -> None:
+        raise NotImplementedError()
+
+    @property
+    def is_erasable(self) -> bool:
+        """bool: this store can be erase or not"""
+        return False
+
+    def open(self, mode: str = "r", **kwargs: Any) -> None:
+        if "r" not in mode:
+            raise NotImplementedError
+        super().open(mode, **kwargs)
+
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+        raise NotImplementedError()

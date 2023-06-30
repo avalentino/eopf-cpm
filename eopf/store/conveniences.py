@@ -143,7 +143,7 @@ def convert(
             LOGGER.debug(f"Getting attributes: {source[node_path].attrs}")
         else:
             node_path = path_utils.join_path(*level, sep=source.sep)
-            LOGGER.debug(f"converting: {node_path} to {path_utils.join_path(*level, sep=target.sep)}")
+            LOGGER.info(f"converting: {node_path} to {path_utils.join_path(*level, sep=target.sep)}")
             target[path_utils.join_path(*level, sep=target.sep)] = source[node_path]
         if source.is_group(node_path):
             for sublevel in source.iter(path_utils.join_path(*level, sep=source.sep)):

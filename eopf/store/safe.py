@@ -24,7 +24,7 @@ import numpy as np
 
 # Warning : do not remove this is the factory registry mecanism
 from eopf.accessor import EOAccessorFactory
-from eopf.accessor.abstract import EOAccessor
+from eopf.accessor.abstract import EOAccessor, AccessorStatus
 from eopf.accessor.safe_accessor import SafeHierarchy
 from eopf.common import env_utils
 from eopf.exceptions import StoreNotOpenError
@@ -676,7 +676,7 @@ class SafeMappingManager:
         """Close all managed accessor and switch default mode to closed."""
         self._mode = "CLOSED"
         for accessor, _ in self:
-            if accessor.status == StorageStatus.OPEN:
+            if accessor.status == AccessorStatus.OPEN:
                 accessor.close()
         self._is_compressed = False
 
@@ -720,11 +720,6 @@ class SafeMappingManager:
                 accessor_local_path = accessor_source_split[1]
             else:
                 accessor_local_path = conf.get("local_path")
-            self.LOGGER.debug(
-                f"Fetching accessor for : {accessor_file_regex}, {conf[self.CONFIG_FORMAT]}, "
-                f"{conf[self.CONFIG_ACCESSOR_ID]} , {conf[self.CONFIG_ACCESSOR_CONFIG]},"
-                f" {conf.get(self.CONFIG_OPTIONAL, False)}",
-            )
             accessor = self._get_accessor(
                 accessor_file_regex,
                 conf[self.CONFIG_FORMAT],
@@ -749,7 +744,7 @@ class SafeMappingManager:
         for accessor, _accessor_config in self:
             # FIXME Should probably check if the accessor is open intead of seting it to None
             # FIXME when opeing fail, otherwise we can't reopen it later with another mode.
-            if accessor.status != StorageStatus.OPEN:
+            if accessor.status != AccessorStatus.OPEN:
                 accessor.open(mode, **_accessor_config, **kwargs)
 
     @property
@@ -983,9 +978,9 @@ class SafeMappingManager:
             accessor_file_regex = regex_path_append(self._top_level, file_path)
             if accessor_file_regex is None:
                 raise ValueError("Invalid regex path.")
-            self.LOGGER.debug(f"Fetching files with regex : {accessor_file_regex} in {self._fs_map_access}")
+            # self.LOGGER.debug(f"Fetching files with regex : {accessor_file_regex} in {self._fs_map_access}")
             accessor_file = fs_match_path(accessor_file_regex, self._fs_map_access)
-            self.LOGGER.debug(f"Found : {accessor_file}")
+            # self.LOGGER.debug(f"Found : {accessor_file}")
         accessor_id = f"{item_format}:{accessor_file}"
         if accessor_id in self._accessor_map and accessor_config_id in self._accessor_map[accessor_id]:
             return self._accessor_map[accessor_id][accessor_config_id][0]

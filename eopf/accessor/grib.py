@@ -13,7 +13,8 @@ from typing import (
 
 import xarray as xr
 
-from eopf.accessor import EOAccessor, EOAccessorFactory
+from eopf.accessor import EOAccessorFactory
+from eopf.accessor.abstract import EOReadOnlyAccessor
 from eopf.exceptions import AccessorNotOpenError
 from eopf.product import EOGroup, EOVariable
 from eopf.product.utils import downsplit_eo_path
@@ -23,7 +24,8 @@ if TYPE_CHECKING:  # pragma: no cover
 
 
 @EOAccessorFactory.register_accessor("grib")
-class EOGribAccessor(EOAccessor):
+class EOGribAccessor(EOReadOnlyAccessor):
+
     _DATA_KEY = "values"
     _COORDINATE_0_KEY = "distinctLatitudes"
     _COORDINATE_1_KEY = "distinctLongitudes"

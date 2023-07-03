@@ -346,8 +346,8 @@ class XMLManifestAccessor(EOAccessor):
     def close(self) -> None:
         super().close()
         self._xml_fobj = None
-        if self._pattern_writer:
-            # self._pattern_writer.close()
+        if self._pattern_writer is not None:
+            self._pattern_writer.close()
             pass
         self._pattern_writer = None
 

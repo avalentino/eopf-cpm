@@ -26,6 +26,13 @@ class MemMap:
         return cls._items[url]
 
     def __init__(self, url: str):
+        self._builtin_open = open
+        self._loaded: bool = False
+        self._tobesaved: bool = False
+        self._n_packets: int = 0
+        self._buffer: Any = None
+        self._packet_length: Any = None
+        self._packet_offset: Any = None
         if hasattr(self, "url"):
             return
         self.url = url
@@ -34,12 +41,12 @@ class MemMap:
         self.reset()
 
     def reset(self) -> None:
-        self._loaded: bool = False
-        self._tobesaved: bool = False
-        self._n_packets: int = 0
-        self._buffer: Any = None
-        self._packet_length: Any = None
-        self._packet_offset: Any = None
+        self._loaded = False
+        self._tobesaved = False
+        self._n_packets = 0
+        self._buffer = None
+        self._packet_length = None
+        self._packet_offset = None
 
     @property
     def loaded(self) -> bool:
@@ -88,7 +95,7 @@ class MemMap:
 
     def savebuffer(self) -> None:
         try:
-            with open(self.url, "wb") as f:
+            with self._builtin_open(self.url, "wb") as f:
                 self._buffer.tofile(f)
         except IOError as e:
             raise IOError(f"Error While Opening {self.url}, {e}!")
@@ -196,6 +203,7 @@ class S2MemMap:
     _items: dict[str, Any] = {}
 
     def __init__(self, urls: list[str]):
+        self._builtin_open = open
         # Init logger
         self._log = EOLogging().get_logger(name="eopf.accessor.memmap_accessor")
         self._loaded: bool = False
@@ -245,7 +253,7 @@ class S2MemMap:
 
         for url in self.urls:
             try:
-                with open(url, "rb") as f:
+                with self._builtin_open(url, "rb") as f:
                     self._buffer = np.fromfile(f, np.dtype("B"))
             except IOError as e:
                 raise IOError(f"Error While Opening {url}, {e}!")
@@ -284,7 +292,7 @@ class S2MemMap:
     def savebuffer(self) -> None:
         try:
             # FIXME : how to handle back conversion with multiple files
-            with open(self.urls[0], "wb") as f:
+            with self._builtin_open(self.urls[0], "wb") as f:
                 self._buffer.tofile(f)
         except IOError as e:
             raise IOError(f"Error While Opening {self.urls[0]}, {e}!")
@@ -430,6 +438,7 @@ class FixedMemMap:
     def __init__(self, url: str):
         if hasattr(self, "url"):
             return
+        self._builtin_open = open
         self.url = url
         self.reset()
 
@@ -467,7 +476,7 @@ class FixedMemMap:
 
     def savebuffer(self) -> None:
         try:
-            with open(self.url, "wb") as f:
+            with self._builtin_open(self.url, "wb") as f:
                 self._buffer.tofile(f)
         except IOError as e:
             raise IOError(f"Error While Opening {self.url}, {e}!")
@@ -647,6 +656,17 @@ class MemMapAccessor(EOAccessor):
             self._memmap.savebuffer()
         self._memmap.reset()
         return super().close()
+
+    def set_config(self, conf: dict[str, Any]) -> None:
+        super().set_config(conf)
+        if "target_type" in conf:
+            self._target_type = conf["target_type"]
+
+    @staticmethod
+    def strip_config(conf: dict[str, Any]) -> dict[str, Any]:
+        new_conf = conf.copy()
+        new_conf.pop("target_type", "")
+        return new_conf
 
     def __getitem__(self, key: slice) -> "EOObject":  # type: ignore
         """

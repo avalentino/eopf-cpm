@@ -1211,7 +1211,7 @@ class L0Writers:
         else:
             file_name_pattern = "ISP-{polarisation}"
 
-        if L0Writers.exists(source, "/conditions/hh/packet_sequence_count"):
+        if L0Writers.exists(source, "/conditions/hh/packet_sequence_count_hh"):
             file_name = file_name_pattern.replace("{polarisation}", "hh") + ".dat"
             ispdat_hh = MemMap(str(out_dir.joinpath(file_name)))
             ispdat_hh.buildbuffer(np.asarray(source["/conditions/hh/packet_data_length_hh"].data))
@@ -1230,7 +1230,7 @@ class L0Writers:
             ispdat_hh.writekey(
                 18,
                 14,
-                np.asarray(source["/conditions/hh/packet_sequence_count"].data),
+                np.asarray(source["/conditions/hh/packet_sequence_count_hh"].data),
                 "uint16",
             )
             ispdat_hh.writekey(
@@ -1451,7 +1451,7 @@ class L0Writers:
             ispidx_hh.savebuffer()
             ispidx_hh.reset()
 
-        if L0Writers.exists(source, "/conditions/hv/packet_sequence_count"):
+        if L0Writers.exists(source, "/conditions/hv/packet_sequence_count_hv"):
             file_name = file_name_pattern.replace("{polarisation}", "hv") + ".dat"
             ispdat_hv = MemMap(str(out_dir.joinpath(file_name)))
             ispdat_hv.buildbuffer(np.asarray(source["/conditions/hv/packet_data_length_hv"].data))
@@ -1470,7 +1470,7 @@ class L0Writers:
             ispdat_hv.writekey(
                 18,
                 14,
-                np.asarray(source["/conditions/hv/packet_sequence_count"].data),
+                np.asarray(source["/conditions/hv/packet_sequence_count_hv"].data),
                 "uint16",
             )
             ispdat_hv.writekey(
@@ -1479,8 +1479,8 @@ class L0Writers:
                 np.asarray(source["/conditions/hv/packet_data_length_hv"].data),
                 "uint8",
             )
-            ispdat_hv.writekey(48, 32, np.asarray(source["/coordinates/hv/coarse_time"].data), "uint32")
-            ispdat_hv.writekey(80, 16, np.asarray(source["/coordinates/hv/fine_time"].data), "uint16")
+            ispdat_hv.writekey(48, 32, np.asarray(source["/coordinates/coarse_time_hv"].data), "uint32")
+            ispdat_hv.writekey(80, 16, np.asarray(source["/coordinates/fine_time_hv"].data), "uint16")
             ispdat_hv.writekey(96, 32, np.asarray(source.attrs["synchronisation_marker"]), "s_uint32")
             ispdat_hv.writekey(128, 32, np.asarray(source.attrs["eopf:data_take_id"]), "s_uint32")
             ispdat_hv.writekey(160, 8, np.asarray(source.attrs["event_control_code"]), "s_uint8")
@@ -1495,18 +1495,18 @@ class L0Writers:
             ispdat_hv.writekey(
                 208,
                 8,
-                np.asarray(source["/coordinates/hv/dataword_index"].data),
+                np.asarray(source["/coordinates/dataword_index_hv"].data),
                 "uint8",
             )
-            ispdat_hv.writekey(216, 16, np.asarray(source["/coordinates/hv/dataword"].data), "uint16")
+            ispdat_hv.writekey(216, 16, np.asarray(source["/coordinates/dataword_hv"].data), "uint16")
             ispdat_hv.writekey(
                 232,
                 32,
-                np.asarray(source["/conditions/hv/space_packet_count"].data),
+                np.asarray(source["/conditions/hv/space_packet_count_hv"].data),
                 "uint32",
             )
-            ispdat_hv.writekey(264, 32, np.asarray(source["/conditions/hv/pri_count"].data), "uint32")
-            ispdat_hv.writekey(296, 1, np.asarray(source["/conditions/hv/error_flag"].data), "bool")
+            ispdat_hv.writekey(264, 32, np.asarray(source["/conditions/hv/pri_count_hv"].data), "uint32")
+            ispdat_hv.writekey(296, 1, np.asarray(source["/quality/error_flag_hv"].data), "bool")
             ispdat_hv.writekey(299, 5, np.asarray(source["/conditions/hv/baq_mode"].data), "uint8")
             ispdat_hv.writekey(304, 8, np.asarray(source["/conditions/hv/baq_length"].data), "uint8")
             ispdat_hv.writekey(
@@ -1553,7 +1553,7 @@ class L0Writers:
             ispdat_hv.writekey(
                 544,
                 -1,
-                np.asarray(source["/measurements/hv/user_data"].data),
+                np.asarray(source["/measurements/user_data_hv"].data),
                 "var_bytearray",
             )
 
@@ -1692,7 +1692,7 @@ class L0Writers:
             ispidx_hv.savebuffer()
             ispidx_hv.reset()
 
-        if L0Writers.exists(source, "/conditions/vv/packet_sequence_count"):
+        if L0Writers.exists(source, "/conditions/vv/packet_sequence_count_vv"):
             file_name = file_name_pattern.replace("{polarisation}", "vv") + ".dat"
             ispdat_vv = MemMap(str(out_dir.joinpath(file_name)))
             ispdat_vv.buildbuffer(np.asarray(source["/conditions/vv/packet_data_length_vv"].data))
@@ -1711,7 +1711,7 @@ class L0Writers:
             ispdat_vv.writekey(
                 18,
                 14,
-                np.asarray(source["/conditions/vv/packet_sequence_count"].data),
+                np.asarray(source["/conditions/vv/packet_sequence_count_vv"].data),
                 "uint16",
             )
             ispdat_vv.writekey(
@@ -1720,8 +1720,8 @@ class L0Writers:
                 np.asarray(source["/conditions/vv/packet_data_length_vv"].data),
                 "uint8",
             )
-            ispdat_vv.writekey(48, 32, np.asarray(source["/coordinates/vv/coarse_time"].data), "uint32")
-            ispdat_vv.writekey(80, 16, np.asarray(source["/coordinates/vv/fine_time"].data), "uint16")
+            ispdat_vv.writekey(48, 32, np.asarray(source["/coordinates/coarse_time_vv"].data), "uint32")
+            ispdat_vv.writekey(80, 16, np.asarray(source["/coordinates/fine_time_vv"].data), "uint16")
             ispdat_vv.writekey(96, 32, np.asarray(source.attrs["synchronisation_marker"]), "s_uint32")
             ispdat_vv.writekey(128, 32, np.asarray(source.attrs["eopf:data_take_id"]), "s_uint32")
             ispdat_vv.writekey(160, 8, np.asarray(source.attrs["event_control_code"]), "s_uint8")
@@ -1736,18 +1736,18 @@ class L0Writers:
             ispdat_vv.writekey(
                 208,
                 8,
-                np.asarray(source["/coordinates/vv/dataword_index"].data),
+                np.asarray(source["/coordinates/dataword_index_vv"].data),
                 "uint8",
             )
-            ispdat_vv.writekey(216, 16, np.asarray(source["/coordinates/vv/dataword"].data), "uint16")
+            ispdat_vv.writekey(216, 16, np.asarray(source["/coordinates/dataword_vv"].data), "uint16")
             ispdat_vv.writekey(
                 232,
                 32,
-                np.asarray(source["/conditions/vv/space_packet_count"].data),
+                np.asarray(source["/conditions/vv/space_packet_count_vv"].data),
                 "uint32",
             )
-            ispdat_vv.writekey(264, 32, np.asarray(source["/conditions/vv/pri_count"].data), "uint32")
-            ispdat_vv.writekey(296, 1, np.asarray(source["/conditions/vv/error_flag"].data), "bool")
+            ispdat_vv.writekey(264, 32, np.asarray(source["/conditions/vv/pri_count_vv"].data), "uint32")
+            ispdat_vv.writekey(296, 1, np.asarray(source["/quality/error_flag_vv"].data), "bool")
             ispdat_vv.writekey(299, 5, np.asarray(source["/conditions/vv/baq_mode"].data), "uint8")
             ispdat_vv.writekey(304, 8, np.asarray(source["/conditions/vv/baq_length"].data), "uint8")
             ispdat_vv.writekey(
@@ -1794,7 +1794,7 @@ class L0Writers:
             ispdat_vv.writekey(
                 544,
                 -1,
-                np.asarray(source["/measurements/vv/user_data"].data),
+                np.asarray(source["/measurements/user_data_vv"].data),
                 "var_bytearray",
             )
 
@@ -1933,7 +1933,7 @@ class L0Writers:
             ispidx_vv.savebuffer()
             ispidx_vv.reset()
 
-        if L0Writers.exists(source, "/conditions/vh/packet_sequence_count"):
+        if L0Writers.exists(source, "/conditions/vh/packet_sequence_count_vh"):
             file_name = file_name_pattern.replace("{polarisation}", "vh") + ".dat"
             ispdat_vh = MemMap(str(out_dir.joinpath(file_name)))
             ispdat_vh.buildbuffer(np.asarray(source["/conditions/vh/packet_data_length_vh"].data))
@@ -1952,7 +1952,7 @@ class L0Writers:
             ispdat_vh.writekey(
                 18,
                 14,
-                np.asarray(source["/conditions/vh/packet_sequence_count"].data),
+                np.asarray(source["/conditions/vh/packet_sequence_count_vh"].data),
                 "uint16",
             )
             ispdat_vh.writekey(
@@ -1961,8 +1961,8 @@ class L0Writers:
                 np.asarray(source["/conditions/vh/packet_data_length_vh"].data),
                 "uint8",
             )
-            ispdat_vh.writekey(48, 32, np.asarray(source["/coordinates/vh/coarse_time"].data), "uint32")
-            ispdat_vh.writekey(80, 16, np.asarray(source["/coordinates/vh/fine_time"].data), "uint16")
+            ispdat_vh.writekey(48, 32, np.asarray(source["/coordinates/coarse_time_vh"].data), "uint32")
+            ispdat_vh.writekey(80, 16, np.asarray(source["/coordinates/fine_time_vh"].data), "uint16")
             ispdat_vh.writekey(96, 32, np.asarray(source.attrs["synchronisation_marker"]), "s_uint32")
             ispdat_vh.writekey(128, 32, np.asarray(source.attrs["eopf:data_take_id"]), "s_uint32")
             ispdat_vh.writekey(160, 8, np.asarray(source.attrs["event_control_code"]), "s_uint8")
@@ -1977,18 +1977,18 @@ class L0Writers:
             ispdat_vh.writekey(
                 208,
                 8,
-                np.asarray(source["/coordinates/vh/dataword_index"].data),
+                np.asarray(source["/coordinates/dataword_index_vh"].data),
                 "uint8",
             )
-            ispdat_vh.writekey(216, 16, np.asarray(source["/coordinates/vh/dataword"].data), "uint16")
+            ispdat_vh.writekey(216, 16, np.asarray(source["/coordinates/dataword_vh"].data), "uint16")
             ispdat_vh.writekey(
                 232,
                 32,
-                np.asarray(source["/conditions/vh/space_packet_count"].data),
+                np.asarray(source["/conditions/vh/space_packet_count_vh"].data),
                 "uint32",
             )
-            ispdat_vh.writekey(264, 32, np.asarray(source["/conditions/vh/pri_count"].data), "uint32")
-            ispdat_vh.writekey(296, 1, np.asarray(source["/conditions/vh/error_flag"].data), "bool")
+            ispdat_vh.writekey(264, 32, np.asarray(source["/conditions/vh/pri_count_vh"].data), "uint32")
+            ispdat_vh.writekey(296, 1, np.asarray(source["/quality/error_flag_vh"].data), "bool")
             ispdat_vh.writekey(299, 5, np.asarray(source["/conditions/vh/baq_mode"].data), "uint8")
             ispdat_vh.writekey(304, 8, np.asarray(source["/conditions/vh/baq_length"].data), "uint8")
             ispdat_vh.writekey(
@@ -2035,7 +2035,7 @@ class L0Writers:
             ispdat_vh.writekey(
                 544,
                 -1,
-                np.asarray(source["/measurements/vh/user_data"].data),
+                np.asarray(source["/measurements/user_data_vh"].data),
                 "var_bytearray",
             )
 
@@ -2227,58 +2227,24 @@ class MemMapToAttrAccessor(EOProductStore):
     def close(self) -> None:
         return super().close()
 
-    def _get_data(self, file_path: str, key: str, target_type: str) -> Any:
-        from ast import literal_eval
-
-        # create the slice from the key
-        try:
-            slice_key = slice(*literal_eval(key))
-        except Exception as e:
-            raise IOError(f"Can not read slice {key} due to {e}")
-
-        # compute necessary markers
-        file_size = os.path.getsize(file_path)
-        offset_in_bits = slice_key.start
-        length_in_bits = slice_key.stop - offset_in_bits
-        packet_length = slice_key.step
-        n_packets = file_size // packet_length
-
-        if target_type == "bytearray":
-            start_byte = offset_in_bits // 8
-            parameter = np.zeros((n_packets, length_in_bits // 8), dtype="uint8")
-            end_byte = length_in_bits // 8 + start_byte
-            offset = start_byte
-            count = end_byte - start_byte
-
-            with open(self.url, "rb") as f:
-                for k in range(n_packets):
-                    parameter[
-                        k,
-                    ] = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
-                    offset = packet_length - count
-
-        else:
-            if target_type[:2] == "s_":
-                output_packets = 1
-                output_type = target_type[2:]
-
-            parameter = np.zeros(output_packets, dtype=output_type)
-            start_byte = offset_in_bits // 8
-            end_byte = (offset_in_bits + length_in_bits - 1) // 8 + 1
-            shift = end_byte * 8 - (offset_in_bits + length_in_bits)
-            mask = np.sum(2 ** np.arange(length_in_bits))
-            offset = start_byte
-            count = end_byte - start_byte
-
-            with open(file_path, "rb") as f:
-                data = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
-                parameter[0] = (int.from_bytes(data, "big") >> shift) & mask
-
-        if len(parameter.shape) == 0:
-            raise KeyError
-        return parameter
-
     def _parse_attr_dict(self, attrs_mapping: Dict[str, Any]) -> None:
+        """
+        This method is used to parse the attrs mapping for discovering EOP attrs
+        that are coming for .dat files
+
+        Parameters
+        ----------
+        attrs_mapping:
+            Dict[str, Any]
+
+        Raise
+        ----------
+        IOError, when the given slice can not be found in the .dat
+
+        Return
+        ----------
+        None
+        """
         from eopf.formatting import EOFormatterFactory
 
         # loop over each attr in the attrs_mapping
@@ -2298,19 +2264,38 @@ class MemMapToAttrAccessor(EOProductStore):
 
                 # determine the appropiate type to be used in code based on the
                 # typing annotation defined in the mapping
-                target_type = self._types_mapping[mapping_type]
+                output_type = self._types_mapping[mapping_type]
 
                 # search for files that match the file_regex_path in current product
                 file_path = next(glob.iglob(file_regex_path), file_regex_path)
 
+                # if at least one file exists as per the file_regex_path
                 if Path(file_path).is_file():
-                    # if at least one file exists as per the file_regex_path
+                    from ast import literal_eval
+
+                    # create the slice from the key
+                    try:
+                        slice_key = slice(*literal_eval(key))
+                    except Exception as e:
+                        raise IOError(f"Can not read slice {key} due to {e}")
+
+                    # read data
+                    memmap = FixedMemMap(file_path)
+                    memmap.loadbuffer()
+                    retrieved_data = memmap.parsekey(
+                        offset_in_bits=slice_key.start,
+                        length_in_bits=slice_key.stop - slice_key.start,
+                        packet_len=slice_key.step,
+                        output_type=output_type,
+                    )
+                    memmap.reset()
+                    del memmap
+
                     if formatter is not None:
                         # apply formatters if specified
-                        res = formatter.format(self._get_data(file_path, key, target_type))
+                        self._dat_attrs[k] = formatter.format(retrieved_data)
                     else:
-                        res = self._get_data(file_path, key, target_type)
-                    self._dat_attrs[k] = res
+                        self._dat_attrs[k] = retrieved_data
                 else:
                     # if the file does not exist do not populate the attr value
                     self._dat_attrs[k] = None
@@ -2352,6 +2337,7 @@ class MemMapToAttrAccessor(EOProductStore):
 
     def __setitem__(self, key: Any, value: Any) -> None:
         """Has no functionality within this store"""
+
         pass
 
     def is_group(self, path: str) -> bool:

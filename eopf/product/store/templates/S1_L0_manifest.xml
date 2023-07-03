@@ -14,19 +14,26 @@
       </informationPackageMap>
       <metadataSection>Not Available<metadataObject ID="acquisitionPeriod" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Acquisition Period">Not Available<xmlData>Not Available<ns1:acquisitionPeriod>Not Available<ns1:startTime>{{ PRODUCT['properties']['start_datetime'] }}</ns1:startTime>
                      <ns1:stopTime>{{ PRODUCT['properties']['end_datetime'] }}</ns1:stopTime>
-                     <ns1:extension>Not Available<ns2:timeANX>Not Available<ns2:startTimeANX>{{ PRODUCT['properties']['start_datetime_anx'] }}</ns2:startTimeANX>
-                           <ns2:stopTimeANX>{{ PRODUCT['properties']['stop_datetime_anx'] }}</ns2:stopTimeANX>
+                     <ns1:extension>
+                           <ns2:timeANX>Not Available<ns2:startTimeANX>{{ PRODUCT['orbit_reference']['start_datetime_anx'] }}</ns2:startTimeANX>
+                           <ns2:stopTimeANX>{{ PRODUCT['orbit_reference']['stop_datetime_anx'] }}</ns2:stopTimeANX>
                         </ns2:timeANX>
                      </ns1:extension>
                   </ns1:acquisitionPeriod>
                </xmlData>
             </metadataWrap>
          </metadataObject>
-         <metadataObject ID="platform" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Platform Description">Not Available<xmlData>Not Available<ns1:platform>Not Available<ns1:nssdcIdentifier>{{ PRODUCT['properties']['platform']['nssdc_identifier'] }}</ns1:nssdcIdentifier>
+         <metadataObject ID="platform" classification="DESCRIPTION" category="DMD">
+             <metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Platform Description">
+               <xmlData>
+                 <ns1:platform>
+                     <ns1:nssdcIdentifier>{{ PRODUCT['properties']['sat:platform_international_designator'] }}</ns1:nssdcIdentifier>
                      <ns1:familyName>{{ PRODUCT['properties']['platform'][:-1] }}</ns1:familyName>
                      <ns1:number>{{ PRODUCT['properties']['platform'][-1] }}</ns1:number>
                      <ns1:instrument>Not Available<ns1:familyName abbreviation="SAR">{{ PRODUCT['properties']['instrument'] }}</ns1:familyName>
-                        <ns1:extension>Not Available<ns3:instrumentMode>Not Available<ns3:mode>{{ PRODUCT['properties']['instrument_mode'] }}</ns3:mode>
+                        <ns1:extension>
+                           <ns3:instrumentMode>
+                             <ns3:mode>{{ PRODUCT['properties']['eopf:instrument_mode'] }}</ns3:mode>
                            </ns3:instrumentMode>
                         </ns1:extension>
                      </ns1:instrument>
@@ -67,8 +74,10 @@
                      <ns1:relativeOrbitNumber type="stop">Not Available</ns1:relativeOrbitNumber>
                      <ns1:cycleNumber>{{ PRODUCT['orbit_reference']['cycle_number'] }}</ns1:cycleNumber>
                      <ns1:phaseIdentifier>{{ PRODUCT['orbit_reference']['phase_identifier'] }}</ns1:phaseIdentifier>
-                     <ns1:extension>Not Available<ns2:orbitProperties>Not Available<ns2:pass>{{ PRODUCT['orbit_reference']['orbit_pass'] }}</ns2:pass>
-                           <ns2:ascendingNodeTime>{{ PRODUCT['orbit_reference']['ascending_node_time'] }}</ns2:ascendingNodeTime>
+                     <ns1:extension>
+                        <ns2:orbitProperties>
+                           <ns2:pass>{{ PRODUCT['properties']['sat:orbit_state'] }}</ns2:pass>
+                           <ns2:ascendingNodeTime>{{ PRODUCT['properties']['sat:anx_datetime'] }}</ns2:ascendingNodeTime>
                         </ns2:orbitProperties>
                      </ns1:extension>
                   </ns1:orbitReference>

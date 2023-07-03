@@ -8,7 +8,7 @@
       {
          "short_name": "packet_sequence_count_hh",
          "source_path": "s1*-hh-*[!annot|index].dat:(18,32,14)",
-         "target_path": "/conditions/hh/packet_sequence_count",
+         "target_path": "/conditions/hh/packet_sequence_count_hh",
          "is_optional": true,
          "item_format": "L0packetlist",
          "accessor_config": {
@@ -80,7 +80,7 @@
       {
          "short_name": "packet_sequence_count_vv",
          "source_path": "s1*-vv-*[!annot|index].dat:(18,32,14)",
-         "target_path": "/conditions/hh/packet_sequence_count_vv",
+         "target_path": "/conditions/vv/packet_sequence_count_vv",
          "is_optional": true,
          "item_format": "L0packetlist",
          "accessor_config": {

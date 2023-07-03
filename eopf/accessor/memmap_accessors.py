@@ -657,6 +657,17 @@ class MemMapAccessor(EOAccessor):
         self._memmap.reset()
         return super().close()
 
+    def set_config(self, conf: dict[str, Any]) -> None:
+        super().set_config(conf)
+        if "target_type" in conf:
+            self._target_type = conf["target_type"]
+
+    @staticmethod
+    def strip_config(conf: dict[str, Any]) -> dict[str, Any]:
+        new_conf = conf.copy()
+        new_conf.pop("target_type", "")
+        return new_conf
+
     def __getitem__(self, key: slice) -> "EOObject":  # type: ignore
         """
         This method is used to return eo_variables if parameters value match

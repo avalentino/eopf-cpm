@@ -24,7 +24,7 @@ import numpy as np
 
 # Warning : do not remove this is the factory registry mecanism
 from eopf.accessor import EOAccessorFactory
-from eopf.accessor.abstract import EOAccessor, AccessorStatus
+from eopf.accessor.abstract import AccessorStatus, EOAccessor
 from eopf.accessor.safe_accessor import SafeHierarchy
 from eopf.common import env_utils
 from eopf.exceptions import StoreNotOpenError
@@ -982,8 +982,17 @@ class SafeMappingManager:
             accessor_file = fs_match_path(accessor_file_regex, self._fs_map_access)
             # self.LOGGER.debug(f"Found : {accessor_file}")
         accessor_id = f"{item_format}:{accessor_file}"
-        if accessor_id in self._accessor_map and accessor_config_id in self._accessor_map[accessor_id]:
-            return self._accessor_map[accessor_id][accessor_config_id][0]
+        if accessor_id in self._accessor_map:
+            for element, acc_config in self._accessor_map[accessor_id].items():
+                # The element is an EOAccessor (in case its a store ) and is able to handle the config
+                if isinstance(acc_config[0], EOAccessor) and acc_config[0].strip_config(acc_config[1]) == acc_config[
+                    0
+                ].strip_config(accessor_config):
+                    acc_config[0].set_config(accessor_config)
+                    return acc_config[0]
+            # No accessor can handle it, search the exact config match
+            if accessor_config_id in self._accessor_map[accessor_id]:
+                return self._accessor_map[accessor_id][accessor_config_id][0]
         return self._add_accessor(accessor_file, item_format, accessor_config_id, accessor_config, accessor_optional)
 
     def _read_product_mapping(self) -> None:

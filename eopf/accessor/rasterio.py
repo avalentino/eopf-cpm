@@ -47,7 +47,7 @@ class EORasterIOAccessor(EOAccessor):
     def __init__(self, url: str) -> None:
         super().__init__(url)
         self._ref: Optional[xarray.Dataset | xarray.DataArray | list[xarray.Dataset] | bool] = None
-        self._mode: Optional[str] = None
+        self._mode: str = ""
 
     def __getitem__(self, key: str) -> Any:
         from eopf.product.eo_group import EOGroup
@@ -103,7 +103,7 @@ class EORasterIOAccessor(EOAccessor):
         if self._ref is None:
             raise AccessorNotOpenError("Store must be open before access to it")
         super().close()
-        self._mode = None
+        self._mode = ""
         self._ref = None
 
     # docstr-coverage: inherited

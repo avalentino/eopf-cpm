@@ -610,6 +610,7 @@ class FixedMemMap:
                             count,
                             0,
                         )
+
             return
 
 
@@ -2050,7 +2051,7 @@ class L0Writers:
                 0,
                 16,
                 26,
-                np.asarray(source["/coordinates/sensing_time_vh_days"].data),
+                np.asarray(source["/coordinates/sensing_time_days_vh"].data),
                 "uint16",
             )
             ispann_vh.writekey(
@@ -2133,14 +2134,14 @@ class L0Writers:
                 64,
                 36,
                 np.asarray(source["/conditions/index/vh/date_time"].data),
-                "unit64",
+                "uint64",
             )
             ispidx_vh.writekey(
                 64,
                 64,
                 36,
                 np.asarray(source["/conditions/index/vh/delta_time"].data),
-                "unit64",
+                "uint64",
             )
             ispidx_vh.writekey(
                 128,
@@ -2336,7 +2337,9 @@ class MemMapToAttrAccessor(EOProductStore):
         return 0
 
     def __setitem__(self, key: Any, value: Any) -> None:
-        """Has no functionality within this store"""
+        """Has no functionality within this store
+        The writing of the .dat attrs is carried by each individual L0Writer
+        """
 
         pass
 

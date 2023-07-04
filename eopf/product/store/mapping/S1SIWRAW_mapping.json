@@ -1,6 +1,6 @@
 {
    "recognition": {
-      "filename_pattern": "S1[A-D]_IW_RAW__0S.*SAFE",
+      "filename_pattern": "S1[A-D]_IW_RAW__0S.*SAFE|S1SIWRAW.*",
       "product_type": "S1SIWRAW",
       "version": "TODO"
    },
@@ -134,7 +134,7 @@
       {
          "short_name": "packet_data_length_vh",
          "source_path": "s1*-vh-*[!annot|index].dat:(32,48,16)",
-         "target_path": "/conditions/hh/packet_data_length_vh",
+         "target_path": "/conditions/vh/packet_data_length_vh",
          "is_optional": true,
          "item_format": "L0packetlist",
          "accessor_config": {

@@ -112,11 +112,9 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         self._data = self._data.swap_dims(dict(zip(self._data.dims, dims)))
         super().assign_dims(dims)
 
-    def astype(self, dtype: DTypeLike, **kwargs) -> "EOVariable":
+    def astype(self, dtype: DTypeLike, **kwargs: Any) -> "EOVariable":
         # kwargs are ignored for the moment, however in the future
         # they might be used
-        if len(kwargs) > 0:
-            breakpoint()
         return self._init_similar(self.data.astype(dtype))
 
     # docstr-coverage: inherited

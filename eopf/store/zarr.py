@@ -156,10 +156,7 @@ class EOZarrStore(EOProductStore):
 
     def _compute(self) -> None:
         if len(self._delayed_list) > 0:
-            try:
-                dask.compute(self._delayed_list)
-            except:
-                breakpoint()
+            dask.compute(self._delayed_list)
         for group_path, attrs in self._waiting_attrs.items():
             self._root[group_path].attrs.update(conv(attrs))  # type: ignore[index]
         self._delayed_list = []
@@ -235,14 +232,15 @@ class EOZarrStore(EOProductStore):
                 # We must use to_zarr for writing on a distributed cluster,
                 # but to_zarr fail to write array with a 0 dim (divide by zero Exception)
                 self.write_attrs(key, value.attrs)
-                delayed_val = dask_array.to_zarr(self.url, component=key, **self._dask_kwargs)
+                if dask_array.name.startswith("concatenate"):
+                    import zarr
 
-                if delayed_val is not None:
-                    try:
-                        dask.compute(delayed_val)
-                    except:
-                        breakpoint()
-                    self._delayed_list.append(delayed_val)
+                    zarr_path = self.url + key
+                    zarr.save(zarr_path, value.data.compute())
+                else:
+                    delayed_val = dask_array.to_zarr(self.url, component=key, **self._dask_kwargs)
+                    if delayed_val is not None:
+                        self._delayed_list.append(delayed_val)
             else:
                 self._root.create(key, shape=dask_array.shape)
                 self.write_attrs(key, value.attrs)

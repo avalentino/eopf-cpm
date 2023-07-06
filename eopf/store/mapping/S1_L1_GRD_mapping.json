@@ -852,7 +852,7 @@
           },
           "parameters":{
              "attributes":{
-                "long_name":"measurement data set for GRD IW"
+                "long_name":"measurement data set for qRD IW"
              },
              "dimensions":[
                 "sub_image",
@@ -1152,7 +1152,7 @@
        {
           "short_name":"grd_sm",
           "source_path":"measurement/s1?-s?-grd*.tiff",
-          "target_path":"/measurements/s1_sm/grd",
+          "target_path":"/measurements/s1_sm/grd_sm",
           "item_format":"multi_source_raster",
           "is_optional":true,
           "accessor_config":{

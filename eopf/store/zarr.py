@@ -156,7 +156,10 @@ class EOZarrStore(EOProductStore):
 
     def _compute(self) -> None:
         if len(self._delayed_list) > 0:
-            dask.compute(self._delayed_list)
+            try:
+                dask.compute(self._delayed_list)
+            except:
+                breakpoint()
         for group_path, attrs in self._waiting_attrs.items():
             self._root[group_path].attrs.update(conv(attrs))  # type: ignore[index]
         self._delayed_list = []
@@ -235,6 +238,10 @@ class EOZarrStore(EOProductStore):
                 delayed_val = dask_array.to_zarr(self.url, component=key, **self._dask_kwargs)
 
                 if delayed_val is not None:
+                    try:
+                        dask.compute(delayed_val)
+                    except:
+                        breakpoint()
                     self._delayed_list.append(delayed_val)
             else:
                 self._root.create(key, shape=dask_array.shape)

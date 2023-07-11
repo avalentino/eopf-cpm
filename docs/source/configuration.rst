@@ -8,16 +8,31 @@ Configuration in CPM is handled through a singleton in :py:class:`~eopf.conf.EOP
 
 You can use different way to configure the eopf:
 
-    - using the default ``eopf.toml`` file, located by default in ``~/.eopf``
+    - using the default ``eopf.toml`` file, located by default in ``<install_folder>/config/default/eopf.toml``
     - using any configuration file in ``TOML``, ``INI`` and registering it to the configuration module
     - using environment variable setting the value in upper case
       and prefixing it by ``EOPF_``
-      (example: ``logging_level`` => ``EOPF_LOGGING_LEVEL``)
+      (example: ``logging_level`` => ``EOPF_LOGGING_LEVEL``). Environment variable prevails on any other configuration
+      as it is the most dynamic way to configure
 
-Secrets ( for example S3 access information ) are loaded from the file ``secrets.json`` in the ``default_configuration_folder``
+Secrets ( for example S3 access information ) are loaded from the file ``secrets.json`` in the ``default_configuration_folder``.
+
+Here is an example of an S3 store configuration for the common s3 alias in the file ``secrets.json``:
+
+.. code-block:: json
+
+    {
+    "common" : {
+        "key" : <KEY>
+        "secret" : <SECRET>
+        "endpoint_url" : <URL>
+        "region_name" : <REGION>
+    }
+    }
+
 
 You can configure the ``default_configuration_folder`` containing the ``eopf.toml`` and ``secrets.json`` files.
-By default, ``default_configuration_folder`` is ``~/.eopf``.
+By default, ``default_configuration_folder`` is ``<install_folder>/config/default/``.
 Note that any change on this folder after first load will re-trigger the loading of the default file at next configuration request and will potentially overwrite existing parameters.
 Indeed policy is to overwrite existing value by the latest provided.
 

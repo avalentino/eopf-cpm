@@ -18,7 +18,7 @@ source_safe_folder = "absolute_path_to_the_product"
 manifest_local_path = "xfdumanifest.xml"
 
 # generated config
-mapping_dict = EOMappingFactory().get_mapping(file_path=Path(source_safe_folder).name)
+mapping_dict = EOMappingFactory().get_mapping(file_path=Path(source_product_name).name)
 level = mapping_dict["recognition"]["product_type"]
 destination_file = f"{level}_manifest.xml"
 

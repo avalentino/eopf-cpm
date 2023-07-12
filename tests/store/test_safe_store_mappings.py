@@ -558,7 +558,10 @@ def test_compare_products(
 
     compare_values_in_stores(mapping_filename, source_product, target_product, max_optional_miss)
 
-    rmtree(output_name)
+    if os.path.isdir(output_name):
+        rmtree(output_name)
+    else:
+        os.remove(output_name)
 
 
 @pytest.mark.need_files

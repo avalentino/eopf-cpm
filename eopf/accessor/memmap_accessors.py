@@ -2213,7 +2213,8 @@ class L0Writers:
             return False
 
 
-class MemMapToAttrAccessor(EOProductStore):
+@EOAccessorFactory.register_accessor("MemMapToAttrAccessor")
+class MemMapToAttrAccessor(EOAccessor):
 
     DAT_FILE_IDENTIFIER = ".dat"
     MAPPING_PATH_DELIMITER = ":"
@@ -2234,9 +2235,6 @@ class MemMapToAttrAccessor(EOProductStore):
             self._types_mapping = kwargs["types_mapping"]
         except KeyError as e:
             raise TypeError(f"Missing configuration parameter: {e}")
-
-        if self._status == StorageStatus.OPEN:
-            return
 
         # check the existence of the product when reading
         if mode == "r" and not Path(self.url).parent.is_dir():
@@ -2340,7 +2338,7 @@ class MemMapToAttrAccessor(EOProductStore):
         ----------
         EOVariable
         """
-        from eopf.product.core import EOGroup
+        from eopf.product.eo_group import EOGroup
 
         self._parse_attr_dict(self._attrs_mapping)
         eog: EOGroup = EOGroup("product_metadata", attrs=self._dat_attrs)

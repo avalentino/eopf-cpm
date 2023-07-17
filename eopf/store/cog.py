@@ -823,7 +823,7 @@ class EOCogStoreLOCAL(EOProductStore):
         xarray.DataArray
         """
 
-        if str(file).endswith(".cog") or str(file).endswith(".tiff"):
+        if str(file).endswith(".cog") or str(file).endswith(".tif"):
             from eopf.product.eo_object import _DIMENSIONS_NAME
 
             # Return rasterio dataset for .cog and .nc files.
@@ -855,7 +855,7 @@ class EOCogStoreLOCAL(EOProductStore):
             reader.close()
             return cast(EOVariable, tmp_eov)
         else:
-            raise IOError(f"Can NOT read: {file}")
+            raise IOError(f"Cog store can NOT read: {file}")
 
     def _read_attrs(self, dir_path: Path) -> dict[str, Any]:
         """

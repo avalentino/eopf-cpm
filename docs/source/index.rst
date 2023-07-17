@@ -7,7 +7,7 @@ The **Core Python Modules ( CPM )** framework comes with the main following modu
 
 :py:mod:`eopf.product`:
    Provides a homogeneous access interface to the legacy Copernicus products and
-   convenience functions for reading and writing of new structured :py:class:`~eopf.product.core.eo_product.EOProduct`.
+   convenience functions for reading and writing of new structured :py:class:`~eopf.product.eo_product.EOProduct`.
 
    .. figure:: _static/eoproduct_module.png
       :width: 700

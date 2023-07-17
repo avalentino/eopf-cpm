@@ -2,11 +2,8 @@ import contextlib
 from typing import Any, Iterator, Optional, Union
 
 from eopf.logging import EOLogging
-from eopf.product.core import EOProduct
-from eopf.product.store.abstract import EOProductStore
-
-# define the LOGGER for the whole module
-LOGGER = EOLogging().get_logger("eopf.product.conveniences")
+from eopf.product import EOProduct
+from eopf.store import EOProductStore
 
 
 def init_product(
@@ -67,7 +64,8 @@ def open_store(
     --------
     EOProductStore.open
     """
-
+    # define the LOGGER for the whole module
+    LOGGER = EOLogging().get_logger("eopf.product.conveniences")
     try:
         LOGGER.debug(f"Opening store {str(store_or_product)}")
         store_or_product.open(mode=mode, **kwargs)

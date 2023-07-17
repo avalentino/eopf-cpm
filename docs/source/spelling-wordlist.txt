@@ -4,6 +4,7 @@ analog
 analytics
 api
 apidoc
+ba
 backend
 breakpoint
 Bundler
@@ -54,6 +55,10 @@ eo
 eopf
 eoproduct
 eovariable
+EOZarrStore
+eovariables
+EOVariable
+fft
 filesystem
 filesystems
 formatter
@@ -95,7 +100,9 @@ kubernetes
 kwargs
 lakeFS
 lat
+len
 lon
+lf
 lifecycle
 middleware
 Minio
@@ -111,6 +118,7 @@ natively
 ncloc
 ndarray
 netCDF
+netcdf
 nfs
 nginx
 Normalization
@@ -122,6 +130,7 @@ OData
 oidc
 ok
 Onda
+onf
 pandoc
 param
 params
@@ -140,6 +149,7 @@ py
 pybind
 pytest
 Pythonic
+qc
 raster
 rasters
 rclone
@@ -170,6 +180,7 @@ submodules
 subpackage
 subpackages
 sos
+ss
 swimlane
 swimlanes
 synchronized
@@ -196,3 +207,5 @@ yml
 Zarr
 zarr
 Zeebee
+zs
+zpk

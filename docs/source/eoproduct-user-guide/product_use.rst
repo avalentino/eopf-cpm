@@ -11,6 +11,16 @@ HOW TO USE AN EOPRODUCT
     :hide-code:
 
     import numpy as np
+    import os
+    from pathlib import Path
+    from eopf.config.conf import EOPFConfiguration
+
+    test_data_folder = (Path(os.getcwd()) / "tests" / "data" ).absolute()
+    print(test_data_folder)
+    conf = EOPFConfiguration()
+    conf.set_default_configuration_folder(str(test_data_folder / "config"))
+    conf.register_requested_param("logging_folder", str(test_data_folder / "logging"))
+
 
 
 .. hint::
@@ -20,14 +30,14 @@ Open an external product
 ------------------------
 An external product is a product not in EOProduct format. For example it is a S2 MSI L1C Safe product.
 
-For now the store has to be manually selected and only :py:class:`~eopf.product.store.safe.EOSafeStore` is available for external SAFE products
+For now the store has to be manually selected and only :py:class:`~eopf.store.safe.EOSafeStore` is available for external SAFE products
 
 | **External product opening**
 
 .. jupyter-execute::
 
     # The first thing to do is importing the Store
-    from eopf.product.store import EOSafeStore
+    from eopf.store.safe import EOSafeStore
     from eopf.product import EOProduct
     # Open a product
     input_product = "<somewhere>/S2A_MSIL1C_20220314T092031_N0400_R093_T35VPH_20220314T093837.SAFE"
@@ -37,7 +47,7 @@ For now the store has to be manually selected and only :py:class:`~eopf.product.
 
 Create an EOProduct from scratch
 --------------------------------
-Creating an EOProduct is very simple, just instantiate the :py:class:`~eopf.product.core.eo_product.EOProduct` class and add the groups and subgroups that form the structure of the product, then fill these groups with variables.
+Creating an EOProduct is very simple, just instantiate the :py:class:`~eopf.product.eo_product.EOProduct` class and add the groups and subgroups that form the structure of the product, then fill these groups with variables.
 
 Let's create an example of an OLCI L1 product with the same top level structure shown before.
 
@@ -152,12 +162,12 @@ The group coordinates is so called because all its variables can be associated t
 
 The EOPF-CPM framework has a mechanism based on short names that makes it easy to retrieve and write EOProduct variables.
 This mechanism works thanks to the system of configuration files defining the EOProducts structures,
-each EOProduct tagged with its :py:attr:`~eopf.product.core.eo_product.EOProduct.product_type` has its own structure with groups, subgroups and the variables definitions,
+each EOProduct tagged with its :py:attr:`~eopf.product.eo_product.EOProduct.product_type` has its own structure with groups, subgroups and the variables definitions,
 so the short names are introduced like keywords to facilitate referencing paths towards these variables.
 
 .. jupyter-execute::
 
-    from eopf.product.core import EOVariable
+    from eopf.product import EOVariable
     # The OLCI L1 product is supported by EOPF-CPM,
     # so we can provide a product type and start using the short name facility.
     olci_l1.attrs["product_type"] = "S3_OL_1_EFR"
@@ -172,7 +182,7 @@ defined in a similar way as the product_type attribute defined before via the at
 
 .. jupyter-execute::
 
-    from eopf.product.core import EOVariable
+    from eopf.product import EOVariable
     # The OLCI L1 product is supported by EOPF-CPM,
     olci_l1.attrs["product_type"] = "S3_OL_1_EFR"
     olci_l1.attrs["bbox"] = [52.455, 3.16201, 39.5462, 23.1664]
@@ -200,9 +210,10 @@ You can write an EOProduct in Zarr, NetCDF, CoG or in the SAFE original format. 
 .. jupyter-execute::
 
     # The first thing to do is importing the desired Store
-    from eopf.product.store import EOZarrStore, convert
+    from eopf.store.zarr import EOZarrStore
+    from eopf.store.conveniences import convert
     # utility fonction to open a store
-    from eopf.product import open_store
+    from eopf.store.conveniences import open_store
     # write an EOProduct in zarr format
     # Use the convertion for now
     try:

@@ -3,8 +3,8 @@ from abc import abstractmethod
 from typing import Any
 
 from eopf.product import EOProduct
-from eopf.product.store import EOProductStore
-from eopf.product.store.store_factory import EOStoreFactory
+from eopf.store import EOProductStore
+from eopf.store.store_factory import EOStoreFactory
 
 from .general import EOTriggeringKeyParser
 

@@ -27,7 +27,7 @@ store in parallel products from/to multiple storage systems (S3, POSIX …) and 
 EOGroups Top level structure
 ----------------------------
 
-:py:class:`~eopf.product.core.eo_product.EOProduct` is the new harmonized data model; it is a container of EOVariables structured in a hierarchy of EOGroups and sub-groups.
+:py:class:`~eopf.product.eo_product.EOProduct` is the new harmonized data model; it is a container of EOVariables structured in a hierarchy of EOGroups and sub-groups.
 
 The following UML diagram shows the relationships between the three main components forming this new structure.
 

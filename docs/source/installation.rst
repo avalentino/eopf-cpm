@@ -77,10 +77,10 @@ Others are used for development environment:
     * **linter**: install linter to check code style
     * **typing**: install typing tool and library to check code typing
     * **formatter**: install formatter tool to be check code formatting
-    * **security**: install tool to analyze security issue
+    * **security**: install tool to analyse security issue
     * **doc**: install library to build the documentation
-    * **complexity**: install tool to analyze cyclomatic complexity
-    * **doc-cov**: install tool to analyze documentation coverage
+    * **complexity**: install tool to analyse cyclomatic complexity
+    * **doc-cov**: install tool to analyse documentation coverage
     * **cluster-plugin**: install packages for managed dask cluster to run test
 
 For developers:

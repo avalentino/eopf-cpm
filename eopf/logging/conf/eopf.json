@@ -4,7 +4,7 @@
         "eopf": {
             "handlers": ["console"],
             "level" : "INFO",
-            "propagate" : 0
+            "propagate" : 1
         }
     },
     "formatters": {
@@ -30,7 +30,7 @@
     },
 
     "root": {
-        "level": "INFO",
+        "level": "DEBUG",
         "handlers": ["file", "console"]
     }
 }

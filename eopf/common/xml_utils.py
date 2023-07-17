@@ -1,0 +1,158 @@
+from io import TextIOWrapper
+from typing import Any, Optional, TextIO, overload
+
+import xarray as xr
+from lxml import etree
+from lxml.etree import _ElementUnicodeResult
+
+
+@overload
+def parse_xml(_arg1: TextIOWrapper) -> Any:
+    ...
+
+
+@overload
+def parse_xml(_arg1: TextIO) -> Any:
+    ...
+
+
+@overload
+def parse_xml(_arg1: str) -> Any:
+    ...
+
+
+def parse_xml(path: str) -> Any:
+    """Parse an XML file and create an object
+
+    Parameters
+    ----------
+    path: str
+        Path to the directory of the product
+    Returns
+    -------
+    Any
+        ElementTree object loaded with source elements :
+    """
+    return etree.parse(path)
+
+
+def apply_xpath(dom: Any, xpath: str, namespaces: dict[str, str]) -> Any:
+    """Apply the XPath on the DOM
+
+    Parameters
+    ----------
+    dom : Any
+        The DOM to be parsed with xpath
+    xpath : str
+        The value of the corresponding XPath rule
+    namespaces : dict
+        The associated namespaces
+
+    Returns
+    -------
+    str
+        The result of the XPath
+
+    Raises
+    ------
+        KeyError: invalid xpath
+    """
+    try:
+        return dom.xpath(xpath, namespaces=namespaces)
+    except etree.XPathEvalError:
+        raise KeyError("Invalid path " + xpath)
+
+
+def get_first_xpath_result(dom: Any, xpath: str, namespaces: dict[str, str]) -> Any:
+    """Apply the XPath on the DOM
+
+    Parameters
+    ----------
+    dom : Any
+        The DOM to be parsed with xpath
+    xpath : str
+        The value of the corresponding XPath rule
+    namespaces : dict
+        The associated namespaces
+
+    Returns
+    -------
+    str
+        The result of the XPath
+
+    Raises
+    ------
+        KeyError: invalid xpath
+    """
+    ret = apply_xpath(dom, xpath, namespaces=namespaces)
+    if isinstance(ret, list):
+        return ret[0]
+    else:
+        return ret
+
+
+def get_text(xml_data: Any) -> Optional[str]:
+    if isinstance(xml_data, _ElementUnicodeResult):
+        # Convert ElementUnicodeResult to string
+        return str(xml_data)
+    elif hasattr(xml_data, "text"):
+        if xml_data.text is None:
+            # Case where data is stored as attribute eg: <olci:invalidPixels value="749556" percentage="4.000000"/>
+            return xml_data.values()[0]
+        else:
+            # Nominal case, eg: <olci:alTimeSampling>44001</olci:alTimeSampling>
+            return xml_data.text
+    else:
+        return None
+
+
+def filter_pos_list(xpath_result: Any) -> Any:
+    """
+    Use to filter the posList element to provide a specific formating for them
+    Parameters
+    ----------
+    xpath_result
+
+    Returns
+    -------
+
+    """
+    if isinstance(xpath_result, list):
+        # Check if it's a list of Element and not text.
+        if len(xpath_result) >= 1 and isinstance(xpath_result[0], etree._Element):
+            if len(xpath_result) == 1:
+                if xpath_result[0].tag.endswith("posList"):
+                    values = xpath_result[0].text.split(" ")
+                    match_list = ", ".join(
+                        " ".join([values[idx + 1], values[idx]]) for idx in range(0, len(values) - 1, 2)
+                    )
+                    return f"POLYGON(({match_list}))"
+                if xpath_result[0].text is not None:
+                    return xpath_result[0].text
+                else:
+                    return " ".join(xpath_result[0].values())
+            xpath_result = [elt.text for elt in xpath_result]
+        return ",".join(xpath_result)
+
+
+def get_values_as_xr_dataarray(dom: Any, xpath: str, namespaces: dict[str, str]) -> xr.DataArray:
+    """
+    This method is used to convert data from a xml node to a xarray dataarray
+
+    Parameters
+    -------
+    dom: eteee._Element
+    xpath: str xpath
+    namespaces: namespaces of xml
+
+    Returns
+    -------
+    xr.DataArray
+    """
+    reenlist = dom.xpath(xpath, namespaces=namespaces)
+    reenlist = dom.xpath("VALUES", namespaces=namespaces)
+    # Convert every value from xml to a floating point representation
+    array = [[float(i) for i in x.text.split()] for x in reenlist]
+    # Create 2d DataArray
+    da = xr.DataArray(array, dims=["y_tiepoints", "x_tiepoints"])
+    return da

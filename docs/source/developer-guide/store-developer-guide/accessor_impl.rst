@@ -8,8 +8,8 @@ Difference between a Store and an Accessor
 
 The only difference between a Store and an Accessor is it's main usage :
 
-- Store are expected to be used independently to open a file. Stores can always be used as Accessor.
-- Accessor are expected to be used in the SAFE store to open a file. Some can be used as stores too.
+- Store are expected to be used independently to open a product.
+- Accessor are expected to be used in the SAFE store to open a  data file.
 
 Accessors can be used as Store but might not provide a representation compatible with EO standard (variable in top level group), have weird key or be iterable on all their hierarchy.
 
@@ -23,7 +23,7 @@ Interfaces and implementation
 
 All accessors/stores must implement the EOProductStore interface. For read only stores you can instead implement the EOReadOnlyStore.
 
-See their documentation for more details : :py:class:`~eopf.product.core.eo_abstract.EOAbstract`
+See their documentation for more details : :py:class:`~eopf.store.abstract.EOProductStore`
 
 
 Accessor : correspondence with SAFE json mapping
@@ -42,4 +42,4 @@ For using it as a store
     Initialize your store, then initialize a product from it.
 
 For using it as an accessor
-    Create a EOStoreFactory, register your accessor to it and initialize your SafeStore with it in it's store_factory. Cf :py:class:`~eopf.product.store.store_factory.EOStoreFactory`
+    Create a EOStoreFactory, register your accessor to it and initialize your SafeStore with it in it's store_factory. Cf :py:class:`~eopf.store.store_factory.EOStoreFactory`

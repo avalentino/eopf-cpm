@@ -31,9 +31,9 @@ When executing the code in an interactive IPython console, the html report is au
 
         @dask_profiler(report_name="demo/default_cluster.html")
         def s3_to_nc():
-            from eopf.product.store.netcdf import EONetCDFStore
-            from eopf.product.store.safe import EOSafeStore
-            from eopf.product.store.conveniences import convert
+            from eopf.store.netcdf import EONetCDFStore
+            from eopf.store.safe import EOSafeStore
+            from eopf.store.conveniences import convert
 
             safe_store = EOSafeStore("data/S3A_OL_1_EFR.SEN3")
             nc_store = EONetCDFStore("data/olci.nc")
@@ -78,9 +78,9 @@ These statistics can be written at a specific path through the
 
         @single_thread_profiler(report_name="report.dump")
         def s3_to_nc():
-            from eopf.product.store.netcdf import EONetCDFStore
-            from eopf.product.store.safe import EOSafeStore
-            from eopf.product.store.conveniences import convert
+            from eopf.store.netcdf import EONetCDFStore
+            from eopf.store.safe import EOSafeStore
+            from eopf.store.conveniences import convert
 
             safe_store = EOSafeStore("data/S3A_OL_1_EFR.SEN3")
             nc_store = EONetCDFStore("data/olci.nc")

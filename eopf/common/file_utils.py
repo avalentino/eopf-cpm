@@ -4,7 +4,7 @@ from typing import Any
 
 def load_json_file(json_path: str) -> Any:
     """
-    Lad a json file and raise exception if not correctly read
+    Load a json file and raise exception if not correctly read
     """
     with open(json_path) as json_file:
         try:

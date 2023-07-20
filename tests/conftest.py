@@ -152,11 +152,19 @@ def S2_MSIL2A_MAPPING(MAPPING_FOLDER: str):
 
 
 @pytest.fixture
-def S3_L0_MAPPING(MAPPING_FOLDER: str):
+def S3_L0_OL_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 LEVEL 0 mapping"""
-    print("\nS3_L0_MAPPING = ")
+    print("\nS3_L0_OLC__MAPPING = ")
 
-    return os.path.join(MAPPING_FOLDER, "S3_L0_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S3OLCL0_mapping.json")
+
+
+@pytest.fixture
+def S3_L0_SL_MAPPING(MAPPING_FOLDER: str):
+    """Path to a S3 LEVEL 0 mapping"""
+    print("\nS3_L0_SLS_MAPPING = ")
+
+    return os.path.join(MAPPING_FOLDER, "S3SLSL0_mapping.json")
 
 
 @pytest.fixture
@@ -305,12 +313,6 @@ def S2_L0_ZIP(request):
     return request.param
 
 
-@glob_fixture("S3*_*_0_*.SEN3")
-def S3_L0(request):
-    """Path to a S3 LEVEL 0 product"""
-    return request.param
-
-
 @glob_fixture("S3[A|B|C|D]_OL_0_*.SEN3")
 def S3_L0_OL(request):
     """Path to a S3 LEVEL 0 product"""
@@ -323,14 +325,26 @@ def S3_L0_SL(request):
     return request.param
 
 
-@glob_fixture("S3*_*_0_*.zip", protocols=["zip"])
-def S3_L0_ZIP(request):
+@glob_fixture("S3*_OL_0_*.zip", protocols=["zip"])
+def S3_L0_OL_ZIP(request):
     """Path to a S3 LEVEL 0 product"""
     return request.param
 
 
-@glob_fixture("S3*_*_0_*.zarr")
-def S3_L0_ZARR(request):
+@glob_fixture("S3*_SL_0_*.zip", protocols=["zip"])
+def S3_L0_SL_ZIP(request):
+    """Path to a S3 LEVEL 0 product"""
+    return request.param
+
+
+@glob_fixture("S3*_OL_0_*.zarr")
+def S3_L0_OL_ZARR(request):
+    """Path to a S3 LEVEL 0 product"""
+    return request.param
+
+
+@glob_fixture("S3*_SL_0_*.zarr")
+def S3_L0_SL_ZARR(request):
     """Path to a S3 LEVEL 0 product"""
     return request.param
 

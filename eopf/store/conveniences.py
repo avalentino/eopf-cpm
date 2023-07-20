@@ -121,7 +121,7 @@ def convert(
             # pass to mapping manager to handle regex urls
             # TODO : ugly
             target._mapping_manager._reconversion_attrs = source[""].attrs  # type: ignore
-        elif target.product_type == "S3___L0_":  # type: ignore
+        elif target.product_type in ["S3OLCL0_", "S3SLSL0_", "S3ALTL0_", "S3MWRL0_"]:  # type: ignore
             # pass to the store so that it can pass it to the accessor
             import numpy as np
 

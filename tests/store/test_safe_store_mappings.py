@@ -239,7 +239,8 @@ def test_convert_test_mapping(
         # ####################### S3 product type conversions ########################
 
         # ---> S3/Level 0 - tests
-        (lazy_fixture("S3_L0_ZIP"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0, {"delayed_writing": False}),
+        (lazy_fixture("S3_L0_OL_ZIP"), lazy_fixture("S3_L0_OL_MAPPING"), ".zarr", EOZarrStore, 0, {"delayed_writing": False}), # noqa
+        (lazy_fixture("S3_L0_SL_ZIP"), lazy_fixture("S3_L0_SL_MAPPING"), ".zarr", EOZarrStore, 0, {"delayed_writing": False}), # noqa
 
         # ---> S3/Level 1/2 - tests
         # S3_OL_1 product type conversions
@@ -389,8 +390,8 @@ def compare_values_in_stores(
         # the mapping needs to be optimised
         # (lazy_fixture("S1_L0_WV"), lazy_fixture("S1_L0_WV_MAPPING"), ".zarr", EOZarrStore, 168),
         (lazy_fixture("S2_L0"), lazy_fixture("S2_L0_MAPPING"), ".zarr", EOZarrStore, 0),
-        (lazy_fixture("S3_L0_OL"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0),
-        (lazy_fixture("S3_L0_SL"), lazy_fixture("S3_L0_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S3_L0_OL"), lazy_fixture("S3_L0_OL_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S3_L0_SL"), lazy_fixture("S3_L0_SL_MAPPING"), ".zarr", EOZarrStore, 0),
         # fmt: on
     ],
 )
@@ -579,12 +580,12 @@ def test_compare_products(
         (lazy_fixture("S2_MSIL1C_ZARR"), lazy_fixture("S2_MSIL1C_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True),  # noqa
         (lazy_fixture("S2_MSIL2A_ZARR"), lazy_fixture("S2_MSIL2A_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True),  # noqa
 
-        (lazy_fixture("S3_OL_0_ZARR"), lazy_fixture("S3_L0_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, True),  # noqa
+        (lazy_fixture("S3_OL_0_ZARR"), lazy_fixture("S3_L0_OL_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, True),  # noqa
         (lazy_fixture("S3_OL_1_ZARR"), lazy_fixture("S3_OL_1_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 72, True),  # noqa
         (lazy_fixture("S3_OL_1_ZARR"), lazy_fixture("S3_OL_1_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 72, True),  # noqa
         (lazy_fixture("S3_OL_2_ZARR"), lazy_fixture("S3_OL_2_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, True),  # noqa
         (lazy_fixture("S3_OL_2_ZARR"), lazy_fixture("S3_OL_2_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True),  # noqa
-        (lazy_fixture("S3_SL_0_ZARR"), lazy_fixture("S3_L0_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, True),  # noqa
+        (lazy_fixture("S3_SL_0_ZARR"), lazy_fixture("S3_L0_SL_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, True),  # noqa
         (lazy_fixture("S3_SL_1_ZARR"), lazy_fixture("S3_SL_1_RBT_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, False),  # noqa
         (lazy_fixture("S3_SL_1_ZARR"), lazy_fixture("S3_SL_1_RBT_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True),  # noqa
         # we do not test eop attrs since the attrs of the reconverted product will differ from the original

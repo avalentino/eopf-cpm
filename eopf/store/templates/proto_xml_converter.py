@@ -116,11 +116,13 @@ def _convert_tree_to_template_impl(
         pattern_type, _, xpath = format_factory.get_formatter(attributes_mapping)
         if xpath.startswith("concat"):  # not recognised by the formater factory.
             logger.info(
-                "MISS", attr_path_list, "concat"
+                "MISS",
+                attr_path_list,
+                "concat",
             )  # size of each part of the concat is unknown -> can't (auto?) slipt
             jinja_attr_path = _to_str_path(attr_path_list)
             logger.info(
-                "    suggestion : if all concatened size is predictable replace the concat parts by something like:"
+                "    suggestion : if all concatened size is predictable replace the concat parts by something like:",
             )
             logger.info("    1) {{ " + jinja_attr_path + "[:-1] }}  2) {{ " + jinja_attr_path + "[-1] }}")
             return

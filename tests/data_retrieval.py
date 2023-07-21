@@ -16,7 +16,7 @@ TEST_ONLY_ONE_PRODUCT = os.environ.get("TEST_ONLY_ONE_PRODUCT") in [True, "True"
 
 S3_TEST_DATA_PROTOCOL, S3_TEST_DATA_PATH = fsspec.core.split_protocol(os.environ.get("S3_TEST_DATA_FOLDER", ""))
 S3_OUTPUT_TEST_DATA_PROTOCOL, S3_OUTPUT_TEST_DATA_PATH = fsspec.core.split_protocol(
-    os.environ.get("S3_OUTPUT_TEST_DATA_FOLDER", "")
+    os.environ.get("S3_OUTPUT_TEST_DATA_FOLDER", ""),
 )
 S3_CONFIG_FAKE = dict(
     key="aaaa",

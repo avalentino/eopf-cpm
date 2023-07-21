@@ -168,6 +168,22 @@ def S3_L0_SL_MAPPING(MAPPING_FOLDER: str):
 
 
 @pytest.fixture
+def S3_L0_MW_MAPPING(MAPPING_FOLDER: str):
+    """Path to a S3 LEVEL 0 mapping"""
+    print("\nS3_L0_MW__MAPPING = ")
+
+    return os.path.join(MAPPING_FOLDER, "S3MWRL0_mapping.json")
+
+
+@pytest.fixture
+def S3_L0_SR_MAPPING(MAPPING_FOLDER: str):
+    """Path to a S3 SR  0 mapping"""
+    print("\nS3_L0_ALT_MAPPING = ")
+
+    return os.path.join(MAPPING_FOLDER, "S3ALTL0_mapping.json")
+
+
+@pytest.fixture
 def S3_OL_1_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 OL LEVEL 1 mapping"""
     return os.path.join(MAPPING_FOLDER, "S3_OL_1_mapping.json")
@@ -325,6 +341,18 @@ def S3_L0_SL(request):
     return request.param
 
 
+@glob_fixture("S3[A|B|C|D]_MW_0_*.SEN3")
+def S3_L0_MW(request):
+    """Path to a S3 LEVEL 0 product"""
+    return request.param
+
+
+@glob_fixture("S3[A|B|C|D]_SR_0_*.SEN3")
+def S3_L0_SR(request):
+    """Path to a S3 LEVEL 0 product"""
+    return request.param
+
+
 @glob_fixture("S3*_OL_0_*.zip", protocols=["zip"])
 def S3_L0_OL_ZIP(request):
     """Path to a S3 LEVEL 0 product"""
@@ -337,8 +365,32 @@ def S3_L0_SL_ZIP(request):
     return request.param
 
 
+@glob_fixture("S3*_SR_0_*.zip", protocols=["zip"])
+def S3_L0_SR_ZIP(request):
+    """Path to a S3 LEVEL 0 product"""
+    return request.param
+
+
+@glob_fixture("S3*_MW_0_*.zip", protocols=["zip"])
+def S3_L0_MW_ZIP(request):
+    """Path to a S3 LEVEL 0 product"""
+    return request.param
+
+
 @glob_fixture("S3*_OL_0_*.zarr")
 def S3_L0_OL_ZARR(request):
+    """Path to a S3 LEVEL 0 product"""
+    return request.param
+
+
+@glob_fixture("S3*_SR_0_*.zarr")
+def S3_L0_SR_ZARR(request):
+    """Path to a S3 LEVEL 0 product"""
+    return request.param
+
+
+@glob_fixture("S3*_MW_0_*.zarr")
+def S3_L0_MW_ZARR(request):
     """Path to a S3 LEVEL 0 product"""
     return request.param
 
@@ -346,7 +398,6 @@ def S3_L0_OL_ZARR(request):
 @glob_fixture("S3*_SL_0_*.zarr")
 def S3_L0_SL_ZARR(request):
     """Path to a S3 LEVEL 0 product"""
-    return request.param
 
 
 # ############# S1 ##############

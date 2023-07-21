@@ -241,6 +241,8 @@ def test_convert_test_mapping(
         # ---> S3/Level 0 - tests
         (lazy_fixture("S3_L0_OL_ZIP"), lazy_fixture("S3_L0_OL_MAPPING"), ".zarr", EOZarrStore, 0, {"delayed_writing": False}), # noqa
         (lazy_fixture("S3_L0_SL_ZIP"), lazy_fixture("S3_L0_SL_MAPPING"), ".zarr", EOZarrStore, 0, {"delayed_writing": False}), # noqa
+        (lazy_fixture("S3_L0_SR_ZIP"), lazy_fixture("S3_L0_SR_MAPPING"), ".zarr", EOZarrStore, 0, {"delayed_writing": False}), # noqa
+        (lazy_fixture("S3_L0_MW_ZIP"), lazy_fixture("S3_L0_MW_MAPPING"), ".zarr", EOZarrStore, 0, {"delayed_writing": False}), # noqa
 
         # ---> S3/Level 1/2 - tests
         # S3_OL_1 product type conversions
@@ -392,6 +394,8 @@ def compare_values_in_stores(
         (lazy_fixture("S2_L0"), lazy_fixture("S2_L0_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_L0_OL"), lazy_fixture("S3_L0_OL_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_L0_SL"), lazy_fixture("S3_L0_SL_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S3_L0_SR"), lazy_fixture("S3_L0_SR_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S3_L0_MW"), lazy_fixture("S3_L0_MW_MAPPING"), ".zarr", EOZarrStore, 0),
         # fmt: on
     ],
 )
@@ -592,12 +596,22 @@ def test_compare_products(
         # due to having attributes from netcdf files which are not written back
         (lazy_fixture("S3_SL_2_ZARR"), lazy_fixture("S3_SL_2_LST_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, False),  # noqa
         (lazy_fixture("S3_SL_2_ZARR"), lazy_fixture("S3_SL_2_LST_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True),  # noqa
+        (lazy_fixture("S3_SR_0_ZARR"), lazy_fixture("S3_SR_0_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, True),  # noqa
         (lazy_fixture("S3_SR_1_ZARR"), lazy_fixture("S3_SR_1_SRA_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, True),  # noqa
         (lazy_fixture("S3_SR_1_ZARR"), lazy_fixture("S3_SR_1_SRA_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True),  # noqa
         (lazy_fixture("S3_SR_2_ZARR"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, True),  # noqa
         (lazy_fixture("S3_SR_2_ZARR"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True),  # noqa
         (lazy_fixture("S3_SY_2_ZARR"), lazy_fixture("S3_SY_2_SYN_MAPPING"), EOZarrStore, "_rconv.SEN3", EOSafeStore, 0, True), # noqa
-        (lazy_fixture("S3_SY_2_ZARR"), lazy_fixture("S3_SY_2_SYN_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True),
+        (lazy_fixture("S3_SY_2_ZARR"), lazy_fixture("S3_SY_2_SYN_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True), # noqa
+        (
+           lazy_fixture("S3_L0_MW_ZARR"), # noqa
+           lazy_fixture("S3_L0_MW_MAPPING"),
+           EOZarrStore,
+           "_reconvert.SEN3",
+           EOSafeStore,
+           0,
+           True,
+        ),
         # fmt: on
     ],
 )

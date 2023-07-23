@@ -82,6 +82,7 @@ __ https://www.apache.org/licenses/LICENSE-2.0.html
    Developer Guide <developer-guide/index>
    API Reference <api/eopf>
    Software Reuse File <srf>
+   Software Release Note <srn>
 
 
 .. toctree::

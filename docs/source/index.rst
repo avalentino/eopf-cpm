@@ -83,6 +83,7 @@ __ https://www.apache.org/licenses/LICENSE-2.0.html
    API Reference <api/eopf>
    Design Justification File <djf>
    Software Reuse File <srf>
+   Software Release Note <srn>
 
 
 .. toctree::

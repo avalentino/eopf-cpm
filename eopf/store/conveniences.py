@@ -143,7 +143,7 @@ def convert(
             LOGGER.debug(f"Getting attributes: {source[node_path].attrs}")
         else:
             node_path = path_utils.join_path(*level, sep=source.sep)
-            LOGGER.info(f"converting: {node_path} to {path_utils.join_path(*level, sep=target.sep)}")
+            LOGGER.debug(f"converting: {node_path} to {path_utils.join_path(*level, sep=target.sep)}")
             target[path_utils.join_path(*level, sep=target.sep)] = source[node_path]
         if source.is_group(node_path):
             for sublevel in source.iter(path_utils.join_path(*level, sep=source.sep)):
@@ -174,7 +174,7 @@ def convert(
     with open_store(source, **source_kwargs), open_store(target, **target_kwargs):
         # get the module LOGGER
         LOGGER = EOLogging().get_logger("eopf.store.conveniences")
-        LOGGER.info(f"Converting {source} to {target}")
+        LOGGER.debug(f"Converting {source} to {target}")
         if isinstance(target, store.safe.EOSafeStore):
             # reconversion from zarr may need some additional attrs
             _pass_reconversion_attrs()

@@ -3,7 +3,7 @@ import errno
 import glob
 import os
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Iterator, MutableMapping
+from typing import TYPE_CHECKING, Any, Dict, Iterator, MutableMapping
 
 import numpy as np
 from jinja2 import Environment, FileSystemLoader
@@ -620,6 +620,7 @@ class FixedMemMap:
                             count,
                             0,
                         )
+
             return
 
 
@@ -941,7 +942,7 @@ class L0Writers:
         filename.mkdir(parents=True, exist_ok=True)
 
         ispdat = MemMap(url + "/ISPData.dat")
-        ispdat.buildbuffer(np.asarray(source["conditions/packet_data_length"].data))
+        ispdat.buildbuffer(np.asarray(source["conditions/hh/packet_data_length_hh"].data))
 
         ispdat.writekey(0, 3, np.asarray(source["/conditions/packet_version"].data), "s_uint8")
         ispdat.writekey(3, 1, np.asarray(source["/conditions/packet_type"].data), "s_bool")
@@ -955,7 +956,7 @@ class L0Writers:
             np.asarray(source["/conditions/packet_sequence_count"].data),
             "uint16",
         )
-        ispdat.writekey(32, 16, np.asarray(source["/conditions/packet_data_length"].data), "uint8")
+        ispdat.writekey(32, 16, np.asarray(source["/conditions/hh/packet_data_length_hh"].data), "uint8")
         ispdat.writekey(49, 3, np.asarray(source["/conditions/pus_version"].data), "s_uint8")
         ispdat.writekey(56, 8, np.asarray(source["/conditions/service_packet_type"].data), "uint8")
         ispdat.writekey(
@@ -974,7 +975,7 @@ class L0Writers:
         ispdat.reset()
 
         ispann = FixedMemMap(url + "/ISPAnnotation.dat")
-        ispann.buildbuffer(30, np.asarray(source["conditions/packet_data_length"].data).size)
+        ispann.buildbuffer(30, np.asarray(source["conditions/hh/packet_data_length_hh"].data).size)
 
         ispann.writekey(0, 144, 30, np.asarray(source["/conditions/fep"].data), "bytearray")
         ispann.writekey(144, 32, 30, np.asarray(source["/coordinates/gps_time/days"].data), "uint32")
@@ -1119,7 +1120,7 @@ class L0Writers:
                 np.asarray(source["/conditions/band" + name + "/dfep/channel"].data),
                 "uint8",
             )
-            ispdat.writekey(160, 3, np.asarray(source["/conditions/packet_version"].data), "s_uint8")
+            ispdat.writekey(160, 3, np.asarray(source["/conditions/packet_version_number"].data), "s_uint8")
             ispdat.writekey(163, 1, np.asarray(source["/conditions/packet_type"].data), "s_bool")
             ispdat.writekey(
                 164,
@@ -1230,62 +1231,61 @@ class L0Writers:
         else:
             file_name_pattern = "ISP-{polarisation}"
 
-        if L0Writers.exists(source, "/conditions/hh/packet_sequence_count"):
+        if L0Writers.exists(source, "/conditions/hh/packet_sequence_count_hh"):
             file_name = file_name_pattern.replace("{polarisation}", "hh") + ".dat"
             ispdat_hh = MemMap(str(out_dir.joinpath(file_name)))
-            ispdat_hh.buildbuffer(np.asarray(source["/conditions/hh/packet_data_length"].data))
+            ispdat_hh.buildbuffer(np.asarray(source["/conditions/hh/packet_data_length_hh"].data))
 
-            ispdat_hh.writekey(0, 3, np.asarray(source["/conditions/packet_version"].data), "s_uint8")
-            ispdat_hh.writekey(3, 1, np.asarray(source["/conditions/packet_type"].data), "s_bool")
+            ispdat_hh.writekey(0, 3, np.asarray(source.attrs["packet_version_number"]), "s_uint8")
+            ispdat_hh.writekey(3, 1, np.asarray(source.attrs["packet_type"]), "s_bool")
             ispdat_hh.writekey(
                 4,
                 1,
-                np.asarray(source["/conditions/secondary_header_flag"].data),
+                np.asarray(source.attrs["header_flag"]),
                 "s_bool",
             )
-            ispdat_hh.writekey(5, 7, np.asarray(source["/conditions/PID"].data), "s_uint8")
-            ispdat_hh.writekey(12, 4, np.asarray(source["/conditions/pcat"].data), "s_uint8")
-            ispdat_hh.writekey(16, 2, np.asarray(source["/conditions/sequence_flag"].data), "s_uint8")
+            ispdat_hh.writekey(5, 7, np.asarray(source.attrs["application_process_identifer"]), "s_uint8")
+            ispdat_hh.writekey(12, 4, np.asarray(source.attrs["packet_category"]), "s_uint8")
+            ispdat_hh.writekey(16, 2, np.asarray(source.attrs["sequence_flag"]), "s_uint8")
             ispdat_hh.writekey(
                 18,
                 14,
-                np.asarray(source["/conditions/hh/packet_sequence_count"].data),
+                np.asarray(source["/conditions/hh/packet_sequence_count_hh"].data),
                 "uint16",
             )
             ispdat_hh.writekey(
                 32,
                 16,
-                np.asarray(source["/conditions/hh/packet_data_length"].data),
+                np.asarray(source["/conditions/hh/packet_data_length_hh"].data),
                 "uint8",
             )
-            ispdat_hh.writekey(48, 32, np.asarray(source["/coordinates/hh/coarse_time"].data), "uint32")
-            ispdat_hh.writekey(80, 16, np.asarray(source["/coordinates/hh/fine_time"].data), "uint16")
-            ispdat_hh.writekey(96, 32, np.asarray(source["/conditions/sync_marker"].data), "s_uint32")
-            ispdat_hh.writekey(128, 32, np.asarray(source["/conditions/datatake_id"].data), "s_uint32")
-            ispdat_hh.writekey(160, 8, np.asarray(source["/conditions/ecc_number"].data), "s_uint8")
-            ispdat_hh.writekey(169, 3, np.asarray(source["/conditions/test_mode"].data), "s_uint8")
-            ispdat_hh.writekey(172, 4, np.asarray(source["/conditions/hh/rx_channel"].data), "s_uint8")
+            ispdat_hh.writekey(48, 32, np.asarray(source["/coordinates/coarse_time_hh"].data), "uint32")
+            ispdat_hh.writekey(80, 16, np.asarray(source["/coordinates/fine_time_hh"].data), "uint16")
+            ispdat_hh.writekey(96, 32, np.asarray(source.attrs["synchronisation_marker"]), "s_uint32")
+            ispdat_hh.writekey(128, 32, np.asarray(source.attrs["eopf:data_take_id"]), "s_uint32")
+            ispdat_hh.writekey(160, 8, np.asarray(source.attrs["event_control_code"]), "s_uint8")
+            ispdat_hh.writekey(169, 3, np.asarray(source.attrs["test_mode"]), "s_uint8")
+            ispdat_hh.writekey(172, 4, np.asarray(source.attrs["hh_receive_channel_id"]), "s_uint8")
             ispdat_hh.writekey(
                 176,
                 32,
-                np.asarray(source["/conditions/instrument_configuration_id"].data),
+                np.asarray(source.attrs["instrument_configuration_id"]),
                 "s_uint32",
             )
             ispdat_hh.writekey(
                 208,
                 8,
-                np.asarray(source["/coordinates/hh/dataword_index"].data),
+                np.asarray(source["/coordinates/dataword_index_hh"].data),
                 "uint8",
             )
-            ispdat_hh.writekey(216, 16, np.asarray(source["/coordinates/hh/dataword"].data), "uint16")
             ispdat_hh.writekey(
                 232,
                 32,
-                np.asarray(source["/conditions/hh/space_packet_count"].data),
+                np.asarray(source["/conditions/hh/space_packet_count_hh"].data),
                 "uint32",
             )
-            ispdat_hh.writekey(264, 32, np.asarray(source["/conditions/hh/pri_count"].data), "uint32")
-            ispdat_hh.writekey(296, 1, np.asarray(source["/conditions/hh/error_flag"].data), "bool")
+            ispdat_hh.writekey(264, 32, np.asarray(source["/conditions/hh/pri_count_hh"].data), "uint32")
+            ispdat_hh.writekey(296, 1, np.asarray(source["/quality/error_flag_hh"].data), "bool")
             ispdat_hh.writekey(299, 5, np.asarray(source["/conditions/hh/baq_mode"].data), "uint8")
             ispdat_hh.writekey(304, 8, np.asarray(source["/conditions/hh/baq_length"].data), "uint8")
             ispdat_hh.writekey(
@@ -1332,7 +1332,7 @@ class L0Writers:
             ispdat_hh.writekey(
                 544,
                 -1,
-                np.asarray(source["/measurements/hh/user_data"].data),
+                np.asarray(source["/measurements/user_data_hh"].data),
                 "var_bytearray",
             )
 
@@ -1341,62 +1341,62 @@ class L0Writers:
 
             file_name = file_name_pattern.replace("{polarisation}", "hh") + "-annot.dat"
             ispann_hh = FixedMemMap(str(out_dir.joinpath(file_name)))
-            ispann_hh.buildbuffer(26, np.asarray(source["/conditions/hh/packet_data_length"].data).size)
+            ispann_hh.buildbuffer(26, np.asarray(source["/conditions/hh/packet_data_length_hh"].data).size)
 
             ispann_hh.writekey(
                 0,
                 16,
                 26,
-                np.asarray(source["/coordinates/sensing_time/hh/days"].data),
+                np.asarray(source["/coordinates/sensing_time_days_hh"].data),
                 "uint16",
             )
             ispann_hh.writekey(
                 16,
                 32,
                 26,
-                np.asarray(source["/coordinates/sensing_time/hh/millisec"].data),
+                np.asarray(source["/coordinates/sensing_time_millisec_hh"].data),
                 "uint32",
             )
             ispann_hh.writekey(
                 48,
                 16,
                 26,
-                np.asarray(source["/coordinates/sensing_time/hh/microsec"].data),
+                np.asarray(source["/coordinates/sensing_time_microsec_hh"].data),
                 "uint16",
             )
             ispann_hh.writekey(
                 48,
                 16,
                 26,
-                np.asarray(source["/coordinates/sensing_time/hh/microsec"].data),
+                np.asarray(source["/coordinates/sensing_time_microsec_hh"].data),
                 "uint16",
             )
             ispann_hh.writekey(
                 64,
                 16,
                 26,
-                np.asarray(source["/coordinates/downlink_time/hh/days"].data),
+                np.asarray(source["/coordinates/downlink_time_days_hh"].data),
                 "uint16",
             )
             ispann_hh.writekey(
                 80,
                 32,
                 26,
-                np.asarray(source["/coordinates/downlink_time/hh/millisec"].data),
+                np.asarray(source["/coordinates/downlink_time_millisec_hh"].data),
                 "uint32",
             )
             ispann_hh.writekey(
                 112,
                 16,
                 26,
-                np.asarray(source["/coordinates/downlink_time/hh/microsec"].data),
+                np.asarray(source["/coordinates/downlink_time_microsec_hh"].data),
                 "uint16",
             )
             ispann_hh.writekey(
                 128,
                 16,
                 26,
-                np.asarray(source["/conditions/hh/packet_data_length"].data),
+                np.asarray(source["/conditions/hh/packet_data_length_hh"].data),
                 "uint16",
             )
             ispann_hh.writekey(144, 16, 26, np.asarray(source["/conditions/hh/frames"].data), "uint16")
@@ -1407,7 +1407,7 @@ class L0Writers:
                 np.asarray(source["/conditions/hh/missing_frames"].data),
                 "uint16",
             )
-            ispann_hh.writekey(176, 8, 26, np.asarray(source["/conditions/hh/crc_flag"].data), "bool")
+            ispann_hh.writekey(176, 8, 26, np.asarray(source["/quality/crc_flag_hh"].data), "bool")
             ispann_hh.writekey(
                 184,
                 1,
@@ -1450,7 +1450,7 @@ class L0Writers:
                 160,
                 32,
                 36,
-                np.asarray(source["/conditions/index/hh/data_units_offset"].data),
+                np.asarray(source["/conditions/index/hh/data_offset"].data),
                 "uint32",
             )
             ispidx_hh.writekey(
@@ -1471,62 +1471,62 @@ class L0Writers:
             ispidx_hh.savebuffer()
             ispidx_hh.reset()
 
-        if L0Writers.exists(source, "/conditions/hv/packet_sequence_count"):
+        if L0Writers.exists(source, "/conditions/hv/packet_sequence_count_hv"):
             file_name = file_name_pattern.replace("{polarisation}", "hv") + ".dat"
             ispdat_hv = MemMap(str(out_dir.joinpath(file_name)))
-            ispdat_hv.buildbuffer(np.asarray(source["/conditions/hv/packet_data_length"].data))
+            ispdat_hv.buildbuffer(np.asarray(source["/conditions/hv/packet_data_length_hv"].data))
 
-            ispdat_hv.writekey(0, 3, np.asarray(source["/conditions/packet_version"].data), "s_uint8")
-            ispdat_hv.writekey(3, 1, np.asarray(source["/conditions/packet_type"].data), "s_bool")
+            ispdat_hv.writekey(0, 3, np.asarray(source.attrs["packet_version_number"]), "s_uint8")
+            ispdat_hv.writekey(3, 1, np.asarray(source.attrs["packet_type"]), "s_bool")
             ispdat_hv.writekey(
                 4,
                 1,
-                np.asarray(source["/conditions/secondary_header_flag"].data),
+                np.asarray(source.attrs["header_flag"]),
                 "s_bool",
             )
-            ispdat_hv.writekey(5, 7, np.asarray(source["/conditions/PID"].data), "s_uint8")
-            ispdat_hv.writekey(12, 4, np.asarray(source["/conditions/pcat"].data), "s_uint8")
-            ispdat_hv.writekey(16, 2, np.asarray(source["/conditions/sequence_flag"].data), "s_uint8")
+            ispdat_hv.writekey(5, 7, np.asarray(source.attrs["application_process_identifer"]), "s_uint8")
+            ispdat_hv.writekey(12, 4, np.asarray(source.attrs["packet_category"]), "s_uint8")
+            ispdat_hv.writekey(16, 2, np.asarray(source.attrs["sequence_flag"]), "s_uint8")
             ispdat_hv.writekey(
                 18,
                 14,
-                np.asarray(source["/conditions/hv/packet_sequence_count"].data),
+                np.asarray(source["/conditions/hv/packet_sequence_count_hv"].data),
                 "uint16",
             )
             ispdat_hv.writekey(
                 32,
                 16,
-                np.asarray(source["/conditions/hv/packet_data_length"].data),
+                np.asarray(source["/conditions/hv/packet_data_length_hv"].data),
                 "uint8",
             )
-            ispdat_hv.writekey(48, 32, np.asarray(source["/coordinates/hv/coarse_time"].data), "uint32")
-            ispdat_hv.writekey(80, 16, np.asarray(source["/coordinates/hv/fine_time"].data), "uint16")
-            ispdat_hv.writekey(96, 32, np.asarray(source["/conditions/sync_marker"].data), "s_uint32")
-            ispdat_hv.writekey(128, 32, np.asarray(source["/conditions/datatake_id"].data), "s_uint32")
-            ispdat_hv.writekey(160, 8, np.asarray(source["/conditions/ecc_number"].data), "s_uint8")
-            ispdat_hv.writekey(169, 3, np.asarray(source["/conditions/test_mode"].data), "s_uint8")
-            ispdat_hv.writekey(172, 4, np.asarray(source["/conditions/hv/rx_channel"].data), "s_uint8")
+            ispdat_hv.writekey(48, 32, np.asarray(source["/coordinates/coarse_time_hv"].data), "uint32")
+            ispdat_hv.writekey(80, 16, np.asarray(source["/coordinates/fine_time_hv"].data), "uint16")
+            ispdat_hv.writekey(96, 32, np.asarray(source.attrs["synchronisation_marker"]), "s_uint32")
+            ispdat_hv.writekey(128, 32, np.asarray(source.attrs["eopf:data_take_id"]), "s_uint32")
+            ispdat_hv.writekey(160, 8, np.asarray(source.attrs["event_control_code"]), "s_uint8")
+            ispdat_hv.writekey(169, 3, np.asarray(source.attrs["test_mode"]), "s_uint8")
+            ispdat_hv.writekey(172, 4, np.asarray(source.attrs["hv_receive_channel_id"]), "s_uint8")
             ispdat_hv.writekey(
                 176,
                 32,
-                np.asarray(source["/conditions/instrument_configuration_id"].data),
+                np.asarray(source.attrs["instrument_configuration_id"]),
                 "s_uint32",
             )
             ispdat_hv.writekey(
                 208,
                 8,
-                np.asarray(source["/coordinates/hv/dataword_index"].data),
+                np.asarray(source["/coordinates/dataword_index_hv"].data),
                 "uint8",
             )
-            ispdat_hv.writekey(216, 16, np.asarray(source["/coordinates/hv/dataword"].data), "uint16")
+            ispdat_hv.writekey(216, 16, np.asarray(source["/coordinates/dataword_hv"].data), "uint16")
             ispdat_hv.writekey(
                 232,
                 32,
-                np.asarray(source["/conditions/hv/space_packet_count"].data),
+                np.asarray(source["/conditions/hv/space_packet_count_hv"].data),
                 "uint32",
             )
-            ispdat_hv.writekey(264, 32, np.asarray(source["/conditions/hv/pri_count"].data), "uint32")
-            ispdat_hv.writekey(296, 1, np.asarray(source["/conditions/hv/error_flag"].data), "bool")
+            ispdat_hv.writekey(264, 32, np.asarray(source["/conditions/hv/pri_count_hv"].data), "uint32")
+            ispdat_hv.writekey(296, 1, np.asarray(source["/quality/error_flag_hv"].data), "bool")
             ispdat_hv.writekey(299, 5, np.asarray(source["/conditions/hv/baq_mode"].data), "uint8")
             ispdat_hv.writekey(304, 8, np.asarray(source["/conditions/hv/baq_length"].data), "uint8")
             ispdat_hv.writekey(
@@ -1573,7 +1573,7 @@ class L0Writers:
             ispdat_hv.writekey(
                 544,
                 -1,
-                np.asarray(source["/measurements/hv/user_data"].data),
+                np.asarray(source["/measurements/user_data_hv"].data),
                 "var_bytearray",
             )
 
@@ -1582,62 +1582,62 @@ class L0Writers:
 
             file_name = file_name_pattern.replace("{polarisation}", "hv") + "-annot.dat"
             ispann_hv = FixedMemMap(str(out_dir.joinpath(file_name)))
-            ispann_hv.buildbuffer(26, np.asarray(source["/conditions/hv/packet_data_length"].data).size)
+            ispann_hv.buildbuffer(26, np.asarray(source["/conditions/hv/packet_data_length_hv"].data).size)
 
             ispann_hv.writekey(
                 0,
                 16,
                 26,
-                np.asarray(source["/coordinates/sensing_time/hv/days"].data),
+                np.asarray(source["/coordinates/sensing_time_days_hv"].data),
                 "uint16",
             )
             ispann_hv.writekey(
                 16,
                 32,
                 26,
-                np.asarray(source["/coordinates/sensing_time/hv/millisec"].data),
+                np.asarray(source["/coordinates/sensing_time_millisec_hv"].data),
                 "uint32",
             )
             ispann_hv.writekey(
                 48,
                 16,
                 26,
-                np.asarray(source["/coordinates/sensing_time/hv/microsec"].data),
+                np.asarray(source["/coordinates/sensing_time_microsec_hv"].data),
                 "uint16",
             )
             ispann_hv.writekey(
                 48,
                 16,
                 26,
-                np.asarray(source["/coordinates/sensing_time/hv/microsec"].data),
+                np.asarray(source["/coordinates/sensing_time_microsec_hv"].data),
                 "uint16",
             )
             ispann_hv.writekey(
                 64,
                 16,
                 26,
-                np.asarray(source["/coordinates/downlink_time/hv/days"].data),
+                np.asarray(source["/coordinates/downlink_time_days_hv"].data),
                 "uint16",
             )
             ispann_hv.writekey(
                 80,
                 32,
                 26,
-                np.asarray(source["/coordinates/downlink_time/hv/millisec"].data),
+                np.asarray(source["/coordinates/downlink_time_millisec_hv"].data),
                 "uint32",
             )
             ispann_hv.writekey(
                 112,
                 16,
                 26,
-                np.asarray(source["/coordinates/downlink_time/hv/microsec"].data),
+                np.asarray(source["/coordinates/downlink_time_microsec_hv"].data),
                 "uint16",
             )
             ispann_hv.writekey(
                 128,
                 16,
                 26,
-                np.asarray(source["/conditions/hv/packet_data_length"].data),
+                np.asarray(source["/conditions/hv/packet_data_length_hv"].data),
                 "uint16",
             )
             ispann_hv.writekey(144, 16, 26, np.asarray(source["/conditions/hv/frames"].data), "uint16")
@@ -1648,7 +1648,7 @@ class L0Writers:
                 np.asarray(source["/conditions/hv/missing_frames"].data),
                 "uint16",
             )
-            ispann_hv.writekey(176, 8, 26, np.asarray(source["/conditions/hv/crc_flag"].data), "bool")
+            ispann_hv.writekey(176, 8, 26, np.asarray(source["/quality/crc_flag_hv"].data), "bool")
             ispann_hv.writekey(
                 184,
                 1,
@@ -1691,7 +1691,7 @@ class L0Writers:
                 160,
                 32,
                 36,
-                np.asarray(source["/conditions/index/hv/data_units_offset"].data),
+                np.asarray(source["/conditions/index/hv/data_offset"].data),
                 "uint32",
             )
             ispidx_hv.writekey(
@@ -1712,62 +1712,62 @@ class L0Writers:
             ispidx_hv.savebuffer()
             ispidx_hv.reset()
 
-        if L0Writers.exists(source, "/conditions/vv/packet_sequence_count"):
+        if L0Writers.exists(source, "/conditions/vv/packet_sequence_count_vv"):
             file_name = file_name_pattern.replace("{polarisation}", "vv") + ".dat"
             ispdat_vv = MemMap(str(out_dir.joinpath(file_name)))
-            ispdat_vv.buildbuffer(np.asarray(source["/conditions/vv/packet_data_length"].data))
+            ispdat_vv.buildbuffer(np.asarray(source["/conditions/vv/packet_data_length_vv"].data))
 
-            ispdat_vv.writekey(0, 3, np.asarray(source["/conditions/packet_version"].data), "s_uint8")
-            ispdat_vv.writekey(3, 1, np.asarray(source["/conditions/packet_type"].data), "s_bool")
+            ispdat_vv.writekey(0, 3, np.asarray(source.attrs["packet_version_number"]), "s_uint8")
+            ispdat_vv.writekey(3, 1, np.asarray(source.attrs["packet_type"]), "s_bool")
             ispdat_vv.writekey(
                 4,
                 1,
-                np.asarray(source["/conditions/secondary_header_flag"].data),
+                np.asarray(source.attrs["header_flag"]),
                 "s_bool",
             )
-            ispdat_vv.writekey(5, 7, np.asarray(source["/conditions/PID"].data), "s_uint8")
-            ispdat_vv.writekey(12, 4, np.asarray(source["/conditions/pcat"].data), "s_uint8")
-            ispdat_vv.writekey(16, 2, np.asarray(source["/conditions/sequence_flag"].data), "s_uint8")
+            ispdat_vv.writekey(5, 7, np.asarray(source.attrs["application_process_identifer"]), "s_uint8")
+            ispdat_vv.writekey(12, 4, np.asarray(source.attrs["packet_category"]), "s_uint8")
+            ispdat_vv.writekey(16, 2, np.asarray(source.attrs["sequence_flag"]), "s_uint8")
             ispdat_vv.writekey(
                 18,
                 14,
-                np.asarray(source["/conditions/vv/packet_sequence_count"].data),
+                np.asarray(source["/conditions/vv/packet_sequence_count_vv"].data),
                 "uint16",
             )
             ispdat_vv.writekey(
                 32,
                 16,
-                np.asarray(source["/conditions/vv/packet_data_length"].data),
+                np.asarray(source["/conditions/vv/packet_data_length_vv"].data),
                 "uint8",
             )
-            ispdat_vv.writekey(48, 32, np.asarray(source["/coordinates/vv/coarse_time"].data), "uint32")
-            ispdat_vv.writekey(80, 16, np.asarray(source["/coordinates/vv/fine_time"].data), "uint16")
-            ispdat_vv.writekey(96, 32, np.asarray(source["/conditions/sync_marker"].data), "s_uint32")
-            ispdat_vv.writekey(128, 32, np.asarray(source["/conditions/datatake_id"].data), "s_uint32")
-            ispdat_vv.writekey(160, 8, np.asarray(source["/conditions/ecc_number"].data), "s_uint8")
-            ispdat_vv.writekey(169, 3, np.asarray(source["/conditions/test_mode"].data), "s_uint8")
-            ispdat_vv.writekey(172, 4, np.asarray(source["/conditions/vv/rx_channel"].data), "s_uint8")
+            ispdat_vv.writekey(48, 32, np.asarray(source["/coordinates/coarse_time_vv"].data), "uint32")
+            ispdat_vv.writekey(80, 16, np.asarray(source["/coordinates/fine_time_vv"].data), "uint16")
+            ispdat_vv.writekey(96, 32, np.asarray(source.attrs["synchronisation_marker"]), "s_uint32")
+            ispdat_vv.writekey(128, 32, np.asarray(source.attrs["eopf:data_take_id"]), "s_uint32")
+            ispdat_vv.writekey(160, 8, np.asarray(source.attrs["event_control_code"]), "s_uint8")
+            ispdat_vv.writekey(169, 3, np.asarray(source.attrs["test_mode"]), "s_uint8")
+            ispdat_vv.writekey(172, 4, np.asarray(source.attrs["vv_receive_channel_id"]), "s_uint8")
             ispdat_vv.writekey(
                 176,
                 32,
-                np.asarray(source["/conditions/instrument_configuration_id"].data),
+                np.asarray(source.attrs["instrument_configuration_id"]),
                 "s_uint32",
             )
             ispdat_vv.writekey(
                 208,
                 8,
-                np.asarray(source["/coordinates/vv/dataword_index"].data),
+                np.asarray(source["/coordinates/dataword_index_vv"].data),
                 "uint8",
             )
-            ispdat_vv.writekey(216, 16, np.asarray(source["/coordinates/vv/dataword"].data), "uint16")
+            ispdat_vv.writekey(216, 16, np.asarray(source["/coordinates/dataword_vv"].data), "uint16")
             ispdat_vv.writekey(
                 232,
                 32,
-                np.asarray(source["/conditions/vv/space_packet_count"].data),
+                np.asarray(source["/conditions/vv/space_packet_count_vv"].data),
                 "uint32",
             )
-            ispdat_vv.writekey(264, 32, np.asarray(source["/conditions/vv/pri_count"].data), "uint32")
-            ispdat_vv.writekey(296, 1, np.asarray(source["/conditions/vv/error_flag"].data), "bool")
+            ispdat_vv.writekey(264, 32, np.asarray(source["/conditions/vv/pri_count_vv"].data), "uint32")
+            ispdat_vv.writekey(296, 1, np.asarray(source["/quality/error_flag_vv"].data), "bool")
             ispdat_vv.writekey(299, 5, np.asarray(source["/conditions/vv/baq_mode"].data), "uint8")
             ispdat_vv.writekey(304, 8, np.asarray(source["/conditions/vv/baq_length"].data), "uint8")
             ispdat_vv.writekey(
@@ -1814,7 +1814,7 @@ class L0Writers:
             ispdat_vv.writekey(
                 544,
                 -1,
-                np.asarray(source["/measurements/vv/user_data"].data),
+                np.asarray(source["/measurements/user_data_vv"].data),
                 "var_bytearray",
             )
 
@@ -1823,62 +1823,62 @@ class L0Writers:
 
             file_name = file_name_pattern.replace("{polarisation}", "vv") + "-annot.dat"
             ispann_vv = FixedMemMap(str(out_dir.joinpath(file_name)))
-            ispann_vv.buildbuffer(26, np.asarray(source["/conditions/vv/packet_data_length"].data).size)
+            ispann_vv.buildbuffer(26, np.asarray(source["/conditions/vv/packet_data_length_vv"].data).size)
 
             ispann_vv.writekey(
                 0,
                 16,
                 26,
-                np.asarray(source["/coordinates/sensing_time/vv/days"].data),
+                np.asarray(source["/coordinates/sensing_time_days_vv"].data),
                 "uint16",
             )
             ispann_vv.writekey(
                 16,
                 32,
                 26,
-                np.asarray(source["/coordinates/sensing_time/vv/millisec"].data),
+                np.asarray(source["/coordinates/sensing_time_millisec_vv"].data),
                 "uint32",
             )
             ispann_vv.writekey(
                 48,
                 16,
                 26,
-                np.asarray(source["/coordinates/sensing_time/vv/microsec"].data),
+                np.asarray(source["/coordinates/sensing_time_microsec_vv"].data),
                 "uint16",
             )
             ispann_vv.writekey(
                 48,
                 16,
                 26,
-                np.asarray(source["/coordinates/sensing_time/vv/microsec"].data),
+                np.asarray(source["/coordinates/sensing_time_microsec_vv"].data),
                 "uint16",
             )
             ispann_vv.writekey(
                 64,
                 16,
                 26,
-                np.asarray(source["/coordinates/downlink_time/vv/days"].data),
+                np.asarray(source["/coordinates/downlink_time_days_vv"].data),
                 "uint16",
             )
             ispann_vv.writekey(
                 80,
                 32,
                 26,
-                np.asarray(source["/coordinates/downlink_time/vv/millisec"].data),
+                np.asarray(source["/coordinates/downlink_time_millisec_vv"].data),
                 "uint32",
             )
             ispann_vv.writekey(
                 112,
                 16,
                 26,
-                np.asarray(source["/coordinates/downlink_time/vv/microsec"].data),
+                np.asarray(source["/coordinates/downlink_time_microsec_vv"].data),
                 "uint16",
             )
             ispann_vv.writekey(
                 128,
                 16,
                 26,
-                np.asarray(source["/conditions/vv/packet_data_length"].data),
+                np.asarray(source["/conditions/vv/packet_data_length_vv"].data),
                 "uint16",
             )
             ispann_vv.writekey(144, 16, 26, np.asarray(source["/conditions/vv/frames"].data), "uint16")
@@ -1889,7 +1889,7 @@ class L0Writers:
                 np.asarray(source["/conditions/vv/missing_frames"].data),
                 "uint16",
             )
-            ispann_vv.writekey(176, 8, 26, np.asarray(source["/conditions/vv/crc_flag"].data), "bool")
+            ispann_vv.writekey(176, 8, 26, np.asarray(source["/quality/crc_flag_vv"].data), "bool")
             ispann_vv.writekey(
                 184,
                 1,
@@ -1932,7 +1932,7 @@ class L0Writers:
                 160,
                 32,
                 36,
-                np.asarray(source["/conditions/index/vv/data_units_offset"].data),
+                np.asarray(source["/conditions/index/vv/data_offset"].data),
                 "uint32",
             )
             ispidx_vv.writekey(
@@ -1953,62 +1953,62 @@ class L0Writers:
             ispidx_vv.savebuffer()
             ispidx_vv.reset()
 
-        if L0Writers.exists(source, "/conditions/vh/packet_sequence_count"):
+        if L0Writers.exists(source, "/conditions/vh/packet_sequence_count_vh"):
             file_name = file_name_pattern.replace("{polarisation}", "vh") + ".dat"
             ispdat_vh = MemMap(str(out_dir.joinpath(file_name)))
-            ispdat_vh.buildbuffer(np.asarray(source["/conditions/vh/packet_data_length"].data))
+            ispdat_vh.buildbuffer(np.asarray(source["/conditions/vh/packet_data_length_vh"].data))
 
-            ispdat_vh.writekey(0, 3, np.asarray(source["/conditions/packet_version"].data), "s_uint8")
-            ispdat_vh.writekey(3, 1, np.asarray(source["/conditions/packet_type"].data), "s_bool")
+            ispdat_vh.writekey(0, 3, np.asarray(source.attrs["packet_version_number"]), "s_uint8")
+            ispdat_vh.writekey(3, 1, np.asarray(source.attrs["packet_type"]), "s_bool")
             ispdat_vh.writekey(
                 4,
                 1,
-                np.asarray(source["/conditions/secondary_header_flag"].data),
+                np.asarray(source.attrs["header_flag"]),
                 "s_bool",
             )
-            ispdat_vh.writekey(5, 7, np.asarray(source["/conditions/PID"].data), "s_uint8")
-            ispdat_vh.writekey(12, 4, np.asarray(source["/conditions/pcat"].data), "s_uint8")
-            ispdat_vh.writekey(16, 2, np.asarray(source["/conditions/sequence_flag"].data), "s_uint8")
+            ispdat_vh.writekey(5, 7, np.asarray(source.attrs["application_process_identifer"]), "s_uint8")
+            ispdat_vh.writekey(12, 4, np.asarray(source.attrs["packet_category"]), "s_uint8")
+            ispdat_vh.writekey(16, 2, np.asarray(source.attrs["sequence_flag"]), "s_uint8")
             ispdat_vh.writekey(
                 18,
                 14,
-                np.asarray(source["/conditions/vh/packet_sequence_count"].data),
+                np.asarray(source["/conditions/vh/packet_sequence_count_vh"].data),
                 "uint16",
             )
             ispdat_vh.writekey(
                 32,
                 16,
-                np.asarray(source["/conditions/vh/packet_data_length"].data),
+                np.asarray(source["/conditions/vh/packet_data_length_vh"].data),
                 "uint8",
             )
-            ispdat_vh.writekey(48, 32, np.asarray(source["/coordinates/vh/coarse_time"].data), "uint32")
-            ispdat_vh.writekey(80, 16, np.asarray(source["/coordinates/vh/fine_time"].data), "uint16")
-            ispdat_vh.writekey(96, 32, np.asarray(source["/conditions/sync_marker"].data), "s_uint32")
-            ispdat_vh.writekey(128, 32, np.asarray(source["/conditions/datatake_id"].data), "s_uint32")
-            ispdat_vh.writekey(160, 8, np.asarray(source["/conditions/ecc_number"].data), "s_uint8")
-            ispdat_vh.writekey(169, 3, np.asarray(source["/conditions/test_mode"].data), "s_uint8")
-            ispdat_vh.writekey(172, 4, np.asarray(source["/conditions/vh/rx_channel"].data), "s_uint8")
+            ispdat_vh.writekey(48, 32, np.asarray(source["/coordinates/coarse_time_vh"].data), "uint32")
+            ispdat_vh.writekey(80, 16, np.asarray(source["/coordinates/fine_time_vh"].data), "uint16")
+            ispdat_vh.writekey(96, 32, np.asarray(source.attrs["synchronisation_marker"]), "s_uint32")
+            ispdat_vh.writekey(128, 32, np.asarray(source.attrs["eopf:data_take_id"]), "s_uint32")
+            ispdat_vh.writekey(160, 8, np.asarray(source.attrs["event_control_code"]), "s_uint8")
+            ispdat_vh.writekey(169, 3, np.asarray(source.attrs["test_mode"]), "s_uint8")
+            ispdat_vh.writekey(172, 4, np.asarray(source.attrs["vh_receive_channel_id"]), "s_uint8")
             ispdat_vh.writekey(
                 176,
                 32,
-                np.asarray(source["/conditions/instrument_configuration_id"].data),
+                np.asarray(source.attrs["instrument_configuration_id"]),
                 "s_uint32",
             )
             ispdat_vh.writekey(
                 208,
                 8,
-                np.asarray(source["/coordinates/vh/dataword_index"].data),
+                np.asarray(source["/coordinates/dataword_index_vh"].data),
                 "uint8",
             )
-            ispdat_vh.writekey(216, 16, np.asarray(source["/coordinates/vh/dataword"].data), "uint16")
+            ispdat_vh.writekey(216, 16, np.asarray(source["/coordinates/dataword_vh"].data), "uint16")
             ispdat_vh.writekey(
                 232,
                 32,
-                np.asarray(source["/conditions/vh/space_packet_count"].data),
+                np.asarray(source["/conditions/vh/space_packet_count_vh"].data),
                 "uint32",
             )
-            ispdat_vh.writekey(264, 32, np.asarray(source["/conditions/vh/pri_count"].data), "uint32")
-            ispdat_vh.writekey(296, 1, np.asarray(source["/conditions/vh/error_flag"].data), "bool")
+            ispdat_vh.writekey(264, 32, np.asarray(source["/conditions/vh/pri_count_vh"].data), "uint32")
+            ispdat_vh.writekey(296, 1, np.asarray(source["/quality/error_flag_vh"].data), "bool")
             ispdat_vh.writekey(299, 5, np.asarray(source["/conditions/vh/baq_mode"].data), "uint8")
             ispdat_vh.writekey(304, 8, np.asarray(source["/conditions/vh/baq_length"].data), "uint8")
             ispdat_vh.writekey(
@@ -2055,7 +2055,7 @@ class L0Writers:
             ispdat_vh.writekey(
                 544,
                 -1,
-                np.asarray(source["/measurements/vh/user_data"].data),
+                np.asarray(source["/measurements/user_data_vh"].data),
                 "var_bytearray",
             )
 
@@ -2064,62 +2064,62 @@ class L0Writers:
 
             file_name = file_name_pattern.replace("{polarisation}", "vh") + "-annot.dat"
             ispann_vh = FixedMemMap(str(out_dir.joinpath(file_name)))
-            ispann_vh.buildbuffer(26, np.asarray(source["/conditions/vh/packet_data_length"].data).size)
+            ispann_vh.buildbuffer(26, np.asarray(source["/conditions/vh/packet_data_length_vh"].data).size)
 
             ispann_vh.writekey(
                 0,
                 16,
                 26,
-                np.asarray(source["/coordinates/sensing_time/vh/days"].data),
+                np.asarray(source["/coordinates/sensing_time_days_vh"].data),
                 "uint16",
             )
             ispann_vh.writekey(
                 16,
                 32,
                 26,
-                np.asarray(source["/coordinates/sensing_time/vh/millisec"].data),
+                np.asarray(source["/coordinates/sensing_time_millisec_vh"].data),
                 "uint32",
             )
             ispann_vh.writekey(
                 48,
                 16,
                 26,
-                np.asarray(source["/coordinates/sensing_time/vh/microsec"].data),
+                np.asarray(source["/coordinates/sensing_time_microsec_vh"].data),
                 "uint16",
             )
             ispann_vh.writekey(
                 48,
                 16,
                 26,
-                np.asarray(source["/coordinates/sensing_time/vh/microsec"].data),
+                np.asarray(source["/coordinates/sensing_time_microsec_vh"].data),
                 "uint16",
             )
             ispann_vh.writekey(
                 64,
                 16,
                 26,
-                np.asarray(source["/coordinates/downlink_time/vh/days"].data),
+                np.asarray(source["/coordinates/downlink_time_days_vh"].data),
                 "uint16",
             )
             ispann_vh.writekey(
                 80,
                 32,
                 26,
-                np.asarray(source["/coordinates/downlink_time/vh/millisec"].data),
+                np.asarray(source["/coordinates/downlink_time_millisec_vh"].data),
                 "uint32",
             )
             ispann_vh.writekey(
                 112,
                 16,
                 26,
-                np.asarray(source["/coordinates/downlink_time/vh/microsec"].data),
+                np.asarray(source["/coordinates/downlink_time_microsec_vh"].data),
                 "uint16",
             )
             ispann_vh.writekey(
                 128,
                 16,
                 26,
-                np.asarray(source["/conditions/vh/packet_data_length"].data),
+                np.asarray(source["/conditions/vh/packet_data_length_vh"].data),
                 "uint16",
             )
             ispann_vh.writekey(144, 16, 26, np.asarray(source["/conditions/vh/frames"].data), "uint16")
@@ -2130,7 +2130,7 @@ class L0Writers:
                 np.asarray(source["/conditions/vh/missing_frames"].data),
                 "uint16",
             )
-            ispann_vh.writekey(176, 8, 26, np.asarray(source["/conditions/vh/crc_flag"].data), "bool")
+            ispann_vh.writekey(176, 8, 26, np.asarray(source["/quality/crc_flag_vh"].data), "bool")
             ispann_vh.writekey(
                 184,
                 1,
@@ -2153,14 +2153,14 @@ class L0Writers:
                 64,
                 36,
                 np.asarray(source["/conditions/index/vh/date_time"].data),
-                "unit64",
+                "uint64",
             )
             ispidx_vh.writekey(
                 64,
                 64,
                 36,
                 np.asarray(source["/conditions/index/vh/delta_time"].data),
-                "unit64",
+                "uint64",
             )
             ispidx_vh.writekey(
                 128,
@@ -2173,7 +2173,7 @@ class L0Writers:
                 160,
                 32,
                 36,
-                np.asarray(source["/conditions/index/vh/data_units_offset"].data),
+                np.asarray(source["/conditions/index/vh/data_offset"].data),
                 "uint32",
             )
             ispidx_vh.writekey(
@@ -2211,3 +2211,164 @@ class L0Writers:
             return True
         except KeyError:
             return False
+
+
+@EOAccessorFactory.register_accessor("MemMapToAttrAccessor")
+class MemMapToAttrAccessor(EOAccessor):
+
+    DAT_FILE_IDENTIFIER = ".dat"
+    MAPPING_PATH_DELIMITER = ":"
+
+    def __init__(self, url: str, **kwargs: Any) -> None:
+        if hasattr(self, "url"):
+            return
+
+        url = next(glob.iglob(url), url)
+        self.url = url
+        self._log = EOLogging().get_logger()
+        self._dat_attrs: Dict[str, Any] = {}
+        super().__init__(url)
+
+    def open(self, mode: str = "r", **kwargs: Any) -> None:
+        try:
+            self._attrs_mapping = kwargs["mapping"]
+            self._types_mapping = kwargs["types_mapping"]
+        except KeyError as e:
+            raise TypeError(f"Missing configuration parameter: {e}")
+
+        # check the existence of the product when reading
+        if mode == "r" and not Path(self.url).parent.is_dir():
+            raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
+
+        super().open(mode=mode)
+
+    def close(self) -> None:
+        return super().close()
+
+    def _parse_attr_dict(self, attrs_mapping: Dict[str, Any]) -> None:
+        """
+        This method is used to parse the attrs mapping for discovering EOP attrs
+        that are coming for .dat files
+
+        Parameters
+        ----------
+        attrs_mapping:
+            Dict[str, Any]
+
+        Raise
+        ----------
+        IOError, when the given slice can not be found in the .dat
+
+        Return
+        ----------
+        None
+        """
+        from eopf.formatting import EOFormatterFactory
+
+        # loop over each attr in the attrs_mapping
+        for k in attrs_mapping:
+            if isinstance(attrs_mapping[k], dict):
+                # recursively parse sub dictionaries of attrs
+                self._parse_attr_dict(attrs_mapping[k])
+            if isinstance(attrs_mapping[k], str) and self.DAT_FILE_IDENTIFIER in attrs_mapping[k]:
+                # .dat retrieval case
+                # check if any formatter is applied
+                _, formatter, mapping_path = EOFormatterFactory().get_formatter(attrs_mapping[k])
+
+                # parse the mapping path
+                file_regex, key, mapping_type = mapping_path.split(self.MAPPING_PATH_DELIMITER)
+                product_path = Path(self.url).parent
+                file_regex_path = str(product_path.joinpath(file_regex))
+
+                # determine the appropiate type to be used in code based on the
+                # typing annotation defined in the mapping
+                output_type = self._types_mapping[mapping_type]
+
+                # search for files that match the file_regex_path in current product
+                file_path = next(glob.iglob(file_regex_path), file_regex_path)
+
+                # if at least one file exists as per the file_regex_path
+                if Path(file_path).is_file():
+                    from ast import literal_eval
+
+                    # create the slice from the key
+                    try:
+                        slice_key = slice(*literal_eval(key))
+                    except Exception as e:
+                        raise IOError(f"Can not read slice {key} due to {e}")
+
+                    # read data
+                    memmap = FixedMemMap(file_path)
+                    memmap.loadbuffer()
+                    retrieved_data = memmap.parsekey(
+                        offset_in_bits=slice_key.start,
+                        length_in_bits=slice_key.stop - slice_key.start,
+                        packet_len=slice_key.step,
+                        output_type=output_type,
+                    )
+                    memmap.reset()
+                    del memmap
+
+                    if formatter is not None:
+                        # apply formatters if specified
+                        self._dat_attrs[k] = formatter.format(retrieved_data)
+                    else:
+                        self._dat_attrs[k] = retrieved_data
+                else:
+                    # if the file does not exist do not populate the attr value
+                    self._dat_attrs[k] = None
+            else:
+                # do nothing as this type of data can not be processed by current accessor
+                pass
+
+    def __getitem__(self, _: Any) -> "EOObject":
+        """
+        This method is used to return an EOGroup with attrs retrieved from .dat files
+
+        Parameters
+        ----------
+        key: str
+            xpath
+
+        Raise
+        ----------
+        AttributeError, it the given key doesn't match
+
+        Return
+        ----------
+        EOVariable
+        """
+        from eopf.product.eo_group import EOGroup
+
+        self._parse_attr_dict(self._attrs_mapping)
+        eog: EOGroup = EOGroup("product_metadata", attrs=self._dat_attrs)
+
+        return eog
+
+    def __iter__(self) -> Iterator[str]:
+        """Has no functionality within this store"""
+        yield from ()
+
+    def __len__(self) -> int:
+        """Has no functionality within this accessor"""
+        return 0
+
+    def __setitem__(self, key: Any, value: Any) -> None:
+        """Has no functionality within this store
+        The writing of the .dat attrs is carried by each individual L0Writer
+        """
+
+        pass
+
+    def is_group(self, path: str) -> bool:
+        return False
+
+    def is_variable(self, path: str) -> bool:
+        return True
+
+    def iter(self, path: str) -> Iterator[str]:
+        """Has no functionality within this store"""
+        yield from ()
+
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+        raise NotImplementedError()

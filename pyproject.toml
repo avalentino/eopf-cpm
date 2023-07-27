@@ -17,7 +17,7 @@ classifiers = [
     "Typing :: Typed",
     "Private :: Do Not Upload",
 ]
-requires-python = "==3.11"
+requires-python = ">=3.11"
 dependencies = [
     "future ==0.18.3",
     "setuptools ==68.0.0",

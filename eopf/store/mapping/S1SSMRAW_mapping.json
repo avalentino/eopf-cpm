@@ -3147,7 +3147,7 @@
    },
    "manifest_template_path": {
       "template_folder": "$EOPF_ROOT/product/store/templates",
-      "template_name": "S1_L0_manifest.xml"
+      "template_name": "S1SSMRAW_manifest.xml"
    },
    "namespaces": {
       "xfdu": "urn:ccsds:schema:xfdu:1",

@@ -34,7 +34,6 @@
                         <ns1:extension>
                            <ns3:instrumentMode>
                              <ns3:mode>{{ PRODUCT['properties']['eopf:instrument_mode'] }}</ns3:mode>
-                             <ns3:swathNumber>{{ PRODUCT['properties']['eopf:instrument_swath'] }}</ns3:swathNumber>
                            </ns3:instrumentMode>
                         </ns1:extension>
                      </ns1:instrument>

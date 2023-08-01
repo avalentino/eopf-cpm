@@ -791,7 +791,9 @@ def test_eop_attrs(product_path: str, map_path: str, optional_attrs: List[str]):
     map_dict = json.load(map_file)
     map_file.close()
     init_stac_paths = []
+    print(map_dict["stac_discovery"])
     map_paths = set(recurse_over_dict(map_dict["stac_discovery"], "", init_stac_paths))
+    print(map_paths)
     init_other_paths = []
     map_paths.update(recurse_over_dict(map_dict["other_metadata"], "", init_other_paths))
 
@@ -804,8 +806,10 @@ def test_eop_attrs(product_path: str, map_path: str, optional_attrs: List[str]):
 
     missing_attrs = []
     for attr_path in map_paths:
+        print(f"searching {attr_path}")
         if attr_path not in eop_paths and attr_path not in optional_attrs:
             missing_attrs.append(attr_path)
+            print(f"missing {attr_path}")
 
     if len(missing_attrs) == 0:
         assert True

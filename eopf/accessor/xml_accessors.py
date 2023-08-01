@@ -28,6 +28,7 @@ from eopf.common import xml_utils
 from eopf.exceptions import XmlManifestNetCDFError, XmlParsingError
 from eopf.exceptions.errors import AccessorNotOpenError
 from eopf.formatting import EOFormatterFactory
+from eopf.formatting.abstract import EOListValuesFormatter
 from eopf.formatting.basic_formatters import IsOptional
 from eopf.formatting.misc_formatters import Text, ToImageSize
 from eopf.formatting.xml_formatters import (
@@ -87,7 +88,7 @@ class XMLAnglesAccessor(EOAccessor):
             raise AccessorNotOpenError()
 
         formatter_name, formatter, xpath = EOFormatterFactory().get_formatter(key)
-        xpath_result = xml_utils.apply_xpath(self._root, xpath, self._namespaces)
+        xpath_result = xml_utils.get_xpath_results(self._root, xpath, self._namespaces)
         if len(xpath_result) == 0:
             raise KeyError(f"invalid xml xpath : {key} on file {self.url} {self._namespaces}")
         if formatter_name is not None and formatter is not None:
@@ -157,7 +158,9 @@ class XMLAnglesAccessor(EOAccessor):
         _, _, xpath = EOFormatterFactory().get_formatter(path)
         if xpath.endswith("Values_List"):
             return False
-        nodes_matched = xml_utils.filter_pos_list(xml_utils.apply_xpath(self._root, xpath, namespaces=self._namespaces))
+        nodes_matched = xml_utils.filter_pos_list(
+            xml_utils.get_xpath_results(self._root, xpath, namespaces=self._namespaces)
+        )
         return len(nodes_matched) == 1
 
     # docstr-coverage: inherited
@@ -167,7 +170,9 @@ class XMLAnglesAccessor(EOAccessor):
         _, _, xpath = EOFormatterFactory().get_formatter(path)
         if not xpath.endswith("Values_List"):
             return False
-        nodes_matched = xml_utils.filter_pos_list(xml_utils.apply_xpath(self._root, xpath, namespaces=self._namespaces))
+        nodes_matched = xml_utils.filter_pos_list(
+            xml_utils.get_xpath_results(self._root, xpath, namespaces=self._namespaces)
+        )
         return len(nodes_matched) == 1
 
     def iter(self, path: str) -> Iterator[str]:
@@ -218,13 +223,13 @@ class XMLTPAccessor(EOAccessor):
         list(int):
             List with dimensions
         """
-        list_ = xml_utils.apply_xpath(self._root, xpath, namespaces=self._namespaces)
+        list_ = xml_utils.get_xpath_results(self._root, xpath, namespaces=self._namespaces)
         return [len(list_), len(list_[0].text.split())]
 
     def get_tie_points_data(self, path: str) -> xr.DataArray:
         shape_y_x = self.get_shape(self._xmltp_value)
-        resolution = float(xml_utils.apply_xpath(self._root, path, namespaces=self._namespaces)[0].text)
-        step = float(xml_utils.apply_xpath(self._root, self._xmltp_step, namespaces=self._namespaces)[0].text)
+        resolution = float(xml_utils.get_xpath_results(self._root, path, namespaces=self._namespaces)[0].text)
+        step = float(xml_utils.get_xpath_results(self._root, self._xmltp_step, namespaces=self._namespaces)[0].text)
         if path[-1] == "Y":
             data = [resolution - i * step - step / 2 for i in range(shape_y_x[0])]
         elif path[-1] == "X":
@@ -254,7 +259,9 @@ class XMLTPAccessor(EOAccessor):
 
         if self.status != AccessorStatus.OPEN:
             raise AccessorNotOpenError()
-        if not len(xml_utils.filter_pos_list(xml_utils.apply_xpath(self._root, key, namespaces=self._namespaces))):
+        if not len(
+            xml_utils.filter_pos_list(xml_utils.get_xpath_results(self._root, key, namespaces=self._namespaces))
+        ):
             raise TypeError(f"Incorrect xpath {key}")
 
         return EOVariable(name=key, data=self.get_tie_points_data(key))
@@ -284,7 +291,10 @@ class XMLTPAccessor(EOAccessor):
     def is_variable(self, path: str) -> bool:
         if self.status != AccessorStatus.OPEN:
             raise AccessorNotOpenError()
-        return len(xml_utils.filter_pos_list(xml_utils.apply_xpath(self._root, path, namespaces=self._namespaces))) == 1
+        return (
+            len(xml_utils.filter_pos_list(xml_utils.get_xpath_results(self._root, path, namespaces=self._namespaces)))
+            == 1
+        )
 
     def iter(self, path: str) -> Iterator[str]:
         """Has no functionality within this store"""
@@ -392,7 +402,7 @@ class XMLManifestAccessor(EOAccessor):
         Returns
         ----------
         internal_dict: dict
-            dictionary containing converted values (using apply_xpath or conversion functions)
+            dictionary containing converted values (using get_xpath_results or conversion functions)
         """
         # Recover and remove safe namespace for processing history (if mentioned)
         self._safe_ns = attributes_dict.get("safe_namespace", None)
@@ -404,7 +414,7 @@ class XMLManifestAccessor(EOAccessor):
             if key == "id":
                 try:
                     self._product_name = xml_utils.filter_pos_list(
-                        xml_utils.apply_xpath(self._parsed_xml, value, self._namespaces),
+                        xml_utils.get_xpath_results(self._parsed_xml, value, self._namespaces),
                     )
                 except KeyError:
                     # the xpath is not valid, a warning may be raised
@@ -442,7 +452,7 @@ class XMLManifestAccessor(EOAccessor):
                     self.LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
             else:
                 try:
-                    xpath_result = xml_utils.apply_xpath(self._parsed_xml, value, self._namespaces)
+                    xpath_result = xml_utils.get_xpath_results(self._parsed_xml, value, self._namespaces)
                     if xpath_result is None:
                         raise KeyError(f"No result for {value} in {self.url}")
                     if isinstance(xpath_result, list) and len(xpath_result) == 0:
@@ -516,9 +526,31 @@ class XMLManifestAccessor(EOAccessor):
                 local_list_of_dicts.append(local_dict)
         return local_list_of_dicts
 
-    def _get_xml_raw_data(self, xpath: str) -> Any:
+    def _get_single_xml_raw_data(self, xpath: str) -> Any:
         if self._parsed_xml is not None:
             return xml_utils.get_first_xpath_result(self._parsed_xml, xpath, namespaces=self._namespaces)
+        else:
+            return None
+
+    def _get_single_xml_data(self, xpath: str) -> Any:
+        """Used to get data from xml file
+
+        Parameters
+        ----------
+        xpath: str
+            xpath
+
+        Returns
+        ----------
+        Any
+            xml acquired data
+        """
+        xml_data = self._get_single_xml_raw_data(xpath)
+        return xml_utils.get_text(xml_data)
+
+    def _get_xml_raw_data(self, xpath: str) -> Any:
+        if self._parsed_xml is not None:
+            return xml_utils.get_xpath_results(self._parsed_xml, xpath, namespaces=self._namespaces)
         else:
             return None
 
@@ -617,13 +649,19 @@ class XMLManifestAccessor(EOAccessor):
             # Use match from 3.10
             if formatter_name in [procesing_history_name, sliced_geojson, sliced_bbox]:
                 return formatter.format(
-                    (self._get_xml_raw_data(xpath), self._namespaces, self._product_name, self._safe_ns, self.url),
+                    (
+                        self._get_single_xml_raw_data(xpath),
+                        self._namespaces,
+                        self._product_name,
+                        self._safe_ns,
+                        self.url,
+                    ),
                 )
             if formatter_name == text_formatter_name:
                 return formatter.format(xpath)
             elif formatter_name == optional_formatter_name:
                 try:
-                    data = self._get_xml_data(xpath)
+                    data = self._get_single_xml_data(xpath)
                 except Exception as e:
                     self.LOGGER.debug(f"Invalid xpath {xpath} : {e}")
                     data = None
@@ -634,7 +672,10 @@ class XMLManifestAccessor(EOAccessor):
                         nested_data = self._get_xml_data(wxpth)
                         if nested_data is not None:
                             # Return nested wrapper if it contains data
-                            return wf.format(nested_data)  # type: ignore
+                            if isinstance(wf, EOListValuesFormatter):
+                                return wf.format(nested_data)
+                            else:
+                                return wf.format(nested_data[0])  # type: ignore
                     except Exception as e:
                         self.LOGGER.debug(f"Invalid xpath {wxpth} : {e}")
                     # Else, if there is no nested wrapper and data is empty, return is_optional()
@@ -647,7 +688,11 @@ class XMLManifestAccessor(EOAccessor):
             try:
                 xml_data = self._get_xml_data(xpath)
                 if xml_data:
-                    return formatter.format(xml_data)
+                    if isinstance(formatter, EOListValuesFormatter):
+                        result = formatter.format(xml_data)
+                    else:
+                        result = formatter.format(xml_data[0])
+                    return result
                 else:
                     return formatter.format(xpath)
             except Exception as e:
@@ -655,7 +700,7 @@ class XMLManifestAccessor(EOAccessor):
                 return None
         # If formatter is not defined, just read xpath and return data
         try:
-            return self._get_xml_data(xpath)
+            return self._get_single_xml_data(xpath)
         except Exception as e:
             self.LOGGER.debug(f"Invalid xpath {xpath} : {e}")
             return xpath

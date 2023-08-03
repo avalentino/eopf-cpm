@@ -28,7 +28,7 @@ from eopf.common import xml_utils
 from eopf.exceptions import XmlManifestNetCDFError, XmlParsingError
 from eopf.exceptions.errors import AccessorNotOpenError
 from eopf.formatting import EOFormatterFactory
-from eopf.formatting.abstract import EOListValuesFormatter
+from eopf.formatting.abstract import EOListValuesFormatter, EOAbstractXMLFormatter
 from eopf.formatting.basic_formatters import IsOptional
 from eopf.formatting.misc_formatters import Text, ToImageSize
 from eopf.formatting.xml_formatters import (
@@ -675,7 +675,8 @@ class XMLManifestAccessor(EOAccessor):
                             if isinstance(wf, EOListValuesFormatter):
                                 return wf.format(nested_data)
                             else:
-                                return wf.format(nested_data[0])  # type: ignore
+                                if len(nested_data) > 0:
+                                    return wf.format(nested_data[0])  # type: ignore
                     except Exception as e:
                         self.LOGGER.debug(f"Invalid xpath {wxpth} : {e}")
                     # Else, if there is no nested wrapper and data is empty, return is_optional()
@@ -688,11 +689,12 @@ class XMLManifestAccessor(EOAccessor):
             try:
                 xml_data = self._get_xml_data(xpath)
                 if xml_data:
-                    if isinstance(formatter, EOListValuesFormatter):
-                        result = formatter.format(xml_data)
+                    if isinstance(formatter, EOAbstractXMLFormatter):
+                        return formatter.format(xml_data)
                     else:
-                        result = formatter.format(xml_data[0])
-                    return result
+                        if len(xml_data) > 0:
+                            return formatter.format(xml_data[0])
+                    return formatter.format(xpath)
                 else:
                     return formatter.format(xpath)
             except Exception as e:

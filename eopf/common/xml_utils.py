@@ -85,8 +85,11 @@ def get_first_xpath_result(dom: Any, xpath: str, namespaces: dict[str, str]) -> 
         KeyError: invalid xpath
     """
     ret = get_xpath_results(dom, xpath, namespaces=namespaces)
-    if isinstance(ret, list) and len(ret) > 0:
-        return ret[0]
+    if isinstance(ret, list):
+        if len(ret) > 0:
+            return ret[0]
+        else:
+            raise KeyError(f"No element found for {xpath} in file")
     else:
         return ret
 

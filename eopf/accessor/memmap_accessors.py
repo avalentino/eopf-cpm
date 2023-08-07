@@ -1,20 +1,29 @@
+import copy
 import ctypes
 import errno
 import glob
 import os
+import time
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Dict, Iterator, MutableMapping
 
 import numpy as np
 from jinja2 import Environment, FileSystemLoader
+from numpy import dtype
 
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus, EOAccessor
 from eopf.logging.log import EOLogging
 from eopf.product import EOProduct, EOVariable
+from eopf.config.conf import register_requested_parameter, EOPFConfiguration
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
+
+PACKET_CACHE_SIZE_PARAM_NAME: str = "accessors_memmap_packet_cache_size"
+PACKET_CACHE_SIZE_DEFAULT: int = 5000
+
+register_requested_parameter(PACKET_CACHE_SIZE_PARAM_NAME, PACKET_CACHE_SIZE_DEFAULT, True)
 
 
 class MemMap:
@@ -68,30 +77,45 @@ class MemMap:
         if self._loaded:
             return
 
-        try:
-            with open(self.url, "rb") as f:
-                self._buffer = np.fromfile(f, np.dtype("B"))
-        except IOError as e:
-            raise IOError(f"Error While Opening {self.url}, {e}!")
-
+        buffer_len: int = Path(self.url).stat().st_size
         self._packet_length = np.zeros((self._incr_step), dtype="uint")
         self._packet_offset = np.zeros((self._incr_step), dtype="uint")
 
         k = 0
-        while k < len(self._buffer):
-            if self._n_packets == self._packet_length.shape[0]:
-                self._packet_length.resize(self._n_packets + self._incr_step, refcheck=False)
-                self._packet_offset.resize(self._n_packets + self._incr_step, refcheck=False)
+        try:
+            with open(self.url, "rb") as f:
+                while k < buffer_len:
+                    if self._n_packets == self._packet_length.shape[0]:
+                        self._packet_length.resize(self._n_packets + self._incr_step, refcheck=False)
+                        self._packet_offset.resize(self._n_packets + self._incr_step, refcheck=False)
 
-            self._packet_offset[self._n_packets] = k
-            self._packet_length[self._n_packets] = (
-                int.from_bytes(self._buffer[k + 4 : k + self._primary_header], "big") + self._primary_header + 1  # noqa
-            )
+                    self._packet_offset[self._n_packets] = k
+                    f.seek(0)
+                    new_packet_length = (
+                        int.from_bytes(
+                            np.fromfile(f, np.dtype("B"), count=self._primary_header - 4, offset=k + 4),
+                            byteorder="big",
+                        )
+                        + self._primary_header
+                        + 1
+                    )  # noqa
+                    self._packet_length[self._n_packets] = new_packet_length
 
-            k += int(self._packet_length[self._n_packets])
-            self._n_packets += 1
+                    k += int(self._packet_length[self._n_packets])
+                    self._n_packets += 1
+        except IOError as e:
+            raise IOError(f"Error While Opening {self.url}, {e}!")
         self._buffer = None
         self._loaded = True
+
+    def load_packets(self, offset: int, count: int, type_out: dtype = np.dtype("B")) -> Any:
+        """
+        load those packets
+        """
+        offset_in_file = self._packet_offset[offset]
+        length_to_load = int(np.sum(self._packet_length[offset : (offset + count)]))
+        with open(self.url, "rb") as f:
+            return np.fromfile(f, dtype=type_out, count=length_to_load, offset=offset_in_file)
 
     def savebuffer(self) -> None:
         try:
@@ -101,6 +125,8 @@ class MemMap:
             raise IOError(f"Error While Opening {self.url}, {e}!")
 
     def parsekey(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Any:
+        nb_packet_cache: int = EOPFConfiguration().__getattr__(PACKET_CACHE_SIZE_PARAM_NAME)
+        print(f"parse : {offset_in_bits} {length_in_bits} {output_type}")
         if output_type == "var_bytearray":
             start_byte = int(offset_in_bits // 8)
             parameter = np.zeros(
@@ -108,12 +134,18 @@ class MemMap:
                 dtype="uint8",
             )
             with open(self.url, "rb") as f:
-                for k in range(int(self._n_packets)):
-                    end_byte = int(self._packet_length[k])
-                    offset = int(self._packet_offset[k]) + start_byte
-                    count = end_byte - start_byte
-                    f.seek(0)
-                    parameter[k, 0:count] = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
+                k = 0
+                output_packets = int(self._n_packets)
+                while k < output_packets:
+                    nb_packet_loaded = min(nb_packet_cache, int(self._n_packets) - k)
+                    buffer = self.load_packets(k, nb_packet_loaded, type_out=np.dtype("uint8"))
+                    offset_buffer = start_byte
+                    for p in range(nb_packet_loaded):
+                        end_byte = int(self._packet_length[k + p])
+                        count = end_byte - start_byte
+                        parameter[k + p, 0:count] = copy.deepcopy(buffer[offset_buffer : (offset_buffer + count)])
+                        offset_buffer += int(self._packet_length[k + p])
+                    k += nb_packet_loaded
             return parameter
 
         elif output_type == "bytearray":
@@ -142,13 +174,24 @@ class MemMap:
             shift = end_byte * 8 - (offset_in_bits + length_in_bits)
             mask = np.sum(2 ** np.arange(length_in_bits))
             offset = start_byte
+            offset_buffer = start_byte
             count = end_byte - start_byte
 
             with open(self.url, "rb") as f:
-                for k in range(output_packets):
-                    data = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
-                    parameter[k] = (int.from_bytes(data, "big") >> shift) & mask
-                    offset = int(self._packet_length[k]) - count
+                k = 0
+                while k < output_packets:
+                    nb_packet_loaded = min(nb_packet_cache, output_packets - k)
+                    buffer = self.load_packets(k, nb_packet_loaded)
+                    offset_buffer = start_byte
+                    print(f"Packet loaded : {nb_packet_loaded} / {k} / {output_packets}")
+                    for p in range(nb_packet_loaded):
+                        # data = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
+                        new_data = buffer[offset_buffer : offset_buffer + count]
+                        # print(f"data: {data} , new_data : {new_data}")
+                        parameter[k + p] = (int.from_bytes(new_data, "big") >> shift) & mask
+                        offset = int(self._packet_length[k + p]) - count
+                        offset_buffer += int(self._packet_length[k + p])
+                    k += nb_packet_loaded
 
             return parameter
 
@@ -436,8 +479,14 @@ class FixedMemMap:
         return cls._items[url]
 
     def __init__(self, url: str):
+        self._packet_length: int = 0
         if hasattr(self, "url"):
             return
+        self._loaded: bool = False
+        self._tobesaved: bool = False
+        self._n_packets: int = 0
+        self._size: Any = None
+        self._buffer: Any = None
         self._builtin_open = open
         self.url = url
         self.reset()
@@ -451,11 +500,11 @@ class FixedMemMap:
         return self._tobesaved
 
     def reset(self) -> None:
-        self._loaded: bool = False
-        self._tobesaved: bool = False
-        self._n_packets: int = 0
-        self._size: Any = None
-        self._buffer: Any = None
+        self._loaded = False
+        self._tobesaved = False
+        self._n_packets = 0
+        self._size = None
+        self._buffer = None
 
     def buildbuffer(self, packet_len: int, packet_number: int) -> None:
         if self._buffer is None:
@@ -468,11 +517,19 @@ class FixedMemMap:
         if self._loaded:
             return
         try:
-            with open(self.url, "rb") as f:
-                self._size = np.fromfile(f, np.dtype("B")).size
+            self._size = Path(self.url).stat().st_size
         except IOError:
             raise IOError(f"Error While Opening {self.url}")
         self._loaded = True
+
+    def load_packets(self, packet_len: int, offset: int, count: int) -> Any:
+        """
+        load those packets
+        """
+        offset_in_file = packet_len * offset
+        length_to_load = packet_len * count
+        with open(self.url, "rb") as f:
+            return np.fromfile(f, dtype=np.dtype("B"), count=length_to_load, offset=offset_in_file)
 
     def savebuffer(self) -> None:
         try:
@@ -488,6 +545,8 @@ class FixedMemMap:
         packet_len: int,
         output_type: Any,
     ) -> Any:
+        print(f"parse fixed : {packet_len} {offset_in_bits} {length_in_bits} {output_type}")
+        nb_packet_cache: int = EOPFConfiguration().__getattr__(PACKET_CACHE_SIZE_PARAM_NAME)
         n_packets = self._size // packet_len
         if output_type == "bytearray":
             start_byte = offset_in_bits // 8
@@ -507,9 +566,12 @@ class FixedMemMap:
 
         else:
             output_packets = n_packets
+            is_scalar: bool = False
             if output_type[:2] == "s_":
                 output_packets = 1
                 output_type = output_type[2:]
+                print("scalar !!!!")
+                is_scalar = True
             parameter = np.zeros(output_packets, dtype=output_type)
             start_byte = offset_in_bits // 8
             end_byte = (offset_in_bits + length_in_bits - 1) // 8 + 1
@@ -519,10 +581,23 @@ class FixedMemMap:
             count = end_byte - start_byte
 
             with open(self.url, "rb") as f:
-                for k in range(output_packets):
-                    data = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
-                    parameter[k] = (int.from_bytes(data, "big") >> shift) & mask
-                    offset = packet_len - count
+                k = 0
+                while k < output_packets:
+                    nb_packet_loaded = min(nb_packet_cache, output_packets - k)
+                    buffer = self.load_packets(packet_len, k, nb_packet_loaded)
+                    offset_buffer = start_byte
+                    print(f"Packet loaded : {nb_packet_loaded} / {k} / {output_packets}")
+                    for p in range(nb_packet_loaded):
+                        if is_scalar:
+                            new_data = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
+                        else:
+                            new_data = buffer[offset_buffer : offset_buffer + count]
+                        parameter[k + p] = (int.from_bytes(new_data, "big") >> shift) & mask
+                        if is_scalar:
+                            print(f"scalar : {parameter[k + p]}")
+                        offset = packet_len - count
+                        offset_buffer += packet_len
+                    k += nb_packet_loaded
 
             return parameter
 

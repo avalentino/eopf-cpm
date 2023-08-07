@@ -16,6 +16,9 @@ level = "critical"
 enabled = true
 file = "/path/to/logfile.txt"
 
+[accessors.memmap]
+packet_cache_size = 10
+
 [users]
 [[users.admin]]
 name = "Alice"

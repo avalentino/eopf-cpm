@@ -1,5 +1,5 @@
 from io import TextIOWrapper
-from typing import Any, Optional, TextIO, overload, Union, List
+from typing import Any, List, Optional, TextIO, Union, overload
 
 import xarray as xr
 from lxml import etree

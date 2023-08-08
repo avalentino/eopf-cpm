@@ -28,7 +28,7 @@ from eopf.common import xml_utils
 from eopf.exceptions import XmlManifestNetCDFError, XmlParsingError
 from eopf.exceptions.errors import AccessorNotOpenError
 from eopf.formatting import EOFormatterFactory
-from eopf.formatting.abstract import EOListValuesFormatter, EOAbstractXMLFormatter
+from eopf.formatting.abstract import EOAbstractXMLFormatter, EOListValuesFormatter
 from eopf.formatting.basic_formatters import IsOptional
 from eopf.formatting.misc_formatters import Text, ToImageSize
 from eopf.formatting.xml_formatters import (

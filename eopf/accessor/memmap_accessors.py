@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING, Any, Dict, Iterator, MutableMapping
 
 import numpy as np
 from jinja2 import Environment, FileSystemLoader
-from numpy import dtype
 
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus, EOAccessor

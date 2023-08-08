@@ -17,7 +17,7 @@ enabled = true
 file = "/path/to/logfile.txt"
 
 [accessors.memmap]
-packet_cache_size = 10
+packet_cache_size = 20000
 
 [users]
 [[users.admin]]

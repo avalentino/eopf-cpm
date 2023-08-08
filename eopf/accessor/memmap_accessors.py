@@ -19,7 +19,7 @@ if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
 
 PACKET_CACHE_SIZE_PARAM_NAME: str = "accessors_memmap_packet_cache_size"
-PACKET_CACHE_SIZE_DEFAULT: int = 5000
+PACKET_CACHE_SIZE_DEFAULT: int = 30000
 
 register_requested_parameter(PACKET_CACHE_SIZE_PARAM_NAME, PACKET_CACHE_SIZE_DEFAULT, True)
 
@@ -124,7 +124,6 @@ class MemMap:
 
     def parsekey(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Any:
         nb_packet_cache: int = EOPFConfiguration().__getattr__(PACKET_CACHE_SIZE_PARAM_NAME)
-        print(f"parse : {offset_in_bits} {length_in_bits} {output_type}")
         if output_type == "var_bytearray":
             start_byte = int(offset_in_bits // 8)
             parameter = np.zeros(
@@ -181,11 +180,8 @@ class MemMap:
                     nb_packet_loaded = min(nb_packet_cache, output_packets - k)
                     buffer = self.load_packets(k, nb_packet_loaded)
                     offset_buffer = start_byte
-                    print(f"Packet loaded : {nb_packet_loaded} / {k} / {output_packets}")
                     for p in range(nb_packet_loaded):
-                        # data = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
                         new_data = buffer[offset_buffer : offset_buffer + count]
-                        # print(f"data: {data} , new_data : {new_data}")
                         parameter[k + p] = (int.from_bytes(new_data, "big") >> shift) & mask
                         offset = int(self._packet_length[k + p]) - count
                         offset_buffer += int(self._packet_length[k + p])
@@ -543,7 +539,6 @@ class FixedMemMap:
         packet_len: int,
         output_type: Any,
     ) -> Any:
-        print(f"parse fixed : {packet_len} {offset_in_bits} {length_in_bits} {output_type}")
         nb_packet_cache: int = EOPFConfiguration().__getattr__(PACKET_CACHE_SIZE_PARAM_NAME)
         n_packets = self._size // packet_len
         if output_type == "bytearray":
@@ -568,7 +563,6 @@ class FixedMemMap:
             if output_type[:2] == "s_":
                 output_packets = 1
                 output_type = output_type[2:]
-                print("scalar !!!!")
                 is_scalar = True
             parameter = np.zeros(output_packets, dtype=output_type)
             start_byte = offset_in_bits // 8
@@ -584,15 +578,12 @@ class FixedMemMap:
                     nb_packet_loaded = min(nb_packet_cache, output_packets - k)
                     buffer = self.load_packets(packet_len, k, nb_packet_loaded)
                     offset_buffer = start_byte
-                    print(f"Packet loaded : {nb_packet_loaded} / {k} / {output_packets}")
                     for p in range(nb_packet_loaded):
                         if is_scalar:
                             new_data = np.fromfile(f, dtype=np.dtype("B"), count=count, offset=offset)
                         else:
                             new_data = buffer[offset_buffer : offset_buffer + count]
                         parameter[k + p] = (int.from_bytes(new_data, "big") >> shift) & mask
-                        if is_scalar:
-                            print(f"scalar : {parameter[k + p]}")
                         offset = packet_len - count
                         offset_buffer += packet_len
                     k += nb_packet_loaded

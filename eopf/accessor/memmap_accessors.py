@@ -3,7 +3,6 @@ import ctypes
 import errno
 import glob
 import os
-import time
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Dict, Iterator, MutableMapping
 
@@ -13,9 +12,9 @@ from numpy import dtype
 
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus, EOAccessor
+from eopf.config.conf import EOPFConfiguration, register_requested_parameter
 from eopf.logging.log import EOLogging
 from eopf.product import EOProduct, EOVariable
-from eopf.config.conf import register_requested_parameter, EOPFConfiguration
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -108,7 +107,7 @@ class MemMap:
         self._buffer = None
         self._loaded = True
 
-    def load_packets(self, offset: int, count: int, type_out: dtype = np.dtype("B")) -> Any:
+    def load_packets(self, offset: int, count: int, type_out: Any = np.dtype("B")) -> Any:
         """
         load those packets
         """

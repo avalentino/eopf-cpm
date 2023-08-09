@@ -1,7 +1,7 @@
 {
     "recognition":{
-       "filename_pattern":"S1._.{2,}_SLC__1.*SAFE",
-       "product_type":"S1_L1_SLC",
+       "filename_pattern":"S1._.{2,}_.{4,}_1.*SAFE",
+       "product_type":"S1_SLC",
        "version":"003.51"
     },
     "data_mapping":[
@@ -842,26 +842,6 @@
           }
        },
        {
-          "short_name":"grd_iw",
-          "source_path":"measurement/s1?-iw-grd*.tiff",
-          "target_path":"/measurements/s1_iw/grd_iw",
-          "item_format":"multi_source_raster",
-          "is_optional":true,
-          "accessor_config":{
-             "source_order":"xml_mapping/source_order"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"measurement data set for GRD IW"
-             },
-             "dimensions":[
-                "sub_image",
-                "azimuth",
-                "range"
-             ]
-          }
-       },
-       {
           "short_name":"iw_polarisation_map",
           "source_path":"annotation/s1?-iw1-*.xml:adsHeader/polarisation",
           "target_path":"/measurements/s1_iw/polarisation_map",
@@ -959,26 +939,6 @@
                 "burst_3",
                 "azimuth_3",
                 "range_3"
-             ]
-          }
-       },
-       {
-          "short_name":"grd_ew",
-          "source_path":"measurement/s1?-ew-grd*.tiff",
-          "target_path":"/measurements/s1_ew/grd_ew",
-          "item_format":"multi_source_raster",
-          "is_optional":true,
-          "accessor_config":{
-             "source_order":"xml_mapping/source_order"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"measurement data set for GRD EW"
-             },
-             "dimensions":[
-                "sub_image",
-                "azimuth",
-                "range"
              ]
           }
        },
@@ -1132,7 +1092,7 @@
        {
           "short_name":"slc_sm",
           "source_path":"measurement/s1?-s?-slc*.tiff",
-          "target_path":"/measurements/s1_sm/slc",
+          "target_path":"/measurements/s1_sm/slc_sm",
           "item_format":"multi_source_raster",
           "is_optional":true,
           "accessor_config":{
@@ -1150,27 +1110,7 @@
           }
        },
        {
-          "short_name":"grd_sm",
-          "source_path":"measurement/s1?-s?-grd*.tiff",
-          "target_path":"/measurements/s1_sm/grd",
-          "item_format":"multi_source_raster",
-          "is_optional":true,
-          "accessor_config":{
-             "source_order":"xml_mapping/source_order"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"measurement data set for SLC SM"
-             },
-             "dimensions":[
-                "sub_image",
-                "azimuth",
-                "range"
-             ]
-          }
-       },
-       {
-          "short_name":"slc_wv_wv1",
+          "short_name":"slc_wv1",
           "source_path":"measurement/s1?-wv1-slc*.tiff",
           "target_path":"/measurements/s1_wv/slc_wv1",
           "item_format":"multi_source_raster",
@@ -1190,7 +1130,7 @@
           }
        },
        {
-          "short_name":"slc_wv_wv2",
+          "short_name":"slc_wv2",
           "source_path":"measurement/s1?-wv2-slc*.tiff",
           "target_path":"/measurements/s1_wv/slc_wv2",
           "item_format":"multi_source_raster",
@@ -1201,46 +1141,6 @@
           "parameters":{
              "attributes":{
                 "long_name":"measurement data set for SLC WV2 beam"
-             },
-             "dimensions":[
-                "burst_2",
-                "azimuth_2",
-                "range_2"
-             ]
-          }
-       },
-       {
-          "short_name":"grd_wv_wv1",
-          "source_path":"measurement/s1?-wv1-grd*.tiff",
-          "target_path":"/measurements/s1_wv/grd_wv1",
-          "item_format":"multi_source_raster",
-          "is_optional":true,
-          "accessor_config":{
-             "source_order":"xml_mapping/source_order"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"measurement data set for GRD WV1 beam"
-             },
-             "dimensions":[
-                "burst_1",
-                "azimuth_1",
-                "range_1"
-             ]
-          }
-       },
-       {
-          "short_name":"grd_wv_wv2",
-          "source_path":"measurement/s1?-wv2-grd*.tiff",
-          "target_path":"/measurements/s1_wv/grd_wv2",
-          "item_format":"multi_source_raster",
-          "is_optional":true,
-          "accessor_config":{
-             "source_order":"xml_mapping/source_order"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"measurement data set for GRD WV2 beam"
              },
              "dimensions":[
                 "burst_2",
@@ -8166,8 +8066,13 @@
     "stac_discovery":{
        "type":"Text(Feature)",
        "stac_version":"Text(1.0.0)",
-       "stac_extensions":[
-          "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)"
+	   "stac_extensions": [
+          "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
+          "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
+          "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
+          "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
+          "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
+          "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
        ],
        "id":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productClassDescription",
        "geometry":"to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:frame/safe:footPrint/gml:coordinates)",
@@ -8176,12 +8081,24 @@
           "datetime":"Text(null)",
           "start_datetime":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:startTime",
           "end_datetime":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:stopTime",
-          "start_datetime_anx":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:extension/s1:timeANX/s1:startTimeANX",
-          "end_datetime_anx":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:extension/s1:timeANX/s1:stopTimeANX",
+          "created":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:resource[@role='Level-1*']/safe:processing/@stop",
           "platform":"concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:number)",
-          "instrument":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:familyName/@abbreviation",
-          "instrument_mode":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
-          "instrument_swath":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:swath",
+          "instrument":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:familyName",
+          "mission":"Text(Sentinel-1)",
+          "sat:anx_datetime":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:extension/s1:timeANX/s1:ascendingNodeTime",
+          "sat:anx_datetime":"metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:ascendingNodeTime",
+          "sat:absolute_orbit":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='start'])",
+          "sat:relative_orbit":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='start'])",
+          "sat:orbit_state":"metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:pass",
+          "sat:platform_international_designator":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier",
+          "eopf:instrument_mode":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
+          "eopf:instrument_swath":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:swath",
+          "eopf:data_take_id":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:missionDataTakeID",
+          "eopf:type":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productType",
+          "eopf:timeline":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory",
+          "processing:facility":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility",
+          "processing:sofware":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/safe:software",
+          "processing:level":"Text(L1)",
           "providers":[
              {
                 "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:resource[@role='Level-1*']/safe:processing/safe:facility/@name",
@@ -8196,24 +8113,6 @@
                 ]
              }
           ],
-          "eopf:product":{
-             "name":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productClassDescription",
-             "class":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productClass",
-             "composition":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productComposition",
-             "type":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productType",
-             "timeliness_category":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory",
-             "instrument_configuration_id":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:instrumentConfigurationID)",
-             "mission_data_take_id":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:missionDataTakeID)",
-             "transmitterReceiverPolarisation_1":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:transmitterReceiverPolarisation[1]",
-             "transmitterReceiverPolarisation_2":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:transmitterReceiverPolarisation[2]",
-             "slice_product_flag":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:sliceProductFlag",
-             "slice_number":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:sliceNumber)",
-             "total_slices":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:totalSlices)",
-             "absolute_orbit_number_start":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='start'])",
-             "absolute_orbit_number_stop":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='stop'])",
-             "relative_orbit_number_start":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='start'])",
-             "relative_orbit_number_stop":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='stop'])"
-          }
        },
        "links":[
           {
@@ -8226,21 +8125,23 @@
 
        ]
     },
-    "conditions_metadata":{
-       "orbit_reference":{
-          "cycle_number":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:cycleNumber)",
-          "phase_identifier":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:phaseIdentifier)",
-          "orbit_pass":"metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:pass",
-          "ascending_node_time":"metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:ascendingNodeTime"
-       },
-       "platform":{
-          "nssdc_identifier":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier"
-       }
-    },
-    "processing_history":{
-       "id":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productClassDescription",
-       "safe_namespace": "safe",
-       "history":"to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)"
+    "other_metadata":{
+             "cycle_number":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:cycleNumber)",
+             "phase_identifier":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:phaseIdentifier)",
+             "class":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productClass",
+             "composition":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productComposition",
+             "start_datetime_anx":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:extension/s1:timeANX/s1:startTimeANX",
+             "end_datetime_anx":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:extension/s1:timeANX/s1:stopTimeANX",
+             "leap_second_occurence":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:extension/s1:leapSecondInformation/s1:utcTimeOfOccurence",
+             "leap_second_sign":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:extension/s1:leapSecondInformation/s1:sign",
+             "instrument_configuration_id":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:instrumentConfigurationID)",
+             "transmitterReceiverPolarisation_1":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:transmitterReceiverPolarisation[1]",
+             "transmitterReceiverPolarisation_2":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:transmitterReceiverPolarisation[2]",
+             "slice_product_flag":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:sliceProductFlag",
+             "slice_number":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:sliceNumber)",
+             "total_slices":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:totalSlices)",
+             "history":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing",
+			 "safe_namespace":"safe"
     },
     "namespaces":{
        "xfdu":"urn:ccsds:schema:xfdu:1",

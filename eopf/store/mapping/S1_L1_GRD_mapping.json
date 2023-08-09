@@ -1,6 +1,6 @@
 {
     "recognition":{
-       "filename_pattern":"S1._.{2,}_.{4,}_1.*SAFE",
+       "filename_pattern":"S1._.{2,}_GRD._1.*SAFE",
        "product_type":"S1_GRD",
        "version":"003.51"
     },
@@ -7922,7 +7922,6 @@
     "stac_discovery":{
        "type":"Text(Feature)",
        "stac_version":"Text(1.0.0)",
-       "stac_extensions":[
 	   "stac_extensions": [
           "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
           "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
@@ -7969,7 +7968,7 @@
                    "Text(producer)"
                 ]
              }
-          ],
+          ]
        },
        "links":[
           {

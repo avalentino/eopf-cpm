@@ -1,6 +1,6 @@
 {
     "recognition":{
-       "filename_pattern":"S1._.{2,}_.{4,}_1.*SAFE",
+       "filename_pattern":"S1._.{2,}_SLC__1.*SAFE",
        "product_type":"S1_SLC",
        "version":"003.51"
     },
@@ -8112,7 +8112,7 @@
                    "Text(producer)"
                 ]
              }
-          ],
+          ]
        },
        "links":[
           {

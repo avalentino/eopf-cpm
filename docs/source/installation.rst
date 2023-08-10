@@ -10,7 +10,7 @@ Requirements
 .. warning::
     To install eopf, you must use:
 
-        * **Python 3.9** or higher
+        * **Python 3.10**
         * **pip 22.0.0** or higher (``$ pip install -U pip`` to update `pip`_)
 
 Virtual Environment

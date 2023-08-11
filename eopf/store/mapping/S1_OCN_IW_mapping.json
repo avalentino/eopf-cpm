@@ -1306,7 +1306,7 @@
                  "Text(producer)"
               ]
            }
-        ],
+        ]
 	  },
       "links":[
          {
@@ -1321,7 +1321,7 @@
    },
    "other_metadata":{
            "cycle_number":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:cycleNumber)",
-           "phase_identifier":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:phaseIdentifier)",           
+           "phase_identifier":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:phaseIdentifier)",
 		   "start_datetime_anx":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:extension/s1:timeANX/s1:startTimeANX",
            "end_datetime_anx":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:extension/s1:timeANX/s1:stopTimeANX",
            "class":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productClass",
@@ -1336,7 +1336,7 @@
            "total_slices": "is_optional(to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:totalSlices))",
            "history":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing",
            "safe_namespace":"safe"
-   },   
+   },
    "namespaces":{
       "xfdu":"urn:ccsds:schema:xfdu:1",
       "gml":"http://www.opengis.net/gml",

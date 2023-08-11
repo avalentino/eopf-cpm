@@ -32,6 +32,8 @@ def get_datetime_from_utc(utcstr: str) -> datetime.datetime:
     else:
         if "Z" in utcstr:
             return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S.%fZ")
+        elif "." in utcstr:
+            return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S.%f")
         else:
             return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S")
 

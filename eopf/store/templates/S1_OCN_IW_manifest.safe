@@ -44,7 +44,7 @@
         </ns1:resource></ns1:processing></xmlData>
       </metadataWrap>
     </metadataObject>
-    <metadataObject ID="platform" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Platform Description">Not Available<xmlData>Not Available<ns1:platform>Not Available<ns1:nssdcIdentifier>{{ conditions['platform']['nssdc_identifier'] }}</ns1:nssdcIdentifier>
+    <metadataObject ID="platform" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Platform Description">Not Available<xmlData>Not Available<ns1:platform>Not Available<ns1:nssdcIdentifier>{{ PRODUCT['properties']['sat:platform_international_designator'] }}</ns1:nssdcIdentifier>
             <ns1:familyName>{{ PRODUCT['properties']['platform'][:-1]}}</ns1:familyName>
             <ns1:number>{{ PRODUCT['properties']['platform'][-1]  }}</ns1:number>
             <ns1:instrument>Not Available<ns1:familyName abbreviation="{{ PRODUCT['properties']['instrument'] }}">Not Available</ns1:familyName>
@@ -57,30 +57,40 @@
         </xmlData>
       </metadataWrap>
     </metadataObject>
-    <metadataObject ID="measurementOrbitReference" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Orbit Reference">Not Available<xmlData>Not Available<ns1:orbitReference>Not Available<ns1:orbitNumber type="start">{{ PRODUCT['properties']['eopf:product']['absolute_orbit_number_start'] }}</ns1:orbitNumber>
-            <ns1:orbitNumber type="stop">{{ PRODUCT['properties']['eopf:product']['absolute_orbit_number_stop'] }}</ns1:orbitNumber>
-            <ns1:relativeOrbitNumber type="start">{{ PRODUCT['properties']['eopf:product']['relative_orbit_number_start'] }}</ns1:relativeOrbitNumber>
-            <ns1:relativeOrbitNumber type="stop">{{ PRODUCT['properties']['eopf:product']['relative_orbit_number_stop'] }}</ns1:relativeOrbitNumber>
-            <ns1:cycleNumber>{{ conditions['orbit_reference']['cycle_number'] }}</ns1:cycleNumber>
-            <ns1:phaseIdentifier>{{ conditions['orbit_reference']['phase_identifier'] }}</ns1:phaseIdentifier>
-            <ns1:extension>Not Available<ns3:orbitProperties>Not Available<ns3:pass>{{ conditions['orbit_reference']['orbit_pass'] }}</ns3:pass>
-                <ns3:ascendingNodeTime>{{ conditions['orbit_reference']['ascending_node_time'] }}</ns3:ascendingNodeTime>
+    <metadataObject ID="measurementOrbitReference" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Orbit Reference">
+        <xmlData>
+          <ns1:orbitReference>
+            <ns1:orbitNumber type="start">{{ PRODUCT['properties']['sat:absolute_orbit'] }}</ns1:orbitNumber>
+            <ns1:orbitNumber type="stop">Not Available</ns1:orbitNumber>
+            <ns1:relativeOrbitNumber type="start">{{ PRODUCT['properties']['sat:relative_orbit'] }}</ns1:relativeOrbitNumber>
+            <ns1:relativeOrbitNumber type="stop">Not Available</ns1:relativeOrbitNumber>
+            <ns1:cycleNumber>{{ PRODUCT['cycle_number'] }}</ns1:cycleNumber>
+            <ns1:phaseIdentifier>{{ PRODUCT['phase_identifier'] }}</ns1:phaseIdentifier>
+            <ns1:extension>
+              <ns3:orbitProperties>
+                <ns3:pass>{{ PRODUCT['properties']['sat:orbit_pass'] }}</ns3:pass>
+                <ns3:ascendingNodeTime>{{ PRODUCT['properties']['sat:anx_datetime'] }}</ns3:ascendingNodeTime>
               </ns3:orbitProperties>
             </ns1:extension>
           </ns1:orbitReference>
         </xmlData>
       </metadataWrap>
     </metadataObject>
-    <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="General Product Information">Not Available<xmlData>Not Available<ns2:standAloneProductInformation>Not Available<ns2:instrumentConfigurationID>{{ PRODUCT['properties']['eopf:product']['instrument_configuration_id'] }}</ns2:instrumentConfigurationID>
-            <ns2:missionDataTakeID>{{ PRODUCT['properties']['eopf:product']['mission_data_take_id'] }}</ns2:missionDataTakeID>
-            <ns2:transmitterReceiverPolarisation>{{ PRODUCT['properties']['eopf:product']['transmitterReceiverPolarisation_1'] }}</ns2:transmitterReceiverPolarisation>
-            <ns2:transmitterReceiverPolarisation>{{ PRODUCT['properties']['eopf:product']['transmitterReceiverPolarisation_2'] }}</ns2:transmitterReceiverPolarisation>
-            <ns2:productClass>{{ PRODUCT['properties']['eopf:product']['class'] }}</ns2:productClass>
-            <ns2:productClassDescription>{{ PRODUCT['properties']['eopf:product']['name'] }}</ns2:productClassDescription>
-            <ns2:productComposition>{{ PRODUCT['properties']['eopf:product']['composition'] }}</ns2:productComposition>
-            <ns2:productType>{{ PRODUCT['properties']['eopf:product']['type'] }}</ns2:productType>
-            <ns2:productTimelinessCategory>{{ PRODUCT['properties']['eopf:product']['timeliness_category'] }}</ns2:productTimelinessCategory>
-            <ns2:sliceProductFlag>{{ PRODUCT['properties']['eopf:product']['slice_product_flag'] }}</ns2:sliceProductFlag>
+    <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="General Product Information">
+        <xmlData>
+          <ns2:standAloneProductInformation>
+            <ns2:instrumentConfigurationID>{{ PRODUCT['instrument_configuration_id'] }}</ns2:instrumentConfigurationID>
+            <ns2:missionDataTakeID>{{ PRODUCT['properties']['eopf:data_take_id'] }}</ns2:missionDataTakeID>
+            <ns2:transmitterReceiverPolarisation>{{ PRODUCT['transmitterReceiverPolarisation_1'] }}</ns2:transmitterReceiverPolarisation>
+            <ns2:transmitterReceiverPolarisation>{{ PRODUCT['transmitterReceiverPolarisation_2'] }}</ns2:transmitterReceiverPolarisation>
+            <ns2:productClass>{{ PRODUCT['class'] }}</ns2:productClass>
+            <ns2:productClassDescription>{{ PRODUCT['id'] }}</ns2:productClassDescription>
+            <ns2:productComposition>{{ PRODUCT['composition'] }}</ns2:productComposition>
+            <ns2:productType>{{ PRODUCT['type'] }}</ns2:productType>
+            <ns2:productTimelinessCategory>{{ PRODUCT['properties']['eopf:timeline'] }}</ns2:productTimelinessCategory>
+            <ns2:sliceProductFlag>{{ PRODUCT['slice_product_flag'] }}</ns2:sliceProductFlag>
             </ns2:standAloneProductInformation>
         </xmlData>
       </metadataWrap>

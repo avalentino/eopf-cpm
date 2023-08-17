@@ -433,6 +433,9 @@ def test_compare_l0_products(
 
     compare_values_in_stores(mapping_filename, source_product, target_product, max_optional_miss)
 
+    source_product = None
+    target_product = None
+
 
 @pytest.mark.need_files
 @pytest.mark.integration

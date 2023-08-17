@@ -340,12 +340,13 @@
         "target_attributes":{
            "_FillValue":"-1",
            "long_name":"zero Doppler time at cell center",
-           "units":"seconds since 2000-1-1 0:0:0"
+           "units":"seconds since 2000-1-1 0:0:0",
+		   "coordinates":"latitude longitude"
         }
      },
      {
-        "short_name":"osw_Jx",
-        "target_path":"/coordinates/osw/Jx",
+        "short_name":"osw_jx",
+        "target_path":"/coordinates/osw/jx",
         "source_path":"measurement/.*nc:oswJx",
         "item_format":"netcdf",
         "target_attributes":{
@@ -355,8 +356,8 @@
         }
      },
      {
-        "short_name":"osw_Jy",
-        "target_path":"/coordinates/osw/Jy",
+        "short_name":"osw_jy",
+        "target_path":"/coordinates/osw/jy",
         "source_path":"measurement/.*nc:oswJy",
         "item_format":"netcdf",
         "target_attributes":{
@@ -366,8 +367,8 @@
         }
      },
      {
-        "short_name":"osw_K",
-        "target_path":"/coordinates/osw/K",
+        "short_name":"osw_k",
+        "target_path":"/coordinates/osw/k",
         "source_path":"measurement/.*nc:oswK",
         "item_format":"netcdf",
         "target_attributes":{
@@ -376,8 +377,8 @@
         }
      },
      {
-        "short_name":"osw_Kx",
-        "target_path":"/coordinates/osw/Kx",
+        "short_name":"osw_kx",
+        "target_path":"/coordinates/osw/kx",
         "source_path":"measurement/.*nc:oswKx",
         "item_format":"netcdf",
         "target_attributes":{
@@ -387,8 +388,8 @@
         }
      },
      {
-        "short_name":"osw_Ky",
-        "target_path":"/coordinates/osw/Ky",
+        "short_name":"osw_ky",
+        "target_path":"/coordinates/osw/ky",
         "source_path":"measurement/.*nc:oswKy",
         "item_format":"netcdf",
         "target_attributes":{
@@ -398,8 +399,8 @@
         }
      },
      {
-        "short_name":"osw_Phi",
-        "target_path":"/coordinates/osw/Phi",
+        "short_name":"osw_phi",
+        "target_path":"/coordinates/osw/phi",
         "source_path":"measurement/.*nc:oswPhi",
         "item_format":"netcdf",
         "target_attributes":{
@@ -517,11 +518,11 @@
         "target_attributes":{
            "units":"m",
            "long_name":"azimuth cut-off wavelength",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
-        "short_name":"osw_cartesian_spectra_imaginary",
+        "short_name":"cartesian_spectra_imaginary",
         "target_path":"/measurements/osw/cartesian_spectra_imaginary",
         "source_path":"measurement/.*nc:oswCartSpecIm",
         "item_format":"netcdf",
@@ -567,7 +568,7 @@
         }
      },
      {
-        "short_name":"osw_cartesian_spectra_real",
+        "short_name":"cartesian_spectra_real",
         "target_path":"/measurements/osw/cartesian_spectra_real",
         "source_path":"measurement/.*nc:oswCartSpecRe",
         "item_format":"netcdf",
@@ -644,7 +645,7 @@
         "target_attributes":{
            "units":"1",
            "long_name":"input SLC image intensity estimated within each cell",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -655,7 +656,7 @@
         "target_attributes":{
            "units":"1",
            "long_name":"kurtosis of the input SLC image estimated within each cell",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -666,7 +667,7 @@
         "target_attributes":{
            "units":"s",
            "long_name":"Separation time between inner and outer look",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -677,7 +678,7 @@
         "target_attributes":{
            "units":"m",
            "long_name":"non linear inverse spectral width",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -688,7 +689,7 @@
         "target_attributes":{
            "units":"1",
            "long_name":"Normalised variance of the input SLC image estimated within each cell",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -699,18 +700,19 @@
         "target_attributes":{
            "units":"dB",
            "long_name":"Normalized Radar Cross Section",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
         "short_name":"osw_nrcs_noise_corrected",
         "target_path":"/measurements/osw/nrcs_noise_corrected",
         "source_path":"measurement/.*nc:oswNrcsNeszCorr",
+        "is_optional": true,
         "item_format":"netcdf",
         "target_attributes":{
            "units":"dB",
            "long_name":"Normalized Radar Cross Section Denoised",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -756,7 +758,7 @@
         "target_attributes":{
            "units":"m",
            "long_name":"range cut-off wavelength",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -767,7 +769,7 @@
         "target_attributes":{
            "units":"1",
            "long_name":"skewness of the input SLC image estimated within each cell",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -790,7 +792,7 @@
            "_FillValue":"-999.0",
            "units":"m",
            "long_name":"Total significant wave height",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -801,7 +803,7 @@
         "target_attributes":{
            "units":"1",
            "long_name":"describe the state of dev. of the wind sea component of the wave spectra",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -836,7 +838,7 @@
         "target_attributes":{
            "units":"degrees",
            "long_name":"SAR Wind direction (meteorological convention=clockwise direction from where the wind comes respect to North)",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -847,7 +849,7 @@
         "target_attributes":{
            "units":"m",
            "long_name":"Significant waveheight for the wind sea part of the total wave height",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -858,7 +860,7 @@
         "target_attributes":{
            "units":"m/s",
            "long_name":"SAR Wind speed",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -870,7 +872,7 @@
            "_FillValue":"-999.0",
            "units":"m^2/m^2",
            "long_name":"Noise Equivalent SigmaNaught",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -882,7 +884,7 @@
            "_FillValue":"-999.0",
            "units":"m^2/m^2",
            "long_name":"Normalized Radar Cross Section",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -893,7 +895,8 @@
         "target_attributes":{
            "_FillValue":"-999.0",
            "units":"m^2/m^2",
-           "long_name":"Noise Corrected Nrcs averaged on the owi grid"
+           "long_name":"Noise Corrected Nrcs averaged on the owi grid",
+		   "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -905,7 +908,7 @@
            "_FillValue":"-999.0",
            "units":"m^2/m^2",
            "long_name":"predicted Normalized Radar Cross Section from CMOD and ECMWF",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -918,7 +921,7 @@
            "units":"degrees",
            "long_name":"SAR Wind direction (meteorological convention= clockwise direction from where the wind comes respect to North)",
            "standard_name":"wind_direction",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -931,7 +934,7 @@
            "units":"m/s",
            "long_name":"SAR Wind speed",
            "standard_name":"wind_speed",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -943,7 +946,7 @@
            "_FillValue":"-999.0",
            "units":"Hz",
            "long_name":"Estimated doppler centroid frequency",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -955,8 +958,7 @@
            "_FillValue":"-999.0",
            "units":"m^2/m^2",
            "long_name":"Normalized Radar Cross-Section",
-           "scaled":"yes",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -968,7 +970,7 @@
            "_FillValue":"-999.0",
            "units":"m/s",
            "long_name":"radial velocity",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -1035,7 +1037,7 @@
            "valid_max":"3",
            "flag_values":"[0 1 2 3]",
            "flag_meanings":"good medium low poor",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -1046,7 +1048,7 @@
         "target_attributes":{
            "units":"dB",
            "long_name":"signal to noise ratio of cross spectra",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -1058,7 +1060,7 @@
            "_FillValue":"-999.0",
            "units":"m",
            "long_name":"Standard deviation of total significant wave height",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -1084,7 +1086,7 @@
            "valid_max":"2",
            "flag_values":"[0 1 2]",
            "flag_meanings":"good medium poor",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -1098,7 +1100,7 @@
            "long_name":"Percentage of bright targets pixels detectied in cell",
            "valid_min":"0.0",
            "valid_max":"100.0",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -1113,7 +1115,7 @@
            "valid_max":"3",
            "flag_values":"[0 1 2 3]",
            "flag_meanings":"good medium low poor",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -1128,7 +1130,7 @@
            "valid_max":"1",
            "flag_values":"[0 1]",
            "flag_meanings":"confident not_confident",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -1140,7 +1142,7 @@
            "_FillValue":"-999.0",
            "units":"Hz",
            "long_name":"Estimated doppler centroid frequency std",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -1152,7 +1154,7 @@
            "_FillValue":"-999.0",
            "units":"m/s",
            "long_name":"radial velocity std",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -1164,7 +1166,7 @@
            "_FillValue":"-999.0",
            "units":"1",
            "long_name":"signal to noise ratio",
-           "coordinates":"latitude longitude polarisation"
+           "coordinates":"polarisation latitude longitude"
         }
      },
      {
@@ -1244,8 +1246,13 @@
   "stac_discovery":{
      "type":"Text(Feature)",
      "stac_version":"Text(1.0.0)",
-     "stac_extensions":[
-        "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)"
+	 "stac_extensions": [
+          "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
+          "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
+          "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
+          "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
+          "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
+          "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
      ],
      "id":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productClassDescription",
      "geometry":"to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:frame/safe:footPrint/gml:coordinates)",
@@ -1254,15 +1261,27 @@
         "datetime":"Text(null)",
         "start_datetime":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:startTime",
         "end_datetime":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:stopTime",
-        "start_datetime_anx":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:extension/s1:timeANX/s1:startTimeANX",
-        "end_datetime_anx":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:extension/s1:timeANX/s1:stopTimeANX",
+        "created":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:resource[@role='Level-2*']/safe:processing/@stop",
         "platform":"to_str(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:number))",
         "instrument":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:familyName/@abbreviation",
-        "instrument_mode":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl2:instrumentMode/s1sarl2:mode",
-        "instrument_swath":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl2:instrumentMode/s1sarl2:swath",
+        "mission":"Text(Sentinel-1)",
+        "sat:anx_datetime":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:extension/s1:timeANX/s1:ascendingNodeTime",
+        "sat:anx_datetime":"metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:ascendingNodeTime",
+        "sat:absolute_orbit":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='start'])",
+        "sat:relative_orbit":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='start'])",
+        "sat:orbit_state":"metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:pass",
+        "sat:platform_international_designator":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier",
+        "eopf:instrument_mode":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl2:instrumentMode/s1sarl2:mode",
+        "eopf:instrument_swath":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl2:instrumentMode/s1sarl2:swath",
+        "eopf:data_take_id":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:missionDataTakeID",
+        "eopf:type":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productType",
+        "eopf:timeline":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productTimelinessCategory",
+        "processing:facility":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility",
+        "processing:sofware":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/safe:software",
+        "processing:level":"Text(L2)",
         "providers":[
            {
-              "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:resource[@role='Level-1*']/safe:processing/safe:facility/@name",
+              "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:resource[@role='Level-2*']/safe:processing/safe:facility/@name",
               "roles":[
                  "Text(processor)"
               ]
@@ -1273,24 +1292,7 @@
                  "Text(producer)"
               ]
            }
-        ],
-        "eopf:product":{
-           "name":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productClassDescription",
-           "class":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productClass",
-           "composition":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productComposition",
-           "type":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productType",
-           "timeliness_category":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productTimelinessCategory",
-           "instrument_configuration_id":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:instrumentConfigurationID)",
-           "mission_data_take_id":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:missionDataTakeID)",
-           "transmitterReceiverPolarisation_1":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:transmitterReceiverPolarisation",
-           "slice_product_flag":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:sliceProductFlag",
-           "slice_number": "is_optional(to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:sliceNumber))",
-           "total_slices": "is_optional(to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:totalSlices))",
-           "absolute_orbit_number_start":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='start'])",
-           "absolute_orbit_number_stop":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='stop'])",
-           "relative_orbit_number_start":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='start'])",
-           "relative_orbit_number_stop":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='stop'])"
-        }
+        ]
      },
      "links":[
         {
@@ -1303,21 +1305,23 @@
 
      ]
   },
-  "conditions_metadata":{
-     "orbit_reference":{
-        "cycle_number":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:cycleNumber)",
-        "phase_identifier":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:phaseIdentifier)",
-        "orbit_pass":"metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:pass",
-        "ascending_node_time":"metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:ascendingNodeTime"
-     },
-     "platform":{
-        "nssdc_identifier":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier"
-     }
-  },
-  "processing_history":{
-     "id":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productClassDescription",
-     "safe_namespace":"safe",
-     "history":"to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)"
+  "other_metadata":{
+           "cycle_number":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:cycleNumber)",
+           "phase_identifier":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:phaseIdentifier)",
+		   "start_datetime_anx":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:extension/s1:timeANX/s1:startTimeANX",
+           "end_datetime_anx":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:extension/s1:timeANX/s1:stopTimeANX",
+           "class":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productClass",
+           "composition":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productComposition",
+           "instrument_configuration_id":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:instrumentConfigurationID)",
+           "transmitterReceiverPolarisation_1":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:transmitterReceiverPolarisation[1]",
+           "transmitterReceiverPolarisation_2":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:transmitterReceiverPolarisation[2]",
+           "leap_second_occurence":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:extension/s1:leapSecondInformation/s1:utcTimeOfOccurence",
+           "leap_second_sign":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:extension/s1:leapSecondInformation/s1:sign",
+           "slice_product_flag":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:sliceProductFlag",
+           "slice_number": "is_optional(to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:sliceNumber))",
+           "total_slices": "is_optional(to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:totalSlices))",
+           "history":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing",
+           "safe_namespace":"safe"
   },
   "namespaces":{
      "xfdu":"urn:ccsds:schema:xfdu:1",

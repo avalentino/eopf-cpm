@@ -211,6 +211,17 @@ class EOPFConfiguration:
     def has_value(self, param_name: str) -> bool:
         return param_name in self._param_list_available
 
+    def get_or_none(self, param_name: str) -> Optional[Any]:
+        from eopf.exceptions.errors import MissingConfigurationParameter
+
+        try:
+            return self.__getattr__(param_name)
+        except MissingConfigurationParameter:
+            return None
+
+    def get_or_throw(self, param_name: str) -> Optional[Any]:
+        return self.__getattr__(param_name)
+
     def validate_mandatory_params(self) -> None:
         from eopf.exceptions.errors import MissingConfigurationParameter
 

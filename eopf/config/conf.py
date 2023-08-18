@@ -4,7 +4,7 @@ import json
 import os
 from functools import cache
 from pathlib import Path
-from typing import Any, Dict, List, Mapping, Optional, Union
+from typing import Any, Dict, List, Mapping, Optional, Union, Tuple
 
 import toml
 
@@ -38,7 +38,7 @@ class EOPFConfiguration:
      { logging : {level : "DEBUG" } will become conf.logging_level = "DEBUG"
 
     To reset all the configurations:
-     conf.clear()
+     conf.clear_loaded_configurations()
 
     To load an additional configuration file:
      conf.load("file.ini", ConfigType.INI)
@@ -62,9 +62,11 @@ class EOPFConfiguration:
             self.secrets_file = os.path.join(self._default_configuration_folder, "secrets.json")
             self._param_list_available: List[str] = []
             self._param_file_list: List[str] = []
+            self._registered_params: List[Tuple[str, Any, bool]] = []
             self._param_list_requested_mandatory: List[str] = []
             self._param_list_requested_optional: List[str] = []
-            self._default_configuration_initialized = False
+            self._default_configuration_initialized: bool = False
+            self._load_default_configuration: bool = True
             EOPFConfiguration._initialized = True
 
     def __new__(cls, *args: List[Any], **kwargs: Dict[str, Any]) -> "EOPFConfiguration":
@@ -75,7 +77,7 @@ class EOPFConfiguration:
     def __getattr__(self, item: str) -> Any:
         from eopf.exceptions.errors import MissingConfigurationParameter
 
-        if not self._default_configuration_initialized:
+        if not self._default_configuration_initialized and self._load_default_configuration:
             self.load_default_configuration_file()
         try:
             return self.__getattribute__(item)
@@ -97,6 +99,18 @@ class EOPFConfiguration:
     def default_configuration_folder(self) -> Union[Path, str]:
         return self._default_configuration_folder
 
+    def disable_default_configuration(self) -> None:
+        """
+        Disable the loading of the default configuration, allows to use this conf class in other project than eopf
+        Returns
+        -------
+
+        """
+        self._load_default_configuration = False
+
+    def enable_default_configuration(self) -> None:
+        self._load_default_configuration = True
+
     def default_config_file(self) -> tuple[str, ConfigFileType]:
         """supported default configuration file"""
         return os.path.join(self._default_configuration_folder, "eopf.toml"), ConfigFileType.TOML
@@ -117,7 +131,13 @@ class EOPFConfiguration:
 
     @property
     def param_list_available(self) -> list[str]:
-        if not self._default_configuration_initialized:
+        """
+        Get the list of available parameters loaded in conf
+        Returns
+        -------
+
+        """
+        if not self._default_configuration_initialized and self._load_default_configuration:
             self.load_default_configuration_file()
         return self._param_list_available
 
@@ -141,6 +161,7 @@ class EOPFConfiguration:
 
     def load(self, config_file: str, config_type: Optional[ConfigFileType] = None) -> None:
         """Parse and load the given configuration file.
+        will load the default conf first if requested
 
         Parameters
         ----------
@@ -151,7 +172,7 @@ class EOPFConfiguration:
         """
         from eopf.exceptions.errors import EOPCConfigFactoryNoDefaultConfiguration
 
-        if not self._default_configuration_initialized:
+        if not self._default_configuration_initialized and self._load_default_configuration:
             self.load_default_configuration_file()
         try:
             if config_type is not None:
@@ -175,6 +196,8 @@ class EOPFConfiguration:
         param_default_value: Optional[Any] = None,
         param_is_optional: bool = False,
     ) -> None:
+        if (param_name, param_default_value, param_is_optional) not in self._registered_params:
+            self._registered_params.append((param_name, param_default_value, param_is_optional))
         if param_default_value is None:
             if param_is_optional:
                 self._param_list_requested_optional.append(param_name)
@@ -188,7 +211,7 @@ class EOPFConfiguration:
     def has_value(self, param_name: str) -> bool:
         return param_name in self._param_list_available
 
-    def verify_available(self) -> None:
+    def validate_mandatory_params(self) -> None:
         from eopf.exceptions.errors import MissingConfigurationParameter
 
         for param in self._param_list_requested_mandatory:
@@ -198,17 +221,32 @@ class EOPFConfiguration:
                 )
 
     @classmethod
-    def clear(cls) -> None:
+    def reset(cls) -> None:
         """
-        Will clear all the configurations and states
-        Basically only for testing purpose to reset state between tests
-
+        Will completely reset the configuration state, all declared parameters will be deleted and all
         Returns
         -------
 
         """
         cls._instance = None
         cls._initialized = False
+
+    def clear_loaded_configurations(self) -> None:
+        """
+        Will clear_loaded_configurations all the configurations and states
+        Basically only for testing purpose to reset state between tests
+
+        Returns
+        -------
+
+        """
+        self._param_list_available = []
+        self._param_file_list = []
+        self._param_list_requested_mandatory = []
+        self._param_list_requested_optional = []
+        self._default_configuration_initialized = False
+        for param_name, param_default_value, param_is_optional in self._registered_params:
+            self.register_requested_param(param_name, param_default_value, param_is_optional)
 
     def export_list_of_requested(self, filename: str) -> None:
         """

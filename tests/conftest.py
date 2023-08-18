@@ -785,4 +785,4 @@ def setup_log_and_conf(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED
     conf.register_requested_param("logging_folder", FOLDER_WITH_LOGGING_CONFIGS)
     conf.register_requested_param("qualitycontrol_folder", os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"))
     yield
-    conf.clear()
+    conf.clear_loaded_configurations()

@@ -43,7 +43,7 @@ def test_load(FOLDER_WITH_CONFIGS, INI_CONF_FILE):
         config.load(INI_CONF_FILE)
         print(config.param_list_available)
         assert config.eopf_configuration_folder == "ini_parsed_value"
-        EOPFConfiguration.clear()
+        EOPFConfiguration.reset()
 
 
 @pytest.mark.unit
@@ -53,7 +53,7 @@ def test_load_ini(FOLDER_WITH_CONFIGS, INI_CONF_FILE):
     config.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
     config.load(INI_CONF_FILE)
     assert config.eopf_configuration_folder == "ini_parsed_value"
-    EOPFConfiguration.clear()
+    EOPFConfiguration.reset()
 
 
 @pytest.mark.unit
@@ -62,7 +62,7 @@ def test_load_toml(FOLDER_WITH_CONFIGS, TOML_CONF_FILE):
     config.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
     config._load_toml(TOML_CONF_FILE)
     assert config.tool_eopf_configuration_folder == "toml_parsed_value"
-    EOPFConfiguration.clear()
+    EOPFConfiguration.reset()
 
 
 @pytest.mark.unit
@@ -81,7 +81,7 @@ def test_load_environ(FOLDER_WITH_CONFIGS):
         config.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
         config._load_environ()
         assert config.configuration_folder == "environ_parsed_value"
-        EOPFConfiguration.clear()
+        EOPFConfiguration.reset()
 
 
 @pytest.mark.unit
@@ -103,7 +103,7 @@ def test_export_list_of_requetsed(CONFIGURATION_FOLDER):
         config.export_list_of_requested(os.path.join(CONFIGURATION_FOLDER, "eopf.toml"))
         assert config.configuration_folder == CONFIGURATION_FOLDER
         assert os.path.isfile(os.path.join(CONFIGURATION_FOLDER, "eopf.toml"))
-        EOPFConfiguration.clear()
+        EOPFConfiguration.reset()
 
 
 @pytest.mark.unit
@@ -111,7 +111,7 @@ def test_register_parameter_with_default():
     config = EOPFConfiguration()
     config.register_requested_param("foo", "bar")
     assert config.foo == "bar"
-    EOPFConfiguration.clear()
+    EOPFConfiguration.reset()
 
 
 @pytest.mark.unit
@@ -122,4 +122,4 @@ def test_register_parameter_no_default():
     config.register_requested_param("foo")
     with pytest.raises(MissingConfigurationParameter):
         print(config.foo)
-    EOPFConfiguration.clear()
+    EOPFConfiguration.reset()

@@ -13,8 +13,8 @@ from eopf.product.conveniences import init_product
 from eopf.store.store_factory import EOStoreFactory
 from eopf.triggering import EOCLITrigger, EOEventTrigger, EOWebTrigger
 from eopf.triggering.abstract import EOTrigger
-from eopf.triggering.conf.dask_configuration import DaskContext
-from eopf.triggering.conf.logging import configure_dask_logging
+from eopf.triggering.dask_configuration.dask_context_manager import DaskContext
+from eopf.triggering.dask_configuration.dask_logging import configure_dask_logging
 from eopf.triggering.parser.workflow import EOProcessorWorkFlow
 
 

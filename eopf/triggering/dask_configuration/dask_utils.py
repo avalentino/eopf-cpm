@@ -27,8 +27,8 @@ def init_from_configuration() -> DaskContext:
                 f"and cluster config {cluster_config}"
             )
             return DaskContext(
-                cluster_type_str=cluster_type_str, client_config=client_config, cluster_config=cluster_config
+                cluster_type=cluster_type_str, client_config=client_config, cluster_config=cluster_config
             )
     else:
         logger.debug("Default dask local cluster")
-        return DaskContext(cluster_type_str=ClusterType.LOCAL.value)
+        return DaskContext(cluster_type=ClusterType.LOCAL.value)

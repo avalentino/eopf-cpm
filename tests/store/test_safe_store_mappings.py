@@ -400,7 +400,7 @@ def compare_values_in_stores(
     ],
 )
 def test_compare_l0_products(
-    client,  # dask client
+    dask_context,  # dask client
     input_path: str,
     mapping_filename: str,
     output_extension: str,

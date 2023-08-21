@@ -791,7 +791,7 @@ def setup_log_and_conf(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED
     conf.clear()
 
 
-@pytest.fixture()
+@pytest.fixture
 def dask_context(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
     with init_from_configuration():
         yield

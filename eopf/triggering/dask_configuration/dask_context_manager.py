@@ -43,71 +43,73 @@ class DaskContext:
 
     def __init__(
         self,
-        cluster_type_str: Optional[str] = None,
+        cluster_type: Optional[str] = None,
         addr: Optional[Any] = None,
         cluster_config: dict[str, Any] = {},
         client_config: dict[str, Any] = {},
     ) -> None:
-        cluster: Optional[Any] = None
-        if cluster_type_str is None:
-            return
+        self._cluster: Optional[Any] = None
         self._logger = EOLogging().get_logger("eopf.triggering.dask_context_manager")
+        self._client: Optional[Client] = None
+        self._client_config: dict[str, Any] = client_config
+        if cluster_type is None:
+            return
         self._logger.info(
-            f"Initialising an {cluster_type_str} cluster with client conf : {client_config} "
+            f"Initialising an {cluster_type} cluster with client conf : {client_config} "
             f"and cluster config {cluster_config}"
         )
-        cluster_type = get_enum_from_value(cluster_type_str)
-        if cluster_type == ClusterType.LOCAL:
+        cluster_type_enum = get_enum_from_value(cluster_type)
+        if cluster_type_enum == ClusterType.LOCAL:
             from dask.distributed import LocalCluster
 
             cluster = LocalCluster(**cluster_config)
-        elif cluster_type == ClusterType.SSH:
+        elif cluster_type_enum == ClusterType.SSH:
             from dask.distributed import SSHCluster
 
             cluster = SSHCluster(**cluster_config)
-        elif cluster_type == ClusterType.KUBERNETES:
+        elif cluster_type_enum == ClusterType.KUBERNETES:
             try:
                 from dask_kubernetes import KubeCluster
 
                 cluster = KubeCluster(**cluster_config)
             except ModuleNotFoundError:
                 raise PackageNotFoundError("Package dask_kubernetes should be installed.")
-        elif cluster_type == ClusterType.PBS:
+        elif cluster_type_enum == ClusterType.PBS:
             try:
                 from dask_jobqueue import PBSCluster
 
                 cluster = PBSCluster(**cluster_config)
             except ModuleNotFoundError:
                 raise PackageNotFoundError("Package dask_jobqueue should be installed.")
-        elif cluster_type == ClusterType.SGE:
+        elif cluster_type_enum == ClusterType.SGE:
             try:
                 from dask_jobqueue import SGECluster
 
                 cluster = SGECluster(**cluster_config)
             except ModuleNotFoundError:
                 raise PackageNotFoundError("Package dask_jobqueue should be installed.")
-        elif cluster_type == ClusterType.LSF:
+        elif cluster_type_enum == ClusterType.LSF:
             try:
                 from dask_jobqueue import LSFCluster
 
                 cluster = LSFCluster(**cluster_config)
             except ModuleNotFoundError:
                 raise PackageNotFoundError("Package dask_jobqueue should be installed.")
-        elif cluster_type == ClusterType.SLURM:
+        elif cluster_type_enum == ClusterType.SLURM:
             try:
                 from dask_jobqueue import SLURMCluster
 
                 cluster = SLURMCluster(**cluster_config)
             except ModuleNotFoundError:
                 raise PackageNotFoundError("Package dask_jobqueue should be installed.")
-        elif cluster_type == ClusterType.YARN:
+        elif cluster_type_enum == ClusterType.YARN:
             try:
                 from dask_yarn import YarnCluster
 
                 cluster = YarnCluster(**cluster_config)
             except ModuleNotFoundError:
                 raise PackageNotFoundError("Package dask_yarn should be installed.")
-        elif cluster_type == ClusterType.GATEWAY:
+        elif cluster_type_enum == ClusterType.GATEWAY:
             try:
                 import dask
                 from dask_gateway import GatewayCluster
@@ -127,9 +129,9 @@ class DaskContext:
                     cluster.adapt(**workers)
             except ModuleNotFoundError:
                 raise PackageNotFoundError("Package dask_yarn should be installed.")
-        elif cluster_type == ClusterType.STR:
+        elif cluster_type_enum == ClusterType.STR:
             cluster = addr
-        elif cluster_type == ClusterType.CUSTOM:
+        elif cluster_type_enum == ClusterType.CUSTOM:
             try:
                 module_name = cluster_config.pop("module")
                 cluster_class_name = cluster_config.pop("cluster")

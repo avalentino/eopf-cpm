@@ -68,9 +68,11 @@ from tests.utils import assert_eoobject_equal
                                            "/measurements/in/LST"]),
 
         # "item_format": "netcdf"
-        (lazy_fixture("S3_SR_1_SRA_ZIP"), ["/conditions/geometry/plrm/alt", "/measurements/plmr/agc_c", "/quality/beam_form_sar_ku"]),
+        (lazy_fixture("S3_SR_1_SRA_ZIP"), ["/conditions/geometry/plrm/alt", "/measurements/plmr/agc_c",
+                                           "/quality/beam_form_sar_ku"]),
         # "item_format": "netcdf"
-        (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), ["/coordinates/location/lat_01", "/measurements/tracker/c/agc_20", "/quality/l1b/c/acq_stat_20"]),
+        (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), ["/coordinates/location/lat_01", "/measurements/tracker/c/agc_20",
+                                              "/quality/l1b/c/acq_stat_20"]),
         # fmt: on
     ],
 )

@@ -76,7 +76,7 @@ from tests.utils import assert_eoobject_equal
         # fmt: on
     ],
 )
-def test_read_product(dask_client_all, input_path, key_paths):
+def test_read_product(dask_context, input_path, key_paths):
     store = EOSafeStore(input_path)
     product = EOProduct("my_product", storage=store)
     product.open()
@@ -107,7 +107,7 @@ def test_read_product(dask_client_all, input_path, key_paths):
         lazy_fixture("S1_SM_OCN_ZIP"),
     ],
 )
-def test_load_product(dask_client_all, input_path):
+def test_load_product(dask_context, input_path):
     store = EOSafeStore(input_path)
     product = EOProduct("my_product", storage=store)
     product.open()
@@ -141,7 +141,7 @@ def safe_mapping(EMBEDED_TEST_DATA_FOLDER):
     ],
 )
 def test_convert_test_mapping(
-    dask_client_all,
+    dask_context,
     input_path: str,
     mapping_filename: str,
     output_extension: str,

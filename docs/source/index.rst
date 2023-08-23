@@ -77,6 +77,7 @@ __ https://www.apache.org/licenses/LICENSE-2.0.html
 
    Installation <installation>
    Configuration <configuration>
+   Dask Configuration <dask>
    EOProduct User Guide <eoproduct-user-guide/index>
    EOProcessors Orchestration Guide <orchestration-guide/index>
    Developer Guide <developer-guide/index>

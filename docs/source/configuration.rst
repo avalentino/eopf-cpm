@@ -8,12 +8,31 @@ Configuration in CPM is handled through a singleton in :py:class:`~eopf.conf.EOP
 
 You can use different way to configure the eopf:
 
-    - using the default ``eopf.toml`` file, located by default in ``<install_folder>/config/default/eopf.toml``
+    - using the default ``eopf.toml`` file, located by default in ``<default_configuration_folder>/eopf.toml``.
+      The ``default_configuration_folder`` is set to ``<install_folder>/config/default/`` but can be overloaded.
     - using any configuration file in ``TOML``, ``INI`` and registering it to the configuration module
     - using environment variable setting the value in upper case
       and prefixing it by ``EOPF_``
       (example: ``logging_level`` => ``EOPF_LOGGING_LEVEL``). Environment variable prevails on any other configuration
       as it is the most dynamic way to configure
+
+
+default configuration file loading
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+You can configure the ``default_configuration_folder`` containing the ``eopf.toml`` and ``secrets.json`` files that will be automatically loaded
+before any parameter loading.
+
+You can also disable this default loading if you don't want it by using ::
+
+    EOConfiguration().disable_default_configuration()
+
+Note: any change on this folder attributes after first load will re-trigger the loading of the default file at next configuration request and will potentially overwrite existing parameters.
+Indeed policy is to overwrite existing value by the latest provided.
+
+
+Secrets
+~~~~~~~
 
 Secrets ( for example S3 access information ) are loaded from the file ``secrets.json`` in the ``default_configuration_folder``.
 
@@ -31,10 +50,7 @@ Here is an example of an S3 store configuration for the common s3 alias in the f
     }
 
 
-You can configure the ``default_configuration_folder`` containing the ``eopf.toml`` and ``secrets.json`` files.
-By default, ``default_configuration_folder`` is ``<install_folder>/config/default/``.
-Note that any change on this folder after first load will re-trigger the loading of the default file at next configuration request and will potentially overwrite existing parameters.
-Indeed policy is to overwrite existing value by the latest provided.
+
 
 Configuration module behaviour
 -----------------------------------
@@ -46,7 +62,7 @@ input parameter name from configuration files will be modified :
 
 - ``-`` will be replaced by ``_``
 - ``.`` will be replaced by ``_``
-- Dictionaries ( for configuration format allowing them ) will be flatten out and each key will become a prefix , for example ``logging_level``
+- Dictionaries ( for configuration format allowing them ) will be flatten out and each key will become a prefix , for example ``logging_level`` for logging : {level = "DEBUG"}
 
 Registering additional configuration files
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -65,6 +81,11 @@ Once loaded parameters are view as attributes of the configuration singleton::
 
 Requesting a non existant parameter will trigger a :py:class:`~eopf.exceptions.errors.MissingConfigurationParameter` that can be handled by your software.
 
+You can also call :
+
+- get_or_none(param_name) : will return the value or none
+- get_or_throw(param_name) : same behaviour as the attribute python call will raise an exception
+
 Additionally you can check if a parameter is available before the request ::
 
     EOConfiguration().has_value("logging_level")
@@ -82,11 +103,38 @@ Thus before executing the critical code you can verify that all mandatory parame
 
     EOConfiguration().verify()
 
-
 This call will raise :py:class:`~eopf.exceptions.errors.MissingConfigurationParameter` in case one mandatory parameter haven't been provided by the configuration
 
+Listing the available/requested parameters
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-File examples
+In order to list the available parameters you can call ::
+
+  EOConfiguration().param_list_available()
+
+ In order to list the requested mandatory parameters you can call ::
+
+  EOConfiguration().param_list_requested_mandatory() and EOConfiguration().param_list_requested_optional()
+
+
+
+Clear the configuration
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+There are two different ways to clean the configuration ::
+
+    - EOConfiguration.reset() (classmethod) : will clear all the configuration and stats, clear all registered parameters and default
+    - EOConfiguration().clear_loaded_configurations() : will clear the loaded configurations, but will keep the registered parameters and default values
+
+
+Exporting the list of requested
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The list of requested mandatory and optional can be exported to a toml file ::
+
+    EOConfiguration().export_list_of_requested(<toml_filename>)
+
+Configuration examples
 -------------
 
 ``INI`` file

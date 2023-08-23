@@ -18,10 +18,10 @@ def init_from_configuration() -> DaskContext:
             return DaskContext(cluster_type_str, addr=conf.__getattr__("dask_context_addr"))
         else:
             for c in conf.param_list_available:
-                if c.startswith("dask_context_cluster_config"):
-                    cluster_config[c.replace("dask_context_cluster_config", "")] = conf.__getattr__(c)
-                if c.startswith("dask_context_client_config"):
-                    client_config[c.replace("dask_context_client_config", "")] = conf.__getattr__(c)
+                if c.startswith("dask_context_cluster_config_"):
+                    cluster_config[c.replace("dask_context_cluster_config_", "")] = conf.__getattr__(c)
+                if c.startswith("dask_context_client_config_"):
+                    client_config[c.replace("dask_context_client_config_", "")] = conf.__getattr__(c)
             logger.debug(
                 f"Initialising an {cluster_type_str} cluster with client conf : {client_config} "
                 f"and cluster config {cluster_config}"

@@ -121,6 +121,14 @@ class EOPFConfiguration:
             self.load_default_configuration_file()
         return self._param_list_available
 
+    @property
+    def param_list_requested_mandatory(self) -> list[str]:
+        return self._param_list_requested_mandatory
+
+    @property
+    def param_list_requested_optional(self) -> list[str]:
+        return self._param_list_requested_optional
+
     def load_default_configuration_file(self) -> None:
         """Parse and load the default ``eopf.toml`` configuration file.
 

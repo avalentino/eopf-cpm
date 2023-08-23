@@ -367,7 +367,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         try:
             curr_dir = pathlib.Path(self.urls[0]).parent
             xml_file = next(curr_dir.glob(xml_url))
-            xpath_list = xml_utils.apply_xpath(xml_utils.parse_xml(str(xml_file)), xpath, namespaces={})
+            xpath_list = xml_utils.get_xpath_results(xml_utils.parse_xml(str(xml_file)), xpath, namespaces={})
             elem = xpath_list[0]
         except (StopIteration, IndexError):
             raise KeyError

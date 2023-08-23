@@ -1,5 +1,5 @@
 from io import TextIOWrapper
-from typing import Any, Optional, TextIO, overload
+from typing import Any, List, Optional, TextIO, Union, overload
 
 import xarray as xr
 from lxml import etree
@@ -36,7 +36,7 @@ def parse_xml(path: str) -> Any:
     return etree.parse(path)
 
 
-def apply_xpath(dom: Any, xpath: str, namespaces: dict[str, str]) -> Any:
+def get_xpath_results(dom: Any, xpath: str, namespaces: dict[str, str]) -> Any:
     """Apply the XPath on the DOM
 
     Parameters
@@ -84,15 +84,20 @@ def get_first_xpath_result(dom: Any, xpath: str, namespaces: dict[str, str]) -> 
     ------
         KeyError: invalid xpath
     """
-    ret = apply_xpath(dom, xpath, namespaces=namespaces)
+    ret = get_xpath_results(dom, xpath, namespaces=namespaces)
     if isinstance(ret, list):
-        return ret[0]
+        if len(ret) > 0:
+            return ret[0]
+        else:
+            raise KeyError(f"No element found for {xpath} in file")
     else:
         return ret
 
 
-def get_text(xml_data: Any) -> Optional[str]:
-    if isinstance(xml_data, _ElementUnicodeResult):
+def get_text(xml_data: Any) -> Optional[Union[List[str], str]]:
+    if isinstance(xml_data, list):
+        return [get_text(f) for f in xml_data]
+    elif isinstance(xml_data, _ElementUnicodeResult):
         # Convert ElementUnicodeResult to string
         return str(xml_data)
     elif hasattr(xml_data, "text"):

@@ -419,9 +419,9 @@ class EOProduct(EOContainer):
         else:
             indent = ""
         for v in group.variables:
-            self.logger.info(indent + "└──", v[0])
+            self.logger.info(f"{indent}└──{v[0]}")
         for g in group.groups:
-            self.logger.info(indent + "├──", g[0])
+            self.logger.info(f"{indent}├──{g[0]}")
             self._create_structure(g, level + 2)
 
     def _init_similar(self) -> "EOProduct":

@@ -1,6 +1,6 @@
 from typing import Any
 
-from eopf.triggering.conf.dask_configuration import DaskContext
+from eopf.triggering.dask_configuration.dask_context_manager import DaskContext
 
 from .general import EOTriggeringKeyParser
 

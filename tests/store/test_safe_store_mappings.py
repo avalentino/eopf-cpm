@@ -24,83 +24,66 @@ from tests.utils import assert_eoobject_equal
 @pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "input_path, key_path",
+    "input_path, key_paths",
     [
         # fmt: off
         # At least One test per each product type and accessor used in the mapping file
 
         # "item_format": "xmlmultisource",
-        (lazy_fixture("S1_L1_GRD_ZIP"), "/coordinates/images/polarisation"),
+        (lazy_fixture("S1_L1_GRD_ZIP"), ["/coordinates/images/polarisation"]),
         # (lazy_fixture("S1_L1_GRD_ZIP"), "/coordinates/images/polarisation"),
 
         # "item_format": "netcdf"
-        (lazy_fixture("S1_IW_OCN_ZIP"), "/measurements/osw/ambiguity_factor"),
+        (lazy_fixture("S1_IW_OCN_ZIP"), ["/measurements/osw/ambiguity_factor"]),
         # "item_format": "attribute_element_to_flag_variable",
         # (lazy_fixture("S1_IW_OCN_ZIP"), "/conditions/osw/polarisation"),
 
         # "item_format": "attribute_element_to_flag_variable", "netcdf"
-        (lazy_fixture("S1_SM_OCN_ZIP"), "/coordinates/owi/longitude"),
+        (lazy_fixture("S1_SM_OCN_ZIP"), ["/coordinates/owi/longitude"]),
         # (lazy_fixture("S1_SM_OCN_ZIP"), "/conditions/osw/polarisation"),
 
         # "item_format": "xmlangles",
-        (lazy_fixture("S2_MSIL1C_ZIP"), "/conditions/geometry/saa"),
-        # # "item_format": "jp2",
-        (lazy_fixture("S2_MSIL1C_ZIP"), "/conditions/msk_detfoo_b11"),
-        # # "item_format": "xmltp",
-        (lazy_fixture("S2_MSIL1C_ZIP"), "/coordinates/angles_grid/x_a"),
-        # # "item_format": "grib",
-        (lazy_fixture("S2_MSIL1C_ZIP"), "/coordinates/meteo_grid/latitude_meteo"),
-
+        (lazy_fixture("S2_MSIL1C_ZIP"), ["/conditions/geometry/saa", "/conditions/msk_detfoo_b11",
+                                         "/coordinates/angles_grid/x_a" , "/coordinates/meteo_grid/latitude_meteo"]),
 
         # "item_format": "xmlangles",
-        (lazy_fixture("S2_MSIL2A_ZIP"), "/conditions/geometry/saa"),
-        # # "item_format": "jp2",
-        (lazy_fixture("S2_MSIL2A_ZIP"), "/conditions/msk_detfoo_b11"),
-        # # "item_format": "xmltp",
-        (lazy_fixture("S2_MSIL2A_ZIP"), "/coordinates/angles_grid/y_a"),
-        # # "item_format": "grib",
-        (lazy_fixture("S2_MSIL2A_ZIP"), "/coordinates/meteo_grid/latitude_meteo"),
+        (lazy_fixture("S2_MSIL2A_ZIP"), ["/conditions/geometry/saa", "/conditions/msk_detfoo_b11" ,
+                                         "/coordinates/angles_grid/y_a" , "/coordinates/meteo_grid/latitude_meteo"]),
 
 
         # "item_format": "netcdf"
-        (lazy_fixture("S3_SY_2_SYN_ZIP"), "/coordinates/image_grid/longitude"),
-        (lazy_fixture("S3_SY_2_SYN_ZIP"), "/conditions/geometry/saa"),
-        (lazy_fixture("S3_SY_2_SYN_ZIP"), "/measurements/olci/sdr_oa01"),
+        (lazy_fixture("S3_SY_2_SYN_ZIP"), ["/coordinates/image_grid/longitude",
+                                           "/conditions/geometry/saa" , "/measurements/olci/sdr_oa01"]),
         # "item_format": "netcdf"
-        (lazy_fixture("S3_OL_1_ZIP"), "/coordinates/image_grid/longitude"),
-        (lazy_fixture("S3_OL_1_ZIP"), "/conditions/geometry/oza"),
-        (lazy_fixture("S3_OL_1_ZIP"), "/measurements/orphans/orphan_21_radiance"),
+        (lazy_fixture("S3_OL_1_ZIP"), ["/coordinates/image_grid/longitude" , "/conditions/geometry/oza" ,
+                                       "/measurements/orphans/orphan_21_radiance"]),
         # "item_format": "netcdf"
-        (lazy_fixture("S3_OL_2_ZIP"), "/coordinates/image_grid/latitude"),
-        (lazy_fixture("S3_OL_2_ZIP"), "/conditions/geometry/oaa"),
-        (lazy_fixture("S3_OL_2_ZIP"), "/measurements/rc681"),
+        (lazy_fixture("S3_OL_2_ZIP"), ["/coordinates/image_grid/latitude" , "/conditions/geometry/oaa" ,
+                                       "/measurements/rc681"]),
         # "item_format": "netcdf"
-        (lazy_fixture("S3_SL_1_RBT_ZIP"), "/coordinates/x_an"),
-        (lazy_fixture("S3_SL_1_RBT_ZIP"), "/conditions/geometry_tn/sat_azimuth_tn"),
-        (lazy_fixture("S3_SL_1_RBT_ZIP"), "/measurements/an/s1_radiance_an"),
+        (lazy_fixture("S3_SL_1_RBT_ZIP"), ["/coordinates/x_an" , "/conditions/geometry_tn/sat_azimuth_tn" ,
+                                           "/measurements/an/s1_radiance_an"]),
         # "item_format": "netcdf"
-        (lazy_fixture("S3_SL_2_LST_ZIP"), "/coordinates/latitude_in"),
-        (lazy_fixture("S3_SL_2_LST_ZIP"), "/conditions/orphan/elevation_orphan_in"),
-        (lazy_fixture("S3_SL_2_LST_ZIP"), "/measurements/in/LST"),
+        (lazy_fixture("S3_SL_2_LST_ZIP"), ["/coordinates/latitude_in" , "/conditions/orphan/elevation_orphan_in" ,
+                                           "/measurements/in/LST"]),
 
         # "item_format": "netcdf"
-        (lazy_fixture("S3_SR_1_SRA_ZIP"), "/conditions/geometry/plrm/alt"),
-        (lazy_fixture("S3_SR_1_SRA_ZIP"), "/measurements/plmr/agc_c"),
-        (lazy_fixture("S3_SR_1_SRA_ZIP"), "/quality/beam_form_sar_ku"),
+        (lazy_fixture("S3_SR_1_SRA_ZIP"), ["/conditions/geometry/plrm/alt", "/measurements/plmr/agc_c",
+                                           "/quality/beam_form_sar_ku"]),
         # "item_format": "netcdf"
-        (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), "/coordinates/location/lat_01"),
-        (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), "/measurements/tracker/c/agc_20"),
-        (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), "/quality/l1b/c/acq_stat_20"),
+        (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), ["/coordinates/location/lat_01", "/measurements/tracker/c/agc_20",
+                                              "/quality/l1b/c/acq_stat_20"]),
         # fmt: on
     ],
 )
-def test_read_product(dask_client_all, input_path, key_path):
+def test_read_product(dask_context, input_path, key_paths):
     store = EOSafeStore(input_path)
     product = EOProduct("my_product", storage=store)
     product.open()
-    eoval = product[key_path]
-    assert isinstance(eoval, EOObject)
     assert isinstance(product.attrs, dict)
+    for key_path in key_paths:
+        eoval = product[key_path]
+        assert isinstance(eoval, EOObject)
     product.store.close()
     del product
 
@@ -124,7 +107,7 @@ def test_read_product(dask_client_all, input_path, key_path):
         lazy_fixture("S1_SM_OCN_ZIP"),
     ],
 )
-def test_load_product(dask_client_all, input_path):
+def test_load_product(dask_context, input_path):
     store = EOSafeStore(input_path)
     product = EOProduct("my_product", storage=store)
     product.open()
@@ -158,7 +141,7 @@ def safe_mapping(EMBEDED_TEST_DATA_FOLDER):
     ],
 )
 def test_convert_test_mapping(
-    dask_client_all,
+    dask_context,
     input_path: str,
     mapping_filename: str,
     output_extension: str,
@@ -400,7 +383,7 @@ def compare_values_in_stores(
     ],
 )
 def test_compare_l0_products(
-    client,  # dask client
+    dask_context,  # dask client
     input_path: str,
     mapping_filename: str,
     output_extension: str,

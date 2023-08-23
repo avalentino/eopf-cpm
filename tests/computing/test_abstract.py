@@ -55,7 +55,7 @@ def setup_and_cleanup_files(FOLDER_WITH_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
     conf.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
     conf.register_requested_param("logging_folder", EMBEDED_TEST_DATA_FOLDER)
     yield
-    conf.clear()
+    conf.clear_loaded_configurations()
 
 
 @pytest.fixture

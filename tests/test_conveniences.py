@@ -13,7 +13,7 @@ import pytest
 from hypothesis import HealthCheck, assume, given, settings
 
 from eopf.common.date_utils import convert_to_unix_time
-from eopf.common.xml_utils import apply_xpath, parse_xml
+from eopf.common.xml_utils import get_xpath_results, parse_xml
 from eopf.product.utils import bbox_block, conv, reverse_conv
 
 
@@ -83,7 +83,7 @@ def test_apply_xpath(tree):
         "sentinel3": "http://www.esa.int/safe/sentinel/sentinel-3/1.0",
         "olci": "http://www.esa.int/safe/sentinel/sentinel-3/olci/1.0",
     }
-    result = {attr: apply_xpath(tree, MAP[attr], NAMESPACES) for attr in MAP}
+    result = {attr: get_xpath_results(tree, MAP[attr], NAMESPACES) for attr in MAP}
     assert result == {
         "title": "S3A_OL_1_EFR____20220116T092821_20220116T093121_20220117T134858_0179_081_036_2160_LN1_O_NT_002.SEN3",
         "Conventions": "CF-1.9",

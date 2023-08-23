@@ -35,7 +35,7 @@ def set_xml_by_xpath(tree: Any, namespaces: dict[str, str], xpath: str, data: st
     """
     logger = EOLogging().get_logger("eopf.store")
     path_list = xpath.split("/@")
-    for node in xml_utils.apply_xpath(tree, path_list[0], namespaces=namespaces):
+    for node in xml_utils.get_xpath_results(tree, path_list[0], namespaces=namespaces):
         # a/@b means attrib b of a. If there is no /@ it's not an attrib but the content (text) of the node.
         if len(path_list) == 1:
             node.text = data

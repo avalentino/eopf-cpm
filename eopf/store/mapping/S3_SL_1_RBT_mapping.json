@@ -7466,7 +7466,7 @@
                 "dimensions": {
                     "eopf": [
                         "rows_an",
-                        "columns_an"
+                        "orphan_pixels_fo"
                     ],
                     "safe": [
                         "rows",
@@ -7606,7 +7606,7 @@
                 "dimensions": {
                     "eopf": [
                         "rows_bn",
-                        "columns_bn"
+                        "orphan_pixels_bn"
                     ],
                     "safe": [
                         "rows",
@@ -7746,7 +7746,7 @@
                 "dimensions": {
                     "eopf": [
                         "rows_ao",
-                        "columns_ao"
+                        "orphan_pixels_ao"
                     ],
                     "safe": [
                         "rows",
@@ -7886,7 +7886,7 @@
                 "dimensions": {
                     "eopf": [
                         "rows_bo",
-                        "columns_bo"
+                        "orphan_pixels_bo"
                     ],
                     "safe": [
                         "rows",
@@ -8026,7 +8026,7 @@
                 "dimensions": {
                     "eopf": [
                         "rows_fn",
-                        "columns_fn"
+                        "orphan_pixels_fn"
                     ],
                     "safe": [
                         "rows",
@@ -8166,7 +8166,7 @@
                 "dimensions": {
                     "eopf": [
                         "rows_in",
-                        "columns_in"
+                        "orphan_pixels_in"
                     ],
                     "safe": [
                         "rows",
@@ -8306,7 +8306,7 @@
                 "dimensions": {
                     "eopf": [
                         "rows_fo",
-                        "columns_fo"
+                        "orphan_pixels_fo"
                     ],
                     "safe": [
                         "rows",
@@ -8446,7 +8446,7 @@
                 "dimensions": {
                     "eopf": [
                         "rows_io",
-                        "columns_io"
+                        "orphan_pixels_io"
                     ],
                     "safe": [
                         "rows",

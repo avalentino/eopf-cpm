@@ -81,6 +81,8 @@ unit-tests:
   - pip install .[tests] .[notebook]
   script:
   - >-
+    export S3_TEST_DATA_FOLDER=${S3_UNIT_TEST_DATA_FOLDER}
+  - >-
     echo \"S3_TEST_DATA_FOLDER : ${S3_TEST_DATA_FOLDER}\"
   - >-
     echo \"TEST_DATA_FOLDER : ${TEST_DATA_FOLDER}\"

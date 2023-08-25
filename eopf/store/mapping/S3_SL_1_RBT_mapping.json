@@ -7466,11 +7466,11 @@
                 "dimensions": {
                     "eopf": [
                         "rows_an",
-                        "columns_an"
+                        "orphan_pixels_an"
                     ],
                     "safe": [
                         "rows",
-                        "columns"
+                        "orphan_pixels"
                     ]
                 }
             },
@@ -7606,11 +7606,11 @@
                 "dimensions": {
                     "eopf": [
                         "rows_bn",
-                        "columns_bn"
+                        "orphan_pixels_bn"
                     ],
                     "safe": [
                         "rows",
-                        "columns"
+                        "orphan_pixels"
                     ]
                 }
             },
@@ -7746,11 +7746,11 @@
                 "dimensions": {
                     "eopf": [
                         "rows_ao",
-                        "columns_ao"
+                        "orphan_pixels_ao"
                     ],
                     "safe": [
                         "rows",
-                        "columns"
+                        "orphan_pixels"
                     ]
                 }
             },
@@ -7886,11 +7886,11 @@
                 "dimensions": {
                     "eopf": [
                         "rows_bo",
-                        "columns_bo"
+                        "orphan_pixels_bo"
                     ],
                     "safe": [
                         "rows",
-                        "columns"
+                        "orphan_pixels"
                     ]
                 }
             },
@@ -8026,11 +8026,11 @@
                 "dimensions": {
                     "eopf": [
                         "rows_fn",
-                        "columns_fn"
+                        "orphan_pixels_fn"
                     ],
                     "safe": [
                         "rows",
-                        "columns"
+                        "orphan_pixels"
                     ]
                 }
             },
@@ -8166,11 +8166,11 @@
                 "dimensions": {
                     "eopf": [
                         "rows_in",
-                        "columns_in"
+                        "orphan_pixels_in"
                     ],
                     "safe": [
                         "rows",
-                        "columns"
+                        "orphan_pixels"
                     ]
                 }
             },
@@ -8306,11 +8306,11 @@
                 "dimensions": {
                     "eopf": [
                         "rows_fo",
-                        "columns_fo"
+                        "orphan_pixels_fo"
                     ],
                     "safe": [
                         "rows",
-                        "columns"
+                        "orphan_pixels"
                     ]
                 }
             },
@@ -8446,11 +8446,11 @@
                 "dimensions": {
                     "eopf": [
                         "rows_io",
-                        "columns_io"
+                        "orphan_pixels_io"
                     ],
                     "safe": [
                         "rows",
-                        "columns"
+                        "orphan_pixels"
                     ]
                 }
             },
@@ -24054,8 +24054,8 @@
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
             "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection",
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier",
-            "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L1 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware",
-            "processing:software": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L1 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software",
+            "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L1 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:hardware/@name",
+            "processing:software": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L1 Product']/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software/@name",
             "processing:level": "Text(L1)",
             "eopf:resolutions": {
                 "1 km": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:resolution[@grid='1 km']/slstr:spatialResolution)",

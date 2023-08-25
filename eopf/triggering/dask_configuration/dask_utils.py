@@ -24,10 +24,12 @@ def init_from_configuration() -> DaskContext:
                     client_config[c.replace("dask_context_client_config_", "")] = conf.__getattr__(c)
             logger.debug(
                 f"Initialising an {cluster_type_str} cluster with client conf : {client_config} "
-                f"and cluster config {cluster_config}"
+                f"and cluster config {cluster_config}",
             )
             return DaskContext(
-                cluster_type=cluster_type_str, client_config=client_config, cluster_config=cluster_config
+                cluster_type=cluster_type_str,
+                client_config=client_config,
+                cluster_config=cluster_config,
             )
     else:
         logger.debug("Default dask local cluster")

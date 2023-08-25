@@ -159,7 +159,7 @@ class XMLAnglesAccessor(EOAccessor):
         if xpath.endswith("Values_List"):
             return False
         nodes_matched = xml_utils.filter_pos_list(
-            xml_utils.get_xpath_results(self._root, xpath, namespaces=self._namespaces)
+            xml_utils.get_xpath_results(self._root, xpath, namespaces=self._namespaces),
         )
         return len(nodes_matched) == 1
 
@@ -171,7 +171,7 @@ class XMLAnglesAccessor(EOAccessor):
         if not xpath.endswith("Values_List"):
             return False
         nodes_matched = xml_utils.filter_pos_list(
-            xml_utils.get_xpath_results(self._root, xpath, namespaces=self._namespaces)
+            xml_utils.get_xpath_results(self._root, xpath, namespaces=self._namespaces),
         )
         return len(nodes_matched) == 1
 
@@ -260,7 +260,7 @@ class XMLTPAccessor(EOAccessor):
         if self.status != AccessorStatus.OPEN:
             raise AccessorNotOpenError()
         if not len(
-            xml_utils.filter_pos_list(xml_utils.get_xpath_results(self._root, key, namespaces=self._namespaces))
+            xml_utils.filter_pos_list(xml_utils.get_xpath_results(self._root, key, namespaces=self._namespaces)),
         ):
             raise TypeError(f"Incorrect xpath {key}")
 

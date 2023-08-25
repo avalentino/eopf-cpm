@@ -59,7 +59,7 @@ class DaskContext:
             return
         self._logger.info(
             f"Initialising an {cluster_type} cluster with client conf : {client_config} "
-            f"and cluster config {cluster_config}"
+            f"and cluster config {cluster_config}",
         )
         cluster_type_enum = get_enum_from_value(cluster_type)
         if cluster_type_enum == ClusterType.LOCAL:

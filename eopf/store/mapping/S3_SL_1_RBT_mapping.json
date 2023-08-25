@@ -7466,11 +7466,11 @@
                 "dimensions": {
                     "eopf": [
                         "rows_an",
-                        "orphan_pixels_fo"
+                        "orphan_pixels_an"
                     ],
                     "safe": [
                         "rows",
-                        "columns"
+                        "orphan_pixels"
                     ]
                 }
             },
@@ -7610,7 +7610,7 @@
                     ],
                     "safe": [
                         "rows",
-                        "columns"
+                        "orphan_pixels"
                     ]
                 }
             },
@@ -7750,7 +7750,7 @@
                     ],
                     "safe": [
                         "rows",
-                        "columns"
+                        "orphan_pixels"
                     ]
                 }
             },
@@ -7890,7 +7890,7 @@
                     ],
                     "safe": [
                         "rows",
-                        "columns"
+                        "orphan_pixels"
                     ]
                 }
             },
@@ -8030,7 +8030,7 @@
                     ],
                     "safe": [
                         "rows",
-                        "columns"
+                        "orphan_pixels"
                     ]
                 }
             },
@@ -8170,7 +8170,7 @@
                     ],
                     "safe": [
                         "rows",
-                        "columns"
+                        "orphan_pixels"
                     ]
                 }
             },
@@ -8310,7 +8310,7 @@
                     ],
                     "safe": [
                         "rows",
-                        "columns"
+                        "orphan_pixels"
                     ]
                 }
             },
@@ -8450,7 +8450,7 @@
                     ],
                     "safe": [
                         "rows",
-                        "columns"
+                        "orphan_pixels"
                     ]
                 }
             },

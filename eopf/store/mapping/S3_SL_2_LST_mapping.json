@@ -654,11 +654,11 @@
                 "dimensions": {
                     "eopf": [
                         "rows_in",
-                        "columns_in"
+                        "orphan_pixels_in"
                     ],
                     "safe": [
                         "rows",
-                        "columns"
+                        "orphan_pixels"
                     ]
                 }
             },

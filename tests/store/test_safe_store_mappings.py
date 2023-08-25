@@ -43,36 +43,72 @@ from tests.utils import assert_eoobject_equal
         # (lazy_fixture("S1_SM_OCN_ZIP"), "/conditions/osw/polarisation"),
 
         # "item_format": "xmlangles",
-        (lazy_fixture("S2_MSIL1C_ZIP"), ["/conditions/geometry/saa", "/conditions/msk_detfoo_b11",
-                                         "/coordinates/angles_grid/x_a" , "/coordinates/meteo_grid/latitude_meteo"]),
+        (
+            lazy_fixture("S2_MSIL1C_ZIP"), [
+                "/conditions/geometry/saa", "/conditions/msk_detfoo_b11",
+                "/coordinates/angles_grid/x_a" , "/coordinates/meteo_grid/latitude_meteo",
+            ],
+        ),
 
         # "item_format": "xmlangles",
-        (lazy_fixture("S2_MSIL2A_ZIP"), ["/conditions/geometry/saa", "/conditions/msk_detfoo_b11" ,
-                                         "/coordinates/angles_grid/y_a" , "/coordinates/meteo_grid/latitude_meteo"]),
+        (
+            lazy_fixture("S2_MSIL2A_ZIP"), [
+                "/conditions/geometry/saa", "/conditions/msk_detfoo_b11" ,
+                "/coordinates/angles_grid/y_a" , "/coordinates/meteo_grid/latitude_meteo",
+            ],
+        ),
 
 
         # "item_format": "netcdf"
-        (lazy_fixture("S3_SY_2_SYN_ZIP"), ["/coordinates/image_grid/longitude",
-                                           "/conditions/geometry/saa" , "/measurements/olci/sdr_oa01"]),
+        (
+            lazy_fixture("S3_SY_2_SYN_ZIP"), [
+                "/coordinates/image_grid/longitude",
+                "/conditions/geometry/saa" , "/measurements/olci/sdr_oa01",
+            ],
+        ),
         # "item_format": "netcdf"
-        (lazy_fixture("S3_OL_1_ZIP"), ["/coordinates/image_grid/longitude" , "/conditions/geometry/oza" ,
-                                       "/measurements/orphans/orphan_21_radiance"]),
+        (
+            lazy_fixture("S3_OL_1_ZIP"), [
+                "/coordinates/image_grid/longitude" , "/conditions/geometry/oza" ,
+                "/measurements/orphans/orphan_21_radiance",
+            ],
+        ),
         # "item_format": "netcdf"
-        (lazy_fixture("S3_OL_2_ZIP"), ["/coordinates/image_grid/latitude" , "/conditions/geometry/oaa" ,
-                                       "/measurements/rc681"]),
+        (
+            lazy_fixture("S3_OL_2_ZIP"), [
+                "/coordinates/image_grid/latitude" , "/conditions/geometry/oaa" ,
+                "/measurements/rc681",
+            ],
+        ),
         # "item_format": "netcdf"
-        (lazy_fixture("S3_SL_1_RBT_ZIP"), ["/coordinates/x_an" , "/conditions/geometry_tn/sat_azimuth_tn" ,
-                                           "/measurements/an/s1_radiance_an"]),
+        (
+            lazy_fixture("S3_SL_1_RBT_ZIP"), [
+                "/coordinates/x_an" , "/conditions/geometry_tn/sat_azimuth_tn" ,
+                "/measurements/an/s1_radiance_an",
+            ],
+        ),
         # "item_format": "netcdf"
-        (lazy_fixture("S3_SL_2_LST_ZIP"), ["/coordinates/latitude_in" , "/conditions/orphan/elevation_orphan_in" ,
-                                           "/measurements/in/LST"]),
+        (
+            lazy_fixture("S3_SL_2_LST_ZIP"), [
+                "/coordinates/latitude_in" , "/conditions/orphan/elevation_orphan_in" ,
+                "/measurements/in/LST",
+            ],
+        ),
 
         # "item_format": "netcdf"
-        (lazy_fixture("S3_SR_1_SRA_ZIP"), ["/conditions/geometry/plrm/alt", "/measurements/plmr/agc_c",
-                                           "/quality/beam_form_sar_ku"]),
+        (
+            lazy_fixture("S3_SR_1_SRA_ZIP"), [
+                "/conditions/geometry/plrm/alt", "/measurements/plmr/agc_c",
+                "/quality/beam_form_sar_ku",
+            ],
+        ),
         # "item_format": "netcdf"
-        (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), ["/coordinates/location/lat_01", "/measurements/tracker/c/agc_20",
-                                              "/quality/l1b/c/acq_stat_20"]),
+        (
+            lazy_fixture("S3_SR_2_LAN_HY_ZIP"), [
+                "/coordinates/location/lat_01", "/measurements/tracker/c/agc_20",
+                "/quality/l1b/c/acq_stat_20",
+            ],
+        ),
         # fmt: on
     ],
 )

@@ -48,8 +48,8 @@
             <ns1:familyName>{{ PRODUCT['properties']['platform'][:-1]}}</ns1:familyName>
             <ns1:number>{{ PRODUCT['properties']['platform'][-1]  }}</ns1:number>
             <ns1:instrument>Not Available<ns1:familyName abbreviation="{{ PRODUCT['properties']['instrument'] }}">Not Available</ns1:familyName>
-              <ns1:extension>Not Available<ns2:instrumentMode>Not Available<ns2:mode>{{ PRODUCT['properties']['instrument_mode'] }}</ns2:mode>
-                  <ns2:swath>{{ PRODUCT['properties']['instrument_swath'] }}</ns2:swath>
+              <ns1:extension>Not Available<ns2:instrumentMode>Not Available<ns2:mode>{{ PRODUCT['properties']['eopf:instrument_mode'] }}</ns2:mode>
+                  <ns2:swath>{{ PRODUCT['properties']['eopf:instrument_swath'] }}</ns2:swath>
                 </ns2:instrumentMode>
               </ns1:extension>
             </ns1:instrument>
@@ -69,7 +69,7 @@
             <ns1:phaseIdentifier>{{ PRODUCT['phase_identifier'] }}</ns1:phaseIdentifier>
             <ns1:extension>
               <ns3:orbitProperties>
-                <ns3:pass>{{ PRODUCT['properties']['sat:orbit_pass'] }}</ns3:pass>
+                <ns3:pass>{{ PRODUCT['properties']['sat:orbit_state'] }}</ns3:pass>
                 <ns3:ascendingNodeTime>{{ PRODUCT['properties']['sat:anx_datetime'] }}</ns3:ascendingNodeTime>
               </ns3:orbitProperties>
             </ns1:extension>
@@ -88,7 +88,7 @@
             <ns2:productClass>{{ PRODUCT['class'] }}</ns2:productClass>
             <ns2:productClassDescription>{{ PRODUCT['id'] }}</ns2:productClassDescription>
             <ns2:productComposition>{{ PRODUCT['composition'] }}</ns2:productComposition>
-            <ns2:productType>{{ PRODUCT['type'] }}</ns2:productType>
+            <ns2:productType>{{ PRODUCT['properties']['eopf:type'] }}</ns2:productType>
             <ns2:productTimelinessCategory>{{ PRODUCT['properties']['eopf:timeline'] }}</ns2:productTimelinessCategory>
             <ns2:sliceProductFlag>{{ PRODUCT['slice_product_flag'] }}</ns2:sliceProductFlag>
             </ns2:standAloneProductInformation>

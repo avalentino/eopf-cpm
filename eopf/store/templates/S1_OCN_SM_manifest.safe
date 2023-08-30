@@ -51,7 +51,7 @@
       <metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Orbit Reference">
         <xmlData>
           <ns1:orbitReference>
-            <ns1:orbitNumber type="start">{{ PRODUCT['properties']['sat:absolute_orbit] }}</ns1:orbitNumber>
+            <ns1:orbitNumber type="start">{{ PRODUCT['properties']['sat:absolute_orbit'] }}</ns1:orbitNumber>
             <ns1:orbitNumber type="stop">Not Available</ns1:orbitNumber>
             <ns1:relativeOrbitNumber type="start">{{ PRODUCT['properties']['sat:relative_orbit'] }}</ns1:relativeOrbitNumber>
             <ns1:relativeOrbitNumber type="stop">Not Available</ns1:relativeOrbitNumber>

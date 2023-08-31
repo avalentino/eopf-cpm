@@ -778,6 +778,46 @@ def test_subset_of_product(
             ],
         ),
         (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), []),
+        (
+            lazy_fixture("S1_L0_EW"),
+            lazy_fixture("S1_L0_EW_MAPPING"),
+            [
+                "/vh_receive_channel_id",
+                "/vv_receive_channel_id",
+                "/hh_receive_channel_id",
+                "/hv_receive_channel_id",
+            ],
+        ),
+        (
+            lazy_fixture("S1_L0_IW"),
+            lazy_fixture("S1_L0_IW_MAPPING"),
+            [
+                "/vh_receive_channel_id",
+                "/vv_receive_channel_id",
+                "/hh_receive_channel_id",
+                "/hv_receive_channel_id",
+            ],
+        ),
+        (
+            lazy_fixture("S1_L0_SM"),
+            lazy_fixture("S1_L0_SM_MAPPING"),
+            [
+                "/vh_receive_channel_id",
+                "/vv_receive_channel_id",
+                "/hh_receive_channel_id",
+                "/hv_receive_channel_id",
+            ],
+        ),
+        (
+            lazy_fixture("S1_L0_WV"),
+            lazy_fixture("S1_L0_WV_MAPPING"),
+            [
+                "/vh_receive_channel_id",
+                "/vv_receive_channel_id",
+                "/hh_receive_channel_id",
+                "/hv_receive_channel_id",
+            ],
+        ),
         # fmt: on
     ],
 )
@@ -813,9 +853,7 @@ def test_eop_attrs(product_path: str, map_path: str, optional_attrs: List[str]):
     map_dict = json.load(map_file)
     map_file.close()
     init_stac_paths = []
-    print(map_dict["stac_discovery"])
     map_paths = set(recurse_over_dict(map_dict["stac_discovery"], "", init_stac_paths))
-    print(map_paths)
     init_other_paths = []
     map_paths.update(recurse_over_dict(map_dict["other_metadata"], "", init_other_paths))
 
@@ -828,7 +866,6 @@ def test_eop_attrs(product_path: str, map_path: str, optional_attrs: List[str]):
 
     missing_attrs = []
     for attr_path in map_paths:
-        print(f"searching {attr_path}")
         if attr_path not in eop_paths and attr_path not in optional_attrs:
             missing_attrs.append(attr_path)
             print(f"missing {attr_path}")

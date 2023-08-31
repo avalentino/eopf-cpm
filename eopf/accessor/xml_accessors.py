@@ -433,7 +433,11 @@ class XMLManifestAccessor(EOAccessor):
                 continue
 
             if isinstance(value, str) and ".nc:" in value:
-                # these attrs are treated by NcToAttr accessor
+                # these attrs are treated by NcToAttr accessor, see netcdf accessors
+                continue
+
+            if isinstance(value, str) and ".dat:" in value:
+                # these attrs are treated by DatToAttr accessor, see memmap accessors
                 continue
 
             import re

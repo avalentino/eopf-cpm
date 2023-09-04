@@ -7948,13 +7948,13 @@
           "processing:level":"Text(L1)",
           "providers":[
              {
-                "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:resource[@role='Level-1*']/safe:processing/safe:facility/@name",
+                "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/@name",
                 "roles":[
                    "Text(processor)"
                 ]
              },
              {
-                "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/resource[@role='Level-1*']/safe:processing/safe:facility/@organisation",
+                "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/@organisation",
                 "roles":[
                    "Text(producer)"
                 ]
@@ -7980,10 +7980,10 @@
              "start_datetime_anx":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:extension/s1:timeANX/s1:startTimeANX",
              "end_datetime_anx":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:extension/s1:timeANX/s1:stopTimeANX",
              "leap_second_occurence":"is_optional(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:extension/s1:leapSecondInformation/s1:utcTimeOfOccurence)",
-             "leap_second_sign":"is_optinal(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:extension/s1:leapSecondInformation/s1:sign)",
+             "leap_second_sign":"is_optional(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:extension/s1:leapSecondInformation/s1:sign)",
              "instrument_configuration_id":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:instrumentConfigurationID)",
-             "transmitterReceiverPolarisation_1":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:transmitterReceiverPolarisation[1]",
-             "transmitterReceiverPolarisation_2":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:transmitterReceiverPolarisation[2]",
+             "transmitter_polarisation":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:transmitterReceiverPolarisation[1]",
+             "receiver_polarisation":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:transmitterReceiverPolarisation[2]",
              "slice_product_flag":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:sliceProductFlag",
              "slice_number":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:sliceNumber)",
              "total_slices":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:totalSlices)",

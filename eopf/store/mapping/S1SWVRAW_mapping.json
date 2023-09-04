@@ -3086,13 +3086,13 @@
          "eopf:data_take_id": "s1*-??-*[!annot|index].dat:(128,160,32):scalar_uint32",
          "providers": [
             {
-               "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/processing/facility/@site",
+               "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing/s1-level0:facility/@site",
                "roles": [
                   "Text(processor)"
                ]
             },
             {
-               "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/processing/facility/@organisation",
+               "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing/s1-level0:facility/@organisation",
                "roles": [
                   "Text(producer)"
                ]

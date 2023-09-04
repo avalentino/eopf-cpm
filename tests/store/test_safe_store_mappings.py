@@ -821,12 +821,12 @@ def test_subset_of_product(
         (
             lazy_fixture("S1_L1_GRD"),
             lazy_fixture("S1_L1_GRD_MAPPING"),
-            [
-                "/vh_receive_channel_id",
-                "/vv_receive_channel_id",
-                "/hh_receive_channel_id",
-                "/hv_receive_channel_id",
-            ],
+            [],
+        ),
+        (
+            lazy_fixture("S1_L1_SLC"),
+            lazy_fixture("S1_L1_SLC_MAPPING"),
+            [],
         ),
         # fmt: on
     ],

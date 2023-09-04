@@ -246,4 +246,5 @@ class EOLogging(object):
                 raise LoggingLevelIsNoneStandard("The given log level is set to a value which is none Python standard")
             logger.setLevel(level_str)
 
+        logger.debug(f"Logger initialised with level {logger.getEffectiveLevel()}")
         return logger

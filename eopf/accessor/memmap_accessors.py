@@ -28,7 +28,7 @@ class MemMapAccessor(EOAccessor):
             self._packet_length_start_position = kwargs["packet_length_start_position"]
             self._packet_length_stop_position = kwargs["packet_length_stop_position"]
         except KeyError as e:
-            raise KeyError(f"Missing configuration parameter: {e} in {kwargs}")
+            raise KeyError(f"Missing configuration parameter: {e} in {kwargs} for file {url}")
 
         self._memmap: Any = MemMap(
             url,
@@ -149,7 +149,7 @@ class S2MemMapAccessor(EOAccessor):
             self._packet_length_start_position = kwargs["packet_length_start_position"]
             self._packet_length_stop_position = kwargs["packet_length_stop_position"]
         except KeyError as e:
-            raise TypeError(f"Missing configuration parameter: {e}")
+            raise KeyError(f"Missing configuration parameter: {e} in {kwargs} for regex {url}")
 
         self._memmap: MultipleFileMemMap = MultipleFileMemMap(
             self._urls,

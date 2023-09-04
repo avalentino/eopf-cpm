@@ -157,8 +157,6 @@ class EOPFConfiguration:
         """
         from eopf.exceptions.errors import EOPCConfigFactoryNoDefaultConfiguration
 
-        self._load_environ()
-
         filename, kind = self.default_config_file()
         try:
             self._loader[kind](filename)
@@ -166,6 +164,8 @@ class EOPFConfiguration:
         except Exception as e:
             raise EOPCConfigFactoryNoDefaultConfiguration(f"Error loading configuration file {filename} : {e}")
         self._default_configuration_initialized = True
+
+        self._load_environ()
 
     def load(self, config_file: str, config_type: Optional[ConfigFileType] = None) -> None:
         """Parse and load the given configuration file.
@@ -197,6 +197,8 @@ class EOPFConfiguration:
             self._param_file_list.append(config_file)
         except Exception as e:
             raise EOPCConfigFactoryNoDefaultConfiguration(f"Error loading configuration file {config_file} : {e}")
+        # Env always prevails
+        self._load_environ()
 
     def register_requested_param(
         self,

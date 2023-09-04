@@ -720,7 +720,10 @@ class SafeMappingManager:
                 accessor_local_path = accessor_source_split[1]
             else:
                 accessor_local_path = conf.get("local_path")
-            self.LOGGER.debug(f"Getting accessor for {accessor_file_regex} with conf {conf}")
+            self.LOGGER.debug(
+                f"Getting accessor for {accessor_file_regex}:{conf_path}:{conf[self.CONFIG_FORMAT]}"
+                f" with conf {str(conf[self.CONFIG_ACCESSOR_CONFIG])[:64]}"
+            )
             accessor = self._get_accessor(
                 accessor_file_regex,
                 conf[self.CONFIG_FORMAT],
@@ -854,6 +857,7 @@ class SafeMappingManager:
             raise StoreNotOpenError("Store must be open before access to it")
         mapped_accessor: Optional[EOAccessor]
         accessor_id = f"{item_format}:{file_path}"
+        self.LOGGER.debug(f"Accessor Id : {accessor_id}")
         if accessor_id not in self._accessor_map:
             self._accessor_map[accessor_id] = dict()
         try:
@@ -943,7 +947,7 @@ class SafeMappingManager:
     def _extract_accessor_config(
         self,
         config: dict[str, Any],
-        config_definitions: dict[str, Any],
+        json_complete_file: dict[str, Any],
     ) -> None:
         """Extract in config the accessor config by matching it to config_definitions and build an hashable id of it."""
 
@@ -952,15 +956,20 @@ class SafeMappingManager:
         else:
             config_declarations = dict()
 
-        # The reduce allow us to do a get item on a nested directory using a split path.
         try:
+            # This parts is used to resolve the path : for example "target_type":"l0_mapping/types/var_bytearray"
+            # to resolve "l0_mapping/types/var_bytearray" in the json file
             accessor_config = {
-                config_key: reduce(dict.get, partition_eo_path(config_path), config_definitions)  # type: ignore[arg-type]
+                config_key: reduce(dict.get, partition_eo_path(config_path), json_complete_file)
                 for config_key, config_path in config_declarations.items()
                 if isinstance(config_path, (str, bytes, os.PathLike))
             }
         except TypeError as e:
             raise TypeError("error in " + str(e)) from e
+
+        for config_key, config_path in config_declarations.items():
+            if config_key not in accessor_config:
+                accessor_config[config_key] = config_path
 
         try:
             config[self.CONFIG_ACCESSOR_ID] = frozenset(config_declarations.items())

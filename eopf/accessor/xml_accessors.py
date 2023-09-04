@@ -709,7 +709,7 @@ class XMLManifestAccessor(EOAccessor):
             return self._get_single_xml_data(xpath)
         except Exception as e:
             self.LOGGER.debug(f"Invalid xpath {xpath} : {e}")
-            return xpath
+            return None
 
     def __iter__(self) -> Iterator[str]:
         """Iterator over the dict containing the CF and OM_EOP attributes of the EOProduct

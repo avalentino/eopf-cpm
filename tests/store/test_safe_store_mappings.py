@@ -819,13 +819,23 @@ def test_subset_of_product(
             ],
         ),
         (
-            lazy_fixture("S1_L1_GRD"),
+            lazy_fixture("S1_L1_GRD_ZIP"),
             lazy_fixture("S1_L1_GRD_MAPPING"),
             [],
         ),
         (
-            lazy_fixture("S1_L1_SLC"),
+            lazy_fixture("S1_L1_SLC_ZIP"),
             lazy_fixture("S1_L1_SLC_MAPPING"),
+            [],
+        ),
+        (
+            lazy_fixture("S1_IW_OCN_ZIP"),
+            lazy_fixture("S1_IW_OCN_MAPPING"),
+            [],
+        ),
+        (
+            lazy_fixture("S1_SM_OCN_ZIP"),
+            lazy_fixture("S1_SM_OCN_MAPPING"),
             [],
         ),
         # fmt: on

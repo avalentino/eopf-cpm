@@ -1215,15 +1215,15 @@
         }
      },
      {
-        "short_name":"metadata",
-        "target_path":"conditions",
-        "source_path":"manifest.safe:conditions",
-        "item_format":"xmlmetadata",
-        "accessor_config":{
-           "mapping":"conditions_metadata",
-           "namespaces":"namespaces",
-           "path_template":"manifest_template_path"
-        }
+         "short_name": "other_metadata",
+         "target_path": "",
+         "source_path": "manifest.safe",
+         "item_format": "xmlmetadata",
+         "accessor_config": {
+            "mapping": "other_metadata",
+            "namespaces": "namespaces",
+            "path_template": "manifest_template_path"
+         }
      }
   ],
   "flags_polarisation":{
@@ -1261,7 +1261,7 @@
         "datetime":"Text(null)",
         "start_datetime":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:startTime",
         "end_datetime":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:stopTime",
-        "created":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:resource[@role='Level-2*']/safe:processing/@stop",
+        "created":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/@stop",
         "platform":"to_str(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:number))",
         "instrument":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:familyName/@abbreviation",
         "mission":"Text(Sentinel-1)",
@@ -1314,14 +1314,12 @@
            "composition":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productComposition",
            "instrument_configuration_id":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:instrumentConfigurationID)",
            "transmitterReceiverPolarisation_1":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:transmitterReceiverPolarisation[1]",
-           "transmitterReceiverPolarisation_2":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:transmitterReceiverPolarisation[2]",
-           "leap_second_occurence":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:extension/s1:leapSecondInformation/s1:utcTimeOfOccurence",
-           "leap_second_sign":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:extension/s1:leapSecondInformation/s1:sign",
+           "leap_second_occurence":"is_optional(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:extension/s1:leapSecondInformation/s1:utcTimeOfOccurence)",
+           "leap_second_sign":"is_optional(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:extension/s1:leapSecondInformation/s1:sign)",
            "slice_product_flag":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:sliceProductFlag",
            "slice_number": "is_optional(to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:sliceNumber))",
            "total_slices": "is_optional(to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:totalSlices))",
-           "history":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing",
-           "safe_namespace":"safe"
+           "history":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing"
   },
   "namespaces":{
      "xfdu":"urn:ccsds:schema:xfdu:1",

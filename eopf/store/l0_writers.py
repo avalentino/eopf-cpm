@@ -4,7 +4,7 @@ import numpy as np
 from jinja2 import Environment, FileSystemLoader
 
 from eopf import EOProduct
-from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap, S2MemMap
+from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap, MultipleFileMemMap
 
 
 class L0Writers:
@@ -112,8 +112,8 @@ class L0Writers:
 
         for name in bandNames:
             file_name = file_name_pattern.replace("{idx}", name) + ".bin"
-            ispdat = S2MemMap([str(out_dir.joinpath(file_name))])
-            ispdat.buildbuffer(np.asarray(source["/conditions/band" + name + "/dfep/packet_length"].data))
+            ispdat = MultipleFileMemMap([str(out_dir.joinpath(file_name))])
+            ispdat.build_buffer(np.asarray(source["/conditions/band" + name + "/dfep/packet_length"].data))
 
             ispdat.writekey(
                 0,

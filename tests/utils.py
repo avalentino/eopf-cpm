@@ -167,10 +167,10 @@ def assert_eovariable_equal(variable1: EOVariable, variable2: EOVariable):
         if source_data.dtype == np.dtype("datetime64[us]"):
             source_data = source_data.astype("datetime64[s]").astype(np.int32)
         if variable1.is_masked and variable2.is_masked:
-            compResult = np.ma.allclose(source_data, target_data, atol=atol)
+            compResult = dask.array.allclose(source_data, target_data, atol=atol)
         else:
             if np.issubdtype(source_data.dtype, np.inexact):
-                compResult = np.allclose(source_data, target_data, equal_nan=True, atol=atol)
+                compResult = dask.array.allclose(source_data, target_data, equal_nan=True, atol=atol)
             else:
                 compResult = np.array_equal(
                     source_data,

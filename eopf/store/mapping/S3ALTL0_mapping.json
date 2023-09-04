@@ -9,7 +9,7 @@
         "short_name":"pid",
         "source_path":"ISPData.dat:(5,12,7)",
         "target_path":"/conditions/pid",
-        "item_format":"L0packetlist",
+        "item_format":"MemMap",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint8"
         },
@@ -26,7 +26,7 @@
         "short_name":"pcat",
         "source_path":"ISPData.dat:(12,16,4)",
         "target_path":"/conditions/pcat",
-        "item_format":"L0packetlist",
+        "item_format":"MemMap",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint8"
         },
@@ -43,7 +43,7 @@
         "short_name":"packet_sequence_count",
         "source_path":"ISPData.dat:(18,32,14)",
         "target_path":"/conditions/packet_sequence_count",
-        "item_format":"L0packetlist",
+        "item_format":"MemMap",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
         },
@@ -60,7 +60,7 @@
         "short_name":"packet_data_length",
         "source_path":"ISPData.dat:(32,48,16)",
         "target_path":"/conditions/packet_data_length",
-        "item_format":"L0packetlist",
+        "item_format":"MemMap",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint16"
         },
@@ -77,7 +77,7 @@
         "short_name":"service_packet_type",
         "source_path":"ISPData.dat:(56,64,8)",
         "target_path":"/conditions/service_packet_type",
-        "item_format":"L0packetlist",
+        "item_format":"MemMap",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint8"
         },
@@ -94,7 +94,7 @@
         "short_name":"service_packet_subtype",
         "source_path":"ISPData.dat:(64,72,8)",
         "target_path":"/conditions/service_packet_subtype",
-        "item_format":"L0packetlist",
+        "item_format":"MemMap",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint8"
         },
@@ -111,7 +111,7 @@
         "short_name":"destination_id",
         "source_path":"ISPData.dat:(72,80,8)",
         "target_path":"/conditions/destination_id",
-        "item_format":"L0packetlist",
+        "item_format":"MemMap",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint8"
         },
@@ -128,7 +128,7 @@
         "short_name":"coarse_time",
         "source_path":"ISPData.dat:(80,112,32)",
         "target_path":"/coordinates/coarse_time",
-        "item_format":"L0packetlist",
+        "item_format":"MemMap",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint32"
         },
@@ -145,7 +145,7 @@
         "short_name":"fine_time",
         "source_path":"ISPData.dat:(112,136,24)",
         "target_path":"/coordinates/fine_time",
-        "item_format":"L0packetlist",
+        "item_format":"MemMap",
         "accessor_config":{
            "target_type":"l0_mapping/types/uint32"
         },
@@ -162,7 +162,7 @@
         "short_name":"time_status",
         "source_path":"ISPData.dat:(136,144,1)",
         "target_path":"/conditions/time_status",
-        "item_format":"L0packetlist",
+        "item_format":"MemMap",
         "accessor_config":{
            "target_type":"l0_mapping/types/bool"
         },
@@ -179,7 +179,7 @@
         "short_name":"user_data",
         "source_path":"ISPData.dat:(144,None,-1)",
         "target_path":"/measurements/user_data",
-        "item_format":"L0packetlist",
+        "item_format":"MemMap",
         "accessor_config":{
            "target_type":"l0_mapping/types/var_bytearray"
         },
@@ -197,7 +197,7 @@
         "short_name":"fep",
         "source_path":"ISPAnnotation.dat:(0,144,30)",
         "target_path":"/conditions/fep",
-        "item_format":"L0annotationlist",
+        "item_format":"FixedMemMap",
         "accessor_config":{
            "target_type":"annotation_mapping/types/bytearray"
         },
@@ -215,7 +215,7 @@
         "short_name":"gps_time_days",
         "source_path":"ISPAnnotation.dat:(144,176,30)",
         "target_path":"/coordinates/gps_time_days",
-        "item_format":"L0annotationlist",
+        "item_format":"FixedMemMap",
         "accessor_config":{
            "target_type":"annotation_mapping/types/uint32"
         },
@@ -232,7 +232,7 @@
         "short_name":"gps_time_seconds",
         "source_path":"ISPAnnotation.dat:(176,208,30)",
         "target_path":"/coordinates/gps_time_seconds",
-        "item_format":"L0annotationlist",
+        "item_format":"FixedMemMap",
         "accessor_config":{
            "target_type":"annotation_mapping/types/uint32"
         },
@@ -249,7 +249,7 @@
         "short_name":"gps_time_microseconds",
         "source_path":"ISPAnnotation.dat:(208,240,30)",
         "target_path":"/coordinates/gps_time_microseconds",
-        "item_format":"L0annotationlist",
+        "item_format":"FixedMemMap",
         "accessor_config":{
            "target_type":"annotation_mapping/types/uint32"
         },

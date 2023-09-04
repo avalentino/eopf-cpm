@@ -40,7 +40,7 @@
       "short_name": "dpc_packet_to_be_ignored_detectorYY_bandXX",
       "source_path": "GRANULE/S2*_DYY_*/IMG_DATA/S2*_DYY_BXX.bin:(0,1,1)",
       "target_path": "/conditions/detectorYY/bandXX/dpc/packet_to_be_ignored",
-      "item_format": "S2L0packetlist",
+      "item_format": "S2MemMap",
       "accessor_config": {
         "target_type": "l0_mapping/types/bool"
       },
@@ -89,7 +89,7 @@
       "short_name": "dpc_packet_completeness_detectorYY_bandXX",
       "source_path": "GRANULE/S2*_DYY_*/IMG_DATA/S2*_DYY_BXX.bin:(1,2,1)",
       "target_path": "/conditions/detectorYY/bandXX/dpc/packet_completeness",
-      "item_format": "S2L0packetlist",
+      "item_format": "S2MemMap",
       "accessor_config": {
         "target_type": "l0_mapping/types/bool"
       },
@@ -138,7 +138,7 @@
       "short_name": "dpc_packet_validity_detectorYY_bandXX",
       "source_path": "GRANULE/S2*_DYY_*/IMG_DATA/S2*_DYY_BXX.bin:(2,3,1)",
       "target_path": "/conditions/detectorYY/bandXX/dpc/packet_validity",
-      "item_format": "S2L0packetlist",
+      "item_format": "S2MemMap",
       "accessor_config": {
         "target_type": "l0_mapping/types/bool"
       },
@@ -187,7 +187,7 @@
       "short_name": "packet_sequence_count_detectorYY_bandXX",
       "source_path": "GRANULE/S2*_DYY_*/IMG_DATA/S2*_DYY_BXX.bin:(178,192,14)",
       "target_path": "/coordinates/detectorYY/bandXX/packet_sequence_count",
-      "item_format": "S2L0packetlist",
+      "item_format": "S2MemMap",
       "accessor_config": {
         "target_type": "l0_mapping/types/uint16"
       },
@@ -235,7 +235,7 @@
       "short_name": "dfep_packet_length_detectorYY_bandXX",
       "source_path": "GRANULE/S2*_DYY_*/IMG_DATA/S2*_DYY_BXX.bin:(80,96,16)",
       "target_path": "/conditions/detectorYY/bandXX/dfep/packet_length",
-      "item_format": "S2L0packetlist",
+      "item_format": "S2MemMap",
       "accessor_config": {
         "target_type": "l0_mapping/types/uint16"
       },
@@ -284,7 +284,7 @@
       "short_name": "user_data_detectorYY_bandXX",
       "source_path": "GRANULE/S2*_DYY_*/IMG_DATA/S2*_DYY_BXX.bin:(0 ,None, -1)",
       "target_path": "/measurements/detectorYY/bandXX/user_data",
-      "item_format": "S2L0packetlist",
+      "item_format": "S2MemMap",
       "accessor_config": {
         "target_type": "l0_mapping/types/var_bytearray"
       },
@@ -338,7 +338,7 @@
       "short_name": "anc_data_SZZ",
       "source_path": "ANC_DATA/S2*_SZZ*.bin:(0 ,None, -1)",
       "target_path": "/conditions/anc_data/SZZ/user_data",
-      "item_format": "S2L0packetlist",
+      "item_format": "S2MemMap",
       "accessor_config": {
         "target_type": "l0_mapping/types/var_bytearray"
       },
@@ -391,7 +391,7 @@
       "short_name": "dpc_packet_to_be_ignored_anc_data_SZZ",
       "source_path": "ANC_DATA/S2*_SZZ*.bin:(0,1,1)",
       "target_path": "/conditions/anc_data/SZZ/dpc/packet_to_be_ignored",
-      "item_format": "S2L0packetlist",
+      "item_format": "S2MemMap",
       "accessor_config": {
         "target_type": "l0_mapping/types/bool"
       },
@@ -444,7 +444,7 @@
       "short_name": "dpc_packet_completeness_anc_data_SZZ",
       "source_path": "ANC_DATA/S2*_SZZ*.bin:(1,2,1)",
       "target_path": "/conditions/anc_data/SZZ/dpc/packet_completeness",
-      "item_format": "S2L0packetlist",
+      "item_format": "S2MemMap",
       "accessor_config": {
         "target_type": "l0_mapping/types/bool"
       },
@@ -497,7 +497,7 @@
       "short_name": "dpc_packet_validity_anc_data_SZZ",
       "source_path": "ANC_DATA/S2*_SZZ*.bin:(2,3,1)",
       "target_path": "/conditions/anc_data/SZZ/dpc/packet_validity",
-      "item_format": "S2L0packetlist",
+      "item_format": "S2MemMap",
       "accessor_config": {
         "target_type": "l0_mapping/types/bool"
       },
@@ -550,7 +550,7 @@
       "short_name": "packet_sequence_count_anc_data_SZZ",
       "source_path": "ANC_DATA/S2*_SZZ*.bin:(178,192,14)",
       "target_path": "/coordinates/anc_data/SZZ/packet_sequence_count",
-      "item_format": "S2L0packetlist",
+      "item_format": "S2MemMap",
       "accessor_config": {
         "target_type": "l0_mapping/types/uint16"
       },
@@ -602,7 +602,7 @@
       "short_name": "dfep_packet_length_anc_data_SZZ",
       "source_path": "ANC_DATA/S2*_SZZ*.bin:(80,96,16)",
       "target_path": "/conditions/anc_data/SZZ/dfep/packet_length",
-      "item_format": "S2L0packetlist",
+      "item_format": "S2MemMap",
       "accessor_config": {
         "target_type": "l0_mapping/types/uint16"
       },

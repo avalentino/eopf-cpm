@@ -720,6 +720,7 @@ class SafeMappingManager:
                 accessor_local_path = accessor_source_split[1]
             else:
                 accessor_local_path = conf.get("local_path")
+            self.LOGGER.debug(f"Getting accessor for {accessor_file_regex} with conf {conf}")
             accessor = self._get_accessor(
                 accessor_file_regex,
                 conf[self.CONFIG_FORMAT],
@@ -871,10 +872,7 @@ class SafeMappingManager:
                     accessor_parent = self._fs_map_access.fs.sep.join([self._fs_map_access.root, parent_path])
                     self._fs_map_access.fs.makedirs(accessor_parent, exist_ok=True)
 
-                mapped_accessor = self._accessor_factory.get_accessor(
-                    accessor_file,
-                    item_format,
-                )
+                mapped_accessor = self._accessor_factory.get_accessor(accessor_file, item_format, **accessor_config)
             mapped_accessor.open(mode=self._mode, **accessor_config, **self._open_kwargs)
         except NotImplementedError:
             mapped_accessor = None
@@ -955,12 +953,19 @@ class SafeMappingManager:
             config_declarations = dict()
 
         # The reduce allow us to do a get item on a nested directory using a split path.
-        accessor_config = {
-            config_key: reduce(dict.get, partition_eo_path(config_path), config_definitions)  # type: ignore[arg-type]
-            for config_key, config_path in config_declarations.items()
-        }
+        try:
+            accessor_config = {
+                config_key: reduce(dict.get, partition_eo_path(config_path), config_definitions)  # type: ignore[arg-type]
+                for config_key, config_path in config_declarations.items()
+                if isinstance(config_path, (str, bytes, os.PathLike))
+            }
+        except TypeError as e:
+            raise TypeError("error in " + str(e)) from e
 
-        config[self.CONFIG_ACCESSOR_ID] = frozenset(config_declarations.items())
+        try:
+            config[self.CONFIG_ACCESSOR_ID] = frozenset(config_declarations.items())
+        except TypeError as e:
+            raise TypeError("error in " + str(e)) from e
         config[self.CONFIG_ACCESSOR_CONFIG] = accessor_config
 
     def _get_accessor(

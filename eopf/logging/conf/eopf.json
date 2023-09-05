@@ -7,11 +7,6 @@
             "propagate" : 1
         }
     },
-    "accessors": {
-        "memmap": {
-            "packet_cache_size" : 5000
-        }
-    },
     "formatters": {
         "console": {
             "format": "%(asctime)s - %(name)s : [%(levelname)s] %(module)s : %(funcName)s :: %(message)s"

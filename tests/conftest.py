@@ -14,6 +14,7 @@ from distributed.utils_test import (  # noqa # pylint: disable=unused-import
     cluster_fixture,
     loop,
 )
+from eopf import EOLogging
 from hypothesis import HealthCheck, settings
 
 from eopf.triggering.dask_configuration.dask_utils import init_from_configuration
@@ -793,10 +794,14 @@ def setup_log_and_conf(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED
     conf.register_requested_param("logging_folder", FOLDER_WITH_LOGGING_CONFIGS)
     conf.register_requested_param("logging_level", "DEBUG")
     conf.register_requested_param("qualitycontrol_folder", os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"))
+    eo_logging = EOLogging()
+    eo_logging.reset()
+    eo_logging.get_logger("eopf")
 
     yield
 
     conf.clear_loaded_configurations()
+    eo_logging.reset()
 
 
 @pytest.fixture

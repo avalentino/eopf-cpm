@@ -1,8 +1,10 @@
+import logging
 from logging import CRITICAL, DEBUG, ERROR, INFO, NOTSET, WARNING, Logger
 from pathlib import Path
 
 import pytest
 
+from eopf.config.conf import conf_loader
 from eopf.exceptions import LoggingConfigurationDirDoesNotExist
 from eopf.exceptions.warnings import (
     LoggingLevelIsNoneStandard,
@@ -32,9 +34,9 @@ def test_non_existent_cfg_dir():
     initial_conf_path = EOLogging().get_cfg_dir()
     test_factory = EOLogging()
     with pytest.raises(LoggingConfigurationDirDoesNotExist):
-        test_factory.set_cfg_dir("/tmp/does_not_exist")
+        test_factory.set_default_cfg_dir("/tmp/does_not_exist")
     # reset the path to avoid impacting other tests
-    test_factory.set_cfg_dir(initial_conf_path)
+    test_factory.set_default_cfg_dir(initial_conf_path)
 
 
 @pytest.mark.unit
@@ -71,10 +73,10 @@ def test_register_cfg_dir_with_no_log_configurations():
     test_factory = EOLogging()
     test_dir_path = Path(__file__).parent
     with pytest.raises(NoLoggingConfigurationFile):
-        test_factory.set_cfg_dir(test_dir_path)
+        test_factory.set_default_cfg_dir(test_dir_path)
 
     # reset the path to avoid impacting other tests
-    test_factory.set_cfg_dir(initial_conf_path)
+    test_factory.set_default_cfg_dir(initial_conf_path)
 
 
 @pytest.mark.parametrize(
@@ -92,7 +94,7 @@ def test_override_log_cfg_level_with_standard_level_value(expected_log_level: in
     """Test the override log level functionaly of the get_logger"""
 
     logger = EOLogging().get_logger(level=expected_log_level)
-    assert logger.level == expected_log_level
+    assert logger.getEffectiveLevel() == expected_log_level
 
 
 @pytest.mark.parametrize(
@@ -124,6 +126,10 @@ def test_override_log_cfg_level_with_none_and_notset(given_log_level: int):
 
     # test_override_log_cfg_level_with_standard_level_value modies the log level to CRITICAL
     # hence, we expect that the log value will remain CRITICAL
-    expected_log_level = CRITICAL
+    if conf_loader().has_value("logging_level"):
+        expected_log_level: int = logging.getLevelName(conf_loader().logging_level.upper())
+    else:
+        expected_log_level = CRITICAL
+
     logger = EOLogging().get_logger(level=given_log_level)
     assert logger.level == expected_log_level

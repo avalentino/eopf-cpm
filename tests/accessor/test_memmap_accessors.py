@@ -55,7 +55,6 @@ def test_fixed_memmap_open_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
 
     fixed_memmap_accesssor.open(target_type="bytearray")
     numpy_array = fixed_memmap_accesssor[0:144:30].data.compute()
-    print(numpy_array.shape)
     assert numpy_array.shape[1] == 18
     assert numpy_array.shape[0] == 13635
     assert np.allclose(numpy_array[0], [0, 0, 30, 170, 0, 0, 67, 251, 0, 3, 190, 187, 30, 170, 1, 83, 17, 122])
@@ -78,7 +77,6 @@ def test_memmap_to_attr(EMBEDED_TEST_DATA_FOLDER: str):
         "hh_receive_channel_id": "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-059698-annot.dat:(172,176,4):scalar_uint8",
     }
     memmap_to_att_accesssor.open(types_mapping={"scalar_uint8": "s_uint8"}, mapping=attr_mapping)
-    print(memmap_to_att_accesssor["/"].attrs)
     assert len(memmap_to_att_accesssor["/"].attrs) == 1
     assert memmap_to_att_accesssor["/"].attrs["hh_receive_channel_id"] == 0
     memmap_to_att_accesssor.close()
@@ -99,8 +97,6 @@ def test_memmap_open_uint16(EMBEDED_TEST_DATA_FOLDER: str):
 
     memmap_accesssor.open(target_type="uint16")
     numpy_array = memmap_accesssor[352:368:16].data.compute()
-    print(numpy_array.shape)
-    print(numpy_array[0])
     assert numpy_array[0] == 16355
     assert numpy_array.shape[0] == 2
     memmap_accesssor.close()
@@ -122,8 +118,6 @@ def test_memmap_open_var_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
 
     memmap_accesssor.open(target_type="var_bytearray")
     numpy_array = memmap_accesssor[544:None:-1].data.compute()
-    print(numpy_array.shape)
-    print(numpy_array[0])
     assert numpy_array.shape[1] == 6
     assert numpy_array.shape[0] == 2
     assert np.allclose(numpy_array[0], [0, 0, 30, 170, 0, 0, 67, 251, 0, 3, 190, 187, 30, 170, 1, 83, 17, 122])
@@ -145,8 +139,6 @@ def test_memmap_open_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
 
     memmap_accesssor.open(target_type="bytearray")
     numpy_array = memmap_accesssor[472:520:48].data.compute()
-    print(numpy_array.shape)
-    print(numpy_array[0])
     assert numpy_array.shape[1] == 6
     assert numpy_array.shape[0] == 2
     assert np.allclose(numpy_array[0], [101, 0, 0, 0, 0, 0])
@@ -174,8 +166,6 @@ def test_s2memmap_open_uint16(EMBEDED_TEST_DATA_FOLDER: str):
 
     memmap_accesssor.open(target_type="uint16")
     numpy_array = memmap_accesssor[178:192:14].data.compute()
-    print(numpy_array.shape)
-    print(numpy_array[0])
     # packet sequence count is from 0 to nb_packets
     assert numpy_array[0] == 0
     assert numpy_array[23] == 23
@@ -198,8 +188,6 @@ def test_s2memmap_open_var_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
 
     memmap_accesssor.open(target_type="var_bytearray")
     numpy_array = memmap_accesssor[544:None:-1].data.compute()
-    print(numpy_array.shape)
-    print(numpy_array[0])
     assert numpy_array.shape[1] == 11784
     assert numpy_array.shape[0] == 24
     # testing the first 18 elements only
@@ -222,8 +210,6 @@ def test_s2memmap_open_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
 
     memmap_accesssor.open(target_type="bytearray")
     numpy_array = memmap_accesssor[472:520:48].data.compute()
-    print(numpy_array.shape)
-    print(numpy_array[0])
     assert numpy_array.shape[1] == 6
     assert numpy_array.shape[0] == 24
     assert np.allclose(numpy_array[0], [0, 0, 0, 197, 0, 102])
@@ -245,8 +231,6 @@ def test_s2memmap_open_scalar_uint16(EMBEDED_TEST_DATA_FOLDER: str):
 
     memmap_accesssor.open(target_type="s_uint16")
     numpy_array = memmap_accesssor[178:192:14].data.compute()
-    print(numpy_array.shape)
-    print(numpy_array[0])
     # packet sequence count is from 0 to nb_packets
     assert numpy_array[0] == 0
     assert numpy_array.shape[0] == 1

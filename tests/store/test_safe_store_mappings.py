@@ -769,6 +769,15 @@ def test_subset_of_product(
         (lazy_fixture("S3_SL_2_LST_ZIP"), lazy_fixture("S3_SL_2_LST_MAPPING"), []),
         (lazy_fixture("S3_SY_2_SYN_ZIP"), lazy_fixture("S3_SY_2_SYN_MAPPING"), []),
         (
+            lazy_fixture("S2_L0"),
+            lazy_fixture("S2_L0_MAPPING"),
+            [
+                '/history/3/inputs/used GRI file list',
+                '/history/2/inputs/used GRI file list',
+                '/history/4/inputs/used GRI file list',
+            ],
+        ),
+        (
             lazy_fixture("S2_MSIL1C_ZIP"),
             lazy_fixture("S2_MSIL1C_MAPPING"),
             [

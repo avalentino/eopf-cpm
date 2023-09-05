@@ -1,6 +1,6 @@
 {
   "recognition":{
-     "filename_pattern":"S3._ALT_.+_0_.*SEN3|S3ALTL0_.*",
+     "filename_pattern":"S3._SR_0_.*SEN3|S3ALTL0_.*",
      "product_type":"S3ALTL0_",
      "version":"TODO"
   },
@@ -274,6 +274,16 @@
         }
      },
      {
+         "short_name": "other_metadata",
+         "target_path": "",
+         "source_path": "ISPData.dat",
+         "item_format": "MemMapToAttrAccessor",
+         "accessor_config": {
+            "mapping": "other_metadata",
+            "types_mapping": "annotation_mapping/types"
+         }
+     },
+     {
         "short_name":"other_metadata",
         "target_path":"",
         "source_path":"xfdumanifest.xml",
@@ -427,11 +437,11 @@
         "type":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:type",
         "duration":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:duration)"
      },
-		 "packet_version_number":"ISPData.dat:(0,3,3)",
-		 "packet_type":"ISPData.dat:(3,4,1)",
-		 "datafield_header_flag":"ISPData.dat:(4,5,1)",
-		 "grouping_flags":"ISPData.dat:(16,18,2)",
-		 "pus_version":"ISPData.dat:(49,56,3)"
+     "packet_version_number":"ISPData.dat:(0,3,3):scalar_uint8",
+     "packet_type":"ISPData.dat:(3,4,1):scalar_uint8",
+     "datafield_header_flag":"ISPData.dat:(4,5,1):scalar_bool",
+	 "grouping_flags":"ISPData.dat:(16,18,2):scalar_uint8",
+     "pus_version":"ISPData.dat:(49,56,3):scalar_uint8"
   },
 
   "manifest_template_path": {

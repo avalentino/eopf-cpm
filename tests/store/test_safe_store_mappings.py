@@ -763,6 +763,10 @@ def test_subset_of_product(
     "product_path, map_path, optional_attrs",
     [
         # fmt: off
+        (lazy_fixture("S3_L0_OL"), lazy_fixture("S3_L0_OL_MAPPING"), []),
+        (lazy_fixture("S3_L0_SL"), lazy_fixture("S3_L0_SL_MAPPING"), []),
+        (lazy_fixture("S3_L0_MW"), lazy_fixture("S3_L0_MW_MAPPING"), []),
+        (lazy_fixture("S3_L0_SR"), lazy_fixture("S3_L0_SR_MAPPING"), []),
         (lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), []),
         (lazy_fixture("S3_OL_2_ZIP"), lazy_fixture("S3_OL_2_MAPPING"), []),
         (lazy_fixture("S3_SL_1_RBT_ZIP"), lazy_fixture("S3_SL_1_RBT_MAPPING"), []),
@@ -771,11 +775,7 @@ def test_subset_of_product(
         (
             lazy_fixture("S2_L0"),
             lazy_fixture("S2_L0_MAPPING"),
-            [
-                '/history/3/inputs/used GRI file list',
-                '/history/2/inputs/used GRI file list',
-                '/history/4/inputs/used GRI file list',
-            ],
+            [],
         ),
         (
             lazy_fixture("S2_MSIL1C_ZIP"),

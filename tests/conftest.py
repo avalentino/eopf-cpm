@@ -14,9 +14,9 @@ from distributed.utils_test import (  # noqa # pylint: disable=unused-import
     cluster_fixture,
     loop,
 )
-from eopf import EOLogging
 from hypothesis import HealthCheck, settings
 
+from eopf import EOLogging
 from eopf.triggering.dask_configuration.dask_utils import init_from_configuration
 
 from .data_retrieval import EMBEDED_TEST_DATA_PATH, MAPPING_PATH, TEST_DATA_PATH

@@ -67,6 +67,16 @@ class EOLogging(object):
         self.register_default_conf = True
         self.default_conf_loaded = False
 
+    @property
+    def config_dict(self) -> dict[str, Path]:
+        """
+
+        Returns the dictionary of loaded files
+        -------
+
+        """
+        return self._cfgs
+
     @staticmethod
     def setup_basic_config(level: Optional[int], format: Optional[str], file: Optional[str]) -> None:
         from eopf.exceptions.warnings import LoggingLevelIsNoneStandard
@@ -129,11 +139,7 @@ class EOLogging(object):
 
         if url is None:
             """Set the default config dir according to the eopf configuration folder if none given"""
-            conf = conf_loader()
-            if conf.has_value("logging_folder"):
-                self.default_cfg_dir = Path(conf.logging_folder)
-            else:
-                self.default_cfg_dir = self.DEFAULT_CFG_DIR
+            self.default_cfg_dir = self.get_default_cfg_dir()
         elif not isinstance(url, Path):
             self.default_cfg_dir = Path(url)
         else:
@@ -142,6 +148,15 @@ class EOLogging(object):
             raise LoggingConfigurationDirDoesNotExist("The logging configuration directory must exist")
         self.enable_default_conf()
         self.register_cfg_dir(self.default_cfg_dir, True)
+
+    def get_default_cfg_dir(self) -> Path:
+        if self.default_cfg_dir is None:
+            conf = conf_loader()
+            if conf.has_value("logging_folder"):
+                self.default_cfg_dir = Path(conf.logging_folder)
+            else:
+                self.default_cfg_dir = self.DEFAULT_CFG_DIR
+        return self.default_cfg_dir
 
     def register_cfg(self, cfg_name: str, cfg_path: Union[Path, str]) -> None:
         """Register a logger configuration by name and path
@@ -215,9 +230,6 @@ class EOLogging(object):
         """
         from eopf.exceptions.warnings import NoLoggingConfigurationFile
 
-        # remove current configurations
-        self._cfgs = {}
-
         # register the configurations in the cfg_dir
         configuration_present = False
         if cfg_dir is not None:
@@ -259,12 +271,6 @@ class EOLogging(object):
             dictConfig(cfg)
         except Exception as e:
             raise LoggingDictConfigurationIsNotValid(f"Invalid configuration, reason: {e}")
-
-    def get_cfg_dir(self) -> Path:
-        if self.default_cfg_dir is None:
-            return Path()
-        else:
-            return self.default_cfg_dir
 
     def get_cfg_path(self, cfg_name: str) -> Path:
         """Retrieve a logger configuration path by its name

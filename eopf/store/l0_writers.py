@@ -13,8 +13,13 @@ class L0Writers:
         filename = Path(url)
         filename.mkdir(parents=True, exist_ok=True)
 
-        ispdat = MemMap(url + "/ISPData.dat")
-        ispdat.buildbuffer(np.asarray(source["/conditions/packet_data_length"].data))
+        ispdat = MemMap(url + "/ISPData.dat",
+            primary_header_length=6,
+            ancillary_header_length=0,
+            packet_length_start_position=4,
+            packet_length_stop_position=6,)
+        ispdat.build_buffer(np.asarray(source["conditions/hh/packet_data_length_hh"].data))
+        
 
         ispdat.writekey(0, 3, np.asarray(source.attrs["packet_version"]), "s_uint8")
         ispdat.writekey(3, 1, np.asarray(source.attrs["packet_type"]), "s_uint8")
@@ -112,7 +117,13 @@ class L0Writers:
 
         for name in bandNames:
             file_name = file_name_pattern.replace("{idx}", name) + ".bin"
-            ispdat = MultipleFileMemMap([str(out_dir.joinpath(file_name))])
+            ispdat = MultipleFileMemMap(
+                [str(out_dir.joinpath(file_name))],
+                primary_header_length=6,
+                ancillary_header_length=20,
+                packet_length_start_position=10,
+                packet_length_stop_position=12,
+            )
             ispdat.build_buffer(np.asarray(source["/conditions/band" + name + "/dfep/packet_length"].data))
 
             ispdat.writekey(
@@ -306,8 +317,14 @@ class L0Writers:
 
         if L0Writers.exists(source, "/conditions/hh/packet_sequence_count_hh"):
             file_name = file_name_pattern.replace("{polarisation}", "hh") + ".dat"
-            ispdat_hh = MemMap(str(out_dir.joinpath(file_name)))
-            ispdat_hh.buildbuffer(np.asarray(source["/conditions/hh/packet_data_length_hh"].data))
+            ispdat_hh = MemMap(
+                str(out_dir.joinpath(file_name)),
+                primary_header_length=6,
+                ancillary_header_length=0,
+                packet_length_start_position=4,
+                packet_length_stop_position=6,
+            )
+            ispdat_hh.build_buffer(np.asarray(source["/conditions/hh/packet_data_length_hh"].data))
 
             ispdat_hh.writekey(0, 3, np.asarray(source.attrs["packet_version"]), "s_uint8")
             ispdat_hh.writekey(3, 1, np.asarray(source.attrs["packet_type"]), "s_bool")
@@ -546,8 +563,14 @@ class L0Writers:
 
         if L0Writers.exists(source, "/conditions/hv/packet_sequence_count_hv"):
             file_name = file_name_pattern.replace("{polarisation}", "hv") + ".dat"
-            ispdat_hv = MemMap(str(out_dir.joinpath(file_name)))
-            ispdat_hv.buildbuffer(np.asarray(source["/conditions/hv/packet_data_length_hv"].data))
+            ispdat_hv = MemMap(
+                str(out_dir.joinpath(file_name)),
+                primary_header_length=6,
+                ancillary_header_length=0,
+                packet_length_start_position=4,
+                packet_length_stop_position=6,
+            )
+            ispdat_hv.build_buffer(np.asarray(source["/conditions/hv/packet_data_length_hv"].data))
 
             ispdat_hv.writekey(0, 3, np.asarray(source.attrs["packet_version"]), "s_uint8")
             ispdat_hv.writekey(3, 1, np.asarray(source.attrs["packet_type"]), "s_bool")
@@ -787,8 +810,14 @@ class L0Writers:
 
         if L0Writers.exists(source, "/conditions/vv/packet_sequence_count_vv"):
             file_name = file_name_pattern.replace("{polarisation}", "vv") + ".dat"
-            ispdat_vv = MemMap(str(out_dir.joinpath(file_name)))
-            ispdat_vv.buildbuffer(np.asarray(source["/conditions/vv/packet_data_length_vv"].data))
+            ispdat_vv = MemMap(
+                str(out_dir.joinpath(file_name)),
+                primary_header_length=6,
+                ancillary_header_length=0,
+                packet_length_start_position=4,
+                packet_length_stop_position=6,
+            )
+            ispdat_vv.build_buffer(np.asarray(source["/conditions/vv/packet_data_length_vv"].data))
 
             ispdat_vv.writekey(0, 3, np.asarray(source.attrs["packet_version"]), "s_uint8")
             ispdat_vv.writekey(3, 1, np.asarray(source.attrs["packet_type"]), "s_bool")
@@ -1028,8 +1057,14 @@ class L0Writers:
 
         if L0Writers.exists(source, "/conditions/vh/packet_sequence_count_vh"):
             file_name = file_name_pattern.replace("{polarisation}", "vh") + ".dat"
-            ispdat_vh = MemMap(str(out_dir.joinpath(file_name)))
-            ispdat_vh.buildbuffer(np.asarray(source["/conditions/vh/packet_data_length_vh"].data))
+            ispdat_vh = MemMap(
+                str(out_dir.joinpath(file_name)),
+                primary_header_length=6,
+                ancillary_header_length=0,
+                packet_length_start_position=4,
+                packet_length_stop_position=6,
+            )
+            ispdat_vh.build_buffer(np.asarray(source["/conditions/vh/packet_data_length_vh"].data))
 
             ispdat_vh.writekey(0, 3, np.asarray(source.attrs["packet_version"]), "s_uint8")
             ispdat_vh.writekey(3, 1, np.asarray(source.attrs["packet_type"]), "s_bool")

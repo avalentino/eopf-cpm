@@ -31,7 +31,7 @@ def test_correct_return_conf():
 @pytest.mark.unit
 def test_non_existent_cfg_dir():
     """Test that when setting the cfg dir with a non-existent dir it raises LoggingConfigurationDirDoesNotExist"""
-    initial_conf_path = EOLogging().get_cfg_dir()
+    initial_conf_path = EOLogging().get_default_cfg_dir()
     test_factory = EOLogging()
     with pytest.raises(LoggingConfigurationDirDoesNotExist):
         test_factory.set_default_cfg_dir("/tmp/does_not_exist")
@@ -69,7 +69,7 @@ def test_register_cfg_with_incorrect_file_extension():
 def test_register_cfg_dir_with_no_log_configurations():
     """Test that when setting the cfg dir with a non-existent dir it raises NoLoggingConfigurationFile"""
 
-    initial_conf_path = EOLogging().get_cfg_dir()
+    initial_conf_path = EOLogging().get_default_cfg_dir()
     test_factory = EOLogging()
     test_dir_path = Path(__file__).parent
     with pytest.raises(NoLoggingConfigurationFile):

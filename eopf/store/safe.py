@@ -960,7 +960,9 @@ class SafeMappingManager:
             # This parts is used to resolve the path : for example "target_type":"l0_mapping/types/var_bytearray"
             # to resolve "l0_mapping/types/var_bytearray" in the json file
             accessor_config = {
-                config_key: reduce(dict.get, partition_eo_path(config_path), json_complete_file)
+                config_key: reduce(
+                    dict.get, partition_eo_path(config_path), json_complete_file  # type: ignore[arg-type]
+                )
                 for config_key, config_path in config_declarations.items()
                 if isinstance(config_path, (str, bytes, os.PathLike))
             }

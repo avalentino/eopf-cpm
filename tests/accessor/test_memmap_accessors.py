@@ -2,10 +2,13 @@ import os
 
 import numpy as np
 import pytest
-from numpy import uint16
 
-from eopf.accessor.memmap_accessors import FixedMemMapAccessor, MemMapToAttrAccessor, MemMapAccessor, S2MemMapAccessor
-from pytest_lazyfixture import lazy_fixture
+from eopf.accessor.memmap_accessors import (
+    FixedMemMapAccessor,
+    MemMapAccessor,
+    MemMapToAttrAccessor,
+    S2MemMapAccessor,
+)
 
 
 @pytest.mark.unit
@@ -74,7 +77,8 @@ def test_memmap_to_attr(EMBEDED_TEST_DATA_FOLDER: str):
         packet_length_stop_position=6,
     )
     attr_mapping = {
-        "hh_receive_channel_id": "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-059698-annot.dat:(172,176,4):scalar_uint8",
+        "hh_receive_channel_id": "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-"
+        "059698-annot.dat:(172,176,4):scalar_uint8",
     }
     memmap_to_att_accesssor.open(types_mapping={"scalar_uint8": "s_uint8"}, mapping=attr_mapping)
     assert len(memmap_to_att_accesssor["/"].attrs) == 1

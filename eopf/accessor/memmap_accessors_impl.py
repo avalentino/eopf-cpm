@@ -1,10 +1,9 @@
 import ctypes
 from pathlib import Path
-from typing import Any, BinaryIO, Optional, List
+from typing import Any, List, Optional
 
 import dask
 import numpy as np
-from numpy import ndarray
 
 from eopf.config.conf import EOPFConfiguration, register_requested_parameter
 from eopf.logging import EOLogging
@@ -276,7 +275,7 @@ class MultipleFileMemMap:
             # General case
             output_packets = self._n_packets
             parameter = np.zeros(output_packets, dtype=output_type)
-            shape = (output_packets,)
+            shape_one = (output_packets,)
             start_byte = offset_in_bits // 8
             end_byte = (offset_in_bits + length_in_bits - 1) // 8 + 1
             shift = end_byte * 8 - (offset_in_bits + length_in_bits)
@@ -297,7 +296,7 @@ class MultipleFileMemMap:
                                 start_byte,
                                 count,
                                 slice(k, k + nb_packet_loaded),
-                                shape,
+                                shape_one,
                                 output_type,
                                 mask,
                                 shift,

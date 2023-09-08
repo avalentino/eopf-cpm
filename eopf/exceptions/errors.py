@@ -1,66 +1,32 @@
-class EOObjectExistError(Exception):
-    """Raised by `EOContainer` when you redefine an existing key"""
+"""
+
+General exceptions
+
+"""
 
 
-class EOObjectMultipleParentError(Exception):
-    """Raised by `EOObject` with already set parent and
-    manipulate them in context with an other one"""
-
-
-class InvalidProductError(Exception):
-    """Raised when trying to manipulate a product without valid requirements"""
+class MissingArgumentError(Exception):
+    """Raised when missing an argument on a function call"""
 
 
 class MissingConfigurationParameter(Exception):
     """Raised when object configuration is not set"""
 
 
-class StoreNotDefinedError(Exception):
-    """Raised when store is None in the given context"""
-
-
-class StoreNotOpenError(Exception):
-    """Raised when access to a closed store"""
-
-
-class AccessorNotDefinedError(Exception):
-    """Raised when accessor is None in the given context"""
-
-
-class AccessorNotOpenError(Exception):
-    """Raised when access to a closed accessor"""
+class NetcdfIncompatibilityError(Exception):
+    """Raised when a request is incompatible with the netcdf format/libs"""
 
 
 class XmlParsingError(Exception):
     """Raised when xml have different structure has expected"""
 
 
+class XmlXpathError(Exception):
+    """Raised when an error occurs on an XPath query"""
+
+
 class JSONParsingError(Exception):
     """Raised when json have a non valid structure"""
-
-
-class LoggingConfigurationDirDoesNotExist(Exception):
-    """When the preset or given logging directory does not exist"""
-
-
-class LoggingConfigurationFileTypeNotSupported(Exception):
-    """When the logging file name does not have a .conf or .yaml extension"""
-
-
-class LoggingConfigurationNotRegistered(Exception):
-    """When a given logging configuration name is not registered"""
-
-
-class LoggingConfigurationFileIsNotValid(Exception):
-    """When a given logging configuration file .conf/.yaml cannot be applied"""
-
-
-class DaskProfilerError(Exception):
-    """When the dask_profiler raises any error"""
-
-
-class SingleThreadProfilerError(Exception):
-    """When the single_thread_profiler raises any error"""
 
 
 class FormattingError(Exception):
@@ -75,33 +41,209 @@ class XmlManifestNetCDFError(Exception):
     """When trying to compile the manifest from NetCDF data (s3)"""
 
 
-class EOPCConfigFactoryNoDefaultConfiguration(Exception):
-    """When their is no default configuration for the given product type"""
+class DaskProfilerError(Exception):
+    """When the dask_profiler raises any error"""
 
 
-class EOPCConfigFactoryAlreadyDefaultConfiguration(Exception):
-    """When their is already a default configuration for the given product type"""
+class SingleThreadProfilerError(Exception):
+    """When the single_thread_profiler raises any error"""
 
 
-class EOTriggeringConfigurationError(Exception):
-    """When Trigger configuration file is miss prepare"""
+class EOPathError(Exception):
+    """Raised by any eopath error handling"""
 
 
-class EOProgressConfigurationError(Exception):
-    """When Progress configuration was not set"""
+"""
+
+EOProduct exceptions
+"""
 
 
-class EOProgressStepProgress(Exception):
-    """When the sum of each progress step is not sum _max_progress"""
+class EOProductError(Exception):
+    """Parent class of product Exception"""
 
 
-class ProductNotLoaded(Exception):
+class EOContainerExistError(EOProductError):
+    """Raised by `EOContainer` when you redefine an existing key"""
+
+
+class EOContainerResolutionError(EOProductError):
+    """Raised by EOContainer when an issue with resolution occurs"""
+
+
+class EOContainerInvalidRequestError(EOProductError):
+    """When a bad request have been done in eocontainer"""
+
+
+class EOVariableSubSetError(EOProductError):
+    """Raised by EOVariable when an error occurs when doing subsetting"""
+
+
+class EOVariableInvalidDimensionsError(EOProductError):
+    """Raised when an invalid dimension is detected"""
+
+
+class EOObjectMultipleParentError(EOProductError):
+    """Raised by `EOObject` with already set parent and
+    manipulate them in context with an other one"""
+
+
+class InvalidProductError(EOProductError):
+    """Raised when trying to manipulate a product without valid requirements"""
+
+
+class ProductNotLoaded(EOProductError):
     """Raised when compute is called on an EOProduct that was not loaded"""
 
 
-class StoreMissingAttr(Exception):
+"""
+Store Exceptions
+"""
+
+
+class EOStoreException(Exception):
+    """Parent exception for all store exceptions"""
+
+
+class EOStoreInvalidRequestError(EOStoreException):
+    """When a bad request have been done in an eo store"""
+
+
+class MappingAccessorNotFoundError(EOStoreException):
+    """Raised when the corresponding accessor is not found"""
+
+
+class MappingMissingError(EOStoreException):
+    """Raised when no mapping have been found for a product type"""
+
+
+class MappingConfigurationError(EOStoreException):
+    """Raised when an error occurs while retrieving an accessor config from the mapping"""
+
+
+class EOSafeStoreInvalidPathError(EOStoreException):
+    """Raised when a requested path doesn't exists in the store"""
+
+
+class EOCogStoreInvalidPathError(EOStoreException):
+    """Raise when a invalid path to a group/variable is requested"""
+
+
+class EOStoreFactoryNoRegisteredStoreError(EOStoreException):
+    """Raised when no store can be provided"""
+
+
+class StoreNotDefinedError(EOStoreException):
+    """Raised when store is None in the given context"""
+
+
+class StoreNotOpenError(EOStoreException):
+    """Raised when access to a closed store"""
+
+
+class StoreMissingAttr(EOStoreException):
     """Raised when a store does not have defined an attribute"""
 
 
-class LoggingDictConfigurationInvalid(Exception):
+"""
+
+Accessors exceptions
+"""
+
+
+class AccessorError(Exception):
+    """Parent exception on all accessor exceptions"""
+
+
+class AccessorNotDefinedError(AccessorError):
+    """Raised when accessor is None in the given context"""
+
+
+class AccessorNotOpenError(AccessorError):
+    """Raised when access to a closed accessor"""
+
+
+class AccessorInvalidRequestError(AccessorError):
+    """Raised whan an invalid request is done on an accessor for example non existing path"""
+
+
+"""
+Logging Exceptions
+"""
+
+
+class LoggingError(Exception):
+    """ " Parent exception for all logging excepions"""
+
+
+class LoggingConfigurationDirDoesNotExist(LoggingError):
+    """When the preset or given logging directory does not exist"""
+
+
+class LoggingConfigurationFileTypeNotSupported(LoggingError):
+    """When the logging file name does not have a .conf or .yaml extension"""
+
+
+class LoggingConfigurationNotRegistered(LoggingError):
+    """When a given logging configuration name is not registered"""
+
+
+class LoggingConfigurationFileIsNotValid(LoggingError):
+    """When a given logging configuration file .conf/.yaml cannot be applied"""
+
+
+class LoggingDictConfigurationInvalid(LoggingError):
     """Raised when the logging configuration given as dict is not valid"""
+
+
+"""
+QualityControl Exceptions
+
+"""
+
+
+class EOQCError(Exception):
+    """Parent class of Quality control Exceptions"""
+
+
+class EOQCConfigFactoryNoDefaultConfiguration(EOQCError):
+    """When their is no default configuration for the given product type"""
+
+
+class EOQCConfigFactoryAlreadyDefaultConfiguration(EOQCError):
+    """When their is already a default configuration for the given product type"""
+
+
+"""
+Triggering Exceptions
+
+"""
+
+
+class TriggeringError(Exception):
+    """Parent class of Triggering Exceptions"""
+
+
+class TriggeringConfigurationError(TriggeringError):
+    """When Trigger configuration file is miss prepare"""
+
+
+class TriggeringInternalError(TriggeringError):
+    """Raised when an internal error occurs in triggering"""
+
+
+"""
+Tracing Exceptions
+"""
+
+
+class TracingError(Exception):
+    """Parent class of Triggering Exceptions"""
+
+
+class ProgressConfigurationError(TracingError):
+    """When Progress configuration was not set"""
+
+
+class ProgressStepProgress(TracingError):
+    """When the sum of each progress step is not sum _max_progress"""

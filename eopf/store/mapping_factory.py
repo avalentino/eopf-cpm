@@ -8,10 +8,11 @@ import pkg_resources
 from eopf.common import file_utils
 from eopf.config.conf import conf_loader, register_requested_parameter
 from eopf.exceptions import (
-    EOPCConfigFactoryNoDefaultConfiguration,
+    EOQCConfigFactoryNoDefaultConfiguration,
     MissingConfigurationParameter,
 )
 from eopf.logging import EOLogging
+from eopf.exceptions.errors import MappingMissingError, MissingArgumentError
 
 register_requested_parameter("mapping_folder", None)
 
@@ -33,7 +34,7 @@ class EOMappingFactory:
             path_directory = Path(conf.mapping_folder)
             for mapping_path in path_directory.glob("*.json"):
                 self.register_mapping(str(mapping_path))
-        except (MissingConfigurationParameter, EOPCConfigFactoryNoDefaultConfiguration):
+        except (MissingConfigurationParameter, EOQCConfigFactoryNoDefaultConfiguration):
             # mapping has not been provided in configuration
             pass
 
@@ -51,7 +52,7 @@ class EOMappingFactory:
             recognised = product_type
             reco = self.TYPE_RECO
         else:
-            raise ValueError("Must provide either file_path or product_type.")
+            raise MissingArgumentError("Must provide either file_path or product_type.")
 
         for json_mapping_path in self.mapping_set:
             json_mapping_data = file_utils.load_json_file(json_mapping_path)
@@ -59,7 +60,7 @@ class EOMappingFactory:
             if self.guess_can_read(json_mapping_data, recognised, reco):
                 self.LOGGER.debug(f"Found {json_mapping_path} for file {file_path} and product type {product_type}")
                 return json_mapping_data
-        raise KeyError(f"No registered mapping compatible with : {recognised}")
+        raise MappingMissingError(f"No registered mapping compatible with : {recognised}")
 
     def guess_can_read(self, json_mapping_data: dict[str, Any], recognised: str, recogniton_key: str) -> bool:
         pattern = json_mapping_data.get("recognition", {}).get(recogniton_key)

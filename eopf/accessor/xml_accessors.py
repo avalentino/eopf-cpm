@@ -26,7 +26,11 @@ from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
 from eopf.common import xml_utils
 from eopf.exceptions import XmlManifestNetCDFError, XmlParsingError
-from eopf.exceptions.errors import AccessorNotOpenError
+from eopf.exceptions.errors import (
+    AccessorNotOpenError,
+    MissingArgumentError,
+    XmlXpathError,
+)
 from eopf.formatting import EOFormatterFactory
 from eopf.formatting.abstract import EOAbstractXMLFormatter, EOListValuesFormatter
 from eopf.formatting.basic_formatters import IsOptional
@@ -203,7 +207,7 @@ class XMLTPAccessor(EOAccessor):
                 self._xmltp_value = kwargs["values_path"]
                 self._namespaces = kwargs["namespace"]
             except KeyError as e:
-                raise TypeError(f"Missing configuration parameter: {e}")
+                raise MissingArgumentError(f"Missing configuration parameter: {e}")
             self._root = xml_utils.parse_xml(self.url)
             super().open()
         if mode == "w":
@@ -262,7 +266,7 @@ class XMLTPAccessor(EOAccessor):
         if not len(
             xml_utils.filter_pos_list(xml_utils.get_xpath_results(self._root, key, namespaces=self._namespaces)),
         ):
-            raise TypeError(f"Incorrect xpath {key}")
+            raise KeyError(f"Incorrect xpath {key}")
 
         return EOVariable(name=key, data=self.get_tie_points_data(key))
 
@@ -347,7 +351,7 @@ class XMLManifestAccessor(EOAccessor):
             self._metada_mapping: MutableMapping[str, Any] = kwargs["mapping"]
             self._namespaces: dict[str, str] = kwargs["namespaces"]
         except KeyError as e:
-            raise TypeError(f"Missing configuration parameter: {e}")
+            raise MissingArgumentError(f"Missing configuration parameter: {e}")
 
         # open the manifest xml
         super().open(mode=mode)
@@ -416,7 +420,7 @@ class XMLManifestAccessor(EOAccessor):
                     self._product_name = xml_utils.filter_pos_list(
                         xml_utils.get_xpath_results(self._parsed_xml, value, self._namespaces),
                     )
-                except KeyError:
+                except XmlXpathError:
                     # the xpath is not valid, a warning may be raised
                     # however, to allow reading fields from various xmls, as in the case of S2
                     # we do not raise any warning or error
@@ -458,14 +462,15 @@ class XMLManifestAccessor(EOAccessor):
                 try:
                     xpath_result = xml_utils.get_xpath_results(self._parsed_xml, value, self._namespaces)
                     if xpath_result is None:
-                        raise KeyError(f"No result for {value} in {self.url}")
+                        raise XmlXpathError(f"No result for {value} in {self.url}")
                     if isinstance(xpath_result, list) and len(xpath_result) == 0:
-                        raise KeyError(f"No result for {value} in {self.url}")
+                        raise XmlXpathError(f"No result for {value} in {self.url}")
                     internal_dict[key] = xml_utils.filter_pos_list(xpath_result)
-                except KeyError:
+                except XmlXpathError:
                     # the xpath is not valid, a warning may be raised
                     # however, to allow reading fields from various xmls, as in the case of S2
                     # we do not raise any warning or error
+                    # might need some refactor at some points
                     self.LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
         return internal_dict
 
@@ -1134,7 +1139,7 @@ class XMLMultiSourceAccessor(EOAccessor):
         decode_function = self._decode_function_from_target_type()
         ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type["name"], self._target_type["default_value"])
         if len(ndarray.shape) == 0:
-            raise KeyError
+            raise KeyError(f"{self.url} don't have {key} valid array")
         return EOVariable(data=ndarray)
 
     def __iter__(self) -> Iterator[str]:
@@ -1163,7 +1168,7 @@ class XMLMultiSourceAccessor(EOAccessor):
     def iter(self, path: str) -> Iterator[str]:
         """Has no functionality within this store"""
         if not self.is_variable(path):
-            raise KeyError
+            raise KeyError(f"{path} is not iterable")
         yield from ()
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:

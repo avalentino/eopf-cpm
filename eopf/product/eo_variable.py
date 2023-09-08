@@ -20,6 +20,10 @@ from dask import array as da
 from numpy.typing import DTypeLike
 from xarray.core.types import ErrorOptionsWithWarn
 
+from eopf.exceptions.errors import (
+    EOVariableInvalidDimensionsError,
+    EOVariableSubSetError,
+)
 from eopf.product.eo_mixins import EOVariableOperatorsMixin
 from eopf.product.eo_object import _DIMENSIONS_NAME, EOObject
 
@@ -108,7 +112,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     def assign_dims(self, dims: Iterable[str]) -> None:
         dims = tuple(dims)
         if len(dims) != len(self._data.dims):
-            raise ValueError("Invalid number of dimensions.")
+            raise EOVariableInvalidDimensionsError("Invalid number of dimensions.")
         self._data = self._data.swap_dims(dict(zip(self._data.dims, dims)))
         super().assign_dims(dims)
 
@@ -487,7 +491,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         if dimension <= 4:
             data = self.data[tuple([*[slice(None)] * dimension, subset])]
         else:
-            raise KeyError(f"too many dimensions in variable {self.name} for subset")
+            raise EOVariableSubSetError(f"too many dimensions in variable {self.name} for subset")
         return data
 
     def _subset_variable_x_and_y(self, region: tuple[int, int, int, int]) -> "EOVariable":
@@ -506,7 +510,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             try:
                 data = self._subset_one_dim(dim_names_y_x[0], slice(x, x + width))
             except ValueError:
-                raise KeyError(f"cannot find dimension {dim_names_y_x} in variable {self.name}")
+                raise EOVariableSubSetError(f"cannot find dimension {dim_names_y_x} in variable {self.name}")
         return self._init_similar(data.rechunk(self.data.chunksize))
 
     def subset(
@@ -541,7 +545,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         else:
             ref_var = self.find_highest_resolution_variable(variables=variables)
             if ref_var is None:
-                raise ValueError("no 2-D measurements variable found as reference")
+                raise EOVariableSubSetError("no 2-D measurements variable found as reference resolution")
         dim_names = ref_var.attrs["_ARRAY_DIMENSIONS"]
         if self.sizes == ref_var.sizes:
             return self._subset_variable_x_and_y(region)

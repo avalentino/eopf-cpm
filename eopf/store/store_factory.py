@@ -2,6 +2,7 @@ from typing import Any, Optional
 
 import pkg_resources
 
+from eopf.exceptions.errors import EOStoreFactoryNoRegisteredStoreError
 from eopf.store import EOProductStore
 
 
@@ -26,8 +27,8 @@ class EOStoreFactory:
         if item_format is not None:
             if item_format in self.item_formats:
                 return self.item_formats[item_format](file_path, *args, **kwargs)
-            raise KeyError(f"No registered store with format : {item_format}")
+            raise EOStoreFactoryNoRegisteredStoreError(f"No registered store with format : {item_format}")
         for store_type in self.store_types:
             if store_type.guess_can_read(file_path):
                 return store_type(file_path, *args, **kwargs)
-        raise KeyError(f"No registered store compatible with : {file_path}")
+        raise EOStoreFactoryNoRegisteredStoreError(f"No registered store compatible with : {file_path}")

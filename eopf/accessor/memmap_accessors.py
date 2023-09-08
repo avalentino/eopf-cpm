@@ -9,6 +9,7 @@ import numpy as np
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus, EOAccessor
 from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap, MultipleFileMemMap
+from eopf.exceptions.errors import MissingArgumentError
 from eopf.logging.log import EOLogging
 from eopf.product import EOVariable
 
@@ -44,7 +45,7 @@ class MemMapAccessor(EOAccessor):
         try:
             self._target_type = kwargs["target_type"]
         except KeyError as e:
-            raise TypeError(f"Missing configuration parameter: {e}")
+            raise MissingArgumentError(f"Missing configuration parameter: {e}")
 
         if self._status == AccessorStatus.OPEN:
             return
@@ -98,7 +99,7 @@ class MemMapAccessor(EOAccessor):
 
         ndarray = self._memmap.parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
-            raise KeyError
+            raise KeyError(f"{self.url} don't have {slice} valid array")
         return EOVariable(data=ndarray)
 
     def __iter__(self) -> Iterator[str]:
@@ -164,7 +165,7 @@ class S2MemMapAccessor(EOAccessor):
         try:
             self._target_type = kwargs["target_type"]
         except KeyError as e:
-            raise TypeError(f"Missing configuration parameter: {e}")
+            raise MissingArgumentError(f"Missing configuration parameter: {e}")
 
         if self._status == AccessorStatus.OPEN:
             return
@@ -207,7 +208,7 @@ class S2MemMapAccessor(EOAccessor):
 
         ndarray = self._memmap.parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
-            raise KeyError
+            raise KeyError(f"{self.url} don't have {slice} valid array")
         return EOVariable(data=ndarray)
 
     def __iter__(self) -> Iterator[str]:
@@ -262,7 +263,7 @@ class FixedMemMapAccessor(EOAccessor):
         try:
             self._target_type = kwargs["target_type"]
         except KeyError as e:
-            raise TypeError(f"Missing configuration parameter: {e}")
+            raise MissingArgumentError(f"Missing configuration parameter: {e}")
 
         if self._status == AccessorStatus.OPEN:
             return
@@ -304,7 +305,7 @@ class FixedMemMapAccessor(EOAccessor):
 
         ndarray = self._memmap.parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
-            raise KeyError
+            raise KeyError(f"{self.url} don't have {slice} valid array")
         return EOVariable(data=ndarray)
 
     def __iter__(self) -> Iterator[str]:

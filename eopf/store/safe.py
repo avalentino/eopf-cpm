@@ -28,6 +28,13 @@ from eopf.accessor.abstract import AccessorStatus, EOAccessor
 from eopf.accessor.safe_accessor import SafeHierarchy
 from eopf.common import env_utils
 from eopf.exceptions import StoreNotOpenError
+from eopf.exceptions.errors import (
+    EOSafeStoreInvalidPathError,
+    EOStoreInvalidRequestError,
+    MappingAccessorNotFoundError,
+    MappingConfigurationError,
+    MissingArgumentError,
+)
 from eopf.logging import EOLogging
 from eopf.product import EOGroup, EOVariable
 from eopf.product.eo_object import EOObject
@@ -62,7 +69,7 @@ def transformation_expand_dims(eo_obj: EOObject, parameter: Dict[str, Any]) -> E
 
     if isinstance(eo_obj, EOVariable):
         if "axis" not in parameter or "dimensions" not in parameter:
-            raise KeyError("Missing parameters")
+            raise MissingArgumentError("Missing parameters")
         eov = EOVariable(
             name=eo_obj.name,
             data=da.expand_dims(eo_obj.data, axis=tuple(parameter["axis"])),
@@ -91,7 +98,7 @@ def transformation_squeeze(eo_obj: EOObject, parameter: Dict[str, Any]) -> EOObj
 
     if isinstance(eo_obj, EOVariable):
         if "axis" not in parameter or "dimensions" not in parameter:
-            raise KeyError("Missing parameters")
+            raise MissingArgumentError("Missing parameters")
         eov = EOVariable(
             name=eo_obj.name,
             data=da.squeeze(eo_obj.data, axis=tuple(parameter["axis"])),
@@ -148,7 +155,7 @@ def transformation_sub_array(eo_obj: EOObject, parameter: Any) -> EOObject:
     from eopf.product import EOVariable
 
     if not isinstance(eo_obj, EOVariable):
-        raise TypeError()
+        raise EOStoreInvalidRequestError(f"Only EOVariable can be use while given {type(eo_obj)}")
     return eo_obj.isel(parameter)
 
 
@@ -162,7 +169,7 @@ def transformation_pack_bits(eo_obj: EOObject, parameter: Any) -> EOObject:
     from eopf.product import EOVariable
 
     if not isinstance(eo_obj, EOVariable):
-        raise TypeError()
+        raise EOStoreInvalidRequestError(f"Only EOVariable can be use while given {type(eo_obj)}")
     attrs = eo_obj.attrs
     dims = list(eo_obj.dims)
     if isinstance(parameter, str):
@@ -476,7 +483,7 @@ class EOSafeStore(EOProductStore):
                 if parameter_name in parameters:
                     eo_obj = parameter_transformation(eo_obj, parameters[parameter_name])
             except Exception as err:
-                raise type(err)(f"Reverse applying parameter {parameter_name} failed") from err
+                raise EOStoreInvalidRequestError(f"Reverse applying parameter {parameter_name} failed : {err}")
 
         return eo_obj
 
@@ -510,7 +517,9 @@ class EOSafeStore(EOProductStore):
                 if parameter_name in parameters:
                     eo_obj = parameter_transformation(eo_obj, parameters[parameter_name])
             except Exception as err:
-                raise type(err)(f"Applying parameter {parameter_name} on [{debug_key} failed.") from err
+                raise EOStoreInvalidRequestError(
+                    f"Applying parameter {parameter_name} on [{debug_key} failed."
+                ) from err
         # add a warning if a parameter is missing from _parameters_transformations ?
         return eo_obj
 
@@ -714,7 +723,11 @@ class SafeMappingManager:
         for conf in configs:
             accessor_source_split = conf[self.CONFIG_SOURCE_FILE].split(":")
             if len(accessor_source_split) > 2:
-                raise ValueError(f"Invalid {self.CONFIG_SOURCE_FILE} : {conf[self.CONFIG_SOURCE_FILE]}")
+                raise EOStoreInvalidRequestError(
+                    f"Invalid request {self.CONFIG_SOURCE_FILE} : "
+                    f"{conf[self.CONFIG_SOURCE_FILE]}, "
+                    f"expected format is x:y"
+                )
             accessor_file_regex = accessor_source_split[0]
             if len(accessor_source_split) == 2:
                 accessor_local_path = accessor_source_split[1]
@@ -792,7 +805,7 @@ class SafeMappingManager:
                 return return_list
             safe_target_path, name = upsplit_eo_path(safe_target_path)
             if name == "":
-                raise KeyError("Path not found in the configuration")
+                raise EOSafeStoreInvalidPathError("Path not found in the configuration")
             local_path.insert(0, name)
 
     def _manage_regex_path(self, file_path: str) -> str:
@@ -893,8 +906,8 @@ class SafeMappingManager:
         """
         try:
             self._extract_accessor_config(config, json_data)
-        except TypeError as e:
-            raise TypeError("error in " + target_path + ": " + str(e)) from e
+        except Exception as e:
+            raise MappingConfigurationError("error in " + target_path + ": " + str(e)) from e
 
         def expand_env_vars(obj: Any) -> Any:
             if isinstance(obj, str):
@@ -920,7 +933,7 @@ class SafeMappingManager:
             self._add_data_mapping(source_path_parent, parent_config, json_data)
         safe_hierachy = self._get_accessor(source_path_parent, SafeHierarchy.SAFE_HIERARCHY_FORMAT, frozenset(), dict())
         if not isinstance(safe_hierachy, SafeHierarchy):
-            raise TypeError("Unexpected accessor type.")
+            raise MappingAccessorNotFoundError("Unexpected accessor type.")
         if config.get(self.CONFIG_OPTIONAL, False):
 
             def optional_check_exist() -> bool:

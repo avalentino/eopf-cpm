@@ -9,12 +9,13 @@ from lxml import etree
 from pytest_lazyfixture import lazy_fixture
 
 from eopf.exceptions import (
-    EOObjectExistError,
+    EOContainerExistError,
     EOObjectMultipleParentError,
     InvalidProductError,
     StoreNotDefinedError,
     StoreNotOpenError,
 )
+from eopf.exceptions.errors import EOPathError
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product
 from eopf.product.eo_container import EOContainer
@@ -150,17 +151,17 @@ def test_get_getattr(product):
 
 @pytest.mark.unit
 def test_invalids_add(product):
-    with pytest.raises(EOObjectExistError):
+    with pytest.raises(EOContainerExistError):
         product.add_variable("measurements/group1/group2/variable_c")
-    with pytest.raises(EOObjectExistError):
+    with pytest.raises(EOContainerExistError):
         product["measurements/group1/group2"].add_variable("variable_d")
-    with pytest.raises(EOObjectExistError):
+    with pytest.raises(EOContainerExistError):
         product.add_group("measurements/group1/group2b")
-    with pytest.raises(EOObjectExistError):
+    with pytest.raises(EOContainerExistError):
         product.measurements["group1"].add_group("group2b")
-    with pytest.raises(KeyError):
+    with pytest.raises(EOPathError):
         product.add_variable("")
-    with pytest.raises(KeyError):
+    with pytest.raises(EOPathError):
         product.add_group("")
 
 
@@ -286,7 +287,7 @@ def test_delitem(product):
     product["measurements"]
     product["measurements/group1/group2/variable_b"]
 
-    with pytest.raises(KeyError, match="EOVariable not support item deletion"):
+    with pytest.raises(KeyError):
         del product["measurements/group1/group2/variable_b/sub/values"]
 
     del product["measurements/group1/group2/variable_b"]
@@ -573,7 +574,7 @@ def test_short_name(product, mapping_filename, expected_invalid):
             assert product.add_variable(short_name).path == path
             assert short_name in product
             assert product[short_name].path == path
-            with pytest.raises(EOObjectExistError):
+            with pytest.raises(EOContainerExistError):
                 assert product.add_group(short_name).path == path
             del product[short_name]
         assert product.add_group(short_name).path.strip("/") == path.strip("/")

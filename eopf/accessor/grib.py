@@ -81,7 +81,7 @@ class EOGribAccessor(EOReadOnlyAccessor):
         if self.is_group(key):
             return EOGroup()
         if not self.is_variable(key):
-            raise KeyError()
+            raise KeyError(f"{key} not found in {self.url}")
         group, sub_path = downsplit_eo_path(key)
         if group == "coordinates":
             data = self._ds.coords[sub_path]

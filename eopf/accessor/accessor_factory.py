@@ -1,6 +1,7 @@
 from typing import Any, Callable, Optional, Type
 
 from eopf.accessor import EOAccessor
+from eopf.exceptions import AccessorNotDefinedError
 from eopf.logging.log import EOLogging
 
 
@@ -27,11 +28,11 @@ class EOAccessorFactory:
         if item_format is not None:
             if item_format in cls.item_formats:
                 return cls.item_formats[item_format](file_path, *args, **kwargs)
-            raise KeyError(f"No registered accessor with format : {item_format}")
+            raise AccessorNotDefinedError(f"No registered accessor with format : {item_format}")
         for store_type in cls.store_types:
             if store_type.guess_can_read(file_path):
                 return store_type(file_path, *args, **kwargs)
-        raise KeyError(f"No registered accessor compatible with : {file_path}")
+        raise AccessorNotDefinedError(f"No registered accessor compatible with : {file_path}")
 
     @classmethod
     def list_accessors(cls) -> None:

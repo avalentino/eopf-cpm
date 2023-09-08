@@ -24,7 +24,11 @@ from eopf.accessor import (
     XMLTPAccessor,
 )
 from eopf.accessor.conveniences import open_accessor
-from eopf.exceptions.errors import AccessorNotOpenError
+from eopf.exceptions.errors import (
+    AccessorInvalidRequestError,
+    AccessorNotOpenError,
+    MissingArgumentError,
+)
 from eopf.product import EOGroup, EOVariable
 from tests.product.test_eo_container import EmptyTestStore
 
@@ -214,7 +218,7 @@ def test_xml_tiepoints_accessor(EMBEDED_TEST_DATA_FOLDER, mapping, ul, dummy_arr
         assert numpy.array_equal(dummy_array, tp_accessor[xpath.format(kind.upper())])
 
         # Verify incorrect path
-        with pytest.raises(TypeError):
+        with pytest.raises(KeyError):
             tp_accessor["random_incorect_xpath"]
 
 
@@ -389,8 +393,8 @@ def test_init_manifest_store():
 @pytest.mark.parametrize(
     "config, exception_type",
     [
-        ({"mapping": {}}, TypeError),
-        ({"namespaces": {}}, TypeError),
+        ({"mapping": {}}, MissingArgumentError),
+        ({"namespaces": {}}, MissingArgumentError),
         ({"namespaces": {}, "mapping": {}}, FileNotFoundError),
     ],
 )
@@ -465,7 +469,7 @@ def test_rasters(dask_client_all, store_cls: type[EORasterIOAccessor], format_fi
             assert len([i for i in raster.iter("value")]) == 0
 
             not_existing_key = "not_existing_key"
-            with pytest.raises(KeyError):
+            with pytest.raises(AccessorInvalidRequestError):
                 raster[not_existing_key]
             assert not raster.is_group(not_existing_key)
             assert not raster.is_variable(not_existing_key)

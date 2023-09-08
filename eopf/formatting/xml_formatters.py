@@ -4,6 +4,8 @@ from typing import Any, List
 import lxml.etree
 import numpy
 
+from eopf.exceptions import FormattingError
+
 from .abstract import EOAbstractXMLFormatter
 from .utils import poly_coords_parsing
 
@@ -101,7 +103,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
                             inputs[role + str(i)] = input
                             break
                         if i > 997:
-                            raise KeyError("too many inputs with identical role " + role + " for " + output)
+                            raise FormattingError("too many inputs with identical role " + role + " for " + output)
                 else:
                     inputs[role] = input
             record = dict()

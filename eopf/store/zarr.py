@@ -10,6 +10,7 @@ from zarr.hierarchy import Group
 from zarr.storage import FSStore, contains_array, contains_group
 
 from eopf.exceptions import StoreNotOpenError
+from eopf.exceptions.errors import EOStoreInvalidRequestError
 from eopf.product.utils import apply_mask_and_scale, conv, unscale_and_fill
 from eopf.store.abstract import EOProductStore
 
@@ -245,7 +246,7 @@ class EOZarrStore(EOProductStore):
                 self._root.create(key, shape=dask_array.shape)
                 self.write_attrs(key, value.attrs)
         else:
-            raise TypeError("Only EOGroup and EOVariable can be set")
+            raise EOStoreInvalidRequestError("Only EOGroup and EOVariable can be set")
         if not self._delayed_writing:
             self._compute()
 

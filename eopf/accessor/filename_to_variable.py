@@ -8,6 +8,7 @@ import fsspec
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.exceptions import AccessorNotOpenError
+from eopf.exceptions.errors import AccessorInvalidRequestError
 from eopf.product.eo_variable import EOVariable
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -97,7 +98,7 @@ class FilenameToVariableAccessor(EOAccessor):
         if self._fsmap is None:
             raise AccessorNotOpenError()
         if path not in ["", self._fsmap.fs.sep]:
-            raise KeyError
+            raise AccessorInvalidRequestError(f"No {path} available in {self.url}")
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
         raise NotImplementedError()
@@ -160,7 +161,7 @@ class PathToAttrAccessor(EOAccessor):
         if self._fsmap is None:
             raise AccessorNotOpenError()
         if path not in ["", self._fsmap.fs.sep]:
-            raise KeyError
+            raise AccessorInvalidRequestError(f"No {path} available in {self.url}")
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
         # this a read-only accessor

@@ -634,7 +634,7 @@ verbose_output="${results_folder}/${product_type}_${target_store}"
 echo "Running test for ${product_type} from ${source_store} to ${target_store}"
 echo "Running prerequisites for ${product_type}"
 python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
-python -m pytest -v store/test_safe_store_mappings.py::test_convert_any_mapping -k "S3_L0_SR_ZARR" > "${verbose_output}"
+python -m pytest -v store/test_safe_store_mappings.py::test_convert_any_mapping -k "S3_SR_0_ZARR" > "${verbose_output}"
 echo "See verbose output at ${verbose_output}"
 tail -1 "${verbose_output}"
 cleanup

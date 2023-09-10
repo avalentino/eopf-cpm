@@ -4,7 +4,13 @@
       </ns0:contentUnit>
     </ns0:contentUnit>
   </informationPackageMap>
-  <metadataSection>Not Available<metadataObject ID="processing" classification="PROVENANCE" category="PDI">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Processing">Not Available<xmlData>Not Available<ns1:processing name="DataProcessing" outputLevel="0" start="2021-06-29T06:19:43.444112Z" stop="2021-06-29T06:19:53.845255Z">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
+  <metadataSection>
+    <metadataObject ID="processing" classification="PROVENANCE" category="PDI">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Processing">
+        <xmlData>
+          <ns1:processing name="DataProcessing" outputLevel="0" start="2021-06-29T06:19:43.444112Z" stop="2021-06-29T06:19:53.845255Z">
+            <ns1:facility name="{{ PRODUCT["properties"]["providers"][0]["name"] }}" organisation="{{ PRODUCT["properties"]["providers"][1]["name"] }}" site="Cloud Service Provider" country="EU">
+              <ns1:hardware name="OPE" />
               <ns1:software name="IPF-0" version="06.13" />
             </ns1:facility>
             <ns1:resource name="S3A_AX___FRO_AX_20210625T000000_20210705T000000_20210628T065158___________________EUM_O_AL_001.SEN3" role="Time Correlation File" />

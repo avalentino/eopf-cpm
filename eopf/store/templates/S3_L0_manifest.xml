@@ -99,9 +99,9 @@
       <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Platform Description">
         <xmlData>
           <ns1:platform>
-            <ns1:nssdcIdentifier>{{ PRODUCT['properties']['platform'][-1] }}</ns1:nssdcIdentifier>
-            <ns1:familyName>Not Available</ns1:familyName>
-            <ns1:number>Not Available</ns1:number>
+            <ns1:nssdcIdentifier>{{ PRODUCT['properties']['sat:platform_international_designator'] }}</ns1:nssdcIdentifier>
+            <ns1:familyName>{{ PRODUCT["properties"]["platform"][:-1] }}</ns1:familyName>
+            <ns1:number>{{ PRODUCT["properties"]["platform"][-1] }}</ns1:number>
             <ns1:instrument>
               <ns1:familyName abbreviation="{{ PRODUCT['properties']['instrument'] }}">Not Available</ns1:familyName>
               <ns1:mode identifier="EO">{{ PRODUCT['properties']['eopf:instrument_mode'] }}</ns1:mode>
@@ -113,10 +113,11 @@
     <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">
       <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="General Product Information">
         <xmlData>
-            <ns2:generalProductInformation>Not Available<ns2:productName>{{ PRODUCT['properties']['providers']['name'] }}</ns2:productName>
+            <ns2:generalProductInformation>
+            <ns2:productName>{{ PRODUCT['id'] }}</ns2:productName>
             <ns2:productType>{{ PRODUCT['properties']['eopf:type'] }}</ns2:productType>
             <ns2:timeliness>{{ PRODUCT['properties']['eopf:timeline'] }}</ns2:timeliness>
-            <ns2:baselineCollection>{{ PRODUCT['properties']['eopf:collection'] }}</ns2:baselineCollection>
+            <ns2:baselineCollection>{{ PRODUCT['collection'] }}</ns2:baselineCollection>
             <ns2:creationTime>{{ PRODUCT['properties']['created'][:-1].replace('-','').replace(':','') }}</ns2:creationTime>
             <ns2:productSize>Not Available</ns2:productSize>
             <ns2:dumpInformation>Not Available<ns2:granuleNumber>{{ PRODUCT['dump_granule_number'] }}</ns2:granuleNumber>
@@ -144,6 +145,7 @@
             <ns1:relativeOrbitNumber groundTrackDirection="descending" type="start">{{ PRODUCT['properties']['sat:relative_orbit'] }}</ns1:relativeOrbitNumber>
             <ns1:passNumber groundTrackDirection="descending" type="start">{{ PRODUCT['orbit_reference']['absolute_pass_number'] }}</ns1:passNumber>
             <ns1:relativePassNumber groundTrackDirection="descending" type="start">{{ PRODUCT['orbit_reference']['relative_pass_number'] }}</ns1:relativePassNumber>
+            <ns1:cycleNumber>{{ PRODUCT["orbit_reference"]["cycle_number"] }}</ns1:cycleNumber>
             <ns1:phaseIdentifier>{{ PRODUCT['orbit_reference']['phase_identifier'] }}</ns1:phaseIdentifier>
             <ns1:elementSet>
               <ns1:ephemeris>

@@ -491,4 +491,5 @@ class MemMapToAttrAccessor(EOAccessor):
         yield from ()
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
-        raise NotImplementedError()
+        pass
+        # §raise NotImplementedError()

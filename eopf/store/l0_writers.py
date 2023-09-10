@@ -14,22 +14,22 @@ class L0Writers:
         filename.mkdir(parents=True, exist_ok=True)
 
         ispdat = MemMap(url + "/ISPData.dat")
-        ispdat.buildbuffer(np.asarray(source["conditions/hh/packet_data_length_hh"].data))
+        ispdat.buildbuffer(np.asarray(source["/conditions/packet_data_length"].data))
 
-        ispdat.writekey(0, 3, np.asarray(source["/conditions/packet_version"].data), "s_uint8")
-        ispdat.writekey(3, 1, np.asarray(source["/conditions/packet_type"].data), "s_bool")
-        ispdat.writekey(4, 1, np.asarray(source["/conditions/datafield_header_flag"].data), "s_bool")
-        ispdat.writekey(5, 7, np.asarray(source["/conditions/PID"].data), "uint8")
+        ispdat.writekey(0, 3, np.asarray(source.attrs["packet_version_number"]), "s_uint8")
+        ispdat.writekey(3, 1, np.asarray(source.attrs["packet_type"]), "s_uint8")
+        ispdat.writekey(4, 1, np.asarray(source.attrs["datafield_header_flag"]), "s_bool")
+        ispdat.writekey(5, 7, np.asarray(source["/conditions/pid"].data), "uint8")
         ispdat.writekey(12, 4, np.asarray(source["/conditions/pcat"].data), "uint8")
-        ispdat.writekey(16, 2, np.asarray(source["/conditions/grouping_flags"].data), "s_uint8")
+        ispdat.writekey(16, 2, np.asarray(source.attrs["grouping_flags"]), "s_uint8")
         ispdat.writekey(
             18,
             14,
             np.asarray(source["/conditions/packet_sequence_count"].data),
             "uint16",
         )
-        ispdat.writekey(32, 16, np.asarray(source["/conditions/hh/packet_data_length_hh"].data), "uint8")
-        ispdat.writekey(49, 3, np.asarray(source["/conditions/pus_version"].data), "s_uint8")
+        ispdat.writekey(32, 16, np.asarray(source["/conditions/packet_data_length"].data), "uint8")
+        ispdat.writekey(49, 7, np.asarray(source.attrs["pus_version"]), "s_uint8")
         ispdat.writekey(56, 8, np.asarray(source["/conditions/service_packet_type"].data), "uint8")
         ispdat.writekey(
             64,
@@ -47,22 +47,22 @@ class L0Writers:
         ispdat.reset()
 
         ispann = FixedMemMap(url + "/ISPAnnotation.dat")
-        ispann.buildbuffer(30, np.asarray(source["conditions/hh/packet_data_length_hh"].data).size)
+        ispann.buildbuffer(30, np.asarray(source["conditions/packet_data_length"].data).size)
 
         ispann.writekey(0, 144, 30, np.asarray(source["/conditions/fep"].data), "bytearray")
-        ispann.writekey(144, 32, 30, np.asarray(source["/coordinates/gps_time/days"].data), "uint32")
+        ispann.writekey(144, 32, 30, np.asarray(source["/coordinates/gps_time_days"].data), "uint32")
         ispann.writekey(
             176,
             32,
             30,
-            np.asarray(source["/coordinates/gps_time/seconds"].data),
+            np.asarray(source["/coordinates/gps_time_seconds"].data),
             "uint32",
         )
         ispann.writekey(
             208,
             32,
             30,
-            np.asarray(source["/coordinates/gps_time/microseconds"].data),
+            np.asarray(source["/coordinates/gps_time_microseconds"].data),
             "uint32",
         )
 
@@ -73,7 +73,8 @@ class L0Writers:
         templates_folder_path = cur_file_path.parent.joinpath("templates")
         env = Environment(loader=FileSystemLoader(templates_folder_path), autoescape=True)
         templateS3L0 = env.get_template("S3_L0_manifest.xml")
-        output = templateS3L0.render(source.product.attributes)
+        attrs = {"PRODUCT": source.attrs}
+        output = templateS3L0.render(attrs)
 
         with open(url + "/xfdumanifest.xml", "w") as f:
             f.write(output)

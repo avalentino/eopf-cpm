@@ -178,7 +178,7 @@ def S3_L0_MW_MAPPING(MAPPING_FOLDER: str):
 
 
 @pytest.fixture
-def S3_L0_SR_MAPPING(MAPPING_FOLDER: str):
+def S3_SR_0_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SR  0 mapping"""
     print("\nS3_L0_ALT_MAPPING = ")
 
@@ -624,6 +624,12 @@ def S2_MSIL1C_ZARR(request):
 @glob_fixture("S2*_MSIL2A*.zarr")
 def S2_MSIL2A_ZARR(request):
     """Path to a S2 MSIL2A LEVEL 2 product"""
+    return request.param
+
+
+@glob_fixture("S3*_SR_0*.zarr")
+def S3_SR_0_ZARR(request):
+    """Path to a S3 SR LEVEL 0 zarr product"""
     return request.param
 
 

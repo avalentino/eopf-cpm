@@ -3084,7 +3084,7 @@
          "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:instrument/s1-level0:extension/s1sar:instrumentMode/s1sar:mode",
          "eopf:instrument_swath": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:instrument/s1-level0:extension/s1sar:instrumentMode/s1sar:swathNumber",
          "eopf:type": "Text(S1SWVRAW)",
-         "eopf:data_take_id": "s1*-??-*[!annot|index].dat:(128,160,32):scalar_uint32",
+         "eopf:data_take_id": "to_int(s1*-??-*[!annot|index].dat:(128,160,32):scalar_uint32)",
          "providers": [
             {
                "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing/s1-level0:facility/@site",
@@ -3125,7 +3125,7 @@
       "cal_compression_type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:calCompressionType",
       "first_burst_cycle_number": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:firstBurstCycleNumber)",
       "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing)",
-      "packet_version_number": "s1*-??-*[!annot|index].dat:(0,3,3):scalar_uint8",
+      "packet_version": "s1*-??-*[!annot|index].dat:(0,3,3):scalar_uint8",
       "packet_type": "s1*-??-*[!annot|index].dat:(3,4,1):scalar_bool",
       "header_flag": "s1*-??-*[!annot|index].dat:(4,5,1):scalar_bool",
       "application_process_identifer": "s1*-??-*[!annot|index].dat:(5,12,7):scalar_uint8",

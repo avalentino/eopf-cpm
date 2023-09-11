@@ -783,7 +783,7 @@ def test_subset_of_product(
         (lazy_fixture("S3_L0_OL"), lazy_fixture("S3_L0_OL_MAPPING"), []),
         (lazy_fixture("S3_L0_SL"), lazy_fixture("S3_L0_SL_MAPPING"), []),
         (lazy_fixture("S3_L0_MW"), lazy_fixture("S3_L0_MW_MAPPING"), []),
-        (lazy_fixture("S3_L0_SR"), lazy_fixture("S3_L0_SR_MAPPING"), []),
+        (lazy_fixture("S3_L0_SR"), lazy_fixture("S3_SR_0_MAPPING"), []),
         (lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), []),
         (lazy_fixture("S3_OL_2_ZIP"), lazy_fixture("S3_OL_2_MAPPING"), []),
         (lazy_fixture("S3_SL_1_RBT_ZIP"), lazy_fixture("S3_SL_1_RBT_MAPPING"), []),

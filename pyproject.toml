@@ -86,7 +86,7 @@ notebook = [
     "matplotlib ==3.7.1"
 ]
 doc = [
-    "certifi == 2023.7.22", # deps-sec
+    "certifi == 2023.07.22", # deps-sec
     "sphinx == 5.3.0",
     "sphinx-autodoc-typehints == 1.22",
     "jupyter-sphinx == 0.4.0",

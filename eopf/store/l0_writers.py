@@ -16,12 +16,12 @@ class L0Writers:
         ispdat = MemMap(url + "/ISPData.dat")
         ispdat.buildbuffer(np.asarray(source["/conditions/packet_data_length"].data))
 
-        ispdat.writekey(0, 3, np.asarray(source.attrs["packet_version_number"]), "s_uint8")
+        ispdat.writekey(0, 3, np.asarray(source.attrs["packet_version"]), "s_uint8")
         ispdat.writekey(3, 1, np.asarray(source.attrs["packet_type"]), "s_uint8")
-        ispdat.writekey(4, 1, np.asarray(source.attrs["datafield_header_flag"]), "s_bool")
+        ispdat.writekey(4, 1, np.asarray(source.attrs["header_flag"]), "s_bool")
         ispdat.writekey(5, 7, np.asarray(source["/conditions/pid"].data), "uint8")
         ispdat.writekey(12, 4, np.asarray(source["/conditions/pcat"].data), "uint8")
-        ispdat.writekey(16, 2, np.asarray(source.attrs["grouping_flags"]), "s_uint8")
+        ispdat.writekey(16, 2, np.asarray(source.attrs["sequence_flag"]), "s_uint8")
         ispdat.writekey(
             18,
             14,
@@ -29,7 +29,7 @@ class L0Writers:
             "uint16",
         )
         ispdat.writekey(32, 16, np.asarray(source["/conditions/packet_data_length"].data), "uint8")
-        ispdat.writekey(49, 7, np.asarray(source.attrs["pus_version"]), "s_uint8")
+        ispdat.writekey(49, 7, np.asarray(source.attrs["packet_category"]), "s_uint8")
         ispdat.writekey(56, 8, np.asarray(source["/conditions/service_packet_type"].data), "uint8")
         ispdat.writekey(
             64,

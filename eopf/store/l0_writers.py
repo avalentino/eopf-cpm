@@ -309,7 +309,7 @@ class L0Writers:
             ispdat_hh = MemMap(str(out_dir.joinpath(file_name)))
             ispdat_hh.buildbuffer(np.asarray(source["/conditions/hh/packet_data_length_hh"].data))
 
-            ispdat_hh.writekey(0, 3, np.asarray(source.attrs["packet_version_number"]), "s_uint8")
+            ispdat_hh.writekey(0, 3, np.asarray(source.attrs["packet_version"]), "s_uint8")
             ispdat_hh.writekey(3, 1, np.asarray(source.attrs["packet_type"]), "s_bool")
             ispdat_hh.writekey(
                 4,
@@ -549,7 +549,7 @@ class L0Writers:
             ispdat_hv = MemMap(str(out_dir.joinpath(file_name)))
             ispdat_hv.buildbuffer(np.asarray(source["/conditions/hv/packet_data_length_hv"].data))
 
-            ispdat_hv.writekey(0, 3, np.asarray(source.attrs["packet_version_number"]), "s_uint8")
+            ispdat_hv.writekey(0, 3, np.asarray(source.attrs["packet_version"]), "s_uint8")
             ispdat_hv.writekey(3, 1, np.asarray(source.attrs["packet_type"]), "s_bool")
             ispdat_hv.writekey(
                 4,
@@ -790,7 +790,7 @@ class L0Writers:
             ispdat_vv = MemMap(str(out_dir.joinpath(file_name)))
             ispdat_vv.buildbuffer(np.asarray(source["/conditions/vv/packet_data_length_vv"].data))
 
-            ispdat_vv.writekey(0, 3, np.asarray(source.attrs["packet_version_number"]), "s_uint8")
+            ispdat_vv.writekey(0, 3, np.asarray(source.attrs["packet_version"]), "s_uint8")
             ispdat_vv.writekey(3, 1, np.asarray(source.attrs["packet_type"]), "s_bool")
             ispdat_vv.writekey(
                 4,
@@ -1031,7 +1031,7 @@ class L0Writers:
             ispdat_vh = MemMap(str(out_dir.joinpath(file_name)))
             ispdat_vh.buildbuffer(np.asarray(source["/conditions/vh/packet_data_length_vh"].data))
 
-            ispdat_vh.writekey(0, 3, np.asarray(source.attrs["packet_version_number"]), "s_uint8")
+            ispdat_vh.writekey(0, 3, np.asarray(source.attrs["packet_version"]), "s_uint8")
             ispdat_vh.writekey(3, 1, np.asarray(source.attrs["packet_type"]), "s_bool")
             ispdat_vh.writekey(
                 4,

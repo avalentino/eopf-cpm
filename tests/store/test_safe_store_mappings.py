@@ -260,7 +260,7 @@ def test_convert_test_mapping(
         # ---> S3/Level 0 - tests
         (lazy_fixture("S3_L0_OL_ZIP"), lazy_fixture("S3_L0_OL_MAPPING"), ".zarr", EOZarrStore, 0, {"delayed_writing": False}), # noqa
         (lazy_fixture("S3_L0_SL_ZIP"), lazy_fixture("S3_L0_SL_MAPPING"), ".zarr", EOZarrStore, 0, {"delayed_writing": False}), # noqa
-        (lazy_fixture("S3_L0_SR_ZIP"), lazy_fixture("S3_L0_SR_MAPPING"), ".zarr", EOZarrStore, 0, {"delayed_writing": False}), # noqa
+        (lazy_fixture("S3_L0_SR_ZIP"), lazy_fixture("S3_SR_0_MAPPING"), ".zarr", EOZarrStore, 0, {"delayed_writing": False}), # noqa
         (lazy_fixture("S3_L0_MW_ZIP"), lazy_fixture("S3_L0_MW_MAPPING"), ".zarr", EOZarrStore, 0, {"delayed_writing": False}), # noqa
 
         # ---> S3/Level 1/2 - tests

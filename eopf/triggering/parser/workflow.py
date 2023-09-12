@@ -169,6 +169,7 @@ class EOProcessorWorkFlow(EOProcessingUnit):
         workflow_units: Sequence[WorkFlowUnitDescription] = [],
     ) -> None:
         super().__init__(identifier)
+        self.logger = EOLogging().get_logger("eopf.triggering.workflow")
         # reorder units
         processing_units_names = [workflow_unit.identifier for workflow_unit in workflow_units]
 

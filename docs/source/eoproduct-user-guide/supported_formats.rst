@@ -67,7 +67,7 @@ Supported products formats
     ========================  =============  ===============  ============
 
 
-    EOZarrstore conversion to other EOStores, i.e., read from EOZarr and write with other EOStores.
+    EOZarrStore conversion to other EOStores, i.e., read from EOZarrStore and write with other EOStores.
 
     ========================  =============  ===============  ============
     Product regex              EOSafeStore    EONetCDFStore    EOCogStore

@@ -3,7 +3,7 @@ import os
 from abc import ABC
 from typing import Any
 
-from eopf.computing.abstract import EOProcessingUnit, EOProcessor
+from eopf.computing.abstract import EOProcessingUnit
 from eopf.logging import EOLogging
 from eopf.product.eo_product import EOProduct
 
@@ -61,7 +61,7 @@ class EOTrigger(ABC):
                 stack.enter_context(product)
                 products.append(product)
 
-            if isinstance(processing_unit, EOProcessor):
+            if isinstance(processing_unit, EOProcessingUnit):
                 output = processing_unit.run_validating(*products)
             else:
                 output = processing_unit.run(*products)

@@ -3,7 +3,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from typing import Any, List, Sequence, Union
 
-from eopf.computing import EOProcessingUnit, EOProcessor
+from eopf.computing import EOProcessingUnit
 from eopf.computing.breakpoint import BreakMode, eopf_class_breakpoint
 from eopf.logging import EOLogging
 from eopf.product import EOProduct
@@ -155,7 +155,7 @@ class WorkFlowUnitDescription(EOProcessingUnit):
         return self.processing_unit.run(*inputs, **self.parameters, **kwargs)
 
 
-class EOProcessorWorkFlow(EOProcessor):
+class EOProcessorWorkFlow(EOProcessingUnit):
     """Specific EOProcessor for triggering
 
     It is used when the workflow is a list of processing units.

@@ -24066,70 +24066,70 @@
             },
             "eopf:image_size": [
                 {
-                    "name": "nadir 0.5 km stripe A",
+                    "name": "Text(nadir 0.5 km stripe A)",
                     "start_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize[@grid='0.5 km stripe A']/sentinel3:startOffset)",
                     "track_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize[@grid='0.5 km stripe A']/sentinel3:trackOffset)",
                     "rows": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize[@grid='0.5 km stripe A']/sentinel3:rows)",
                     "columns": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize[@grid='0.5 km stripe A']/sentinel3:columns)"
                 },
                 {
-                    "name": "nadir 0.5 km stripe B",
+                    "name": "Text(nadir 0.5 km stripe B)",
                     "start_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize[@grid='0.5 km stripe B']/sentinel3:startOffset)",
                     "track_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize[@grid='0.5 km stripe B']/sentinel3:trackOffset)",
                     "rows": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize[@grid='0.5 km stripe B']/sentinel3:rows)",
                     "columns": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize[@grid='0.5 km stripe B']/sentinel3:columns)"
                 },
                 {
-                    "name": "nadir 1 km",
+                    "name": "Text(nadir 1 km)",
                     "start_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize[@grid='1 km']/sentinel3:startOffset)",
                     "track_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize[@grid='1 km']/sentinel3:trackOffset)",
                     "rows": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize[@grid='1 km']/sentinel3:rows)",
                     "columns": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize[@grid='1 km']/sentinel3:columns)"
                 },
                 {
-                    "name": "nadir F1",
+                    "name": "Text(nadir F1)",
                     "start_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize[@grid='F1']/sentinel3:startOffset)",
                     "track_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize[@grid='F1']/sentinel3:trackOffset)",
                     "rows": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize[@grid='F1']/sentinel3:rows)",
                     "columns": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize[@grid='F1']/sentinel3:columns)"
                 },
                 {
-                    "name": "nadir tie points",
+                    "name": "Text(nadir tie points)",
                     "start_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize[@grid='Tie Points']/sentinel3:startOffset)",
                     "track_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize[@grid='Tie Points']/sentinel3:trackOffset)",
                     "rows": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize[@grid='Tie Points']/sentinel3:rows)",
                     "columns": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize[@grid='Tie Points']/sentinel3:columns)"
                 },
                 {
-                    "name": "oblique 1 km",
+                    "name": "Text(oblique 1 km)",
                     "start_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize[@grid='1 km']/sentinel3:startOffset)",
                     "track_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize[@grid='1 km']/sentinel3:trackOffset)",
                     "rows": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize[@grid='1 km']/sentinel3:rows)",
                     "columns": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize[@grid='1 km']/sentinel3:columns)"
                 },
                 {
-                    "name": "oblique 0.5 km stripe A",
+                    "name": "Text(oblique 0.5 km stripe A)",
                     "start_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize[@grid='0.5 km stripe A']/sentinel3:startOffset)",
                     "track_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize[@grid='0.5 km stripe A']/sentinel3:trackOffset)",
                     "rows": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize[@grid='0.5 km stripe A']/sentinel3:rows)",
                     "columns": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize[@grid='0.5 km stripe A']/sentinel3:columns)"
                 },
                 {
-                    "name": "oblique 0.5 km stripe B",
+                    "name": "Text(oblique 0.5 km stripe B)",
                     "start_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize[@grid='0.5 km stripe B']/sentinel3:startOffset)",
                     "track_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize[@grid='0.5 km stripe B']/sentinel3:trackOffset)",
                     "rows": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize[@grid='0.5 km stripe B']/sentinel3:rows)",
                     "columns": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize[@grid='0.5 km stripe B']/sentinel3:columns)"
                 },
                 {
-                    "name": "oblique F1",
+                    "name": "Text(oblique F1)",
                     "start_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize[@grid='F1']/sentinel3:startOffset)",
                     "track_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize[@grid='F1']/sentinel3:trackOffset)",
                     "rows": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize[@grid='F1']/sentinel3:rows)",
                     "columns": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize[@grid='F1']/sentinel3:columns)"
                 },
                 {
-                    "name": "oblique tie points",
+                    "name": "Text(oblique tie points)",
                     "start_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize[@grid='Tie Points']/sentinel3:startOffset)",
                     "track_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize[@grid='Tie Points']/sentinel3:trackOffset)",
                     "rows": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize[@grid='Tie Points']/sentinel3:rows)",
@@ -24138,235 +24138,235 @@
             ],
             "eopf:pixel_classification": [
                 {
-                    "name": "0.5km stripe A cosmetic",
+                    "name": "Text(0.5km stripe A cosmetic)",
                     "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='0.5 km stripe A']/slstr:cosmeticPixels/@value)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='0.5 km stripe A']/slstr:cosmeticPixels/@percentage)"
                 },
                 {
-                    "name": "0.5km stripe A duplicated",
+                    "name": "Text(0.5km stripe A duplicated)",
                     "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='0.5 km stripe A']/slstr:duplicatedPixels/@value)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='0.5 km stripe A']/slstr:duplicatedPixels/@percentage)"
                 },
                 {
-                    "name": "0.5km stripe A saturated",
+                    "name": "Text(0.5km stripe A saturated)",
                     "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='0.5 km stripe A']/slstr:saturatedPixels/@value)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='0.5 km stripe A']/slstr:saturatedPixels/@percentage)"
                 },
                 {
-                    "name": "0.5km stripe A out_of_range",
+                    "name": "Text(0.5km stripe A out_of_range)",
                     "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='0.5 km stripe A']/slstr:outOfRangePixels/@value)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='0.5 km stripe A']/slstr:outOfRangePixels/@percentage)"
                 },
                 {
-                    "name": "0.5km stripe A saline_water",
+                    "name": "Text(0.5km stripe A saline_water)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='0.5 km stripe A']/sentinel3:salineWaterPixels)"
                 },
                 {
-                    "name": "0.5km stripe A land",
+                    "name": "Text(0.5km stripe A land)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='0.5 km stripe A']/sentinel3:landPixels)"
                 },
                 {
-                    "name": "0.5km stripe A coastal",
+                    "name": "Text(0.5km stripe A coastal)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='0.5 km stripe A']/sentinel3:coastalPixels)"
                 },
                 {
-                    "name": "0.5km stripe A fresh_water",
+                    "name": "Text(0.5km stripe A fresh_water)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='0.5 km stripe A']/sentinel3:freshInlandWaterPixels)"
                 },
                 {
-                    "name": "0.5km stripe A tidal",
+                    "name": "Text(0.5km stripe A tidal)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='0.5 km stripe A']/sentinel3:tidalRegionPixels)"
                 },
                 {
-                    "name": "0.5 km stripe A cloudy",
+                    "name": "Text(0.5 km stripe A cloudy)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='0.5 km stripe A']/sentinel3:cloudyPixels)"
                 },
                 {
-                    "name": "0.5km stripe B cosmetic",
+                    "name": "Text(0.5km stripe B cosmetic)",
                     "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='0.5 km stripe B']/slstr:cosmeticPixels/@value)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='0.5 km stripe B']/slstr:cosmeticPixels/@percentage)"
                 },
                 {
-                    "name": "0.5km stripe B duplicated",
+                    "name": "Text(0.5km stripe B duplicated)",
                     "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='0.5 km stripe B']/slstr:duplicatedPixels/@value)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='0.5 km stripe B']/slstr:duplicatedPixels/@percentage)"
                 },
                 {
-                    "name": "0.5km stripe B saturated",
+                    "name": "Text(0.5km stripe B saturated)",
                     "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='0.5 km stripe B']/slstr:saturatedPixels/@value)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='0.5 km stripe B']/slstr:saturatedPixels/@percentage)"
                 },
                 {
-                    "name": "0.5km stripe B out_of_range",
+                    "name": "Text(0.5km stripe B out_of_range)",
                     "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='0.5 km stripe B']/slstr:outOfRangePixels/@value)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='0.5 km stripe B']/slstr:outOfRangePixels/@percentage)"
                 },
                 {
-                    "name": "0.5km stripe B saline_water",
+                    "name": "Text(0.5km stripe B saline_water)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='0.5 km stripe B']/sentinel3:salineWaterPixels)"
                 },
                 {
-                    "name": "0.5km stripe B land",
+                    "name": "Text(0.5km stripe B land)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='0.5 km stripe B']/sentinel3:landPixels)"
                 },
                 {
-                    "name": "0.5km stripe B coastal",
+                    "name": "Text(0.5km stripe B coastal)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='0.5 km stripe B']/sentinel3:coastalPixels)"
                 },
                 {
-                    "name": "0.5km stripe B fresh_water",
+                    "name": "Text(0.5km stripe B fresh_water)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='0.5 km stripe B']/sentinel3:freshInlandWaterPixels)"
                 },
                 {
-                    "name": "0.5km stripe B tidal",
+                    "name": "Text(0.5km stripe B tidal)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='0.5 km stripe B']/sentinel3:tidalRegionPixels)"
                 },
                 {
-                    "name": "0.5 km stripe B cloudy",
+                    "name": "Text(0.5 km stripe B cloudy)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='0.5 km stripe B']/sentinel3:cloudyPixels)"
                 },
                 {
-                    "name": "1km cosmetic",
+                    "name": "Text(1km cosmetic)",
                     "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='1 km']/slstr:cosmeticPixels/@value)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='1 km']/slstr:cosmeticPixels/@percentage)"
                 },
                 {
-                    "name": "1km duplicated",
+                    "name": "Text(1km duplicated)",
                     "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='1 km']/slstr:duplicatedPixels/@value)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='1 km']/slstr:duplicatedPixels/@percentage)"
                 },
                 {
-                    "name": "1km saturated",
+                    "name": "Text(1km saturated)",
                     "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='1 km']/slstr:saturatedPixels/@value)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='1 km']/slstr:saturatedPixels/@percentage)"
                 },
                 {
-                    "name": "1km out_of_range",
+                    "name": "Text(1km out_of_range)",
                     "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='1 km']/slstr:outOfRangePixels/@value)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='1 km']/slstr:outOfRangePixels/@percentage)"
                 },
                 {
-                    "name": "1km saline_water",
+                    "name": "Text(1km saline_water)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='1 km']/sentinel3:salineWaterPixels)"
                 },
                 {
-                    "name": "1km land",
+                    "name": "Text(1km land)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='1 km']/sentinel3:landPixels)"
                 },
                 {
-                    "name": "1km coastal",
+                    "name": "Text(1km coastal)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='1 km']/sentinel3:coastalPixels)"
                 },
                 {
-                    "name": "1km fresh_water",
+                    "name": "Text(1km fresh_water)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='1 km']/sentinel3:freshInlandWaterPixels)"
                 },
                 {
-                    "name": "1km tidal",
+                    "name": "Text(1km tidal)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='1 km']/sentinel3:tidalRegionPixels)"
                 },
                 {
-                    "name": "1km cloudy",
+                    "name": "Text(1km cloudy)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='1 km']/sentinel3:cloudyPixels)"
                 },
                 {
-                    "name": "f1 cosmetic",
+                    "name": "Text(f1 cosmetic)",
                     "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='F1']/slstr:cosmeticPixels/@value)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='F1']/slstr:cosmeticPixels/@percentage)"
                 },
                 {
-                    "name": "f1 duplicated",
+                    "name": "Text(f1 duplicated)",
                     "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='F1']/slstr:duplicatedPixels/@value)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='F1']/slstr:duplicatedPixels/@percentage)"
                 },
                 {
-                    "name": "f1 saturated",
+                    "name": "Text(f1 saturated)",
                     "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='F1']/slstr:saturatedPixels/@value)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='F1']/slstr:saturatedPixels/@percentage)"
                 },
                 {
-                    "name": "f1 out_of_range",
+                    "name": "Text(f1 out_of_range)",
                     "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='F1']/slstr:outOfRangePixels/@value)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary[@grid='F1']/slstr:outOfRangePixels/@percentage)"
                 },
                 {
-                    "name": "f1 saline_water",
+                    "name": "Text(f1 saline_water)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='F1']/sentinel3:salineWaterPixels)"
                 },
                 {
-                    "name": "f1 land",
+                    "name": "Text(f1 land)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='F1']/sentinel3:landPixels)"
                 },
                 {
-                    "name": "f1 coastal",
+                    "name": "Text(f1 coastal)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='F1']/sentinel3:coastalPixels)"
                 },
                 {
-                    "name": "f1 fresh_water",
+                    "name": "Text(f1 fresh_water)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='F1']/sentinel3:freshInlandWaterPixels)"
                 },
                 {
-                    "name": "f1 tidal",
+                    "name": "Text(f1 tidal)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='F1']/sentinel3:tidalRegionPixels)"
                 },
                 {
-                    "name": "f1 cloudy",
+                    "name": "Text(f1 cloudy)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary[@grid='F1']/sentinel3:cloudyPixels)"
                 }
             ],
             "eo:bands": [
                 {
-                    "name": "s1",
+                    "name": "Text(s1)",
                     "center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:bandDescriptions/sentinel3:band[@name='S1']/sentinel3:centralWavelength)",
                     "full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:bandDescriptions/sentinel3:band[@name='S1']/sentinel3:bandwidth)"
                 },
                 {
-                    "name": "s2",
+                    "name": "Text(s2)",
                     "center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:bandDescriptions/sentinel3:band[@name='S2']/sentinel3:centralWavelength)",
                     "full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:bandDescriptions/sentinel3:band[@name='S2']/sentinel3:bandwidth)"
                 },
                 {
-                    "name": "s3",
+                    "name": "Text(s3)",
                     "center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:bandDescriptions/sentinel3:band[@name='S3']/sentinel3:centralWavelength)",
                     "full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:bandDescriptions/sentinel3:band[@name='S3']/sentinel3:bandwidth)"
                 },
                 {
-                    "name": "s4",
+                    "name": "Text(s4)",
                     "center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:bandDescriptions/sentinel3:band[@name='S4']/sentinel3:centralWavelength)",
                     "full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:bandDescriptions/sentinel3:band[@name='S4']/sentinel3:bandwidth)"
                 },
                 {
-                    "name": "s5",
+                    "name": "Text(s5)",
                     "center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:bandDescriptions/sentinel3:band[@name='S5']/sentinel3:centralWavelength)",
                     "full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:bandDescriptions/sentinel3:band[@name='S5']/sentinel3:bandwidth)"
                 },
                 {
-                    "name": "s6",
+                    "name": "Text(s6)",
                     "center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:bandDescriptions/sentinel3:band[@name='S6']/sentinel3:centralWavelength)",
                     "full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:bandDescriptions/sentinel3:band[@name='S6']/sentinel3:bandwidth)"
                 },
                 {
-                    "name": "s7",
+                    "name": "Text(s7)",
                     "center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:bandDescriptions/sentinel3:band[@name='S7']/sentinel3:centralWavelength)",
                     "full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:bandDescriptions/sentinel3:band[@name='S7']/sentinel3:bandwidth)"
                 },
                 {
-                    "name": "s8",
+                    "name": "Text(s8)",
                     "center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:bandDescriptions/sentinel3:band[@name='S8']/sentinel3:centralWavelength)",
                     "full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:bandDescriptions/sentinel3:band[@name='S8']/sentinel3:bandwidth)"
                 },
                 {
-                    "name": "s9",
+                    "name": "Text(s9)",
                     "center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:bandDescriptions/sentinel3:band[@name='S9']/sentinel3:centralWavelength)",
                     "full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:bandDescriptions/sentinel3:band[@name='S9']/sentinel3:bandwidth)"
                 },
                 {
-                    "name": "f1",
+                    "name": "Text(f1)",
                     "center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:bandDescriptions/sentinel3:band[@name='F1']/sentinel3:centralWavelength)",
                     "full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:bandDescriptions/sentinel3:band[@name='F1']/sentinel3:bandwidth)"
                 },
                 {
-                    "name": "f2",
+                    "name": "Text(f2)",
                     "center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:bandDescriptions/sentinel3:band[@name='F2']/sentinel3:centralWavelength)",
                     "full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:bandDescriptions/sentinel3:band[@name='F2']/sentinel3:bandwidth)"
                 }

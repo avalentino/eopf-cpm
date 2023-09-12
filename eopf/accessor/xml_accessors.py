@@ -433,7 +433,11 @@ class XMLManifestAccessor(EOAccessor):
                 continue
 
             if isinstance(value, str) and ".nc:" in value:
-                # these attrs are treated by NcToAttr accessor
+                # these attrs are treated by NcToAttr accessor, see netcdf accessors
+                continue
+
+            if isinstance(value, str) and ".dat:" in value:
+                # these attrs are treated by DatToAttr accessor, see memmap accessors
                 continue
 
             import re
@@ -705,7 +709,7 @@ class XMLManifestAccessor(EOAccessor):
             return self._get_single_xml_data(xpath)
         except Exception as e:
             self.LOGGER.debug(f"Invalid xpath {xpath} : {e}")
-            return xpath
+            return None
 
     def __iter__(self) -> Iterator[str]:
         """Iterator over the dict containing the CF and OM_EOP attributes of the EOProduct

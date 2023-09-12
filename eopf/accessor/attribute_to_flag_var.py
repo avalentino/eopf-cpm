@@ -107,7 +107,11 @@ class FromAttributesToVariableAccessor(EOAccessor):
                 data = value._data
 
             tmp = [self.store[key].attrs[self.attr_name]]
-            tmp.append(*data)
+            try:
+                tmp.append(*data)
+            except TypeError:
+                # temporary fix for S1 L2 OCN
+                tmp.append(data)
             base_ = tmp
 
         self.store.write_attrs(key, {self.attr_name: base_})

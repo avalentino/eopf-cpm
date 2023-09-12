@@ -359,7 +359,7 @@ class MemMapToAttrAccessor(EOAccessor):
     def close(self) -> None:
         return super().close()
 
-    def _parse_attr_dict(self, attrs_mapping: Dict[str, Any]) -> None:
+    def _parse_attr_dict(self, attrs_mapping: Dict[str, Any]) -> Dict[str, Any]:
         """
         This method is used to parse the attrs mapping for discovering EOP attrs
         that are coming for .dat files
@@ -379,12 +379,16 @@ class MemMapToAttrAccessor(EOAccessor):
         """
         from eopf.formatting import EOFormatterFactory
 
+        attrs_recovered = {}
         # loop over each attr in the attrs_mapping
         for k in attrs_mapping:
             if isinstance(attrs_mapping[k], dict):
                 # recursively parse sub dictionaries of attrs
-                self._parse_attr_dict(attrs_mapping[k])
-            if isinstance(attrs_mapping[k], str) and self.DAT_FILE_IDENTIFIER in attrs_mapping[k]:
+                sub_dict_attrs = self._parse_attr_dict(attrs_mapping[k])
+                if len(sub_dict_attrs) > 0:
+                    # add subdicts only when the contain some relevant keys
+                    attrs_recovered[k] = sub_dict_attrs
+            elif isinstance(attrs_mapping[k], str) and self.DAT_FILE_IDENTIFIER in attrs_mapping[k]:
                 # .dat retrieval case
                 # check if any formatter is applied
                 _, formatter, mapping_path = EOFormatterFactory().get_formatter(attrs_mapping[k])
@@ -425,15 +429,17 @@ class MemMapToAttrAccessor(EOAccessor):
 
                     if formatter is not None:
                         # apply formatters if specified
-                        self._dat_attrs[k] = formatter.format(retrieved_data)
+                        attrs_recovered[k] = formatter.format(retrieved_data)
                     else:
-                        self._dat_attrs[k] = retrieved_data
+                        attrs_recovered[k] = retrieved_data
                 else:
-                    # if the file does not exist do not populate the attr value
-                    self._dat_attrs[k] = None
+                    # if the file does not exist do not populate with the attr
+                    pass
             else:
                 # do nothing as this type of data can not be processed by current accessor
                 pass
+
+        return attrs_recovered
 
     def __getitem__(self, _: Any) -> "EOObject":
         """
@@ -454,8 +460,8 @@ class MemMapToAttrAccessor(EOAccessor):
         """
         from eopf.product.eo_group import EOGroup
 
-        self._parse_attr_dict(self._attrs_mapping)
-        eog: EOGroup = EOGroup("product_metadata", attrs=self._dat_attrs)
+        dat_attrs = self._parse_attr_dict(self._attrs_mapping)
+        eog: EOGroup = EOGroup("product_metadata", attrs=dat_attrs)
 
         return eog
 
@@ -485,4 +491,5 @@ class MemMapToAttrAccessor(EOAccessor):
         yield from ()
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
-        raise NotImplementedError()
+        pass
+        # §raise NotImplementedError()

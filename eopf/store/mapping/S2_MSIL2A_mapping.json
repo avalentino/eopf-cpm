@@ -2543,13 +2543,13 @@
             "mission": "Text(Sentinel-2)",
             "providers": [
                 {
-                    "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource/sentinel-safe:processing/sentinel-safe:facility/@name",
+                    "name": "Text(L2A Processor)",
                     "roles": [
                         "Text(processor)"
                     ]
                 },
                 {
-                    "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource/sentinel-safe:processing/sentinel-safe:facility/@organisation",
+                    "name": "Text(ESA)",
                     "roles": [
                         "Text(producer)"
                     ]

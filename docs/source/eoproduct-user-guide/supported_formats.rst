@@ -2,56 +2,99 @@
 Supported products formats
 ==============================
 
-EOPF CPM currently supports :
+    EOPF-CPM currently supports reading (R) and writing (W) the following legacy products, via EOSafeStore.
 
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| Platform | ShortName  | Description                                                           | Read     |  Write   |  Store      |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S1 SAR   | EW_GRDH_1S | S1 SAR GRDH L1 SAFE Product                                           | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S1 SAR   | IW_OCN__2S | S1 SAR OCN L2 SAFE Product                                            | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S1 SAR   | IW_GRDM_1S | S1 SAR GRDM L1 SAFE Product                                           | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S1 SAR   | EW_SLC__1S | S1 SAR SLC  L1 SAFE Product                                           | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S1 SAR   | WV_OCN__2S | S1 SAR OCN  L2 SAFE Product                                           | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S2 MSI   | MSI_L1A_DS | S2 MSI L1A SAFE Product                                               | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S2 MSI   | MSI_L1B_DS | S2 MSI L1B SAFE Product                                               | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S2 MSI   | MSI_L1C_DS | S2 MSI L1C SAFE Product                                               | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S2 MSI   | MSI_L2A_DS | S2 MSI L2A SAFE Product                                               | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S3 SRAL  | SR_2_LAN   | S3 SRAL L2 Land SAFE Product                                          | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S3 SRAL  | SR_1_SRA_BS| S3 SRAL L1B SAFE Product                                              | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S3 SRAL  | SR_1_SRA_A_| S3 SRAL L1A SAFE Product                                              | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S3 SRAL  | SR_1_CAL   | S3 SRAL Calibration SAFE Product                                      | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S3 MWR   | MW_1_MWR   | S3 MWR L1 SAFE Product                                                | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S3 MWR   | MW_1_CAL   | S3 MWR Calibration SAFE Product                                       | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S3 OLCI  | OL_1_EFR   | S3 OLCI EFR SAFE Product                                              | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S3 OLCI  | OL_1_ERR   | S3 OLCI ERR SAFE Product                                              | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S3 OLCI  | OL_1_RAC   | S3 OLCI Radiometric calibration SAFE Product                          | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S3 OLCI  | OL_1_SPC   | S3 OLCI Spectral calibration SAFE Product                             | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S3 OLCI  | OL_2_LFR   | S3 OLCI L2 LFR SAFE Product                                           | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S3 OLCI  | OL_2_LRR   | S3 OLCI L2 LRR SAFE Product                                           | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S3 SLSTR | SL_1_RBT   | S3 SLSTR L1 RBT SAFE Product                                          | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S3 SLSTR | SL_2_LST   | S3 SLSTR L2 LST SAFE Product                                          | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
-| S3 SYN   | SY_2_SYN   | S3 SYN L2 SAFE Product                                                | Yes      |  Yes     | EOSafeStorr |
-+----------+------------+-----------------------------------------------------------------------+----------+----------+-------------+
+    Moreover, reading and writing capabilities are also available for the other EOStores from/to their respective formats.
+
+    Some capabilities are planned and will be added in the near future, marked with (+).
+
+
+    ========================  =============  =============  ===============  ============
+    Product regex              EOSafeStore    EOZarrStore    EONetCDFStore    EOCogStore
+    ========================  =============  =============  ===============  ============
+    S1._IW_RAW__0S.*SAFE        R W             R W
+    S1._EW_RAW__0S.*SAFE        R W             R W
+    S1._S[1-6]_RAW__0S.*SAFE    R W             R W
+    S1._WV_RAW__0S.*SAFE        R W             R W
+    S1._.{2,}_GRD._1.*SAFE      R W(+)          R W                             R W
+    S1._.{2,}_SLC__1.*SAFE      R W(+)          R W                             R W
+    S1._IW_OCN__2S.*SAFE        R W(+)          R W             R W             R W
+    S1._S[1-6]_OCN__2S.*SAFE    R W(+)          R W             R W             R W
+    S2._OPER_MSI_L0__DS*        R               R W
+    S2._MSIL1C_.*SAFE           R W             R W             R W             R W
+    S2._MSIL2A_.*SAFE           R W             R W             R W             R W
+    S3._OL_0_.*SEN3             R W             R W
+    S3._SL_0_.*SEN3             R W             R W
+    S3._MW_0_.*SEN3             R W             R W
+    S3._SR_0_.*SEN3             R W             R W
+    S3._OL_1_EFR.*SEN3          R W             R W             R W             R W
+    S3._SL_1_RBT.*SEN3          R W             R W             R W             R W
+    S3._SR_1_SRA_BS.*SEN3       R W             R W             R W
+    S3._OL_2_LFR.*SEN3          R W             R W             R W             R W
+    S3._SL_2_LST.*SEN3          R W             R W             R W             R W
+    S3._SR_2_LAN.*SEN3          R W             R W             R W
+    S3._SY_2_SYN.*SEN3          R W             R W             R W             R W
+    ========================  =============  =============  ===============  ============
+
+
+    EOSafeStore conversion to other EOStores, i.e., read with EOSafeStore and write with other EOStores.
+
+    ========================  =============  ===============  ============
+    Product regex              EOZarrStore    EONetCDFStore    EOCogStore
+    ========================  =============  ===============  ============
+    S1._IW_RAW__0S.*SAFE        Yes             No              No
+    S1._EW_RAW__0S.*SAFE        Yes             No              No
+    S1._S[1-6]_RAW__0S.*SAFE    Yes             No              No
+    S1._WV_RAW__0S.*SAFE        Yes             No              No
+    S1._.{2,}_GRD._1.*SAFE      Yes             No              Yes
+    S1._.{2,}_SLC__1.*SAFE      Yes             No              Yes
+    S1._IW_OCN__2S.*SAFE        Yes             Yes             Yes
+    S1._S[1-6]_OCN__2S.*SAFE    Yes             Yes             Yes
+    S2._OPER_MSI_L0__DS*        Yes             No              No
+    S2._MSIL1C_.*SAFE           Yes             Yes             Yes
+    S2._MSIL2A_.*SAFE           Yes             Yes             Yes
+    S3._OL_0_.*SEN3             Yes             No              No
+    S3._SL_0_.*SEN3             Yes             No              No
+    S3._MW_0_.*SEN3             Yes             No              No
+    S3._SR_0_.*SEN3             Yes             No              No
+    S3._OL_1_EFR.*SEN3          Yes             Yes             Yes
+    S3._SL_1_RBT.*SEN3          Yes             Yes             Yes
+    S3._SR_1_SRA_BS.*SEN3       Yes             Yes             No
+    S3._OL_2_LFR.*SEN3          Yes             Yes             Yes
+    S3._SL_2_LST.*SEN3          Yes             Yes             Yes
+    S3._SR_2_LAN.*SEN3          Yes             Yes             No
+    S3._SY_2_SYN.*SEN3          Yes             Yes             Yes
+    ========================  =============  ===============  ============
+
+
+    EOZarrStore conversion to other EOStores, i.e., read from EOZarrStore and write with other EOStores.
+
+    ========================  ===============  =============  ===============  ============
+    Product regex              EOPF Type        EOSafeStore    EONetCDFStore    EOCogStore
+    ========================  ===============  =============  ===============  ============
+    S1._IW_RAW__0S.*SAFE       S1SIWRAW         Yes             No              No
+    S1._EW_RAW__0S.*SAFE       S1SEWRAW         Yes             No              No
+    S1._S[1-6]_RAW__0S.*SAFE   S1SSMRAW         Yes             No              No
+    S1._WV_RAW__0S.*SAFE       S1SWMRAW         Yes             No              No
+    S1._.{2,}_GRD._1.*SAFE     S1SIWGRH         Yes(+)          No              Yes
+    S1._.{2,}_SLC__1.*SAFE     S1SIWSLC         Yes(+)          No              Yes
+    S1._IW_OCN__2S.*SAFE       S1SIWOCN         Yes(+)          Yes             Yes
+    S1._S[1-6]_OCN__2S.*SAFE   S1SSMOCN         Yes(+)          Yes             Yes
+    S2._OPER_MSI_L0__DS*       S2MSIL0_         No              No              No
+    S2._MSIL1C_.*SAFE          S2MSIL1C         Yes             Yes             Yes
+    S2._MSIL2A_.*SAFE          S2MSIL2A         Yes             Yes             Yes
+    S3._OL_0_.*SEN3            S3OLCL0_         Yes             No              No
+    S3._SL_0_.*SEN3            S3SLSL0_         Yes             No              No
+    S3._MW_0_.*SEN3            S3MWRL0_         Yes             No              No
+    S3._SR_0_.*SEN3            S3ALTL0_         Yes             No              No
+    S3._OL_1_EFR.*SEN3         S3OLCEFR         Yes             Yes             Yes
+    S3._SL_1_RBT.*SEN3         S3SLSRBT         Yes             Yes             Yes
+    S3._SR_1_SRA_BS.*SEN3      S3AHRL1B         Yes             No              No
+    S3._OL_2_LFR.*SEN3         S3OLCLFR         Yes             Yes             Yes
+    S3._SL_2_LST.*SEN3         S3SLSLST         Yes             Yes             Yes
+    S3._SR_2_LAN.*SEN3         S3AHRL2H         Yes             No              No
+    S3._SY_2_SYN.*SEN3         S3SYNL2_         Yes             Yes             Yes
+    ========================  =============  =============  ===============  ============
+
+
+    EOPF-CPM does not support EOCogStore and EONetCDFStore conversion to any other EOStores.

@@ -2,7 +2,7 @@
 Supported products formats
 ==============================
 
-    EOPF CPM currently supports reading (R) and writing (W) the following legacy products, via EOSafeStore.
+    EOPF-CPM currently supports reading (R) and writing (W) the following legacy products, via EOSafeStore.
 
     Moreover, reading and writing capabilities are also available for the other EOStores from/to their respective formats.
 
@@ -29,10 +29,10 @@ Supported products formats
     S3._SR_0_.*SEN3             R W             R W
     S3._OL_1_EFR.*SEN3          R W             R W             R W             R W
     S3._SL_1_RBT.*SEN3          R W             R W             R W             R W
-    S3._SR_1_SRA_BS.*SEN3       R W             R W             R W             R W
+    S3._SR_1_SRA_BS.*SEN3       R W             R W             R W             
     S3._OL_2_LFR.*SEN3          R W             R W             R W             R W
     S3._SL_2_LST.*SEN3          R W             R W             R W             R W
-    S3._SR_2_LAN.*SEN3          R W             R W             R W             R W
+    S3._SR_2_LAN.*SEN3          R W             R W             R W             
     S3._SY_2_SYN.*SEN3          R W             R W             R W             R W
     ========================  =============  =============  ===============  ============
 
@@ -59,7 +59,7 @@ Supported products formats
     S3._SR_0_.*SEN3             Yes             No              No
     S3._OL_1_EFR.*SEN3          Yes             Yes             Yes
     S3._SL_1_RBT.*SEN3          Yes             Yes             Yes
-    S3._SR_1_SRA_BS.*SEN3       Yes             No              Yes
+    S3._SR_1_SRA_BS.*SEN3       Yes             Yes             No
     S3._OL_2_LFR.*SEN3          Yes             Yes             Yes
     S3._SL_2_LST.*SEN3          Yes             Yes             Yes
     S3._SR_2_LAN.*SEN3          Yes             Yes             No
@@ -89,7 +89,7 @@ Supported products formats
     S3._SR_0_.*SEN3             Yes             No              No
     S3._OL_1_EFR.*SEN3          Yes             Yes             Yes
     S3._SL_1_RBT.*SEN3          Yes             Yes             Yes
-    S3._SR_1_SRA_BS.*SEN3       Yes             No              Yes
+    S3._SR_1_SRA_BS.*SEN3       Yes             No              No
     S3._OL_2_LFR.*SEN3          Yes             Yes             Yes
     S3._SL_2_LST.*SEN3          Yes             Yes             Yes
     S3._SR_2_LAN.*SEN3          Yes             No              No
@@ -97,4 +97,4 @@ Supported products formats
     ========================  =============  ===============  ============
 
 
-    We do not support EOCogStore and EONetCDFStore conversion to any other EOStores.
+    EOPF-CPM does not support EOCogStore and EONetCDFStore conversion to any other EOStores.

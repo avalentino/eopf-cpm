@@ -95,9 +95,25 @@ I/O:
 
         * **"input_product"** and **"output_product"** (only for "newproduct" mode): dictionary used to identify input (or output) product to use
 
-            - **"id"**: name to give to :py:class:`~eopf.product.core.eo_product.EOProduct`
+            - **"id"**: name to give to :py:class:`~eopf.product.eo_product.EOProduct`
             - **"path"**: uri or path (relative to the runner) to the product (ex: ``data/S3A_OL_1_EFR____NT_002.SEN3``)
-            - **"store_type"**: :py:class:`~eopf.product.store.store_factory.EOStoreFactory` identifier of the store for the given product
+            - **"store_type"**: :py:class:`~eopf.store.store_factory.EOStoreFactory` identifier of the store for the given product
+            - **"store_params"** : parameters of the store:
+
+                .. code-block:: json
+
+                    { "store_params" : { "secret_type[Optional]" : "config/env_vars",
+                                       "s3_alias[if secret_type == config]" : "<alias to find in secrets.json>",
+                                       "storage_option[ if secret_type != config ]" : {
+                                                                                        "key" : "<env_var_key if env_vars>/<key_value>",
+                                                                                        "secret" : "<env_var_secret if env_vars>/<secret_value>",
+                                                                                        "client_kwargs" : { "endpoint_url" : "<env_var_endpointurl if env_vars>/<endpoint_url_value>",
+                                                                                                            "region_name" :  "<env_var_region_name if env_vars>/<region_name_value>"
+                                                                                                            }
+                                                                                     }
+                                    }
+                    }
+
 
 dask_context
     (``optional``) configuration for :py:class:`~eopf.triggering.conf.dask_configuration.DaskContext`

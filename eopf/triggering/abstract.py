@@ -3,29 +3,27 @@ import os
 from abc import ABC
 from typing import Any
 
-from eopf.computing.abstract import EOProcessingUnit, EOProcessor
+from eopf.computing.abstract import EOProcessingUnit
 from eopf.logging import EOLogging
-from eopf.product.core.eo_product import EOProduct
+from eopf.product.eo_product import EOProduct
 
-from .conf.dask_configuration import DaskContext
-from .parser.dask_context import EODaskContextParser
+from .dask_configuration.dask_context_manager import DaskContext
+from .parser.dask_context_parser import EODaskContextParser
 from .parser.general import EOProcessParser, parse_store_params
 from .parser.io import EOIOParser, ModificationMode
 from .parser.logging import EOLoggingConfParser
 from .parser.workflow import EOBreakPointParser, EOTriggerWorkflowParser
-
-logger = EOLogging().get_logger()
 
 
 class EOTrigger(ABC):
     """Abstract base class provide to implement trigger interface"""
 
     PARSERS = (
-        EOIOParser(),
-        EODaskContextParser(),
-        EOBreakPointParser(),
-        EOTriggerWorkflowParser(),
-        EOLoggingConfParser(),
+        EOIOParser,
+        EODaskContextParser,
+        EOBreakPointParser,
+        EOTriggerWorkflowParser,
+        EOLoggingConfParser,
     )
 
     @staticmethod
@@ -41,7 +39,7 @@ class EOTrigger(ABC):
             dict of metadata to find and run the processing unit, create the output product
             and write it.
         """
-
+        logger = EOLogging().get_logger()
         logger.debug(f" >> {EOTrigger.run.__qualname__}")
 
         (processing_unit, io_config, dask_context, logging_config) = EOTrigger.extract_from_payload(payload)
@@ -63,7 +61,7 @@ class EOTrigger(ABC):
                 stack.enter_context(product)
                 products.append(product)
 
-            if isinstance(processing_unit, EOProcessor):
+            if isinstance(processing_unit, EOProcessingUnit):
                 output = processing_unit.run_validating(*products)
             else:
                 output = processing_unit.run(*products)

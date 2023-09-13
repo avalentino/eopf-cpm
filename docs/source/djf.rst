@@ -1,0 +1,35 @@
+.. Copyright 2022 ESA
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+     http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+
+Design justification file
+=========================
+
+The Design justification file (DJF) includes analysis and trade-offs performed during the design
+and implementation of the EOPF CPM.
+
+Usage of :code:`pip`
+--------------------
+
+`pip <https://docs.python.org/3/installing/index.html>`_ has been chosen for the EOPF CPM
+as it is the default Python package manager.
+
+It is also compatible with most other Python ecosystems.
+
+Pinned dependency versions
+--------------------------
+
+:code:`pip` can be used to create `repeatable installs  <https://pip.pypa.io/en/stable/topics/repeatable-installs/#repeatable-installs>`_.
+This approach have been chosen for the EOPF CPM to assure a common set of dependencies for the
+EO data processors developed in the scope of the Data Processors Re-engineering project.

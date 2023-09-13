@@ -4,15 +4,15 @@ import os
 from datetime import datetime
 from typing import Any, Optional
 
-from eopf.computing.abstract import EOProcessor
+from eopf.computing.abstract import EOProcessingUnit
 from eopf.exceptions import InvalidProductError
-from eopf.product.core.eo_product import EOProduct
-from eopf.qualitycontrol.eo_qc_config import EOPCConfigFactory, EOQCConfig
+from eopf.product.eo_product import EOProduct
+from eopf.qualitycontrol.eo_qc_config import EOPQCConfigFactory, EOQCConfig
 
 logger = logging.getLogger("eopf")
 
 
-class EOQCProcessor(EOProcessor):
+class EOQCProcessor(EOProcessingUnit):
     """Main class of the quality control module
 
     Parameters
@@ -80,7 +80,7 @@ class EOQCProcessor(EOProcessor):
             raise InvalidProductError(f"Missing product type for {eoproduct.name} in {self}")
         qc_config = EOQCConfig(config_path) if config_path else self.qc_config
         if qc_config is None:
-            qc_config = EOPCConfigFactory().get_default(eoproduct.product_type)
+            qc_config = EOPQCConfigFactory().get_default(eoproduct.product_type)
         # Run check(s) of the configuration
         for qc in qc_config.qclist.values():
             try:
@@ -147,6 +147,7 @@ class EOQCProcessor(EOProcessor):
         report: dict[str, Any] = {}
         report["Product_name"] = eoproduct.name
         report["Product_type"] = eoproduct.product_type
+        report["QC_config_version"] = qc_config.version
         try:
             report["Start_sensing_time"] = eoproduct.attrs["properties"]["start_datetime"]
             report["Stop_sensing_time"] = eoproduct.attrs["properties"]["end_datetime"]

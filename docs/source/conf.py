@@ -3,9 +3,18 @@
 # This file only contains a selection of the most common options. For a full
 # list see the documentation:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
+from pathlib import Path
 
 # -- Project information -----------------------------------------------------
 from eopf import __version__  # noqa
+from eopf.config.conf import EOPFConfiguration
+
+test_data_folder = (Path(__file__).parent.parent.parent / "tests" / "data").absolute()
+
+conf = EOPFConfiguration()
+conf.set_default_configuration_folder(str(test_data_folder / "config"))
+conf.register_requested_param("logging_folder", str(test_data_folder / "logging"))
+conf.register_requested_param("qualitycontrol_folder", str(test_data_folder / "qualitycontrol"))
 
 # -- Path setup --------------------------------------------------------------
 

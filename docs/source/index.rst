@@ -7,7 +7,7 @@ The **Core Python Modules ( CPM )** framework comes with the main following modu
 
 :py:mod:`eopf.product`:
    Provides a homogeneous access interface to the legacy Copernicus products and
-   convenience functions for reading and writing of new structured :py:class:`~eopf.product.core.eo_product.EOProduct`.
+   convenience functions for reading and writing of new structured :py:class:`~eopf.product.eo_product.EOProduct`.
 
    .. figure:: _static/eoproduct_module.png
       :width: 700
@@ -77,11 +77,14 @@ __ https://www.apache.org/licenses/LICENSE-2.0.html
 
    Installation <installation>
    Configuration <configuration>
+   Dask Configuration <dask>
    EOProduct User Guide <eoproduct-user-guide/index>
    EOProcessors Orchestration Guide <orchestration-guide/index>
    Developer Guide <developer-guide/index>
    API Reference <api/eopf>
+   Design Justification File <djf>
    Software Reuse File <srf>
+   Software Release Note <srn>
 
 
 .. toctree::

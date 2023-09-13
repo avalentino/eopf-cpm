@@ -3,7 +3,7 @@ from unittest import mock
 
 import pytest
 
-from eopf.conf import EOPFConfiguration
+from eopf.config.conf import EOPFConfiguration
 
 
 @pytest.fixture
@@ -27,46 +27,7 @@ def CONFIGURATION_FOLDER(OUTPUT_DIR):
 
 
 @pytest.mark.unit
-def test_load(INI_CONF_FILE):
-    with (
-        mock.patch("eopf.conf.EOPFConfiguration.setup"),
-        mock.patch.dict(
-            os.environ,
-            {
-                "EOPF_CONFIGURATION_FOLDER": "environ_parsed_value",
-                "EOPF_INVALID_KEY": "environ_false_value",
-                "OTHERS": "not_parsed",
-            },
-        ),
-    ):
-        config = EOPFConfiguration(INI_CONF_FILE)
-        assert config.configuration_folder == "ini_parsed_value"
-        assert not hasattr(config, "key_should_not_be_here")
-        assert all(hasattr(config, value.replace("-", "_")) for value in config.configurable_values)
-
-
-@pytest.mark.unit
-def test_load_ini(INI_CONF_FILE):
-    with mock.patch("eopf.conf.EOPFConfiguration.setup"):
-        config = EOPFConfiguration()
-        config._load_ini(INI_CONF_FILE)
-        assert config.configuration_folder == "ini_parsed_value"
-        assert not hasattr(config, "key_should_not_be_here")
-        assert all(hasattr(config, value.replace("-", "_")) for value in config.configurable_values)
-
-
-@pytest.mark.unit
-def test_load_toml(TOML_CONF_FILE):
-    with mock.patch("eopf.conf.EOPFConfiguration.setup"):
-        config = EOPFConfiguration()
-        config._load_toml(TOML_CONF_FILE)
-        assert config.configuration_folder == "toml_parsed_value"
-        assert not hasattr(config, "key_should_not_be_here")
-        assert all(hasattr(config, value.replace("-", "_")) for value in config.configurable_values)
-
-
-@pytest.mark.unit
-def test_load_environ():
+def test_load(FOLDER_WITH_CONFIGS, INI_CONF_FILE):
     with (
         mock.patch.dict(
             os.environ,
@@ -76,24 +37,89 @@ def test_load_environ():
                 "OTHERS": "not_parsed",
             },
         ),
-        mock.patch("eopf.conf.EOPFConfiguration.setup"),
     ):
         config = EOPFConfiguration()
+        config.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
+        config.load(INI_CONF_FILE)
+        print(config.param_list_available)
+        assert config.eopf_configuration_folder == "ini_parsed_value"
+        EOPFConfiguration.reset()
+
+
+@pytest.mark.unit
+def test_load_ini(FOLDER_WITH_CONFIGS, INI_CONF_FILE):
+    config = EOPFConfiguration()
+    config = EOPFConfiguration()
+    config.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
+    config.load(INI_CONF_FILE)
+    assert config.eopf_configuration_folder == "ini_parsed_value"
+    EOPFConfiguration.reset()
+
+
+@pytest.mark.unit
+def test_load_toml(FOLDER_WITH_CONFIGS, TOML_CONF_FILE):
+    config = EOPFConfiguration()
+    config.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
+    config._load_toml(TOML_CONF_FILE)
+    assert config.tool_eopf_configuration_folder == "toml_parsed_value"
+    EOPFConfiguration.reset()
+
+
+@pytest.mark.unit
+def test_load_environ(FOLDER_WITH_CONFIGS):
+    with (
+        mock.patch.dict(
+            os.environ,
+            {
+                "EOPF_CONFIGURATION_FOLDER": "environ_parsed_value",
+                "EOPF_INVALID_KEY": "environ_false_value",
+                "OTHERS": "not_parsed",
+            },
+        )
+    ):
+        config = EOPFConfiguration()
+        config.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
         config._load_environ()
         assert config.configuration_folder == "environ_parsed_value"
-        assert not any(hasattr(config, value) for value in ("invalid_key", "others"))
-        assert all(hasattr(config, value.replace("-", "_")) for value in config.configurable_values)
+        EOPFConfiguration.reset()
 
 
 @pytest.mark.unit
-def test_setup(CONFIGURATION_FOLDER):
+def test_export_list_of_requetsed(CONFIGURATION_FOLDER):
     with mock.patch.dict(
         os.environ,
         {
             "EOPF_CONFIGURATION_FOLDER": CONFIGURATION_FOLDER,
         },
     ):
+        os.makedirs(CONFIGURATION_FOLDER)
         config = EOPFConfiguration()
+        config.register_requested_param("foo", "bar")
+        config.register_requested_param(
+            "foo",
+            param_is_optional=True,
+        )  # in case the user wants to handle the missing case
+        config.register_requested_param("foo1")
+        config.export_list_of_requested(os.path.join(CONFIGURATION_FOLDER, "eopf.toml"))
         assert config.configuration_folder == CONFIGURATION_FOLDER
-        assert os.path.isdir(CONFIGURATION_FOLDER)
-        assert all(module.startswith(CONFIGURATION_FOLDER) for module in config.configurable_modules)
+        assert os.path.isfile(os.path.join(CONFIGURATION_FOLDER, "eopf.toml"))
+        EOPFConfiguration.reset()
+
+
+@pytest.mark.unit
+def test_register_parameter_with_default():
+    config = EOPFConfiguration()
+    config.register_requested_param("foo", "bar")
+    assert config.foo == "bar"
+    EOPFConfiguration.reset()
+
+
+@pytest.mark.unit
+def test_register_parameter_no_default():
+    from eopf.exceptions.errors import MissingConfigurationParameter
+
+    config = EOPFConfiguration()
+    config.register_requested_param("foo")
+    with pytest.raises(MissingConfigurationParameter):
+        print(config.foo)
+    EOPFConfiguration.reset()

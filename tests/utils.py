@@ -1,21 +1,20 @@
-import concurrent.futures
 import glob
 import logging
 import os
 from typing import TYPE_CHECKING, Any, Optional, Union
 
 import dask
-import fsspec
 import numpy as np
 import pytest
 from hypothesis import strategies as st
 
 from eopf.product import EOProduct, EOVariable
-from eopf.product.core.eo_container import EOContainer
+from eopf.product.eo_container import EOContainer
 from eopf.product.utils import EOVarScaleMaskConfig
+from tests.data_retrieval import TEST_DATA_PATH, TEST_ONLY_ONE_PRODUCT
 
 if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.core.eo_object import EOObject
+    from eopf.product.eo_object import EOObject
 
 
 def assert_has_coords(obj: "EOObject", coords: list[Union[str, "EOObject"]]):
@@ -110,7 +109,13 @@ def assert_issubdict(set_dict: dict, subset_dict: dict) -> bool:
     assert (set_dict | subset_dict) == set_dict
 
 
-def assert_eoobject_equal(obj1: "EOObject", obj2: "EOObject", compare_privates_attr=False, compare_eop_attrs=True):
+def assert_eoobject_equal(
+    obj1: "EOObject",
+    obj2: "EOObject",
+    compare_privates_attr=False,
+    compare_eop_attrs=True,
+    check_history=True,
+):
     """Check both objects have the same attributes, and if existing the same data.
     Does not check childs of containers.
     """
@@ -137,6 +142,12 @@ def assert_eoobject_equal(obj1: "EOObject", obj2: "EOObject", compare_privates_a
         if "dataset" in attrs1:
             attrs1.pop("dataset")
         # for slstr l1 and l2 on zarr to safe conversion the eop attrs differ
+
+        # in the case of zarr to safe conversions we do not test the history since this depends on the templates
+        if not check_history:
+            attrs1.pop("history")
+            attrs2.pop("history")
+
         if isinstance(obj1, EOProduct) and compare_eop_attrs:
             np.testing.assert_equal(attrs1, attrs2, verbose=True)
 
@@ -231,25 +242,6 @@ def _glob_to_url(input_dir: str, file_name_pattern: str, protocols: Optional[lis
     return [f"{protocols_string}{matched_file}" for matched_file in matched_files]
 
 
-PARENT_DATA_PATH = os.path.abspath(os.path.join(os.path.abspath(os.path.dirname(__file__)), ".."))
-TEST_DATA_PATH = os.path.join(PARENT_DATA_PATH, os.path.abspath(os.environ.get("TEST_DATA_FOLDER", "data")))
-EMBEDED_TEST_DATA_PATH = os.path.join(PARENT_DATA_PATH, "tests", "data")
-MAPPING_PATH = os.path.join(PARENT_DATA_PATH, "eopf", "product", "store", "mapping")
-TEST_ONLY_ONE_PRODUCT = os.environ.get("TEST_ONLY_ONE_PRODUCT") in [True, "True", "true", 1, "1"]
-
-S3_TEST_DATA_PROTOCOL, S3_TEST_DATA_PATH = fsspec.core.split_protocol(os.environ.get("S3_TEST_DATA_FOLDER", ""))
-S3_CONFIG_FAKE = dict(
-    key="aaaa",
-    secret="bbbbb",
-    client_kwargs=dict(endpoint_url="https://localhost", region_name="local"),
-)
-S3_CONFIG_REAL = dict(
-    key=os.environ.get("S3_KEY"),
-    secret=os.environ.get("S3_SECRET"),
-    client_kwargs=dict(endpoint_url=os.environ.get("S3_URL"), region_name=os.environ.get("S3_REGION")),
-)
-
-
 def glob_fixture(
     glob_pattern: str,
     input_dir: str = TEST_DATA_PATH,
@@ -260,29 +252,3 @@ def glob_fixture(
     params = kwargs.setdefault("params", [])
     params.extend(_glob_to_url(input_dir, glob_pattern, protocols=protocols, with_protocol=with_protocol))
     return pytest.fixture(**kwargs)
-
-
-def load_file_from_s3(filename, data_mapper, dest_path):
-    real_path = os.path.join(data_mapper.root, filename)
-    real_dest_path = os.path.join(dest_path, filename)
-    dir_file_name = os.path.dirname(real_path)
-    if not os.path.isfile(real_dest_path):
-        os.makedirs(dir_file_name, exist_ok=True)
-        data_mapper.fs.get(real_path, real_dest_path)
-        logging.debug(f"COPY {S3_TEST_DATA_PROTOCOL}://{real_path} IN {real_dest_path}")
-
-
-def load_data():
-    if S3_TEST_DATA_PROTOCOL == "s3":
-        logging.debug("Data folder configuration found for S3 storage.")
-        data_mapper = fsspec.get_mapper(f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}", **S3_CONFIG_REAL)
-        os.makedirs(TEST_DATA_PATH, exist_ok=True)
-        with concurrent.futures.ThreadPoolExecutor() as executor:
-            pool = [executor.submit(load_file_from_s3, file, data_mapper, TEST_DATA_PATH) for file in data_mapper]
-            concurrent.futures.wait(pool)
-    else:
-        logging.debug("No Data folder configuration for S3 storage.")
-
-
-# used at import time to prevent @glob_fixture to be loaded before the data is loaded
-load_data()

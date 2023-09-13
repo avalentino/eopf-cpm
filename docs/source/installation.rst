@@ -10,31 +10,23 @@ Requirements
 .. warning::
     To install eopf, you must use:
 
-        * **Python 3.9** or higher
+        * **Python 3.10**
         * **pip 22.0.0** or higher (``$ pip install -U pip`` to update `pip`_)
 
 Virtual Environment
 -------------------
 You can use any tools you want to manage your virtual environment
-(ex: poetry, pipenv, conda, etc ...).
+(ex: poetry, pipenv, pyenv, conda, etc ...).
 
-Requirements for conda on Windows
----------------------------------
 
-Windows require a compiled version of **GDAL** for it, but an issue on the **GDAL** python library blocked the installation.
-We recommend to install the **rasterio** from conda to provide a fully worked environment::
+Operating Systems
+-----------------
 
-    $ conda install -c conda-forge rasterio
+The only OS officially supported is Debian 11.
+For those of you not whishing to install Debian 11, we also provide an official Docker image.
 
-Requirements for pip install on Windows
----------------------------------------
-
-Windows require a compiled version of **GDAL** for it, but an issue on the **GDAL** python library blocked the installation.
-We recommend to download and install with pip the **rasterio** and **GDAL** libraries from the following links:
-
-    * `GDAL`_
-    * `rasterio`_
-
+Debian based OSes (like Ubuntu) are likely to work out of the box (no guarantee).
+Moreover, MacOS installations may also work, as part of the development process was carried on MacOS Ventura.
 
 Instruction
 ===========
@@ -77,10 +69,10 @@ Others are used for development environment:
     * **linter**: install linter to check code style
     * **typing**: install typing tool and library to check code typing
     * **formatter**: install formatter tool to be check code formatting
-    * **security**: install tool to analyze security issue
+    * **security**: install tool to analyse security issue
     * **doc**: install library to build the documentation
-    * **complexity**: install tool to analyze cyclomatic complexity
-    * **doc-cov**: install tool to analyze documentation coverage
+    * **complexity**: install tool to analyse cyclomatic complexity
+    * **doc-cov**: install tool to analyse documentation coverage
     * **cluster-plugin**: install packages for managed dask cluster to run test
 
 For developers:

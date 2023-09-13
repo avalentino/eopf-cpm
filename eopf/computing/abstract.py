@@ -2,14 +2,31 @@ from abc import ABC, abstractmethod
 from typing import Any
 
 import numpy as np
-from dask import array as da
-from numpy.typing import DTypeLike
 
-from eopf.logging import EOLogging
 from eopf.product import EOProduct
 
 
-class EOProcessingStep(ABC):
+class EOProcessingBase(ABC):
+    """
+    Define base functionalities for all Processing elements such as identifier and representation
+    """
+
+    @property
+    def identifier(self) -> Any:
+        """Identifier of the processing step"""
+        return self._identifier
+
+    def __init__(self, identifier: Any = ""):
+        self._identifier = identifier or str(id(self))
+
+    def __str__(self) -> str:
+        return f"{self.__class__.__name__}<{self.identifier}>"
+
+    def __repr__(self) -> str:
+        return f"[{id(self)}]{str(self)}"
+
+
+class EOProcessingStep(EOProcessingBase):
     """Converts one or several input dask arrays (of one or several variables)
     into one dask array (of one intermediate or output variable). Usually,
     application happens delayed, data is computed only when written or used.
@@ -28,76 +45,11 @@ class EOProcessingStep(ABC):
     dask.array.Array
     """
 
-    _identifier: Any
-
-    @property
-    def identifier(self) -> Any:
-        """Identifier of the processing step"""
-        return self._identifier
-
     def __init__(self, identifier: Any = ""):
-        self._identifier = identifier or str(id(self))
-        self.log = EOLogging().get_logger()
+        super().__init__(identifier)
 
     @abstractmethod
-    def apply(self, *inputs: da.Array, dtype: DTypeLike = float, **kwargs: Any) -> da.Array:  # pragma: no cover
-        """Abstract method that creates a new dask array from dask arrays.
-
-        Parameters
-        ----------
-        *inputs: dask.array.Array
-            inputs dask array to use for this algorithm
-        dtype: DTypeLike
-             output array data type
-        **kwargs: any
-            any needed kwargs
-
-        Returns
-        -------
-        dask.array.Array
-        """
-
-
-class EOBlockProcessingStep(EOProcessingStep):
-    """Block-wise converts one or several input dask arrays (of one or several variables)
-    into one dask array (of one intermediate or output variable). Usually,
-    application happens delayed, data is computed only when written or used.
-
-    This abstract class comes with an implementation of apply that calls map_blocks
-    and an abstract method func that must be overwritten by concrete implementation classes.
-    func is called for each block (=chunk) of the inputs independently and maybe concurrently.
-
-    Parameters
-    ----------
-    identifier: str, optional
-        a string to identify this processing step (useful for logging and tracing)
-
-    See Also
-    --------
-    dask.array.map_blocks
-    """
-
-    def apply(self, *inputs: da.Array, dtype: DTypeLike = float, **kwargs: Any) -> da.Array:
-        """Block-wise application of a function to create a new dask array from dask arrays
-
-        Parameters
-        ----------
-        *inputs: dask.array.Array
-             input arrays with same number of chunks each
-        dtype: DTypeLike
-            output array data type
-        **kwargs: any
-            any needed kwargs
-
-        Returns
-        -------
-        dask.array.Array
-        """
-        self.log.debug("applying {} to {}".format(self.func, inputs[0] if inputs else "none"))
-        return da.map_blocks(self.func, *inputs, dtype=dtype, meta=np.array((), dtype=dtype), **kwargs)
-
-    @abstractmethod
-    def func(
+    def apply(
         self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any
     ) -> np.ndarray[Any, np.dtype[Any]]:  # pragma: no cover
         """Abstract method that is applied for one block of the inputs.
@@ -117,116 +69,7 @@ class EOBlockProcessingStep(EOProcessingStep):
         """
 
 
-class EOOverlapProcessingStep(EOProcessingStep):
-    """Block-wise converts one or several input dask arrays (of one or several variables)
-    into one dask array (of one intermediate or output variable), providing spatial
-    overlap between input blocks. Usually, application happens delayed, data is computed
-    only when written or used.
-
-    This abstract class comes with an implementation of apply that calls map_blocks
-    and an abstract method func that must be overwritten by concrete implementation classes.
-    func is called for each block (=chunk) of the inputs independently and maybe concurrently.
-
-    Parameters
-    ----------
-    identifier: str, optional
-        a string to identify this processing step (useful for logging and tracing)
-
-    See Also
-    --------
-    dask.array.map_overlap
-    """
-
-    def apply(self, *inputs: da.Array, dtype: DTypeLike = float, depth: int = 1, **kwargs: Any) -> da.Array:
-        """Block-wise application of a function with some overlap buffer from adjacent blocks.
-        Creates a new dask array from dask arrays.
-        (Note that using trim=False is broken in dask.)
-
-        Parameters
-        ----------
-        *inputs: dask.array.Array
-            input arrays with same number of chunks each
-        dtype: DTypeLike
-            output array data type
-        depth: int
-            size of buffer around each block from adjacent blocks that is provided to func as part of its inputs
-        **kwargs: any
-            any needed kwargs
-
-        Returns
-        -------
-        dask.array.Array
-        """
-        self.log.debug("applying {} to {}".format(self.func, inputs[0] if inputs else "none"))
-        return da.map_overlap(self.func, *inputs, depth=depth, dtype=dtype, meta=np.array((), dtype=dtype), **kwargs)
-
-    @abstractmethod
-    def func(
-        self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any
-    ) -> np.ndarray[Any, np.dtype[Any]]:  # pragma: no cover
-        """Abstract method that is applied for one block of the inputs extended by a buffer with data
-        from adjacent blocks. It creates a new numpy array from numpy arrays.
-
-        The output numpy array will be trimmed by the buffer size (depth parameter of apply) by dask
-        before creating the dask array mosaic.
-
-        Parameters
-        ----------
-        *inputs: numpy.ndarray
-            inputs numpy array from the map_overlap
-        **kwargs: any
-            any needed kwargs
-
-        Returns
-        -------
-        numpy.ndarray
-        """
-
-
-class EOProcessingUnit(ABC):
-    """Abstract class to apply high level algorithm directly on EOProducts
-
-    Parameters
-    ----------
-    identifier: str, optional
-        a string to identify this processing unit (useful for logging and tracing)
-
-    See Also
-    --------
-    eopf.product.EOProduct
-    """
-
-    _identifier: Any
-
-    @property
-    def identifier(self) -> Any:
-        """Identifier of the processing step"""
-        return self._identifier
-
-    def __init__(self, identifier: Any = "") -> None:
-        self._identifier = identifier or str(id(self))
-        self.log = EOLogging().get_logger()
-
-    @abstractmethod
-    def run(self, *inputs: EOProduct, **kwargs: Any) -> EOProduct:  # pragma: no cover
-        """Abstract method to provide an interface for algorithm implementation
-
-        Parameters
-        ----------
-        *inputs: EOProduct
-            all the product to process in this processing unit
-        **kwargs: any
-            any needed kwargs
-        """
-
-    def __str__(self) -> str:
-        return f"{self.__class__.__name__}<{self.identifier}>"
-
-    def __repr__(self) -> str:
-        return f"[{id(self)}]{str(self)}"
-
-
-class EOProcessor(EOProcessingUnit):
+class EOProcessingUnit(EOProcessingBase):
     """Abstract base class of processors i.e. processing units
     that provide valid EOProducts with coordinates etc.
 
@@ -239,6 +82,21 @@ class EOProcessor(EOProcessingUnit):
     --------
     eopf.product.EOProduct
     """
+
+    def __init__(self, identifier: Any = "") -> None:
+        super().__init__(identifier)
+
+    @abstractmethod
+    def run(self, *inputs: EOProduct, **kwargs: Any) -> EOProduct:  # pragma: no cover
+        """Abstract method to provide an interface for algorithm implementation
+
+        Parameters
+        ----------
+        *inputs: EOProduct
+            all the product to process in this processing unit
+        **kwargs: any
+            any needed kwargs
+        """
 
     def run_validating(self, *inputs: EOProduct, **kwargs: Any) -> EOProduct:
         """Transforms input products into a new valid EOProduct with new variables.

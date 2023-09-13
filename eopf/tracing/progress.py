@@ -5,6 +5,7 @@ from dask.diagnostics import ProgressBar
 from dask.distributed import progress
 
 from eopf.exceptions import EOProgressConfigurationError, EOProgressStepProgress
+from eopf.logging import EOLogging
 
 CARRIAGE_RETURN = "\r"
 
@@ -57,6 +58,7 @@ class EOProgress(object):
         self._bar_width: int
         self._report_path: str
         self._cfg_set: bool = False
+        self.logger = EOLogging().get_logger("eopf.tracing")
 
     def __enter__(self) -> "EOProgress":
         """Function that ensure the setup of the EOProgress upon entering the with clause"""
@@ -79,7 +81,7 @@ class EOProgress(object):
             raise EOProgressStepProgress(
                 f"Update your step loads, the sum of the step_progress must be {self._max_progress}",
             )
-        print(f" Finished in {elapsed_time}", end="")
+        self.logger.info(f" Finished in {elapsed_time}")
         self._progress = 0
         self._max_progress = 1
         self._cfg_set = False
@@ -155,7 +157,7 @@ class EOProgress(object):
             finished_bars = int((self._progress / self._max_progress) * self._bar_width)
         white_spaces = self._bar_width - finished_bars
         bar = CARRIAGE_RETURN + "[" + "#" * finished_bars + " " * white_spaces + "] " + str(self._progress) + "%"
-        print(bar, end="")
+        self.logger.info(bar)
 
 
 def local_progress(fn: Callable[[Any, Any], Any]) -> Any:

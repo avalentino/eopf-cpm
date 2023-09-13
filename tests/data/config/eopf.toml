@@ -1,0 +1,37 @@
+# Example TOML Configuration File
+
+[general]
+title = "My Application"
+version = 1.0
+description = "An example configuration file with complex structures."
+
+[database]
+host = "localhost"
+port = 5432
+username = "admin"
+password = "secretpassword"
+
+[logging]
+level = "critical"
+enabled = true
+file = "/path/to/logfile.txt"
+
+[accessors.memmap]
+packet_cache_size = 20000
+
+[users]
+[[users.admin]]
+name = "Alice"
+email = "alice@example.com"
+
+[[users.admin]]
+name = "Bob"
+email = "bob@example.com"
+
+[[users.editor]]
+name = "Charlie"
+email = "charlie@example.com"
+
+[[users.viewer]]
+name = "Dave"
+email = "dave@example.com"

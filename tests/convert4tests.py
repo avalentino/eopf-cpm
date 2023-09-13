@@ -3,13 +3,11 @@ import os
 import sys
 from time import perf_counter
 
-from eopf.product.store import (
-    EOCogStore,
-    EONetCDFStore,
-    EOSafeStore,
-    EOZarrStore,
-    convert,
-)
+from eopf.store.cog import EOCogStore
+from eopf.store.conveniences import convert
+from eopf.store.netcdf import EONetCDFStore
+from eopf.store.safe import EOSafeStore
+from eopf.store.zarr import EOZarrStore
 
 test_data_folder = f'{os.getenv("TEST_DATA_FOLDER")}/'
 test_only_one_product = f'{os.getenv("TEST_ONLY_ONE_PRODUCT")}/'
@@ -26,6 +24,9 @@ product_types = {
     "S2_L1_C": "S2[A|B|C|D]_MSIL1C*",
     "S2_L2_A": "S2[A|B|C|D]_MSIL2A*",
     "S3_L0_OL": "S3[A|B|C|D]_OL_0*",
+    "S3_L0_SL": "S3[A|B|C|D]_SL_0*",
+    "S3_L0_MW": "S3[A|B|C|D]_MW_0*",
+    "S3_L0_SR": "S3[A|B|C|D]_SR_0*",
     "S3_L1_OL": "S3[A|B|C|D]_OL_1*",
     "S3_L2_OL": "S3[A|B|C|D]_OL_2*",
     "S3_L2_SYN": "S3[A|B|C|D]_SY_2*",
@@ -128,7 +129,7 @@ for product in input_products:
     if output_product_path[-4:] in ["SAFE", "SEN3"]:
         output_product_path = output_product_path[:-4] + target_store
     elif output_product_path[-4:] == "zarr":
-        if os.path.basename(input_product_path).startswith(["S1", "S2"]):
+        if os.path.basename(input_product_path)[:2] in ["S1", "S2"]:
             output_product_path = input_product_path[:-4] + "SAFE"
         else:
             output_product_path = input_product_path[:-4] + "SEN3"

@@ -16,7 +16,10 @@ from distributed.utils_test import (  # noqa # pylint: disable=unused-import
 )
 from hypothesis import HealthCheck, settings
 
-from .utils import EMBEDED_TEST_DATA_PATH, MAPPING_PATH, TEST_DATA_PATH, glob_fixture
+from eopf.triggering.dask_configuration.dask_utils import init_from_configuration
+
+from .data_retrieval import EMBEDED_TEST_DATA_PATH, MAPPING_PATH, TEST_DATA_PATH
+from .utils import glob_fixture
 
 # ----------------------------------#
 # --- pytest command line options --#
@@ -151,11 +154,35 @@ def S2_MSIL2A_MAPPING(MAPPING_FOLDER: str):
 
 
 @pytest.fixture
-def S3_L0_MAPPING(MAPPING_FOLDER: str):
+def S3_L0_OL_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 LEVEL 0 mapping"""
-    print("\nS3_L0_MAPPING = ")
+    print("\nS3_L0_OLC__MAPPING = ")
 
-    return os.path.join(MAPPING_FOLDER, "S3_L0_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S3OLCL0_mapping.json")
+
+
+@pytest.fixture
+def S3_L0_SL_MAPPING(MAPPING_FOLDER: str):
+    """Path to a S3 LEVEL 0 mapping"""
+    print("\nS3_L0_SLS_MAPPING = ")
+
+    return os.path.join(MAPPING_FOLDER, "S3SLSL0_mapping.json")
+
+
+@pytest.fixture
+def S3_L0_MW_MAPPING(MAPPING_FOLDER: str):
+    """Path to a S3 LEVEL 0 mapping"""
+    print("\nS3_L0_MW__MAPPING = ")
+
+    return os.path.join(MAPPING_FOLDER, "S3MWRL0_mapping.json")
+
+
+@pytest.fixture
+def S3_SR_0_MAPPING(MAPPING_FOLDER: str):
+    """Path to a S3 SR  0 mapping"""
+    print("\nS3_L0_ALT_MAPPING = ")
+
+    return os.path.join(MAPPING_FOLDER, "S3ALTL0_mapping.json")
 
 
 @pytest.fixture
@@ -304,12 +331,6 @@ def S2_L0_ZIP(request):
     return request.param
 
 
-@glob_fixture("S3*_*_0_*.SEN3")
-def S3_L0(request):
-    """Path to a S3 LEVEL 0 product"""
-    return request.param
-
-
 @glob_fixture("S3[A|B|C|D]_OL_0_*.SEN3")
 def S3_L0_OL(request):
     """Path to a S3 LEVEL 0 product"""
@@ -322,16 +343,63 @@ def S3_L0_SL(request):
     return request.param
 
 
-@glob_fixture("S3*_*_0_*.zip", protocols=["zip"])
-def S3_L0_ZIP(request):
+@glob_fixture("S3[A|B|C|D]_MW_0_*.SEN3")
+def S3_L0_MW(request):
     """Path to a S3 LEVEL 0 product"""
     return request.param
 
 
-@glob_fixture("S3*_*_0_*.zarr")
-def S3_L0_ZARR(request):
+@glob_fixture("S3[A|B|C|D]_SR_0_*.SEN3")
+def S3_L0_SR(request):
     """Path to a S3 LEVEL 0 product"""
     return request.param
+
+
+@glob_fixture("S3*_OL_0_*.zip", protocols=["zip"])
+def S3_L0_OL_ZIP(request):
+    """Path to a S3 LEVEL 0 product"""
+    return request.param
+
+
+@glob_fixture("S3*_SL_0_*.zip", protocols=["zip"])
+def S3_L0_SL_ZIP(request):
+    """Path to a S3 LEVEL 0 product"""
+    return request.param
+
+
+@glob_fixture("S3*_SR_0_*.zip", protocols=["zip"])
+def S3_L0_SR_ZIP(request):
+    """Path to a S3 LEVEL 0 product"""
+    return request.param
+
+
+@glob_fixture("S3*_MW_0_*.zip", protocols=["zip"])
+def S3_L0_MW_ZIP(request):
+    """Path to a S3 LEVEL 0 product"""
+    return request.param
+
+
+@glob_fixture("S3*_OL_0_*.zarr")
+def S3_L0_OL_ZARR(request):
+    """Path to a S3 LEVEL 0 product"""
+    return request.param
+
+
+@glob_fixture("S3*_SR_0_*.zarr")
+def S3_L0_SR_ZARR(request):
+    """Path to a S3 LEVEL 0 product"""
+    return request.param
+
+
+@glob_fixture("S3*_MW_0_*.zarr")
+def S3_L0_MW_ZARR(request):
+    """Path to a S3 LEVEL 0 product"""
+    return request.param
+
+
+@glob_fixture("S3*_SL_0_*.zarr")
+def S3_L0_SL_ZARR(request):
+    """Path to a S3 LEVEL 0 product"""
 
 
 # ############# S1 ##############
@@ -559,6 +627,12 @@ def S2_MSIL2A_ZARR(request):
     return request.param
 
 
+@glob_fixture("S3*_SR_0*.zarr")
+def S3_SR_0_ZARR(request):
+    """Path to a S3 SR LEVEL 0 zarr product"""
+    return request.param
+
+
 @glob_fixture("S3*_SR_1*.zarr")
 def S3_SR_1_ZARR(request):
     """Path to a S3 SR LEVEL 1 zarr product"""
@@ -698,3 +772,34 @@ def TRIGGER_JSON_FILE(dask_client_all, EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR, S3_
         json.dump(data, f)
 
     return output_name
+
+
+@pytest.fixture
+def FOLDER_WITH_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
+    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "config")
+
+
+@pytest.fixture
+def FOLDER_WITH_LOGGING_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
+    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "logging")
+
+
+@pytest.fixture(autouse=True)
+def setup_log_and_conf(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
+    from eopf.config.conf import EOPFConfiguration
+
+    conf = EOPFConfiguration()
+    conf.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
+    conf.register_requested_param("logging_folder", FOLDER_WITH_LOGGING_CONFIGS)
+    conf.register_requested_param("logging_level", "DEBUG")
+    conf.register_requested_param("qualitycontrol_folder", os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"))
+
+    yield
+
+    conf.clear_loaded_configurations()
+
+
+@pytest.fixture
+def dask_context(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
+    with init_from_configuration():
+        yield

@@ -172,8 +172,8 @@ def test_breakpoint_on_class(wrapped_methods, expected_calls):
 @pytest.mark.unit
 def test_write_product():
     with (
-        mock.patch("eopf.product.core.eo_product.EOProduct.open") as open_product,
-        mock.patch("eopf.product.core.eo_product.EOProduct.write", return_value=None) as write_product,
+        mock.patch("eopf.product.eo_product.EOProduct.open") as open_product,
+        mock.patch("eopf.product.eo_product.EOProduct.write", return_value=None) as write_product,
     ):
         _write_product(EOProduct(""), "")
     assert open_product.call_count == 2

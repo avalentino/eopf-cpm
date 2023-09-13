@@ -36,7 +36,7 @@ def fft(data: dask.array.Array, **kwargs: Any) -> dask.array.Array:
     dask.array.Array
         A dask array onf which the fft transformation was applied
     """
-    from eopf.product.core import EOVariable
+    from eopf.product import EOVariable
 
     is_eov: bool = False
     if isinstance(data, EOVariable):
@@ -92,7 +92,7 @@ def ifft(data: dask.array.Array, **kwargs: Any) -> dask.array.Array:
     dask.array.Array
         A dask array onf which the iff2 transformation was applied
     """
-    from eopf.product.core import EOVariable
+    from eopf.product import EOVariable
 
     is_eov: bool = False
     if isinstance(data, EOVariable):
@@ -149,7 +149,7 @@ def fft2d(data: dask.array.Array, **kwargs: Any) -> dask.array.Array:
     dask.array.Array
         A dask array onf which the fft2 transformation was applied
     """
-    from eopf.product.core import EOVariable
+    from eopf.product import EOVariable
 
     if len(data.shape) < 2:
         raise AttributeError("Variable size incompatible with bidimensional FT Fourier")
@@ -207,7 +207,7 @@ def ifft2d(data: dask.array.Array, **kwargs: Any) -> dask.array.Array:
     dask.array.Array
         A dask array of which the ifft2 transformation was applied
     """
-    from eopf.product.core import EOVariable
+    from eopf.product import EOVariable
 
     if len(data.shape) < 2:
         raise AttributeError("Variable size incompatible with bidimensional FT Fourier")

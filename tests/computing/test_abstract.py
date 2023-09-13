@@ -8,8 +8,7 @@ from dask import array as da
 from numpy.typing import DTypeLike
 from pytest_lazyfixture import lazy_fixture
 
-from eopf.computing import EOProcessingStep, EOProcessingUnit, EOProcessor
-from eopf.computing.abstract import EOBlockProcessingStep, EOOverlapProcessingStep
+from eopf.computing import EOProcessingStep, EOProcessingUnit
 from eopf.config.conf import EOPFConfiguration
 from eopf.product import EOProduct
 from eopf.product.conveniences import init_product
@@ -34,18 +33,18 @@ class TestAbstractProcessingUnit(EOProcessingUnit):
         ...
 
 
-class TestAbstractProcessor(EOProcessor):
+class TestAbstractProcessor(EOProcessingUnit):
     def run(self, product: EOProduct, **kwargs: Any) -> EOProduct:
         ...
 
 
-class TestAbstractBlockProcessingStep(EOBlockProcessingStep):
-    def func(self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any) -> np.ndarray[Any, np.dtype[Any]]:
+class TestAbstractBlockProcessingStep(EOProcessingStep):
+    def apply(self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any) -> np.ndarray[Any, np.dtype[Any]]:
         ...
 
 
-class TestAbstractOverlapProcessingStep(EOOverlapProcessingStep):
-    def func(self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any) -> np.ndarray[Any, np.dtype[Any]]:
+class TestAbstractOverlapProcessingStep(EOProcessingStep):
+    def apply(self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any) -> np.ndarray[Any, np.dtype[Any]]:
         ...
 
 
@@ -157,9 +156,11 @@ def test_maps_processing_step(
 ):
     processing_step = processing_step_type("identifier")
     assert processing_step.identifier == expected_id
-    with mock.patch(f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.func") as mock_func:
+    with mock.patch(f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply") as mock_func:
         mock_func.side_effect = lambda *x: sum(x)
-        ret_val = processing_step.apply(*dasks_arrays, **kwargs).compute()
+        ret_val = da.map_blocks(
+            processing_step.apply, *dasks_arrays, dtype=float, meta=np.array((), dtype=float), **kwargs
+        ).compute()
     assert isinstance(ret_val, np.ndarray)
     assert all(isinstance(i, np.ndarray) for i in mock_func.call_args.args)
     assert kwargs == mock_func.call_args.kwargs
@@ -233,6 +234,8 @@ def test_abstract_processor(
     expected_id,
 ):
     processing_unit = processing_unit_type("identifier")
+    print(str(processing_unit))
+    print(f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>")
     assert str(processing_unit) == f"{processing_unit.__class__.__name__}<{processing_unit.identifier}>"
     assert (
         repr(processing_unit)

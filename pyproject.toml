@@ -81,7 +81,11 @@ typing = [
     "eopf[cluster-plugin]",
 ]
 formatter = ["black ==22.12.0", "isort ==5.12.0"]
-security = ["bandit ==1.7.4", "safety ==2.3.5"]
+security = [
+"GitPython == 3.1.36", # deps-sec
+"bandit ==1.7.4",
+"safety ==2.3.5"
+]
 notebook = [
     "jupyter ==1.0.0", "Jinja2 ==3.1.2",
     "matplotlib ==3.7.1"

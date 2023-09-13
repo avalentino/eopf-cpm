@@ -274,6 +274,16 @@
         }
      },
      {
+         "short_name": "other_metadata",
+         "target_path": "",
+         "source_path": "ISPData.dat",
+         "item_format": "MemMapToAttrAccessor",
+         "accessor_config": {
+            "mapping": "other_metadata",
+            "types_mapping": "annotation_mapping/types"
+         }
+     },
+     {
         "short_name":"other_metadata",
         "target_path":"",
         "source_path":"xfdumanifest.xml",
@@ -345,13 +355,13 @@
         "instrument":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:familyName/@abbreviation",
         "providers":[
            {
-              "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L0 Product']/sentinel-safe:processing/sentinel-safe:facility/@name",
+              "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/@name",
               "roles":[
                  "Text(processor)"
               ]
            },
            {
-              "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L0 Product']/sentinel-safe:processing/sentinel-safe:facility/@organisation",
+              "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/@organisation",
               "roles":[
                  "Text(producer)"
               ]
@@ -427,11 +437,11 @@
         "type":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:type",
         "duration":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:duration)"
      },
-		 "packet_version_number":"ISPData.dat:(0,3,3)",
-		 "packet_type":"ISPData.dat:(3,4,1)",
-		 "datafield_header_flag":"ISPData.dat:(4,5,1)",
-		 "grouping_flags":"ISPData.dat:(16,18,2)",
-		 "pus_version":"ISPData.dat:(49,56,3)"
+     "packet_version":"ISPData.dat:(0,3,3):scalar_uint8",
+     "packet_type":"ISPData.dat:(3,4,1):scalar_uint8",
+     "header_flag":"ISPData.dat:(4,5,1):scalar_bool",
+     "sequence_flag":"ISPData.dat:(16,18,2):scalar_uint8",
+     "packet_category":"ISPData.dat:(49,56,3):scalar_uint8"
   },
 
   "manifest_template_path": {

@@ -4,7 +4,7 @@ import os
 from datetime import datetime
 from typing import Any, Optional
 
-from eopf.computing.abstract import EOProcessor
+from eopf.computing.abstract import EOProcessingUnit
 from eopf.exceptions import InvalidProductError
 from eopf.product.eo_product import EOProduct
 from eopf.qualitycontrol.eo_qc_config import EOPQCConfigFactory, EOQCConfig
@@ -12,7 +12,7 @@ from eopf.qualitycontrol.eo_qc_config import EOPQCConfigFactory, EOQCConfig
 logger = logging.getLogger("eopf")
 
 
-class EOQCProcessor(EOProcessor):
+class EOQCProcessor(EOProcessingUnit):
     """Main class of the quality control module
 
     Parameters

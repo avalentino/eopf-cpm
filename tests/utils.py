@@ -109,7 +109,13 @@ def assert_issubdict(set_dict: dict, subset_dict: dict) -> bool:
     assert (set_dict | subset_dict) == set_dict
 
 
-def assert_eoobject_equal(obj1: "EOObject", obj2: "EOObject", compare_privates_attr=False, compare_eop_attrs=True):
+def assert_eoobject_equal(
+    obj1: "EOObject",
+    obj2: "EOObject",
+    compare_privates_attr=False,
+    compare_eop_attrs=True,
+    check_history=True,
+):
     """Check both objects have the same attributes, and if existing the same data.
     Does not check childs of containers.
     """
@@ -136,6 +142,12 @@ def assert_eoobject_equal(obj1: "EOObject", obj2: "EOObject", compare_privates_a
         if "dataset" in attrs1:
             attrs1.pop("dataset")
         # for slstr l1 and l2 on zarr to safe conversion the eop attrs differ
+
+        # in the case of zarr to safe conversions we do not test the history since this depends on the templates
+        if not check_history:
+            attrs1.pop("history")
+            attrs2.pop("history")
+
         if isinstance(obj1, EOProduct) and compare_eop_attrs:
             np.testing.assert_equal(attrs1, attrs2, verbose=True)
 

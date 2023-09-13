@@ -654,11 +654,11 @@
                 "dimensions": {
                     "eopf": [
                         "rows_in",
-                        "columns_in"
+                        "orphan_pixels_in"
                     ],
                     "safe": [
                         "rows",
-                        "columns"
+                        "orphan_pixels"
                     ]
                 }
             },
@@ -2931,14 +2931,14 @@
             "processing:level": "Text(L2)",
             "eopf:image_size": [
                 {
-                    "name": "nadir",
+                    "name": "Text(nadir)",
                     "start_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize/sentinel3:startOffset)",
                     "track_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize/sentinel3:trackOffset)",
                     "rows": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize/sentinel3:rows)",
                     "columns": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize/sentinel3:columns)"
                 },
                 {
-                    "name": "oblique",
+                    "name": "Text(oblique)",
                     "start_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize/sentinel3:startOffset)",
                     "track_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize/sentinel3:trackOffset)",
                     "rows": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:obliqueImageSize/sentinel3:rows)",
@@ -2947,47 +2947,47 @@
             ],
             "eopf:pixel_classification": [
                 {
-                    "name": "cosmetic",
+                    "name": "Text(cosmetic)",
                     "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:cosmeticPixels/@value)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:cosmeticPixels/@percentage)"
                 },
                 {
-                    "name": "duplicated",
+                    "name": "Text(duplicated)",
                     "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:duplicatedPixels/@value)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:duplicatedPixels/@percentage)"
                 },
                 {
-                    "name": "saturated",
+                    "name": "Text(saturated)",
                     "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:saturatedPixels/@value)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:saturatedPixels/@percentage)"
                 },
                 {
-                    "name": "out_of_range",
+                    "name": "Text(out_of_range)",
                     "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:outOfRangePixels/@value)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:outOfRangePixels/@percentage)"
                 },
                 {
-                    "name": "saline_water",
+                    "name": "Text(saline_water)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary/sentinel3:salineWaterPixels/@percentage)"
                 },
                 {
-                    "name": "land",
+                    "name": "Text(land)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary/sentinel3:landPixels/@percentage)"
                 },
                 {
-                    "name": "coastal",
+                    "name": "Text(coastal)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary/sentinel3:coastalPixels/@percentage)"
                 },
                 {
-                    "name": "fresh_water",
+                    "name": "Text(fresh_water)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary/sentinel3:freshInlandWaterPixels/@percentage)"
                 },
                 {
-                    "name": "tidal",
+                    "name": "Text(tidal)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary/sentinel3:tidalRegionPixels/@percentage)"
                 },
                 {
-                    "name": "cloudy",
+                    "name": "Text(cloudy)",
                     "percent": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:classificationSummary/sentinel3:cloudyPixels/@percentage)"
                 }
             ]

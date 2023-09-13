@@ -3068,15 +3068,15 @@
          "datetime": "Text(null)",
          "start_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s1-level0:acquisitionPeriod/s1-level0:startTime",
          "end_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s1-level0:acquisitionPeriod/s1-level0:stopTime",
-         "created": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:resource[@role='Level-0*']/safe:processing/@stop",
+         "created": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing/@stop",
          "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:nssdcIdentifier",
          "sat:anx_datetime": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:extension/s1:orbitProperties/s1:ascendingNodeTime",
          "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:relativeOrbitNumber[@type='start'])",
          "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:orbitNumber[@type='start'])",
          "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:extension/s1:orbitProperties/s1:pass",
          "processing:level": "Text(L0)",
-         "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/processing/facility/@name",
-         "processing:sofware": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/processing/software/@name",
+         "processing:facility":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing/s1-level0:facility/@name",
+         "processing:software": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing/s1-level0:resource/@name",
          "platform": "concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:number)",
          "instrument": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:instrument/s1-level0:familyName",
          "mission": "Text(Sentinel-1)",
@@ -3086,13 +3086,13 @@
          "eopf:data_take_id": "s1*-??-*[!annot|index].dat:(128,160,32):scalar_uint32",
          "providers": [
             {
-               "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/processing/facility/@site",
+               "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing/s1-level0:facility/@site",
                "roles": [
                   "Text(processor)"
                ]
             },
             {
-               "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/processing/facility/@organisation",
+               "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing/s1-level0:facility/@organisation",
                "roles": [
                   "Text(producer)"
                ]
@@ -3115,16 +3115,16 @@
       "circulation_flag": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:circulationFlag)",
       "slice_product_flag": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:sliceProductFlag",
       "slice_number": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:sliceNumber",
-      "total_number_of_slices": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:totalNumberOfSlices",
+      "total_number_of_slices": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:totalNumberOfSlices)",
       "theoretical_length_of_slice_in_seconds": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:theoreticalSliceLength",
       "slice_overlap_in_seconds": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:sliceOverlap",
-      "data_take_start_time": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:dataTakeStartTime",
+      "data_take_start_time": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:dataTakeStartTime)",
       "echo_compression_type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:echoCompressionType",
       "noise_compression_type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:noiseCompressionType",
       "cal_compression_type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:calCompressionType",
-      "first_burst_cycle_number": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:firstBurstCycleNumber",
+      "first_burst_cycle_number": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:firstBurstCycleNumberi)",
       "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing)",
-      "packet_version_number": "s1*-??-*[!annot|index].dat:(0,3,3):scalar_uint8",
+      "packet_version": "s1*-??-*[!annot|index].dat:(0,3,3):scalar_uint8",
       "packet_type": "s1*-??-*[!annot|index].dat:(3,4,1):scalar_bool",
       "header_flag": "s1*-??-*[!annot|index].dat:(4,5,1):scalar_bool",
       "application_process_identifer": "s1*-??-*[!annot|index].dat:(5,12,7):scalar_uint8",

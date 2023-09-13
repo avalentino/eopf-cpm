@@ -226,7 +226,7 @@ def parse_store_params(store_params: dict[str, Any]) -> dict[str, Any]:
                 },
             }
 
-        else:  # clear mode
+        else:  # clear_loaded_configurations mode
             return {"storage_options": store_params.pop("storage_options", {})}
 
     else:

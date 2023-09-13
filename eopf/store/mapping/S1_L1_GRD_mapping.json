@@ -7647,24 +7647,15 @@
           }
        },
        {
-          "short_name":"metadata",
-          "target_path":"conditions",
-          "source_path":"manifest.safe",
-          "item_format":"xmlmetadata",
-          "accessor_config":{
-             "mapping":"conditions_metadata",
-             "namespaces":"namespaces"
-          }
-       },
-       {
-          "short_name":"processing_history",
-          "target_path":"conditions",
-          "source_path":"manifest.safe",
-          "item_format":"xmlmetadata",
-          "accessor_config":{
-             "mapping":"processing_history",
-             "namespaces":"namespaces"
-          }
+         "short_name": "other_metadata",
+         "target_path": "",
+         "source_path": "manifest.safe",
+         "item_format": "xmlmetadata",
+         "accessor_config": {
+            "mapping": "other_metadata",
+            "namespaces": "namespaces",
+            "path_template": "manifest_template_path"
+        }
        }
     ],
     "xml_mapping":{
@@ -7937,7 +7928,7 @@
           "datetime":"Text(null)",
           "start_datetime":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:startTime",
           "end_datetime":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:stopTime",
-          "created":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:resource[@role='Level-1*']/safe:processing/@stop",
+          "created":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/@stop",
           "platform":"concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:number)",
           "instrument":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:familyName",
           "mission":"Text(Sentinel-1)",
@@ -7957,13 +7948,13 @@
           "processing:level":"Text(L1)",
           "providers":[
              {
-                "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:resource[@role='Level-1*']/safe:processing/safe:facility/@name",
+                "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/@name",
                 "roles":[
                    "Text(processor)"
                 ]
              },
              {
-                "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/resource[@role='Level-1*']/safe:processing/safe:facility/@organisation",
+                "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/@organisation",
                 "roles":[
                    "Text(producer)"
                 ]
@@ -7988,16 +7979,15 @@
              "composition":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productComposition",
              "start_datetime_anx":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:extension/s1:timeANX/s1:startTimeANX",
              "end_datetime_anx":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:extension/s1:timeANX/s1:stopTimeANX",
-             "leap_second_occurence":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:extension/s1:leapSecondInformation/s1:utcTimeOfOccurence",
-             "leap_second_sign":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:extension/s1:leapSecondInformation/s1:sign",
+             "leap_second_occurence":"is_optional(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:extension/s1:leapSecondInformation/s1:utcTimeOfOccurence)",
+             "leap_second_sign":"is_optional(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:extension/s1:leapSecondInformation/s1:sign)",
              "instrument_configuration_id":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:instrumentConfigurationID)",
-             "transmitterReceiverPolarisation_1":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:transmitterReceiverPolarisation[1]",
-             "transmitterReceiverPolarisation_2":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:transmitterReceiverPolarisation[2]",
+             "transmitter_polarisation":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:transmitterReceiverPolarisation[1]",
+             "receiver_polarisation":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:transmitterReceiverPolarisation[2]",
              "slice_product_flag":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:sliceProductFlag",
              "slice_number":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:sliceNumber)",
              "total_slices":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:totalSlices)",
-             "history":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing",
-			 "safe_namespace":"safe"
+             "history":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing"
     },
     "namespaces":{
        "xfdu":"urn:ccsds:schema:xfdu:1",

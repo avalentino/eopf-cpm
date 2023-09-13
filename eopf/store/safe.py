@@ -834,6 +834,7 @@ class SafeMappingManager:
             except KeyError:
                 file_name = "UNKNOWN"
             file_path = file_path.replace("FILL", file_name)
+            file_path = file_path.replace("STAR", ".*")
 
         return file_path
 

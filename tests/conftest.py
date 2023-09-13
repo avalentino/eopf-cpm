@@ -16,6 +16,8 @@ from distributed.utils_test import (  # noqa # pylint: disable=unused-import
 )
 from hypothesis import HealthCheck, settings
 
+from eopf.triggering.dask_configuration.dask_utils import init_from_configuration
+
 from .data_retrieval import EMBEDED_TEST_DATA_PATH, MAPPING_PATH, TEST_DATA_PATH
 from .utils import glob_fixture
 
@@ -176,7 +178,7 @@ def S3_L0_MW_MAPPING(MAPPING_FOLDER: str):
 
 
 @pytest.fixture
-def S3_L0_SR_MAPPING(MAPPING_FOLDER: str):
+def S3_SR_0_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SR  0 mapping"""
     print("\nS3_L0_ALT_MAPPING = ")
 
@@ -625,6 +627,12 @@ def S2_MSIL2A_ZARR(request):
     return request.param
 
 
+@glob_fixture("S3*_SR_0*.zarr")
+def S3_SR_0_ZARR(request):
+    """Path to a S3 SR LEVEL 0 zarr product"""
+    return request.param
+
+
 @glob_fixture("S3*_SR_1*.zarr")
 def S3_SR_1_ZARR(request):
     """Path to a S3 SR LEVEL 1 zarr product"""
@@ -783,6 +791,15 @@ def setup_log_and_conf(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED
     conf = EOPFConfiguration()
     conf.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
     conf.register_requested_param("logging_folder", FOLDER_WITH_LOGGING_CONFIGS)
+    conf.register_requested_param("logging_level", "DEBUG")
     conf.register_requested_param("qualitycontrol_folder", os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"))
+
     yield
-    conf.clear()
+
+    conf.clear_loaded_configurations()
+
+
+@pytest.fixture
+def dask_context(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
+    with init_from_configuration():
+        yield

@@ -109,6 +109,8 @@ def test_memmap_open_uint16(EMBEDED_TEST_DATA_FOLDER: str):
     memmap_accesssor.close()
 
 
+# TODO investigate why the packets length are not consistent with the file
+"""
 @pytest.mark.skip(reason="not working well, packet length are inconsistent")
 @pytest.mark.unit
 def test_memmap_open_var_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
@@ -129,6 +131,8 @@ def test_memmap_open_var_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
     assert numpy_array.shape[0] == 2
     assert np.allclose(numpy_array[0], [0, 0, 30, 170, 0, 0, 67, 251, 0, 3, 190, 187, 30, 170, 1, 83, 17, 122])
     memmap_accesssor.close()
+
+"""
 
 
 @pytest.mark.unit

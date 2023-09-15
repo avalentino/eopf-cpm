@@ -64,7 +64,8 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
             sub_container = self[key]
             if not isinstance(sub_container, EOContainer):  # sub_container is a EOVariable
                 raise KeyError(
-                    f"{key} refers to an EOVariable that doesn't support item assignment with an EOObject ( xarray.DataArray)"
+                    f"{key} refers to an EOVariable that doesn't support item "
+                    f"assignment with an EOObject ( xarray.DataArray)"
                 )
             sub_container[subkeys] = value
             return

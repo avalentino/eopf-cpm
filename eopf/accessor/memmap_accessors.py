@@ -60,7 +60,7 @@ class MemMapAccessor(EOAccessor):
 
     def close(self) -> None:
         if self._memmap._tobesaved is True:
-            self._memmap.savebuffer()
+            self._memmap.save_buffer()
         self._memmap.reset()
         return super().close()
 
@@ -96,7 +96,7 @@ class MemMapAccessor(EOAccessor):
         offset_in_bits = key.start
         length_in_bits = key.step
 
-        ndarray = self._memmap.parsekey(offset_in_bits, length_in_bits, self._target_type)
+        ndarray = self._memmap.parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
             raise KeyError
         return EOVariable(data=ndarray)
@@ -122,7 +122,7 @@ class MemMapAccessor(EOAccessor):
             self._memmap._packet_offset = np.insert(np.cumsum(self._memmap._packet_length[0:-1]), 0, 0, axis=0)
             self._memmap._buffer = np.zeros(self._memmap._size, dtype="uint8")
 
-        self._memmap.writekey(offset_in_bits, length_in_bits, np.asarray(value), self._target_type)
+        self._memmap.write_key(offset_in_bits, length_in_bits, np.asarray(value), self._target_type)
 
     def is_group(self, path: str) -> bool:
         return False
@@ -180,7 +180,7 @@ class S2MemMapAccessor(EOAccessor):
 
     def close(self) -> None:
         if self._memmap._tobesaved is True:
-            self._memmap.savebuffer()
+            self._memmap.save_buffer()
         self._memmap.reset()
         return super().close()
 
@@ -205,7 +205,7 @@ class S2MemMapAccessor(EOAccessor):
         offset_in_bits = key.start
         length_in_bits = key.step
 
-        ndarray = self._memmap.parsekey(offset_in_bits, length_in_bits, self._target_type)
+        ndarray = self._memmap.parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
             raise KeyError
         return EOVariable(data=ndarray)
@@ -225,7 +225,7 @@ class S2MemMapAccessor(EOAccessor):
         length_in_bits = key.step
 
         self._memmap.build_buffer(self._reconversion_attrs)
-        self._memmap.writekey(offset_in_bits, length_in_bits, np.asarray(value), self._target_type)
+        self._memmap.write_key(offset_in_bits, length_in_bits, np.asarray(value), self._target_type)
 
     def is_group(self, path: str) -> bool:
         return False
@@ -243,11 +243,18 @@ class S2MemMapAccessor(EOAccessor):
 
 @EOAccessorFactory.register_accessor("FixedMemMap")
 class FixedMemMapAccessor(EOAccessor):
+    """
+    Accessor for fixed length binary packet files
+    """
+
     def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__(url)
         url = next(glob.iglob(url), url)
-
-        self._memmap: Any = FixedMemMap(url)
+        try:
+            self._fixed_packet_length = kwargs["packet_length"]
+        except KeyError as e:
+            raise KeyError(f"Missing configuration parameter: {e} in {kwargs} for regex {url}")
+        self._memmap: Any = FixedMemMap(url, fixed_packet_length=self._fixed_packet_length)
         self.url = url
         self._target_type = None
 
@@ -265,13 +272,13 @@ class FixedMemMapAccessor(EOAccessor):
 
         super().open(mode=mode)
         if mode == "r":
-            self._memmap.loadbuffer()
+            self._memmap.load_buffer()
         elif mode == "w":
             self._memmap._tobesaved = True
 
     def close(self) -> None:
         if self._memmap._tobesaved is True:
-            self._memmap.savebuffer()
+            self._memmap.save_buffer()
         self._memmap.reset()
         return super().close()
 
@@ -294,9 +301,8 @@ class FixedMemMapAccessor(EOAccessor):
         """
         offset_in_bits = key.start
         length_in_bits = key.stop - offset_in_bits
-        packet_length = key.step
 
-        ndarray = self._memmap.parsekey(offset_in_bits, length_in_bits, packet_length, self._target_type)
+        ndarray = self._memmap.parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
             raise KeyError
         return EOVariable(data=ndarray)
@@ -314,7 +320,6 @@ class FixedMemMapAccessor(EOAccessor):
 
         offset_in_bits = key.start
         length_in_bits = key.stop - offset_in_bits
-        packet_length = key.step
 
         if self._memmap._buffer is None:
             self._memmap._packet_length = key.step
@@ -322,10 +327,9 @@ class FixedMemMapAccessor(EOAccessor):
             self._memmap._size = self._memmap._n_packets * self._memmap._packet_length
             self._memmap._buffer = np.zeros(self._memmap._size, dtype="byte")
 
-        self._memmap.writekey(
+        self._memmap.write_key(
             offset_in_bits,
             length_in_bits,
-            packet_length,
             np.asarray(value),
             self._target_type,
         )
@@ -355,6 +359,10 @@ class MemMapToAttrAccessor(EOAccessor):
 
         url = next(glob.iglob(url), url)
         self.url = url
+        try:
+            self._fixed_packet_length = kwargs["packet_length"]
+        except KeyError as e:
+            raise KeyError(f"Missing configuration parameter: {e} in {kwargs} for regex {url}")
         self._log = EOLogging().get_logger()
         self._dat_attrs: Dict[str, Any] = {}
 
@@ -431,12 +439,11 @@ class MemMapToAttrAccessor(EOAccessor):
                         raise IOError(f"Can not read slice {key} due to {e}")
 
                     # read data
-                    memmap = FixedMemMap(file_path)
-                    memmap.loadbuffer()
-                    retrieved_data = memmap.parsekey(
+                    memmap = FixedMemMap(file_path, self._fixed_packet_length)
+                    memmap.load_buffer()
+                    retrieved_data = memmap.parse_key(
                         offset_in_bits=slice_key.start,
                         length_in_bits=slice_key.stop - slice_key.start,
-                        packet_len=slice_key.step,
                         output_type=output_type,
                     )
                     memmap.reset()

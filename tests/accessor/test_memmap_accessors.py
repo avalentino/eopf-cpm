@@ -18,16 +18,13 @@ def test_fixed_memmap_open_uint16(EMBEDED_TEST_DATA_FOLDER: str):
             EMBEDED_TEST_DATA_FOLDER,
             "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-059698-annot.dat",
         ),
-        primary_header_length=0,
-        ancillary_header_length=0,
-        packet_length_start_position=0,
-        packet_length_stop_position=0,
+        packet_length=26 * 8,
     )
 
     fixed_memmap_accesssor.open(target_type="uint16")
-    numpy_array = fixed_memmap_accesssor[0:16:26].data.compute()
+    numpy_array = fixed_memmap_accesssor[0:16].data.compute()
     assert numpy_array[0] == 8403
-    assert numpy_array.shape[0] == 66808
+    assert numpy_array.shape[0] == 8351
     fixed_memmap_accesssor.close()
 
 
@@ -37,11 +34,12 @@ def test_fixed_memmap_open_scalar(EMBEDED_TEST_DATA_FOLDER: str):
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
             "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-059698-annot.dat",
-        )
+        ),
+        packet_length=26 * 8,
     )
 
     fixed_memmap_accesssor.open(target_type="s_uint8")
-    numpy_array = fixed_memmap_accesssor[192:194:26].data.compute()
+    numpy_array = fixed_memmap_accesssor[192:194].data.compute()
     assert numpy_array[0] == 1
     assert numpy_array.shape[0] == 1  # scalar call
     fixed_memmap_accesssor.close()
@@ -53,13 +51,15 @@ def test_fixed_memmap_open_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
             "FixedMemMap_S3A_OL_0_EFR_ISPAnnotation.dat",
-        )
+        ),
+        packet_length=30 * 8,
     )
 
     fixed_memmap_accesssor.open(target_type="bytearray")
-    numpy_array = fixed_memmap_accesssor[0:144:30].data.compute()
+    numpy_array = fixed_memmap_accesssor[0:144].data.compute()
     assert numpy_array.shape[1] == 18
-    assert numpy_array.shape[0] == 13635
+    assert numpy_array.shape[0] == 1704
+    print(numpy_array[0])
     assert np.allclose(numpy_array[0], [0, 0, 30, 170, 0, 0, 67, 251, 0, 3, 190, 187, 30, 170, 1, 83, 17, 122])
     fixed_memmap_accesssor.close()
 
@@ -71,19 +71,22 @@ def test_memmap_to_attr(EMBEDED_TEST_DATA_FOLDER: str):
             EMBEDED_TEST_DATA_FOLDER,
             "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-059698-annot.dat",
         ),
-        primary_header_length=6,
-        ancillary_header_length=0,
-        packet_length_start_position=4,
-        packet_length_stop_position=6,
+        packet_length=30 * 8,
     )
     attr_mapping = {
         "hh_receive_channel_id": "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-"
-        "059698-annot.dat:(172,176,4):scalar_uint8",
+        "059698-annot.dat:(172,176):scalar_uint8",
     }
     memmap_to_att_accesssor.open(types_mapping={"scalar_uint8": "s_uint8"}, mapping=attr_mapping)
     assert len(memmap_to_att_accesssor["/"].attrs) == 1
     assert memmap_to_att_accesssor["/"].attrs["hh_receive_channel_id"] == 0
     memmap_to_att_accesssor.close()
+
+
+"""
+MemMap tests
+
+"""
 
 
 @pytest.mark.unit

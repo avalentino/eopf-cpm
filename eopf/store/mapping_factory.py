@@ -11,6 +11,7 @@ from eopf.exceptions import (
     EOPCConfigFactoryNoDefaultConfiguration,
     MissingConfigurationParameter,
 )
+from eopf.logging import EOLogging
 
 register_requested_parameter("mapping_folder", None)
 
@@ -21,6 +22,7 @@ class EOMappingFactory:
     RECO = "recognition"
 
     def __init__(self, default_mappings: bool = True) -> None:
+        self.LOGGER = EOLogging().get_logger("eopf.mapping_factory")
         self.mapping_set: set[str] = set()
         if default_mappings:
             self.load_default_mapping()
@@ -55,6 +57,7 @@ class EOMappingFactory:
             json_mapping_data = file_utils.load_json_file(json_mapping_path)
             json_mapping_data = EOMappingFactory.unroll_mapping(json_mapping_data)
             if self.guess_can_read(json_mapping_data, recognised, reco):
+                self.LOGGER.debug(f"Found {json_mapping_path} for file {file_path} and product type {product_type}")
                 return json_mapping_data
         raise KeyError(f"No registered mapping compatible with : {recognised}")
 

@@ -7,3 +7,6 @@ description = "An example configuration file with complex structures."
 
 [logging]
 level = "INFO"
+
+[accessors.memmap]
+packet_cache_size = 5000

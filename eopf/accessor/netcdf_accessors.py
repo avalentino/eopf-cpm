@@ -53,7 +53,7 @@ class EONetCDFAccessor(EOAccessor):
     """
 
     # docstr-coverage: inherited
-    def __init__(self, url: str) -> None:
+    def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__(url)
         self._sub_store: EONetCDFStore = EONetCDFStore(url=url)
         self.LOGGER = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
@@ -132,7 +132,7 @@ class EONetCDFDimensionAccessor(EOAccessor):
     """
 
     # docstr-coverage: inherited
-    def __init__(self, url: str) -> None:
+    def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__(url)
         self._ds: Dataset
 
@@ -240,7 +240,7 @@ class EONetCDFDAttrAccessor(EOAccessor):
     NETCDF_PATH_INDETIFIER = ".nc:"
 
     # docstr-coverage: inherited
-    def __init__(self, url: str) -> None:
+    def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__(url)
         # the outpute dict should only contain the keys retrieved
         # by the current accessor
@@ -384,7 +384,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
     RESTRICTED_ATTR_KEY = ("_FillValue",)
 
     # docstr-coverage: inherited
-    def __init__(self, url: str) -> None:
+    def __init__(self, url: str, **kwargs: Any) -> None:
         url = os.path.expanduser(url)
         super().__init__(url)
         self._root: Optional[Dataset] = None

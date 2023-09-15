@@ -8,7 +8,7 @@ import numpy as np
 
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus, EOAccessor
-from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap, S2MemMap
+from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap, MultipleFileMemMap
 from eopf.logging.log import EOLogging
 from eopf.product import EOVariable
 
@@ -16,15 +16,29 @@ if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
 
 
-@EOAccessorFactory.register_accessor("L0packetlist")
+@EOAccessorFactory.register_accessor("MemMap")
 class MemMapAccessor(EOAccessor):
     def __init__(self, url: str, **kwargs: Any) -> None:
+        super().__init__(url)
         url = next(glob.iglob(url), url)
 
-        self._memmap: Any = MemMap(url)
+        try:
+            self._primary_header_length = kwargs["primary_header_length"]
+            self._ancillary_header_length = kwargs["ancillary_header_length"]
+            self._packet_length_start_position = kwargs["packet_length_start_position"]
+            self._packet_length_stop_position = kwargs["packet_length_stop_position"]
+        except KeyError as e:
+            raise KeyError(f"Missing configuration parameter: {e} in {kwargs} for file {url}")
+
+        self._memmap: Any = MemMap(
+            url,
+            self._primary_header_length,
+            self._ancillary_header_length,
+            self._packet_length_start_position,
+            self._packet_length_stop_position,
+        )
         self.url = url
         self._target_type = None
-        super().__init__(url)
 
     def open(self, mode: str = "r", **kwargs: Any) -> None:
         try:
@@ -40,13 +54,13 @@ class MemMapAccessor(EOAccessor):
 
         super().open(mode=mode)
         if mode == "r":
-            self._memmap.loadbuffer()
+            self._memmap.load_buffer()
         elif mode == "w":
             self._memmap._tobesaved = True
 
     def close(self) -> None:
         if self._memmap._tobesaved is True:
-            self._memmap.savebuffer()
+            self._memmap.save_buffer()
         self._memmap.reset()
         return super().close()
 
@@ -82,7 +96,7 @@ class MemMapAccessor(EOAccessor):
         offset_in_bits = key.start
         length_in_bits = key.step
 
-        ndarray = self._memmap.parsekey(offset_in_bits, length_in_bits, self._target_type)
+        ndarray = self._memmap.parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
             raise KeyError
         return EOVariable(data=ndarray)
@@ -108,7 +122,7 @@ class MemMapAccessor(EOAccessor):
             self._memmap._packet_offset = np.insert(np.cumsum(self._memmap._packet_length[0:-1]), 0, 0, axis=0)
             self._memmap._buffer = np.zeros(self._memmap._size, dtype="uint8")
 
-        self._memmap.writekey(offset_in_bits, length_in_bits, np.asarray(value), self._target_type)
+        self._memmap.write_key(offset_in_bits, length_in_bits, np.asarray(value), self._target_type)
 
     def is_group(self, path: str) -> bool:
         return False
@@ -124,15 +138,27 @@ class MemMapAccessor(EOAccessor):
         raise NotImplementedError()
 
 
-@EOAccessorFactory.register_accessor("S2L0packetlist")
+@EOAccessorFactory.register_accessor("S2MemMap")
 class S2MemMapAccessor(EOAccessor):
     def __init__(self, url: str, **kwargs: Any) -> None:
-        urls = sorted(glob.glob(url))
+        super().__init__(url)
+        self._urls = sorted(glob.glob(url))
+        try:
+            self._primary_header_length = kwargs["primary_header_length"]
+            self._ancillary_header_length = kwargs["ancillary_header_length"]
+            self._packet_length_start_position = kwargs["packet_length_start_position"]
+            self._packet_length_stop_position = kwargs["packet_length_stop_position"]
+        except KeyError as e:
+            raise KeyError(f"Missing configuration parameter: {e} in {kwargs} for regex {url}")
 
-        self._memmap: Any = S2MemMap(urls)
-        self.urls = urls
+        self._memmap: MultipleFileMemMap = MultipleFileMemMap(
+            self._urls,
+            self._primary_header_length,
+            self._ancillary_header_length,
+            self._packet_length_start_position,
+            self._packet_length_stop_position,
+        )
         self._target_type = None
-        super().__init__(urls[0])
 
     def open(self, mode: str = "r", **kwargs: Any) -> None:
         try:
@@ -143,17 +169,18 @@ class S2MemMapAccessor(EOAccessor):
         if self._status == AccessorStatus.OPEN:
             return
 
-        if mode == "r" and not os.path.isfile(self.url):
-            raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
-
+        for url in self._urls:
+            if mode == "r" and not os.path.isfile(url):
+                raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), url)
+        super().open(mode=mode)
         if mode == "r":
-            self._memmap.loadbuffer()
+            self._memmap.load_buffer()
         elif mode == "w":
             self._memmap._tobesaved = True
 
     def close(self) -> None:
         if self._memmap._tobesaved is True:
-            self._memmap.savebuffer()
+            self._memmap.save_buffer()
         self._memmap.reset()
         return super().close()
 
@@ -178,7 +205,7 @@ class S2MemMapAccessor(EOAccessor):
         offset_in_bits = key.start
         length_in_bits = key.step
 
-        ndarray = self._memmap.parsekey(offset_in_bits, length_in_bits, self._target_type)
+        ndarray = self._memmap.parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
             raise KeyError
         return EOVariable(data=ndarray)
@@ -197,16 +224,8 @@ class S2MemMapAccessor(EOAccessor):
         offset_in_bits = key.start
         length_in_bits = key.step
 
-        if self._memmap._buffer is None:
-            self._memmap._packet_length = (
-                self._reconversion_attrs + self._memmap._primary_header + self._memmap._ancillary_header + 1
-            )
-            self._memmap._n_packets = self._reconversion_attrs.size
-            self._memmap._size = np.sum(self._memmap._packet_length)
-            self._memmap._packet_offset = np.insert(np.cumsum(self._memmap._packet_length[0:-1]), 0, 0, axis=0)
-            self._memmap._buffer = np.zeros(self._memmap._size, dtype="uint8")
-
-        self._memmap.writekey(offset_in_bits, length_in_bits, np.asarray(value), self._target_type)
+        self._memmap.build_buffer(self._reconversion_attrs)
+        self._memmap.write_key(offset_in_bits, length_in_bits, np.asarray(value), self._target_type)
 
     def is_group(self, path: str) -> bool:
         return False
@@ -222,17 +241,22 @@ class S2MemMapAccessor(EOAccessor):
         raise NotImplementedError()
 
 
-@EOAccessorFactory.register_accessor("L0annotationlist")
+@EOAccessorFactory.register_accessor("FixedMemMap")
 class FixedMemMapAccessor(EOAccessor):
-    def __init__(self, url: str, **kwargs: Any) -> None:
-        if hasattr(self, "url"):
-            return
-        url = next(glob.iglob(url), url)
+    """
+    Accessor for fixed length binary packet files
+    """
 
-        self._memmap: Any = FixedMemMap(url)
+    def __init__(self, url: str, **kwargs: Any) -> None:
+        super().__init__(url)
+        url = next(glob.iglob(url), url)
+        try:
+            self._fixed_packet_length = kwargs["packet_length"]
+        except KeyError as e:
+            raise KeyError(f"Missing configuration parameter: {e} in {kwargs} for regex {url}")
+        self._memmap: Any = FixedMemMap(url, fixed_packet_length=self._fixed_packet_length)
         self.url = url
         self._target_type = None
-        super().__init__(url)
 
     def open(self, mode: str = "r", **kwargs: Any) -> None:
         try:
@@ -248,13 +272,13 @@ class FixedMemMapAccessor(EOAccessor):
 
         super().open(mode=mode)
         if mode == "r":
-            self._memmap.loadbuffer()
+            self._memmap.load_buffer()
         elif mode == "w":
             self._memmap._tobesaved = True
 
     def close(self) -> None:
         if self._memmap._tobesaved is True:
-            self._memmap.savebuffer()
+            self._memmap.save_buffer()
         self._memmap.reset()
         return super().close()
 
@@ -277,9 +301,8 @@ class FixedMemMapAccessor(EOAccessor):
         """
         offset_in_bits = key.start
         length_in_bits = key.stop - offset_in_bits
-        packet_length = key.step
 
-        ndarray = self._memmap.parsekey(offset_in_bits, length_in_bits, packet_length, self._target_type)
+        ndarray = self._memmap.parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
             raise KeyError
         return EOVariable(data=ndarray)
@@ -297,7 +320,6 @@ class FixedMemMapAccessor(EOAccessor):
 
         offset_in_bits = key.start
         length_in_bits = key.stop - offset_in_bits
-        packet_length = key.step
 
         if self._memmap._buffer is None:
             self._memmap._packet_length = key.step
@@ -305,10 +327,9 @@ class FixedMemMapAccessor(EOAccessor):
             self._memmap._size = self._memmap._n_packets * self._memmap._packet_length
             self._memmap._buffer = np.zeros(self._memmap._size, dtype="byte")
 
-        self._memmap.writekey(
+        self._memmap.write_key(
             offset_in_bits,
             length_in_bits,
-            packet_length,
             np.asarray(value),
             self._target_type,
         )
@@ -334,14 +355,16 @@ class MemMapToAttrAccessor(EOAccessor):
     MAPPING_PATH_DELIMITER = ":"
 
     def __init__(self, url: str, **kwargs: Any) -> None:
-        if hasattr(self, "url"):
-            return
+        super().__init__(url)
 
         url = next(glob.iglob(url), url)
         self.url = url
+        try:
+            self._fixed_packet_length = kwargs["packet_length"]
+        except KeyError as e:
+            raise KeyError(f"Missing configuration parameter: {e} in {kwargs} for regex {url}")
         self._log = EOLogging().get_logger()
         self._dat_attrs: Dict[str, Any] = {}
-        super().__init__(url)
 
     def open(self, mode: str = "r", **kwargs: Any) -> None:
         try:
@@ -416,12 +439,11 @@ class MemMapToAttrAccessor(EOAccessor):
                         raise IOError(f"Can not read slice {key} due to {e}")
 
                     # read data
-                    memmap = FixedMemMap(file_path)
-                    memmap.loadbuffer()
-                    retrieved_data = memmap.parsekey(
+                    memmap = FixedMemMap(file_path, self._fixed_packet_length)
+                    memmap.load_buffer()
+                    retrieved_data = memmap.parse_key(
                         offset_in_bits=slice_key.start,
                         length_in_bits=slice_key.stop - slice_key.start,
-                        packet_len=slice_key.step,
                         output_type=output_type,
                     )
                     memmap.reset()

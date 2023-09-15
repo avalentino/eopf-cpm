@@ -33,7 +33,7 @@ class EOAccessor(MutableMapping[str, Any]):
     # attrs used for conveting form zarr to safe
     _reconversion_attrs: Any = None
 
-    def __init__(self, url: str) -> None:
+    def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
         self.url = url
         self._status = AccessorStatus.CLOSE
         self._mode: str = ""

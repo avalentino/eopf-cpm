@@ -21,8 +21,94 @@ from tests.utils import assert_eoobject_equal
 # run specific test using keyword search feature of pytest, with logical expresions, ex:
 # python3.9 -m pytest test_safe_store_mappings.py::test_convert_safe_mapping -k "S2 and zarr"
 ##########################################################################################
+
+
+@pytest.fixture
+def safe_mapping(EMBEDED_TEST_DATA_FOLDER):
+    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "test_safe_mapping.json")
+
+
 @pytest.mark.need_files
 @pytest.mark.unit
+@pytest.mark.parametrize(
+    "input_path, mapping_filename, output_extension, output_store, max_optional_miss, target_kwargs",
+    [
+        (
+            lazy_fixture("TEST_PRODUCT"),
+            lazy_fixture("safe_mapping"),
+            ".zarr",
+            EOZarrStore,
+            1,
+            {"delayed_writing": False},
+        ),
+        (lazy_fixture("TEST_PRODUCT_ZIP"), lazy_fixture("safe_mapping"), ".zarr", EOZarrStore, 1, {}),
+    ],
+)
+def test_convert_test_mapping(
+    dask_context,
+    input_path: str,
+    mapping_filename: str,
+    output_extension: str,
+    output_store: type[EOProductStore],
+    max_optional_miss: int,
+    target_kwargs: dict[str, Any],
+    OUTPUT_DIR: str,
+):
+    mapping_factory = EOMappingFactory(False)
+    mapping_factory.register_mapping(mapping_filename)
+    impl_test_convert_safe_mapping(
+        input_path,
+        mapping_filename,
+        output_extension,
+        output_store,
+        max_optional_miss,
+        OUTPUT_DIR,
+        mapping_factory=mapping_factory,
+        target_kwargs=target_kwargs,
+    )
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "mapping_filename",
+    [
+        lazy_fixture("S1_L1_GRD_MAPPING"),
+        lazy_fixture("S1_IW_OCN_MAPPING"),
+        lazy_fixture("S1_SM_OCN_MAPPING"),
+        lazy_fixture("S2_MSIL1C_MAPPING"),
+        lazy_fixture("S2_MSIL2A_MAPPING"),
+        lazy_fixture("S3_OL_1_MAPPING"),
+        lazy_fixture("S3_OL_1_MAPPING"),
+        lazy_fixture("S3_OL_2_MAPPING"),
+        lazy_fixture("S3_SL_1_RBT_MAPPING"),
+        lazy_fixture("S3_SL_2_LST_MAPPING"),
+        lazy_fixture("S3_SY_2_SYN_MAPPING"),
+        lazy_fixture("S3_SR_1_SRA_MAPPING"),
+        lazy_fixture("S3_SR_2_LAN_HY_MAPPING"),
+    ],
+)
+def test_short_name_conflict(mapping_filename):
+    short_names_dict = dict()
+    with open(mapping_filename) as f:
+        mapping_json = json.load(f)
+        for mapping in mapping_json["data_mapping"]:
+            if "short_name" not in mapping:
+                continue
+            assert "target_path" in mapping
+            short_name = mapping["short_name"]
+            if mapping["short_name"] in short_names_dict:
+                assert mapping["target_path"] == short_names_dict[short_name]
+            else:
+                short_names_dict[short_name] = mapping["target_path"]
+
+
+"""
+Integration tests
+"""
+
+
+@pytest.mark.need_files
+@pytest.mark.integration
 @pytest.mark.parametrize(
     "input_path, key_paths",
     [
@@ -153,51 +239,6 @@ def test_load_product(dask_context, input_path):
     assert isinstance(product.attrs, dict)
     product.store.close()
     del product
-
-
-@pytest.fixture
-def safe_mapping(EMBEDED_TEST_DATA_FOLDER):
-    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "test_safe_mapping.json")
-
-
-@pytest.mark.need_files
-@pytest.mark.unit
-@pytest.mark.parametrize(
-    "input_path, mapping_filename, output_extension, output_store, max_optional_miss, target_kwargs",
-    [
-        (
-            lazy_fixture("TEST_PRODUCT"),
-            lazy_fixture("safe_mapping"),
-            ".zarr",
-            EOZarrStore,
-            1,
-            {"delayed_writing": False},
-        ),
-        (lazy_fixture("TEST_PRODUCT_ZIP"), lazy_fixture("safe_mapping"), ".zarr", EOZarrStore, 1, {}),
-    ],
-)
-def test_convert_test_mapping(
-    dask_context,
-    input_path: str,
-    mapping_filename: str,
-    output_extension: str,
-    output_store: type[EOProductStore],
-    max_optional_miss: int,
-    target_kwargs: dict[str, Any],
-    OUTPUT_DIR: str,
-):
-    mapping_factory = EOMappingFactory(False)
-    mapping_factory.register_mapping(mapping_filename)
-    impl_test_convert_safe_mapping(
-        input_path,
-        mapping_filename,
-        output_extension,
-        output_store,
-        max_optional_miss,
-        OUTPUT_DIR,
-        mapping_factory=mapping_factory,
-        target_kwargs=target_kwargs,
-    )
 
 
 @pytest.mark.need_files
@@ -683,40 +724,6 @@ def test_convert_any_mapping(
     )
 
 
-@pytest.mark.unit
-@pytest.mark.parametrize(
-    "mapping_filename",
-    [
-        lazy_fixture("S1_L1_GRD_MAPPING"),
-        lazy_fixture("S1_IW_OCN_MAPPING"),
-        lazy_fixture("S1_SM_OCN_MAPPING"),
-        lazy_fixture("S2_MSIL1C_MAPPING"),
-        lazy_fixture("S2_MSIL2A_MAPPING"),
-        lazy_fixture("S3_OL_1_MAPPING"),
-        lazy_fixture("S3_OL_1_MAPPING"),
-        lazy_fixture("S3_OL_2_MAPPING"),
-        lazy_fixture("S3_SL_1_RBT_MAPPING"),
-        lazy_fixture("S3_SL_2_LST_MAPPING"),
-        lazy_fixture("S3_SY_2_SYN_MAPPING"),
-        lazy_fixture("S3_SR_1_SRA_MAPPING"),
-        lazy_fixture("S3_SR_2_LAN_HY_MAPPING"),
-    ],
-)
-def test_short_name_conflict(mapping_filename):
-    short_names_dict = dict()
-    with open(mapping_filename) as f:
-        mapping_json = json.load(f)
-        for mapping in mapping_json["data_mapping"]:
-            if "short_name" not in mapping:
-                continue
-            assert "target_path" in mapping
-            short_name = mapping["short_name"]
-            if mapping["short_name"] in short_names_dict:
-                assert mapping["target_path"] == short_names_dict[short_name]
-            else:
-                short_names_dict[short_name] = mapping["target_path"]
-
-
 @pytest.mark.need_files
 @pytest.mark.integration
 @pytest.mark.parametrize(
@@ -775,7 +782,7 @@ def test_subset_of_product(
 
 
 @pytest.mark.need_files
-@pytest.mark.unit
+@pytest.mark.integration
 @pytest.mark.parametrize(
     "product_path, map_path, optional_attrs",
     [

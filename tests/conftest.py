@@ -718,6 +718,19 @@ def S3_SY_2_ZARR_ZIP(request):
     return request.param
 
 
+"""
+Fake
+"""
+
+
+@glob_fixture(
+    "FAKE_S3A_OL_1_EFR____20220116T092821_20220116T093121_20220117T134858_0179_081_036_2160_LN1_O_NT_002.cogs",
+    with_protocol=False,
+)
+def FAKE_S3_OL_1_COG(request):
+    return request.param
+
+
 # ----------------------------------#
 # --------- Dask Cluster  ----------#
 # ----------------------------------#

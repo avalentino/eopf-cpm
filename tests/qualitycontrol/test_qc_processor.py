@@ -122,6 +122,12 @@ def eoqcConfigFactory(config_folder):
     return qc_configFactory
 
 
+"""
+Unit tests
+
+"""
+
+
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "qc",
@@ -162,24 +168,18 @@ def test_eoqcConfig_len(eoqcConfig):
 
 @pytest.mark.need_files
 @pytest.mark.unit
-@pytest.mark.parametrize("store_type", [(lazy_fixture("S3_OL_1_ZIP"))])
-def test_eoqcConfigFactory_get_default(eoqcConfigFactory, store_type):
-    store = EOSafeStore(store_type)
-    product = EOProduct("my_product", storage=store)
-    with open_store(product):
-        default_config = eoqcConfigFactory.get_default(product.product_type)
-        assert default_config.default is True
+@pytest.mark.parametrize("product_type", [("S3OLCEFR")])
+def test_eoqcConfigFactory_get_default(eoqcConfigFactory, product_type):
+    default_config = eoqcConfigFactory.get_default(product_type)
+    assert default_config.default is True
 
 
 @pytest.mark.need_files
 @pytest.mark.unit
-@pytest.mark.parametrize("store_type", [(lazy_fixture("S3_OL_1_ZIP"))])
-def test_eoqcConfigFactory_get_qc_configs(eoqcConfigFactory, store_type):
-    store = EOSafeStore(store_type)
-    product = EOProduct("my_product", storage=store)
-    with open_store(product):
-        configs = eoqcConfigFactory.get_qc_configs(product.product_type)
-        assert all([config.product_type == product.product_type for config in configs]) is True
+@pytest.mark.parametrize("product_type", [("S3OLCEFR")])
+def test_eoqcConfigFactory_get_qc_configs(eoqcConfigFactory, product_type):
+    configs = eoqcConfigFactory.get_qc_configs(product_type)
+    assert all([config.product_type == product_type for config in configs]) is True
 
 
 @pytest.mark.unit
@@ -197,18 +197,21 @@ def test_EOQCProcessor_init(sample_config_path):
 
 @pytest.mark.need_files
 @pytest.mark.unit
-@pytest.mark.parametrize("store_type", [(lazy_fixture("S3_OL_1_ZIP"))])
-def test_EOQCProcessor_productType(store_type, eoqcProcessor):
-    store = EOSafeStore(store_type)
-    product = EOProduct("my_product", storage=store)
-    with open_store(product):
-        product.set_type("")
-        with pytest.raises(InvalidProductError):
-            eoqcProcessor.run(eoproduct=product, update_attrs=False, write_report=False)
+def test_EOQCProcessor_productType(eoqcProcessor):
+    product = EOProduct("my_product")
+    product.set_type("")
+    with pytest.raises(InvalidProductError):
+        eoqcProcessor.run(eoproduct=product, update_attrs=False, write_report=False)
+
+
+"""
+Integration tests
+
+"""
 
 
 @pytest.mark.need_files
-@pytest.mark.unit
+@pytest.mark.integration
 @pytest.mark.parametrize(
     "store_type",
     [(lazy_fixture("S3_OL_1_ZIP"))],
@@ -225,7 +228,7 @@ def test_create_quality_group(store_type, sample_config_path):
 
 
 @pytest.mark.need_files
-@pytest.mark.unit
+@pytest.mark.integration
 @pytest.mark.parametrize(
     "store_type, update_attrs",
     [(lazy_fixture("S3_OL_1_ZIP"), True), (lazy_fixture("S3_OL_1_ZIP"), False)],
@@ -242,7 +245,7 @@ def test_update_attribute(store_type, eoqcProcessor, update_attrs):
 
 
 @pytest.mark.need_files
-@pytest.mark.unit
+@pytest.mark.integration
 @pytest.mark.parametrize(
     "store_type",
     [(lazy_fixture("S3_OL_1_ZIP"))],
@@ -259,7 +262,7 @@ def test_qc_exception(store_type, eoqcProcessor):
 
 
 @pytest.mark.need_files
-@pytest.mark.unit
+@pytest.mark.integration
 @pytest.mark.parametrize(
     "store_type, write_report, report_path",
     [
@@ -289,7 +292,7 @@ def test_write_report(store_type, eoqcProcessor, write_report, report_path):
 
 
 @pytest.mark.need_files
-@pytest.mark.unit
+@pytest.mark.integration
 @pytest.mark.parametrize(
     "store_type, report_path",
     [(lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("OUTPUT_DIR"))],

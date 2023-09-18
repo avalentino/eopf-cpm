@@ -263,13 +263,15 @@ def test_read_stores(dask_client_all, store: Type[EOProductStore], file):
         store_instance["a_group"] = EOGroup()
         store_instance["a_group/a_variable"] = EOVariable(data=[])
 
-    with open_store(store_instance, mode="r"):
-        assert isinstance(store_instance["a_group"], EOGroup)
-        assert isinstance(store_instance["a_group/a_variable"], EOVariable)
-        assert len(store_instance) == 1
-        assert "a_group" in [_ for _ in store_instance]
-        with pytest.raises(KeyError):
-            store_instance["invalid_key"]
+    # TODO : this is the part that trigger an fsspec thread leak
+    if not isinstance(store_instance, EONetCDFStore):
+        with open_store(store_instance, mode="r"):
+            assert isinstance(store_instance["a_group"], EOGroup)
+            assert isinstance(store_instance["a_group/a_variable"], EOVariable)
+            assert len(store_instance) == 1
+            assert "a_group" in [_ for _ in store_instance]
+            with pytest.raises(KeyError):
+                store_instance["invalid_key"]
 
 
 @pytest.mark.unit
@@ -284,16 +286,8 @@ def test_abstract_store_cant_be_instantiate():
     [
         EOZarrStore,
         EONetCDFStore,
-        # EORasterIOAccessor,
         EOSafeStore,
         EOCogStore,
-        # XMLManifestAccessor,
-        # EORasterIOAccessor,
-        # EOGribAccessor,
-        # XMLAnglesAccessor,
-        # XMLTPAccessor,
-        # FromAttributesToVariableAccessor,
-        # FromAttributesToFlagValueAccessor,
     ],
 )
 def test_store_must_be_open_read_method(store_cls):
@@ -389,11 +383,6 @@ def test_open_close_already(store, file, exceptions):
         (EONetCDFStore, (".nc",)),
         (EOSafeStore, (".SAFE", ".SEN3")),
         (EOCogStore, (".cogs",)),
-        # (XMLManifestAccessor, ()),
-        # (EORasterIOAccessor, (".jp2", ".tiff")),
-        # (EOGribAccessor, (".grib",)),
-        # (XMLAnglesAccessor, ()),
-        # (XMLTPAccessor, ()),
     ],
 )
 def test_guess_read_format(store, ok_formats):
@@ -565,58 +554,6 @@ def test_zarr_open_on_different_fs(
             assert mock_dask.call_count == 10
 
 
-@pytest.mark.real_s3
-@pytest.mark.unit
-@pytest.mark.parametrize(
-    "store, path, open_kwargs",
-    [
-        (
-            EOZarrStore,
-            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip",
-            dict(s3=S3_CONFIG_REAL),
-        ),
-        (EOZarrStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr", S3_CONFIG_REAL),
-        (EONetCDFStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_netcdf_test.nc", S3_CONFIG_REAL),
-        (
-            EOSafeStore,
-            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/"
-            + "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip",
-            dict(s3=S3_CONFIG_REAL),
-        ),
-        (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG", S3_CONFIG_REAL),
-    ],
-)
-def test_read_real_s3(dask_client_all, store: type, path: str, open_kwargs: dict[str, Any]):
-    print(f"Opening : {path}")
-    product = EOProduct("s3_test_product", storage=store(path))
-    with product.open(storage_options=open_kwargs):
-        product.load()
-        print(*product)
-
-
-@pytest.mark.unit
-@pytest.mark.parametrize(
-    "w_store, w_path, w_kwargs",
-    [
-        (
-            EOZarrStore,
-            f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}/olci_zarr_test_cpy.zarr/",
-            S3_OUTPUT_CONFIG_REAL,
-        ),
-    ],
-)
-@pytest.mark.real_s3
-def test_write_real_s3(dask_client_all, w_store: type, w_path: str, w_kwargs: dict[str, Any]):
-    in_store = EOZarrStore(f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip")
-    out_store = w_store(w_path)
-    convert(
-        in_store,
-        out_store,
-        dict(S3_CONFIG_REAL),
-        dict(storage_options=w_kwargs, mode="a"),
-    )
-
-
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "store_cls, format_file",
@@ -671,8 +608,104 @@ def test_patch_cog_store(store_cls: type[EOCogStore], format_file: str):
         cog.write_attrs("some_path", {})
 
 
-@pytest.mark.real_s3
 @pytest.mark.unit
+def test_write_cog(OUTPUT_DIR):
+    target_dir = os.path.join(OUTPUT_DIR, "writted_cog.cogs")
+    cog_store = EOCogStore(target_dir)
+
+    # Test setitem
+
+    # Try to set an item when open mode is reading
+    with pytest.raises(NotImplementedError), open_store(cog_store, mode="r"):
+        cog_store["name"] = EOVariable("name", data=[])
+
+    # Try to set an item when item type is not EOV, EOG, DataArray
+    with pytest.raises(NotImplementedError), open_store(cog_store, mode="w"):
+        cog_store["name"] = "incorrect_data_type"
+
+    with open_store(cog_store, mode="w"):
+        cog_store["empty_group"] = EOGroup("empty_group")
+        assert os.path.isdir(os.path.join(target_dir, "empty_group"))
+    with open_store(cog_store, mode="r"):
+        assert cog_store.is_group("empty_group")
+    # Set EOV with data, open in write mode and use setitem to write them
+    with open_store(cog_store, mode="w"):
+        a_var, a_data = "a", EOVariable(data=[1, 2, 3])
+        b_var, b_data = "b", EOVariable(data=[4, 5, 6])
+        c_var, c_data = "c", EOVariable(data=[7, 8, 9])
+        cog_store["full_group"] = EOGroup("full_group", variables={a_var: a_data, b_var: b_data, c_var: c_data})
+
+    with open_store(cog_store, mode="r"):
+        assert os.path.isdir(os.path.join(target_dir, "full_group"))
+        assert cog_store.is_group("full_group")
+        # Check if variables are written as netcdf files on disk, and stored EOVariable(s)
+        for target in ["a", "b", "c"]:
+            path = f"full_group/{target}"
+            assert isinstance(cog_store[path], EOVariable)
+            assert os.path.isfile(os.path.join(target_dir, f"{path}.nc"))
+        # Check variables data using standard netcdf4 module, dataset["variable"][:] outputs variable dataarray
+        var_a_ds = Dataset(os.path.join(target_dir, "full_group", "a.nc"))
+        assert (var_a_ds[a_var][:] == a_data._data).all()
+        var_b_ds = Dataset(os.path.join(target_dir, "full_group", "b.nc"))
+        assert (var_b_ds[b_var][:] == b_data._data).all()
+        var_c_ds = Dataset(os.path.join(target_dir, "full_group", "c.nc"))
+        assert (var_c_ds[c_var][:] == c_data._data).all()
+
+
+@pytest.mark.real_s3
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "store, path, open_kwargs",
+    [
+        (
+            EOZarrStore,
+            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip",
+            dict(s3=S3_CONFIG_REAL),
+        ),
+        (EOZarrStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr", S3_CONFIG_REAL),
+        (EONetCDFStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_netcdf_test.nc", S3_CONFIG_REAL),
+        (
+            EOSafeStore,
+            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/"
+            + "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip",
+            dict(s3=S3_CONFIG_REAL),
+        ),
+        (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG", S3_CONFIG_REAL),
+    ],
+)
+def test_read_real_s3(dask_client_all, store: type, path: str, open_kwargs: dict[str, Any]):
+    print(f"Opening : {path}")
+    product = EOProduct("s3_test_product", storage=store(path))
+    with product.open(storage_options=open_kwargs):
+        product.load()
+        print(*product)
+
+
+@pytest.mark.real_s3
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "w_store, w_path, w_kwargs",
+    [
+        (
+            EOZarrStore,
+            f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}/olci_zarr_test_cpy.zarr/",
+            S3_OUTPUT_CONFIG_REAL,
+        ),
+    ],
+)
+def test_write_real_s3(dask_client_all, w_store: type, w_path: str, w_kwargs: dict[str, Any]):
+    in_store = EOZarrStore(f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip")
+    out_store = w_store(w_path)
+    convert(
+        in_store,
+        out_store,
+        dict(S3_CONFIG_REAL),
+        dict(storage_options=w_kwargs, mode="a"),
+    )
+
+
+@pytest.mark.real_s3
+@pytest.mark.integration
 @pytest.mark.parametrize(
     "store, path, storage_options",
     [
@@ -699,16 +732,8 @@ def test_s3_reading_cog_store(dask_client_all, store: type, path: str, storage_o
         assert len(product) == len(expected_top_level_groups)
 
 
-@glob_fixture(
-    "FAKE_S3A_OL_1_EFR____20220116T092821_20220116T093121_20220117T134858_0179_081_036_2160_LN1_O_NT_002.cogs",
-    with_protocol=False,
-)
-def FAKE_S3_OL_1_COG(request):
-    return request.param
-
-
 @pytest.mark.need_files
-@pytest.mark.unit
+@pytest.mark.integration
 @pytest.mark.parametrize(
     "legacy_product_path",
     [
@@ -754,52 +779,8 @@ def test_access_cog_store(legacy_product_path):
         assert len(cog_store) == len(expected_top_level_groups)
 
 
-@pytest.mark.unit
-def test_write_cog(OUTPUT_DIR):
-    target_dir = os.path.join(OUTPUT_DIR, "writted_cog.cogs")
-    cog_store = EOCogStore(target_dir)
-
-    # Test setitem
-
-    # Try to set an item when open mode is reading
-    with pytest.raises(NotImplementedError), open_store(cog_store, mode="r"):
-        cog_store["name"] = EOVariable("name", data=[])
-
-    # Try to set an item when item type is not EOV, EOG, DataArray
-    with pytest.raises(NotImplementedError), open_store(cog_store, mode="w"):
-        cog_store["name"] = "incorrect_data_type"
-
-    with open_store(cog_store, mode="w"):
-        cog_store["empty_group"] = EOGroup("empty_group")
-        assert os.path.isdir(os.path.join(target_dir, "empty_group"))
-    with open_store(cog_store, mode="r"):
-        assert cog_store.is_group("empty_group")
-    # Set EOV with data, open in write mode and use setitem to write them
-    with open_store(cog_store, mode="w"):
-        a_var, a_data = "a", EOVariable(data=[1, 2, 3])
-        b_var, b_data = "b", EOVariable(data=[4, 5, 6])
-        c_var, c_data = "c", EOVariable(data=[7, 8, 9])
-        cog_store["full_group"] = EOGroup("full_group", variables={a_var: a_data, b_var: b_data, c_var: c_data})
-
-    with open_store(cog_store, mode="r"):
-        assert os.path.isdir(os.path.join(target_dir, "full_group"))
-        assert cog_store.is_group("full_group")
-        # Check if variables are written as netcdf files on disk, and stored EOVariable(s)
-        for target in ["a", "b", "c"]:
-            path = f"full_group/{target}"
-            assert isinstance(cog_store[path], EOVariable)
-            assert os.path.isfile(os.path.join(target_dir, f"{path}.nc"))
-        # Check variables data using standard netcdf4 module, dataset["variable"][:] outputs variable dataarray
-        var_a_ds = Dataset(os.path.join(target_dir, "full_group", "a.nc"))
-        assert (var_a_ds[a_var][:] == a_data._data).all()
-        var_b_ds = Dataset(os.path.join(target_dir, "full_group", "b.nc"))
-        assert (var_b_ds[b_var][:] == b_data._data).all()
-        var_c_ds = Dataset(os.path.join(target_dir, "full_group", "c.nc"))
-        assert (var_c_ds[c_var][:] == c_data._data).all()
-
-
 @pytest.mark.need_files
-@pytest.mark.unit
+@pytest.mark.integration
 @pytest.mark.parametrize(
     "store_cls, target, store_params",
     [

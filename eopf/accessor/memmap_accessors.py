@@ -169,6 +169,8 @@ class S2MemMapAccessor(EOAccessor):
 
         if self._status == AccessorStatus.OPEN:
             return
+        if len(self._urls) == 0 and mode == "r":
+            raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
         for url in self._urls:
             if mode == "r" and not os.path.isfile(url):
@@ -240,6 +242,17 @@ class S2MemMapAccessor(EOAccessor):
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
         raise NotImplementedError()
+
+    @staticmethod
+    def strip_config(conf: dict[str, Any]) -> dict[str, Any]:
+        new_conf = conf.copy()
+        new_conf.pop("target_type", "")
+        return new_conf
+
+    def set_config(self, conf: dict[str, Any]) -> None:
+        super().set_config(conf)
+        if "target_type" in conf:
+            self._target_type = conf["target_type"]
 
 
 @EOAccessorFactory.register_accessor("FixedMemMap")
@@ -322,12 +335,7 @@ class FixedMemMapAccessor(EOAccessor):
         offset_in_bits = key.start
         length_in_bits = key.stop - offset_in_bits
 
-        if self._memmap._buffer is None:
-            self._memmap._packet_length = key.step
-            self._memmap._n_packets = self._reconversion_attrs.size
-            self._memmap._size = self._memmap._n_packets * self._memmap._packet_length
-            self._memmap._buffer = np.zeros(self._memmap._size, dtype="byte")
-
+        self._memmap.build_buffer(self._reconversion_attrs.size)
         self._memmap.write_key(
             offset_in_bits,
             length_in_bits,
@@ -347,6 +355,17 @@ class FixedMemMapAccessor(EOAccessor):
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
         raise NotImplementedError()
+
+    @staticmethod
+    def strip_config(conf: dict[str, Any]) -> dict[str, Any]:
+        new_conf = conf.copy()
+        new_conf.pop("target_type", "")
+        return new_conf
+
+    def set_config(self, conf: dict[str, Any]) -> None:
+        super().set_config(conf)
+        if "target_type" in conf:
+            self._target_type = conf["target_type"]
 
 
 @EOAccessorFactory.register_accessor("MemMapToAttrAccessor")

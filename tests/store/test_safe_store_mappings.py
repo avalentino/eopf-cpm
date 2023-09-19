@@ -16,7 +16,6 @@ from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
 from tests.utils import assert_eoobject_equal
 
-
 ##########################################################################################
 # run specific test using keyword search feature of pytest, with logical expresions, ex:
 # python3.9 -m pytest test_safe_store_mappings.py::test_convert_safe_mapping -k "S2 and zarr"

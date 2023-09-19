@@ -40,12 +40,7 @@ from tests.data_retrieval import (
     S3_TEST_DATA_PROTOCOL,
 )
 from tests.decoder import Netcdfdecoder
-from tests.utils import (
-    assert_contain,
-    assert_has_coords,
-    couple_combinaison_from,
-    glob_fixture,
-)
+from tests.utils import assert_contain, assert_has_coords, couple_combinaison_from
 
 _FILES = {
     "netcdf": "test_ncdf_file_.nc",

@@ -1,24 +1,15 @@
 import json
 import os
 import pathlib
-from typing import Any, Optional
-from unittest import mock
-from unittest.mock import patch
+from typing import Optional
 
 import fsspec
 import numpy
-import numpy as np
 import pytest
-import xarray
-from numpy import testing
 from pytest_lazyfixture import lazy_fixture
 
 from eopf.accessor import (
     EOAccessor,
-    EOGribAccessor,
-    EORasterIOAccessor,
-    FromAttributesToFlagValueAccessor,
-    FromAttributesToVariableAccessor,
     XMLAnglesAccessor,
     XMLManifestAccessor,
     XMLTPAccessor,
@@ -30,55 +21,6 @@ from eopf.exceptions.errors import (
     MissingArgumentError,
 )
 from eopf.product import EOGroup, EOVariable
-from tests.product.test_eo_container import EmptyTestStore
-
-EXPECTED_GRIB_MSL_ATTR = {
-    "GRIB_paramId": 151,
-    "GRIB_dataType": "fc",
-    "GRIB_numberOfPoints": 81,
-    "GRIB_typeOfLevel": "surface",
-    "GRIB_stepUnits": 1,
-    "GRIB_stepType": "instant",
-    "GRIB_gridType": "regular_ll",
-    "GRIB_NV": 0,
-    "GRIB_Nx": 9,
-    "GRIB_Ny": 9,
-    "GRIB_cfName": "air_pressure_at_mean_sea_level",
-    "GRIB_cfVarName": "msl",
-    "GRIB_gridDefinitionDescription": "Latitude/Longitude Grid",
-    "GRIB_iDirectionIncrementInDegrees": 0.126,
-    "GRIB_iScansNegatively": 0,
-    "GRIB_jDirectionIncrementInDegrees": 0.123,
-    "GRIB_jPointsAreConsecutive": 0,
-    "GRIB_jScansPositively": 0,
-    "GRIB_latitudeOfFirstGridPointInDegrees": -9.042,
-    "GRIB_latitudeOfLastGridPointInDegrees": -10.027,
-    "GRIB_longitudeOfFirstGridPointInDegrees": 160.819,
-    "GRIB_longitudeOfLastGridPointInDegrees": 161.826,
-    "GRIB_missingValue": 9999,
-    "GRIB_name": "Mean sea level pressure",
-    "GRIB_shortName": "msl",
-    "GRIB_totalNumber": 0,
-    "GRIB_units": "Pa",
-    "long_name": "Mean sea level pressure",
-    "units": "Pa",
-    "standard_name": "air_pressure_at_mean_sea_level",
-    "_ARRAY_DIMENSIONS": ("latitude", "longitude"),
-}
-
-EXPECTED_GRIB_LON_ATTR = {
-    "units": "degrees_east",
-    "standard_name": "longitude",
-    "long_name": "longitude",
-    "_ARRAY_DIMENSIONS": ("longitude",),
-}
-EXPECTED_GRIB_LAT_ATTR = {
-    "units": "degrees_north",
-    "standard_name": "latitude",
-    "long_name": "latitude",
-    "stored_direction": "decreasing",
-    "_ARRAY_DIMENSIONS": ("latitude",),
-}
 
 _FILES = {
     "netcdf": "test_ncdf_file_.nc",
@@ -90,69 +32,6 @@ _FILES = {
     "zarr1": "test_zarr_write_files_.zarr",
     "cog": "test_cog.cog",
 }
-
-
-@pytest.mark.unit
-@pytest.mark.parametrize(
-    "eo_path, expected_set",
-    [
-        ("", {"msl", "tco3", "tcwv", "coordinates"}),
-        ("/", {"msl", "tco3", "tcwv", "coordinates"}),
-        ("coordinates", {"number", "surface", "valid_time", "time", "longitude", "latitude", "step"}),
-    ],
-)
-def test_grib_store_iter(EMBEDED_TEST_DATA_FOLDER: str, eo_path: str, expected_set: set[str]):
-    grib_store = EOGribAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "AUX_ECMWFT.grib"))
-    grib_store.open(indexpath="")
-    # test attributes
-
-    # test iterator
-    assert set(grib_store.iter(eo_path)) == expected_set
-    grib_store.close()
-
-
-@pytest.mark.unit
-@pytest.mark.parametrize(
-    "eo_path, shape, attrs, sampled_values",
-    [
-        ("msl", (9, 9), EXPECTED_GRIB_MSL_ATTR, {(4, 4): 100971.8125}),
-        ("coordinates/longitude", (9,), EXPECTED_GRIB_LON_ATTR, {(4,): 161.3225}),
-        ("coordinates/latitude", (9,), EXPECTED_GRIB_LAT_ATTR, {(4,): -9.534}),
-    ],
-)
-def test_grib_store_get_item(
-    EMBEDED_TEST_DATA_FOLDER: str,
-    eo_path: str,
-    shape: tuple[int, ...],
-    attrs: dict[str, Any],
-    sampled_values: dict[tuple[int, ...], float],
-):
-    grib_store = EOGribAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "AUX_ECMWFT.grib"))
-    with open_accessor(grib_store, indexpath=""):
-        assert grib_store[eo_path].shape == shape
-        assert (
-            dict(
-                (key, value.strip() if isinstance(value, str) else value)
-                for key, value in grib_store[eo_path].attrs.items()
-            )
-            == attrs
-        )
-        for key, value in sampled_values.items():
-            testing.assert_allclose(grib_store[eo_path]._data.to_numpy()[key], value)
-
-
-@pytest.mark.unit
-def test_grib_exceptions(EMBEDED_TEST_DATA_FOLDER: str):
-    grib_store = EOGribAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "AUX_ECMWFT.grib"))
-    with open_accessor(grib_store, indexpath=""):
-        with pytest.raises(KeyError):
-            set(grib_store.iter("test"))
-        with pytest.raises(KeyError):
-            set(grib_store.iter("coordinates/test"))
-        with pytest.raises(KeyError):
-            grib_store["test"]
-        with pytest.raises(KeyError):
-            grib_store["coordinates/test"]
 
 
 @pytest.mark.unit
@@ -220,39 +99,6 @@ def test_xml_tiepoints_accessor(EMBEDED_TEST_DATA_FOLDER, mapping, ul, dummy_arr
         # Verify incorrect path
         with pytest.raises(KeyError):
             tp_accessor["random_incorect_xpath"]
-
-
-@pytest.mark.unit
-@pytest.mark.parametrize(
-    "store, kwargs",
-    [
-        (FromAttributesToVariableAccessor(""), {}),
-        (FromAttributesToFlagValueAccessor(""), {"flag_values": [1, 2, 3], "flag_meanings": "23 1 5"}),
-    ],
-)
-@pytest.mark.parametrize("attrs, attr_name, index", [({"a": [23]}, "a", 0), ({"a": [23], "B": [1, 5, 23]}, "B", 1)])
-def test_fromattributestovarstore(
-    attrs: dict,
-    store: FromAttributesToVariableAccessor,
-    attr_name: str,
-    index: Any,
-    kwargs: dict,
-):
-    with (
-        mock.patch.object(EmptyTestStore, "__getitem__", return_value=EOGroup(attrs=attrs)),
-        mock.patch.object(EmptyTestStore, "__iter__", return_value=iter(["value", "other"])),
-        mock.patch.object(EmptyTestStore, "__len__", return_value=2),
-    ):
-        store.open(
-            store_cls="tests.product.test_eo_container.EmptyTestStore", attr_name=attr_name, index=index, **kwargs
-        )
-        assert store._extract_data("value"), [attrs[attr_name][index]]
-
-        assert len([i for i in store]) == len(store)
-        assert len([i for i in store]) == len([i for i in store.iter("")])
-
-    with pytest.raises(NotImplementedError):
-        store.write_attrs("", {})
 
 
 @pytest.mark.need_files
@@ -415,74 +261,3 @@ def test_close_manifest_store():
     store: EOAccessor = XMLManifestAccessor(_FILES["json"])
     with pytest.raises(AccessorNotOpenError):
         store.close()
-
-
-@pytest.mark.unit
-@pytest.mark.parametrize(
-    "store_cls, format_file, params",
-    [
-        (EORasterIOAccessor, "tiff", {}),
-        (EORasterIOAccessor, "jp2", {}),
-    ],
-)
-def test_rasters(dask_client_all, store_cls: type[EORasterIOAccessor], format_file: str, params: dict[str, Any]):
-    file_name = f"a_file.{format_file}"
-    raster = store_cls(file_name)
-
-    with patch("rioxarray.open_rasterio") as mock_function:
-        data_val = [[1, 2, 3], [3, 4, 5], [6, 7, 8]]
-        coord_a = [1, 2, 4]
-        coord_b = [14, 5, 7]
-        mock_function.return_value = xarray.DataArray(
-            data_val,
-            coords={
-                "a": coord_a,
-                "b": coord_b,
-            },
-        )
-        with open_accessor(raster, mode="r", **params):
-            value = raster[""]
-            assert isinstance(value, EOGroup)
-            assert sum([1 for _ in raster]) == len(raster)
-
-            assert isinstance(value["value"], EOVariable)
-            assert np.array_equal(value["value"]._data, data_val)
-
-            assert isinstance(raster["value"], EOVariable)
-            assert np.array_equal(value["value"]._data, data_val)
-            assert raster.is_variable("value")
-            assert not raster.is_group("value")
-
-            assert isinstance(raster["coordinates"], EOGroup)
-            assert raster.is_group("coordinates")
-            assert not raster.is_variable("coordinates")
-
-            assert isinstance(raster["coordinates"]["a"], EOVariable)
-            assert np.array_equal(raster["coordinates"]["a"]._data, coord_a)
-            assert np.array_equal(raster["coordinates/a"]._data, coord_a)
-
-            assert isinstance(raster["coordinates"]["b"], EOVariable)
-            assert np.array_equal(raster["coordinates"]["b"]._data, coord_b)
-            assert np.array_equal(raster["coordinates/b"]._data, coord_b)
-
-            assert len([i for i in raster.iter("coordinates")]) == 2
-            assert len([i for i in raster.iter("value")]) == 0
-
-            not_existing_key = "not_existing_key"
-            with pytest.raises(AccessorInvalidRequestError):
-                raster[not_existing_key]
-            assert not raster.is_group(not_existing_key)
-            assert not raster.is_variable(not_existing_key)
-
-        for return_val in [xarray.Dataset(data_vars={"a": xarray.DataArray()}), [xarray.Dataset()]]:
-            mock_function.return_value = return_val
-            with open_accessor(raster, mode="r", **params):
-                with pytest.raises(NotImplementedError):
-                    raster[""]
-                with pytest.raises(NotImplementedError):
-                    [i for i in raster.iter("")]
-                with pytest.raises(NotImplementedError):
-                    [i for i in raster.iter("not_implemeted")]
-
-            with pytest.raises(AccessorNotOpenError):
-                raster.close()

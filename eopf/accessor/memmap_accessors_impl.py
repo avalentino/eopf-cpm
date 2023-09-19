@@ -427,6 +427,10 @@ class FixedMemMap(MultipleFileMemMap):
         if self._buffer is None:
             self._n_packets = packet_number
             self._size = self.fixed_packet_length * self._n_packets
+            self._packet_length = np.full(self._n_packets, dtype="uint", fill_value=self.fixed_packet_length)
+            self._packet_offset = np.zeros(self._n_packets, dtype="uint")
+            for i in range(self._n_packets):
+                self._packet_offset[i] = i * self.fixed_packet_length
             self._buffer = np.zeros(self._size, dtype="uint8")
 
     def load_buffer(self) -> None:

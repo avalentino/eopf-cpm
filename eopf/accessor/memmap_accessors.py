@@ -140,7 +140,7 @@ class MemMapAccessor(EOAccessor):
 
 
 @EOAccessorFactory.register_accessor("S2MemMap")
-class S2MemMapAccessor(EOAccessor):
+class MultipleFilesMemMapAccessor(EOAccessor):
     def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__(url)
         self._urls = sorted(glob.glob(url))
@@ -212,6 +212,9 @@ class S2MemMapAccessor(EOAccessor):
         if len(ndarray.shape) == 0:
             raise KeyError(f"{self.url} don't have {slice} valid array")
         return EOVariable(data=ndarray)
+
+    def __delitem__(self, key: str) -> None:
+        pass
 
     def __iter__(self) -> Iterator[str]:
         """Has no functionality within this store"""

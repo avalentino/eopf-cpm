@@ -943,9 +943,9 @@ class SafeMappingManager:
                         return True
                 return False
 
-            safe_hierachy._add_child(name, optional_check_exist)
+            safe_hierachy.add_child(name, optional_check_exist)
         else:
-            safe_hierachy._add_child(name)
+            safe_hierachy.add_child(name)
 
     def _contain_hierarchy_mapping(self, target_path: str) -> bool:
         """Check if a hierarchy mapping is defined for target_path."""

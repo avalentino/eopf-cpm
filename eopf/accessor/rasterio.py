@@ -77,7 +77,7 @@ class EORasterIOAccessor(EOAccessor):
             raise AccessorNotOpenError("Store must be open before access to it")
         return 2
 
-    def __setitem__(self, key: str, value: "EOObject") -> None:  # pragma: no cover
+    def __setitem__(self, key: str, value: "EOObject") -> None:
         from eopf.product.eo_variable import EOVariable
 
         if self._mode == "r":
@@ -212,6 +212,8 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         self.LOGGER: logging.Logger = EOLogging().get_logger("eopf.accessor.rasterio")
         super().__init__(url)
         self.urls: List[str] = [p for p in glob.iglob(url)]
+        if not self.urls:
+            raise FileNotFoundError(f"No file found in : {url} {self.urls}")
         self._source_order: List[str] = []
         self._stores: List[EORasterIOAccessor] = []
 
@@ -219,7 +221,6 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         if mode != "r":
             raise NotImplementedError()
 
-        super().open()
         try:
             self._source_order = kwargs["source_order"]
         except KeyError as e:
@@ -227,12 +228,14 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
 
         if not self.urls:
             raise FileNotFoundError(self.urls)
+
         self._sort_source_urls()
         self._stores = [EORasterIOAccessor(url) for url in self.urls]
         for store in self._stores:
             self.LOGGER.debug(f"Opening : {store.url}")
             # FIXME: rioxarray fails to open the raster in case of complex data if chunks != None
             store.open(mode)
+        super().open()
 
     def _get_ndarray_from_stores(self) -> np.typing.NDArray[Any]:
         ndarray_list = [store["value"] for store in self._stores]
@@ -341,8 +344,8 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
 
     def __init__(self, url: str) -> None:
         super().__init__(url)
-        self._dimension_to_fold: Optional[Any] = None
         self._folded_dimension_size_xpath: Optional[str] = None
+        self._dimension_to_fold = None
 
     def open(self, mode: str = "r", **kwargs: Any) -> None:
         super().open(**kwargs)
@@ -397,10 +400,12 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
 
         if self._folded_dimension_size_xpath is not None:
             folded_dimension_size = int(self._parse_xml_xpath(self._folded_dimension_size_xpath))
-        ndarray = super()._get_ndarray_from_stores()
-        if self._dimension_to_fold != 1:
-            raise NotImplementedError
+            ndarray = super()._get_ndarray_from_stores()
+            if self._dimension_to_fold != 1:
+                raise NotImplementedError
+            else:
+                folded_shape = [ndarray.shape[0], -1, folded_dimension_size, ndarray.shape[2]]
+            reshaped_ndarray = np.reshape(ndarray, folded_shape)
+            return EOVariable(data=reshaped_ndarray)
         else:
-            folded_shape = [ndarray.shape[0], -1, folded_dimension_size, ndarray.shape[2]]
-        reshaped_ndarray = np.reshape(ndarray, folded_shape)
-        return EOVariable(data=reshaped_ndarray)
+            raise KeyError("Missing configuration parameter: dimension_to_fold")

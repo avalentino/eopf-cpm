@@ -1,3 +1,4 @@
+import os
 from typing import Any
 from unittest.mock import patch
 
@@ -7,6 +8,7 @@ import xarray
 
 from eopf.accessor import EORasterIOAccessor
 from eopf.accessor.conveniences import open_accessor
+from eopf.accessor.rasterio import EOMultiSourceRasterIOAccessor
 from eopf.exceptions.errors import AccessorNotOpenError
 from eopf.product import EOGroup, EOVariable
 
@@ -25,12 +27,9 @@ _FILES = {
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "store_cls, format_file, params",
-    [
-        (EORasterIOAccessor, "tiff", {}),
-        (EORasterIOAccessor, "jp2", {}),
-    ],
+    [(EORasterIOAccessor, "tiff", {}), (EORasterIOAccessor, "jp2", {})],
 )
-def test_rasters(dask_client_all, store_cls: type[EORasterIOAccessor], format_file: str, params: dict[str, Any]):
+def test_read_rasters(dask_client_all, store_cls: type[EORasterIOAccessor], format_file: str, params: dict[str, Any]):
     file_name = f"a_file.{format_file}"
     raster = store_cls(file_name)
 
@@ -45,6 +44,7 @@ def test_rasters(dask_client_all, store_cls: type[EORasterIOAccessor], format_fi
                 "b": coord_b,
             },
         )
+
         with open_accessor(raster, mode="r", **params):
             value = raster[""]
             assert isinstance(value, EOGroup)
@@ -91,3 +91,51 @@ def test_rasters(dask_client_all, store_cls: type[EORasterIOAccessor], format_fi
 
             with pytest.raises(AccessorNotOpenError):
                 raster.close()
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "format_file, params",
+    [
+        ("tiff", {"source_order": ["hh", "hv", "vv", "vh"]}),
+        ("jp2", {"source_order": ["hh", "hv", "vv", "vh"]}),
+    ],
+)
+def test_read_multi_rasters(dask_context, EMBEDED_TEST_DATA_FOLDER: str, format_file: str, params: dict[str, Any]):
+    file_pattern = os.path.join(EMBEDED_TEST_DATA_FOLDER, "rasterio", f"*.{format_file}")
+    raster = EOMultiSourceRasterIOAccessor(file_pattern)
+
+    with patch("rioxarray.open_rasterio") as mock_function:
+        data_val = [[1, 2, 3], [3, 4, 5], [6, 7, 8]]
+        coord_a = [1, 2, 4]
+        coord_b = [14, 5, 7]
+        mock_function.return_value = xarray.DataArray(
+            data_val,
+            coords={
+                "a": coord_a,
+                "b": coord_b,
+            },
+        )
+        with pytest.raises(NotImplementedError):
+            raster.open(mode="w")
+        with pytest.raises(KeyError):
+            raster.open()
+        with open_accessor(raster, mode="r", **params):
+            value = raster[""]
+            assert value.data.shape == (12, 3)
+            assert isinstance(value, EOVariable)
+            assert len(raster) == 0
+            with pytest.raises(NotImplementedError):
+                raster[""] = EOGroup()
+            with pytest.raises(NotImplementedError):
+                raster.write_attrs("", {})
+            assert not raster.is_group("")
+            assert not raster.is_group("truc")
+            assert not raster.is_variable("")
+            assert raster.is_variable("truc")
+
+
+@pytest.mark.unit
+def test_read_multi_rasters_errors():
+    with pytest.raises(FileNotFoundError):
+        raster = EOMultiSourceRasterIOAccessor("truc")

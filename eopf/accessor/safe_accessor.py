@@ -52,6 +52,7 @@ class SafeHierarchy(EOAccessor):
         raise NotImplementedError()
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
+        # TODO what is this code doing ?
         cond1 = not isinstance(value, EOGroup)
         cond2 = key != "" and value.name not in self._optional_child_dict
         if cond1 or cond2:

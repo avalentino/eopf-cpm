@@ -8,7 +8,7 @@ from eopf.accessor.memmap_accessors import (
     FixedMemMapAccessor,
     MemMapAccessor,
     MemMapToAttrAccessor,
-    S2MemMapAccessor,
+    MultipleFilesMemMapAccessor,
 )
 
 
@@ -421,7 +421,7 @@ S2 Mem Map Tests
 def test_s2memmap_strip_config():
     config = {"target_type": "uint16", "machin": "truc"}
 
-    new_conf = S2MemMapAccessor.strip_config(config)
+    new_conf = MultipleFilesMemMapAccessor.strip_config(config)
 
     assert len(new_conf) == 1
     assert "machin" in new_conf.keys()
@@ -430,7 +430,7 @@ def test_s2memmap_strip_config():
 
 @pytest.mark.unit
 def test_s2memmap_properties(EMBEDED_TEST_DATA_FOLDER: str):
-    memmap_accesssor = S2MemMapAccessor(
+    memmap_accesssor = MultipleFilesMemMapAccessor(
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
             "MemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-059698-index.dat",
@@ -453,7 +453,7 @@ def test_s2memmap_properties(EMBEDED_TEST_DATA_FOLDER: str):
 def test_s2memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
     # File not found
     with pytest.raises(FileNotFoundError):
-        memmap_accessor = S2MemMapAccessor(
+        memmap_accessor = MultipleFilesMemMapAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
                 "Machinbidule.dat",
@@ -466,7 +466,7 @@ def test_s2memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         memmap_accessor.open(target_type="uint16")
     # Missing conf param
     with pytest.raises(KeyError):
-        memmap_accessor = S2MemMapAccessor(
+        memmap_accessor = MultipleFilesMemMapAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
                 "Machinbidule.dat",
@@ -477,7 +477,7 @@ def test_s2memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         )
     # Missing type param
     with pytest.raises(TypeError):
-        memmap_accessor = S2MemMapAccessor(
+        memmap_accessor = MultipleFilesMemMapAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
                 "Machinbidule.dat",
@@ -490,7 +490,7 @@ def test_s2memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         memmap_accessor.open()
     # not an attr accessor
     with pytest.raises(NotImplementedError):
-        memmap_accessor = S2MemMapAccessor(
+        memmap_accessor = MultipleFilesMemMapAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
                 "Machinbidule.dat",
@@ -505,7 +505,7 @@ def test_s2memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
 
 @pytest.mark.unit
 def test_s2memmap_open_uint16(EMBEDED_TEST_DATA_FOLDER: str):
-    memmap_accesssor = S2MemMapAccessor(
+    memmap_accesssor = MultipleFilesMemMapAccessor(
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
             "S2MemMap_S2B_OPER_MSI_L0__GR_2BPS_20221223T230531_S20221223T220352_D01_B01.bin",
@@ -527,7 +527,7 @@ def test_s2memmap_open_uint16(EMBEDED_TEST_DATA_FOLDER: str):
 
 @pytest.mark.unit
 def test_s2memmap_open_var_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
-    memmap_accesssor = S2MemMapAccessor(
+    memmap_accesssor = MultipleFilesMemMapAccessor(
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
             "S2MemMap_S2B_OPER_MSI_L0__GR_2BPS_20221223T230531_S20221223T220352_D01_B01.bin",
@@ -549,7 +549,7 @@ def test_s2memmap_open_var_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
 
 @pytest.mark.unit
 def test_s2memmap_open_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
-    memmap_accesssor = S2MemMapAccessor(
+    memmap_accesssor = MultipleFilesMemMapAccessor(
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
             "S2MemMap_S2B_OPER_MSI_L0__GR_2BPS_20221223T230531_S20221223T220352_D01_B01.bin",
@@ -570,7 +570,7 @@ def test_s2memmap_open_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
 
 @pytest.mark.unit
 def test_s2memmap_open_scalar_uint16(EMBEDED_TEST_DATA_FOLDER: str):
-    memmap_accesssor = S2MemMapAccessor(
+    memmap_accesssor = MultipleFilesMemMapAccessor(
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
             "S2MemMap_S2B_OPER_MSI_L0__GR_2BPS_20221223T230531_S20221223T220352_D01_B01.bin",
@@ -591,7 +591,7 @@ def test_s2memmap_open_scalar_uint16(EMBEDED_TEST_DATA_FOLDER: str):
 
 @pytest.mark.unit
 def test_s2memmap_write_uint16(OUTPUT_DIR):
-    memmap_accesssor = S2MemMapAccessor(
+    memmap_accesssor = MultipleFilesMemMapAccessor(
         os.path.join(
             OUTPUT_DIR,
             "test_memmap.dat",

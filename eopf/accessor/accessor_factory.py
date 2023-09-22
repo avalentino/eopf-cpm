@@ -10,9 +10,6 @@ class EOAccessorFactory:
     item_formats: dict[str, Type[EOAccessor]] = dict()
     store_types: set[Type[EOAccessor]] = set()
 
-    def __init__(self) -> None:
-        self.LOGGER = EOLogging().get_logger(name="eopf.accessor.factory")
-
     @classmethod
     def register_accessor(cls, *args: str) -> Callable[[Type[EOAccessor]], Type[EOAccessor]]:
         def inner_register(wrapped: Type[EOAccessor]) -> Type[EOAccessor]:
@@ -35,9 +32,12 @@ class EOAccessorFactory:
         raise AccessorNotDefinedError(f"No registered accessor compatible with : {file_path}")
 
     @classmethod
-    def list_accessors(cls) -> None:
+    def list_accessors(cls) -> dict[str, str]:
+        out_dict = {}
         logger = EOLogging().get_logger(name="eopf.accessor.factory")
         for mapping in cls.item_formats.keys():
             logger.info(f"{mapping}:{cls.item_formats[mapping]}")
+            out_dict[f"{mapping}"] = f"{cls.item_formats[mapping]}"
         for accessor in cls.store_types:
             logger.info(f"{accessor}")
+        return out_dict

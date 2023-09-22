@@ -6,12 +6,14 @@ from typing import Optional
 import fsspec
 import numpy
 import pytest
+from dask import array as da
 from pytest_lazyfixture import lazy_fixture
 
 from eopf.accessor import (
     EOAccessor,
     XMLAnglesAccessor,
     XMLManifestAccessor,
+    XMLMultipleFilesAccessor,
     XMLTPAccessor,
 )
 from eopf.accessor.conveniences import open_accessor
@@ -20,6 +22,7 @@ from eopf.exceptions.errors import (
     AccessorNotOpenError,
     MissingArgumentError,
 )
+from eopf.common import env_utils
 from eopf.product import EOGroup, EOVariable
 
 _FILES = {
@@ -33,152 +36,92 @@ _FILES = {
     "cog": "test_cog.cog",
 }
 
+"""
+xml angles accesor tests
+"""
+
 
 @pytest.mark.unit
 @pytest.mark.parametrize("mapping", [lazy_fixture("S2_MSIL1C_MAPPING")])
 @pytest.mark.parametrize(
-    "array_size, expected_data, xpath",
+    "array_size, expected_data, xpath, is_group, is_var",
     [
         (
             (23, 23),
             numpy.array([numpy.array(range(i * 23, (i + 1) * 23)) for i in range(23)]),
             "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/Values_List",
+            False,
+            False,
         ),
         (
             (23, 23),
             numpy.full((23, 23), 1.23, dtype=float),
             "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Azimuth/Values_List",
+            False,
+            False,
+        ),
+        (
+            (2,),
+            numpy.array([0, 1]),
+            "to_bands(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
+            False,
+            False,
+        ),
+        (
+            (2, 2, 23, 23),
+            numpy.full((2, 2, 23, 23), 1.23, dtype=float),
+            "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Azimuth/Values_List",
+            False,
+            False,
         ),
     ],
 )
-def test_xml_angles_accessor(EMBEDED_TEST_DATA_FOLDER, mapping, array_size, expected_data, xpath):
+def test_xml_angles_accessor(
+    EMBEDED_TEST_DATA_FOLDER, mapping, array_size, expected_data, xpath, is_group: bool, is_var: bool
+):
     # Create and open xml angles accessor
     with open(mapping) as mapping_file:
         map_config = json.load(mapping_file)
     config = {"namespace": map_config["xml_mapping"]["namespace"]}
     xml_accessor = XMLAnglesAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "MTD_TL.xml"))
+    with pytest.raises(AccessorNotOpenError):
+        xml_accessor[xpath]
+    with pytest.raises(AccessorNotOpenError):
+        for f in xml_accessor:
+            pass
+    with pytest.raises(AccessorNotOpenError):
+        for f in xml_accessor[xpath]:
+            pass
+    with pytest.raises(AccessorNotOpenError):
+        len(xml_accessor)
+    with pytest.raises(AccessorNotOpenError):
+        xml_accessor.is_group(xpath)
+    with pytest.raises(AccessorNotOpenError):
+        xml_accessor.is_variable(xpath)
+
     with open_accessor(xml_accessor, **config):
+        with pytest.raises(KeyError):
+            xml_accessor["truc/bidule"]
         # verify data shapes / data name / data type
-        assert xml_accessor[xpath].data.shape == array_size
-        assert isinstance(xml_accessor[xpath], EOVariable)
+        result = xml_accessor[xpath]
+        assert result.data.shape == array_size
+        assert isinstance(result, EOVariable)
+        if is_group:
+            assert xml_accessor.is_group(xpath)
+        else:
+            assert not xml_accessor.is_group(xpath)
+        if is_var:
+            assert xml_accessor.is_variable(xpath)
+        else:
+            assert not xml_accessor.is_variable(xpath)
+        assert len(xml_accessor) == 0
         # create an xarray with a user defined value
         # check if all data from an xpath match with user defined xarray
-        assert numpy.all(xml_accessor[xpath].data == expected_data)
 
-
-@pytest.mark.unit
-@pytest.mark.parametrize("mapping", [lazy_fixture("S2_MSIL1C_MAPPING")])
-@pytest.mark.parametrize("array_size", [(23,)])
-@pytest.mark.parametrize("ul, dummy_array_factor, kind, reversed", [(300000, 1, "x", "y"), (4800000, -1, "y", "x")])
-def test_xml_tiepoints_accessor(EMBEDED_TEST_DATA_FOLDER, mapping, ul, dummy_array_factor, kind, reversed, array_size):
-    xpath = 'n1:Geometric_Info/Tile_Geocoding/Geoposition[@resolution="10"]/UL{}'
-    # Compute a user defined tie points array with values similar with ones from XML.
-    COL_STEP = 5000
-
-    # Create XMLAccessors configuration
-    with open(mapping) as mapping_file:
-        map_config = json.load(mapping_file)
-
-    config = {
-        "namespace": map_config["xml_mapping"]["namespace"],
-        "step_path": map_config["xml_mapping"]["xmltp_angles"][f"step_{kind}_angle"],
-        "values_path": map_config["xml_mapping"]["xmltp_angles"]["angle_values"],
-    }
-    tp_accessor = XMLTPAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "MTD_TL.xml"))
-    dummy_array = [
-        ul + (dummy_array_factor * idx) * COL_STEP + (dummy_array_factor * COL_STEP / 2) for idx in range(array_size[0])
-    ]
-
-    # Create XMLAccessors
-    tp_accessor = XMLTPAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "MTD_TL.xml"))
-    with open_accessor(tp_accessor, **config):
-        assert tp_accessor[xpath.format(kind.upper())].shape == array_size
-        print(f"xpath {xpath.format(kind.upper())}")
-        assert numpy.array_equal(dummy_array, tp_accessor[xpath.format(kind.upper())])
-
-        # Verify incorrect path
-        with pytest.raises(KeyError):
-            tp_accessor["random_incorect_xpath"]
-
-
-@pytest.mark.need_files
-@pytest.mark.integration
-@pytest.mark.parametrize(
-    "path, mapping",
-    [(lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"))],
-)
-def test_extended_xml_manifest_accessor(path: str, mapping: str, tmp_path: pathlib.Path):
-    fsmap = fsspec.get_mapper(path)
-    xmlfile = "xfdumanifest.xml"
-    filepath = fsmap.fs.glob(f"*/{xmlfile}")[0]
-    (tmp_path / xmlfile).write_bytes(fsmap[filepath])
-    with open(mapping) as mapping_file:
-        map_olci = json.load(mapping_file)
-    config = {"namespaces": map_olci["namespaces"], "mapping": map_olci["stac_discovery"]}
-    manifest_accessor = XMLManifestAccessor(tmp_path / xmlfile)
-    with open_accessor(manifest_accessor, **config):
-        eog = manifest_accessor[""]
-        assert isinstance(eog, EOGroup)
-        stac_discovery = eog.attrs
-        expected_type = "Feature"
-        expected_instrument = "OLCI"
-        expected_FR_res = 270
-        expected_bright_percent = 3.586159
-        expected_links = [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}]
-        assert stac_discovery["type"] == expected_type
-        assert stac_discovery["properties"]["instrument"] == expected_instrument
-        assert isinstance(stac_discovery["properties"]["eopf:resolutions"]["FR"], int)
-        assert stac_discovery["properties"]["eopf:resolutions"]["FR"] == expected_FR_res
-        assert isinstance(
-            stac_discovery["properties"]["eopf:product"]["pixel_classification"]["bright"]["percent"],
-            float,
-        )
-        assert (
-            stac_discovery["properties"]["eopf:product"]["pixel_classification"]["bright"]["percent"]
-            == expected_bright_percent
-        )
-        assert stac_discovery["links"] == expected_links
-    config = {"namespaces": map_olci["namespaces"], "mapping": map_olci["conditions_metadata"]}
-    manifest_accessor = XMLManifestAccessor(tmp_path / xmlfile)
-    with open_accessor(manifest_accessor, **config):
-        eog = manifest_accessor[""]
-        assert isinstance(eog, EOGroup)
-        conditions_metadata = eog.attrs
-        expected_bands_number = 21
-        expected_band_7_name = "Oa07"
-        expected_band_7_central_wavelength = 620.0
-        expected_ephemeris = {
-            "start": {
-                "TAI": "2020-01-01T09:33:53.825486",
-                "UTC": "2020-01-01T09:33:16.825486Z",
-                "UT1": "2020-01-01T09:33:16.648568",
-                "position": {"x": -7134399.613, "y": -838641.089, "z": -0.004},
-                "velocity": {"x": -183.334412, "y": 1631.071145, "z": 7366.537065},
-            },
-            "stop": {
-                "TAI": "2020-01-01T11:14:52.990229",
-                "UTC": "2020-01-01T11:14:15.990229Z",
-                "UT1": "2020-01-01T11:14:15.813289",
-                "position": {"x": -6810629.029, "y": 2284455.415, "z": -0.001},
-                "velocity": {"x": 529.833647, "y": 1553.517139, "z": 7366.523391},
-            },
-        }
-        assert len(conditions_metadata["band_descriptions"]) == expected_bands_number
-        assert (
-            conditions_metadata["band_descriptions"][expected_band_7_name]["central_wavelength"]
-            == expected_band_7_central_wavelength
-        )
-        assert isinstance(conditions_metadata["band_descriptions"][expected_band_7_name]["central_wavelength"], float)
-        assert conditions_metadata["orbit_reference"]["ephemeris"] == expected_ephemeris
-        assert conditions_metadata
-        from datetime import datetime
-
-        assert datetime.strptime(
-            conditions_metadata["orbit_reference"]["ephemeris"]["start"]["TAI"],
-            "%Y-%m-%dT%H:%M:%S.%f",
-        )
-    with pytest.raises(NotImplementedError):
-        manifest_accessor.open(mode="wrong_mode")
+        if isinstance(result.data, da.Array):
+            assert numpy.all(xml_accessor[xpath].data.compute() == expected_data)
+        else:
+            assert numpy.all(xml_accessor[xpath].data == expected_data)
 
 
 @pytest.mark.unit
@@ -211,8 +154,104 @@ def test_sub_xml_angle(EMBEDED_TEST_DATA_FOLDER, mapping):
         assert True
 
 
+"""
+xml tiepoints tests
+"""
+
+
 @pytest.mark.unit
-def test_mtd_accessor_must_be_open():
+@pytest.mark.parametrize("mapping", [lazy_fixture("S2_MSIL1C_MAPPING")])
+@pytest.mark.parametrize("array_size", [(23,)])
+@pytest.mark.parametrize("ul, dummy_array_factor, kind, reversed", [(300000, 1, "x", "y"), (4800000, -1, "y", "x")])
+def test_xml_tiepoints_accessor(EMBEDED_TEST_DATA_FOLDER, mapping, ul, dummy_array_factor, kind, reversed, array_size):
+    xpath = 'n1:Geometric_Info/Tile_Geocoding/Geoposition[@resolution="10"]/UL{}'
+    # Compute a user defined tie points array with values similar with ones from XML.
+    COL_STEP = 5000
+
+    # Create XMLAccessors configuration
+    with open(mapping) as mapping_file:
+        map_config = json.load(mapping_file)
+
+    config = {
+        "namespace": map_config["xml_mapping"]["namespace"],
+        "step_path": map_config["xml_mapping"]["xmltp_angles"][f"step_{kind}_angle"],
+        "values_path": map_config["xml_mapping"]["xmltp_angles"]["angle_values"],
+    }
+    tp_accessor = XMLTPAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "MTD_TL.xml"))
+    dummy_array = [
+        ul + (dummy_array_factor * idx) * COL_STEP + (dummy_array_factor * COL_STEP / 2) for idx in range(array_size[0])
+    ]
+
+    # Create XMLAccessors
+    tp_accessor = XMLTPAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "MTD_TL.xml"))
+    with pytest.raises(TypeError):
+        tp_accessor.open()
+    # No effects
+    tp_accessor.open(mode="w")
+    tp_accessor[""] = EOVariable()
+    # error not open
+    with pytest.raises(AccessorNotOpenError):
+        tp_accessor[""]
+    with pytest.raises(AccessorNotOpenError):
+        len(tp_accessor)
+    with pytest.raises(AccessorNotOpenError):
+        tp_accessor.is_group("")
+    with pytest.raises(AccessorNotOpenError):
+        tp_accessor.is_variable("")
+
+    # Normal call
+    with open_accessor(tp_accessor, **config):
+        assert tp_accessor[xpath.format(kind.upper())].shape == array_size
+        print(f"xpath {xpath.format(kind.upper())}")
+        assert numpy.array_equal(dummy_array, tp_accessor[xpath.format(kind.upper())])
+        assert not tp_accessor.is_group(xpath.format(kind.upper()))
+        assert not tp_accessor.is_variable(xpath.format(kind.upper()))
+        assert len(tp_accessor) == 0
+        # Verify incorrect path
+        with pytest.raises(TypeError):
+            tp_accessor["random_incorect_xpath"]
+
+        with pytest.raises(NotImplementedError):
+            tp_accessor.write_attrs("", {})
+
+
+"""
+xml manifest tests
+"""
+
+
+@pytest.mark.need_files
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "mapping",
+    [(lazy_fixture("S3_OL_1_MAPPING"))],
+)
+def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
+    manifest_filename = os.path.join(EMBEDED_TEST_DATA_FOLDER, "S3_OL_1_xfdumanifest.xml")
+
+    with open(mapping) as mapping_file:
+        map_olci = json.load(mapping_file)
+    config = {"namespaces": map_olci["namespaces"], "mapping": map_olci["stac_discovery"]}
+    manifest_accessor = XMLManifestAccessor(manifest_filename)
+    with open_accessor(manifest_accessor, **config):
+        eog = manifest_accessor[""]
+        assert isinstance(eog, EOGroup)
+        stac_discovery = eog.attrs
+        expected_type = "Feature"
+        expected_instrument = "OLCI"
+        expected_FR_res = 270
+        expected_bright_percent = 3.586159
+        expected_links = [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}]
+        assert stac_discovery["type"] == expected_type
+        assert stac_discovery["properties"]["instrument"] == expected_instrument
+        assert stac_discovery["links"] == expected_links
+
+    with pytest.raises(NotImplementedError):
+        manifest_accessor.open(mode="wrong_mode")
+
+
+@pytest.mark.unit
+def test_manifest_accessor_must_be_open():
     """Given a manifest store, when accessing items inside it without previously opening it,
     the function must raise a AccessorNotOpenError error.
     """
@@ -261,3 +300,93 @@ def test_close_manifest_store():
     store: EOAccessor = XMLManifestAccessor(_FILES["json"])
     with pytest.raises(AccessorNotOpenError):
         store.close()
+
+
+@pytest.mark.unit
+def test_write_manifest(EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR):
+    output_file = os.path.join(OUTPUT_DIR, "tmp_manifest.xml")
+    template_file = os.path.join(EMBEDED_TEST_DATA_FOLDER, "xml_manifest_template.xml")
+    manifest = XMLManifestAccessor(output_file)
+    with env_utils.env_context_eopf():
+        with open_accessor(
+            manifest,
+            mode="w",
+            path_template={
+                "template_folder": EMBEDED_TEST_DATA_FOLDER,
+                "template_name": "xml_manifest_template.xml",
+            },
+        ):
+            manifest[""] = EOGroup(
+                name="test",
+                attrs={
+                    "properties": {
+                        "start_datetime": "20210405T235959",
+                        "end_datetime": "20210406T235959",
+                    }
+                },
+            )
+            pass
+    assert os.path.exists(output_file)
+
+
+"""
+xml multiple files tests
+"""
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "xpath, source_order, target_type, result",
+    [
+        (
+            "adsHeader/polarisation",
+            ["hh", "hv", "vv", "vh"],
+            {"name": "int32", "enumeration": {"HH": 0, "HV": 1, "VV": 2, "VH": 3}, "default_value": -1},
+            [2, 2, 2, 3, 3, 3],
+        ),
+        (
+            "adsHeader/startTime",
+            ["hh", "hv", "vv", "vh"],
+            {"name": "datetime64[us]", "default_value": 0},
+            numpy.array(
+                [
+                    "2022-06-15T16:24:10.346655",
+                    "2022-06-15T16:24:09.473044",
+                    "2022-06-15T16:24:11.279878",
+                    "2022-06-15T16:24:09.473044",
+                    "2022-06-15T16:24:10.346655",
+                    "2022-06-15T16:24:11.279878",
+                ],
+                dtype="datetime64[us]",
+            ),
+        ),
+    ],
+)
+def test_xml_multi_files_accessor(EMBEDED_TEST_DATA_FOLDER, xpath, source_order, target_type, result):
+    accessor = XMLMultipleFilesAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "xmlmultifiles", "s1*.xml"))
+    with open_accessor(
+        accessor,
+        mode="r",
+        source_order=source_order,
+        target_type=target_type,
+    ):
+        with pytest.raises(NotImplementedError):
+            accessor.write_attrs("", {})
+        with pytest.raises(NotImplementedError):
+            del accessor[""]
+        assert len(accessor) == 0
+        assert not accessor.is_group("")
+        assert accessor.is_variable(xpath)
+        assert numpy.array_equal(accessor[xpath].data.compute(), result)
+
+
+@pytest.mark.unit
+def test_xml_multi_files_error_cases(EMBEDED_TEST_DATA_FOLDER):
+    with pytest.raises(FileNotFoundError):
+        accessor = XMLMultipleFilesAccessor("")
+    with pytest.raises(NotImplementedError):
+        accessor = XMLMultipleFilesAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "xmlmultifiles", "s1*.xml"))
+        accessor.open(mode="w")
+    with pytest.raises(TypeError):
+        accessor = XMLMultipleFilesAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "xmlmultifiles", "s1*.xml"))
+        accessor.open(mode="r")

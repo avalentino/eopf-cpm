@@ -78,7 +78,7 @@ class EOTrigger(ABC):
                 output.write()
                 logger.info("Starting the computation on the cluster ...")
 
-        logger.info("Computation finished and the output product written! ")
+        logger.info("Computation finished and output product written! ")
 
     @staticmethod
     def extract_from_payload(

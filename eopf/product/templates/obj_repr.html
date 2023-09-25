@@ -22,7 +22,11 @@
 
 <div style="display: contents;">
     <pre class='eopf-text-repr-fallback'>{{obj|string}}</pre>
+    {% if (obj_type == "eovariable") %}
     <input type="checkbox" class="eopf-section-summary-in" id="{{ obj|string }}_{{ unique_id }}" hidden>
+    {% else %}
+    <input type="checkbox" class="eopf-section-summary-in" id="{{ obj|string }}_{{ unique_id }}" hidden checked>
+    {% endif %}
     <label for="{{ obj|string }}_{{ unique_id }}" class="eopf-section-summary eopf-header" >
         {% block icon %}{% endblock %}
         <div class='eopf-obj-type'>eopf.{{obj_type}}</div>

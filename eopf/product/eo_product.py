@@ -25,7 +25,6 @@ from eopf.exceptions import (
 from eopf.product.utils import is_absolute_eo_path, product_relative_path
 from eopf.store.mapping_factory import EOMappingFactory
 
-from ..logging import EOLogging
 from ..store import EOProductStore, StorageStatus
 from ..store.store_factory import EOStoreFactory
 from .eo_container import EOContainer
@@ -70,7 +69,6 @@ class EOProduct(EOContainer):
         store_factory: Optional[EOStoreFactory] = None,
         mapping_factory: Optional[EOMappingFactory] = None,
     ) -> None:
-        self.logger = EOLogging().get_logger("eopf.product.eo_product")
         if store_factory is None:
             store_factory = EOStoreFactory(default_stores=True)
         if mapping_factory is None:
@@ -419,9 +417,9 @@ class EOProduct(EOContainer):
         else:
             indent = ""
         for v in group.variables:
-            self.logger.info(f"{indent}└──{v[0]}")
+            print(f"{indent}└──{v[0]}")
         for g in group.groups:
-            self.logger.info(f"{indent}├──{g[0]}")
+            print(f"{indent}├──{g[0]}")
             self._create_structure(g, level + 2)
 
     def _init_similar(self) -> "EOProduct":

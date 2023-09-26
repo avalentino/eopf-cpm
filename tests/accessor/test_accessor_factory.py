@@ -28,4 +28,4 @@ def test_list_accessors():
 )
 def test_accessor_factory_errors(file: str, format: Optional[str], params: dict):
     with pytest.raises(KeyError):
-        accessor = EOAccessorFactory.get_accessor(file, format, **params)
+        EOAccessorFactory.get_accessor(file, format, **params)

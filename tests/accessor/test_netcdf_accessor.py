@@ -202,8 +202,10 @@ EONetCDFDAttrAccessor
     [
         (
             {
-                "voltage_gain_applied_to_detector_signal_s1_an": "to_float(S3B_SL_1_RBT____20230824T091058_S1_quality_an.nc:S1_FEE_gain_an)",
-                "voltage_gain_applied_to_detector_signal_s1_an_str": "S3B_SL_1_RBT____20230824T091058_S1_quality_an.nc:S1_FEE_gain_an",
+                "voltage_gain_applied_to_detector_signal_s1_an":
+                    "to_float(S3B_SL_1_RBT____20230824T091058_S1_quality_an.nc:S1_FEE_gain_an)",
+                "voltage_gain_applied_to_detector_signal_s1_an_str":
+                    "S3B_SL_1_RBT____20230824T091058_S1_quality_an.nc:S1_FEE_gain_an",
                 "not_found": "S3B_SL_1_RBT____20230824T091058_S1_quality_an.nc:S1_FEE_an",
             },
             {

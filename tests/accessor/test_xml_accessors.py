@@ -1,9 +1,7 @@
 import json
 import os
-import pathlib
 from typing import Optional
 
-import fsspec
 import numpy
 import pytest
 from dask import array as da
@@ -239,8 +237,8 @@ def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
         stac_discovery = eog.attrs
         expected_type = "Feature"
         expected_instrument = "OLCI"
-        expected_FR_res = 270
-        expected_bright_percent = 3.586159
+        # expected_FR_res = 270
+        # expected_bright_percent = 3.586159
         expected_links = [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}]
         assert stac_discovery["type"] == expected_type
         assert stac_discovery["properties"]["instrument"] == expected_instrument
@@ -305,7 +303,6 @@ def test_close_manifest_store():
 @pytest.mark.unit
 def test_write_manifest(EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR):
     output_file = os.path.join(OUTPUT_DIR, "tmp_manifest.xml")
-    template_file = os.path.join(EMBEDED_TEST_DATA_FOLDER, "xml_manifest_template.xml")
     manifest = XMLManifestAccessor(output_file)
     with env_utils.env_context_eopf():
         with open_accessor(
@@ -349,14 +346,9 @@ xml multiple files tests
             ["hh", "hv", "vv", "vh"],
             {"name": "datetime64[us]", "default_value": 0},
             numpy.array(
-                [
-                    "2022-06-15T16:24:10.346655",
-                    "2022-06-15T16:24:09.473044",
-                    "2022-06-15T16:24:11.279878",
-                    "2022-06-15T16:24:09.473044",
-                    "2022-06-15T16:24:10.346655",
-                    "2022-06-15T16:24:11.279878",
-                ],
+                ['2022-06-15T16:24:10.346655', '2022-06-15T16:24:11.279878',
+                 '2022-06-15T16:24:09.473044', '2022-06-15T16:24:10.346655' ,
+                 '2022-06-15T16:24:11.279878', '2022-06-15T16:24:09.473044'],
                 dtype="datetime64[us]",
             ),
         ),
@@ -377,6 +369,8 @@ def test_xml_multi_files_accessor(EMBEDED_TEST_DATA_FOLDER, xpath, source_order,
         assert len(accessor) == 0
         assert not accessor.is_group("")
         assert accessor.is_variable(xpath)
+        print(result)
+        print(accessor[xpath].data.compute())
         assert numpy.array_equal(accessor[xpath].data.compute(), result)
 
 

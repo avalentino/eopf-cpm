@@ -138,4 +138,4 @@ def test_read_multi_rasters(dask_context, EMBEDED_TEST_DATA_FOLDER: str, format_
 @pytest.mark.unit
 def test_read_multi_rasters_errors():
     with pytest.raises(FileNotFoundError):
-        raster = EOMultiSourceRasterIOAccessor("truc")
+        EOMultiSourceRasterIOAccessor("truc")

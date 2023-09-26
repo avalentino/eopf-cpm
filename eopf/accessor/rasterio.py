@@ -291,7 +291,7 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         """
         sorted_urls = []
         for src_id in self._source_order:
-            sorted_urls += [matching_url for matching_url in self.urls if src_id in matching_url]
+            sorted_urls += sorted([matching_url for matching_url in self.urls if src_id in matching_url])
         self.urls = sorted_urls
 
     def __iter__(self) -> Iterator[str]:

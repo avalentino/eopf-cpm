@@ -440,12 +440,14 @@ class FixedMemMap(MultipleFileMemMap):
 
         if self._size % self.fixed_packet_length != 0:
             warnings.warn(
-                f"Packet length doesn't match with the file: {self._size} / {self.fixed_packet_length} on {self.url}"
+                f"Packet length doesn't match with the file: {self._size} / {self.fixed_packet_length} on {self.url}",
             )
         self._n_packets_per_file[self.url] = int(self._size / self.fixed_packet_length)
         self._n_packets = self._n_packets_per_file[self.url]
         self._packet_length_per_file[self.url] = np.full(
-            self._n_packets_per_file[self.url], dtype="uint", fill_value=self.fixed_packet_length
+            self._n_packets_per_file[self.url],
+            dtype="uint",
+            fill_value=self.fixed_packet_length,
         )
         self._packet_offset_per_file[self.url] = np.zeros(self._n_packets_per_file[self.url], dtype="uint")
         for i in range(self._n_packets):

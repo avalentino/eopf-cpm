@@ -200,7 +200,7 @@ class EOProduct(EOContainer):
             timeline_tag = "S"
         else:
             raise StoreMissingAttr("Unrecognized eopf:timeline attribute, should be NRT/24H/STC/NTC")
-        crc = np.random.randint(0, 999, 1)[0]
+        crc = np.random.randint(100, 999, 1)[0]
         filename = (
             f"{product_type}_{start_datetime_str}_{duration_in_second:04d}_{platform_unit}{relative_orbit:03d}_"
             f"{timeline_tag}{crc}"

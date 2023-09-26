@@ -246,7 +246,7 @@ class EOLogging(object):
 
         if not configuration_present and mandatory:
             raise NoLoggingConfigurationFile(
-                f"No logging configuration file .json/.yaml is present in {self.default_cfg_dir}"
+                f"No logging configuration file .json/.yaml is present in {self.default_cfg_dir}",
             )
 
     @staticmethod

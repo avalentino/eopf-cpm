@@ -722,7 +722,7 @@ class SafeMappingManager:
                 accessor_local_path = conf.get("local_path")
             self.LOGGER.debug(
                 f"Getting accessor for {accessor_file_regex}:{conf_path}:{conf[self.CONFIG_FORMAT]}"
-                f" with conf {str(conf[self.CONFIG_ACCESSOR_CONFIG])[:64]}"
+                f" with conf {str(conf[self.CONFIG_ACCESSOR_CONFIG])[:64]}",
             )
             accessor = self._get_accessor(
                 accessor_file_regex,
@@ -961,7 +961,9 @@ class SafeMappingManager:
             # to resolve "l0_mapping/types/var_bytearray" in the json file
             accessor_config = {
                 config_key: reduce(
-                    dict.get, partition_eo_path(config_path), json_complete_file  # type: ignore[arg-type]
+                    dict.get,  # type: ignore[arg-type]
+                    partition_eo_path(str(config_path)),
+                    json_complete_file,
                 )
                 for config_key, config_path in config_declarations.items()
                 if isinstance(config_path, (str, bytes, os.PathLike))

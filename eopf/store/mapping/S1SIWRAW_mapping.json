@@ -1980,7 +1980,7 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",	     
+             "target_type": "annotation_mapping/types/uint32",
 	     "packet_length": 208
          },
          "parameters": {

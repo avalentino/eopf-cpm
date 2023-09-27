@@ -12,6 +12,10 @@
          "is_optional": true,
          "item_format": "MemMap",
          "accessor_config": {
+            "primary_header_length" : 6,
+            "ancillary_header_length" : 0,
+            "packet_length_start_position" : 4,
+            "packet_length_stop_position": 6,
             "target_type": "l0_mapping/types/uint16"
          },
          "parameters": {

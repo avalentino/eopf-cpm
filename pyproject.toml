@@ -82,7 +82,7 @@ typing = [
 ]
 formatter = ["black ==22.12.0", "isort ==5.12.0"]
 security = [
-"GitPython == 3.1.36", # deps-sec
+"GitPython > 3.1.31", # deps-sec
 "bandit ==1.7.4",
 "safety ==2.3.5"
 ]

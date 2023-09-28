@@ -49,6 +49,7 @@ class EOFormatterFactory(object):
             from eopf.formatting.misc_formatters import Text, ToImageSize
             from eopf.formatting.xml_formatters import (
                 ToBands,
+                ToBoolInt,
                 ToDetectors,
                 ToList,
                 ToListStr,
@@ -78,6 +79,7 @@ class EOFormatterFactory(object):
             self.register_formatter(ToSlicedGeoJson)
             self.register_formatter(ToSlicedBbox)
             self.register_formatter(ToListStr)
+            self.register_formatter(ToBoolInt)
         else:
             # to implement another logic of importing formatters
             pass

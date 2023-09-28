@@ -90,7 +90,7 @@
             <ns2:productComposition>{{ PRODUCT['composition'] }}</ns2:productComposition>
             <ns2:productType>{{ PRODUCT['properties']['eopf:type'] }}</ns2:productType>
             <ns2:productTimelinessCategory>{{ PRODUCT['properties']['eopf:timeline'] }}</ns2:productTimelinessCategory>
-            <ns2:sliceProductFlag>{{ PRODUCT['slice_product_flag'] }}</ns2:sliceProductFlag>
+            {% if PRODUCT['slice_product_flag'] == 1 %} <ns2:sliceProductFlag>true</ns2:sliceProductFlag> {% else %} <ns2:sliceProductFlag>false</ns2:sliceProductFlag> {% endif %}
             </ns2:standAloneProductInformation>
         </xmlData>
       </metadataWrap>

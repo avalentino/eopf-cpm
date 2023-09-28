@@ -237,3 +237,18 @@ class ToSlicedBbox(EOAbstractXMLFormatter):
         max_lat = max(ful_coordinates_list, key=lambda x: x[1])[1]  # Return tuple with biggest value on index 1
         min_lat = min(ful_coordinates_list, key=lambda x: x[1])[1]  # Return tuple with smallest value on index 1
         return [max_lon, min_lat, min_lon, max_lat]  # Order to be reviewed
+
+
+class ToBoolInt(EOAbstractXMLFormatter):
+    """Formatter for converting a string to an integer representation of bool"""
+
+    # docstr-coverage: inherited
+    name = "to_bool_int"
+
+    def format(self, xpath_input: Any) -> int:
+
+        low_input = xpath_input[0].lower()
+        if low_input in ["true"]:
+            return 1
+        else:
+            return 0

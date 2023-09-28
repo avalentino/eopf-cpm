@@ -11,8 +11,8 @@ from eopf.exceptions import (
     EOQCConfigFactoryNoDefaultConfiguration,
     MissingConfigurationParameter,
 )
-from eopf.logging import EOLogging
 from eopf.exceptions.errors import MappingMissingError, MissingArgumentError
+from eopf.logging import EOLogging
 
 register_requested_parameter("mapping_folder", None)
 

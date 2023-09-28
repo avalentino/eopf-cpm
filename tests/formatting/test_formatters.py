@@ -1,0 +1,237 @@
+import os
+from typing import Any
+
+import pytest
+from eopf.common import xml_utils
+
+from eopf.exceptions import FormattingError
+from eopf.formatting.decorators import formatable_method, formatable_func
+from eopf.formatting.formatters_factory import EOFormatterFactory
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "string, result",
+    [
+        ("to_str(machin)", "machin"),
+        ("to_float(1.23)", 1.23),
+        ("to_int(10)", 10),
+        ("to_bool(true)", True),
+        ("is_optional(machin)", "N/A"),
+        ("to_microm_from_nanom(100)", 100000),
+    ],
+)
+def test_basic_formatters(string: str, result: Any):
+    name, formatter, subpath = EOFormatterFactory().get_formatter(string)
+    print(name)
+    print(formatter)
+    print(subpath)
+    if formatter:
+        assert formatter.format(subpath) == result
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "string",
+    [
+        ("to_float(machin)"),
+        ("to_int(machin)"),
+        ("to_microm_from_nanom(machin)"),
+    ],
+)
+def test_basic_formatters_errors(string: str):
+    name, formatter, subpath = EOFormatterFactory().get_formatter(string)
+    print(name)
+    print(formatter)
+    print(subpath)
+    if formatter:
+        with pytest.raises(FormattingError):
+            formatter.format(subpath)
+
+
+"""
+decorators
+"""
+
+
+@pytest.mark.unit
+def test_decorators():
+    class example(object):
+        @formatable_method()
+        def get_val(self, url: str):
+            return url
+
+    ex = example()
+    assert ex.get_val("to_str(machin)") == "machin"
+    assert ex.get_val("to_int(10)") == 10
+
+    @formatable_func
+    def get_data(key):
+        return key
+
+    assert get_data("to_float(1.35)") == 1.35
+
+
+"""
+Date format
+"""
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "string, result",
+    [
+        ("to_unix_time(2012-11-10)", 1352505600000000),
+        ("to_ISO8601(20230101T010101)", "2023-01-01T01:01:01Z"),
+    ],
+)
+def test_date_formatters(string: str, result: Any):
+    name, formatter, subpath = EOFormatterFactory().get_formatter(string)
+    print(name)
+    print(formatter)
+    print(subpath)
+    if formatter:
+        assert formatter.format(subpath) == result
+
+
+"""
+ geometry formatters
+"""
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "string, result",
+    [
+        (
+            "to_bbox(60.3312963250542 29.048924522552475 60.3694075001592 29.072396890743008 "
+            "60.51315047701044 29.161246126341577 60.65682332139564 29.250775771571814 "
+            "60.80046946417681 29.340854384748308 60.94401494844166 29.43128700669155"
+            " 61.087499540757776 29.522528992132887 61.23101195527686 29.61488329645271"
+            " 61.30466816531411 29.662593483351475 61.27798036451517 30.914902973234536 "
+            "60.294406065684655 30.796545293721568 60.3312963250542 29.048924522552475 )",
+            [30.914902973234536, 60.294406065684655, 29.048924522552475, 61.30466816531411],
+        ),
+        (
+            "to_geoJson(60.3312963250542 29.048924522552475 60.3694075001592 29.072396890743008 "
+            "60.51315047701044 29.161246126341577 60.65682332139564 29.250775771571814 "
+            "60.80046946417681 29.340854384748308 60.94401494844166 29.43128700669155"
+            " 61.087499540757776 29.522528992132887 61.23101195527686 29.61488329645271"
+            " 61.30466816531411 29.662593483351475 61.27798036451517 30.914902973234536 "
+            "60.294406065684655 30.796545293721568 60.3312963250542 29.048924522552475 )",
+            dict(
+                type="Polygon",
+                coordinates=[
+                    [
+                        [29.048924522552475, 60.3312963250542],
+                        [29.072396890743008, 60.3694075001592],
+                        [29.161246126341577, 60.51315047701044],
+                        [29.250775771571814, 60.65682332139564],
+                        [29.340854384748308, 60.80046946417681],
+                        [29.43128700669155, 60.94401494844166],
+                        [29.522528992132887, 61.087499540757776],
+                        [29.61488329645271, 61.23101195527686],
+                        [29.662593483351475, 61.30466816531411],
+                        [30.914902973234536, 61.27798036451517],
+                        [30.796545293721568, 60.294406065684655],
+                        [29.048924522552475, 60.3312963250542],
+                    ]
+                ],
+            ),
+        ),
+    ],
+)
+def test_geometry_formatters(string: str, result: Any):
+    name, formatter, subpath = EOFormatterFactory().get_formatter(string)
+    print(name)
+    print(formatter)
+    print(subpath)
+    if formatter:
+        print(formatter.format(subpath))
+        assert formatter.format(subpath) == result
+
+
+"""
+xml formatters
+"""
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "string, result",
+    [
+        (
+            "to_bands(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
+            [0, 1],
+        ),
+        (
+            "to_detectors(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
+            [1, 2],
+        ),
+    ],
+)
+def test_xml_formatters(EMBEDED_TEST_DATA_FOLDER, string: str, result: Any):
+    name, formatter, subpath = EOFormatterFactory().get_formatter(string)
+    root = xml_utils.parse_xml(os.path.join(EMBEDED_TEST_DATA_FOLDER, "MTD_TL.xml"))
+    print(name)
+    print(formatter)
+    print(subpath)
+    if formatter:
+        xpath_results = xml_utils.get_xpath_results(
+            root,
+            subpath,
+            namespaces=xml_utils.get_namespaces(os.path.join(EMBEDED_TEST_DATA_FOLDER, "MTD_TL.xml")),
+        )
+        print(formatter.format(xpath_results))
+        assert formatter.format(xpath_results) == result
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "string, result",
+    [
+        (
+            "to_processing_history(metadataSection/metadataObject[@ID='processing']/"
+            "metadataWrap/xmlData/sentinel-safe:processing)",
+            [0, 1],
+        )
+    ],
+)
+def test_xml_to_history_formatters(EMBEDED_TEST_DATA_FOLDER, string: str, result: Any):
+    name, formatter, subpath = EOFormatterFactory().get_formatter(string)
+    root = xml_utils.parse_xml(os.path.join(EMBEDED_TEST_DATA_FOLDER, "S3_OL_1_xfdumanifest.xml"))
+    print(name)
+    print(formatter)
+    print(subpath)
+    if formatter:
+        xpath_results = xml_utils.get_first_xpath_result(
+            root,
+            subpath,
+            namespaces=xml_utils.get_namespaces(os.path.join(EMBEDED_TEST_DATA_FOLDER, "S3_OL_1_xfdumanifest.xml")),
+        )
+        print(xpath_results)
+        print(
+            formatter.format(
+                (
+                    xpath_results,
+                    xml_utils.get_namespaces(os.path.join(EMBEDED_TEST_DATA_FOLDER, "S3_OL_1_xfdumanifest.xml")),
+                    "S3A_OL_0_EFR____20200101T100749_20200101T100947_20200101T115148_0118_053_179______LN1_O_NR_002.SEN3",
+                    "sentinel-safe",
+                    "S3A_OL_0_EFR____20200101T100749_20200101T100947_20200101T115148_0118_053_179______LN1_O_NR_002.SEN3",
+                )
+            )
+        )
+        assert (
+            len(
+                formatter.format(
+                    (
+                        xpath_results,
+                        xml_utils.get_namespaces(os.path.join(EMBEDED_TEST_DATA_FOLDER, "S3_OL_1_xfdumanifest.xml")),
+                        "S3A_OL_0_EFR____20200101T100749_20200101T100947_20200101T115148_0118_053_179______LN1_O_NR_002.SEN3",
+                        "sentinel-safe",
+                        "S3A_OL_0_EFR____20200101T100749_20200101T100947_20200101T115148_0118_053_179______LN1_O_NR_002.SEN3",
+                    )
+                )
+            )
+            != 0
+        )

@@ -38,8 +38,6 @@ from eopf.formatting.basic_formatters import IsOptional
 from eopf.formatting.misc_formatters import Text, ToImageSize
 from eopf.formatting.xml_formatters import (
     ToProcessingHistory,
-    ToSlicedBbox,
-    ToSlicedGeoJson,
 )
 from eopf.product.eo_variable import EOVariable
 
@@ -651,15 +649,13 @@ class XMLManifestAccessor(EOAccessor):
         text_formatter_name = Text.name
         optional_formatter_name = IsOptional.name
         procesing_history_name = ToProcessingHistory.name
-        sliced_geojson = ToSlicedGeoJson.name
-        sliced_bbox = ToSlicedBbox.name
         # parse the path
         formatter_name, formatter, xpath = EOFormatterFactory().get_formatter(path)
 
         if formatter_name is not None and formatter is not None:
             # Handle special formatters parameters (text, netcdf)
             # Use match from 3.10
-            if formatter_name in [procesing_history_name, sliced_geojson, sliced_bbox]:
+            if formatter_name in [procesing_history_name]:
                 return formatter.format(
                     (
                         self._get_single_xml_raw_data(xpath),

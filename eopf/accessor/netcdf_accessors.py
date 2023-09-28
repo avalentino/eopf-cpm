@@ -19,10 +19,7 @@ from eopf.exceptions.errors import (
     NetcdfIncompatibilityError,
 )
 from eopf.formatting import formatable_method
-from eopf.formatting.formatters_factory import (
-    reverse_formatable_method,
-    unformatable_method,
-)
+from eopf.formatting.decorators import reverse_formatable_method, unformatable_method
 from eopf.logging.log import EOLogging
 from eopf.product.utils import (
     EOVarScaleMaskConfig,

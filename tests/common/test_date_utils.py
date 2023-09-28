@@ -1,0 +1,211 @@
+import datetime
+from typing import Union
+
+import pytest
+import pytz
+
+from eopf.common import date_utils
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "utcstr, result",
+    [
+        (
+            "UTC=2021-04-02T01:01:01.053Z",
+            datetime.datetime(2021, 4, 2, 1, 1, 1, 53000),
+        ),
+        (
+            "UTC=2021-04-02T01:01:01.053",
+            datetime.datetime(2021, 4, 2, 1, 1, 1, 53000),
+        ),
+        (
+            "UTC=2021-04-02T01:01:01",
+            datetime.datetime(2021, 4, 2, 1, 1, 1),
+        ),
+        (
+            "2021-04-02T01:01:01.053Z",
+            datetime.datetime(2021, 4, 2, 1, 1, 1, 53000),
+        ),
+        (
+            "2021-04-02T01:01:01.053",
+            datetime.datetime(2021, 4, 2, 1, 1, 1, 53000),
+        ),
+        (
+            "2021-04-02T01:01:01",
+            datetime.datetime(2021, 4, 2, 1, 1, 1),
+        ),
+    ],
+)
+def test_get_datetime_from_utc(utcstr: str, result: datetime.datetime):
+    assert date_utils.get_datetime_from_utc(utcstr) == result
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "datestr, result",
+    [
+        (
+            "20210402T010101",
+            datetime.datetime(2021, 4, 2, 1, 1, 1),
+        ),
+    ],
+)
+def test_get_datetime_from_yyyymmddthhmmss(datestr: str, result: datetime.datetime):
+    assert date_utils.get_datetime_from_yyyymmddthhmmss(datestr) == result
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "datestr, result",
+    [
+        (
+            "20210402",
+            datetime.datetime(2021, 4, 2, 0, 0),
+        ),
+    ],
+)
+def test_get_datetime_from_yyyymmdd(datestr: str, result: datetime.datetime):
+    assert date_utils.get_datetime_from_yyyymmdd(datestr) == result
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "datet, result",
+    [
+        (
+            datetime.datetime(year=2021, month=10, day=1, hour=1, minute=1, second=1),
+            "UTC=2021-10-01T01:01:01",
+        ),
+    ],
+)
+def test_get_utc_from_datetime(datet: datetime.datetime, result: str):
+    assert date_utils.get_utc_from_datetime(datet) == result
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "p_tm, result",
+    [
+        (
+            datetime.datetime(year=2021, month=10, day=1, hour=1, minute=1, second=1),
+            2459488.5423726854,
+        ),
+    ],
+)
+def test_get_julianday_as_double(p_tm: datetime.datetime, result: float):
+    assert date_utils.get_julianday_as_double(p_tm) == result
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "p_tm, result",
+    [
+        (
+            datetime.datetime(year=2021, month=10, day=1, hour=1, minute=1, second=1),
+            2459488,
+        ),
+    ],
+)
+def test_get_julianday_as_int(p_tm: datetime.datetime, result: int):
+    assert date_utils.get_julianday_as_int(p_tm) == result
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "ptimestartutc, ptimestoputc, result",
+    [
+        (
+            "UTC=2021-04-02T01:01:01.053Z",
+            "UTC=2021-04-02T01:01:01.053Z",
+            2459306.5423732987,
+        ),
+    ],
+)
+def test_get_average_time(ptimestartutc: str, ptimestoputc: str, result: float):
+    assert date_utils.get_average_julian_day(ptimestartutc, ptimestoputc) == result
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "p_tm, result",
+    [
+        (
+            datetime.datetime(year=2021, month=10, day=1, hour=1, minute=1, second=1),
+            "20211001",
+        ),
+    ],
+)
+def test_get_date_yyyymmdd_from_tm(p_tm: datetime.datetime, result: str):
+    assert date_utils.get_date_yyyymmdd_from_tm(p_tm) == result
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "p_tm, result",
+    [
+        (
+            datetime.datetime(year=2021, month=10, day=1, hour=1, minute=1, second=1),
+            "20211001T010101",
+        ),
+    ],
+)
+def test_get_date_yyyymmddthhmmss_from_tm(p_tm: datetime.datetime, result: str):
+    assert date_utils.get_date_yyyymmddthhmmss_from_tm(p_tm) == result
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "p_tm, result",
+    [
+        (
+            datetime.datetime(year=2021, month=10, day=1, hour=1, minute=1, second=1),
+            "20211001",
+        ),
+    ],
+)
+def test_get_date_hhmmss_from_tm(p_tm: datetime.datetime, result: str):
+    assert date_utils.get_date_yyyymmdd_from_tm(p_tm) == result
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "p_tm, result",
+    [
+        (
+            datetime.datetime(year=2021, month=10, day=1, hour=1, minute=1, second=1, microsecond=53000),
+            "053",
+        ),
+    ],
+)
+def test_get_date_millisecs_from_tm(p_tm: datetime.datetime, result: str):
+    assert date_utils.get_date_millisecs_from_tm(p_tm) == result
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "result",
+    [
+        (datetime.datetime(1970, 1, 1, 0, 0, tzinfo=pytz.UTC)),
+    ],
+)
+def test_get_min_datetime_for_timestamp(result: datetime.datetime):
+    assert date_utils.get_min_datetime_for_timestamp() == result
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "p_tm, result",
+    [
+        (
+            datetime.datetime(year=2021, month=10, day=1, hour=1, minute=1, second=1),
+            1.2,
+        ),
+        (
+            "UTC=2021-04-02T01:01:01.053Z",
+            1.2,
+        ),
+    ],
+)
+def convert_to_unix_time(date: Union[str, datetime.datetime], result: Union[str, int]):
+    assert date_utils.convert_to_unix_time(date) == result

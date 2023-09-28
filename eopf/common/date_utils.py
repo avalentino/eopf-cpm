@@ -18,7 +18,7 @@
 import datetime
 import math
 import platform
-from typing import Any
+from typing import Any, Union
 
 import pytz
 
@@ -27,6 +27,8 @@ def get_datetime_from_utc(utcstr: str) -> datetime.datetime:
     if utcstr.startswith("UTC"):
         if "Z" in utcstr:
             return datetime.datetime.strptime(utcstr, "UTC=%Y-%m-%dT%H:%M:%S.%fZ")
+        elif "." in utcstr:
+            return datetime.datetime.strptime(utcstr, "UTC=%Y-%m-%dT%H:%M:%S.%f")
         else:
             return datetime.datetime.strptime(utcstr, "UTC=%Y-%m-%dT%H:%M:%S")
     else:
@@ -50,14 +52,14 @@ def get_utc_from_datetime(datet: datetime.datetime) -> str:
     return datetime.datetime.strftime(datet, "UTC=%Y-%m-%dT%H:%M:%S")
 
 
-def get_julianday_as_double(p_tm: datetime.datetime) -> float:
-    year = p_tm.year
-    month = p_tm.month
-    day = p_tm.day
-    hour = p_tm.hour
-    minu = p_tm.minute
-    sec = p_tm.second
-    millisec = p_tm.microsecond // 1000
+def get_julianday_as_double(datet: datetime.datetime) -> float:
+    year = datet.year
+    month = datet.month
+    day = datet.day
+    hour = datet.hour
+    minu = datet.minute
+    sec = datet.second
+    millisec = datet.microsecond // 1000
     # Conversion to julian day according to
     #  http: // en.wikipedia.org / wiki / Julian_day
     # division are integer divisions:
@@ -72,11 +74,11 @@ def get_julianday_as_double(p_tm: datetime.datetime) -> float:
     return julianday
 
 
-def get_julianday_as_int(p_tm: datetime.datetime) -> int:
-    return math.floor(get_julianday_as_double(p_tm))
+def get_julianday_as_int(datet: datetime.datetime) -> int:
+    return math.floor(get_julianday_as_double(datet))
 
 
-def get_average_time(ptimestartutc: str, ptimestoputc: str) -> float:
+def get_average_julian_day(ptimestartutc: str, ptimestoputc: str) -> float:
     # Get the validity start date in julian day
     l_timestart_jd = get_julianday_as_double(get_datetime_from_utc(ptimestartutc))
     # Get the validity stop date in julian day
@@ -85,30 +87,30 @@ def get_average_time(ptimestartutc: str, ptimestoputc: str) -> float:
     return (l_timestart_jd + l_timestop_jd) / 2.0
 
 
-def get_date_yyyymmdd_from_tm(p_tm: datetime.datetime) -> str:
+def get_date_yyyymmdd_from_tm(datet: datetime.datetime) -> str:
     # Write the date in the formated "UTC=%04d-%02d-%02dT%02d:%02d:%02d"
-    return "{:04d}{:02d}{:02d}".format(p_tm.year, p_tm.month, p_tm.day)
+    return "{:04d}{:02d}{:02d}".format(datet.year, datet.month, datet.day)
 
 
-def get_date_yyyymmddthhmmss_from_tm(p_tm: datetime.datetime) -> str:
+def get_date_yyyymmddthhmmss_from_tm(datet: datetime.datetime) -> str:
     # Write the date in the formated "UTC=%04d-%02d-%02dT%02d:%02d:%02d"
     return str("{:04d}{:02d}{:02d}T{:02d}{:02d}{:02d}").format(
-        p_tm.year,
-        p_tm.month,
-        p_tm.day,
-        p_tm.hour,
-        p_tm.minute,
-        p_tm.second,
+        datet.year,
+        datet.month,
+        datet.day,
+        datet.hour,
+        datet.minute,
+        datet.second,
     )
 
 
-def get_date_hhmmss_from_tm(p_tm: datetime.datetime) -> str:
+def get_date_hhmmss_from_tm(datet: datetime.datetime) -> str:
     # Write the date in the formated "UTC=%04d-%02d-%02dT%02d:%02d:%02d"
-    return str("{:02d}{:02d}{:02d}").format(p_tm.hour, p_tm.minute, p_tm.second)
+    return str("{:02d}{:02d}{:02d}").format(datet.hour, datet.minute, datet.second)
 
 
-def get_date_millisecs_from_tm(p_tm: datetime.datetime) -> str:
-    return str("{:03d}").format(int(p_tm.microsecond / 1000.0))
+def get_date_millisecs_from_tm(datet: datetime.datetime) -> str:
+    return str("{:03d}").format(int(datet.microsecond / 1000.0))
 
 
 def get_min_datetime_for_timestamp() -> datetime.datetime:
@@ -117,7 +119,7 @@ def get_min_datetime_for_timestamp() -> datetime.datetime:
     return datetime.datetime.fromtimestamp(0, tz=pytz.UTC)
 
 
-def convert_to_unix_time(date: Any) -> Any:
+def convert_to_unix_time(date: Union[str, datetime.datetime]) -> Union[str, int]:
     """Return whether the string can be interpreted as a date.
 
     Parameters

@@ -204,14 +204,8 @@ def test_EOQCProcessor_productType(eoqcProcessor):
         eoqcProcessor.run(eoproduct=product, update_attrs=False, write_report=False)
 
 
-"""
-Integration tests
-
-"""
-
-
 @pytest.mark.need_files
-@pytest.mark.integration
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "store_type",
     [(lazy_fixture("S3_OL_1_ZIP"))],
@@ -228,7 +222,7 @@ def test_create_quality_group(store_type, sample_config_path):
 
 
 @pytest.mark.need_files
-@pytest.mark.integration
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "store_type, update_attrs",
     [(lazy_fixture("S3_OL_1_ZIP"), True), (lazy_fixture("S3_OL_1_ZIP"), False)],
@@ -245,7 +239,7 @@ def test_update_attribute(store_type, eoqcProcessor, update_attrs):
 
 
 @pytest.mark.need_files
-@pytest.mark.integration
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "store_type",
     [(lazy_fixture("S3_OL_1_ZIP"))],
@@ -262,7 +256,7 @@ def test_qc_exception(store_type, eoqcProcessor):
 
 
 @pytest.mark.need_files
-@pytest.mark.integration
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "store_type, write_report, report_path",
     [
@@ -292,7 +286,7 @@ def test_write_report(store_type, eoqcProcessor, write_report, report_path):
 
 
 @pytest.mark.need_files
-@pytest.mark.integration
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "store_type, report_path",
     [(lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("OUTPUT_DIR"))],
@@ -317,7 +311,7 @@ def test_error_writing_report(store_type, report_path, sample_config_path):
 
 
 @pytest.mark.need_files
-@pytest.mark.integration
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "store_type, test_check, result",
     [

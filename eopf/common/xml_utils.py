@@ -1,5 +1,5 @@
 from io import TextIOWrapper
-from typing import Any, List, Optional, TextIO, Union, overload
+from typing import Any, List, Optional, TextIO, Union, overload, Set, Dict
 
 import xarray as xr
 from lxml import etree
@@ -36,6 +36,15 @@ def parse_xml(path: str) -> Any:
         ElementTree object loaded with source elements :
     """
     return etree.parse(path)
+
+
+def get_namespaces(dom: Any) -> Dict[str, str]:
+    namespaces = dict()
+    # Use iterparse to collect namespaces
+    for event, elem in etree.iterparse(dom, events=("start-ns",)):
+        prefix, uri = elem
+        namespaces[prefix] = uri
+    return namespaces
 
 
 def get_xpath_results(dom: Any, xpath: str, namespaces: dict[str, str]) -> Any:
@@ -113,7 +122,7 @@ def get_text(xml_data: Any) -> Optional[Union[List[str], str]]:
         return None
 
 
-def filter_pos_list(xpath_result: Any) -> Any:
+def filter_pos_list(xpath_result: list[etree._Element]) -> str:
     """
     Use to filter the posList element to provide a specific formating for them
     Parameters
@@ -140,11 +149,15 @@ def filter_pos_list(xpath_result: Any) -> Any:
                     return " ".join(xpath_result[0].values())
             xpath_result = [elt.text for elt in xpath_result]
         return ",".join(xpath_result)
+    else:
+        raise TypeError("Expecting a list")
 
 
 def get_values_as_xr_dataarray(dom: Any, xpath: str, namespaces: dict[str, str]) -> xr.DataArray:
     """
     This method is used to convert data from a xml node to a xarray dataarray
+
+    It is searching for /VALUES list in the sub xpath
 
     Parameters
     -------
@@ -156,7 +169,7 @@ def get_values_as_xr_dataarray(dom: Any, xpath: str, namespaces: dict[str, str])
     -------
     xr.DataArray
     """
-    reenlist = dom.xpath(xpath, namespaces=namespaces)
+    # TODO : why xpath params is not used ?
     reenlist = dom.xpath("VALUES", namespaces=namespaces)
     # Convert every value from xml to a floating point representation
     array = [[float(i) for i in x.text.split()] for x in reenlist]

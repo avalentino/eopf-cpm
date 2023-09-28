@@ -1250,6 +1250,7 @@ class L0Writers:
         with open(str(out_dir.joinpath("manifest.safe")), "w") as f:
             f.write(output)
 
+    # TODO move to EOProduct directly !!!
     @staticmethod
     def exists(product: EOProduct, the_path: str) -> bool:
         try:

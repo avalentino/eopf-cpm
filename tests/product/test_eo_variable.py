@@ -9,6 +9,7 @@ from hypothesis import strategies as st
 from hypothesis.extra import numpy as xps
 from pytest_lazyfixture import lazy_fixture
 
+from eopf.exceptions.errors import EOVariableInvalidDimensionsError
 from eopf.product import EOVariable
 from tests.utils import realize_strategy
 
@@ -76,19 +77,19 @@ def test_selection(dask_client_all, variable):
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "data, dims",
+    "data, dims, exception_type",
     [
-        (np.array([[1, 2], [3, 4]]), "a"),
-        (np.array([[1, 2], [3, 4]]), ("a",)),
-        (np.array([[1, 2], [3, 4]]), ("a", "b", "c")),
-        (None, "a"),
-        (None, ("a",)),
-        (None, ("a", "b")),
-        (None, ("a", "b", "c")),
+        (np.array([[1, 2], [3, 4]]), "a", ValueError),
+        (np.array([[1, 2], [3, 4]]), ("a",), EOVariableInvalidDimensionsError),
+        (np.array([[1, 2], [3, 4]]), ("a", "b", "c"), EOVariableInvalidDimensionsError),
+        (None, "a", ValueError),
+        (None, ("a",), EOVariableInvalidDimensionsError),
+        (None, ("a", "b"), EOVariableInvalidDimensionsError),
+        (None, ("a", "b", "c"), EOVariableInvalidDimensionsError),
     ],
 )
-def test_set_dimensions(dask_client_all, data, dims):
-    with pytest.raises(ValueError):
+def test_set_dimensions(dask_client_all, data, dims, exception_type):
+    with pytest.raises(exception_type):
         EOVariable("var", data=data, dims=dims)
 
 
@@ -104,9 +105,9 @@ def test_multiple_dims(dask_client_all, variable, new_dims):
     var, _, dims = variable
     assert var.dims == dims
     assert var.dims == var._data.dims
-    with pytest.raises(ValueError):
+    with pytest.raises(EOVariableInvalidDimensionsError):
         var.assign_dims(("a",))
-    with pytest.raises(ValueError):
+    with pytest.raises(EOVariableInvalidDimensionsError):
         var.assign_dims(("a", "b", "c"))
     var.assign_dims(new_dims)
     assert var.dims == var._data.dims
@@ -124,7 +125,7 @@ def test_without_dims(dask_client_all, variable):
     var_empty, _, dims = variable
     assert var_empty.dims == dims
     assert var_empty.dims == var_empty._data.dims
-    with pytest.raises(ValueError):
+    with pytest.raises(EOVariableInvalidDimensionsError):
         var_empty.assign_dims(("a",))
     var_empty.assign_dims(tuple())
     assert var_empty.dims == tuple()

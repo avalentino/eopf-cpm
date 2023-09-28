@@ -5,6 +5,8 @@ import xarray as xr
 from lxml import etree
 from lxml.etree import _ElementUnicodeResult
 
+from eopf.exceptions.errors import XmlXpathError
+
 
 @overload
 def parse_xml(_arg1: TextIOWrapper) -> Any:
@@ -60,7 +62,7 @@ def get_xpath_results(dom: Any, xpath: str, namespaces: dict[str, str]) -> Any:
     try:
         return dom.xpath(xpath, namespaces=namespaces)
     except etree.XPathEvalError:
-        raise KeyError("Invalid path " + xpath)
+        raise XmlXpathError("Invalid path " + xpath)
 
 
 def get_first_xpath_result(dom: Any, xpath: str, namespaces: dict[str, str]) -> Any:
@@ -89,7 +91,7 @@ def get_first_xpath_result(dom: Any, xpath: str, namespaces: dict[str, str]) -> 
         if len(ret) > 0:
             return ret[0]
         else:
-            raise KeyError(f"No element found for {xpath} in file")
+            raise XmlXpathError(f"No element found for {xpath} in file")
     else:
         return ret
 

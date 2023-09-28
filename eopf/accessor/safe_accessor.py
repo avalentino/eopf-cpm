@@ -1,6 +1,7 @@
 from typing import TYPE_CHECKING, Any, Callable, Iterator, MutableMapping, Optional
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
+from eopf.exceptions.errors import AccessorInvalidRequestError
 from eopf.product.eo_group import EOGroup
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -54,7 +55,7 @@ class SafeHierarchy(EOAccessor):
         cond1 = not isinstance(value, EOGroup)
         cond2 = key != "" and value.name not in self._optional_child_dict
         if cond1 or cond2:
-            raise KeyError("Safe can't write key outside of it's dictionary")
+            raise AccessorInvalidRequestError("Safe can't write key outside of it's defined dictionary")
 
     def __getitem__(self, key: str) -> "EOObject":
         if key in ["", "/"]:
@@ -66,5 +67,5 @@ class SafeHierarchy(EOAccessor):
 
     def _add_child(self, child_name: str, lazy_optional_check: Optional[Callable[[], bool]] = None) -> None:
         if not child_name:
-            raise KeyError(f"Invalid store child name given : {child_name}")
+            raise AccessorInvalidRequestError(f"Invalid store child name given : {child_name}")
         self._optional_child_dict[child_name] = lazy_optional_check

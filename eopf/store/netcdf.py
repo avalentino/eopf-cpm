@@ -10,6 +10,11 @@ import numpy as np
 from netCDF4 import Dataset, Group, Variable
 
 from eopf.exceptions import StoreNotOpenError
+from eopf.exceptions.errors import (
+    EOStoreInvalidRequestError,
+    MissingArgumentError,
+    NetcdfIncompatibilityError,
+)
 from eopf.formatting import formatable_method
 from eopf.formatting.formatters_factory import (
     reverse_formatable_method,
@@ -298,7 +303,7 @@ class EONetCDFStoreNCpy(EOProductStore):
                 if dim not in self._root.dimensions:
                     self._root.createDimension(dim, size=value._data.shape[idx])
                 if len(self._root.dimensions[dim]) != value._data.shape[idx]:
-                    raise ValueError(
+                    raise NetcdfIncompatibilityError(
                         "Netdf4 format does not support mutiples dimensions with the same name and different size.",
                     )
             # Manually apply scaling and filling for cross compatibility
@@ -325,7 +330,7 @@ class EONetCDFStoreNCpy(EOProductStore):
             self.write_attrs(key, value.attrs, value.data.dtype)
             variable[:] = data
         else:
-            raise TypeError("Only EOGroup and EOVariable can be set")
+            raise EOStoreInvalidRequestError("Only EOGroup and EOVariable can be set")
 
     # docstr-coverage: inherited
     def close(self) -> None:
@@ -562,6 +567,7 @@ class EONetCDFDAttrAccessor(EOReadOnlyStore):
         super().__init__(url)
         # the outpute dict should only contain the keys retrieved
         # by the current accessor
+        self._attrs_mapping: dict[str, Any] = dict()
         self.nc_attrs: Dict[str, Any] = dict()
         self.LOGGER = EOLogging().get_logger()
 
@@ -619,7 +625,7 @@ class EONetCDFDAttrAccessor(EOReadOnlyStore):
         if "mapping" in kwargs:
             self._attrs_mapping = kwargs["mapping"]
         else:
-            raise KeyError("Missing attribute mapping")
+            raise MissingArgumentError("Missing attribute mapping")
 
         # Get a local url to a read only local cache of the s3 file.
         if self.url.startswith("s3:"):

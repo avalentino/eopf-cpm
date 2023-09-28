@@ -15,4 +15,5 @@ examples that describe how to use the base features of the eopf cpm framework.
    Tracing <tracing>
    Logging <logging>
    Progress <progress>
+   Exceptions/Warnings <exceptions_dev>
    Testing <testing>

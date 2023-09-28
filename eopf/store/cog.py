@@ -25,6 +25,7 @@ import xarray
 from rasterio.session import AWSSession
 
 from eopf.exceptions import StoreNotOpenError
+from eopf.exceptions.errors import EOCogStoreInvalidPathError
 from eopf.product.utils import decode_all_attrs, encode_all_attrs
 from eopf.store import EOProductStore, StorageStatus
 from eopf.store.netcdf import EONetCDFStore
@@ -270,7 +271,7 @@ class EOCogStore(EOProductStore):
                     path = self.add_extension(path, extension)
 
         if not variable_name:
-            raise ValueError(f"{path=} is not a valid one")
+            raise EOCogStoreInvalidPathError(f"{path=} is not a valid variable name")
 
         # Compose fullpath scheme
         if not self._is_zip:

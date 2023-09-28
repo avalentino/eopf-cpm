@@ -7,8 +7,8 @@ from typing import Iterator
 
 from eopf.config.conf import conf_loader
 from eopf.exceptions import (
-    EOPCConfigFactoryAlreadyDefaultConfiguration,
-    EOPCConfigFactoryNoDefaultConfiguration,
+    EOQCConfigFactoryAlreadyDefaultConfiguration,
+    EOQCConfigFactoryNoDefaultConfiguration,
 )
 from eopf.qualitycontrol.eo_qc import (
     EOQC,
@@ -128,7 +128,7 @@ class EOPQCConfigFactory:
             configs_wpt = self.get_qc_configs(config.product_type)
             for cfg in configs_wpt:
                 if cfg.default:
-                    raise EOPCConfigFactoryAlreadyDefaultConfiguration(
+                    raise EOQCConfigFactoryAlreadyDefaultConfiguration(
                         f"Product type : {config.product_type} already have a default configuration",
                     )
         # If ok then add it to the configs
@@ -170,7 +170,7 @@ class EOPQCConfigFactory:
         for config in self._configs.values():
             if config.default and config.product_type == product_type:
                 return config
-        raise EOPCConfigFactoryNoDefaultConfiguration(
+        raise EOQCConfigFactoryNoDefaultConfiguration(
             f"No default configuration found for product type : {product_type}",
         )
 

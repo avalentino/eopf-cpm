@@ -10,6 +10,11 @@ from netCDF4 import Dataset, Group, Variable
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.exceptions import AccessorNotOpenError
+from eopf.exceptions.errors import (
+    AccessorInvalidRequestError,
+    MissingArgumentError,
+    NetcdfIncompatibilityError,
+)
 from eopf.formatting import formatable_method
 from eopf.formatting.formatters_factory import (
     reverse_formatable_method,
@@ -146,7 +151,7 @@ class EONetCDFDimensionAccessor(EOAccessor):
             eov_dim = EOVariable(name=dim.name, data=[x for x in range(dim.size)])
             return eov_dim
         else:
-            raise KeyError(key)
+            raise KeyError(f"{key} not found in {self.url}")
 
     # docstr-coverage: inherited
     def __len__(self) -> int:
@@ -301,7 +306,7 @@ class EONetCDFDAttrAccessor(EOAccessor):
         if "mapping" in kwargs:
             self._attrs_mapping = kwargs["mapping"]
         else:
-            raise KeyError("Missing attribute mapping")
+            raise MissingArgumentError("Missing attribute mapping")
 
         # Get a local url to a read only local cache of the s3 file.
         if self.url.startswith("s3:"):
@@ -439,7 +444,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
                 if dim not in self._root.dimensions:
                     self._root.createDimension(dim, size=value._data.shape[idx])
                 if len(self._root.dimensions[dim]) != value._data.shape[idx]:
-                    raise ValueError(
+                    raise NetcdfIncompatibilityError(
                         "Netdf4 format does not support mutiples dimensions with the same name and different size.",
                     )
             # Manually apply scaling and filling for cross compatibility
@@ -466,7 +471,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
             self.write_attrs(key, value.attrs, value.data.dtype)
             variable[:] = data
         else:
-            raise TypeError("Only EOGroup and EOVariable can be set")
+            raise AccessorInvalidRequestError("Only EOGroup and EOVariable can be set")
 
     # docstr-coverage: inherited
     def close(self) -> None:
@@ -521,7 +526,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         if self.url.startswith("s3:"):
             # Get a local url to a read only local cache of the s3 file.
             if mode != "r":
-                raise OSError("Netcdf Store can't write to S3.")
+                raise AccessorInvalidRequestError("Netcdf Store can't write to S3.")
             storage_options = kwargs.pop("storage_options", dict())
             self.url = fsspec.open_local(
                 "filecache::" + self.url,
@@ -540,7 +545,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
                 mode = "a"
                 self._root = Dataset(self.url, mode, **kwargs)
             else:
-                raise
+                raise FileNotFoundError(self.url)
         self._root.set_auto_maskandscale(False)
         self._scale_and_mask = mask_and_scale
 

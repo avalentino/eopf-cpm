@@ -17,6 +17,10 @@ from pytest_lazyfixture import lazy_fixture
 
 from eopf.accessor import EORasterIOAccessor
 from eopf.exceptions import AccessorNotOpenError, StoreNotOpenError
+from eopf.exceptions.errors import (
+    AccessorInvalidRequestError,
+    EOStoreInvalidRequestError,
+)
 from eopf.exceptions.warnings import AlreadyOpen
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product
@@ -202,7 +206,7 @@ def test_load_product_from_zarr(dask_client_all, zarr_file: str):
         with pytest.raises(KeyError):
             assert_contain(product, "measurements/group1/variable_d", EOVariable)
 
-    with product.open(mode="r"), pytest.raises(TypeError):
+    with product.open(mode="r"), pytest.raises(EOStoreInvalidRequestError):
         product.store["an_utem"] = "A_Value"
 
 
@@ -510,7 +514,7 @@ def test_rasters(dask_client_all, store_cls: type[EORasterIOAccessor], format_fi
             assert len([i for i in raster.iter("value")]) == 0
 
             not_existing_key = "not_existing_key"
-            with pytest.raises(KeyError):
+            with pytest.raises(AccessorInvalidRequestError):
                 raster[not_existing_key]
             assert not raster.is_group(not_existing_key)
             assert not raster.is_variable(not_existing_key)

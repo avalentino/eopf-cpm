@@ -455,7 +455,7 @@
         },
         {
             "short_name": "bayes_in",
-            "target_path": "/quality/in/bayes_in",
+            "target_path": "/quality/inadir/bayes_in",
             "source_path": "flags_in.nc:bayes_in",
             "item_format": "netcdf",
             "parameters": {
@@ -486,7 +486,7 @@
         },
         {
             "short_name": "cloud_in",
-            "target_path": "/quality/in/cloud_in",
+            "target_path": "/quality/inadir/cloud_in",
             "source_path": "flags_in.nc:cloud_in",
             "item_format": "netcdf",
             "parameters": {
@@ -525,7 +525,7 @@
         },
         {
             "short_name": "confidence_in",
-            "target_path": "/quality/in/confidence_in",
+            "target_path": "/quality/inadir/confidence_in",
             "source_path": "flags_in.nc:confidence_in",
             "item_format": "netcdf",
             "parameters": {
@@ -564,7 +564,7 @@
         },
         {
             "short_name": "pointing_in",
-            "target_path": "/quality/in/pointing_in",
+            "target_path": "/quality/inadir/pointing_in",
             "source_path": "flags_in.nc:pointing_in",
             "item_format": "netcdf",
             "parameters": {
@@ -595,7 +595,7 @@
         },
         {
             "short_name": "probability_cloud_dual_in",
-            "target_path": "/quality/in/probability_cloud_dual_in",
+            "target_path": "/quality/inadir/probability_cloud_dual_in",
             "source_path": "flags_in.nc:probability_cloud_dual_in",
             "item_format": "netcdf",
             "parameters": {
@@ -621,7 +621,7 @@
         },
         {
             "short_name": "probability_cloud_single_in",
-            "target_path": "/quality/in/probability_cloud_single_in",
+            "target_path": "/quality/inadir/probability_cloud_single_in",
             "source_path": "flags_in.nc:probability_cloud_single_in",
             "item_format": "netcdf",
             "parameters": {
@@ -1088,8 +1088,8 @@
             }
         },
         {
-            "short_name": "LST_uncertainty_locATM",
-            "target_path": "/quality/in/LST_uncertainty_locATM",
+            "short_name": "lst_uncertainty_atm",
+            "target_path": "/quality/inadir/lst_uncertainty_atm",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locATM",
             "item_format": "netcdf",
             "parameters": {
@@ -1115,8 +1115,8 @@
             }
         },
         {
-            "short_name": "LST_uncertainty_locGEO",
-            "target_path": "/quality/in/LST_uncertainty_locGEO",
+            "short_name": "lst_uncertainty_geo",
+            "target_path": "/quality/inadir/lst_uncertainty_geo",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locGEO",
             "item_format": "netcdf",
             "parameters": {
@@ -1142,8 +1142,8 @@
             }
         },
         {
-            "short_name": "LST_uncertainty_locSF",
-            "target_path": "/quality/in/LST_uncertainty_locSF",
+            "short_name": "lst_uncertainty_sf",
+            "target_path": "/quality/inadir/lst_uncertainty_sf",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locSF",
             "item_format": "netcdf",
             "parameters": {
@@ -1169,8 +1169,8 @@
             }
         },
         {
-            "short_name": "LST_uncertainty_locT",
-            "target_path": "/quality/in/LST_uncertainty_locT",
+            "short_name": "lst_uncertainty_t",
+            "target_path": "/quality/inadir/lst_uncertainty_t",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locT",
             "item_format": "netcdf",
             "parameters": {
@@ -1196,8 +1196,8 @@
             }
         },
         {
-            "short_name": "LST_uncertainty_random",
-            "target_path": "/quality/in/LST_uncertainty_random",
+            "short_name": "lst_uncertainty_random",
+            "target_path": "/quality/inadir/lst_uncertainty_random",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_random",
             "item_format": "netcdf",
             "parameters": {
@@ -1223,8 +1223,8 @@
             }
         },
         {
-            "short_name": "LST_uncertainty_sys",
-            "target_path": "/quality/in/LST_uncertainty_sys",
+            "short_name": "lst_uncertainty_sys",
+            "target_path": "/quality/inadir/lst_uncertainty_sys",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_sys",
             "item_format": "netcdf",
             "parameters": {
@@ -1250,8 +1250,8 @@
             }
         },
         {
-            "short_name": "LST_uncertainty_locATM_orphan",
-            "target_path": "/quality/orphan/LST_uncertainty_locATM_orphan",
+            "short_name": "lst_uncertainty_atm_orphan",
+            "target_path": "/quality/orphan/lst_uncertainty_atm_orphan",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locATM_orphan",
             "item_format": "netcdf",
             "parameters": {
@@ -1277,8 +1277,8 @@
             }
         },
         {
-            "short_name": "LST_uncertainty_locGEO_orphan",
-            "target_path": "/quality/orphan/LST_uncertainty_locGEO_orphan",
+            "short_name": "lst_uncertainty_geo_orphan",
+            "target_path": "/quality/orphan/lst_uncertainty_geo_orphan",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locGEO_orphan",
             "item_format": "netcdf",
             "parameters": {
@@ -1304,8 +1304,8 @@
             }
         },
         {
-            "short_name": "LST_uncertainty_locSF_orphan",
-            "target_path": "/quality/orphan/LST_uncertainty_locSF_orphan",
+            "short_name": "lst_uncertainty_sf_orphan",
+            "target_path": "/quality/orphan/lst_uncertainty_sf_orphan",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locSF_orphan",
             "item_format": "netcdf",
             "parameters": {
@@ -1331,8 +1331,8 @@
             }
         },
         {
-            "short_name": "LST_uncertainty_locT_orphan",
-            "target_path": "/quality/orphan/LST_uncertainty_locT_orphan",
+            "short_name": "lst_uncertainty_t_orphan",
+            "target_path": "/quality/orphan/lst_uncertainty_t_orphan",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locT_orphan",
             "item_format": "netcdf",
             "parameters": {
@@ -1358,8 +1358,8 @@
             }
         },
         {
-            "short_name": "LST_uncertainty_random_orphan",
-            "target_path": "/quality/orphan/LST_uncertainty_random_orphan",
+            "short_name": "lst_uncertainty_random_orphan",
+            "target_path": "/quality/orphan/lst_uncertainty_random_orphan",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_random_orphan",
             "item_format": "netcdf",
             "parameters": {
@@ -1385,8 +1385,8 @@
             }
         },
         {
-            "short_name": "LST_uncertainty_sys_orphan",
-            "target_path": "/quality/orphan/LST_uncertainty_sys_orphan",
+            "short_name": "lst_uncertainty_sys_orphan",
+            "target_path": "/quality/orphan/lst_uncertainty_sys_orphan",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_sys_orphan",
             "item_format": "netcdf",
             "parameters": {
@@ -1412,8 +1412,8 @@
             }
         },
         {
-            "short_name": "NDVI",
-            "target_path": "/conditions/ancilliary/NDVI",
+            "short_name": "ndvi",
+            "target_path": "/conditions/ancilliary/ndvi",
             "source_path": "LST_ancillary_ds.nc:NDVI",
             "item_format": "netcdf",
             "parameters": {
@@ -1439,8 +1439,8 @@
             }
         },
         {
-            "short_name": "TCWV",
-            "target_path": "/conditions/ancilliary/TCWV",
+            "short_name": "tcwv",
+            "target_path": "/conditions/ancilliary/tcwv",
             "source_path": "LST_ancillary_ds.nc:TCWV",
             "item_format": "netcdf",
             "parameters": {
@@ -1568,8 +1568,8 @@
             }
         },
         {
-            "short_name": "NDVI_orphan",
-            "target_path": "/conditions/orphan/NDVI_orphan",
+            "short_name": "ndvi_orphan",
+            "target_path": "/conditions/orphan/ndvi_orphan",
             "source_path": "LST_ancillary_ds.nc:NDVI_orphan",
             "item_format": "netcdf",
             "parameters": {
@@ -1595,8 +1595,8 @@
             }
         },
         {
-            "short_name": "TCWV_orphan",
-            "target_path": "/conditions/orphan/TCWV_orphan",
+            "short_name": "tcwv_orphan",
+            "target_path": "/conditions/orphan/tcwv_orphan",
             "source_path": "LST_ancillary_ds.nc:TCWV_orphan",
             "item_format": "netcdf",
             "parameters": {
@@ -2460,8 +2460,8 @@
             }
         },
         {
-            "short_name": "LST",
-            "target_path": "/measurements/in/LST",
+            "short_name": "lst",
+            "target_path": "/measurements/lst_inadir",
             "source_path": "LST_in.nc:LST",
             "item_format": "netcdf",
             "parameters": {
@@ -2488,8 +2488,8 @@
             }
         },
         {
-            "short_name": "LST_uncertainty",
-            "target_path": "/quality/in/LST_uncertainty",
+            "short_name": "lst_uncertainty",
+            "target_path": "/quality/inadir/lst_uncertainty",
             "source_path": "LST_in.nc:LST_uncertainty",
             "item_format": "netcdf",
             "parameters": {
@@ -2516,7 +2516,7 @@
         },
         {
             "short_name": "exception",
-            "target_path": "/quality/in/exception",
+            "target_path": "/quality/inadir/exception",
             "source_path": "LST_in.nc:exception",
             "item_format": "netcdf",
             "parameters": {
@@ -2550,8 +2550,8 @@
             }
         },
         {
-            "short_name": "LST_orphan",
-            "target_path": "/measurements/orphan/LST_orphan",
+            "short_name": "lst_orphan",
+            "target_path": "/measurements/lst_orphan",
             "source_path": "LST_in.nc:LST_orphan",
             "item_format": "netcdf",
             "parameters": {
@@ -2578,8 +2578,8 @@
             }
         },
         {
-            "short_name": "LST_uncertainty_orphan",
-            "target_path": "/quality/orphan/LST_uncertainty_orphan",
+            "short_name": "lst_uncertainty_orphan",
+            "target_path": "/quality/orphan/lst_uncertainty_orphan",
             "source_path": "LST_in.nc:LST_uncertainty_orphan",
             "item_format": "netcdf",
             "parameters": {

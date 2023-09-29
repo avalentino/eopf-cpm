@@ -3070,7 +3070,7 @@
         },
         {
             "short_name": "s1_radiance_an",
-            "target_path": "/measurements/an/s1_radiance_an",
+            "target_path": "/measurements/anadir/s1_radiance_an",
             "source_path": "S1_radiance_an.nc:S1_radiance_an",
             "item_format": "netcdf",
             "parameters": {
@@ -3095,7 +3095,7 @@
         },
         {
             "short_name": "s2_radiance_an",
-            "target_path": "/measurements/an/s2_radiance_an",
+            "target_path": "/measurements/anadir/s2_radiance_an",
             "source_path": "S2_radiance_an.nc:S2_radiance_an",
             "item_format": "netcdf",
             "parameters": {
@@ -3120,7 +3120,7 @@
         },
         {
             "short_name": "s3_radiance_an",
-            "target_path": "/measurements/an/s3_radiance_an",
+            "target_path": "/measurements/anadir/s3_radiance_an",
             "source_path": "S3_radiance_an.nc:S3_radiance_an",
             "item_format": "netcdf",
             "parameters": {
@@ -3145,7 +3145,7 @@
         },
         {
             "short_name": "s4_radiance_an",
-            "target_path": "/measurements/an/s4_radiance_an",
+            "target_path": "/measurements/anadir/s4_radiance_an",
             "source_path": "S4_radiance_an.nc:S4_radiance_an",
             "item_format": "netcdf",
             "parameters": {
@@ -3170,7 +3170,7 @@
         },
         {
             "short_name": "s5_radiance_an",
-            "target_path": "/measurements/an/s5_radiance_an",
+            "target_path": "/measurements/anadir/s5_radiance_an",
             "source_path": "S5_radiance_an.nc:S5_radiance_an",
             "item_format": "netcdf",
             "parameters": {
@@ -3195,7 +3195,7 @@
         },
         {
             "short_name": "s6_radiance_an",
-            "target_path": "/measurements/an/s6_radiance_an",
+            "target_path": "/measurements/anadir/s6_radiance_an",
             "source_path": "S6_radiance_an.nc:S6_radiance_an",
             "item_format": "netcdf",
             "parameters": {
@@ -3220,7 +3220,7 @@
         },
         {
             "short_name": "s4_radiance_bn",
-            "target_path": "/measurements/bn/s4_radiance_bn",
+            "target_path": "/measurements/bnadir/s4_radiance_bn",
             "source_path": "S4_radiance_bn.nc:S4_radiance_bn",
             "item_format": "netcdf",
             "parameters": {
@@ -3245,7 +3245,7 @@
         },
         {
             "short_name": "s5_radiance_bn",
-            "target_path": "/measurements/bn/s5_radiance_bn",
+            "target_path": "/measurements/bnadir/s5_radiance_bn",
             "source_path": "S5_radiance_bn.nc:S5_radiance_bn",
             "item_format": "netcdf",
             "parameters": {
@@ -3270,7 +3270,7 @@
         },
         {
             "short_name": "s6_radiance_bn",
-            "target_path": "/measurements/bn/s6_radiance_bn",
+            "target_path": "/measurements/bnadir/s6_radiance_bn",
             "source_path": "S6_radiance_bn.nc:S6_radiance_bn",
             "item_format": "netcdf",
             "parameters": {
@@ -3295,7 +3295,7 @@
         },
         {
             "short_name": "f2_bt_in",
-            "target_path": "/measurements/in/f2_bt_in",
+            "target_path": "/measurements/inadir/f2_bt_in",
             "source_path": "F2_BT_in.nc:F2_BT_in",
             "item_format": "netcdf",
             "parameters": {
@@ -3321,7 +3321,7 @@
         },
         {
             "short_name": "s7_bt_in",
-            "target_path": "/measurements/in/s7_bt_in",
+            "target_path": "/measurements/inadir/s7_bt_in",
             "source_path": "S7_BT_in.nc:S7_BT_in",
             "item_format": "netcdf",
             "parameters": {
@@ -3347,7 +3347,7 @@
         },
         {
             "short_name": "s8_bt_in",
-            "target_path": "/measurements/in/s8_bt_in",
+            "target_path": "/measurements/inadir/s8_bt_in",
             "source_path": "S8_BT_in.nc:S8_BT_in",
             "item_format": "netcdf",
             "parameters": {
@@ -3373,7 +3373,7 @@
         },
         {
             "short_name": "s9_bt_in",
-            "target_path": "/measurements/in/s9_bt_in",
+            "target_path": "/measurements/inadir/s9_bt_in",
             "source_path": "S9_BT_in.nc:S9_BT_in",
             "item_format": "netcdf",
             "parameters": {
@@ -3399,7 +3399,7 @@
         },
         {
             "short_name": "f1_bt_fn",
-            "target_path": "/measurements/fn/f1_bt_fn",
+            "target_path": "/measurements/fnadir/f1_bt_fn",
             "source_path": "F1_BT_fn.nc:F1_BT_fn",
             "item_format": "netcdf",
             "parameters": {
@@ -3425,7 +3425,7 @@
         },
         {
             "short_name": "s1_radiance_ao",
-            "target_path": "/measurements/ao/s1_radiance_ao",
+            "target_path": "/measurements/aoblique/s1_radiance_ao",
             "source_path": "S1_radiance_ao.nc:S1_radiance_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -3450,7 +3450,7 @@
         },
         {
             "short_name": "s2_radiance_ao",
-            "target_path": "/measurements/ao/s2_radiance_ao",
+            "target_path": "/measurements/aoblique/s2_radiance_ao",
             "source_path": "S2_radiance_ao.nc:S2_radiance_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -3475,7 +3475,7 @@
         },
         {
             "short_name": "s3_radiance_ao",
-            "target_path": "/measurements/ao/s3_radiance_ao",
+            "target_path": "/measurements/aoblique/s3_radiance_ao",
             "source_path": "S3_radiance_ao.nc:S3_radiance_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -3500,7 +3500,7 @@
         },
         {
             "short_name": "s4_radiance_ao",
-            "target_path": "/measurements/ao/s4_radiance_ao",
+            "target_path": "/measurements/aoblique/s4_radiance_ao",
             "source_path": "S4_radiance_ao.nc:S4_radiance_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -3525,7 +3525,7 @@
         },
         {
             "short_name": "s5_radiance_ao",
-            "target_path": "/measurements/ao/s5_radiance_ao",
+            "target_path": "/measurements/aoblique/s5_radiance_ao",
             "source_path": "S5_radiance_ao.nc:S5_radiance_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -3550,7 +3550,7 @@
         },
         {
             "short_name": "s6_radiance_ao",
-            "target_path": "/measurements/ao/s6_radiance_ao",
+            "target_path": "/measurements/aoblique/s6_radiance_ao",
             "source_path": "S6_radiance_ao.nc:S6_radiance_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -3575,7 +3575,7 @@
         },
         {
             "short_name": "s4_radiance_bo",
-            "target_path": "/measurements/bo/s4_radiance_bo",
+            "target_path": "/measurements/boblique/s4_radiance_bo",
             "source_path": "S4_radiance_bo.nc:S4_radiance_bo",
             "item_format": "netcdf",
             "parameters": {
@@ -3600,7 +3600,7 @@
         },
         {
             "short_name": "s5_radiance_bo",
-            "target_path": "/measurements/bo/s5_radiance_bo",
+            "target_path": "/measurements/boblique/s5_radiance_bo",
             "source_path": "S5_radiance_bo.nc:S5_radiance_bo",
             "item_format": "netcdf",
             "parameters": {
@@ -3625,7 +3625,7 @@
         },
         {
             "short_name": "s6_radiance_bo",
-            "target_path": "/measurements/bo/s6_radiance_bo",
+            "target_path": "/measurements/boblique/s6_radiance_bo",
             "source_path": "S6_radiance_bo.nc:S6_radiance_bo",
             "item_format": "netcdf",
             "parameters": {
@@ -3650,7 +3650,7 @@
         },
         {
             "short_name": "f2_bt_io",
-            "target_path": "/measurements/io/f2_bt_io",
+            "target_path": "/measurements/ioblique/f2_bt_io",
             "source_path": "F2_BT_io.nc:F2_BT_io",
             "item_format": "netcdf",
             "parameters": {
@@ -3676,7 +3676,7 @@
         },
         {
             "short_name": "s7_bt_io",
-            "target_path": "/measurements/io/s7_bt_io",
+            "target_path": "/measurements/ioblique/s7_bt_io",
             "source_path": "S7_BT_io.nc:S7_BT_io",
             "item_format": "netcdf",
             "parameters": {
@@ -3702,7 +3702,7 @@
         },
         {
             "short_name": "s8_bt_io",
-            "target_path": "/measurements/io/s8_bt_io",
+            "target_path": "/measurements/ioblique/s8_bt_io",
             "source_path": "S8_BT_io.nc:S8_BT_io",
             "item_format": "netcdf",
             "parameters": {
@@ -3728,7 +3728,7 @@
         },
         {
             "short_name": "s9_bt_io",
-            "target_path": "/measurements/io/s9_bt_io",
+            "target_path": "/measurements/ioblique/s9_bt_io",
             "source_path": "S9_BT_io.nc:S9_BT_io",
             "item_format": "netcdf",
             "parameters": {
@@ -3754,7 +3754,7 @@
         },
         {
             "short_name": "f1_bt_fo",
-            "target_path": "/measurements/fo/f1_bt_fo",
+            "target_path": "/measurements/foblique/f1_bt_fo",
             "source_path": "F1_BT_fo.nc:F1_BT_fo",
             "item_format": "netcdf",
             "parameters": {
@@ -4490,7 +4490,7 @@
         },
         {
             "short_name": "bayes_an",
-            "target_path": "/quality/an/bayes_an",
+            "target_path": "/quality/anadir/bayes_an",
             "source_path": "flags_an.nc:bayes_an",
             "item_format": "netcdf",
             "parameters": {
@@ -4521,7 +4521,7 @@
         },
         {
             "short_name": "cloud_an",
-            "target_path": "/quality/an/cloud_an",
+            "target_path": "/quality/anadir/cloud_an",
             "source_path": "flags_an.nc:cloud_an",
             "item_format": "netcdf",
             "parameters": {
@@ -4560,7 +4560,7 @@
         },
         {
             "short_name": "confidence_an",
-            "target_path": "/quality/an/confidence_an",
+            "target_path": "/quality/anadir/confidence_an",
             "source_path": "flags_an.nc:confidence_an",
             "item_format": "netcdf",
             "parameters": {
@@ -4599,7 +4599,7 @@
         },
         {
             "short_name": "pointing_an",
-            "target_path": "/quality/an/pointing_an",
+            "target_path": "/quality/anadir/pointing_an",
             "source_path": "flags_an.nc:pointing_an",
             "item_format": "netcdf",
             "parameters": {
@@ -4630,7 +4630,7 @@
         },
         {
             "short_name": "bayes_bn",
-            "target_path": "/quality/bn/bayes_bn",
+            "target_path": "/quality/bnadir/bayes_bn",
             "source_path": "flags_bn.nc:bayes_bn",
             "item_format": "netcdf",
             "parameters": {
@@ -4661,7 +4661,7 @@
         },
         {
             "short_name": "cloud_bn",
-            "target_path": "/quality/bn/cloud_bn",
+            "target_path": "/quality/bnadir/cloud_bn",
             "source_path": "flags_bn.nc:cloud_bn",
             "item_format": "netcdf",
             "parameters": {
@@ -4700,7 +4700,7 @@
         },
         {
             "short_name": "confidence_bn",
-            "target_path": "/quality/bn/confidence_bn",
+            "target_path": "/quality/bnadir/confidence_bn",
             "source_path": "flags_bn.nc:confidence_bn",
             "item_format": "netcdf",
             "parameters": {
@@ -4739,7 +4739,7 @@
         },
         {
             "short_name": "pointing_bn",
-            "target_path": "/quality/bn/pointing_bn",
+            "target_path": "/quality/bnadir/pointing_bn",
             "source_path": "flags_bn.nc:pointing_bn",
             "item_format": "netcdf",
             "parameters": {
@@ -4770,7 +4770,7 @@
         },
         {
             "short_name": "bayes_in",
-            "target_path": "/quality/in/bayes_in",
+            "target_path": "/quality/inadir/bayes_in",
             "source_path": "flags_in.nc:bayes_in",
             "item_format": "netcdf",
             "parameters": {
@@ -4801,7 +4801,7 @@
         },
         {
             "short_name": "cloud_in",
-            "target_path": "/quality/in/cloud_in",
+            "target_path": "/quality/inadir/cloud_in",
             "source_path": "flags_in.nc:cloud_in",
             "item_format": "netcdf",
             "parameters": {
@@ -4840,7 +4840,7 @@
         },
         {
             "short_name": "confidence_in",
-            "target_path": "/quality/in/confidence_in",
+            "target_path": "/quality/inadir/confidence_in",
             "source_path": "flags_in.nc:confidence_in",
             "item_format": "netcdf",
             "parameters": {
@@ -4879,7 +4879,7 @@
         },
         {
             "short_name": "pointing_in",
-            "target_path": "/quality/in/pointing_in",
+            "target_path": "/quality/inadir/pointing_in",
             "source_path": "flags_in.nc:pointing_in",
             "item_format": "netcdf",
             "parameters": {
@@ -4910,7 +4910,7 @@
         },
         {
             "short_name": "probability_cloud_dual_in",
-            "target_path": "/quality/in/probability_cloud_dual_in",
+            "target_path": "/quality/inadir/probability_cloud_dual_in",
             "source_path": "flags_in.nc:probability_cloud_dual_in",
             "item_format": "netcdf",
             "parameters": {
@@ -4936,7 +4936,7 @@
         },
         {
             "short_name": "probability_cloud_single_in",
-            "target_path": "/quality/in/probability_cloud_single_in",
+            "target_path": "/quality/inadir/probability_cloud_single_in",
             "source_path": "flags_in.nc:probability_cloud_single_in",
             "item_format": "netcdf",
             "parameters": {
@@ -4962,7 +4962,7 @@
         },
         {
             "short_name": "bayes_fn",
-            "target_path": "/quality/fn/bayes_fn",
+            "target_path": "/quality/fnadir/bayes_fn",
             "source_path": "flags_fn.nc:bayes_fn",
             "item_format": "netcdf",
             "parameters": {
@@ -4993,7 +4993,7 @@
         },
         {
             "short_name": "cloud_fn",
-            "target_path": "/quality/fn/cloud_fn",
+            "target_path": "/quality/fnadir/cloud_fn",
             "source_path": "flags_fn.nc:cloud_fn",
             "item_format": "netcdf",
             "parameters": {
@@ -5032,7 +5032,7 @@
         },
         {
             "short_name": "confidence_fn",
-            "target_path": "/quality/fn/confidence_fn",
+            "target_path": "/quality/fnadir/confidence_fn",
             "source_path": "flags_fn.nc:confidence_fn",
             "item_format": "netcdf",
             "parameters": {
@@ -5071,7 +5071,7 @@
         },
         {
             "short_name": "pointing_fn",
-            "target_path": "/quality/fn/pointing_fn",
+            "target_path": "/quality/fnadir/pointing_fn",
             "source_path": "flags_fn.nc:pointing_fn",
             "item_format": "netcdf",
             "parameters": {
@@ -5102,7 +5102,7 @@
         },
         {
             "short_name": "bayes_ao",
-            "target_path": "/quality/ao/bayes_ao",
+            "target_path": "/quality/aoblique/bayes_ao",
             "source_path": "flags_ao.nc:bayes_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -5133,7 +5133,7 @@
         },
         {
             "short_name": "cloud_ao",
-            "target_path": "/quality/ao/cloud_ao",
+            "target_path": "/quality/aoblique/cloud_ao",
             "source_path": "flags_ao.nc:cloud_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -5172,7 +5172,7 @@
         },
         {
             "short_name": "confidence_ao",
-            "target_path": "/quality/ao/confidence_ao",
+            "target_path": "/quality/aoblique/confidence_ao",
             "source_path": "flags_ao.nc:confidence_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -5211,7 +5211,7 @@
         },
         {
             "short_name": "pointing_ao",
-            "target_path": "/quality/ao/pointing_ao",
+            "target_path": "/quality/aoblique/pointing_ao",
             "source_path": "flags_ao.nc:pointing_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -5242,7 +5242,7 @@
         },
         {
             "short_name": "bayes_bo",
-            "target_path": "/quality/bo/bayes_bo",
+            "target_path": "/quality/boblique/bayes_bo",
             "source_path": "flags_bo.nc:bayes_bo",
             "item_format": "netcdf",
             "parameters": {
@@ -5273,7 +5273,7 @@
         },
         {
             "short_name": "cloud_bo",
-            "target_path": "/quality/bo/cloud_bo",
+            "target_path": "/quality/boblique/cloud_bo",
             "source_path": "flags_bo.nc:cloud_bo",
             "item_format": "netcdf",
             "parameters": {
@@ -5312,7 +5312,7 @@
         },
         {
             "short_name": "confidence_bo",
-            "target_path": "/quality/bo/confidence_bo",
+            "target_path": "/quality/boblique/confidence_bo",
             "source_path": "flags_bo.nc:confidence_bo",
             "item_format": "netcdf",
             "parameters": {
@@ -5351,7 +5351,7 @@
         },
         {
             "short_name": "pointing_bo",
-            "target_path": "/quality/bo/pointing_bo",
+            "target_path": "/quality/boblique/pointing_bo",
             "source_path": "flags_bo.nc:pointing_bo",
             "item_format": "netcdf",
             "parameters": {
@@ -5382,7 +5382,7 @@
         },
         {
             "short_name": "bayes_io",
-            "target_path": "/quality/io/bayes_io",
+            "target_path": "/quality/ioblique/bayes_io",
             "source_path": "flags_io.nc:bayes_io",
             "item_format": "netcdf",
             "parameters": {
@@ -5413,7 +5413,7 @@
         },
         {
             "short_name": "cloud_io",
-            "target_path": "/quality/io/cloud_io",
+            "target_path": "/quality/ioblique/cloud_io",
             "source_path": "flags_io.nc:cloud_io",
             "item_format": "netcdf",
             "parameters": {
@@ -5452,7 +5452,7 @@
         },
         {
             "short_name": "confidence_io",
-            "target_path": "/quality/io/confidence_io",
+            "target_path": "/quality/ioblique/confidence_io",
             "source_path": "flags_io.nc:confidence_io",
             "item_format": "netcdf",
             "parameters": {
@@ -5491,7 +5491,7 @@
         },
         {
             "short_name": "pointing_io",
-            "target_path": "/quality/io/pointing_io",
+            "target_path": "/quality/ioblique/pointing_io",
             "source_path": "flags_io.nc:pointing_io",
             "item_format": "netcdf",
             "parameters": {
@@ -5522,7 +5522,7 @@
         },
         {
             "short_name": "probability_cloud_dual_io",
-            "target_path": "/quality/io/probability_cloud_dual_io",
+            "target_path": "/quality/ioblique/probability_cloud_dual_io",
             "source_path": "flags_io.nc:probability_cloud_dual_io",
             "item_format": "netcdf",
             "parameters": {
@@ -5548,7 +5548,7 @@
         },
         {
             "short_name": "probability_cloud_single_io",
-            "target_path": "/quality/io/probability_cloud_single_io",
+            "target_path": "/quality/ioblique/probability_cloud_single_io",
             "source_path": "flags_io.nc:probability_cloud_single_io",
             "item_format": "netcdf",
             "parameters": {
@@ -5574,7 +5574,7 @@
         },
         {
             "short_name": "bayes_fo",
-            "target_path": "/quality/fo/bayes_fo",
+            "target_path": "/quality/foblique/bayes_fo",
             "source_path": "flags_fo.nc:bayes_fo",
             "item_format": "netcdf",
             "parameters": {
@@ -5605,7 +5605,7 @@
         },
         {
             "short_name": "cloud_fo",
-            "target_path": "/quality/fo/cloud_fo",
+            "target_path": "/quality/foblique/cloud_fo",
             "source_path": "flags_fo.nc:cloud_fo",
             "item_format": "netcdf",
             "parameters": {
@@ -5644,7 +5644,7 @@
         },
         {
             "short_name": "confidence_fo",
-            "target_path": "/quality/fo/confidence_fo",
+            "target_path": "/quality/foblique/confidence_fo",
             "source_path": "flags_fo.nc:confidence_fo",
             "item_format": "netcdf",
             "parameters": {
@@ -5683,7 +5683,7 @@
         },
         {
             "short_name": "pointing_fo",
-            "target_path": "/quality/fo/pointing_fo",
+            "target_path": "/quality/foblique/pointing_fo",
             "source_path": "flags_fo.nc:pointing_fo",
             "item_format": "netcdf",
             "parameters": {
@@ -5714,7 +5714,7 @@
         },
         {
             "short_name": "s1_exception_an",
-            "target_path": "/quality/an/s1_exception_an",
+            "target_path": "/quality/anadir/s1_exception_an",
             "source_path": "S1_radiance_an.nc:S1_exception_an",
             "item_format": "netcdf",
             "parameters": {
@@ -5745,7 +5745,7 @@
         },
         {
             "short_name": "s2_exception_an",
-            "target_path": "/quality/an/s2_exception_an",
+            "target_path": "/quality/anadir/s2_exception_an",
             "source_path": "S2_radiance_an.nc:S2_exception_an",
             "item_format": "netcdf",
             "parameters": {
@@ -5776,7 +5776,7 @@
         },
         {
             "short_name": "s3_exception_an",
-            "target_path": "/quality/an/s3_exception_an",
+            "target_path": "/quality/anadir/s3_exception_an",
             "source_path": "S3_radiance_an.nc:S3_exception_an",
             "item_format": "netcdf",
             "parameters": {
@@ -5807,7 +5807,7 @@
         },
         {
             "short_name": "s4_exception_an",
-            "target_path": "/quality/an/s4_exception_an",
+            "target_path": "/quality/anadir/s4_exception_an",
             "source_path": "S4_radiance_an.nc:S4_exception_an",
             "item_format": "netcdf",
             "parameters": {
@@ -5838,7 +5838,7 @@
         },
         {
             "short_name": "s5_exception_an",
-            "target_path": "/quality/an/s5_exception_an",
+            "target_path": "/quality/anadir/s5_exception_an",
             "source_path": "S5_radiance_an.nc:S5_exception_an",
             "item_format": "netcdf",
             "parameters": {
@@ -5869,7 +5869,7 @@
         },
         {
             "short_name": "s6_exception_an",
-            "target_path": "/quality/an/s6_exception_an",
+            "target_path": "/quality/anadir/s6_exception_an",
             "source_path": "S6_radiance_an.nc:S6_exception_an",
             "item_format": "netcdf",
             "parameters": {
@@ -5900,7 +5900,7 @@
         },
         {
             "short_name": "s4_exception_bn",
-            "target_path": "/quality/bn/s4_exception_bn",
+            "target_path": "/quality/bnadir/s4_exception_bn",
             "source_path": "S4_radiance_bn.nc:S4_exception_bn",
             "item_format": "netcdf",
             "parameters": {
@@ -5931,7 +5931,7 @@
         },
         {
             "short_name": "s5_exception_bn",
-            "target_path": "/quality/bn/s5_exception_bn",
+            "target_path": "/quality/bnadir/s5_exception_bn",
             "source_path": "S5_radiance_bn.nc:S5_exception_bn",
             "item_format": "netcdf",
             "parameters": {
@@ -5962,7 +5962,7 @@
         },
         {
             "short_name": "s6_exception_bn",
-            "target_path": "/quality/bn/s6_exception_bn",
+            "target_path": "/quality/bnadir/s6_exception_bn",
             "source_path": "S6_radiance_bn.nc:S6_exception_bn",
             "item_format": "netcdf",
             "parameters": {
@@ -5993,7 +5993,7 @@
         },
         {
             "short_name": "f2_exception_in",
-            "target_path": "/quality/in/f2_exception_in",
+            "target_path": "/quality/inadir/f2_exception_in",
             "source_path": "F2_BT_in.nc:F2_exception_in",
             "item_format": "netcdf",
             "parameters": {
@@ -6025,7 +6025,7 @@
         },
         {
             "short_name": "s7_exception_in",
-            "target_path": "/quality/in/s7_exception_in",
+            "target_path": "/quality/inadir/s7_exception_in",
             "source_path": "S7_BT_in.nc:S7_exception_in",
             "item_format": "netcdf",
             "parameters": {
@@ -6057,7 +6057,7 @@
         },
         {
             "short_name": "s8_exception_in",
-            "target_path": "/quality/in/s8_exception_in",
+            "target_path": "/quality/inadir/s8_exception_in",
             "source_path": "S8_BT_in.nc:S8_exception_in",
             "item_format": "netcdf",
             "parameters": {
@@ -6089,7 +6089,7 @@
         },
         {
             "short_name": "s9_exception_in",
-            "target_path": "/quality/in/s9_exception_in",
+            "target_path": "/quality/inadir/s9_exception_in",
             "source_path": "S9_BT_in.nc:S9_exception_in",
             "item_format": "netcdf",
             "parameters": {
@@ -6121,7 +6121,7 @@
         },
         {
             "short_name": "f1_exception_fn",
-            "target_path": "/quality/fn/f1_exception_fn",
+            "target_path": "/quality/fnadir/f1_exception_fn",
             "source_path": "F1_BT_fn.nc:F1_exception_fn",
             "item_format": "netcdf",
             "parameters": {
@@ -6153,7 +6153,7 @@
         },
         {
             "short_name": "s1_exception_ao",
-            "target_path": "/quality/ao/s1_exception_ao",
+            "target_path": "/quality/aoblique/s1_exception_ao",
             "source_path": "S1_radiance_ao.nc:S1_exception_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -6184,7 +6184,7 @@
         },
         {
             "short_name": "s2_exception_ao",
-            "target_path": "/quality/ao/s2_exception_ao",
+            "target_path": "/quality/aoblique/s2_exception_ao",
             "source_path": "S2_radiance_ao.nc:S2_exception_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -6215,7 +6215,7 @@
         },
         {
             "short_name": "s3_exception_ao",
-            "target_path": "/quality/ao/s3_exception_ao",
+            "target_path": "/quality/aoblique/s3_exception_ao",
             "source_path": "S3_radiance_ao.nc:S3_exception_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -6246,7 +6246,7 @@
         },
         {
             "short_name": "s4_exception_ao",
-            "target_path": "/quality/ao/s4_exception_ao",
+            "target_path": "/quality/aoblique/s4_exception_ao",
             "source_path": "S4_radiance_ao.nc:S4_exception_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -6277,7 +6277,7 @@
         },
         {
             "short_name": "s5_exception_ao",
-            "target_path": "/quality/ao/s5_exception_ao",
+            "target_path": "/quality/aoblique/s5_exception_ao",
             "source_path": "S5_radiance_ao.nc:S5_exception_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -6308,7 +6308,7 @@
         },
         {
             "short_name": "s6_exception_ao",
-            "target_path": "/quality/ao/s6_exception_ao",
+            "target_path": "/quality/aoblique/s6_exception_ao",
             "source_path": "S6_radiance_ao.nc:S6_exception_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -6339,7 +6339,7 @@
         },
         {
             "short_name": "s4_exception_bo",
-            "target_path": "/quality/bo/s4_exception_bo",
+            "target_path": "/quality/boblique/s4_exception_bo",
             "source_path": "S4_radiance_bo.nc:S4_exception_bo",
             "item_format": "netcdf",
             "parameters": {
@@ -6370,7 +6370,7 @@
         },
         {
             "short_name": "s5_exception_bo",
-            "target_path": "/quality/bo/s5_exception_bo",
+            "target_path": "/quality/boblique/s5_exception_bo",
             "source_path": "S5_radiance_bo.nc:S5_exception_bo",
             "item_format": "netcdf",
             "parameters": {
@@ -6401,7 +6401,7 @@
         },
         {
             "short_name": "s6_exception_bo",
-            "target_path": "/quality/bo/s6_exception_bo",
+            "target_path": "/quality/boblique/s6_exception_bo",
             "source_path": "S6_radiance_bo.nc:S6_exception_bo",
             "item_format": "netcdf",
             "parameters": {
@@ -6432,7 +6432,7 @@
         },
         {
             "short_name": "f2_exception_io",
-            "target_path": "/quality/io/f2_exception_io",
+            "target_path": "/quality/ioblique/f2_exception_io",
             "source_path": "F2_BT_io.nc:F2_exception_io",
             "item_format": "netcdf",
             "parameters": {
@@ -6464,7 +6464,7 @@
         },
         {
             "short_name": "s7_exception_io",
-            "target_path": "/quality/io/s7_exception_io",
+            "target_path": "/quality/ioblique/s7_exception_io",
             "source_path": "S7_BT_io.nc:S7_exception_io",
             "item_format": "netcdf",
             "parameters": {
@@ -6496,7 +6496,7 @@
         },
         {
             "short_name": "s8_exception_io",
-            "target_path": "/quality/io/s8_exception_io",
+            "target_path": "/quality/ioblique/s8_exception_io",
             "source_path": "S8_BT_io.nc:S8_exception_io",
             "item_format": "netcdf",
             "parameters": {
@@ -6528,7 +6528,7 @@
         },
         {
             "short_name": "s9_exception_io",
-            "target_path": "/quality/io/s9_exception_io",
+            "target_path": "/quality/ioblique/s9_exception_io",
             "source_path": "S9_BT_io.nc:S9_exception_io",
             "item_format": "netcdf",
             "parameters": {
@@ -6560,7 +6560,7 @@
         },
         {
             "short_name": "f1_exception_fo",
-            "target_path": "/quality/fo/f1_exception_fo",
+            "target_path": "/quality/foblique/f1_exception_fo",
             "source_path": "F1_BT_fo.nc:F1_exception_fo",
             "item_format": "netcdf",
             "parameters": {

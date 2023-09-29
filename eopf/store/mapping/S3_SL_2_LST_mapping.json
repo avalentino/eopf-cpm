@@ -2460,7 +2460,7 @@
             }
         },
         {
-            "short_name": "lst",
+            "short_name": "lst_inadir",
             "target_path": "/measurements/lst_inadir",
             "source_path": "LST_in.nc:LST",
             "item_format": "netcdf",

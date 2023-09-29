@@ -84,14 +84,14 @@ from tests.utils import assert_eoobject_equal
         (
             lazy_fixture("S3_SL_1_RBT_ZIP"), [
                 "/coordinates/x_an" , "/conditions/geometry_tn/sat_azimuth_tn" ,
-                "/measurements/an/s1_radiance_an",
+                "/measurements/anadir/s1_radiance_an",
             ],
         ),
         # "item_format": "netcdf"
         (
             lazy_fixture("S3_SL_2_LST_ZIP"), [
                 "/coordinates/latitude_in" , "/conditions/orphan/elevation_orphan_in" ,
-                "/measurements/in/LST",
+                "/measurements/lst_inadir",
             ],
         ),
 

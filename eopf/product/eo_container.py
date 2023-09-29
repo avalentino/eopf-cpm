@@ -65,7 +65,7 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
             if not isinstance(sub_container, EOContainer):  # sub_container is a EOVariable
                 raise KeyError(
                     f"{key} refers to an EOVariable that doesn't support item "
-                    f"assignment with an EOObject ( xarray.DataArray)"
+                    f"assignment with an EOObject ( xarray.DataArray)",
                 )
             sub_container[subkeys] = value
             return
@@ -156,7 +156,7 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
             if not isinstance(sub_container, EOContainer):  # sub_container is a EOVariable
                 raise KeyError(
                     f"{key} refers to an EOVariable that doesn't support item deletion thought "
-                    f"a container ( xarray.DataArray )"
+                    f"a container ( xarray.DataArray )",
                 )
             del sub_container[keys]
 

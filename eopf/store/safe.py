@@ -518,7 +518,7 @@ class EOSafeStore(EOProductStore):
                     eo_obj = parameter_transformation(eo_obj, parameters[parameter_name])
             except Exception as err:
                 raise EOStoreInvalidRequestError(
-                    f"Applying parameter {parameter_name} on [{debug_key} failed."
+                    f"Applying parameter {parameter_name} on [{debug_key} failed.",
                 ) from err
         # add a warning if a parameter is missing from _parameters_transformations ?
         return eo_obj
@@ -726,7 +726,7 @@ class SafeMappingManager:
                 raise EOStoreInvalidRequestError(
                     f"Invalid request {self.CONFIG_SOURCE_FILE} : "
                     f"{conf[self.CONFIG_SOURCE_FILE]}, "
-                    f"expected format is x:y"
+                    f"expected format is x:y",
                 )
             accessor_file_regex = accessor_source_split[0]
             if len(accessor_source_split) == 2:

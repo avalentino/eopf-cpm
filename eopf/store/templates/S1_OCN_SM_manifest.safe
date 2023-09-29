@@ -71,7 +71,7 @@
         <ns2:standAloneProductInformation>
             <ns2:instrumentConfigurationID>{{ PRODUCT['instrument_configuration_id'] }}</ns2:instrumentConfigurationID>
             <ns2:missionDataTakeID>{{ PRODUCT['properties']['eopf:data_take_id'] }}</ns2:missionDataTakeID>
-            <ns2:transmitterReceiverPolarisation>{{ PRODUCT['transmitterReceiverPolarisation_1'] }}</ns2:transmitterReceiverPolarisation>
+            <ns2:transmitterReceiverPolarisation>{{ PRODUCT['transmitter_polarisation'] }}</ns2:transmitterReceiverPolarisation>
             <ns2:productClass>{{ PRODUCT['class'] }}</ns2:productClass>
             <ns2:productClassDescription>{{ PRODUCT['id'] }}</ns2:productClassDescription>
             <ns2:productComposition>{{ PRODUCT['composition'] }}</ns2:productComposition>
@@ -84,8 +84,9 @@
     </metadataObject>
     <metadataObject ID="acquisitionPeriod" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Acquisition Period">Not Available<xmlData>Not Available<ns1:acquisitionPeriod>Not Available<ns1:startTime>{{ PRODUCT['properties']['start_datetime'] }}</ns1:startTime>
             <ns1:stopTime>{{ PRODUCT['properties']['end_datetime'] }}</ns1:stopTime>
-            <ns1:extension>Not Available<ns3:timeANX>Not Available<ns3:startTimeANX>{{ PRODUCT['properties']['start_datetime_anx'] }}</ns3:startTimeANX>
-                <ns3:stopTimeANX>{{ PRODUCT['properties']['end_datetime_anx'] }}</ns3:stopTimeANX>
+            <ns1:extension>Not Available<ns3:timeANX>
+                <ns3:startTimeANX>{{ PRODUCT['start_datetime_anx'] }}</ns3:startTimeANX>
+                <ns3:stopTimeANX>{{ PRODUCT['end_datetime_anx'] }}</ns3:stopTimeANX>
               </ns3:timeANX>
             </ns1:extension>
           </ns1:acquisitionPeriod>

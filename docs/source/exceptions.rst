@@ -25,4 +25,3 @@ eopf.exceptions.warnings module
    :members:
    :undoc-members:
    :show-inheritance:
-

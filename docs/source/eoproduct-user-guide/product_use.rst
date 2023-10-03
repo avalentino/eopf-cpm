@@ -1,4 +1,3 @@
-
 HOW TO USE AN EOPRODUCT
 =======================
 
@@ -28,9 +27,9 @@ HOW TO USE AN EOPRODUCT
 
 Open an external product
 ------------------------
-An external product is a product not in EOProduct format. For example it is a S2 MSI L1C Safe product.
+An external product is a product not in EOProduct format. For example it is a S2 MSI L1C SAFE product.
 
-For now the store has to be manually selected and only :py:class:`~eopf.store.safe.EOSafeStore` is available for external SAFE products
+For now, the store has to be manually selected and only :py:class:`~eopf.store.safe.EOSafeStore` is available for external SAFE products.
 
 | **External product opening**
 
@@ -43,6 +42,13 @@ For now the store has to be manually selected and only :py:class:`~eopf.store.sa
     input_product = "<somewhere>/S2A_MSIL1C_20220314T092031_N0400_R093_T35VPH_20220314T093837.SAFE"
     eoproduct_l1c = EOProduct("S2A_MSIL1C_20220314T092031_N0400_R093_T35VPH_20220314T093837", storage=EOSafeStore(input_product))
     eoproduct_l1c
+
+
+Open an EOProduct
+------------------
+The use of the "open" function from EOProduct instead of the one from the store enables EOProduct functionalities.
+Indeed, EOProduct:open calls store open and then set up the attributes and the product type needed for the retrieval with the short_name.
+
 
 
 Create an EOProduct from scratch

@@ -122,7 +122,7 @@ def get_text(xml_data: Any) -> Optional[Union[List[str], str]]:
         return None
 
 
-def filter_pos_list(xpath_result: list[etree._Element]) -> str:
+def filter_pos_list(xpath_result: list[etree._Element]) -> Optional[str]:
     """
     Use to filter the posList element to provide a specific formating for them
     Parameters
@@ -149,8 +149,6 @@ def filter_pos_list(xpath_result: list[etree._Element]) -> str:
                     return " ".join(xpath_result[0].values())
             xpath_result = [elt.text for elt in xpath_result]
         return ",".join(xpath_result)
-    else:
-        raise TypeError("Expecting a list")
 
 
 def get_values_as_xr_dataarray(dom: Any, xpath: str, namespaces: dict[str, str]) -> xr.DataArray:

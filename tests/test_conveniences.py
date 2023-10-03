@@ -14,7 +14,7 @@ from hypothesis import HealthCheck, assume, given, settings
 
 from eopf.common.date_utils import convert_to_unix_time
 from eopf.common.xml_utils import get_xpath_results, parse_xml
-from eopf.product.utils import bbox_block, conv, reverse_conv
+from eopf.product.utils import bbox_block, convert_to_native, reverse_conv
 
 
 @pytest.fixture
@@ -142,7 +142,7 @@ def test_convert_unix_time():
 def test_conv_sequences(value_and_types: tuple[Any, type, type]):
     values, type_, container_type = value_and_types
     assume(inf not in values)
-    converted_list = conv(values)
+    converted_list = convert_to_native(values)
     assert isinstance(converted_list, container_type)
     # Check if size of converted value doesn't change
     assert len(converted_list) == len(values)
@@ -155,7 +155,7 @@ def test_conv_sequences(value_and_types: tuple[Any, type, type]):
         original = values
     for converted_value, value in zip(sorted(iterator), sorted(original)):
         assert isinstance(converted_value, type_)
-        conv_value = conv(value)
+        conv_value = convert_to_native(value)
         # check if converted values are the same or both are nan
         assert converted_value == conv_value or (converted_value != converted_value and conv_value != conv_value)
 
@@ -164,7 +164,7 @@ def test_conv_sequences(value_and_types: tuple[Any, type, type]):
 @pytest.mark.parametrize("EPSILON", [0.1])
 @given(value=numpy_value(xps.floating_dtypes(), allow_infinity=False, allow_nan=False))
 def test_epsilon_on_fp_conv(value, EPSILON):
-    converted_value = conv(value)
+    converted_value = convert_to_native(value)
     assert value - converted_value < EPSILON
     assert converted_value - value < EPSILON
 
@@ -188,7 +188,7 @@ def test_epsilon_on_fp_conv(value, EPSILON):
 )
 def test_conv(value_and_type):
     value, expected_type = value_and_type
-    converted_value = conv(value)
+    converted_value = convert_to_native(value)
     assert isinstance(converted_value, expected_type)
 
 
@@ -201,7 +201,7 @@ def test_conv(value_and_type):
 )
 def test_maxint_conv(sysmax, maxint):
     # Robustness
-    assert conv(sysmax) == maxint
+    assert convert_to_native(sysmax) == maxint
 
 
 @pytest.mark.unit

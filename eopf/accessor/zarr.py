@@ -11,7 +11,7 @@ from zarr.storage import FSStore, contains_array, contains_group
 
 from eopf.accessor.abstract import EOAccessor
 from eopf.exceptions import AccessorNotOpenError
-from eopf.product.utils import apply_mask_and_scale, conv, unscale_and_fill
+from eopf.product.utils import apply_mask_and_scale, convert_to_native, unscale_and_fill
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -156,7 +156,7 @@ class EOZarrAccessor(EOAccessor):
         if len(self._delayed_list) > 0:
             dask.compute(self._delayed_list)
         for group_path, attrs in self._waiting_attrs.items():
-            self._root[group_path].attrs.update(conv(attrs))  # type: ignore[index]
+            self._root[group_path].attrs.update(convert_to_native(attrs))  # type: ignore[index]
         self._delayed_list = []
         self._waiting_attrs = {}
 

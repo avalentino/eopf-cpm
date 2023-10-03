@@ -343,9 +343,8 @@ class MultipleFileMemMap:
 
             if output_packets == 1:
                 param = np.frombuffer(int(parameter[0] << shift).to_bytes(count, "big"), "uint8", count, 0)
-                for k in range(self._n_packets):
-                    offset = int(self._packet_offset[k]) + start_byte
-                    self._buffer[offset : offset + count] |= param  # noqa
+                offset = int(self._packet_offset[0]) + start_byte
+                self._buffer[offset : offset + count] |= param  # noqa
             else:
                 for k in range(self._n_packets):
                     offset = int(self._packet_offset[k]) + start_byte

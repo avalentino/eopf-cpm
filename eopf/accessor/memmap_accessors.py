@@ -151,14 +151,22 @@ class MultipleFilesMemMapAccessor(EOAccessor):
             self._packet_length_stop_position = kwargs["packet_length_stop_position"]
         except KeyError as e:
             raise KeyError(f"Missing configuration parameter: {e} in {kwargs} for regex {url}")
-
-        self._memmap: MultipleFileMemMap = MultipleFileMemMap(
-            self._urls,
-            self._primary_header_length,
-            self._ancillary_header_length,
-            self._packet_length_start_position,
-            self._packet_length_stop_position,
-        )
+        if len(self._urls) == 0:
+            self._memmap: MultipleFileMemMap = MultipleFileMemMap(
+                [self.url],
+                self._primary_header_length,
+                self._ancillary_header_length,
+                self._packet_length_start_position,
+                self._packet_length_stop_position,
+            )
+        else:
+            self._memmap: MultipleFileMemMap = MultipleFileMemMap(
+                self._urls,
+                self._primary_header_length,
+                self._ancillary_header_length,
+                self._packet_length_start_position,
+                self._packet_length_stop_position,
+            )
         self._target_type = None
 
     def open(self, mode: str = "r", **kwargs: Any) -> None:

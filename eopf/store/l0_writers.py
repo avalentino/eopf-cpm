@@ -20,7 +20,7 @@ class L0Writers:
             packet_length_start_position=4,
             packet_length_stop_position=6,
         )
-        ispdat.build_buffer(np.asarray(source["conditions/hh/packet_data_length_hh"].data))
+        ispdat.build_buffer(np.asarray(source["/conditions/hh/packet_data_length_hh"].data))
 
         ispdat.write_key(0, 3, np.asarray(source.attrs["packet_version"]), "s_uint8")
         ispdat.write_key(3, 1, np.asarray(source.attrs["packet_type"]), "s_uint8")
@@ -52,8 +52,8 @@ class L0Writers:
         ispdat.save_buffer()
         ispdat.reset()
 
-        ispann = FixedMemMap(url + "/ISPAnnotation.dat", fixed_packet_length=240)
-        ispann.build_buffer(np.asarray(source["conditions/packet_data_length"].data).size)
+        ispann = FixedMemMap(url + "/ISPAnnotation.dat", fixed_packet_length=30)
+        ispann.build_buffer(np.asarray(source["/conditions/packet_data_length"].data).size)
 
         ispann.write_key(0, 144, np.asarray(source["/conditions/fep"].data), "bytearray")
         ispann.write_key(144, 32, np.asarray(source["/coordinates/gps_time_days"].data), "uint32")
@@ -82,204 +82,6 @@ class L0Writers:
 
         with open(url + "/xfdumanifest.xml", "w") as f:
             f.write(output)
-
-    @staticmethod
-    def S2L0Writer(source: EOProduct, url: str) -> None:
-        import re
-
-        bandNames = [
-            "01",
-            "02",
-            "03",
-            "04",
-            "05",
-            "06",
-            "07",
-            "08",
-            "8A",
-            "09",
-            "10",
-            "11",
-            "12",
-        ]
-
-        if "granule" in source.attrs:
-            granule_name = source.attrs["granule"]
-            file_name_pattern = re.sub(r"_N[0-9][0-9]\.[0-9][0-9]", "_B{idx}", granule_name)
-        else:
-            granule_name = "unknown_granule"
-            file_name_pattern = "ISP_B{idx}"
-
-        out_dir = Path(url)
-        out_dir = out_dir.joinpath("GRANULE", granule_name, "IMG_DATA")
-        out_dir.mkdir(parents=True, exist_ok=True)
-
-        for name in bandNames:
-            file_name = file_name_pattern.replace("{idx}", name) + ".bin"
-            ispdat = MultipleFileMemMap(
-                [str(out_dir.joinpath(file_name))],
-                primary_header_length=6,
-                ancillary_header_length=20,
-                packet_length_start_position=10,
-                packet_length_stop_position=12,
-            )
-            ispdat.build_buffer(np.asarray(source["/conditions/band" + name + "/dfep/packet_length"].data))
-
-            ispdat.write_key(
-                0,
-                1,
-                np.asarray(source["/conditions/band" + name + "/dpc/packet_to_be_ignored"].data),
-                "bool",
-            )
-            ispdat.write_key(
-                1,
-                1,
-                np.asarray(source["/conditions/band" + name + "/dpc/packet_completeness"].data),
-                "bool",
-            )
-            ispdat.write_key(
-                2,
-                1,
-                np.asarray(source["/conditions/band" + name + "/dpc/packet_validity"].data),
-                "bool",
-            )
-            ispdat.write_key(
-                16,
-                16,
-                np.asarray(source["/coordinates/band" + name + "/dfep/downlink_time/days"].data),
-                "uint16",
-            )
-            ispdat.write_key(
-                32,
-                32,
-                np.asarray(source["/coordinates/band" + name + "/dfep/downlink_time/millisecs"].data),
-                "uint32",
-            )
-            ispdat.write_key(
-                64,
-                16,
-                np.asarray(source["/coordinates/band" + name + "/dfep/downlink_time/microsecs"].data),
-                "uint16",
-            )
-            ispdat.write_key(
-                80,
-                16,
-                np.asarray(source["/conditions/band" + name + "/dfep/packet_length"].data),
-                "uint16",
-            )
-            ispdat.write_key(
-                96,
-                16,
-                np.asarray(source["/conditions/band" + name + "/dfep/VCDU_number"].data),
-                "uint16",
-            )
-            ispdat.write_key(
-                112,
-                16,
-                np.asarray(source["/conditions/band" + name + "/dfep/VCDU_missing"].data),
-                "uint16",
-            )
-            ispdat.write_key(
-                135,
-                1,
-                np.asarray(source["/conditions/band" + name + "/dfep/crc_error_flag"].data),
-                "bool",
-            )
-            ispdat.write_key(
-                136,
-                1,
-                np.asarray(source["/conditions/band" + name + "/dfep/vcid_flag"].data),
-                "bool",
-            )
-            ispdat.write_key(
-                138,
-                6,
-                np.asarray(source["/conditions/band" + name + "/dfep/vcid"].data),
-                "uint8",
-            )
-            ispdat.write_key(
-                144,
-                2,
-                np.asarray(source["/conditions/band" + name + "/dfep/channel"].data),
-                "uint8",
-            )
-            ispdat.write_key(160, 3, np.asarray(source["/conditions/packet_version_number"].data), "s_uint8")
-            ispdat.write_key(163, 1, np.asarray(source["/conditions/packet_type"].data), "s_bool")
-            ispdat.write_key(
-                164,
-                1,
-                np.asarray(source["/conditions/secondary_header_flag"].data),
-                "s_bool",
-            )
-            ispdat.write_key(
-                167,
-                1,
-                np.asarray(source["/conditions/band" + name + "/vmc_board"].data),
-                "bool",
-            )
-            ispdat.write_key(
-                169,
-                2,
-                np.asarray(source["/conditions/band" + name + "/wicom_number"].data),
-                "uint8",
-            )
-            ispdat.write_key(
-                171,
-                1,
-                np.asarray(source["/conditions/band" + name + "/detector"].data),
-                "bool",
-            )
-            ispdat.write_key(
-                172,
-                4,
-                np.asarray(source["/conditions/band" + name + "/band"].data),
-                "uint8",
-            )
-            ispdat.write_key(176, 2, np.asarray(source["/conditions/sequence_flag"].data), "s_uint8")
-            ispdat.write_key(
-                178,
-                14,
-                np.asarray(source["/conditions/band" + name + "/packet_sequence_count"].data),
-                "uint16",
-            )
-            ispdat.write_key(
-                192,
-                16,
-                np.asarray(source["/conditions/band" + name + "/packet_length"].data),
-                "uint16",
-            )
-            ispdat.write_key(
-                208,
-                80,
-                np.asarray(source["/conditions/band" + name + "/system"].data),
-                "bytearray",
-            )
-            ispdat.write_key(
-                208,
-                80,
-                np.asarray(source["/conditions/band" + name + "/system"].data),
-                "bytearray",
-            )
-            ispdat.write_key(
-                288,
-                16,
-                np.asarray(source["/conditions/band" + name + "/compression_status"].data),
-                "uint16",
-            )
-            ispdat.write_key(
-                304,
-                768,
-                np.asarray(source["/conditions/band" + name + "/instrument"].data),
-                "bytearray",
-            )
-            ispdat.write_key(
-                1072,
-                -1,
-                np.asarray(source["/measurements/band" + name + "/user_data"].data),
-                "var_bytearray",
-            )
-            ispdat.save_buffer()
-            ispdat.reset()
 
     @staticmethod
     def S1L0Writer(source: EOProduct, url: str) -> None:

@@ -233,7 +233,7 @@ def remote_dask_cluster(config: dict[Any, Any]) -> Any:
     ... }
     ...
     >>> @remote_dask_cluster(dask_context)
-    >>> def conv():
+    >>> def convert_to_native():
     ...     safe_store = store.EOSafeStore("data/olci.SEN3")
     ...     nc_store = store.EONetCDFStore("data/olci.nc")
     ...     convert(safe_store, nc_store)

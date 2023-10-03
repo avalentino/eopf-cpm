@@ -70,7 +70,7 @@ def product() -> EOProduct:
             dims=("c1", "c2", "group2"),
         )
         product.add_group("group0")
-
+        product.set_type("S2_MSI")
         product.measurements["group1"].add_variable("variable_a")
 
         product["measurements/group1"].add_variable("group2/variable_b")
@@ -94,7 +94,13 @@ def product() -> EOProduct:
         product.add_variable("coordinates/coord_b", data=[1], dims=["c3"])
         product.add_variable("coordinates/g1/coord_c", data=[1], dims=["c2"])
         product.add_variable("coordinates/coord_d", data=[1], dims=["c2"])
-
+        product.attrs["properties"] = {
+            "start_datetime": "2021-01-01T01:01:01",
+            "end_datetime": "2021-01-01T01:01:01",
+            "platform": "S2B",
+            "sat:relative_orbit": 128,
+            "eopf:timeline": "NR",
+        }
     return product
 
 
@@ -147,6 +153,12 @@ def test_get_getattr(product):
         product.groupz
     with pytest.raises(AttributeError):
         product.variable_99
+
+
+@pytest.mark.unit
+def test_get_default_file_name_no_extension(product):
+    print(product.get_default_file_name_no_extension())
+    assert product.get_default_file_name_no_extension().startswith("S2_MSI_20210101T010101_0000_B128_T")
 
 
 @pytest.mark.unit
@@ -521,7 +533,15 @@ def test_hierarchy_html(product: EOProduct):
             },
             "group0": {"dims": (), "attrs": {}, "coords": []},
             "dims": (),
-            "attrs": {},
+            "attrs": {
+                "properties": {
+                    "start_datetime": "2021-01-01T01:01:01",
+                    "end_datetime": "2021-01-01T01:01:01",
+                    "platform": "S2B",
+                    "sat:relative_orbit": 128,
+                    "eopf:timeline": "NR",
+                }
+            },
             "coords": [],
         },
     }

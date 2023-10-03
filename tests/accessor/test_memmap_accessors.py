@@ -592,10 +592,12 @@ def test_s2memmap_open_scalar_uint16(EMBEDED_TEST_DATA_FOLDER: str):
 @pytest.mark.unit
 def test_s2memmap_write_uint16(OUTPUT_DIR):
     memmap_accesssor = MultipleFilesMemMapAccessor(
-        os.path.join(
-            OUTPUT_DIR,
-            "test_memmap.dat",
-        ),
+        [
+            os.path.join(
+                OUTPUT_DIR,
+                "test_memmap.dat",
+            )
+        ],
         primary_header_length=6,
         ancillary_header_length=20,
         packet_length_start_position=10,

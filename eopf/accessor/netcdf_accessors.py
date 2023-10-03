@@ -19,13 +19,12 @@ from eopf.exceptions.errors import (
     NetcdfIncompatibilityError,
 )
 from eopf.formatting import formatable_method
-from eopf.formatting.decorators import reverse_formatable_method, unformatable_method
+from eopf.formatting.decorators import reverse_formatable_method, unformatable_method, formatable_method
 from eopf.logging.log import EOLogging
 from eopf.product.utils import (
     EOVarScaleMaskConfig,
     apply_mask_and_scale,
     decode_all_attrs,
-    dtype_convert,
     encode_all_attrs,
     unscale_and_fill,
 )
@@ -529,7 +528,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
             self.write_attrs(key, value.attrs)
         elif isinstance(value, EOVariable):
             # Convert to supported data type
-            value = dtype_convert(value)
+            value = EONetCDFAccessorNCpy.dtype_convert_to_netcdf4py(value)
             # Recover / create dimensions from target product
             for idx, dim in enumerate(value.dims):
                 if dim not in self._root.dimensions:
@@ -673,3 +672,41 @@ class EONetCDFAccessorNCpy(EOAccessor):
         if key in ["/", ""]:
             return self._root
         return self._root[key]
+
+    @staticmethod
+    def dtype_convert_to_netcdf4py(value: "EOObject") -> "EOObject":
+        """
+        NetCDF4 does not support many data types, this conversions have to be carried to supported data types
+
+        Parameters
+        ----------
+        value: EOVariable
+
+        Returns
+        ---------
+        EOVariable
+        """
+        from eopf.product import EOVariable
+
+        if not isinstance(value, EOVariable):
+            raise TypeError("Only EOVariable supported by this function")
+        # convert bool to uint8
+        if value.dtype == np.dtype("bool"):
+            return value.astype(np.uint8)
+        # convert datetime to unix time float 32
+        elif value.dtype == np.dtype("datetime64[us]"):
+            return value.astype("datetime64[s]").astype(np.uint32)
+        # convert complex numbers to real and imaginary parts
+        elif value.dtype == np.dtype("complex64"):
+            data_computed = value.data.compute()
+            data = np.array([np.real(data_computed.data), np.imag(data_computed.data)])
+            if hasattr(data_computed, "mask"):
+                mask = np.resize(data_computed.mask, data.shape)
+            else:
+                mask = None
+            attrs = value.attrs
+            attrs["_ARRAY_DIMENSIONS"] += ("real_imag",)
+            val = EOVariable(data=np.ma.masked_array(data=data, mask=mask), attrs=attrs)
+            return val
+        else:
+            return value

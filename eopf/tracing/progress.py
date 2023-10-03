@@ -32,7 +32,7 @@ class EOProgress(object):
 
     Examples
     --------
-    >>> with Progress().cfg() as p:
+    >>> with EOProgress().cfg() as p:
     >>> for i in range(10):
     ...     time.sleep(0.5)
     ...     p.step(step_progress=10)
@@ -40,17 +40,17 @@ class EOProgress(object):
 
     >>> def a_func():
     ...     time.sleep(0.5)
-    ...     Progress().step("first", step_progress=5)
+    ...     EOProgress().step("first", step_progress=5)
     ...     time.sleep(1)
-    ...     Progress().step("second", step_progress=10)
+    ...     EOProgress().step("second", step_progress=10)
     ...     time.sleep(2)
-    ...     Progress().step("third", step_progress=20)
+    ...     EOProgress().step("third", step_progress=20)
     ...     time.sleep(4)
-    ...     Progress().step("fourth", step_progress=40)
+    ...     EOProgress().step("fourth", step_progress=40)
     ...     time.sleep(2.5)
-    ...     Progress().step("fifth", step_progress=25)
+    ...     EOProgress().step("fifth", step_progress=25)
     ...
-    >>> with Progress().cfg() as p:
+    >>> with EOProgress().cfg() as p:
     ...     a_func()
     """
 
@@ -177,7 +177,7 @@ def local_progress(fn: Callable[[Any, Any], Any]) -> Any:
     Examples
     --------
     >>> @local_progress
-    >>> def conv():
+    >>> def convert_to_native():
     ...     safe_store = EOSafeStore("data/olci.SEN3")
     ...     nc_store = EONetCDFStore("data/olci.nc")
     ...     convert(safe_store, nc_store)
@@ -211,7 +211,7 @@ def distributed_progress(fn: Callable[[Any, Any], Any]) -> Any:
     Examples
     --------
     >>> @distributed_progress
-    >>> def conv():
+    >>> def convert_to_native():
     ...     safe_store = EOSafeStore("data/olci.SEN3")
     ...     nc_store = EONetCDFStore("data/olci.nc")
     ...     convert(safe_store, nc_store)

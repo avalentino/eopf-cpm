@@ -10,6 +10,7 @@ from eopf.accessor.memmap_accessors import (
     MemMapToAttrAccessor,
     MultipleFilesMemMapAccessor,
 )
+from eopf.exceptions.errors import MissingArgumentError
 
 
 @pytest.mark.unit
@@ -54,7 +55,7 @@ def test_fixed_memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         )
         memmap_accessor.open(target_type="uint16")
     # Missing conf param
-    with pytest.raises(KeyError):
+    with pytest.raises(MissingArgumentError):
         memmap_accessor = FixedMemMapAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
@@ -63,7 +64,7 @@ def test_fixed_memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         )
         memmap_accessor.open(target_type="uint16")
     # Missing type param
-    with pytest.raises(TypeError):
+    with pytest.raises(MissingArgumentError):
         memmap_accessor = FixedMemMapAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
@@ -204,7 +205,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         )
         memmap_to_att_accesssor.open(types_mapping={"scalar_uint8": "s_uint8"}, mapping=attr_mapping)
     # Missing conf param
-    with pytest.raises(KeyError):
+    with pytest.raises(MissingArgumentError):
         memmap_to_att_accesssor = MemMapToAttrAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
@@ -212,7 +213,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
             ),
         )
     # Missing type param
-    with pytest.raises(TypeError):
+    with pytest.raises(MissingArgumentError):
         mmemmap_to_att_accesssor = MemMapToAttrAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
@@ -286,7 +287,7 @@ def test_memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         )
         memmap_accessor.open(target_type="uint16")
     # Missing conf param
-    with pytest.raises(KeyError):
+    with pytest.raises(MissingArgumentError):
         memmap_accessor = MemMapAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
@@ -297,7 +298,7 @@ def test_memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
             packet_length_stop_position=6,
         )
     # Missing type param
-    with pytest.raises(TypeError):
+    with pytest.raises(MissingArgumentError):
         memmap_accessor = MemMapAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
@@ -465,7 +466,7 @@ def test_s2memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         )
         memmap_accessor.open(target_type="uint16")
     # Missing conf param
-    with pytest.raises(KeyError):
+    with pytest.raises(MissingArgumentError):
         memmap_accessor = MultipleFilesMemMapAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
@@ -476,7 +477,7 @@ def test_s2memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
             packet_length_stop_position=6,
         )
     # Missing type param
-    with pytest.raises(TypeError):
+    with pytest.raises(MissingArgumentError):
         memmap_accessor = MultipleFilesMemMapAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
@@ -592,12 +593,10 @@ def test_s2memmap_open_scalar_uint16(EMBEDED_TEST_DATA_FOLDER: str):
 @pytest.mark.unit
 def test_s2memmap_write_uint16(OUTPUT_DIR):
     memmap_accesssor = MultipleFilesMemMapAccessor(
-        [
-            os.path.join(
-                OUTPUT_DIR,
-                "test_memmap.dat",
-            )
-        ],
+        os.path.join(
+            OUTPUT_DIR,
+            "test_memmap.dat",
+        ),
         primary_header_length=6,
         ancillary_header_length=20,
         packet_length_start_position=10,

@@ -1,6 +1,6 @@
 import datetime
 from numbers import Number
-from typing import TYPE_CHECKING, Any, Callable, Mapping, Optional, Sequence, Dict, Union, List, Tuple
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple, Union
 
 import dask.array as da
 import numpy as np
@@ -286,7 +286,7 @@ def transformation_expand_dims(eo_obj: EOObject, parameter: Dict[str, Any]) -> E
     return eov
 
 
-def transformation_squeeze(eo_obj: EOVariable, parameter: Dict[str, Any]) -> EOVariable:
+def transformation_squeeze(eo_obj: EOObject, parameter: Dict[str, Any]) -> EOObject:
     """Squeeze EOVariables data such that dims of value 1 are removed
 
     Parameters
@@ -310,7 +310,7 @@ def transformation_squeeze(eo_obj: EOVariable, parameter: Dict[str, Any]) -> EOV
     return eov
 
 
-def transformation_transpose(eo_obj: EOVariable, parameter: Union[List[int], Tuple[int]]) -> EOVariable:
+def transformation_transpose(eo_obj: EOObject, parameter: Union[List[int], Tuple[int]]) -> EOObject:
     """Transpose EOVariables data such that raster dims are the last one in the list of dims
 
     Parameters
@@ -344,7 +344,7 @@ def transformation_attributes(eo_obj: EOObject, parameter: Any) -> EOObject:
     return eo_obj
 
 
-def transformation_sub_array(eo_obj: EOVariable, parameter: Any) -> EOVariable:
+def transformation_sub_array(eo_obj: EOObject, parameter: Any) -> EOObject:
     """Index the array according to the parameter. If the parameter is a single index, the dimension is removed."""
     if not isinstance(eo_obj, EOVariable):
         raise TypeError("Only eovariable accepted")
@@ -356,7 +356,7 @@ def _block_pack_bit(array: np.ndarray[Any, Any], *args: Any, **kwargs: Any) -> n
     return result.squeeze(axis=kwargs["axis"])
 
 
-def transformation_pack_bits(eo_obj: EOVariable, parameter: Any) -> EOVariable:
+def transformation_pack_bits(eo_obj: EOObject, parameter: Any) -> EOObject:
     """Pack bit the parmater dimension of eo_obj."""
 
     if not isinstance(eo_obj, EOVariable):

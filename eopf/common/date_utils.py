@@ -18,7 +18,7 @@
 import datetime
 import math
 import platform
-from typing import Any, Union
+from typing import Union
 
 import pytz
 

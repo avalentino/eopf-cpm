@@ -36,9 +36,7 @@ from eopf.formatting import EOFormatterFactory
 from eopf.formatting.abstract import EOAbstractXMLFormatter, EOListValuesFormatter
 from eopf.formatting.basic_formatters import IsOptional
 from eopf.formatting.misc_formatters import Text, ToImageSize
-from eopf.formatting.xml_formatters import (
-    ToProcessingHistory,
-)
+from eopf.formatting.xml_formatters import ToProcessingHistory
 from eopf.product.eo_variable import EOVariable
 
 if TYPE_CHECKING:  # pragma: no cover

@@ -7,7 +7,6 @@ import numpy
 from eopf.exceptions import FormattingError
 
 from .abstract import EOAbstractXMLFormatter
-from .utils import poly_coords_parsing
 
 
 class ToBands(EOAbstractXMLFormatter):
@@ -170,3 +169,18 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
             accu,
         )
         return accu
+
+
+class ToBoolInt(EOAbstractXMLFormatter):
+    """Formatter for converting a string to an integer representation of bool"""
+
+    # docstr-coverage: inherited
+    name = "to_bool_int"
+
+    def format(self, xpath_input: Any) -> int:
+
+        low_input = xpath_input[0].lower()
+        if low_input in ["true"]:
+            return 1
+        else:
+            return 0

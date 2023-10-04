@@ -32,7 +32,6 @@ from eopf.exceptions.errors import (
     EOStoreInvalidRequestError,
     MappingAccessorNotFoundError,
     MappingConfigurationError,
-    MissingArgumentError,
 )
 from eopf.logging import EOLogging
 from eopf.product import EOGroup, EOVariable
@@ -41,20 +40,20 @@ from eopf.product.utils import (
     join_eo_path_optional,
     mask_scaled,
     partition_eo_path,
-    upsplit_eo_path,
-    transformation_expand_dims,
-    transformation_squeeze,
-    transformation_transpose,
-    transformation_dimensions,
     transformation_attributes,
-    transformation_sub_array,
+    transformation_dimensions,
+    transformation_expand_dims,
     transformation_pack_bits,
+    transformation_squeeze,
+    transformation_sub_array,
+    transformation_transpose,
+    upsplit_eo_path,
 )
-from ..common.functions_utils import nested_apply
-from ..common.path_utils import regex_path_append
-from ..common.fsspec_utils import fs_match_path
 from eopf.store.abstract import EOProductStore, StorageStatus
 
+from ..common.fsspec_utils import fs_match_path
+from ..common.functions_utils import nested_apply
+from ..common.path_utils import regex_path_append
 from .mapping_factory import EOMappingFactory
 
 
@@ -77,7 +76,7 @@ class EOSafeStore(EOProductStore):
     """
 
     sep = "/"
-    DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST: list[tuple[str, Callable[["EOObject", Any], "EOObject"]]] = [
+    DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST: list[tuple[str, Callable[[EOObject, Any], EOObject]]] = [
         ("attributes", transformation_attributes),
         ("sub_array", transformation_sub_array),
         ("pack_bits", transformation_pack_bits),

@@ -2,14 +2,14 @@ import os
 from unittest import mock
 
 import pytest
-from eopf.exceptions import MissingConfigurationParameter
 
 from eopf.config.conf import EOPFConfiguration
+from eopf.exceptions import MissingConfigurationParameter
 
 
 @pytest.fixture
 def FOLDER_WITH_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
-    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "config")
+    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "")
 
 
 @pytest.fixture
@@ -24,7 +24,7 @@ def TOML_CONF_FILE(FOLDER_WITH_CONFIGS):
 
 @pytest.fixture
 def CONFIGURATION_FOLDER(OUTPUT_DIR):
-    return os.path.join(OUTPUT_DIR, "config")
+    return os.path.join(OUTPUT_DIR, "")
 
 
 @pytest.mark.unit
@@ -143,3 +143,4 @@ def test_secrets(FOLDER_WITH_CONFIGS):
     config = EOPFConfiguration()
     config.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
     secrets = config.secrets
+    assert secrets is not None

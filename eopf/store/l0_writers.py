@@ -4,7 +4,7 @@ import numpy as np
 from jinja2 import Environment, FileSystemLoader
 
 from eopf import EOProduct
-from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap, MultipleFileMemMap
+from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap
 
 
 class L0Writers:

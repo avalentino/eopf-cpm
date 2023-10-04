@@ -15,12 +15,8 @@ from eopf.accessor import (
     XMLTPAccessor,
 )
 from eopf.accessor.conveniences import open_accessor
-from eopf.exceptions.errors import (
-    AccessorInvalidRequestError,
-    AccessorNotOpenError,
-    MissingArgumentError,
-)
 from eopf.common import env_utils
+from eopf.exceptions.errors import AccessorNotOpenError, MissingArgumentError
 from eopf.product import EOGroup, EOVariable
 
 _FILES = {
@@ -182,7 +178,7 @@ def test_xml_tiepoints_accessor(EMBEDED_TEST_DATA_FOLDER, mapping, ul, dummy_arr
 
     # Create XMLAccessors
     tp_accessor = XMLTPAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "MTD_TL.xml"))
-    with pytest.raises(TypeError):
+    with pytest.raises(MissingArgumentError):
         tp_accessor.open()
     # No effects
     tp_accessor.open(mode="w")
@@ -206,7 +202,7 @@ def test_xml_tiepoints_accessor(EMBEDED_TEST_DATA_FOLDER, mapping, ul, dummy_arr
         assert not tp_accessor.is_variable(xpath.format(kind.upper()))
         assert len(tp_accessor) == 0
         # Verify incorrect path
-        with pytest.raises(TypeError):
+        with pytest.raises(KeyError):
             tp_accessor["random_incorect_xpath"]
 
         with pytest.raises(NotImplementedError):
@@ -346,9 +342,14 @@ xml multiple files tests
             ["hh", "hv", "vv", "vh"],
             {"name": "datetime64[us]", "default_value": 0},
             numpy.array(
-                ['2022-06-15T16:24:10.346655', '2022-06-15T16:24:11.279878',
-                 '2022-06-15T16:24:09.473044', '2022-06-15T16:24:10.346655' ,
-                 '2022-06-15T16:24:11.279878', '2022-06-15T16:24:09.473044'],
+                [
+                    "2022-06-15T16:24:10.346655",
+                    "2022-06-15T16:24:11.279878",
+                    "2022-06-15T16:24:09.473044",
+                    "2022-06-15T16:24:10.346655",
+                    "2022-06-15T16:24:11.279878",
+                    "2022-06-15T16:24:09.473044",
+                ],
                 dtype="datetime64[us]",
             ),
         ),

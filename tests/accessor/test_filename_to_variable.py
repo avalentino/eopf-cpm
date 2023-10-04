@@ -7,6 +7,7 @@ from eopf.accessor.filename_to_variable import (
     PathToAttrAccessor,
 )
 from eopf.exceptions import AccessorNotOpenError
+from eopf.exceptions.errors import AccessorInvalidRequestError
 from eopf.product import EOGroup
 
 
@@ -64,5 +65,5 @@ def test_path_to_attr_errors():
     accessor.open()
     with pytest.raises(FileNotFoundError):
         accessor[""]
-    with pytest.raises(KeyError):
+    with pytest.raises(AccessorInvalidRequestError):
         accessor["truc"]

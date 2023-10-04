@@ -9,8 +9,11 @@ import xarray
 from eopf.accessor import EORasterIOAccessor
 from eopf.accessor.conveniences import open_accessor
 from eopf.accessor.rasterio import EOMultiSourceRasterIOAccessor
-from eopf.exceptions import AccessorNotOpenError
-from eopf.exceptions.errors import AccessorNotOpenError
+from eopf.exceptions.errors import (
+    AccessorInvalidRequestError,
+    AccessorNotOpenError,
+    MissingArgumentError,
+)
 from eopf.product import EOGroup, EOVariable
 from eopf.store.conveniences import open_store
 
@@ -76,7 +79,7 @@ def test_read_rasters(dask_client_all, store_cls: type[EORasterIOAccessor], form
             assert len([i for i in raster.iter("value")]) == 0
 
             not_existing_key = "not_existing_key"
-            with pytest.raises(KeyError):
+            with pytest.raises(AccessorInvalidRequestError):
                 raster[not_existing_key]
             assert not raster.is_group(not_existing_key)
             assert not raster.is_variable(not_existing_key)
@@ -120,7 +123,7 @@ def test_read_multi_rasters(dask_context, EMBEDED_TEST_DATA_FOLDER: str, format_
         )
         with pytest.raises(NotImplementedError):
             raster.open(mode="w")
-        with pytest.raises(KeyError):
+        with pytest.raises(MissingArgumentError):
             raster.open()
         with open_accessor(raster, mode="r", **params):
             value = raster[""]
@@ -195,7 +198,7 @@ def test_rasters(dask_client_all, store_cls: type[EORasterIOAccessor], format_fi
             assert len([i for i in raster.iter("value")]) == 0
 
             not_existing_key = "not_existing_key"
-            with pytest.raises(KeyError):
+            with pytest.raises(AccessorInvalidRequestError):
                 raster[not_existing_key]
             assert not raster.is_group(not_existing_key)
             assert not raster.is_variable(not_existing_key)

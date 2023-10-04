@@ -29,7 +29,7 @@ class MemMapAccessor(EOAccessor):
             self._packet_length_start_position = kwargs["packet_length_start_position"]
             self._packet_length_stop_position = kwargs["packet_length_stop_position"]
         except KeyError as e:
-            raise KeyError(f"Missing configuration parameter: {e} in {kwargs} for file {url}")
+            raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for file {url}")
 
         self._memmap: Any = MemMap(
             url,
@@ -150,7 +150,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
             self._packet_length_start_position = kwargs["packet_length_start_position"]
             self._packet_length_stop_position = kwargs["packet_length_stop_position"]
         except KeyError as e:
-            raise KeyError(f"Missing configuration parameter: {e} in {kwargs} for regex {url}")
+            raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for regex {url}")
         if len(self._urls) == 0:
             self._memmap: MultipleFileMemMap = MultipleFileMemMap(
                 [self.url],
@@ -160,7 +160,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
                 self._packet_length_stop_position,
             )
         else:
-            self._memmap: MultipleFileMemMap = MultipleFileMemMap(
+            self._memmap = MultipleFileMemMap(
                 self._urls,
                 self._primary_header_length,
                 self._ancillary_header_length,
@@ -278,7 +278,7 @@ class FixedMemMapAccessor(EOAccessor):
         try:
             self._fixed_packet_length = kwargs["packet_length"]
         except KeyError as e:
-            raise KeyError(f"Missing configuration parameter: {e} in {kwargs} for regex {url}")
+            raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for regex {url}")
         self._memmap: Any = FixedMemMap(url, fixed_packet_length=self._fixed_packet_length)
         self.url = url
         self._target_type = None
@@ -393,7 +393,7 @@ class MemMapToAttrAccessor(EOAccessor):
         try:
             self._fixed_packet_length = kwargs["packet_length"]
         except KeyError as e:
-            raise KeyError(f"Missing configuration parameter: {e} in {kwargs} for regex {url}")
+            raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for regex {url}")
         self._log = EOLogging().get_logger()
         self._dat_attrs: Dict[str, Any] = {}
 
@@ -402,7 +402,7 @@ class MemMapToAttrAccessor(EOAccessor):
             self._attrs_mapping = kwargs["mapping"]
             self._types_mapping = kwargs["types_mapping"]
         except KeyError as e:
-            raise TypeError(f"Missing configuration parameter: {e}")
+            raise MissingArgumentError(f"Missing configuration parameter: {e}")
 
         # check the existence of the product when reading
         if mode == "r" and not Path(self.url).parent.is_dir():

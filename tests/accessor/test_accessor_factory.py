@@ -3,6 +3,7 @@ from typing import Optional
 import pytest
 
 from eopf.accessor.accessor_factory import EOAccessorFactory
+from eopf.exceptions import AccessorNotDefinedError
 
 
 @pytest.mark.unit
@@ -27,5 +28,5 @@ def test_list_accessors():
     [("truc.jp2", "jp2truc", {}), ("truc.machinbidule", None, {})],
 )
 def test_accessor_factory_errors(file: str, format: Optional[str], params: dict):
-    with pytest.raises(KeyError):
+    with pytest.raises(AccessorNotDefinedError):
         EOAccessorFactory.get_accessor(file, format, **params)

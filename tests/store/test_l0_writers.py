@@ -3,13 +3,11 @@ from unittest import mock
 
 import numpy
 import pytest
-from numpy import uint32, uint8
-
-from eopf.store.l0_writers import L0Writers
-
-from eopf.product.eo_variable import EOVariable
+from numpy import uint8, uint32
 
 from eopf import EOProduct
+from eopf.product.eo_variable import EOVariable
+from eopf.store.l0_writers import L0Writers
 
 
 @pytest.mark.unit

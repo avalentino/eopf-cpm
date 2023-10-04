@@ -1,6 +1,7 @@
 import pytest
 
 from eopf.accessor.safe_accessor import SafeHierarchy
+from eopf.exceptions.errors import AccessorInvalidRequestError
 from eopf.product.eo_group import EOGroup
 
 
@@ -16,7 +17,7 @@ def test_safe_hierarchy():
     with pytest.raises(NotImplementedError):
         del accessor["machin"]
     accessor[""] = EOGroup()
-    with pytest.raises(KeyError):
+    with pytest.raises(AccessorInvalidRequestError):
         accessor["machin"] = EOGroup()
 
     # No effect

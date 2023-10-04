@@ -18,9 +18,13 @@ from eopf.exceptions.errors import (
     MissingArgumentError,
     NetcdfIncompatibilityError,
 )
-from eopf.formatting import formatable_method
-from eopf.formatting.decorators import reverse_formatable_method, unformatable_method, formatable_method
+from eopf.formatting.decorators import (
+    formatable_method,
+    reverse_formatable_method,
+    unformatable_method,
+)
 from eopf.logging.log import EOLogging
+from eopf.product import EOVariable
 from eopf.product.utils import (
     EOVarScaleMaskConfig,
     apply_mask_and_scale,
@@ -528,37 +532,37 @@ class EONetCDFAccessorNCpy(EOAccessor):
             self.write_attrs(key, value.attrs)
         elif isinstance(value, EOVariable):
             # Convert to supported data type
-            value = EONetCDFAccessorNCpy.dtype_convert_to_netcdf4py(value)
+            value_conv = EONetCDFAccessorNCpy.dtype_convert_to_netcdf4py(value)
             # Recover / create dimensions from target product
-            for idx, dim in enumerate(value.dims):
+            for idx, dim in enumerate(value_conv.dims):
                 if dim not in self._root.dimensions:
-                    self._root.createDimension(dim, size=value._data.shape[idx])
-                if len(self._root.dimensions[dim]) != value._data.shape[idx]:
+                    self._root.createDimension(dim, size=value_conv.data.shape[idx])
+                if len(self._root.dimensions[dim]) != value_conv.data.shape[idx]:
                     raise NetcdfIncompatibilityError(
                         "Netdf4 format does not support mutiples dimensions with the same name and different size.",
                     )
             # Manually apply scaling and filling for cross compatibility
             # as while very close there are some subtle difference
             # to default behaviours when writing.
-            value = unscale_and_fill(value, trim_private=True)
-            data = value.data
-            dtype = value.dtype
-            if np.issubdtype(value.dtype, np.character):
+            value_conv = unscale_and_fill(value_conv, trim_private=True)
+            data = value_conv.data
+            dtype = value_conv.dtype
+            if np.issubdtype(value_conv.dtype, np.character):
                 data = np.asarray(data, dtype="S")
                 dtype = f"S{dtype.itemsize}"  # type: ignore[union-attr]
             # Create and write EOVariable
             variable: Variable = self._root.createVariable(
                 key,
                 dtype,
-                dimensions=value.dims,
+                dimensions=value_conv.dims,
                 zlib=self.compression,
                 complevel=self.complevel,
                 shuffle=self.shuffle,
-                fill_value=EOVarScaleMaskConfig(value).fill_value,
+                fill_value=EOVarScaleMaskConfig(value_conv).fill_value,
             )
 
             variable.set_auto_maskandscale(False)
-            self.write_attrs(key, value.attrs, value.data.dtype)
+            self.write_attrs(key, value_conv.attrs, value_conv.data.dtype)
             variable[:] = data
         else:
             raise AccessorInvalidRequestError("Only EOGroup and EOVariable can be set")
@@ -674,7 +678,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         return self._root[key]
 
     @staticmethod
-    def dtype_convert_to_netcdf4py(value: "EOObject") -> "EOObject":
+    def dtype_convert_to_netcdf4py(value: "EOVariable") -> "EOVariable":
         """
         NetCDF4 does not support many data types, this conversions have to be carried to supported data types
 
@@ -686,7 +690,6 @@ class EONetCDFAccessorNCpy(EOAccessor):
         ---------
         EOVariable
         """
-        from eopf.product import EOVariable
 
         if not isinstance(value, EOVariable):
             raise TypeError("Only EOVariable supported by this function")

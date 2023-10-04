@@ -10,6 +10,7 @@ import eopf.store as store
 from eopf import EOProduct
 from eopf.common import path_utils
 from eopf.exceptions import MissingConfigurationParameter
+from eopf.exceptions.errors import EOStoreException
 from eopf.logging import EOLogging
 from eopf.store import EOProductStore
 from eopf.store.cog import EOCogStore
@@ -173,7 +174,8 @@ def convert(
             if target.product_type in ["S1SIWRAW", "S1SEWRAW", "S1SWVRAW", "S1SSMRAW"]:  # type: ignore
                 L0Writers.S1L0Writer(source_eop, target.url)
             elif target.product_type in ["S2MSIL0_"]:  # type: ignore
-                L0Writers.S2L0Writer(source_eop, target.url)
+                raise EOStoreException("Product format not supported")
+                # L0Writers.S2L0Writer(source_eop, target.url)
             else:
                 L0Writers.S3L0Writer(source_eop, target.url)
         else:

@@ -1,5 +1,5 @@
 from io import TextIOWrapper
-from typing import Any, List, Optional, TextIO, Union, overload, Set, Dict
+from typing import Any, Dict, List, Optional, TextIO, Union, overload
 
 import xarray as xr
 from lxml import etree
@@ -122,7 +122,7 @@ def get_text(xml_data: Any) -> Optional[Union[List[str], str]]:
         return None
 
 
-def filter_pos_list(xpath_result: list[etree._Element]) -> Optional[str]:
+def filter_pos_list(xpath_result: list[etree._Element]) -> str:
     """
     Use to filter the posList element to provide a specific formating for them
     Parameters
@@ -133,22 +133,24 @@ def filter_pos_list(xpath_result: list[etree._Element]) -> Optional[str]:
     -------
 
     """
-    if isinstance(xpath_result, list):
-        # Check if it's a list of Element and not text.
-        if len(xpath_result) >= 1 and isinstance(xpath_result[0], etree._Element):
-            if len(xpath_result) == 1:
-                if xpath_result[0].tag.endswith("posList"):
-                    values = xpath_result[0].text.split(" ")
-                    match_list = ", ".join(
-                        " ".join([values[idx + 1], values[idx]]) for idx in range(0, len(values) - 1, 2)
-                    )
-                    return f"POLYGON(({match_list}))"
-                if xpath_result[0].text is not None:
-                    return xpath_result[0].text
-                else:
-                    return " ".join(xpath_result[0].values())
-            xpath_result = [elt.text for elt in xpath_result]
+
+    if not isinstance(xpath_result, list):
+        raise TypeError("Only list accepted")
+    # Check if it's a list of Element and not text.
+    if len(xpath_result) > 0 and isinstance(xpath_result[0], etree._Element):
+        if len(xpath_result) == 1:
+            if xpath_result[0].tag.endswith("posList"):
+                values = xpath_result[0].text.split(" ")
+                match_list = ", ".join(" ".join([values[idx + 1], values[idx]]) for idx in range(0, len(values) - 1, 2))
+                return f"POLYGON(({match_list}))"
+            if xpath_result[0].text is not None:
+                return xpath_result[0].text
+            else:
+                return " ".join(xpath_result[0].values())
+        xpath_result = [elt.text for elt in xpath_result]
         return ",".join(xpath_result)
+    else:
+        return ""
 
 
 def get_values_as_xr_dataarray(dom: Any, xpath: str, namespaces: dict[str, str]) -> xr.DataArray:

@@ -42,6 +42,30 @@ def test_get_datetime_from_utc(utcstr: str, result: datetime.datetime):
 
 
 @pytest.mark.unit
+def test_convert_unix_time():
+    import pytz
+
+    # Define datetime-like string and verify if conversion match with datetime object and expected unix time. (MS)
+    string_date = "2020-03-31T17:19:29.230522Z"
+    dt_date = datetime.datetime(2020, 3, 31, 17, 19, 29, 230522, pytz.UTC)
+    expected_unix_time = 1585675169230522
+
+    assert convert_to_unix_time(string_date) == convert_to_unix_time(dt_date) == expected_unix_time
+
+    # Define datetime-like string in Zulu Time Zone, and verify that it doesnt match with expected unix time
+    string_date = "2020-03-31T17:19:29.230522GMT-3"
+    assert convert_to_unix_time(string_date) != convert_to_unix_time(dt_date)
+    assert convert_to_unix_time(string_date) != expected_unix_time
+
+    #
+    try:
+        string_date = "a string that is not a valid date"
+        convert_to_unix_time(string_date)
+    except ValueError:
+        assert True
+
+
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "datestr, result",
     [

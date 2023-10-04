@@ -10,9 +10,13 @@ from pytest_lazyfixture import lazy_fixture
 
 from eopf import EOCogStore, EOProduct
 from eopf.exceptions import StoreNotOpenError
-from eopf.product import EOVariable, EOGroup
+from eopf.product import EOGroup, EOVariable
 from eopf.store.conveniences import open_store
-from tests.data_retrieval import S3_TEST_DATA_PROTOCOL, S3_TEST_DATA_PATH, S3_CONFIG_REAL
+from tests.data_retrieval import (
+    S3_CONFIG_REAL,
+    S3_TEST_DATA_PATH,
+    S3_TEST_DATA_PROTOCOL,
+)
 from tests.store.test_product_store import _FILES
 
 

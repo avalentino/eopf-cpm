@@ -1,4 +1,5 @@
 import pytest
+
 from eopf.common import path_utils
 
 

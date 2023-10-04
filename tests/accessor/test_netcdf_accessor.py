@@ -11,6 +11,7 @@ from eopf.accessor.netcdf_accessors import (
     EONetCDFDimensionAccessor,
 )
 from eopf.exceptions import AccessorNotOpenError
+from eopf.exceptions.errors import AccessorInvalidRequestError, MissingArgumentError
 from eopf.product.eo_variable import EOVariable
 
 """
@@ -202,10 +203,10 @@ EONetCDFDAttrAccessor
     [
         (
             {
-                "voltage_gain_applied_to_detector_signal_s1_an":
-                    "to_float(S3B_SL_1_RBT____20230824T091058_S1_quality_an.nc:S1_FEE_gain_an)",
-                "voltage_gain_applied_to_detector_signal_s1_an_str":
-                    "S3B_SL_1_RBT____20230824T091058_S1_quality_an.nc:S1_FEE_gain_an",
+                "voltage_gain_applied_to_detector_signal_s1_an": "to_float(S3B_SL_1_RBT____20230824T091058_S1_"
+                "quality_an.nc:S1_FEE_gain_an)",
+                "voltage_gain_applied_to_detector_signal_s1_an_str": "S3B_SL_1_RBT____20230824T091058_S1_"
+                "quality_an.nc:S1_FEE_gain_an",
                 "not_found": "S3B_SL_1_RBT____20230824T091058_S1_quality_an.nc:S1_FEE_an",
             },
             {
@@ -244,7 +245,7 @@ def test_netcdf_to_attr_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str):
             "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
         )
     )
-    with pytest.raises(KeyError):
+    with pytest.raises(MissingArgumentError):
         netcdf_accessor.open()
     # Not implemented, should raise exception ?
     netcdf_accessor.open(mode="w")
@@ -338,7 +339,7 @@ def test_netcdfNCpy_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str):
             pass
     with pytest.raises(AccessorNotOpenError):
         len(netcdf_accessor)
-    with pytest.raises(OSError):
+    with pytest.raises(AccessorInvalidRequestError):
         netcdf_accessor = EONetCDFAccessorNCpy("s3:machin.nc")
         netcdf_accessor.open(mode="w")
 
@@ -356,5 +357,5 @@ def test_netcdfNCpy_accessor_write(OUTPUT_DIR):
     netcdf_accessor["machin/x_an"] = EOVariable(name="x_an", data=dask.array.zeros((500, 500)))
     netcdf_accessor.write_attrs("x_an", {"machin": "truc"})
     del netcdf_accessor["x_an"]
-    with pytest.raises(TypeError):
+    with pytest.raises(AccessorInvalidRequestError):
         netcdf_accessor["x_an"] = ""

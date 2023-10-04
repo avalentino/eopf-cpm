@@ -24,8 +24,8 @@ from eopf.exceptions import (
 )
 from eopf.product.utils import is_absolute_eo_path, product_relative_path
 from eopf.store.mapping_factory import EOMappingFactory
-from ..exceptions.warnings import NoMappingFile
 
+from ..exceptions.warnings import NoMappingFile
 from ..store import EOProductStore, StorageStatus
 from ..store.store_factory import EOStoreFactory
 from .eo_container import EOContainer

@@ -1,7 +1,5 @@
-import contextlib
-from typing import Any, Iterator, Optional, Union
+from typing import Any, Optional, Union
 
-from eopf.logging import EOLogging
 from eopf.product import EOProduct
 from eopf.store import EOProductStore
 

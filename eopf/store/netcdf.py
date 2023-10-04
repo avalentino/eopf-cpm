@@ -5,13 +5,11 @@ from typing import TYPE_CHECKING, Any, Iterator, Optional
 from eopf.accessor.abstract import EOAccessor
 from eopf.accessor.netcdf_accessors import EONetCDFAccessor
 from eopf.exceptions import StoreNotOpenError
-from eopf.exceptions.errors import (
-    EOStoreInvalidRequestError,
-    MissingArgumentError,
-    NetcdfIncompatibilityError,
+from eopf.formatting.decorators import (
+    formatable_method,
+    reverse_formatable_method,
+    unformatable_method,
 )
-from eopf.formatting import formatable_method
-from eopf.formatting.decorators import reverse_formatable_method, unformatable_method
 from eopf.product.utils import decode_all_attrs
 from eopf.store import EOProductStore
 from eopf.store.abstract import StorageStatus

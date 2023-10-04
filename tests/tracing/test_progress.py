@@ -2,6 +2,7 @@ import os.path
 import time
 
 import pytest
+
 from eopf.tracing import EOProgress
 
 

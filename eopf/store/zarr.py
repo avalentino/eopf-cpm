@@ -3,10 +3,7 @@ from typing import TYPE_CHECKING, Any, Iterator, MutableMapping, Optional
 from eopf.accessor.abstract import EOAccessor
 from eopf.accessor.zarr import EOZarrAccessor
 from eopf.exceptions import StoreNotOpenError
-from eopf.exceptions.errors import EOStoreInvalidRequestError
-from eopf.product.utils import apply_mask_and_scale, conv, unscale_and_fill
 from eopf.store.abstract import EOProductStore, StorageStatus
-
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject

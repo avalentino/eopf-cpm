@@ -1,5 +1,5 @@
 from functools import wraps
-from typing import TypeVar, Optional, Any, Callable
+from typing import Any, Callable, Optional, TypeVar
 
 from eopf.exceptions import FormattingDecoratorMissingUri
 from eopf.formatting import EOFormatterFactory

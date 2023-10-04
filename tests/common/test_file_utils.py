@@ -1,6 +1,7 @@
 import os
 
 import pytest
+
 from eopf.common import file_utils
 
 

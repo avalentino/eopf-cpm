@@ -70,7 +70,7 @@ def product() -> EOProduct:
             dims=("c1", "c2", "group2"),
         )
         product.add_group("group0")
-        product.set_type("S2_MSI")
+        product.set_type("S2MSIL1C")
         product.measurements["group1"].add_variable("variable_a")
 
         product["measurements/group1"].add_variable("group2/variable_b")
@@ -578,13 +578,13 @@ def test_short_name(product, mapping_filename, expected_invalid):
     # "", "/" target_path , and single target multi mapping short name collision are expected_invalid.
     # short name colision on different target_path  are the main other cause of real invalid short_names
     assert len(product.short_names) == 0
-    type = ""
+    type_is = ""
     with open(mapping_filename) as f:
         mappin_data = json.load(f)
         mapping_count = len(mappin_data["data_mapping"])
-        type = mappin_data["recognition"]["product_type"]
+        type_is = mappin_data["recognition"]["product_type"]
 
-    product.set_type(type)
+    product.set_type(type_is)
     for short_name, path in product.short_names.items():
         if path in product:
             del product[short_name]

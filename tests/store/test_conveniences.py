@@ -1,9 +1,10 @@
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import given
+from hypothesis import strategies as st
 
-from eopf import EOZarrStore, EONetCDFStore, EOProduct, convert
+from eopf import EONetCDFStore, EOProduct, EOZarrStore, convert
 from eopf.product.conveniences import init_product
-from eopf.store.conveniences import open_store, convert_file
+from eopf.store.conveniences import open_store
 from tests.store.test_product_store import _FILES, _FORMAT
 from tests.utils import couple_combinaison_from
 

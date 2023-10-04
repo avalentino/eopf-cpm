@@ -9,22 +9,18 @@ import numpy as np
 import pytest
 import xarray
 import zarr
-from eopf.product.conveniences import init_product
 from fsspec.implementations.local import LocalFileSystem
-from hypothesis import given, strategies as st
+from hypothesis import given
+from hypothesis import strategies as st
 from pytest_lazyfixture import lazy_fixture
 
-from eopf.accessor import EORasterIOAccessor
-from eopf.exceptions import AccessorNotOpenError, StoreNotOpenError
-from eopf.exceptions.errors import (
-    AccessorInvalidRequestError,
-    EOStoreInvalidRequestError,
-)
+from eopf.exceptions import StoreNotOpenError
 from eopf.exceptions.warnings import AlreadyOpen
 from eopf.product import EOGroup, EOProduct, EOVariable
+from eopf.product.conveniences import init_product
 from eopf.store import EOProductStore
 from eopf.store.cog import EOCogStore
-from eopf.store.conveniences import convert, open_store, convert_file
+from eopf.store.conveniences import convert, convert_file, open_store
 from eopf.store.netcdf import EONetCDFStore
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
@@ -199,7 +195,7 @@ def test_load_product_from_zarr(dask_client_all, zarr_file: str):
         with pytest.raises(KeyError):
             assert_contain(product, "measurements/group1/variable_d", EOVariable)
 
-    with product.open(mode="r"), pytest.raises(EOStoreInvalidRequestError):
+    with product.open(mode="r"), pytest.raises(TypeError):
         product.store["an_utem"] = "A_Value"
 
 

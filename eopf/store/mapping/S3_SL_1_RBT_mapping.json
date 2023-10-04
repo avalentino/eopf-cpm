@@ -711,7 +711,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -738,7 +739,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -765,7 +767,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -793,7 +796,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -821,7 +825,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -849,7 +854,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -876,7 +882,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -903,7 +910,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -931,7 +939,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -959,7 +968,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -987,7 +997,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -1014,7 +1025,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -1041,7 +1053,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1069,7 +1082,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1097,7 +1111,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1125,7 +1140,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -1152,7 +1168,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -1179,7 +1196,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1207,7 +1225,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1235,7 +1254,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1263,7 +1283,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -1290,7 +1311,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -1317,7 +1339,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1345,7 +1368,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1373,7 +1397,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1401,7 +1426,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -1428,7 +1454,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -1455,7 +1482,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1483,7 +1511,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1511,7 +1540,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1539,7 +1569,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -1566,7 +1597,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -1593,7 +1625,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1621,7 +1654,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1649,7 +1683,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1677,7 +1712,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -1704,7 +1740,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -1731,7 +1768,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1759,7 +1797,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1787,7 +1826,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1979,7 +2019,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -2006,7 +2047,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -2033,7 +2075,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -2061,13 +2104,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
@@ -2089,13 +2133,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
@@ -2117,7 +2162,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -2144,7 +2190,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -2171,7 +2218,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -2199,13 +2247,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
@@ -2227,13 +2276,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
@@ -2255,7 +2305,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -2282,7 +2333,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -2309,7 +2361,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -2337,13 +2390,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
@@ -2365,13 +2419,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
@@ -2393,7 +2448,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -2420,7 +2476,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -2447,7 +2504,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -2475,13 +2533,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
@@ -2503,13 +2562,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
@@ -2531,7 +2591,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -2558,7 +2619,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -2585,7 +2647,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -2613,13 +2676,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
@@ -2641,13 +2705,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
@@ -2669,7 +2734,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -2696,7 +2762,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -2723,7 +2790,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -2751,13 +2819,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
@@ -2779,13 +2848,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
@@ -2807,7 +2877,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -2834,7 +2905,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -2861,7 +2933,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -2889,13 +2962,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
@@ -2917,13 +2991,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
@@ -2945,7 +3020,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -2972,7 +3048,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -2999,7 +3076,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3027,13 +3105,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
@@ -3055,13 +3134,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
@@ -3083,7 +3163,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3108,7 +3189,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3133,7 +3215,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3158,7 +3241,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3183,7 +3267,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3208,7 +3293,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3233,7 +3319,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3258,7 +3345,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3283,7 +3371,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3308,7 +3397,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3334,7 +3424,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3360,7 +3451,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3386,7 +3478,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3412,7 +3505,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3438,7 +3532,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3463,7 +3558,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3488,7 +3584,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3513,7 +3610,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3538,7 +3636,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3563,7 +3662,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3588,7 +3688,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3613,7 +3714,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3638,7 +3740,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3663,7 +3766,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3689,7 +3793,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3715,7 +3820,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3741,7 +3847,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3767,7 +3874,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3793,7 +3901,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3818,7 +3927,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3843,7 +3953,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3868,7 +3979,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3893,7 +4005,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3918,7 +4031,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3943,7 +4057,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3968,7 +4083,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3993,7 +4109,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4018,7 +4135,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4043,7 +4161,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4068,7 +4187,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4093,7 +4213,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4118,7 +4239,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4143,7 +4265,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4168,7 +4291,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4193,7 +4317,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4218,7 +4343,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4243,7 +4369,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4269,7 +4396,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4295,7 +4423,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4321,7 +4450,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4347,7 +4477,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4373,7 +4504,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4399,7 +4531,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4425,7 +4558,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4451,7 +4585,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4477,7 +4612,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4923,7 +5059,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4949,7 +5086,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -5535,7 +5673,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -5561,7 +5700,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -9897,7 +10037,6 @@
                 "units": "mW m^-2 sr^-1 nm^-1"
             }
         },
-
         {
             "short_name": "s1_radiometric_uncertainty_an",
             "target_path": "/conditions/instrument_an/s1_radiometric_uncertainty_an",

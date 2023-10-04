@@ -80,7 +80,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -107,7 +108,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -134,7 +136,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -162,7 +165,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -190,7 +194,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -330,7 +335,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -357,7 +363,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -384,7 +391,8 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -412,13 +420,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
@@ -440,13 +449,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
@@ -608,7 +618,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -634,7 +645,8 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1102,13 +1114,14 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "gridded locally correlated LST uncertainties due to atmospheric fit",
-                "scale_factor": 0.0020000000949949026,
+                "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0
@@ -1129,13 +1142,14 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "gridded locally correlated LST uncertainties due to geolocation",
-                "scale_factor": 0.0020000000949949026,
+                "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0
@@ -1156,13 +1170,14 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "gridded locally correlated LST uncertainties due to fractional vegetation",
-                "scale_factor": 0.0020000000949949026,
+                "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0
@@ -1183,13 +1198,14 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "gridded locally correlated LST uncertainties from pre-launch calibration",
-                "scale_factor": 0.0020000000949949026,
+                "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0
@@ -1210,13 +1226,14 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "gridded uncorrelated LST uncertainties from on-board calibration",
-                "scale_factor": 0.0020000000949949026,
+                "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0
@@ -1237,13 +1254,14 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "gridded large systematic LST uncertainties",
-                "scale_factor": 0.0020000000949949026,
+                "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0
@@ -1264,13 +1282,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "ungridded locally correlated LST uncertainties due to atmospheric fit",
-                "scale_factor": 0.0020000000949949026,
+                "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0
@@ -1291,13 +1310,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "ungridded locally correlated LST uncertainties due to geolocation",
-                "scale_factor": 0.0020000000949949026,
+                "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0
@@ -1318,13 +1338,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "ungridded locally correlated LST uncertainties due to fractional vegetation",
-                "scale_factor": 0.0020000000949949026,
+                "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0
@@ -1345,13 +1366,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "ungridded locally correlated LST uncertainties from pre-lauch calibration",
-                "scale_factor": 0.0020000000949949026,
+                "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0
@@ -1372,13 +1394,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "ungridded uncorrelated LST uncertainties from on-board calibration",
-                "scale_factor": 0.0020000000949949026,
+                "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0
@@ -1399,13 +1422,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "ungridded large systematic LST uncertainties",
-                "scale_factor": 0.0020000000949949026,
+                "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0
@@ -1426,13 +1450,14 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "Gridded Normalized Difference Vegetation Index",
-                "scale_factor": 4.999999873689376e-05,
+                "scale_factor": 5e-05,
                 "standard_name": "normalized_difference_vegetation_index",
                 "valid_max": 25000,
                 "valid_min": -25000
@@ -1453,13 +1478,14 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 30.0,
                 "long_name": "Gridded Total Column Water Vapour",
-                "scale_factor": 0.0010000000474974513,
+                "scale_factor": 0.001,
                 "standard_name": "atmosphere_mass_content_of_water_vapor",
                 "units": "kg m-2",
                 "valid_max": 32767,
@@ -1555,13 +1581,14 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.5,
                 "long_name": "gridded fractional vegetation cover",
-                "scale_factor": 1.9999999494757503e-05,
+                "scale_factor": 2e-05,
                 "standard_name": "vegetation_area_fraction",
                 "valid_max": 25000,
                 "valid_min": -25000
@@ -1582,13 +1609,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "Ungridded Normalized Difference Vegetation Index",
-                "scale_factor": 4.999999873689376e-05,
+                "scale_factor": 5e-05,
                 "standard_name": "normalized_difference_vegetation_index",
                 "valid_max": 25000,
                 "valid_min": -25000
@@ -1609,13 +1637,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 30.0,
                 "long_name": "Ungridded Total Column Water Vapour",
-                "scale_factor": 0.0010000000474974513,
+                "scale_factor": 0.001,
                 "standard_name": "atmosphere_mass_content_of_water_vapor",
                 "units": "kg m-2",
                 "valid_max": 32767,
@@ -1660,13 +1689,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.5,
                 "long_name": "ungridded fractional vegetation cover",
-                "scale_factor": 1.9999999494757503e-05,
+                "scale_factor": 2e-05,
                 "standard_name": "vegetation_area_fraction",
                 "valid_max": 25000,
                 "valid_min": -25000
@@ -2474,13 +2504,14 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 290.0,
                 "long_name": "Gridded Land Surface Temperature",
-                "scale_factor": 0.0020000000949949026,
+                "scale_factor": 0.002,
                 "standard_name": "surface_temperature",
                 "units": "K",
                 "valid_max": 32767,
@@ -2502,13 +2533,14 @@
                         "rows",
                         "columns"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "Gridded Land Surface Temperature estimated total uncertainty",
-                "scale_factor": 0.0020000000949949026,
+                "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0
@@ -2564,13 +2596,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 290.0,
                 "long_name": "ungridded land surface temperature",
-                "scale_factor": 0.0020000000949949026,
+                "scale_factor": 0.002,
                 "standard_name": "surface_temperature",
                 "units": "K",
                 "valid_max": 32767,
@@ -2592,13 +2625,14 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                }
+                },
+                "astype": "<f4"
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "ungridded land surface temperature estimated total uncertainty",
-                "scale_factor": 0.0020000000949949026,
+                "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0
@@ -2903,7 +2937,7 @@
             "platform": "concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:number)",
             "instrument": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:familyName/@abbreviation",
             "mission": "Text(Sentinel-3)",
-						"gsd": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:resolution/slstr:spatialResolution)",
+            "gsd": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:resolution/slstr:spatialResolution)",
             "providers": [
                 {
                     "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L2 Product']/sentinel-safe:processing/sentinel-safe:facility/@name",

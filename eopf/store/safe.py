@@ -60,8 +60,8 @@ def transformation_astype(eo_obj: EOObject, parameter: str) -> EOObject:
     ----------
     eo_obj: EOObject
 
-    parameter: Union[int, Tuple[int]]
-        A list or tuple of data dimensions
+    parameter: str
+        A string representation of numpy dtype
     """
     from eopf.product import EOVariable
 
@@ -90,8 +90,8 @@ def transformation_expand_dims(eo_obj: EOObject, parameter: Dict[str, Any]) -> E
     ----------
     eo_obj: EOObject
 
-    parameter: Union[int, Tuple[int]]
-        A list or tuple of data dimensions
+    parameter: Dict[str, Any]
+        A dictionary of dimension names
     """
     import dask.array as da
 
@@ -119,8 +119,8 @@ def transformation_squeeze(eo_obj: EOObject, parameter: Dict[str, Any]) -> EOObj
     ----------
     eo_obj: EOObject
 
-    parameter: Union[int, Tuple[int]]
-        A list or tuple of data dimensions
+    parameter: Dict[str, Any]
+        A dictionary of dimension names
     """
     import dask.array as da
 

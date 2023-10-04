@@ -5,6 +5,7 @@ import pytest
 import pytz
 
 from eopf.common import date_utils
+from eopf.common.date_utils import convert_to_unix_time
 
 
 @pytest.mark.unit
@@ -219,17 +220,19 @@ def test_get_min_datetime_for_timestamp(result: datetime.datetime):
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "p_tm, result",
+    "date, result",
     [
         (
-            datetime.datetime(year=2021, month=10, day=1, hour=1, minute=1, second=1),
-            1.2,
+            datetime.datetime(year=2021, month=10, day=1, hour=1, minute=1, second=1, tzinfo=pytz.UTC),
+            1633050061000000,
         ),
         (
-            "UTC=2021-04-02T01:01:01.053Z",
-            1.2,
+            "2021-04-02T01:01:01.053Z",
+            1617325261053000,
         ),
     ],
 )
-def convert_to_unix_time(date: Union[str, datetime.datetime], result: Union[str, int]):
-    assert date_utils.convert_to_unix_time(date) == result
+def test_convert_to_unix_time_bis(date: Union[str, datetime.datetime], result: Union[str, int]):
+    print(convert_to_unix_time(date))
+    print(result)
+    assert convert_to_unix_time(date) == result

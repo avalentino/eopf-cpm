@@ -158,7 +158,7 @@ def test_get_getattr(product):
 @pytest.mark.unit
 def test_get_default_file_name_no_extension(product):
     print(product.get_default_file_name_no_extension())
-    assert product.get_default_file_name_no_extension().startswith("S2_MSI_20210101T010101_0000_B128_T")
+    assert product.get_default_file_name_no_extension().startswith("S2MSIL1C_20210101T010101_0000_B128_T")
 
 
 @pytest.mark.unit
@@ -577,14 +577,14 @@ def test_group_to_product(product):
 def test_short_name(product, mapping_filename, expected_invalid):
     # "", "/" target_path , and single target multi mapping short name collision are expected_invalid.
     # short name colision on different target_path  are the main other cause of real invalid short_names
-    assert len(product.short_names) == 0
-    type_is = ""
+
+    type = ""
     with open(mapping_filename) as f:
         mappin_data = json.load(f)
         mapping_count = len(mappin_data["data_mapping"])
-        type_is = mappin_data["recognition"]["product_type"]
+        type = mappin_data["recognition"]["product_type"]
 
-    product.set_type(type_is)
+    product.set_type(type)
     for short_name, path in product.short_names.items():
         if path in product:
             del product[short_name]

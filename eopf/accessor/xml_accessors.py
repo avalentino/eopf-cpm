@@ -464,7 +464,10 @@ class XMLManifestAccessor(EOAccessor):
                         raise XmlXpathError(f"No result for {value} in {self.url}")
                     if isinstance(xpath_result, list) and len(xpath_result) == 0:
                         raise XmlXpathError(f"No result for {value} in {self.url}")
-                    internal_dict[key] = xml_utils.filter_pos_list(xpath_result)
+                    if isinstance(xpath_result, list):
+                        internal_dict[key] = xml_utils.filter_pos_list(xpath_result)
+                    else:
+                        internal_dict[key] = None
                 except XmlXpathError:
                     # the xpath is not valid, a warning may be raised
                     # however, to allow reading fields from various xmls, as in the case of S2

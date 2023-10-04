@@ -119,7 +119,7 @@ def get_min_datetime_for_timestamp() -> datetime.datetime:
     return datetime.datetime.fromtimestamp(0, tz=pytz.UTC)
 
 
-def convert_to_unix_time(date: Union[str, datetime.datetime]) -> Union[str, int]:
+def convert_to_unix_time(date: Union[str, datetime.datetime]) -> int:
     """Return whether the string can be interpreted as a date.
 
     Parameters
@@ -159,7 +159,7 @@ def convert_to_unix_time(date: Union[str, datetime.datetime]) -> Union[str, int]
                 end = pd.to_datetime(str(proxy_date))
         except pd.errors.OutOfBoundsDatetime:
             # Just return string if something went wrong.
-            return str(date)
+            raise ValueError(f"{date} cannot be converted to an accepted format!")
         time_delta = (end - start) // pd.Timedelta("1microsecond")
         return time_delta
     raise ValueError(f"{date} cannot be converted to an accepted format!")

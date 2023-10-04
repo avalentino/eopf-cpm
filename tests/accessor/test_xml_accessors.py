@@ -215,31 +215,78 @@ xml manifest tests
 
 
 @pytest.mark.need_files
-@pytest.mark.unit
+@pytest.mark.integration
 @pytest.mark.parametrize(
     "mapping",
     [(lazy_fixture("S3_OL_1_MAPPING"))],
 )
 def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
     manifest_filename = os.path.join(EMBEDED_TEST_DATA_FOLDER, "S3_OL_1_xfdumanifest.xml")
-
+    manifest_accessor = XMLManifestAccessor(manifest_filename)
     with open(mapping) as mapping_file:
         map_olci = json.load(mapping_file)
     config = {"namespaces": map_olci["namespaces"], "mapping": map_olci["stac_discovery"]}
-    manifest_accessor = XMLManifestAccessor(manifest_filename)
     with open_accessor(manifest_accessor, **config):
         eog = manifest_accessor[""]
         assert isinstance(eog, EOGroup)
         stac_discovery = eog.attrs
         expected_type = "Feature"
         expected_instrument = "OLCI"
-        # expected_FR_res = 270
-        # expected_bright_percent = 3.586159
+        expected_FR_res = 270
+        expected_bright_percent = 3.586159
         expected_links = [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}]
         assert stac_discovery["type"] == expected_type
         assert stac_discovery["properties"]["instrument"] == expected_instrument
+        assert isinstance(stac_discovery["properties"]["eopf:resolutions"]["FR"], int)
+        assert stac_discovery["properties"]["eopf:resolutions"]["FR"] == expected_FR_res
+        assert isinstance(
+            stac_discovery["properties"]["eopf:product"]["pixel_classification"]["bright"]["percent"],
+            float,
+        )
+        assert (
+            stac_discovery["properties"]["eopf:product"]["pixel_classification"]["bright"]["percent"]
+            == expected_bright_percent
+        )
         assert stac_discovery["links"] == expected_links
+    config = {"namespaces": map_olci["namespaces"], "mapping": map_olci["conditions_metadata"]}
+    manifest_accessor = XMLManifestAccessor(manifest_filename)
+    with open_accessor(manifest_accessor, **config):
+        eog = manifest_accessor[""]
+        assert isinstance(eog, EOGroup)
+        conditions_metadata = eog.attrs
+        expected_bands_number = 21
+        expected_band_7_name = "Oa07"
+        expected_band_7_central_wavelength = 620.0
+        expected_ephemeris = {
+            "start": {
+                "TAI": "2020-01-01T09:33:53.825486",
+                "UTC": "2020-01-01T09:33:16.825486Z",
+                "UT1": "2020-01-01T09:33:16.648568",
+                "position": {"x": -7134399.613, "y": -838641.089, "z": -0.004},
+                "velocity": {"x": -183.334412, "y": 1631.071145, "z": 7366.537065},
+            },
+            "stop": {
+                "TAI": "2020-01-01T11:14:52.990229",
+                "UTC": "2020-01-01T11:14:15.990229Z",
+                "UT1": "2020-01-01T11:14:15.813289",
+                "position": {"x": -6810629.029, "y": 2284455.415, "z": -0.001},
+                "velocity": {"x": 529.833647, "y": 1553.517139, "z": 7366.523391},
+            },
+        }
+        assert len(conditions_metadata["band_descriptions"]) == expected_bands_number
+        assert (
+            conditions_metadata["band_descriptions"][expected_band_7_name]["central_wavelength"]
+            == expected_band_7_central_wavelength
+        )
+        assert isinstance(conditions_metadata["band_descriptions"][expected_band_7_name]["central_wavelength"], float)
+        assert conditions_metadata["orbit_reference"]["ephemeris"] == expected_ephemeris
+        assert conditions_metadata
+        from datetime import datetime
 
+        assert datetime.strptime(
+            conditions_metadata["orbit_reference"]["ephemeris"]["start"]["TAI"],
+            "%Y-%m-%dT%H:%M:%S.%f",
+        )
     with pytest.raises(NotImplementedError):
         manifest_accessor.open(mode="wrong_mode")
 

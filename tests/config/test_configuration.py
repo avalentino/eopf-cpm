@@ -9,7 +9,7 @@ from eopf.exceptions import MissingConfigurationParameter
 
 @pytest.fixture
 def FOLDER_WITH_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
-    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "")
+    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "config")
 
 
 @pytest.fixture
@@ -97,7 +97,7 @@ def test_export_list_of_requetsed(CONFIGURATION_FOLDER):
             "EOPF_CONFIGURATION_FOLDER": CONFIGURATION_FOLDER,
         },
     ):
-        os.makedirs(CONFIGURATION_FOLDER)
+        os.makedirs(CONFIGURATION_FOLDER, exist_ok=True)
         config = EOPFConfiguration()
         config.register_requested_param("foo", "bar")
         config.register_requested_param(

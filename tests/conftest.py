@@ -17,6 +17,7 @@ from distributed.utils_test import (  # noqa # pylint: disable=unused-import
 from hypothesis import HealthCheck, settings
 
 from eopf import EOLogging
+from eopf.common.xml_utils import parse_xml
 from eopf.triggering.dask_configuration.dask_utils import init_from_configuration
 
 from .data_retrieval import EMBEDED_TEST_DATA_PATH, MAPPING_PATH, TEST_DATA_PATH
@@ -729,6 +730,13 @@ Fake
 )
 def FAKE_S3_OL_1_COG(request):
     return request.param
+
+
+@pytest.fixture
+def tree(EMBEDED_TEST_DATA_FOLDER: str):
+    snippet_path = os.path.join(EMBEDED_TEST_DATA_FOLDER, "snippet_xfdumanifest.xml")
+    with open(snippet_path) as f:
+        return parse_xml(f)
 
 
 # ----------------------------------#

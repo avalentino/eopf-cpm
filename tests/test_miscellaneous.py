@@ -1,19 +1,8 @@
-import os
-
 import dask
 import hypothesis.extra.numpy as xps
 import hypothesis.strategies as st
 import pytest
 from hypothesis import HealthCheck, given, settings
-
-from eopf.common.xml_utils import parse_xml
-
-
-@pytest.fixture
-def tree(EMBEDED_TEST_DATA_FOLDER: str):
-    snippet_path = os.path.join(EMBEDED_TEST_DATA_FOLDER, "snippet_xfdumanifest.xml")
-    with open(snippet_path) as f:
-        return parse_xml(f)
 
 
 @st.composite

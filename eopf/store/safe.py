@@ -53,6 +53,36 @@ from eopf.store.abstract import EOProductStore, StorageStatus
 from .mapping_factory import EOMappingFactory
 
 
+def transformation_astype(eo_obj: EOObject, parameter: str) -> EOObject:
+    """Apply a specific dtype to a scaled variable
+
+    Parameters
+    ----------
+    eo_obj: EOObject
+
+    parameter: Union[int, Tuple[int]]
+        A list or tuple of data dimensions
+    """
+    from eopf.product import EOVariable
+
+    try:
+        scale_dtype = np.dtype(parameter)
+    except KeyError:
+        KeyError("Unknown dtype")
+
+    if isinstance(eo_obj, EOVariable):
+        eov = EOVariable(
+            name=eo_obj.name,
+            data=eo_obj.data.astype(scale_dtype),
+            attrs=eo_obj.attrs,
+            dims=eo_obj.dims,
+            parent=eo_obj.parent,
+        )
+        return eov
+    else:
+        return eo_obj
+
+
 def transformation_expand_dims(eo_obj: EOObject, parameter: Dict[str, Any]) -> EOObject:
     """Expand dims of EOVariables data
 
@@ -212,6 +242,7 @@ class EOSafeStore(EOProductStore):
         ("pack_bits", transformation_pack_bits),
         ("transpose", transformation_transpose),
         ("squeeze", transformation_squeeze),
+        ("astype", transformation_astype),
         ("dimensions", transformation_dimensions),  # dimensions should be after dimension dependant tranfo
     ]
     DEFAULT_REVERSE_PARAMETERS_TRANSFORMATIONS_LIST: list[tuple[str, Callable[["EOObject", Any], "EOObject"]]] = [

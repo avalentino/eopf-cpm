@@ -9,7 +9,7 @@ import numpy as np
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus, EOAccessor
 from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap, MultipleFileMemMap
-from eopf.exceptions.errors import MissingArgumentError
+from eopf.exceptions.errors import MissingArgumentError, AccessorInvalidRequestError
 from eopf.logging.log import EOLogging
 from eopf.product import EOVariable
 
@@ -476,7 +476,9 @@ class MemMapToAttrAccessor(EOAccessor):
                         offset_in_bits=slice_key.start,
                         length_in_bits=slice_key.stop - slice_key.start,
                         output_type=output_type,
-                    )
+                    ).compute()
+                    if len(retrieved_data) != 1:
+                        raise AccessorInvalidRequestError("MemMapToAttr can only get a single value in attrs !!!")
                     memmap.reset()
                     del memmap
 

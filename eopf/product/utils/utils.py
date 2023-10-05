@@ -2,6 +2,7 @@ import datetime
 from numbers import Number
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple, Union
 
+import dask
 import dask.array as da
 import numpy as np
 import xarray
@@ -29,7 +30,11 @@ def convert_to_native(obj: Any) -> Any:
 
     # check dict
     if isinstance(obj, dict):
-        return {k: convert_to_native(v) for k, v in obj.items()}
+        res = {}
+        for k, v in obj.items():
+            print(k)
+            res[k] = convert_to_native(v)
+        return res
 
     # check if list or tuple or set
     if isinstance(obj, (list, tuple, set)):

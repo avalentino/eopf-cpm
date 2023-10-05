@@ -348,7 +348,7 @@ def test_load_product(dask_context, input_path):
     ],
 )
 def test_convert_safe_mapping(
-    client,  # dask client
+    dask_context,  # dask client
     input_path: str,
     mapping_filename: str,
     output_extension: str,
@@ -531,7 +531,7 @@ def test_compare_l0_products(
     ],
 )
 def test_eop_write(
-    client,  # dask client
+    dask_context,  # dask client
     input_path: str,
     mapping_filename: str,
     output_extension: str,
@@ -598,7 +598,7 @@ def test_eop_write(
     ],
 )
 def test_compare_products(
-    client,  # dask client
+    dask_context,  # dask client
     input_path: str,
     mapping_filename: str,
     output_extension: str,
@@ -735,7 +735,7 @@ def test_convert_any_mapping(
     ],
 )
 def test_subset_of_product(
-    client,  # dask client
+    dask_context,  # dask client
     input_path: str,
     mapping_filename: str,
     EMBEDED_TEST_DATA_FOLDER,
@@ -1072,7 +1072,7 @@ def compare_values_in_cog_stores(
     ],
 )
 def test_cog(
-    client,  # dask client
+    dask_context,  # dask client
     store: EOProductStore,
     input_path: str,
     mapping_filename: str,

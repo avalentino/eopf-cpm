@@ -762,7 +762,7 @@ def test_determine_pixel_region_venice(input_data, geo_region, expected):
 def test_subset_product(input_data, region):
     input_store = EOZarrStore(input_data)
     with EOProduct("product", input_store).open(storage=input_store) as input_product:
-        assert cast(EOVariable, input_product.measurements.image.oa01_radiance)._has_higher_resolution(None)
+        assert cast(EOVariable, input_product.measurements.image.oa01_radiance).has_higher_resolution(None)
         output_product = input_product.subset(
             region,
         )
@@ -782,7 +782,7 @@ def test_subset_geo(input_data, geo_region):
     input_store = EOZarrStore(input_data)
     with EOProduct("product", input_store).open(storage=input_store) as input_product:
         reference = cast(EOVariable, input_product.measurements.image.oa01_radiance)
-        assert reference._has_higher_resolution(None)
+        assert reference.has_higher_resolution(None)
         assert reference.attrs["coordinates"].endswith("latitude longitude")
         assert reference.attrs["coordinates"].split(" ")[-2:] == ["latitude", "longitude"]
         assert reference.dims == ("rows", "columns")
@@ -817,7 +817,7 @@ def test_subset_variables(input_data, geo_region, variables):
     input_store = EOZarrStore(input_data)
     with EOProduct("product", input_store).open(storage=input_store) as input_product:
         reference = cast(EOVariable, input_product.measurements.image.oa02_radiance)  # type: ignore
-        assert reference._has_higher_resolution(None)
+        assert reference.has_higher_resolution(None)
         assert reference.attrs["coordinates"].endswith("latitude longitude")
         assert reference.attrs["coordinates"].split(" ")[-2:] == ["latitude", "longitude"]
         assert reference.dims == ("rows", "columns")

@@ -358,20 +358,6 @@ class MultipleFileMemMap:
 
 
 class MemMap(MultipleFileMemMap):
-    _items: dict[str, Any] = {}
-
-    def __new__(
-        cls: type["MemMap"],
-        url: str,
-        primary_header_length: int,
-        ancillary_header_length: int,
-        packet_length_start_position: int,
-        packet_length_stop_position: int,
-    ) -> "MemMap":
-        if url not in cls._items:
-            cls._items[url] = super().__new__(cls)
-        return cls._items[url]
-
     def __init__(
         self,
         url: str,
@@ -393,17 +379,6 @@ class MemMap(MultipleFileMemMap):
 
 
 class FixedMemMap(MultipleFileMemMap):
-    _items: dict[str, Any] = {}
-
-    def __new__(
-        cls: type["FixedMemMap"],
-        url: str,
-        fixed_packet_length: int,
-    ) -> "FixedMemMap":
-        if url not in cls._items:
-            cls._items[url] = super().__new__(cls)
-        return cls._items[url]
-
     def __init__(
         self,
         url: str,

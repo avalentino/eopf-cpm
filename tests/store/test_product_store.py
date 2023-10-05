@@ -456,7 +456,7 @@ def test_convert_file(dask_client_all, read_write_stores):
     ],
 )
 def test_zarr_open_on_different_fs(
-    client,
+    dask_context,
     product_name: str,
     product_storage: str,
     fakefilename: str,

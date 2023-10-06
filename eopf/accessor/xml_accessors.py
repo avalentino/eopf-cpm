@@ -161,7 +161,9 @@ class XMLAnglesAccessor(EOAccessor):
         nodes_matched = xml_utils.filter_pos_list(
             xml_utils.get_xpath_results(self._root, xpath, namespaces=self._namespaces),
         )
-        return len(nodes_matched) == 1
+        if nodes_matched is not None:
+            return len(nodes_matched) == 1
+        return False
 
     # docstr-coverage: inherited
     def is_variable(self, path: str) -> bool:
@@ -173,7 +175,9 @@ class XMLAnglesAccessor(EOAccessor):
         nodes_matched = xml_utils.filter_pos_list(
             xml_utils.get_xpath_results(self._root, xpath, namespaces=self._namespaces),
         )
-        return len(nodes_matched) == 1
+        if nodes_matched is not None:
+            return len(nodes_matched) == 1
+        return False
 
     def iter(self, path: str) -> Iterator[str]:
         """Has no functionality within this store"""
@@ -259,9 +263,10 @@ class XMLTPAccessor(EOAccessor):
 
         if self.status != AccessorStatus.OPEN:
             raise AccessorNotOpenError()
-        if not len(
-            xml_utils.filter_pos_list(xml_utils.get_xpath_results(self._root, key, namespaces=self._namespaces)),
-        ):
+        filtered: Optional[str] = xml_utils.filter_pos_list(
+            xml_utils.get_xpath_results(self._root, key, namespaces=self._namespaces)
+        )
+        if filtered is None or not len(filtered):
             raise KeyError(f"Incorrect xpath {key}")
 
         return EOVariable(name=key, data=self._get_tie_points_data(key))
@@ -291,10 +296,12 @@ class XMLTPAccessor(EOAccessor):
     def is_variable(self, path: str) -> bool:
         if self.status != AccessorStatus.OPEN:
             raise AccessorNotOpenError()
-        return (
-            len(xml_utils.filter_pos_list(xml_utils.get_xpath_results(self._root, path, namespaces=self._namespaces)))
-            == 1
+        filtered: Optional[str] = xml_utils.filter_pos_list(
+            xml_utils.get_xpath_results(self._root, path, namespaces=self._namespaces)
         )
+        if filtered is not None:
+            return len(filtered) == 1
+        return False
 
     def iter(self, path: str) -> Iterator[str]:
         """Has no functionality within this store"""
@@ -416,9 +423,12 @@ class XMLManifestAccessor(EOAccessor):
         for key, value in attributes_dict.items():
             if key == "id":
                 try:
-                    self._product_name = xml_utils.filter_pos_list(
-                        xml_utils.get_xpath_results(self._parsed_xml, value, self._namespaces),
+                    filtered = xml_utils.filter_pos_list(
+                        xml_utils.get_xpath_results(self._parsed_xml, value, self._namespaces)
                     )
+                    if filtered is None:
+                        raise XmlXpathError()
+                    self._product_name = filtered
                 except XmlXpathError:
                     # the xpath is not valid, a warning may be raised
                     # however, to allow reading fields from various xmls, as in the case of S2

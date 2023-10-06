@@ -208,7 +208,7 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         path or url to access
     """
 
-    def __init__(self, url: str):
+    def __init__(self, url: str, **kwargs: Any):
         self.LOGGER: logging.Logger = EOLogging().get_logger("eopf.accessor.rasterio")
         super().__init__(url)
         self.urls: List[str] = [p for p in glob.iglob(url)]
@@ -342,7 +342,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         path or url to access
     """
 
-    def __init__(self, url: str) -> None:
+    def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__(url)
         self._folded_dimension_size_xpath: Optional[str] = None
         self._dimension_to_fold = None

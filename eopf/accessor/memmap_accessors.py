@@ -9,7 +9,7 @@ import numpy as np
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus, EOAccessor
 from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap, MultipleFileMemMap
-from eopf.exceptions.errors import MissingArgumentError, AccessorInvalidRequestError
+from eopf.exceptions.errors import AccessorInvalidRequestError, MissingArgumentError
 from eopf.logging.log import EOLogging
 from eopf.product import EOVariable
 
@@ -24,19 +24,19 @@ class MemMapAccessor(EOAccessor):
         url = next(glob.iglob(url), url)
 
         try:
-            self._primary_header_length = kwargs["primary_header_length"]
-            self._ancillary_header_length = kwargs["ancillary_header_length"]
-            self._packet_length_start_position = kwargs["packet_length_start_position"]
-            self._packet_length_stop_position = kwargs["packet_length_stop_position"]
+            self._primary_header_length_bytes = kwargs["primary_header_length_bytes"]
+            self._ancillary_header_length_bytes = kwargs["ancillary_header_length_bytes"]
+            self._packet_length_start_position_bytes = kwargs["packet_length_start_position_bytes"]
+            self._packet_length_stop_position_bytes = kwargs["packet_length_stop_position_bytes"]
         except KeyError as e:
             raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for file {url}")
 
         self._memmap: Any = MemMap(
             url,
-            self._primary_header_length,
-            self._ancillary_header_length,
-            self._packet_length_start_position,
-            self._packet_length_stop_position,
+            self._primary_header_length_bytes,
+            self._ancillary_header_length_bytes,
+            self._packet_length_start_position_bytes,
+            self._packet_length_stop_position_bytes,
         )
         self.url = url
         self._target_type = None
@@ -116,12 +116,7 @@ class MemMapAccessor(EOAccessor):
         offset_in_bits = key.start
         length_in_bits = key.step
 
-        if self._memmap._buffer is None:
-            self._memmap._packet_length = self._reconversion_attrs + self._memmap._primary_header + 1
-            self._memmap._n_packets = self._reconversion_attrs.size
-            self._memmap._size = np.sum(self._memmap._packet_length)
-            self._memmap._packet_offset = np.insert(np.cumsum(self._memmap._packet_length[0:-1]), 0, 0, axis=0)
-            self._memmap._buffer = np.zeros(self._memmap._size, dtype="uint8")
+        self._memmap.build_buffer(self._reconversion_attrs)
 
         self._memmap.write_key(offset_in_bits, length_in_bits, np.asarray(value), self._target_type)
 
@@ -145,27 +140,27 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         super().__init__(url)
         self._urls = sorted(glob.glob(url))
         try:
-            self._primary_header_length = kwargs["primary_header_length"]
-            self._ancillary_header_length = kwargs["ancillary_header_length"]
-            self._packet_length_start_position = kwargs["packet_length_start_position"]
-            self._packet_length_stop_position = kwargs["packet_length_stop_position"]
+            self._primary_header_length_bytes = kwargs["primary_header_length_bytes"]
+            self._ancillary_header_length_bytes = kwargs["ancillary_header_length_bytes"]
+            self._packet_length_start_position_bytes = kwargs["packet_length_start_position_bytes"]
+            self._packet_length_stop_position_bytes = kwargs["packet_length_stop_position_bytes"]
         except KeyError as e:
             raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for regex {url}")
         if len(self._urls) == 0:
             self._memmap: MultipleFileMemMap = MultipleFileMemMap(
                 [self.url],
-                self._primary_header_length,
-                self._ancillary_header_length,
-                self._packet_length_start_position,
-                self._packet_length_stop_position,
+                self._primary_header_length_bytes,
+                self._ancillary_header_length_bytes,
+                self._packet_length_start_position_bytes,
+                self._packet_length_stop_position_bytes,
             )
         else:
             self._memmap = MultipleFileMemMap(
                 self._urls,
-                self._primary_header_length,
-                self._ancillary_header_length,
-                self._packet_length_start_position,
-                self._packet_length_stop_position,
+                self._primary_header_length_bytes,
+                self._ancillary_header_length_bytes,
+                self._packet_length_start_position_bytes,
+                self._packet_length_stop_position_bytes,
             )
         self._target_type = None
 
@@ -276,10 +271,10 @@ class FixedMemMapAccessor(EOAccessor):
         super().__init__(url)
         url = next(glob.iglob(url), url)
         try:
-            self._fixed_packet_length = kwargs["packet_length"]
+            self._fixed_packet_length_bytes = kwargs["packet_length_bytes"]
         except KeyError as e:
             raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for regex {url}")
-        self._memmap: Any = FixedMemMap(url, fixed_packet_length=self._fixed_packet_length)
+        self._memmap: Any = FixedMemMap(url, fixed_packet_length_bytes=self._fixed_packet_length_bytes)
         self.url = url
         self._target_type = None
 
@@ -391,7 +386,7 @@ class MemMapToAttrAccessor(EOAccessor):
         url = next(glob.iglob(url), url)
         self.url = url
         try:
-            self._fixed_packet_length = kwargs["packet_length"]
+            self._fixed_packet_length_bytes = kwargs["packet_length_bytes"]
         except KeyError as e:
             raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for regex {url}")
         self._log = EOLogging().get_logger()
@@ -470,7 +465,7 @@ class MemMapToAttrAccessor(EOAccessor):
                         raise IOError(f"Can not read slice {key} due to {e}")
 
                     # read data
-                    memmap = FixedMemMap(file_path, self._fixed_packet_length)
+                    memmap = FixedMemMap(file_path, self._fixed_packet_length_bytes)
                     memmap.load_buffer()
                     retrieved_data = memmap.parse_key(
                         offset_in_bits=slice_key.start,

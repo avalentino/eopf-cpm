@@ -15,10 +15,10 @@ class L0Writers:
 
         ispdat = MemMap(
             url + "/ISPData.dat",
-            primary_header_length=6,
-            ancillary_header_length=0,
-            packet_length_start_position=4,
-            packet_length_stop_position=6,
+            primary_header_length_bytes=6,
+            ancillary_header_length_bytes=0,
+            packet_length_start_position_bytes=4,
+            packet_length_stop_position_bytes=6,
         )
         ispdat.build_buffer(np.asarray(source["/conditions/hh/packet_data_length_hh"].data))
 
@@ -52,7 +52,7 @@ class L0Writers:
         ispdat.save_buffer()
         ispdat.reset()
 
-        ispann = FixedMemMap(url + "/ISPAnnotation.dat", fixed_packet_length=30)
+        ispann = FixedMemMap(url + "/ISPAnnotation.dat", fixed_packet_length_bytes=30)
         ispann.build_buffer(np.asarray(source["/conditions/packet_data_length"].data).size)
 
         ispann.write_key(0, 144, np.asarray(source["/conditions/fep"].data), "bytearray")
@@ -120,10 +120,10 @@ class L0Writers:
             file_name = file_name_pattern.replace("{polarisation}", "hh") + ".dat"
             ispdat_hh = MemMap(
                 str(out_dir.joinpath(file_name)),
-                primary_header_length=6,
-                ancillary_header_length=0,
-                packet_length_start_position=4,
-                packet_length_stop_position=6,
+                primary_header_length_bytes=6,
+                ancillary_header_length_bytes=0,
+                packet_length_start_position_bytes=4,
+                packet_length_stop_position_bytes=6,
             )
             ispdat_hh.build_buffer(np.asarray(source["/conditions/hh/packet_data_length_hh"].data))
 
@@ -231,7 +231,7 @@ class L0Writers:
             ispdat_hh.reset()
 
             file_name = file_name_pattern.replace("{polarisation}", "hh") + "-annot.dat"
-            ispann_hh = FixedMemMap(str(out_dir.joinpath(file_name)), fixed_packet_length=208)
+            ispann_hh = FixedMemMap(str(out_dir.joinpath(file_name)), fixed_packet_length_bytes=26)
             ispann_hh.build_buffer(np.asarray(source["/conditions/hh/packet_data_length_hh"].data).size)
 
             ispann_hh.write_key(
@@ -303,7 +303,7 @@ class L0Writers:
             ispann_hh.reset()
 
             file_name = file_name_pattern.replace("{polarisation}", "hh") + "-index.dat"
-            ispidx_hh = FixedMemMap(str(out_dir.joinpath(file_name)), fixed_packet_length=288)
+            ispidx_hh = FixedMemMap(str(out_dir.joinpath(file_name)), fixed_packet_length_bytes=36)
             ispidx_hh.build_buffer(np.asarray(source["/conditions/index/hh/date_time"].data).size)
 
             ispidx_hh.write_key(
@@ -350,10 +350,10 @@ class L0Writers:
             file_name = file_name_pattern.replace("{polarisation}", "hv") + ".dat"
             ispdat_hv = MemMap(
                 str(out_dir.joinpath(file_name)),
-                primary_header_length=6,
-                ancillary_header_length=0,
-                packet_length_start_position=4,
-                packet_length_stop_position=6,
+                primary_header_length_bytes=6,
+                ancillary_header_length_bytes=0,
+                packet_length_start_position_bytes=4,
+                packet_length_stop_position_bytes=6,
             )
             ispdat_hv.build_buffer(np.asarray(source["/conditions/hv/packet_data_length_hv"].data))
 
@@ -462,7 +462,7 @@ class L0Writers:
             ispdat_hv.reset()
 
             file_name = file_name_pattern.replace("{polarisation}", "hv") + "-annot.dat"
-            ispann_hv = FixedMemMap(str(out_dir.joinpath(file_name)), fixed_packet_length=208)
+            ispann_hv = FixedMemMap(str(out_dir.joinpath(file_name)), fixed_packet_length_bytes=26)
             ispann_hv.build_buffer(np.asarray(source["/conditions/hv/packet_data_length_hv"].data).size)
 
             ispann_hv.write_key(
@@ -534,7 +534,7 @@ class L0Writers:
             ispann_hv.reset()
 
             file_name = file_name_pattern.replace("{polarisation}", "hv") + "-index.dat"
-            ispidx_hv = FixedMemMap(str(out_dir.joinpath(file_name)), fixed_packet_length=288)
+            ispidx_hv = FixedMemMap(str(out_dir.joinpath(file_name)), fixed_packet_length_bytes=36)
             ispidx_hv.build_buffer(np.asarray(source["/conditions/index/hv/date_time"].data).size)
 
             ispidx_hv.write_key(
@@ -581,10 +581,10 @@ class L0Writers:
             file_name = file_name_pattern.replace("{polarisation}", "vv") + ".dat"
             ispdat_vv = MemMap(
                 str(out_dir.joinpath(file_name)),
-                primary_header_length=6,
-                ancillary_header_length=0,
-                packet_length_start_position=4,
-                packet_length_stop_position=6,
+                primary_header_length_bytes=6,
+                ancillary_header_length_bytes=0,
+                packet_length_start_position_bytes=4,
+                packet_length_stop_position_bytes=6,
             )
             ispdat_vv.build_buffer(np.asarray(source["/conditions/vv/packet_data_length_vv"].data))
 
@@ -693,7 +693,7 @@ class L0Writers:
             ispdat_vv.reset()
 
             file_name = file_name_pattern.replace("{polarisation}", "vv") + "-annot.dat"
-            ispann_vv = FixedMemMap(str(out_dir.joinpath(file_name)), fixed_packet_length=208)
+            ispann_vv = FixedMemMap(str(out_dir.joinpath(file_name)), fixed_packet_length_bytes=26)
             ispann_vv.build_buffer(np.asarray(source["/conditions/vv/packet_data_length_vv"].data).size)
 
             ispann_vv.write_key(
@@ -765,7 +765,7 @@ class L0Writers:
             ispann_vv.reset()
 
             file_name = file_name_pattern.replace("{polarisation}", "vv") + "-index.dat"
-            ispidx_vv = FixedMemMap(str(out_dir.joinpath(file_name)), fixed_packet_length=288)
+            ispidx_vv = FixedMemMap(str(out_dir.joinpath(file_name)), fixed_packet_length_bytes=36)
             ispidx_vv.build_buffer(np.asarray(source["/conditions/index/vv/date_time"].data).size)
 
             ispidx_vv.write_key(
@@ -812,10 +812,10 @@ class L0Writers:
             file_name = file_name_pattern.replace("{polarisation}", "vh") + ".dat"
             ispdat_vh = MemMap(
                 str(out_dir.joinpath(file_name)),
-                primary_header_length=6,
-                ancillary_header_length=0,
-                packet_length_start_position=4,
-                packet_length_stop_position=6,
+                primary_header_length_bytes=6,
+                ancillary_header_length_bytes=0,
+                packet_length_start_position_bytes=4,
+                packet_length_stop_position_bytes=6,
             )
             ispdat_vh.build_buffer(np.asarray(source["/conditions/vh/packet_data_length_vh"].data))
 
@@ -924,7 +924,7 @@ class L0Writers:
             ispdat_vh.reset()
 
             file_name = file_name_pattern.replace("{polarisation}", "vh") + "-annot.dat"
-            ispann_vh = FixedMemMap(str(out_dir.joinpath(file_name)), fixed_packet_length=208)
+            ispann_vh = FixedMemMap(str(out_dir.joinpath(file_name)), fixed_packet_length_bytes=26)
             ispann_vh.build_buffer(np.asarray(source["/conditions/vh/packet_data_length_vh"].data).size)
 
             ispann_vh.write_key(
@@ -996,7 +996,7 @@ class L0Writers:
             ispann_vh.reset()
 
             file_name = file_name_pattern.replace("{polarisation}", "vh") + "-index.dat"
-            ispidx_vh = FixedMemMap(str(out_dir.joinpath(file_name)), fixed_packet_length=288)
+            ispidx_vh = FixedMemMap(str(out_dir.joinpath(file_name)), fixed_packet_length_bytes=36)
             ispidx_vh.build_buffer(np.asarray(source["/conditions/index/vh/date_time"].data).size)
 
             ispidx_vh.write_key(

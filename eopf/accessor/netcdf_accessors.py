@@ -230,8 +230,6 @@ class EONetCDFDimensionAccessor(EOAccessor):
     # docstr-coverage: inherited
     @reverse_formatable_method()
     def __setitem__(self, key: str, value: "EOObject") -> None:
-        if self._ds is None:
-            raise AccessorNotOpenError("Accessor must be open before calls")
         # FIXME this should be removed and safe store should not check write mode for writing
         return
 

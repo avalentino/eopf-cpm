@@ -231,8 +231,6 @@ def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
         stac_discovery = eog.attrs
         expected_type = "Feature"
         expected_instrument = "OLCI"
-        expected_FR_res = 270
-        expected_bright_percent = 3.586159
         expected_links = [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}]
         assert stac_discovery["type"] == expected_type
         assert stac_discovery["properties"]["instrument"] == expected_instrument
@@ -253,9 +251,6 @@ def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
         eog = manifest_accessor[""]
         assert isinstance(eog, EOGroup)
         conditions_metadata = eog.attrs
-        expected_bands_number = 21
-        expected_band_7_name = "Oa07"
-        expected_band_7_central_wavelength = 620.0
         expected_ephemeris = {
             "start": {
                 "TAI": "2020-01-01T09:33:53.825486",

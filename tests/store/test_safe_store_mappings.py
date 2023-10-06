@@ -1072,7 +1072,7 @@ def compare_values_in_cog_stores(
     ],
 )
 def test_cog(
-    dask_context,  # dask client
+    client,  # dask client
     store: EOProductStore,
     input_path: str,
     mapping_filename: str,

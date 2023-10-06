@@ -30,7 +30,6 @@ class FilePart(NamedTuple):
             r"[\d]+t[\d]+",
             string,
         )
-        print(string)
         file_type_str = string.split("-")[1]
         value = int(file_type_str[-1]) if len(file_type_str) == 3 else 0
         if len(times) != 2:

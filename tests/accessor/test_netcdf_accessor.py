@@ -183,8 +183,8 @@ def test_netcdf_dimension_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str
         netcdf_accessor.is_group("")
     with pytest.raises(AccessorNotOpenError):
         netcdf_accessor.is_variable("")
-    with pytest.raises(AccessorNotOpenError):
-        netcdf_accessor["x_an"] = EOVariable()
+    # no effect
+    netcdf_accessor["x_an"] = EOVariable()
     with pytest.raises(NotImplementedError):
         netcdf_accessor.write_attrs("/", {})
     with pytest.raises(AccessorNotOpenError):

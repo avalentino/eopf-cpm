@@ -67,13 +67,13 @@ def dask_profiler(
     Examples
     --------
     >>> @dask_profiler(n_workers=4, threads_per_worker=2, report_name="experiment1.html", display=False)
-    >>> def conv():
+    >>> def convert_to_native():
     ...     safe_store = EOSafeStore("data/olci.SEN3")
     ...     nc_store = EONetCDFStore("data/olci.nc")
     ...     convert(safe_store, nc_store)
     ...
     >>> @dask_profiler()
-    >>> def conv():
+    >>> def convert_to_native():
     ...     safe_store = EOSafeStore("data/olci.SEN3")
     ...     nc_store = EONetCDFStore("data/olci.nc")
     ...     convert(safe_store, nc_store)
@@ -157,18 +157,18 @@ def single_thread_profiler(report_name: Optional[str] = None, enable: bool = Tru
     Examples
     --------
     >>> @single_thread_profiler("stats.dump")
-    >>> def conv():
+    >>> def convert_to_native():
     ...     safe_store = EOSafeStore("data/olci.SEN3")
     ...     nc_store = EONetCDFStore("data/olci.nc")
     ...     convert(safe_store, nc_store)
     ...
-    >>> stats = conv()
+    >>> stats = convert_to_native()
     >>> stats.stats.strip_dirs().print_stats()
 
     Can be used together with dask_reporter decorator as long as it does not set a specific dask configuration:
     >>> @single_thread_profiler("stats.dump")
     >>> @dask_profiler(report_name="dask_out.html")
-    >>> def conv():
+    >>> def convert_to_native():
     ...     safe_store = EOSafeStore("data/olci.SEN3")
     ...     nc_store = EONetCDFStore("data/olci.nc")
     ...     convert(safe_store, nc_store)

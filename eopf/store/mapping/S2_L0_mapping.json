@@ -42,10 +42,10 @@
       "target_path": "/conditions/detectorYY/bandXX/dpc/packet_to_be_ignored",
       "item_format": "S2MemMap",
       "accessor_config": {
-        "primary_header_length" : 6,
-        "ancillary_header_length" : 20,
-        "packet_length_start_position" : 10,
-        "packet_length_stop_position": 12,
+        "primary_header_length_bytes" : 6,
+        "ancillary_header_length_bytes" : 20,
+        "packet_length_start_position_bytes" : 10,
+        "packet_length_stop_position_bytes": 12,
         "target_type": "l0_mapping/types/bool"
       },
       "parameters": {
@@ -95,10 +95,10 @@
       "target_path": "/conditions/detectorYY/bandXX/dpc/packet_completeness",
       "item_format": "S2MemMap",
       "accessor_config": {
-        "primary_header_length" : 6,
-        "ancillary_header_length" : 20,
-        "packet_length_start_position" : 10,
-        "packet_length_stop_position": 12,
+        "primary_header_length_bytes" : 6,
+        "ancillary_header_length_bytes" : 20,
+        "packet_length_start_position_bytes" : 10,
+        "packet_length_stop_position_bytes": 12,
         "target_type": "l0_mapping/types/bool"
       },
       "parameters": {
@@ -148,10 +148,10 @@
       "target_path": "/conditions/detectorYY/bandXX/dpc/packet_validity",
       "item_format": "S2MemMap",
       "accessor_config": {
-        "primary_header_length" : 6,
-        "ancillary_header_length" : 20,
-        "packet_length_start_position" : 10,
-        "packet_length_stop_position": 12,
+        "primary_header_length_bytes" : 6,
+        "ancillary_header_length_bytes" : 20,
+        "packet_length_start_position_bytes" : 10,
+        "packet_length_stop_position_bytes": 12,
         "target_type": "l0_mapping/types/bool"
       },
       "parameters": {
@@ -201,10 +201,10 @@
       "target_path": "/coordinates/detectorYY/bandXX/packet_sequence_count",
       "item_format": "S2MemMap",
       "accessor_config": {
-        "primary_header_length" : 6,
-        "ancillary_header_length" : 20,
-        "packet_length_start_position" : 10,
-        "packet_length_stop_position": 12,
+        "primary_header_length_bytes" : 6,
+        "ancillary_header_length_bytes" : 20,
+        "packet_length_start_position_bytes" : 10,
+        "packet_length_stop_position_bytes": 12,
         "target_type": "l0_mapping/types/uint16"
       },
       "parameters": {
@@ -248,15 +248,15 @@
           "12"
         ]
       },
-      "short_name": "dfep_packet_length_detectorYY_bandXX",
+      "short_name": "dfep_packet_length_bytes_detectorYY_bandXX",
       "source_path": "GRANULE/S2*_DYY_*/IMG_DATA/S2*_DYY_BXX.bin:(80,96,16)",
-      "target_path": "/conditions/detectorYY/bandXX/dfep/packet_length",
+      "target_path": "/conditions/detectorYY/bandXX/dfep/packet_length_bytes",
       "item_format": "S2MemMap",
       "accessor_config": {
-        "primary_header_length" : 6,
-        "ancillary_header_length" : 20,
-        "packet_length_start_position" : 10,
-        "packet_length_stop_position": 12,
+        "primary_header_length_bytes" : 6,
+        "ancillary_header_length_bytes" : 20,
+        "packet_length_start_position_bytes" : 10,
+        "packet_length_stop_position_bytes": 12,
         "target_type": "l0_mapping/types/uint16"
       },
       "parameters": {
@@ -306,10 +306,10 @@
       "target_path": "/measurements/detectorYY/bandXX/user_data",
       "item_format": "S2MemMap",
       "accessor_config": {
-        "primary_header_length" : 6,
-        "ancillary_header_length" : 20,
-        "packet_length_start_position" : 10,
-        "packet_length_stop_position": 12,
+        "primary_header_length_bytes" : 6,
+        "ancillary_header_length_bytes" : 20,
+        "packet_length_start_position_bytes" : 10,
+        "packet_length_stop_position_bytes": 12,
         "target_type": "l0_mapping/types/var_bytearray"
       },
       "parameters": {
@@ -364,10 +364,10 @@
       "target_path": "/conditions/anc_data/SZZ/user_data",
       "item_format": "S2MemMap",
       "accessor_config": {
-        "primary_header_length" : 6,
-        "ancillary_header_length" : 20,
-        "packet_length_start_position" : 10,
-        "packet_length_stop_position": 12,
+        "primary_header_length_bytes" : 6,
+        "ancillary_header_length_bytes" : 20,
+        "packet_length_start_position_bytes" : 10,
+        "packet_length_stop_position_bytes": 12,
         "target_type": "l0_mapping/types/var_bytearray"
       },
       "parameters": {
@@ -421,10 +421,10 @@
       "target_path": "/conditions/anc_data/SZZ/dpc/packet_to_be_ignored",
       "item_format": "S2MemMap",
       "accessor_config": {
-        "primary_header_length" : 6,
-        "ancillary_header_length" : 20,
-        "packet_length_start_position" : 10,
-        "packet_length_stop_position": 12,
+        "primary_header_length_bytes" : 6,
+        "ancillary_header_length_bytes" : 20,
+        "packet_length_start_position_bytes" : 10,
+        "packet_length_stop_position_bytes": 12,
         "target_type": "l0_mapping/types/bool"
       },
       "parameters": {
@@ -478,10 +478,10 @@
       "target_path": "/conditions/anc_data/SZZ/dpc/packet_completeness",
       "item_format": "S2MemMap",
       "accessor_config": {
-        "primary_header_length" : 6,
-        "ancillary_header_length" : 20,
-        "packet_length_start_position" : 10,
-        "packet_length_stop_position": 12,
+        "primary_header_length_bytes" : 6,
+        "ancillary_header_length_bytes" : 20,
+        "packet_length_start_position_bytes" : 10,
+        "packet_length_stop_position_bytes": 12,
         "target_type": "l0_mapping/types/bool"
       },
       "parameters": {
@@ -535,10 +535,10 @@
       "target_path": "/conditions/anc_data/SZZ/dpc/packet_validity",
       "item_format": "S2MemMap",
       "accessor_config": {
-        "primary_header_length" : 6,
-        "ancillary_header_length" : 20,
-        "packet_length_start_position" : 10,
-        "packet_length_stop_position": 12,
+        "primary_header_length_bytes" : 6,
+        "ancillary_header_length_bytes" : 20,
+        "packet_length_start_position_bytes" : 10,
+        "packet_length_stop_position_bytes": 12,
         "target_type": "l0_mapping/types/bool"
       },
       "parameters": {
@@ -592,10 +592,10 @@
       "target_path": "/coordinates/anc_data/SZZ/packet_sequence_count",
       "item_format": "S2MemMap",
       "accessor_config": {
-        "primary_header_length" : 6,
-        "ancillary_header_length" : 20,
-        "packet_length_start_position" : 10,
-        "packet_length_stop_position": 12,
+        "primary_header_length_bytes" : 6,
+        "ancillary_header_length_bytes" : 20,
+        "packet_length_start_position_bytes" : 10,
+        "packet_length_stop_position_bytes": 12,
         "target_type": "l0_mapping/types/uint16"
       },
       "parameters": {
@@ -643,15 +643,15 @@
           "48231"
         ]
       },
-      "short_name": "dfep_packet_length_anc_data_SZZ",
+      "short_name": "dfep_packet_length_bytes_anc_data_SZZ",
       "source_path": "ANC_DATA/S2*_SZZ*.bin:(80,96,16)",
-      "target_path": "/conditions/anc_data/SZZ/dfep/packet_length",
+      "target_path": "/conditions/anc_data/SZZ/dfep/packet_length_bytes",
       "item_format": "S2MemMap",
       "accessor_config": {
-        "primary_header_length" : 6,
-        "ancillary_header_length" : 20,
-        "packet_length_start_position" : 10,
-        "packet_length_stop_position": 12,
+        "primary_header_length_bytes" : 6,
+        "ancillary_header_length_bytes" : 20,
+        "packet_length_start_position_bytes" : 10,
+        "packet_length_stop_position_bytes": 12,
         "target_type": "l0_mapping/types/uint16"
       },
       "parameters": {

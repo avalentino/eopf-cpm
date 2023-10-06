@@ -8,8 +8,7 @@ import xarray
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
 from eopf.exceptions import AccessorNotOpenError
-from eopf.formatting import formatable_method
-from eopf.formatting.formatters_factory import unformatable_method
+from eopf.formatting.decorators import formatable_method, unformatable_method
 from eopf.product.eo_object import EOObject
 from eopf.product.eo_variable import EOVariable
 from eopf.store import EOProductStore, StorageStatus

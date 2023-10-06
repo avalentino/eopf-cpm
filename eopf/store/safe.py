@@ -20,7 +20,6 @@ from typing import (
 )
 
 import fsspec
-import numpy as np
 
 # Warning : do not remove this is the factory registry mecanism
 from eopf.accessor import EOAccessorFactory
@@ -33,158 +32,29 @@ from eopf.exceptions.errors import (
     EOStoreInvalidRequestError,
     MappingAccessorNotFoundError,
     MappingConfigurationError,
-    MissingArgumentError,
 )
 from eopf.logging import EOLogging
 from eopf.product import EOGroup, EOVariable
 from eopf.product.eo_object import EOObject
 from eopf.product.utils import (
-    fs_match_path,
     join_eo_path_optional,
     mask_scaled,
-    nested_apply,
     partition_eo_path,
-    regex_path_append,
+    transformation_attributes,
+    transformation_dimensions,
+    transformation_expand_dims,
+    transformation_pack_bits,
+    transformation_squeeze,
+    transformation_sub_array,
+    transformation_transpose,
     upsplit_eo_path,
-    xarray_to_data_map_block,
 )
 from eopf.store.abstract import EOProductStore, StorageStatus
 
+from ..common.fsspec_utils import fs_match_path
+from ..common.functions_utils import nested_apply
+from ..common.path_utils import regex_path_append
 from .mapping_factory import EOMappingFactory
-
-
-def transformation_expand_dims(eo_obj: EOObject, parameter: Dict[str, Any]) -> EOObject:
-    """Expand dims of EOVariables data
-
-    Parameters
-    ----------
-    eo_obj: EOObject
-
-    parameter: Union[int, Tuple[int]]
-        A list or tuple of data dimensions
-    """
-    import dask.array as da
-
-    from eopf.product import EOVariable
-
-    if isinstance(eo_obj, EOVariable):
-        if "axis" not in parameter or "dimensions" not in parameter:
-            raise MissingArgumentError("Missing parameters")
-        eov = EOVariable(
-            name=eo_obj.name,
-            data=da.expand_dims(eo_obj.data, axis=tuple(parameter["axis"])),
-            attrs=eo_obj.attrs,
-            dims=parameter["dimensions"],
-            parent=eo_obj.parent,
-        )
-        return eov
-    else:
-        return eo_obj
-
-
-def transformation_squeeze(eo_obj: EOObject, parameter: Dict[str, Any]) -> EOObject:
-    """Squeeze EOVariables data such that dims of value 1 are removed
-
-    Parameters
-    ----------
-    eo_obj: EOObject
-
-    parameter: Union[int, Tuple[int]]
-        A list or tuple of data dimensions
-    """
-    import dask.array as da
-
-    from eopf.product import EOVariable
-
-    if isinstance(eo_obj, EOVariable):
-        if "axis" not in parameter or "dimensions" not in parameter:
-            raise MissingArgumentError("Missing parameters")
-        eov = EOVariable(
-            name=eo_obj.name,
-            data=da.squeeze(eo_obj.data, axis=tuple(parameter["axis"])),
-            attrs=eo_obj.attrs,
-            dims=parameter["dimensions"],
-            parent=eo_obj.parent,
-        )
-        return eov
-    else:
-        return eo_obj
-
-
-def transformation_transpose(eo_obj: EOObject, parameter: Union[List[int], Tuple[int]]) -> EOObject:
-    """Transpose EOVariables data such that raster dims are the last one in the list of dims
-
-    Parameters
-    ----------
-    eo_obj: EOObject
-
-    parameter: Union[List[int], Tuple[int]]
-        A list or tuple of data dimensions
-    """
-    import dask.array as da
-
-    from eopf.product import EOVariable
-
-    if isinstance(eo_obj, EOVariable):
-        eov = EOVariable(
-            name=eo_obj.name,
-            data=da.transpose(eo_obj.data, axes=parameter),
-            dims=eo_obj.dims,
-            attrs=eo_obj.attrs,
-            parent=eo_obj.parent,
-        )
-        return eov
-    else:
-        return eo_obj
-
-
-def transformation_dimensions(eo_obj: EOObject, parameter: Any) -> EOObject:
-    """Replace the object dimension with the list of dimensions parameter"""
-    eo_obj.assign_dims(parameter)
-    return eo_obj
-
-
-def transformation_attributes(eo_obj: EOObject, parameter: Any) -> EOObject:
-    """Update the object attributes with the dictionary of attribute parameter"""
-    eo_obj.attrs.update(parameter)
-    return eo_obj
-
-
-def transformation_sub_array(eo_obj: EOObject, parameter: Any) -> EOObject:
-    """Index the array according to the parameter. If the parameter is a single index, the dimension is removed."""
-    from eopf.product import EOVariable
-
-    if not isinstance(eo_obj, EOVariable):
-        raise EOStoreInvalidRequestError(f"Only EOVariable can be use while given {type(eo_obj)}")
-    return eo_obj.isel(parameter)
-
-
-def block_pack_bit(array: np.ndarray[Any, Any], *args: Any, **kwargs: Any) -> np.ndarray[Any, Any]:
-    result = np.packbits(array, *args, **kwargs)
-    return result.squeeze(axis=kwargs["axis"])
-
-
-def transformation_pack_bits(eo_obj: EOObject, parameter: Any) -> EOObject:
-    """Pack bit the parmater dimension of eo_obj."""
-    from eopf.product import EOVariable
-
-    if not isinstance(eo_obj, EOVariable):
-        raise EOStoreInvalidRequestError(f"Only EOVariable can be use while given {type(eo_obj)}")
-    attrs = eo_obj.attrs
-    dims = list(eo_obj.dims)
-    if isinstance(parameter, str):
-        dim_key = parameter
-        dim_index = dims.index(parameter)
-    else:
-        dim_key = dims[parameter]
-        dim_index = parameter
-
-    kwargs = {"axis": dim_index, "drop_axis": dim_index, "bitorder": "little"}
-    # drop_axis is used by dask to estimate the new shape.
-    # axis and bitorder are packbits parameters.
-    data = xarray_to_data_map_block(block_pack_bit, eo_obj._data, **kwargs)
-    dims.remove(dim_key)
-    return EOVariable(data=data, dims=tuple(dims), attrs=attrs)
 
 
 class EOSafeStore(EOProductStore):
@@ -206,7 +76,7 @@ class EOSafeStore(EOProductStore):
     """
 
     sep = "/"
-    DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST: list[tuple[str, Callable[["EOObject", Any], "EOObject"]]] = [
+    DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST: list[tuple[str, Callable[[EOObject, Any], EOObject]]] = [
         ("attributes", transformation_attributes),
         ("sub_array", transformation_sub_array),
         ("pack_bits", transformation_pack_bits),
@@ -943,9 +813,9 @@ class SafeMappingManager:
                         return True
                 return False
 
-            safe_hierachy._add_child(name, optional_check_exist)
+            safe_hierachy.add_child(name, optional_check_exist)
         else:
-            safe_hierachy._add_child(name)
+            safe_hierachy.add_child(name)
 
     def _contain_hierarchy_mapping(self, target_path: str) -> bool:
         """Check if a hierarchy mapping is defined for target_path."""

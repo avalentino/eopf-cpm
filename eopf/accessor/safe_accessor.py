@@ -52,6 +52,7 @@ class SafeHierarchy(EOAccessor):
         raise NotImplementedError()
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
+        # TODO what is this code doing ?
         cond1 = not isinstance(value, EOGroup)
         cond2 = key != "" and value.name not in self._optional_child_dict
         if cond1 or cond2:
@@ -65,7 +66,7 @@ class SafeHierarchy(EOAccessor):
     def __len__(self) -> int:
         return len(set(iter(self)))  # Non trivial since _child_lazy_list is lazy.
 
-    def _add_child(self, child_name: str, lazy_optional_check: Optional[Callable[[], bool]] = None) -> None:
+    def add_child(self, child_name: str, lazy_optional_check: Optional[Callable[[], bool]] = None) -> None:
         if not child_name:
             raise AccessorInvalidRequestError(f"Invalid store child name given : {child_name}")
         self._optional_child_dict[child_name] = lazy_optional_check

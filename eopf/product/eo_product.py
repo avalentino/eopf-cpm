@@ -25,6 +25,7 @@ from eopf.exceptions import (
 from eopf.product.utils import is_absolute_eo_path, product_relative_path
 from eopf.store.mapping_factory import EOMappingFactory
 
+from ..exceptions.warnings import NoMappingFile
 from ..store import EOProductStore, StorageStatus
 from ..store.store_factory import EOStoreFactory
 from .eo_container import EOContainer
@@ -328,10 +329,13 @@ class EOProduct(EOContainer):
         if short_names is None:
             short_names = dict()
             if type not in ["", " ", "\x00"]:
-                mapping = self._mapping_factory.get_mapping(product_type=type)
-                for data_mapping in mapping["data_mapping"]:
-                    if "short_name" in data_mapping and data_mapping.get("target_path", "") not in ["", "/"]:
-                        short_names[data_mapping["short_name"]] = data_mapping["target_path"]
+                try:
+                    mapping = self._mapping_factory.get_mapping(product_type=type)
+                    for data_mapping in mapping["data_mapping"]:
+                        if "short_name" in data_mapping and data_mapping.get("target_path", "") not in ["", "/"]:
+                            short_names[data_mapping["short_name"]] = data_mapping["target_path"]
+                except KeyError:
+                    warnings.warn(NoMappingFile(f"No mapping for {type}"))
         self.__short_names = short_names
 
     @property

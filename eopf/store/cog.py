@@ -144,7 +144,7 @@ class EOCogStore(EOProductStore):
     def iter(self, path: str) -> Iterator[str]:
         if self.status == StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
-        # Return sub_store iter if it's set
+        # Return sub_accessor iter if it's set
         if self._sub_store is not None:
             yield from self._sub_store.iter(path)
             return

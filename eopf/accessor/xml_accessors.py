@@ -24,6 +24,7 @@ from jinja2 import Environment, FileSystemLoader
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
+from eopf.accessor.netcdf_accessors import EONetCDFAccessor
 from eopf.common import xml_utils
 from eopf.exceptions import XmlManifestNetCDFError, XmlParsingError
 from eopf.exceptions.errors import (
@@ -35,13 +36,8 @@ from eopf.formatting import EOFormatterFactory
 from eopf.formatting.abstract import EOAbstractXMLFormatter, EOListValuesFormatter
 from eopf.formatting.basic_formatters import IsOptional
 from eopf.formatting.misc_formatters import Text, ToImageSize
-from eopf.formatting.xml_formatters import (
-    ToProcessingHistory,
-    ToSlicedBbox,
-    ToSlicedGeoJson,
-)
+from eopf.formatting.xml_formatters import ToProcessingHistory
 from eopf.product.eo_variable import EOVariable
-from eopf.store.netcdf import EONetCDFStore
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -94,7 +90,7 @@ class XMLAnglesAccessor(EOAccessor):
         formatter_name, formatter, xpath = EOFormatterFactory().get_formatter(key)
         xpath_result = xml_utils.get_xpath_results(self._root, xpath, self._namespaces)
         if len(xpath_result) == 0:
-            raise KeyError(f"invalid xml xpath : {key} on file {self.url} {self._namespaces}")
+            raise KeyError(f"invalid xml xpath : {xpath} on file {self.url} {self._namespaces}")
         if formatter_name is not None and formatter is not None:
             return EOVariable(data=formatter.format(xpath_result))
         else:
@@ -165,7 +161,9 @@ class XMLAnglesAccessor(EOAccessor):
         nodes_matched = xml_utils.filter_pos_list(
             xml_utils.get_xpath_results(self._root, xpath, namespaces=self._namespaces),
         )
-        return len(nodes_matched) == 1
+        if nodes_matched is not None:
+            return len(nodes_matched) == 1
+        return False
 
     # docstr-coverage: inherited
     def is_variable(self, path: str) -> bool:
@@ -177,7 +175,9 @@ class XMLAnglesAccessor(EOAccessor):
         nodes_matched = xml_utils.filter_pos_list(
             xml_utils.get_xpath_results(self._root, xpath, namespaces=self._namespaces),
         )
-        return len(nodes_matched) == 1
+        if nodes_matched is not None:
+            return len(nodes_matched) == 1
+        return False
 
     def iter(self, path: str) -> Iterator[str]:
         """Has no functionality within this store"""
@@ -214,7 +214,7 @@ class XMLTPAccessor(EOAccessor):
             # do nothing
             pass
 
-    def get_shape(self, xpath: str) -> list[int]:
+    def _get_shape(self, xpath: str) -> list[int]:
         """
         This method is used to recover array shape from a given xpath node
         Parameters
@@ -230,8 +230,8 @@ class XMLTPAccessor(EOAccessor):
         list_ = xml_utils.get_xpath_results(self._root, xpath, namespaces=self._namespaces)
         return [len(list_), len(list_[0].text.split())]
 
-    def get_tie_points_data(self, path: str) -> xr.DataArray:
-        shape_y_x = self.get_shape(self._xmltp_value)
+    def _get_tie_points_data(self, path: str) -> xr.DataArray:
+        shape_y_x = self._get_shape(self._xmltp_value)
         resolution = float(xml_utils.get_xpath_results(self._root, path, namespaces=self._namespaces)[0].text)
         step = float(xml_utils.get_xpath_results(self._root, self._xmltp_step, namespaces=self._namespaces)[0].text)
         if path[-1] == "Y":
@@ -263,12 +263,13 @@ class XMLTPAccessor(EOAccessor):
 
         if self.status != AccessorStatus.OPEN:
             raise AccessorNotOpenError()
-        if not len(
-            xml_utils.filter_pos_list(xml_utils.get_xpath_results(self._root, key, namespaces=self._namespaces)),
-        ):
+        filtered: Optional[str] = xml_utils.filter_pos_list(
+            xml_utils.get_xpath_results(self._root, key, namespaces=self._namespaces)
+        )
+        if filtered is None or not len(filtered):
             raise KeyError(f"Incorrect xpath {key}")
 
-        return EOVariable(name=key, data=self.get_tie_points_data(key))
+        return EOVariable(name=key, data=self._get_tie_points_data(key))
 
     def __iter__(self) -> Iterator[str]:
         if self.status != AccessorStatus.OPEN:
@@ -279,7 +280,7 @@ class XMLTPAccessor(EOAccessor):
         if self.status != AccessorStatus.OPEN:
             raise AccessorNotOpenError()
         """Has no functionality within this store"""
-        return 2
+        return 0
 
     def __setitem__(self, key: str, value: Any) -> None:
         """Has no functionality within this store"""
@@ -295,10 +296,12 @@ class XMLTPAccessor(EOAccessor):
     def is_variable(self, path: str) -> bool:
         if self.status != AccessorStatus.OPEN:
             raise AccessorNotOpenError()
-        return (
-            len(xml_utils.filter_pos_list(xml_utils.get_xpath_results(self._root, path, namespaces=self._namespaces)))
-            == 1
+        filtered: Optional[str] = xml_utils.filter_pos_list(
+            xml_utils.get_xpath_results(self._root, path, namespaces=self._namespaces)
         )
+        if filtered is not None:
+            return len(filtered) == 1
+        return False
 
     def iter(self, path: str) -> Iterator[str]:
         """Has no functionality within this store"""
@@ -336,7 +339,10 @@ class XMLManifestAccessor(EOAccessor):
         """
         self.LOGGER.debug(f"Opening file {self.url}")
         if mode in ["w", "w+", "a"]:
-            pattern_infos = kwargs["path_template"]
+            try:
+                pattern_infos = kwargs["path_template"]
+            except KeyError as e:
+                raise TypeError(f"Missing configuration parameter : {e}")
             self._pattern_writer = PatternWriter.sync_writer(
                 self.url,
                 pattern_infos["template_folder"],
@@ -387,7 +393,7 @@ class XMLManifestAccessor(EOAccessor):
         from eopf.product import EOGroup
 
         if self._metada_mapping:
-            self._attrs = self.translate_attributes(self._metada_mapping)
+            self._attrs = self._translate_attributes(self._metada_mapping)
         else:
             # Todo provide short_name somewhere
             self._attrs = {}
@@ -395,7 +401,7 @@ class XMLManifestAccessor(EOAccessor):
         eog: EOGroup = EOGroup("product_metadata", attrs=self._attrs)
         return eog
 
-    def translate_attributes(self, attributes_dict: Any) -> Any:
+    def _translate_attributes(self, attributes_dict: Any) -> Any:
         """Used to convert values from metadata mapping
 
         Parameters
@@ -417,9 +423,12 @@ class XMLManifestAccessor(EOAccessor):
         for key, value in attributes_dict.items():
             if key == "id":
                 try:
-                    self._product_name = xml_utils.filter_pos_list(
-                        xml_utils.get_xpath_results(self._parsed_xml, value, self._namespaces),
+                    filtered = xml_utils.filter_pos_list(
+                        xml_utils.get_xpath_results(self._parsed_xml, value, self._namespaces)
                     )
+                    if filtered is None:
+                        raise XmlXpathError()
+                    self._product_name = filtered
                 except XmlXpathError:
                     # the xpath is not valid, a warning may be raised
                     # however, to allow reading fields from various xmls, as in the case of S2
@@ -428,12 +437,12 @@ class XMLManifestAccessor(EOAccessor):
 
             # Recursive call for nested dictionaries
             if isinstance(value, dict):
-                internal_dict[key] = self.translate_attributes(value)
+                internal_dict[key] = self._translate_attributes(value)
                 continue
 
             # Skip non-string formatted elements (list)
             if isinstance(value, list):
-                internal_dict[key] = self.translate_list_attributes(value, key)
+                internal_dict[key] = self._translate_list_attributes(value, key)
                 continue
 
             if isinstance(value, str) and ".nc:" in value:
@@ -465,7 +474,10 @@ class XMLManifestAccessor(EOAccessor):
                         raise XmlXpathError(f"No result for {value} in {self.url}")
                     if isinstance(xpath_result, list) and len(xpath_result) == 0:
                         raise XmlXpathError(f"No result for {value} in {self.url}")
-                    internal_dict[key] = xml_utils.filter_pos_list(xpath_result)
+                    if isinstance(xpath_result, list):
+                        internal_dict[key] = xml_utils.filter_pos_list(xpath_result)
+                    else:
+                        internal_dict[key] = None
                 except XmlXpathError:
                     # the xpath is not valid, a warning may be raised
                     # however, to allow reading fields from various xmls, as in the case of S2
@@ -474,7 +486,7 @@ class XMLManifestAccessor(EOAccessor):
                     self.LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
         return internal_dict
 
-    def translate_list_attributes(
+    def _translate_list_attributes(
         self,
         attributes_list: Union[List[Any], Dict[Any, Any]],
         global_key: Optional[str] = None,
@@ -505,21 +517,21 @@ class XMLManifestAccessor(EOAccessor):
                 continue
             if isinstance(idx, list):
                 # Recursive call for nested lists
-                local_dict[global_key] = self.translate_list_attributes(idx)
+                local_dict[global_key] = self._translate_list_attributes(idx)
                 continue
             if isinstance(idx, dict):
-                # Iterate over a dictionary ## maybe use local_dict[global_key] = translate_attributes(idx)
+                # Iterate over a dictionary ## maybe use local_dict[global_key] = _translate_attributes(idx)
                 # In order to cover nested dictionaries inside a list
                 for key, value in idx.items():
                     if key is None or value is None:
                         continue
 
                     if isinstance(value, list):
-                        local_dict[key] = self.translate_list_attributes(value)
+                        local_dict[key] = self._translate_list_attributes(value)
                         continue
 
                     if isinstance(value, dict):
-                        local_dict[key] = self.translate_attributes(value)
+                        local_dict[key] = self._translate_attributes(value)
                         continue
 
                     stac_conversion = self.stac_mapper(value)
@@ -607,7 +619,7 @@ class XMLManifestAccessor(EOAccessor):
 
         # open netcdf file and read the dims and shape of fist var
         try:
-            ncs = EONetCDFStore(str(file_path))
+            ncs = EONetCDFAccessor(str(file_path))
             ncs.open()
             var = ncs[list(ncs.iter("/"))[0]]
             if isinstance(var, EOVariable):
@@ -648,15 +660,13 @@ class XMLManifestAccessor(EOAccessor):
         text_formatter_name = Text.name
         optional_formatter_name = IsOptional.name
         procesing_history_name = ToProcessingHistory.name
-        sliced_geojson = ToSlicedGeoJson.name
-        sliced_bbox = ToSlicedBbox.name
         # parse the path
         formatter_name, formatter, xpath = EOFormatterFactory().get_formatter(path)
 
         if formatter_name is not None and formatter is not None:
             # Handle special formatters parameters (text, netcdf)
             # Use match from 3.10
-            if formatter_name in [procesing_history_name, sliced_geojson, sliced_bbox]:
+            if formatter_name in [procesing_history_name]:
                 return formatter.format(
                     (
                         self._get_single_xml_raw_data(xpath),
@@ -748,9 +758,7 @@ class XMLManifestAccessor(EOAccessor):
 
     def __len__(self) -> int:
         """Has no functionality within this store"""
-        if self.status != AccessorStatus.OPEN:
-            raise AccessorNotOpenError()
-        raise NotImplementedError()
+        return 0
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
         self.write_attrs(key, value.attrs)
@@ -1022,27 +1030,29 @@ class NDimensionalXPath:
         return array
 
 
-@EOAccessorFactory.register_accessor("xmlmultisource")
-class XMLMultiSourceAccessor(EOAccessor):
+@EOAccessorFactory.register_accessor("xmlmultifiles")
+class XMLMultipleFilesAccessor(EOAccessor):
     """Store representation to access multiple XML files and convert their fields in N-dimensional variables
 
-    Inherits from EOProductStore
+    Inherits from EOAccessor
 
     Parameters
     ----------
     url: str
-        path url or the target store
+        path url or the target accessor
 
     Attributes
     ----------
     url: str
-        url to the target store
+        url to the target accessor
     """
 
     def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__("")
         self._root: List[lxml.etree._ElementTree] = []
         self.urls: List[str] = [p for p in glob.iglob(url)]
+        if len(self.urls) == 0:
+            raise FileNotFoundError(f"No files found in {url}")
         self._source_order: List[str] = []
         self._target_type: Dict[str, Any] = {}
         self._is_array = False
@@ -1077,7 +1087,7 @@ class XMLMultiSourceAccessor(EOAccessor):
         """
         sorted_urls = []
         for src_id in self._source_order:
-            sorted_urls += [matching_url for matching_url in self.urls if src_id in matching_url]
+            sorted_urls += sorted([matching_url for matching_url in self.urls if src_id in matching_url])
         self.urls = sorted_urls
 
     def _decode_function_from_target_type(self) -> Callable[[lxml.etree._Element], Any]:
@@ -1139,8 +1149,11 @@ class XMLMultiSourceAccessor(EOAccessor):
         decode_function = self._decode_function_from_target_type()
         ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type["name"], self._target_type["default_value"])
         if len(ndarray.shape) == 0:
-            raise KeyError(f"{self.url} don't have {key} valid array")
+            raise KeyError(f"No values found for {key} in {self.urls}")
         return EOVariable(data=ndarray)
+
+    def __delitem__(self, key: str) -> None:
+        raise NotImplementedError()
 
     def __iter__(self) -> Iterator[str]:
         """Has no functionality within this store"""

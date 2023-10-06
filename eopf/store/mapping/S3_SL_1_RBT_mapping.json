@@ -711,8 +711,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -721,7 +720,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -739,8 +739,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -749,7 +748,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -767,8 +767,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -778,7 +777,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -796,8 +796,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -807,7 +806,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -825,8 +825,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -836,7 +835,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -854,8 +854,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -864,7 +863,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -882,8 +882,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -892,7 +891,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -910,8 +910,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -921,7 +920,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -939,8 +939,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -950,7 +949,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -968,8 +968,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -979,7 +978,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -997,8 +997,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -1007,7 +1006,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1025,8 +1025,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -1035,7 +1034,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1053,8 +1053,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1064,7 +1063,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1082,8 +1082,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1093,7 +1092,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1111,8 +1111,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1122,7 +1121,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -1140,8 +1140,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -1150,7 +1149,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1168,8 +1168,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -1178,7 +1177,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1196,8 +1196,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1207,7 +1206,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1225,8 +1225,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1236,7 +1235,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1254,8 +1254,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1265,7 +1264,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -1283,8 +1283,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -1293,7 +1292,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1311,8 +1311,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -1321,7 +1320,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1339,8 +1339,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1350,7 +1349,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1368,8 +1368,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1379,7 +1378,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1397,8 +1397,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1408,7 +1407,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -1426,8 +1426,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -1436,7 +1435,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1454,8 +1454,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -1464,7 +1463,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1482,8 +1482,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1493,7 +1492,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1511,8 +1511,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1522,7 +1521,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1540,8 +1540,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1551,7 +1550,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -1569,8 +1569,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -1579,7 +1578,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1597,8 +1597,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -1607,7 +1606,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1625,8 +1625,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1636,7 +1635,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1654,8 +1654,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1665,7 +1664,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1683,8 +1683,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1694,7 +1693,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -1712,8 +1712,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -1722,7 +1721,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1740,8 +1740,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -1750,7 +1749,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1768,8 +1768,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1779,7 +1778,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1797,8 +1797,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -1808,7 +1807,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1826,8 +1826,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1837,7 +1836,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -2019,8 +2019,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -2029,7 +2028,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2047,8 +2047,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -2057,7 +2056,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2075,8 +2075,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -2086,7 +2085,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -2104,8 +2104,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -2115,7 +2114,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2133,8 +2133,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -2144,7 +2143,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2162,8 +2162,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -2172,7 +2171,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2190,8 +2190,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -2200,7 +2199,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2218,8 +2218,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -2229,7 +2228,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -2247,8 +2247,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -2258,7 +2257,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2276,8 +2276,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -2287,7 +2286,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2305,8 +2305,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -2315,7 +2314,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2333,8 +2333,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -2343,7 +2342,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2361,8 +2361,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -2372,7 +2371,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -2390,8 +2390,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -2401,7 +2400,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2419,8 +2419,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -2430,7 +2429,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2448,8 +2448,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -2458,7 +2457,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2476,8 +2476,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -2486,7 +2485,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2504,8 +2504,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -2515,7 +2514,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -2533,8 +2533,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -2544,7 +2543,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2562,8 +2562,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -2573,7 +2572,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2591,8 +2591,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -2601,7 +2600,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2619,8 +2619,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -2629,7 +2628,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2647,8 +2647,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -2658,7 +2657,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -2676,8 +2676,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -2687,7 +2686,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2705,8 +2705,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -2716,7 +2715,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2734,8 +2734,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -2744,7 +2743,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2762,8 +2762,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -2772,7 +2771,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2790,8 +2790,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -2801,7 +2800,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -2819,8 +2819,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -2830,7 +2829,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2848,8 +2848,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -2859,7 +2858,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2877,8 +2877,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -2887,7 +2886,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2905,8 +2905,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -2915,7 +2914,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2933,8 +2933,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -2944,7 +2943,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -2962,8 +2962,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -2973,7 +2972,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2991,8 +2991,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -3002,7 +3001,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -3020,8 +3020,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -3030,7 +3029,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -3048,8 +3048,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -3058,7 +3057,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -3076,8 +3076,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3087,7 +3086,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -3105,8 +3105,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -3116,7 +3115,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -3134,8 +3134,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -3145,7 +3144,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -3163,15 +3163,15 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S1 (A stripe grid, nadir view)",
                 "scale_factor": 0.01785,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3189,15 +3189,15 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S2 (A stripe grid, nadir view)",
                 "scale_factor": 0.0145,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3215,15 +3215,15 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S3 (A stripe grid, nadir view)",
                 "scale_factor": 0.009,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3241,15 +3241,15 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S4 (A stripe grid, nadir view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3267,15 +3267,15 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S5 (A stripe grid, nadir view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3293,15 +3293,15 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S6 (A stripe grid, nadir view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3319,15 +3319,15 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S4 (B stripe grid, nadir view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3345,15 +3345,15 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S5 (B stripe grid, nadir view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3371,15 +3371,15 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S6 (B stripe grid, nadir view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3397,8 +3397,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3406,7 +3405,8 @@
                 "long_name": "gridded pixel brightness temperature for channel F2 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -3424,8 +3424,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3433,7 +3432,8 @@
                 "long_name": "gridded pixel brightness temperature for channel S7 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -3451,8 +3451,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3460,7 +3459,8 @@
                 "long_name": "gridded pixel brightness temperature for channel S8 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -3478,8 +3478,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3487,7 +3486,8 @@
                 "long_name": "gridded pixel brightness temperature for channel S9 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -3505,8 +3505,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3514,7 +3513,8 @@
                 "long_name": "gridded pixel brightness temperature for channel F1(1km F1 grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -3532,15 +3532,15 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S1 (A stripe grid, oblique view)",
                 "scale_factor": 0.01785,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3558,15 +3558,15 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S2 (A stripe grid, oblique view)",
                 "scale_factor": 0.0145,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3584,15 +3584,15 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S3 (A stripe grid, oblique view)",
                 "scale_factor": 0.009,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3610,15 +3610,15 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S4 (A stripe grid, oblique view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3636,15 +3636,15 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S5 (A stripe grid, oblique view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3662,15 +3662,15 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S6 (A stripe grid, oblique view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3688,15 +3688,15 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S4 (B stripe grid, oblique view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3714,15 +3714,15 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S5 (B stripe grid, oblique view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3740,15 +3740,15 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S6 (B stripe grid, oblique view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3766,8 +3766,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3775,7 +3774,8 @@
                 "long_name": "gridded pixel brightness temperature for channel F2 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -3793,8 +3793,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3802,7 +3801,8 @@
                 "long_name": "gridded pixel brightness temperature for channel S7 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -3820,8 +3820,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3829,7 +3828,8 @@
                 "long_name": "gridded pixel brightness temperature for channel S8 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -3847,8 +3847,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3856,7 +3855,8 @@
                 "long_name": "gridded pixel brightness temperature for channel S9 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -3874,8 +3874,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -3883,7 +3882,8 @@
                 "long_name": "gridded pixel brightness temperature for channel F1 (1km F1 grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -3901,15 +3901,15 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S1 (A stripe grid, nadir view)",
                 "scale_factor": 0.01785,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3927,15 +3927,15 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S2 (A stripe grid, nadir view)",
                 "scale_factor": 0.0145,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3953,15 +3953,15 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S3 (A stripe grid, nadir view)",
                 "scale_factor": 0.009,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3979,15 +3979,15 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S4 (A stripe grid, nadir view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4005,15 +4005,15 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S4 (B stripe grid, nadir view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4031,15 +4031,15 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S5 (A stripe grid, nadir view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4057,15 +4057,15 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S5 (B stripe grid, nadir view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4083,15 +4083,15 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S6 (A stripe grid, nadir view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4109,15 +4109,15 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S6 (B stripe grid, nadir view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4135,15 +4135,15 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S1 (A stripe grid, oblique view)",
                 "scale_factor": 0.01785,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4161,15 +4161,15 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S2 (A stripe grid, oblique view)",
                 "scale_factor": 0.0145,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4187,15 +4187,15 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S3 (A stripe grid, oblique view)",
                 "scale_factor": 0.009,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4213,15 +4213,15 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S4 (A stripe grid, oblique view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4239,15 +4239,15 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S4 (B stripe grid, oblique view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4265,15 +4265,15 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S5 (A stripe grid, oblique view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4291,15 +4291,15 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S5 (B stripe grid, oblique view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4317,15 +4317,15 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S6 (A stripe grid, oblique view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4343,15 +4343,15 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S6 (B stripe grid, oblique view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4369,8 +4369,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4378,7 +4377,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel F1 (1km F1 grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4396,8 +4396,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4405,7 +4404,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel F2 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4423,8 +4423,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4432,7 +4431,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel S7 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4450,8 +4450,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4459,7 +4458,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel S8 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4477,8 +4477,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4486,7 +4485,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel S9 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4504,8 +4504,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4513,7 +4512,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel F1 (1km F1 grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4531,8 +4531,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4540,7 +4539,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel F2 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4558,8 +4558,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4567,7 +4566,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel S7 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4585,8 +4585,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4594,7 +4593,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel S8 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4612,8 +4612,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -4621,7 +4620,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel S8 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -5059,8 +5059,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -5068,7 +5067,8 @@
                 "long_name": "probability of cloud in pixel (dual view)",
                 "scale_factor": 0.005,
                 "valid_max": 19900,
-                "valid_min": -20100
+                "valid_min": -20100,
+                "dtype": "<f8"
             }
         },
         {
@@ -5086,8 +5086,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -5095,7 +5094,8 @@
                 "long_name": "probability of cloud in pixel (single view)",
                 "scale_factor": 0.005,
                 "valid_max": 19900,
-                "valid_min": -20100
+                "valid_min": -20100,
+                "dtype": "<f8"
             }
         },
         {
@@ -5673,8 +5673,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -5682,7 +5681,8 @@
                 "long_name": "probability of cloud in pixel (dual view)",
                 "scale_factor": 0.005,
                 "valid_max": 19900,
-                "valid_min": -20100
+                "valid_min": -20100,
+                "dtype": "<f8"
             }
         },
         {
@@ -5700,8 +5700,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -5709,7 +5708,8 @@
                 "long_name": "probability of cloud in pixel (single view)",
                 "scale_factor": 0.005,
                 "valid_max": 19900,
-                "valid_min": -20100
+                "valid_min": -20100,
+                "dtype": "<f8"
             }
         },
         {

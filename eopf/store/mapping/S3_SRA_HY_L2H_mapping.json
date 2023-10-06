@@ -40,11 +40,10 @@
                 "standard_name": "height_above_reference_ellipsoid",
                 "add_offset": 700000.0,
                 "scale_factor": 0.0001,
-                "comment": "altitude of satellite above the reference ellipsoid"
+                "comment": "altitude of satellite above the reference ellipsoid",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "orb_alt_rate_20_c",
@@ -57,11 +56,10 @@
                 "units": "m/s",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "The reference surface for the orbital altitude rate is the combined mean_sea_surface/geoid surface. It is used to compute the Doppler correction on the altimeter range"
+                "comment": "The reference surface for the orbital altitude rate is the combined mean_sea_surface/geoid surface. It is used to compute the Doppler correction on the altimeter range",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "alt_20_ku",
@@ -75,11 +73,10 @@
                 "standard_name": "height_above_reference_ellipsoid",
                 "add_offset": 700000.0,
                 "scale_factor": 0.0001,
-                "comment": "altitude of satellite above the reference ellipsoid"
+                "comment": "altitude of satellite above the reference ellipsoid",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "orb_alt_rate_20_ku",
@@ -92,11 +89,10 @@
                 "units": "m/s",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "The reference surface for the orbital altitude rate is the combined mean_sea_surface/geoid surface. It is used to compute the Doppler correction on the altimeter range"
+                "comment": "The reference surface for the orbital altitude rate is the combined mean_sea_surface/geoid surface. It is used to compute the Doppler correction on the altimeter range",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "time_01",
@@ -255,11 +251,10 @@
                 "standard_name": "latitude",
                 "add_offset": 0.0,
                 "scale_factor": 1e-06,
-                "comment": "Positive latitude is North latitude, negative latitude is South latitude."
+                "comment": "Positive latitude is North latitude, negative latitude is South latitude.",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "lon_01",
@@ -272,11 +267,10 @@
                 "standard_name": "longitude",
                 "add_offset": 0.0,
                 "scale_factor": 1e-06,
-                "comment": "Negative longitude is East longitude relative to Greenwich meridian."
+                "comment": "Negative longitude is East longitude relative to Greenwich meridian.",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "lat_20_c",
@@ -289,11 +283,10 @@
                 "standard_name": "latitude",
                 "add_offset": 0.0,
                 "scale_factor": 1e-06,
-                "comment": "Positive latitude is North latitude, negative latitude is South latitude."
+                "comment": "Positive latitude is North latitude, negative latitude is South latitude.",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "lon_20_c",
@@ -306,11 +299,10 @@
                 "standard_name": "longitude",
                 "add_offset": 0.0,
                 "scale_factor": 1e-06,
-                "comment": "Negative longitude is East longitude relative to Greenwich meridian."
+                "comment": "Negative longitude is East longitude relative to Greenwich meridian.",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "lat_20_ku",
@@ -323,11 +315,10 @@
                 "standard_name": "latitude",
                 "add_offset": 0.0,
                 "scale_factor": 1e-06,
-                "comment": "Positive latitude is North latitude, negative latitude is South latitude."
+                "comment": "Positive latitude is North latitude, negative latitude is South latitude.",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "lon_20_ku",
@@ -340,11 +331,10 @@
                 "standard_name": "longitude",
                 "add_offset": 0.0,
                 "scale_factor": 1e-06,
-                "comment": "Negative longitude is East longitude relative to Greenwich meridian."
+                "comment": "Negative longitude is East longitude relative to Greenwich meridian.",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "agc_20_c",
@@ -357,11 +347,10 @@
                 "units": "dB",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "AGC corrected for instrumental errors (agc_cor_20_c). For SAR mode, closest value in time to the reference measurement"
+                "comment": "AGC corrected for instrumental errors (agc_cor_20_c). For SAR mode, closest value in time to the reference measurement",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "agc_qual_20_c",
@@ -390,11 +379,10 @@
                 "units": "dB",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "This scaling factor represents the backscatter coefficient for a waveform amplitude equal to 1. It is corrected for AGC instrumental errors (agc_cor_20_c) and internal calibration (sig0_cal_20_c)"
+                "comment": "This scaling factor represents the backscatter coefficient for a waveform amplitude equal to 1. It is corrected for AGC instrumental errors (agc_cor_20_c) and internal calibration (sig0_cal_20_c)",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "tracker_range_20_c",
@@ -407,11 +395,10 @@
                 "units": "m",
                 "add_offset": 700000.0,
                 "scale_factor": 0.0001,
-                "comment": "LRM mode : tracker range corrected for USO frequency drift (uso_cor_20_c), internal path (int_path_cor_20_c) and Doppler correction (dop_cor_l1b_20_c) SAR mode : reference range corrected for USO frequency drift (uso_cor_20_c) and internal path correction (int_path_cor_20_c)"
+                "comment": "LRM mode : tracker range corrected for USO frequency drift (uso_cor_20_c), internal path (int_path_cor_20_c) and Doppler correction (dop_cor_l1b_20_c) SAR mode : reference range corrected for USO frequency drift (uso_cor_20_c) and internal path correction (int_path_cor_20_c)",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "agc_20_ku",
@@ -424,11 +411,10 @@
                 "units": "dB",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "AGC corrected for instrumental errors (agc_cor_20_ku). For SAR mode, closest value in time to the reference measurement"
+                "comment": "AGC corrected for instrumental errors (agc_cor_20_ku). For SAR mode, closest value in time to the reference measurement",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "agc_qual_20_ku",
@@ -469,11 +455,10 @@
                 "units": "dB",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "This scaling factor represents the backscatter coefficient for a waveform amplitude equal to 1. It is corrected for AGC instrumental errors (agc_cor_20_ku) and internal calibration (sig0_cal_20_ku)"
+                "comment": "This scaling factor represents the backscatter coefficient for a waveform amplitude equal to 1. It is corrected for AGC instrumental errors (agc_cor_20_ku) and internal calibration (sig0_cal_20_ku)",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "tracker_range_20_ku",
@@ -486,11 +471,10 @@
                 "units": "m",
                 "add_offset": 700000.0,
                 "scale_factor": 0.0001,
-                "comment": "LRM mode : tracker range corrected for USO frequency drift (uso_cor_20_ku), internal path (int_path_cor_20_ku) and Doppler correction (dop_cor_l1b_20_ku) SAR mode : reference range corrected for USO frequency drift (uso_cor_20_ku) and internal path correction (int_path_cor_20_ku)"
+                "comment": "LRM mode : tracker range corrected for USO frequency drift (uso_cor_20_ku), internal path (int_path_cor_20_ku) and Doppler correction (dop_cor_l1b_20_ku) SAR mode : reference range corrected for USO frequency drift (uso_cor_20_ku) and internal path correction (int_path_cor_20_ku)",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "agc_20_plrm",
@@ -503,11 +487,10 @@
                 "units": "dB",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "AGC corrected for instrumental errors (agc_cor_20_plrm). For SAR mode, closest value in time to the reference measurement"
+                "comment": "AGC corrected for instrumental errors (agc_cor_20_plrm). For SAR mode, closest value in time to the reference measurement",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "agc_qual_20_plrm",
@@ -536,11 +519,10 @@
                 "units": "dB",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "This scaling factor represents the backscatter coefficient for a waveform amplitude equal to 1. It is corrected for AGC instrumental errors (agc_cor_20_plrm) and internal calibration (sig0_cal_20_plrm)"
+                "comment": "This scaling factor represents the backscatter coefficient for a waveform amplitude equal to 1. It is corrected for AGC instrumental errors (agc_cor_20_plrm) and internal calibration (sig0_cal_20_plrm)",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "tracker_range_20_plrm",
@@ -553,11 +535,10 @@
                 "units": "m",
                 "add_offset": 700000.0,
                 "scale_factor": 0.0001,
-                "comment": "LRM/PLRM mode : tracker range corrected for USO frequency drift (uso_cor_20_c), internal path (int_path_cor_20_plrm) and Doppler correction (dop_cor_l1b_20_plrm) SAR mode : reference range corrected for USO frequency drift (uso_cor_20_c) and internal path correction (int_path_cor_20_plrm)"
+                "comment": "LRM/PLRM mode : tracker range corrected for USO frequency drift (uso_cor_20_c), internal path (int_path_cor_20_plrm) and Doppler correction (dop_cor_l1b_20_plrm) SAR mode : reference range corrected for USO frequency drift (uso_cor_20_c) and internal path correction (int_path_cor_20_plrm)",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "amplitude_water_20_c",
@@ -570,11 +551,10 @@
                 "units": "count",
                 "add_offset": 0.0,
                 "scale_factor": 1e-06,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "epoch_water_20_c",
@@ -587,11 +567,10 @@
                 "units": "s",
                 "add_offset": 0.0,
                 "scale_factor": 1e-15,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "mqe_water_20_c",
@@ -604,11 +583,10 @@
                 "units": "count",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "number_of_iterations_water_20_c",
@@ -634,11 +612,10 @@
                 "quality_flag": "range_water_qual_20",
                 "add_offset": 700000.0,
                 "scale_factor": 0.0001,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : USO drift correction (uso_cor_20_c), internal path correction (int_path_cor_20_c), distance antenna-COG (cog_cor_01), Doppler correction (dop_cor_20_c), modeled instrumental errors correction (mod_instr_cor_range_01_c) and system bias"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : USO drift correction (uso_cor_20_c), internal path correction (int_path_cor_20_c), distance antenna-COG (cog_cor_01), Doppler correction (dop_cor_20_c), modeled instrumental errors correction (mod_instr_cor_range_01_c) and system bias",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "range_water_numval_01_c",
@@ -679,11 +656,10 @@
                 "units": "m",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Compression of high rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Compression of high rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "sig0_water_01_c",
@@ -698,11 +674,10 @@
                 "quality_flag": "sig0_water_qual_01_c",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : AGC instrumental errors correction, internal calibration correction, modeled instrumental errors correction, atmospheric attenuation correction and system bias."
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : AGC instrumental errors correction, internal calibration correction, modeled instrumental errors correction, atmospheric attenuation correction and system bias.",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "sig0_water_20_c",
@@ -717,11 +692,10 @@
                 "quality_flag": "sig0_water_qual_20_c",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : AGC instrumental errors correction (agc_cor_20_c), internal calibration correction (sig0_cal_20_c), modeled instrumental errors correction (mod_instr_cor_sig0_01_c), atmospheric attenuation correction (atm_cor_sig0_01_c) and system bias."
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : AGC instrumental errors correction (agc_cor_20_c), internal calibration correction (sig0_cal_20_c), modeled instrumental errors correction (mod_instr_cor_sig0_01_c), atmospheric attenuation correction (atm_cor_sig0_01_c) and system bias.",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "sig0_water_numval_01_c",
@@ -777,11 +751,10 @@
                 "units": "dB",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Compression of high rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Compression of high rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "sigmac_water_20_c",
@@ -794,11 +767,10 @@
                 "units": "s",
                 "add_offset": 0.0,
                 "scale_factor": 1e-15,
-                "comment": "LRM mode : ocean retracking, SAR mode : ocean retracking"
+                "comment": "LRM mode : ocean retracking, SAR mode : ocean retracking",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "swh_water_20_c",
@@ -813,11 +785,10 @@
                 "quality_flag": "swh_water_qual_20_c",
                 "add_offset": 0.0,
                 "scale_factor": 0.001,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : modeled instrumental errors correction (mod_instr_cor_swh_01_c) and system bias."
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : modeled instrumental errors correction (mod_instr_cor_swh_01_c) and system bias.",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "swh_water_numval_01_c",
@@ -858,11 +829,10 @@
                 "units": "m",
                 "add_offset": 0.0,
                 "scale_factor": 0.001,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Compression of high rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Compression of high rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "thermal_noise_water_20_c",
@@ -875,11 +845,10 @@
                 "units": "count",
                 "add_offset": 0.0,
                 "scale_factor": 1e-06,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "interpolated_c_band_range_water_20_ku",
@@ -893,11 +862,10 @@
                 "quality_flag": "range_water_qual_20_c",
                 "add_offset": 700000.0,
                 "scale_factor": 0.0001,
-                "comment": "C-band altimeter range value used to compute the Ku-band altimeter ionospheric correction (iono_cor_alt_20_ku) "
+                "comment": "C-band altimeter range value used to compute the Ku-band altimeter ionospheric correction (iono_cor_alt_20_ku) ",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "off_nadir_angle_wf_water_20_ku",
@@ -910,11 +878,10 @@
                 "units": "degrees^2",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "amplitude_water_20_ku",
@@ -927,11 +894,10 @@
                 "units": "count",
                 "add_offset": 0.0,
                 "scale_factor": 1e-06,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "epoch_water_20_ku",
@@ -944,11 +910,10 @@
                 "units": "s",
                 "add_offset": 0.0,
                 "scale_factor": 1e-15,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "mqe_water_20_ku",
@@ -961,11 +926,10 @@
                 "units": "count",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "number_of_iterations_water_20_ku",
@@ -991,11 +955,10 @@
                 "quality_flag": "range_water_qual_20_ku",
                 "add_offset": 700000.0,
                 "scale_factor": 0.0001,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : USO drift correction (uso_cor_20_ku), internal path correction (int_path_cor_20_ku), distance antenna-COG (cog_cor_01), Doppler correction (dop_cor_20_ku), modeled instrumental errors correction (mod_instr_cor_range_01_ku) and system bias"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : USO drift correction (uso_cor_20_ku), internal path correction (int_path_cor_20_ku), distance antenna-COG (cog_cor_01), Doppler correction (dop_cor_20_ku), modeled instrumental errors correction (mod_instr_cor_range_01_ku) and system bias",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "range_water_numval_01_ku",
@@ -1036,11 +999,10 @@
                 "units": "m",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Compression of high rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Compression of high rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "sig0_water_01_ku",
@@ -1055,11 +1017,10 @@
                 "quality_flag": "sig0_water_qual_01_ku",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : AGC instrumental errors correction, internal calibration correction, modeled instrumental errors correction, atmospheric attenuation correction and system bias."
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : AGC instrumental errors correction, internal calibration correction, modeled instrumental errors correction, atmospheric attenuation correction and system bias.",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "sig0_water_20_ku",
@@ -1074,11 +1035,10 @@
                 "quality_flag": "sig0_water_qual_20_ku",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : AGC instrumental errors correction (agc_cor_20_ku), internal calibration correction (sig0_cal_20_ku), modeled instrumental errors correction (mod_instr_cor_sig0_01_ku), atmospheric attenuation correction (atm_cor_sig0_01_ku) and system bias."
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : AGC instrumental errors correction (agc_cor_20_ku), internal calibration correction (sig0_cal_20_ku), modeled instrumental errors correction (mod_instr_cor_sig0_01_ku), atmospheric attenuation correction (atm_cor_sig0_01_ku) and system bias.",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "sig0_water_numval_01_ku",
@@ -1134,11 +1094,10 @@
                 "units": "dB",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Compression of high-rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Compression of high-rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "sigmac_water_20_ku",
@@ -1151,11 +1110,10 @@
                 "units": "s",
                 "add_offset": 0.0,
                 "scale_factor": 1e-15,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "swh_water_20_ku",
@@ -1170,11 +1128,10 @@
                 "quality_flag": "swh_water_qual_20_ku",
                 "add_offset": 0.0,
                 "scale_factor": 0.001,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : modeled instrumental errors correction (mod_instr_cor_swh_01_ku) and system bias."
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : modeled instrumental errors correction (mod_instr_cor_swh_01_ku) and system bias.",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "swh_water_numval_01_ku",
@@ -1215,11 +1172,10 @@
                 "units": "m",
                 "add_offset": 0.0,
                 "scale_factor": 0.001,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Compression of high-rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Compression of high-rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "thermal_noise_water_20_ku",
@@ -1232,11 +1188,10 @@
                 "units": "count",
                 "add_offset": 0.0,
                 "scale_factor": 1e-06,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "off_nadir_angle_wf_water_20_plrm",
@@ -1249,11 +1204,10 @@
                 "units": "degrees^2",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "amplitude_water_20_plrm",
@@ -1265,11 +1219,10 @@
                 "long_name": "Amplitude from water retracking (FFT power unit) at 20Hz PLRM Ku band",
                 "units": "count",
                 "add_offset": 0.0,
-                "scale_factor": 0.0001
+                "scale_factor": 0.0001,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "epoch_water_20_plrm",
@@ -1282,11 +1235,10 @@
                 "units": "s",
                 "add_offset": 0.0,
                 "scale_factor": 1e-15,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "mqe_water_20_plrm",
@@ -1299,11 +1251,10 @@
                 "units": "count",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "number_of_iterations_water_20_plrm",
@@ -1329,11 +1280,10 @@
                 "quality_flag": "range_water_qual_20_plrm",
                 "add_offset": 700000.0,
                 "scale_factor": 0.0001,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : USO drift correction (uso_cor_20_c), internal path correction (int_path_cor_20_plrm), distance antenna-COG (cog_cor_01), Doppler correction (dop_cor_20_plrm), modeled instrumental errors correction (mod_instr_cor_range_01_plrm) and system bias"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : USO drift correction (uso_cor_20_c), internal path correction (int_path_cor_20_plrm), distance antenna-COG (cog_cor_01), Doppler correction (dop_cor_20_plrm), modeled instrumental errors correction (mod_instr_cor_range_01_plrm) and system bias",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "range_water_numval_01_plrm",
@@ -1374,11 +1324,10 @@
                 "units": "m",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Compression of high-rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Compression of high-rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "sig0_water_01_plrm",
@@ -1393,11 +1342,10 @@
                 "quality_flag": "sig0_water_qual_01_plrm",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : AGC instrumental errors correction, internal calibration correction, modeled instrumental errors correction, atmospheric attenuation correction and system bias."
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : AGC instrumental errors correction, internal calibration correction, modeled instrumental errors correction, atmospheric attenuation correction and system bias.",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "sig0_water_20_plrm",
@@ -1412,11 +1360,10 @@
                 "quality_flag": "sig0_water_qual_20_plrm",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : AGC instrumental errors correction (agc_cor_20_plrm), internal calibration correction (sig0_cal_20_plrm), modeled instrumental errors correction (mod_instr_cor_sig0_01_plrm), atmospheric attenuation correction (atm_cor_sig0_01_plrm) and system bias."
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : AGC instrumental errors correction (agc_cor_20_plrm), internal calibration correction (sig0_cal_20_plrm), modeled instrumental errors correction (mod_instr_cor_sig0_01_plrm), atmospheric attenuation correction (atm_cor_sig0_01_plrm) and system bias.",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "sig0_water_numval_01_plrm",
@@ -1472,11 +1419,10 @@
                 "units": "dB",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Compression of high-rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Compression of high-rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "sigmac_water_20_plrm",
@@ -1488,11 +1434,10 @@
                 "long_name": "Composite Sigma from water retracking at 20Hz PLRM Ku band",
                 "units": "s",
                 "add_offset": 0.0,
-                "scale_factor": 1e-15
+                "scale_factor": 1e-15,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "swh_water_20_plrm",
@@ -1507,11 +1452,10 @@
                 "quality_flag": "swh_water_qual_20_plrm",
                 "add_offset": 0.0,
                 "scale_factor": 0.001,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : modeled instrumental errors correction (mod_instr_cor_swh_01_plrm) and system bias."
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Instrumental corrections included : modeled instrumental errors correction (mod_instr_cor_swh_01_plrm) and system bias.",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "swh_water_numval_01_plrm",
@@ -1552,11 +1496,10 @@
                 "units": "m",
                 "add_offset": 0.0,
                 "scale_factor": 0.001,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Compression of high-rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking. Compression of high-rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "thermal_noise_water_20_plrm",
@@ -1569,11 +1512,10 @@
                 "units": "count",
                 "add_offset": 0.0,
                 "scale_factor": 1e-06,
-                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking"
+                "comment": "LRM mode : ocean retracking, SAR mode : coastal retracking",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "elevation_ocog_20_ku",
@@ -1586,11 +1528,10 @@
                 "units": "m",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "LRM mode : OCOG (ice-1) retracking, SAR mode : OCOG (ice-1) retracking. Instrumental corrections included : USO drift correction (uso_cor_[x1]_[x2]), internal path correction (int_path_cor_[x1]_[x2]), distance antenna-COG (cog_cor_[x1]_[x2]) and Doppler slope correction (dop_slope_cor_[x1]_[x2]). Geophysical corrections included: GIM-derived ionospheric correction on Ku band (iono_cor_gim_[x1]_ku), model dry tropospheric correction (mod_dry_tropo_cor_meas_altitude_[x1]_[x2]),  model wet tropospheric correction (mod_wet_tropo_cor_meas_altitude_[x1]_[x2]), solid earth tide height (solid_earth_tide_[x1]_[x2]), geocentric ocean tide height solution 2 = FES (ocean_tide_sol2_[x1]_[x2] on ocean/semi-enclosed seas only), geocentric pole tide height (pole_tide_[x1]_[x2]), ocean loading tide solution 2 = FES (load_tide_sol2_[x1]_[x2] on land only), inverted barometer height correction (inv_bar_cor_[x1] on ocean/semi-enclosed seas only), high frequency fluctuations of the sea surface topography (hf_fluct_cor_[x1] for NTC/STC products only, on ocean/semi-enclosed seas only). A height slope correction is applied."
+                "comment": "LRM mode : OCOG (ice-1) retracking, SAR mode : OCOG (ice-1) retracking. Instrumental corrections included : USO drift correction (uso_cor_[x1]_[x2]), internal path correction (int_path_cor_[x1]_[x2]), distance antenna-COG (cog_cor_[x1]_[x2]) and Doppler slope correction (dop_slope_cor_[x1]_[x2]). Geophysical corrections included: GIM-derived ionospheric correction on Ku band (iono_cor_gim_[x1]_ku), model dry tropospheric correction (mod_dry_tropo_cor_meas_altitude_[x1]_[x2]),  model wet tropospheric correction (mod_wet_tropo_cor_meas_altitude_[x1]_[x2]), solid earth tide height (solid_earth_tide_[x1]_[x2]), geocentric ocean tide height solution 2 = FES (ocean_tide_sol2_[x1]_[x2] on ocean/semi-enclosed seas only), geocentric pole tide height (pole_tide_[x1]_[x2]), ocean loading tide solution 2 = FES (load_tide_sol2_[x1]_[x2] on land only), inverted barometer height correction (inv_bar_cor_[x1] on ocean/semi-enclosed seas only), high frequency fluctuations of the sea surface topography (hf_fluct_cor_[x1] for NTC/STC products only, on ocean/semi-enclosed seas only). A height slope correction is applied.",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "range_ocog_20_c",
@@ -1603,11 +1544,10 @@
                 "units": "m",
                 "add_offset": 700000.0,
                 "scale_factor": 0.0001,
-                "comment": "SAR mode : OCOG retracking. Instrumental corrections included : USO drift correction (uso_cor_20_c), internal path correction (int_path_cor_20_c), distance antenna-COG"
+                "comment": "SAR mode : OCOG retracking. Instrumental corrections included : USO drift correction (uso_cor_20_c), internal path correction (int_path_cor_20_c), distance antenna-COG",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "range_ocog_20_ku",
@@ -1620,11 +1560,10 @@
                 "units": "m",
                 "add_offset": 700000.0,
                 "scale_factor": 0.0001,
-                "comment": "SAR mode : OCOG retracking. Instrumental corrections included : USO drift correction (uso_cor_20_ku), internal path correction (int_path_cor_20_ku), distance antenna-COG"
+                "comment": "SAR mode : OCOG retracking. Instrumental corrections included : USO drift correction (uso_cor_20_ku), internal path correction (int_path_cor_20_ku), distance antenna-COG",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "range_sea_ice_20_ku",
@@ -1637,11 +1576,10 @@
                 "units": "m",
                 "add_offset": 700000.0,
                 "scale_factor": 0.0001,
-                "comment": "SAR mode only : sea-ice margin retracking. Instrumental corrections included : USO drift correction (uso_cor_20_ku), internal path correction (int_path_cor_20_ku), distance antenna-COG and Doppler slope correction (dop_slope_cor_20_ku)"
+                "comment": "SAR mode only : sea-ice margin retracking. Instrumental corrections included : USO drift correction (uso_cor_20_ku), internal path correction (int_path_cor_20_ku), distance antenna-COG and Doppler slope correction (dop_slope_cor_20_ku)",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "sig0_sea_ice_sheet_20_ku",
@@ -1655,11 +1593,10 @@
                 "standard_name": "surface_backwards_scattering_coefficient_of_radar_wave",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "SAR mode only : sea-ice margin retracking. Instrumental corrections included : AGC instrumental errors correction (agc_cor_20_ku) and internal calibration correction (sig0_cal_20_ku)"
+                "comment": "SAR mode only : sea-ice margin retracking. Instrumental corrections included : AGC instrumental errors correction (agc_cor_20_ku) and internal calibration correction (sig0_cal_20_ku)",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "surf_type_class_20_ku",
@@ -1692,11 +1629,10 @@
                 "scale_factor": 0.0001,
                 "comment": "computed at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag",
                 "source": "European Centre for Medium Range Weather Forecast",
-                "institution": "ECMWF"
+                "institution": "ECMWF",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "mod_dry_tropo_cor_meas_altitude_01",
@@ -1712,11 +1648,10 @@
                 "scale_factor": 0.0001,
                 "comment": "computed from 3D meteorological model at measurement altitude, at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag. A dry tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for dry tropospheric delays of the radar pulse",
                 "source": "European Centre for Medium Range Weather Forecast",
-                "institution": "ECMWF"
+                "institution": "ECMWF",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "mod_dry_tropo_cor_zero_altitude_01",
@@ -1732,11 +1667,10 @@
                 "scale_factor": 0.0001,
                 "comment": "computed from 3D meteorological model at zero altitude, at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag. A dry tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for dry tropospheric delays of the radar pulse",
                 "source": "European Centre for Medium Range Weather Forecast",
-                "institution": "ECMWF"
+                "institution": "ECMWF",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "mod_wet_tropo_cor_meas_altitude_01",
@@ -1752,11 +1686,10 @@
                 "scale_factor": 0.0001,
                 "comment": "computed from 3D meteorological model at measurement altitude, at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag. A wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric delays of the radar pulse",
                 "source": "European Centre for Medium Range Weather Forecast",
-                "institution": "ECMWF"
+                "institution": "ECMWF",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "mod_wet_tropo_cor_zero_altitude_01",
@@ -1772,11 +1705,10 @@
                 "scale_factor": 0.0001,
                 "comment": "computed from 3D meteorological model at zero altitude, at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag. A wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric delays of the radar pulse",
                 "source": "European Centre for Medium Range Weather Forecast",
-                "institution": "ECMWF"
+                "institution": "ECMWF",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "atm_cor_sig0_01_c",
@@ -1788,11 +1720,10 @@
                 "long_name": "atmospheric attenuation correction on the backscatter coefficient at 1Hz C band",
                 "units": "dB",
                 "add_offset": 0.0,
-                "scale_factor": 0.01
+                "scale_factor": 0.01,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "sea_state_bias_01_c",
@@ -1808,11 +1739,10 @@
                 "scale_factor": 0.0001,
                 "comment": "A sea state bias correction must be added (negative value) to the instrument range to correct this range measurement for roughness delays of the radar pulse.",
                 "source": "Empirical solution fitted on Jason-2 GDR_C data",
-                "institution": "CNES"
+                "institution": "CNES",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "atm_cor_sig0_01_ku",
@@ -1824,11 +1754,10 @@
                 "long_name": "atmospheric attenuation correction on the backscatter coefficient at 1Hz Ku band",
                 "units": "dB",
                 "add_offset": 0.0,
-                "scale_factor": 0.01
+                "scale_factor": 0.01,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "comp_wet_tropo_cor_01_ku",
@@ -1842,11 +1771,10 @@
                 "standard_name": "altimeter_range_correction_due_to_wet_troposphere",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "computed at the altimeter time-tag from radiometer or model corrections over areas where the radiometer wet troposphere correction is missing or supposed invalid due to the proximity of emerged lands, coastal areas and/or radiometer gaps in open oceans. A wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric delays of the radar pulse"
+                "comment": "computed at the altimeter time-tag from radiometer or model corrections over areas where the radiometer wet troposphere correction is missing or supposed invalid due to the proximity of emerged lands, coastal areas and/or radiometer gaps in open oceans. A wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric delays of the radar pulse",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "iono_cor_alt_20_ku",
@@ -1862,11 +1790,10 @@
                 "scale_factor": 0.0001,
                 "comment": "An ionospheric correction must be added (negative value) to the instrument range to correct this range measurement for ionospheric delays of the radar pulse. This correction is valid over ocean surfaces only",
                 "source": "SRAL",
-                "institution": "TAS"
+                "institution": "TAS",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "iono_cor_alt_filtered_01_ku",
@@ -1882,11 +1809,10 @@
                 "scale_factor": 0.0001,
                 "comment": "An ionospheric correction must be added (negative value) to the instrument range to correct this range measurement for ionospheric delays of the radar pulse. This correction is valid over ocean surfaces only",
                 "source": "SRAL",
-                "institution": "TAS"
+                "institution": "TAS",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "iono_cor_gim_01_ku",
@@ -1901,11 +1827,10 @@
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
                 "comment": "An ionospheric correction must be added (negative value) to the instrument range to correct this range measurement for ionospheric delays of the radar pulse.",
-                "institution": "NASA/JPL"
+                "institution": "NASA/JPL",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "rad_wet_tropo_cor_01_ku",
@@ -1921,11 +1846,10 @@
                 "scale_factor": 0.0001,
                 "comment": "A wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric delays of the radar pulse. This correction is valid over ocean surfaces only",
                 "source": "MWR",
-                "institution": "CASA"
+                "institution": "CASA",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "rad_wet_tropo_cor_sst_gam_01_ku",
@@ -1939,11 +1863,10 @@
                 "standard_name": "altimeter_range_correction_due_to_wet_troposphere",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "computed at the altimeter time-tag from the radiometer brightness temperatures, the Ku-band backscatter coefficient, the sea surface temperature and the lapse rate (decreasing rate of the atmosphere temperature with altitude). A wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric delays of the radar pulse "
+                "comment": "computed at the altimeter time-tag from the radiometer brightness temperatures, the Ku-band backscatter coefficient, the sea surface temperature and the lapse rate (decreasing rate of the atmosphere temperature with altitude). A wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric delays of the radar pulse ",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "sea_state_bias_01_ku",
@@ -1959,11 +1882,10 @@
                 "scale_factor": 0.0001,
                 "comment": "A sea state bias correction must be added (negative value) to the instrument range to correct this range measurement for roughness delays of the radar pulse.",
                 "source": "Empirical solution fitted on Jason-2 GDR_C data",
-                "institution": "CNES"
+                "institution": "CNES",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "atm_cor_sig0_01_plrm",
@@ -1975,11 +1897,10 @@
                 "long_name": "atmospheric attenuation correction on the backscatter coefficient at 1Hz PLRM Ku band",
                 "units": "dB",
                 "add_offset": 0.0,
-                "scale_factor": 0.01
+                "scale_factor": 0.01,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "comp_wet_tropo_cor_01_plrm",
@@ -1993,11 +1914,10 @@
                 "standard_name": "altimeter_range_correction_due_to_wet_troposphere",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "computed at the altimeter time-tag from radiometer or model corrections over areas where the radiometer wet troposphere correction is missing or supposed invalid due to the proximity of emerged lands, coastal areas and/or radiometer gaps in open oceans. A wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric delays of the radar pulse"
+                "comment": "computed at the altimeter time-tag from radiometer or model corrections over areas where the radiometer wet troposphere correction is missing or supposed invalid due to the proximity of emerged lands, coastal areas and/or radiometer gaps in open oceans. A wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric delays of the radar pulse",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "iono_cor_alt_20_plrm",
@@ -2013,11 +1933,10 @@
                 "scale_factor": 0.0001,
                 "comment": "An ionospheric correction must be added (negative value) to the instrument range to correct this range measurement for ionospheric delays of the radar pulse. This correction is valid over ocean surfaces only",
                 "source": "SRAL",
-                "institution": "TAS"
+                "institution": "TAS",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "iono_cor_alt_filtered_01_plrm",
@@ -2033,11 +1952,10 @@
                 "scale_factor": 0.0001,
                 "comment": "An ionospheric correction must be added (negative value) to the instrument range to correct this range measurement for ionospheric delays of the radar pulse. This correction is valid over ocean surfaces only",
                 "source": "SRAL",
-                "institution": "TAS"
+                "institution": "TAS",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "rad_wet_tropo_cor_01_plrm",
@@ -2053,11 +1971,10 @@
                 "scale_factor": 0.0001,
                 "comment": "A wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric delays of the radar pulse. This correction is valid over ocean surfaces only",
                 "source": "MWR",
-                "institution": "CASA"
+                "institution": "CASA",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "rad_wet_tropo_cor_sst_gam_01_plrm",
@@ -2071,11 +1988,10 @@
                 "standard_name": "altimeter_range_correction_due_to_wet_troposphere",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "computed at the altimeter time-tag from the radiometer brightness temperature, the Ku-band backscatter coefficient, the sea surface temperature and the lapse rate (decreasing rate of the atmosphere temperature with altitude). A wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric delays of the radar pulse "
+                "comment": "computed at the altimeter time-tag from the radiometer brightness temperature, the Ku-band backscatter coefficient, the sea surface temperature and the lapse rate (decreasing rate of the atmosphere temperature with altitude). A wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric delays of the radar pulse ",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "sea_state_bias_01_plrm",
@@ -2091,11 +2007,10 @@
                 "scale_factor": 0.0001,
                 "comment": "A sea state bias correction must be added (negative value) to the instrument range to correct this range measurement for roughness delays of the radar pulse.",
                 "source": "Empirical solution fitted on Jason-2 GDR_C data",
-                "institution": "CNES"
+                "institution": "CNES",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "echo_sample_ind",
@@ -2140,11 +2055,10 @@
                 "units": "percent",
                 "scale_factor": 0.01,
                 "offset": 0.0,
-                "coordinates": "lon_20_ku lat_20_ku"
+                "coordinates": "lon_20_ku lat_20_ku",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "kurt_stack_20_ku",
@@ -2157,11 +2071,10 @@
                 "units": "count",
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
-                "coordinates": "lon_20_ku lat_20_ku"
+                "coordinates": "lon_20_ku lat_20_ku",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "max_loc_stack_20_ku",
@@ -2174,11 +2087,10 @@
                 "units": "rad",
                 "scale_factor": 1e-06,
                 "add_offset": 1.57,
-                "coordinates": "lon_20_ku  lat_20_ku"
+                "coordinates": "lon_20_ku  lat_20_ku",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "max_stack_20_ku",
@@ -2216,11 +2128,10 @@
                 "units": "count",
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
-                "coordinates": "lon_20_ku lat_20_ku"
+                "coordinates": "lon_20_ku lat_20_ku",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "stdev_stack_20_ku",
@@ -2233,11 +2144,10 @@
                 "units": "rad",
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
-                "coordinates": "lon_20_ku lat_20_ku"
+                "coordinates": "lon_20_ku lat_20_ku",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "wf_sample_ind",
@@ -2261,11 +2171,10 @@
                 "scale_factor": 0.001,
                 "add_offset": 0.0,
                 "units": "count",
-                "comment": "LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPRW effect"
+                "comment": "LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPRW effect",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "waveform_20_ku",
@@ -2278,11 +2187,10 @@
                 "scale_factor": 0.001,
                 "add_offset": 0.0,
                 "units": "count",
-                "comment": "LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPRW effect"
+                "comment": "LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPRW effect",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "waveform_20_plrm",
@@ -2295,11 +2203,10 @@
                 "scale_factor": 0.001,
                 "add_offset": 0.0,
                 "units": "count",
-                "comment": "LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode PLRM Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPRW effect"
+                "comment": "LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode PLRM Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPRW effect",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "acq_stat_20_c",
@@ -2915,11 +2822,10 @@
                 "units": "count",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "value between 0 and 1"
+                "comment": "value between 0 and 1",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "instr_op_mode_20_ku",
@@ -2965,11 +2871,10 @@
                 "units": "count",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "value between 0 and 1"
+                "comment": "value between 0 and 1",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "open_sea_ice_flag_01_ku",
@@ -3001,11 +2906,10 @@
                 "units": "count",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "value between 0 and 1"
+                "comment": "value between 0 and 1",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "peakiness_1_20_ku",
@@ -3018,11 +2922,10 @@
                 "units": "count",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "peakiness as computed for the ENVISAT mission"
+                "comment": "peakiness as computed for the ENVISAT mission",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "peakiness_2_20_ku",
@@ -3035,11 +2938,10 @@
                 "units": "count",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "peakiness from Laxon's derivation"
+                "comment": "peakiness from Laxon's derivation",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "rain_flag_01_ku",
@@ -3091,11 +2993,10 @@
                 "units": "count",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "value between 0 and 1"
+                "comment": "value between 0 and 1",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "instr_op_mode_20_c",
@@ -3141,11 +3042,10 @@
                 "units": "count",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "peakiness as computed for the ENVISAT mission"
+                "comment": "peakiness as computed for the ENVISAT mission",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "peakiness_2_20_c",
@@ -3158,11 +3058,10 @@
                 "units": "count",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "peakiness from Laxon's derivation"
+                "comment": "peakiness from Laxon's derivation",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "climato_use_flag_01_plrm",
@@ -3190,11 +3089,10 @@
                 "units": "count",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "value between 0 and 1"
+                "comment": "value between 0 and 1",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "multi_year_ice_class_01_plrm",
@@ -3207,11 +3105,10 @@
                 "units": "count",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "value between 0 and 1"
+                "comment": "value between 0 and 1",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "open_sea_ice_flag_01_plrm",
@@ -3243,11 +3140,10 @@
                 "units": "count",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "value between 0 and 1"
+                "comment": "value between 0 and 1",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "peakiness_1_20_plrm",
@@ -3260,11 +3156,10 @@
                 "units": "count",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "peakiness as computed for the ENVISAT mission"
+                "comment": "peakiness as computed for the ENVISAT mission",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "rain_flag_01_plrm",
@@ -3296,11 +3191,10 @@
                 "units": "count",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "value between 0 and 1"
+                "comment": "value between 0 and 1",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "cog_cor_01",
@@ -3312,11 +3206,10 @@
                 "long_name": "distance antenna-COG correction on altimeter range at 1Hz",
                 "units": "m",
                 "add_offset": 0.0,
-                "scale_factor": 0.0001
+                "scale_factor": 0.0001,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "agc_cor_20_c",
@@ -3328,11 +3221,10 @@
                 "long_name": "correction for instrumental errors on AGC at 20Hz C band",
                 "units": "dB",
                 "add_offset": 0.0,
-                "scale_factor": 0.01
+                "scale_factor": 0.01,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "dop_cor_20_c",
@@ -3345,11 +3237,10 @@
                 "units": "m",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "nadir doppler correction on the altimeter range"
+                "comment": "nadir doppler correction on the altimeter range",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "int_path_cor_20_c",
@@ -3362,11 +3253,10 @@
                 "units": "m",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "internal calibration correction on the altimeter range"
+                "comment": "internal calibration correction on the altimeter range",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "mod_instr_cor_range_01_c",
@@ -3378,11 +3268,10 @@
                 "long_name": "modeled instrumental correction on the altimeter range at 1Hz C band",
                 "units": "m",
                 "add_offset": 0.0,
-                "scale_factor": 0.0001
+                "scale_factor": 0.0001,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "mod_instr_cor_sig0_01_c",
@@ -3394,11 +3283,10 @@
                 "long_name": "modeled instrumental correction on the backscatter coefficient at 1Hz C band",
                 "units": "dB",
                 "add_offset": 0.0,
-                "scale_factor": 0.01
+                "scale_factor": 0.01,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "mod_instr_cor_swh_01_c",
@@ -3410,11 +3298,10 @@
                 "long_name": "modeled instrumental correction on the significant wave height at 1Hz C band",
                 "units": "m",
                 "add_offset": 0.0,
-                "scale_factor": 0.001
+                "scale_factor": 0.001,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "net_instr_cor_range_20_c",
@@ -3427,11 +3314,10 @@
                 "units": "m",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "sum of distance antenna-COG, USO drift correction (uso_cor_20_c), internal path correction (int_path_cor_20_c), L2 Doppler correction update (dop_cor_20_c - dop_cor_l1b_20_c), modeled instrumental errors correction (mod_instr_cor_range_01_c) and system bias"
+                "comment": "sum of distance antenna-COG, USO drift correction (uso_cor_20_c), internal path correction (int_path_cor_20_c), L2 Doppler correction update (dop_cor_20_c - dop_cor_l1b_20_c), modeled instrumental errors correction (mod_instr_cor_range_01_c) and system bias",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "net_instr_cor_sig0_20_c",
@@ -3444,11 +3330,10 @@
                 "units": "dB",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "sum of AGC instrumental errors correction (agc_cor_20_c), internal calibration correction (sig0_cal_20_c), modeled instrumental errors correction (mod_instr_cor_sig0_01_c) and system bias."
+                "comment": "sum of AGC instrumental errors correction (agc_cor_20_c), internal calibration correction (sig0_cal_20_c), modeled instrumental errors correction (mod_instr_cor_sig0_01_c) and system bias.",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "net_instr_cor_swh_20_c",
@@ -3461,11 +3346,10 @@
                 "units": "m",
                 "add_offset": 0.0,
                 "scale_factor": 0.001,
-                "comment": "sum of modeled instrumental errors correction (mod_instr_cor_swh_01_c) and system bias"
+                "comment": "sum of modeled instrumental errors correction (mod_instr_cor_swh_01_c) and system bias",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "sig0_cal_20_c",
@@ -3477,11 +3361,10 @@
                 "long_name": "internal calibration correction on the backscatter coefficient at 20Hz C band",
                 "units": "dB",
                 "add_offset": 0.0,
-                "scale_factor": 0.01
+                "scale_factor": 0.01,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "uso_cor_20_c",
@@ -3494,11 +3377,10 @@
                 "units": "m",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "correction of the USO frequency drift on the altimeter range"
+                "comment": "correction of the USO frequency drift on the altimeter range",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "agc_cor_20_ku",
@@ -3510,11 +3392,10 @@
                 "long_name": "correction for instrumental errors on AGC at 20Hz Ku band",
                 "units": "dB",
                 "add_offset": 0.0,
-                "scale_factor": 0.01
+                "scale_factor": 0.01,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "dop_cor_20_ku",
@@ -3527,11 +3408,10 @@
                 "units": "m",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "nadir doppler correction on the altimeter range"
+                "comment": "nadir doppler correction on the altimeter range",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "int_path_cor_20_ku",
@@ -3544,11 +3424,10 @@
                 "units": "m",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "internal calibration correction on the altimeter range"
+                "comment": "internal calibration correction on the altimeter range",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "mod_instr_cor_range_01_ku",
@@ -3560,11 +3439,10 @@
                 "long_name": "modeled instrumental correction on the altimeter range at 1Hz Ku band",
                 "units": "m",
                 "add_offset": 0.0,
-                "scale_factor": 0.0001
+                "scale_factor": 0.0001,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "mod_instr_cor_sig0_01_ku",
@@ -3576,11 +3454,10 @@
                 "long_name": "modeled instrumental correction on the backscatter coefficient at 1Hz Ku band",
                 "units": "dB",
                 "add_offset": 0.0,
-                "scale_factor": 0.01
+                "scale_factor": 0.01,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "mod_instr_cor_swh_01_ku",
@@ -3592,11 +3469,10 @@
                 "long_name": "modeled instrumental correction on the significant waveheight at 1Hz Ku band",
                 "units": "m",
                 "add_offset": 0.0,
-                "scale_factor": 0.001
+                "scale_factor": 0.001,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "net_instr_cor_range_20_ku",
@@ -3609,11 +3485,10 @@
                 "units": "m",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "sum of distance antenna-COG, USO drift correction (uso_cor_20_ku), internal path correction (int_path_cor_20_ku), L2 Doppler correction update (dop_cor_20_ku - dop_cor_l1b_20_ku), modeled instrumental errors correction (mod_instr_cor_range_01_ku) and system bias"
+                "comment": "sum of distance antenna-COG, USO drift correction (uso_cor_20_ku), internal path correction (int_path_cor_20_ku), L2 Doppler correction update (dop_cor_20_ku - dop_cor_l1b_20_ku), modeled instrumental errors correction (mod_instr_cor_range_01_ku) and system bias",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "net_instr_cor_sig0_20_ku",
@@ -3626,11 +3501,10 @@
                 "units": "dB",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "sum of AGC instrumental errors correction (agc_cor_20_ku), internal calibration correction (sig0_cal_20_ku), modeled instrumental errors correction (mod_instr_cor_sig0_01_ku) and system bias"
+                "comment": "sum of AGC instrumental errors correction (agc_cor_20_ku), internal calibration correction (sig0_cal_20_ku), modeled instrumental errors correction (mod_instr_cor_sig0_01_ku) and system bias",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "net_instr_cor_swh_20_ku",
@@ -3643,11 +3517,10 @@
                 "units": "m",
                 "add_offset": 0.0,
                 "scale_factor": 0.001,
-                "comment": "sum of modeled instrumental errors correction (mod_instr_cor_swh_01_ku) and system bias"
+                "comment": "sum of modeled instrumental errors correction (mod_instr_cor_swh_01_ku) and system bias",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "sig0_cal_20_ku",
@@ -3659,11 +3532,10 @@
                 "long_name": "internal calibration correction on the backscatter coefficient at 20Hz Ku band",
                 "units": "dB",
                 "add_offset": 0.0,
-                "scale_factor": 0.01
+                "scale_factor": 0.01,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "uso_cor_20_ku",
@@ -3676,11 +3548,10 @@
                 "units": "m",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "correction of the USO frequency drift on the altimeter range"
+                "comment": "correction of the USO frequency drift on the altimeter range",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "agc_cor_20_plrm",
@@ -3692,11 +3563,10 @@
                 "long_name": "correction for instrumental errors on AGC at 20Hz PLRM Ku band",
                 "units": "dB",
                 "add_offset": 0.0,
-                "scale_factor": 0.01
+                "scale_factor": 0.01,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "dop_cor_20_plrm",
@@ -3709,11 +3579,10 @@
                 "units": "m",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "nadir doppler correction on the altimeter range"
+                "comment": "nadir doppler correction on the altimeter range",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "int_path_cor_20_plrm",
@@ -3726,11 +3595,10 @@
                 "units": "m",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "internal calibration correction on the altimeter range"
+                "comment": "internal calibration correction on the altimeter range",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "mod_instr_cor_range_01_plrm",
@@ -3742,11 +3610,10 @@
                 "long_name": "modeled instrumental correction on the altimeter range at 1Hz PLRM Ku band",
                 "units": "m",
                 "add_offset": 0.0,
-                "scale_factor": 0.0001
+                "scale_factor": 0.0001,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "mod_instr_cor_sig0_01_plrm",
@@ -3758,11 +3625,10 @@
                 "long_name": "modeled instrumental correction on the backscatter coefficient at 1Hz PLRM Ku band",
                 "units": "dB",
                 "add_offset": 0.0,
-                "scale_factor": 0.01
+                "scale_factor": 0.01,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "mod_instr_cor_swh_01_plrm",
@@ -3774,11 +3640,10 @@
                 "long_name": "modeled instrumental correction on the significant wave height at 1Hz PLRM Ku band",
                 "units": "m",
                 "add_offset": 0.0,
-                "scale_factor": 0.001
+                "scale_factor": 0.001,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "net_instr_cor_range_20_plrm",
@@ -3791,11 +3656,10 @@
                 "units": "m",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "sum of distance antenna-COG, USO drift correction (uso_cor_20_c), internal path correction (int_path_cor_20_plrm), L2 Doppler correction update (dop_cor_20_plrm - dop_cor_l1b_20_plrm), modeled instrumental errors correction (mod_instr_cor_range_01_plrm) and system bias"
+                "comment": "sum of distance antenna-COG, USO drift correction (uso_cor_20_c), internal path correction (int_path_cor_20_plrm), L2 Doppler correction update (dop_cor_20_plrm - dop_cor_l1b_20_plrm), modeled instrumental errors correction (mod_instr_cor_range_01_plrm) and system bias",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "net_instr_cor_sig0_20_plrm",
@@ -3808,11 +3672,10 @@
                 "units": "dB",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "sum of AGC instrumental errors correction (agc_cor_20_plrm), internal calibration correction (sig0_cal_20_plrm), modeled instrumental errors correction (mod_instr_cor_sig0_01_plrm) and system bias"
+                "comment": "sum of AGC instrumental errors correction (agc_cor_20_plrm), internal calibration correction (sig0_cal_20_plrm), modeled instrumental errors correction (mod_instr_cor_sig0_01_plrm) and system bias",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "net_instr_cor_swh_20_plrm",
@@ -3825,11 +3688,10 @@
                 "units": "m",
                 "add_offset": 0.0,
                 "scale_factor": 0.001,
-                "comment": "sum of modeled instrumental errors correction (mod_instr_cor_swh_01_plrm) and system bias"
+                "comment": "sum of modeled instrumental errors correction (mod_instr_cor_swh_01_plrm) and system bias",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "sig0_cal_20_plrm",
@@ -3841,11 +3703,10 @@
                 "long_name": "internal calibration correction on the backscatter coefficient at 20Hz PLRM Ku band",
                 "units": "dB",
                 "add_offset": 0.0,
-                "scale_factor": 0.01
+                "scale_factor": 0.01,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "tb_238_01",
@@ -3860,11 +3721,10 @@
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
                 "source": "MWR",
-                "institution": "CASA"
+                "institution": "CASA",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "tb_238_std_01",
@@ -3876,11 +3736,10 @@
                 "_FillValue": 32767,
                 "units": "K",
                 "add_offset": 0.0,
-                "scale_factor": 0.01
+                "scale_factor": 0.01,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "tb_365_01",
@@ -3895,11 +3754,10 @@
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
                 "source": "MWR",
-                "institution": "CASA"
+                "institution": "CASA",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "tb_365_std_01",
@@ -3911,11 +3769,10 @@
                 "_FillValue": 32767,
                 "units": "K",
                 "add_offset": 0.0,
-                "scale_factor": 0.01
+                "scale_factor": 0.01,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "rad_surf_type_01",
@@ -3943,11 +3800,10 @@
                 "units": "degree",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "coordinates": "lon_20_ku lat_20_ku"
+                "coordinates": "lon_20_ku lat_20_ku",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "dist_coast_20_ku",
@@ -3971,11 +3827,10 @@
                 "units": "percent",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "derived from a 3-day average of SSM/I daily brightness temperatures or if unavailable a static monthly climatology"
+                "comment": "derived from a 3-day average of SSM/I daily brightness temperatures or if unavailable a static monthly climatology",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "snow_depth_20_ku",
@@ -3987,11 +3842,10 @@
                 "long_name": "snow depth at 20Hz Ku band",
                 "units": "m",
                 "add_offset": 0.0,
-                "scale_factor": 0.0001
+                "scale_factor": 0.0001,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "surf_class_20_ku",
@@ -4062,11 +3916,10 @@
                 "scale_factor": 0.0001,
                 "comment": "computed from the geoid model with a correction to refer the value to the mean tide system i.e. includes the permanent tide (zero frequency)",
                 "source": "EGM2008",
-                "institution": "GSFC"
+                "institution": "GSFC",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "load_tide_sol1_01",
@@ -4081,11 +3934,10 @@
                 "scale_factor": 0.0001,
                 "comment": "This value has already been added to the corresponding ocean tide height value recorded in the product (ocean_tide_sol1_01).",
                 "source": "GOT4.10c",
-                "institution": "GSFC"
+                "institution": "GSFC",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "load_tide_sol2_01",
@@ -4100,11 +3952,10 @@
                 "scale_factor": 0.0001,
                 "comment": "This value contains the total load tide height (short-period and long-period) for the geocentric ocean tide (solution 2). To get only the pure ocean tide height (solution 2), do: ocean_tide_sol2_01 + ocean_tide_non_eq_01 - load_tide_sol2_01. This value has already been added to the corresponding ocean tide height value recorded in the product (ocean_tide_sol2_01).",
                 "source": "FES2014b",
-                "institution": "LEGOS/CNES"
+                "institution": "LEGOS/CNES",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "ocean_tide_eq_01",
@@ -4119,11 +3970,10 @@
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
                 "comment": "This value has already been added to the two geocentric ocean tide height values recorded in the product (ocean_tide_sol1_01 and ocean_tide_sol2_01). The permanent tide (zero frequency) is not included in this parameter because it is included in the geoid and mean sea surface (geoid_01, mean_sea_surf_sol1_01).",
-                "source": "Cartwright and Edden [1973] Corrected tables of tidal harmonics - J. Geophys. J. R. Astr. Soc., 33, 253-264."
+                "source": "Cartwright and Edden [1973] Corrected tables of tidal harmonics - J. Geophys. J. R. Astr. Soc., 33, 253-264.",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "ocean_tide_non_eq_01",
@@ -4139,11 +3989,10 @@
                 "scale_factor": 0.0001,
                 "comment": "This parameter is computed as a correction to the parameter ocean_tide_eq_01; it contains the long-period ocean tide and the long-period load tide components. This value can be added to ocean_tide_eq_01 (or ocean_tide_sol1_01, ocean_tide_sol2_01) so that the resulting value gives the total non equilibrium ocean tide height.",
                 "source": "FES2014b",
-                "institution": "LEGOS/CNES"
+                "institution": "LEGOS/CNES",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "ocean_tide_sol1_01",
@@ -4160,11 +4009,10 @@
                 "scale_factor": 0.0001,
                 "comment": "Solution 1 corresponds to GOT model and includes the corresponding loading tide (load_tide_sol1_01) and equilibrium long-period ocean tide height (ocean_tide_eq_01). The permanent tide (zero frequency) is not included in this parameter because it is included in the geoid and mean sea surface (geoid_01, mean_sea_surf_sol1_01).",
                 "source": "GOT4.10c",
-                "institution": "GSFC"
+                "institution": "GSFC",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "ocean_tide_sol2_01",
@@ -4181,11 +4029,10 @@
                 "scale_factor": 0.0001,
                 "comment": "Solution 2 corresponds to FES model and includes the corresponding short-period part of the loading tide (load_tide_sol2_01) and equilibrium long-period ocean tide height (ocean_tide_eq_01). The permanent tide (zero frequency) is not included in this parameter because it is included in the geoid and mean sea surface (geoid_01, mean_sea_surf_sol1_01).",
                 "source": "FES2014b",
-                "institution": "LEGOS/CNES"
+                "institution": "LEGOS/CNES",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "odle_01",
@@ -4199,11 +4046,10 @@
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
                 "source": "ACE2",
-                "institution": "EAPRS Laboratory"
+                "institution": "EAPRS Laboratory",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "pole_tide_01",
@@ -4218,11 +4064,10 @@
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
                 "source": "Wahr [1985] Deformation of the Earth induced by polar motion - J. Geophys. Res. (Solid Earth), 90, 9363-9368.",
-                "institution": "IERS"
+                "institution": "IERS",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "solid_earth_tide_01",
@@ -4237,11 +4082,10 @@
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
                 "comment": "It is calculated using Cartwright and Tayler tables and consists of the second and third degree constituents. The permanent tide (zero frequency) is not included.",
-                "source": "Cartwright and Edden [1973] Corrected tables of tidal harmonics - J. Geophys. J. R. Astr. Soc., 33, 253-264."
+                "source": "Cartwright and Edden [1973] Corrected tables of tidal harmonics - J. Geophys. J. R. Astr. Soc., 33, 253-264.",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "wind_speed_mod_u_01",
@@ -4258,11 +4102,10 @@
                 "scale_factor": 0.01,
                 "comment": "computed at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag ",
                 "source": "European Centre for Medium Range Weather Forecast",
-                "institution": "ECMWF"
+                "institution": "ECMWF",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "wind_speed_mod_v_01",
@@ -4279,11 +4122,10 @@
                 "scale_factor": 0.01,
                 "comment": "computed at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag ",
                 "source": "European Centre for Medium Range Weather Forecast",
-                "institution": "ECMWF"
+                "institution": "ECMWF",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "rad_liquid_water_01_ku",
@@ -4299,11 +4141,10 @@
                 "scale_factor": 0.01,
                 "comment": "this should not be used over land",
                 "source": "MWR",
-                "institution": "CASA"
+                "institution": "CASA",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "rad_water_vapor_01_ku",
@@ -4319,11 +4160,10 @@
                 "scale_factor": 0.1,
                 "comment": "this should not be used over land",
                 "source": "MWR",
-                "institution": "CASA"
+                "institution": "CASA",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "rain_att_01_ku",
@@ -4335,11 +4175,10 @@
                 "long_name": "rain attenuation at 1Hz Ku band",
                 "units": "dB",
                 "add_offset": 0.0,
-                "scale_factor": 0.01
+                "scale_factor": 0.01,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "snow_density_20_ku",
@@ -4364,11 +4203,10 @@
                 "standard_name": "wind_speed",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "this should not be used over land"
+                "comment": "this should not be used over land",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "rain_att_01_plrm",
@@ -4380,11 +4218,10 @@
                 "long_name": "rain attenuation at 1Hz PLRM Ku band",
                 "units": "dB",
                 "add_offset": 0.0,
-                "scale_factor": 0.01
+                "scale_factor": 0.01,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "wind_speed_alt_01_plrm",
@@ -4398,11 +4235,10 @@
                 "standard_name": "wind_speed",
                 "add_offset": 0.0,
                 "scale_factor": 0.01,
-                "comment": "this should not be used over land"
+                "comment": "this should not be used over land",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "off_nadir_pitch_angle_pf_01",
@@ -4414,11 +4250,10 @@
                 "long_name": "off nadir pitch angle derived from platform data at 1Hz",
                 "units": "degrees",
                 "add_offset": 0.0,
-                "scale_factor": 0.0001
+                "scale_factor": 0.0001,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "off_nadir_roll_angle_pf_01",
@@ -4430,11 +4265,10 @@
                 "long_name": "off nadir roll angle derived from platform data at 1Hz",
                 "units": "degrees",
                 "add_offset": 0.0,
-                "scale_factor": 0.0001
+                "scale_factor": 0.0001,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "off_nadir_yaw_angle_pf_01",
@@ -4446,11 +4280,10 @@
                 "long_name": "off nadir yaw angle derived from platform data at 1Hz",
                 "units": "degrees",
                 "add_offset": 0.0,
-                "scale_factor": 0.0001
+                "scale_factor": 0.0001,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "corrected_off_nadir_angle_wf_water_01_ku",
@@ -4464,11 +4297,10 @@
                 "quality_flag": "val_alt_off_nadir_angle_wf_water_01_ku",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "coordinates": "lon_01 lat_01"
+                "coordinates": "lon_01 lat_01",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "mod_instr_cor_off_nadir_angle_01_ku",
@@ -4480,11 +4312,10 @@
                 "long_name": "modeled instrumental correction on the square of the off-nadir angle at 1Hz Ku band",
                 "units": "degrees^2",
                 "add_offset": 0.0,
-                "scale_factor": 0.0001
+                "scale_factor": 0.0001,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "off_nadir_angle_numval_01_ku",
@@ -4509,11 +4340,10 @@
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
                 "coordinates": "lon_01 lat_01",
-                "comment": "Compression of high-rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this value."
+                "comment": "Compression of high-rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this value.",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "off_nadir_angle_used_20_ku",
@@ -4561,11 +4391,10 @@
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
                 "coordinates": "lon_01 lat_01",
-                "comment": "This parameter is issued from the ocean retracking in LRM mode and from the coastal retracking in SAR mode. It accounts for modeled instrumental errors correction (mod_instr_cor_off_nadir_angle_01_plrm) and system bias."
+                "comment": "This parameter is issued from the ocean retracking in LRM mode and from the coastal retracking in SAR mode. It accounts for modeled instrumental errors correction (mod_instr_cor_off_nadir_angle_01_plrm) and system bias.",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "mod_instr_cor_off_nadir_angle_01_plrm",
@@ -4577,11 +4406,10 @@
                 "long_name": "modeled instrumental correction on the square of the off-nadir angle at 1Hz PLRM Ku band",
                 "units": "degrees^2",
                 "add_offset": 0.0,
-                "scale_factor": 0.0001
+                "scale_factor": 0.0001,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "off_nadir_angle_numval_01_plrm",
@@ -4605,11 +4433,10 @@
                 "units": "degrees^2",
                 "add_offset": 0.0,
                 "scale_factor": 0.0001,
-                "comment": "Compression of high-rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element."
+                "comment": "Compression of high-rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element.",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "off_nadir_angle_used_20_plrm",

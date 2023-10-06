@@ -101,8 +101,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -111,7 +110,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -123,8 +123,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -133,7 +132,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -201,8 +201,7 @@
                         "tie_rows",
                         "tie_columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -211,7 +210,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -257,8 +257,7 @@
                         "tie_rows",
                         "tie_columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -267,7 +266,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -280,8 +280,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -290,7 +289,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -303,8 +303,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -313,7 +312,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -345,8 +345,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -357,7 +356,8 @@
                 "scale_factor": 0.01394646,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -369,8 +369,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -381,7 +380,8 @@
                 "scale_factor": 0.01338726,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -393,8 +393,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -405,7 +404,8 @@
                 "scale_factor": 0.01214812,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -417,8 +417,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -429,7 +428,8 @@
                 "scale_factor": 0.01151982,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -441,8 +441,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -453,7 +452,8 @@
                 "scale_factor": 0.01009526,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -465,8 +465,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -477,7 +476,8 @@
                 "scale_factor": 0.0123538,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -489,8 +489,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -501,7 +500,8 @@
                 "scale_factor": 0.00879161,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -513,8 +513,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -525,7 +524,8 @@
                 "scale_factor": 0.00876539,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -537,8 +537,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -549,7 +548,8 @@
                 "scale_factor": 0.0095103,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -561,8 +561,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -573,7 +572,8 @@
                 "scale_factor": 0.00773378,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -585,8 +585,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -597,7 +596,8 @@
                 "scale_factor": 0.00675523,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -609,8 +609,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -621,7 +620,8 @@
                 "scale_factor": 0.0071996,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -633,8 +633,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -645,7 +644,8 @@
                 "scale_factor": 0.00749684,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -657,8 +657,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -669,7 +668,8 @@
                 "scale_factor": 0.0086512,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -681,8 +681,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -693,7 +692,8 @@
                 "scale_factor": 0.00526779,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -705,8 +705,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -717,7 +716,8 @@
                 "scale_factor": 0.00530267,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -729,8 +729,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -741,7 +740,8 @@
                 "scale_factor": 0.00493004,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -753,8 +753,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -765,7 +764,8 @@
                 "scale_factor": 0.00549962,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -777,8 +777,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -789,7 +788,8 @@
                 "scale_factor": 0.00502847,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -801,8 +801,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -813,7 +812,8 @@
                 "scale_factor": 0.00326378,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -825,8 +825,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -837,7 +836,8 @@
                 "scale_factor": 0.00324118,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -850,8 +850,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -862,7 +861,8 @@
                 "scale_factor": 0.01394646,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -875,8 +875,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -887,7 +886,8 @@
                 "scale_factor": 0.01338726,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -900,8 +900,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -912,7 +911,8 @@
                 "scale_factor": 0.01214812,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -925,8 +925,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -937,7 +936,8 @@
                 "scale_factor": 0.01151982,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -950,8 +950,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -962,7 +961,8 @@
                 "scale_factor": 0.01009526,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -975,8 +975,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -987,7 +986,8 @@
                 "scale_factor": 0.0123538,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1000,8 +1000,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -1012,7 +1011,8 @@
                 "scale_factor": 0.00879161,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1025,8 +1025,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -1037,7 +1036,8 @@
                 "scale_factor": 0.00876539,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1050,8 +1050,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -1062,7 +1061,8 @@
                 "scale_factor": 0.0095103,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1075,8 +1075,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -1087,7 +1086,8 @@
                 "scale_factor": 0.00773378,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1100,8 +1100,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -1112,7 +1111,8 @@
                 "scale_factor": 0.00675523,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1125,8 +1125,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -1137,7 +1136,8 @@
                 "scale_factor": 0.0071996,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1150,8 +1150,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -1162,7 +1161,8 @@
                 "scale_factor": 0.00749684,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1175,8 +1175,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -1187,7 +1186,8 @@
                 "scale_factor": 0.0086512,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1200,8 +1200,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -1212,7 +1211,8 @@
                 "scale_factor": 0.00526779,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1225,8 +1225,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -1237,7 +1236,8 @@
                 "scale_factor": 0.00530267,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1250,8 +1250,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -1262,7 +1261,8 @@
                 "scale_factor": 0.00493004,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1275,8 +1275,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -1287,7 +1286,8 @@
                 "scale_factor": 0.00549962,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1300,8 +1300,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -1312,7 +1311,8 @@
                 "scale_factor": 0.00502847,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1325,8 +1325,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -1337,7 +1336,8 @@
                 "scale_factor": 0.00326378,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1350,8 +1350,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 65535,
@@ -1362,7 +1361,8 @@
                 "scale_factor": 0.00324118,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1478,8 +1478,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -1502,8 +1501,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -1526,8 +1524,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -1550,8 +1547,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -1574,8 +1570,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -1598,8 +1593,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -1622,8 +1616,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -1646,8 +1639,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -1670,8 +1662,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -1694,8 +1685,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -1718,8 +1708,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -1742,8 +1731,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -1766,8 +1754,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -1790,8 +1777,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -1814,8 +1800,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -1838,8 +1823,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -1862,8 +1846,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -1886,8 +1869,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -1910,8 +1892,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -1934,8 +1915,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -1958,8 +1938,7 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -1982,8 +1961,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -2006,8 +1984,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -2030,8 +2007,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -2060,9 +2036,7 @@
                 "valid_max": 254,
                 "valid_min": 0
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "orphan_05_radiance_unc",
@@ -2074,8 +2048,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -2098,8 +2071,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -2122,8 +2094,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -2146,8 +2117,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -2170,8 +2140,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -2194,8 +2163,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -2218,8 +2186,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -2242,8 +2209,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -2266,8 +2232,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -2290,8 +2255,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -2320,9 +2284,7 @@
                 "valid_max": 254,
                 "valid_min": 0
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "orphan_16_radiance_unc",
@@ -2334,8 +2296,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -2358,8 +2319,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -2382,8 +2342,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -2406,8 +2365,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -2430,8 +2388,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -2454,8 +2411,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 255,
@@ -2483,8 +2439,7 @@
                         "tie_rows",
                         "tie_columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -2493,7 +2448,8 @@
                 "scale_factor": 1e-06,
                 "units": "degrees",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -2511,8 +2467,7 @@
                         "tie_rows",
                         "tie_columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": 4294967295,
@@ -2521,7 +2476,8 @@
                 "scale_factor": 1e-06,
                 "units": "degrees",
                 "valid_max": 180000000,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f8"
             }
         },
         {
@@ -2539,8 +2495,7 @@
                         "tie_rows",
                         "tie_columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -2549,7 +2504,8 @@
                 "scale_factor": 1e-06,
                 "units": "degrees",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -2567,8 +2523,7 @@
                         "tie_rows",
                         "tie_columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": 4294967295,
@@ -2577,7 +2532,8 @@
                 "scale_factor": 1e-06,
                 "units": "degrees",
                 "valid_max": 180000000,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f8"
             }
         },
         {
@@ -2921,8 +2877,7 @@
                 "dimensions": [
                     "rows",
                     "removed_pixels"
-                ],
-                "astype": "<f4"
+                ]
             },
             "attributes": {
                 "_FillValue": 4294967295,
@@ -2931,7 +2886,8 @@
                 "scale_factor": 1e-06,
                 "units": "degrees",
                 "valid_max": 180000000,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f8"
             }
         },
         {

@@ -26,11 +26,10 @@
                 "scale_factor": 0.0001,
                 "add_offset": 700000.0,
                 "units": "m",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "orb_alt_rate_plrm",
@@ -42,11 +41,10 @@
                 "scale_factor": 0.01,
                 "add_offset": 0.0,
                 "units": "m/s",
-                "_FillValue": 32767
+                "_FillValue": 32767,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "pitch_sat_pointing_plrm",
@@ -59,11 +57,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "pitch_sral_mispointing_plrm",
@@ -76,11 +73,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "roll_sat_pointing_plrm",
@@ -93,11 +89,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "roll_sral_mispointing_plrm",
@@ -110,11 +105,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "yaw_sat_pointing_plrm",
@@ -127,11 +121,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "yaw_sral_mispointing_plrm",
@@ -144,11 +137,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "alt_sar_ku",
@@ -160,11 +152,10 @@
                 "scale_factor": 0.0001,
                 "add_offset": 700000.0,
                 "units": "m",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "x_pos_sar_ku",
@@ -209,11 +200,10 @@
                 "scale_factor": 0.01,
                 "add_offset": 0.0,
                 "units": "m/s",
-                "_FillValue": 32767
+                "_FillValue": 32767,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "pitch_sat_pointing_sar_ku",
@@ -226,11 +216,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "pitch_sral_mispointing_sar_ku",
@@ -243,11 +232,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "roll_sat_pointing_sar_ku",
@@ -260,11 +248,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "roll_sral_mispointing_sar_ku",
@@ -277,11 +264,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "x_vel_sar_ku",
@@ -316,11 +302,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "yaw_sral_mispointing_sar_ku",
@@ -333,11 +318,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "z_vel_sar_ku",
@@ -382,11 +366,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "degrees_north ",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "lon_plrm",
@@ -398,11 +381,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "degrees_east ",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "lat_sar_ku",
@@ -414,11 +396,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "degrees_north ",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "lon_sar_ku",
@@ -430,11 +411,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "degrees_east ",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "meas_x_pos_sar_ku",
@@ -544,11 +524,10 @@
                 "add_offset": 0.0,
                 "units": "dB ",
                 "comment": "AGC corrected for instrumental errors",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "cog_cor_plrm",
@@ -561,11 +540,10 @@
                 "add_offset": 0.0,
                 "units": "m",
                 "comment": "distance in the z-component between the centre of mass of the satellite and the altimeter antenna reference point",
-                "_FillValue": 32767
+                "_FillValue": 32767,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "i2q2_meas_c_plrm",
@@ -578,11 +556,10 @@
                 "scale_factor": 0.001,
                 "add_offset": 0.0,
                 "units": "count",
-                "_FillValue": 4294967295
+                "_FillValue": 4294967295,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "i2q2_meas_ku_plrm",
@@ -595,11 +572,10 @@
                 "scale_factor": 0.001,
                 "add_offset": 0.0,
                 "units": "count",
-                "_FillValue": 4294967295
+                "_FillValue": 4294967295,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "int_path_cor_ku_plrm",
@@ -612,11 +588,10 @@
                 "add_offset": 0.0,
                 "units": "m",
                 "comment": "value the closest in time from the burst time tag",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "range_ku_plrm",
@@ -629,11 +604,10 @@
                 "add_offset": 700000.0,
                 "units": "m",
                 "comment": "distance between the altimeter reference point and the surface height associated to a range gate used as reference inside the tracking window (reference tracking point), corrected for USO frequency drift and internal path correction",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "scale_factor_c_plrm",
@@ -646,11 +620,10 @@
                 "add_offset": 0.0,
                 "units": "dB",
                 "comment": "scaling factor corrected for AGC instrumental errors and internal calibration",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "scale_factor_ku_plrm",
@@ -663,11 +636,10 @@
                 "add_offset": 0.0,
                 "units": "dB",
                 "comment": "scaling factor corrected for AGC instrumental errors and internal calibration",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "sig0_cal_c_plrm",
@@ -679,11 +651,10 @@
                 "scale_factor": 0.01,
                 "add_offset": 0.0,
                 "units": "dB",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "sig0_cal_ku_plrm",
@@ -695,11 +666,10 @@
                 "scale_factor": 0.01,
                 "add_offset": 0.0,
                 "units": "dB",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "snr_c_plrm",
@@ -711,11 +681,10 @@
                 "scale_factor": 0.01,
                 "add_offset": 0.0,
                 "units": "dB",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "snr_ku_plrm",
@@ -727,11 +696,10 @@
                 "scale_factor": 0.01,
                 "add_offset": 0.0,
                 "units": "dB",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "uso_cor_plrm",
@@ -744,11 +712,10 @@
                 "add_offset": 0.0,
                 "units": "m",
                 "_FillValue": 2147483647,
-                "comment": "value the closest in time from the burst time tag"
+                "comment": "value the closest in time from the burst time tag",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "agc_ku_plrm",
@@ -761,11 +728,10 @@
                 "add_offset": 0.0,
                 "units": "dB ",
                 "comment": "AGC corrected for instrumental errors",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "agc_ku_sar_ku",
@@ -778,11 +744,10 @@
                 "add_offset": 0.0,
                 "units": "dB ",
                 "comment": "AGC corrected for instrumental errors",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "agccode_ku_sar_ku",
@@ -806,11 +771,10 @@
                 "add_offset": 0.0,
                 "units": "m",
                 "comment": "distance in the z-component between the centre of mass of the satellite and the altimeter antenna reference point",
-                "_FillValue": 32767
+                "_FillValue": 32767,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "i2q2_meas_sar_ku",
@@ -823,11 +787,10 @@
                 "scale_factor": 0.001,
                 "add_offset": 0.0,
                 "units": "count",
-                "_FillValue": 4294967295
+                "_FillValue": 4294967295,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "i_echoes_sar_ku",
@@ -852,11 +815,10 @@
                 "add_offset": 0.0,
                 "units": "m",
                 "comment": "value the closest in time from the burst time tag",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "nb_stack_sar_ku",
@@ -892,11 +854,10 @@
                 "add_offset": 700000.0,
                 "units": "m",
                 "comment": "distance between the altimeter reference point and the surface height associated to a range gate used as reference inside the tracking window (reference tracking point), corrected for USO frequency drift and internal path correction",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "scale_factor_sar_ku",
@@ -909,11 +870,10 @@
                 "add_offset": 0.0,
                 "units": "dB",
                 "comment": "scaling factor corrected for AGC instrumental errors and internal calibration",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "sig0_cal_sar_ku",
@@ -925,11 +885,10 @@
                 "scale_factor": 0.01,
                 "add_offset": 0.0,
                 "units": "dB",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "snr_sar_ku",
@@ -941,11 +900,10 @@
                 "scale_factor": 0.01,
                 "add_offset": 0.0,
                 "units": "dB",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "uso_cor_sar_ku",
@@ -958,11 +916,10 @@
                 "add_offset": 0.0,
                 "units": "m",
                 "_FillValue": 2147483647,
-                "comment": "value the closest in time from the burst time tag"
+                "comment": "value the closest in time from the burst time tag",
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "beam_ang_stack_sar_ku",
@@ -974,11 +931,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "rad",
-                "_FillValue": 32767
+                "_FillValue": 32767,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "iq_scale_factor_sar_ku",
@@ -1000,11 +956,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "count",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "max_loc_stack_sar_ku",
@@ -1017,11 +972,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 1.57,
                 "units": "rad",
-                "_FillValue": 32767
+                "_FillValue": 32767,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "max_stack_sar_ku",
@@ -1056,11 +1010,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "count",
-                "_FillValue": 2147483647
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "start_beam_ang_stack_sar_ku",
@@ -1072,11 +1025,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "rad",
-                "_FillValue": 32767
+                "_FillValue": 32767,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "start_look_angle_stack_sar_ku",
@@ -1088,11 +1040,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "rad",
-                "_FillValue": 32767
+                "_FillValue": 32767,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "stdev_stack_sar_ku",
@@ -1104,11 +1055,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "rad",
-                "_FillValue": 4294967295
+                "_FillValue": 4294967295,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "stop_beam_ang_stack_sar_ku",
@@ -1120,11 +1070,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "rad",
-                "_FillValue": 32767
+                "_FillValue": 32767,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "stop_look_angle_stack_sar_ku",
@@ -1136,11 +1085,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "rad",
-                "_FillValue": 32767
+                "_FillValue": 32767,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "beam_form_sar_ku",
@@ -1152,11 +1100,10 @@
                 "scale_factor": 0.01,
                 "add_offset": 0.0,
                 "units": "percent",
-                "_FillValue": 65535
+                "_FillValue": 65535,
+                "dtype": "<f8"
             },
-            "parameters": {
-                "astype": "<f4"
-            }
+            "parameters": {}
         },
         {
             "short_name": "records_count_plrm",

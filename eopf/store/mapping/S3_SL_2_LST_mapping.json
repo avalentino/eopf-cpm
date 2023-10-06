@@ -80,8 +80,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -90,7 +89,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -108,8 +108,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -118,7 +117,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -136,8 +136,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -147,7 +146,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -165,8 +165,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -176,7 +175,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -194,8 +194,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -205,7 +204,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -335,8 +335,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -1000000,
@@ -345,7 +344,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -363,8 +363,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -5000000,
@@ -373,7 +372,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -391,8 +391,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -402,7 +401,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -420,8 +420,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -431,7 +430,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -449,8 +449,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -2147483648,
@@ -460,7 +459,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -618,8 +618,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -627,7 +626,8 @@
                 "long_name": "Probability of cloud in pixel (dual view)",
                 "scale_factor": 0.005,
                 "valid_max": 19900,
-                "valid_min": -20100
+                "valid_min": -20100,
+                "dtype": "<f8"
             }
         },
         {
@@ -645,8 +645,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -654,7 +653,8 @@
                 "long_name": "probability of cloud in pixel (single view)",
                 "scale_factor": 0.005,
                 "valid_max": 19900,
-                "valid_min": -20100
+                "valid_min": -20100,
+                "dtype": "<f8"
             }
         },
         {
@@ -1114,8 +1114,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1124,7 +1123,8 @@
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1142,8 +1142,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1152,7 +1151,8 @@
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1170,8 +1170,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1180,7 +1179,8 @@
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1198,8 +1198,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1208,7 +1207,8 @@
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1226,8 +1226,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1236,7 +1235,8 @@
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1254,8 +1254,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1264,7 +1263,8 @@
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1282,8 +1282,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1292,7 +1291,8 @@
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1310,8 +1310,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1320,7 +1319,8 @@
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1338,8 +1338,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1348,7 +1347,8 @@
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1366,8 +1366,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1376,7 +1375,8 @@
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1394,8 +1394,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1404,7 +1403,8 @@
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1422,8 +1422,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1432,7 +1431,8 @@
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -1450,8 +1450,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1460,7 +1459,8 @@
                 "scale_factor": 5e-05,
                 "standard_name": "normalized_difference_vegetation_index",
                 "valid_max": 25000,
-                "valid_min": -25000
+                "valid_min": -25000,
+                "dtype": "<f4"
             }
         },
         {
@@ -1478,8 +1478,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1489,7 +1488,8 @@
                 "standard_name": "atmosphere_mass_content_of_water_vapor",
                 "units": "kg m-2",
                 "valid_max": 32767,
-                "valid_min": -30000
+                "valid_min": -30000,
+                "dtype": "<f4"
             }
         },
         {
@@ -1581,8 +1581,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1591,7 +1590,8 @@
                 "scale_factor": 2e-05,
                 "standard_name": "vegetation_area_fraction",
                 "valid_max": 25000,
-                "valid_min": -25000
+                "valid_min": -25000,
+                "dtype": "<f4"
             }
         },
         {
@@ -1609,8 +1609,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1619,7 +1618,8 @@
                 "scale_factor": 5e-05,
                 "standard_name": "normalized_difference_vegetation_index",
                 "valid_max": 25000,
-                "valid_min": -25000
+                "valid_min": -25000,
+                "dtype": "<f4"
             }
         },
         {
@@ -1637,8 +1637,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1648,7 +1647,8 @@
                 "standard_name": "atmosphere_mass_content_of_water_vapor",
                 "units": "kg m-2",
                 "valid_max": 32767,
-                "valid_min": -30000
+                "valid_min": -30000,
+                "dtype": "<f4"
             }
         },
         {
@@ -1689,8 +1689,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -1699,7 +1698,8 @@
                 "scale_factor": 2e-05,
                 "standard_name": "vegetation_area_fraction",
                 "valid_max": 25000,
-                "valid_min": -25000
+                "valid_min": -25000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2504,8 +2504,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -2515,7 +2514,8 @@
                 "standard_name": "surface_temperature",
                 "units": "K",
                 "valid_max": 32767,
-                "valid_min": -32767
+                "valid_min": -32767,
+                "dtype": "<f4"
             }
         },
         {
@@ -2533,8 +2533,7 @@
                         "rows",
                         "columns"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -2543,7 +2542,8 @@
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {
@@ -2596,8 +2596,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -2607,7 +2606,8 @@
                 "standard_name": "surface_temperature",
                 "units": "K",
                 "valid_max": 32767,
-                "valid_min": -32767
+                "valid_min": -32767,
+                "dtype": "<f4"
             }
         },
         {
@@ -2625,8 +2625,7 @@
                         "rows",
                         "orphan_pixels"
                     ]
-                },
-                "astype": "<f4"
+                }
             },
             "attributes": {
                 "_FillValue": -32768,
@@ -2635,7 +2634,8 @@
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
-                "valid_min": 0
+                "valid_min": 0,
+                "dtype": "<f4"
             }
         },
         {

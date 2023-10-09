@@ -12,6 +12,10 @@
          "is_optional": true,
          "item_format": "MemMap",
          "accessor_config": {
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
             "target_type": "l0_mapping/types/uint16"
          },
          "parameters": {
@@ -1936,8 +1940,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -1956,8 +1960,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -1976,8 +1980,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -1996,8 +2000,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2016,8 +2020,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2036,8 +2040,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2056,8 +2060,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2076,8 +2080,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2096,8 +2100,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2116,8 +2120,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2136,8 +2140,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2156,8 +2160,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2176,8 +2180,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2196,8 +2200,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2216,8 +2220,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2236,8 +2240,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2256,8 +2260,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2276,8 +2280,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2296,8 +2300,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2316,8 +2320,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2336,8 +2340,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2356,8 +2360,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2376,8 +2380,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2396,8 +2400,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2416,8 +2420,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2436,8 +2440,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2456,8 +2460,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2476,8 +2480,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2496,8 +2500,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2516,8 +2520,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2536,8 +2540,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2556,8 +2560,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2576,8 +2580,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2596,8 +2600,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2616,8 +2620,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2636,8 +2640,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2656,8 +2660,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2677,8 +2681,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2698,8 +2702,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2719,8 +2723,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2740,8 +2744,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint8",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint8",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2761,8 +2765,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint8",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint8",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2782,8 +2786,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint8",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint8",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2803,8 +2807,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint8",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/uint8",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2824,8 +2828,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/scalar_uint8",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/scalar_uint8",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2845,8 +2849,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/scalar_uint8",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/scalar_uint8",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2866,8 +2870,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/scalar_uint8",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/scalar_uint8",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2887,8 +2891,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/scalar_uint8",
-	     "packet_length": 208
+            "target_type": "annotation_mapping/types/scalar_uint8",
+            "packet_length": 208
          },
          "parameters": {
             "attributes": {
@@ -2908,8 +2912,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-	     "packet_length": 288
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -2928,8 +2932,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-	     "packet_length": 288
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -2948,8 +2952,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length": 288
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -2968,8 +2972,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length": 288
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -2988,8 +2992,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-	     "packet_length": 288
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -3008,8 +3012,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length": 288
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -3028,8 +3032,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-	     "packet_length": 288
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -3048,8 +3052,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-	     "packet_length": 288
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -3068,8 +3072,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length": 288
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -3088,8 +3092,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length": 288
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -3108,8 +3112,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-	     "packet_length": 288
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -3128,8 +3132,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length": 288
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -3148,8 +3152,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-	     "packet_length": 288
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -3168,8 +3172,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-             "packet_length": 288
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -3188,8 +3192,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length": 288
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -3208,8 +3212,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length": 288
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -3228,8 +3232,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-	     "packet_length": 288
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -3248,8 +3252,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length": 288
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -3268,8 +3272,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-	     "packet_length": 288
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -3288,8 +3292,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-	     "packet_length": 288
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -3308,8 +3312,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length": 288
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -3328,8 +3332,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length": 288
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -3348,8 +3352,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-	     "packet_length": 288
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -3368,8 +3372,8 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length": 288
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length": 288
          },
          "parameters": {
             "attributes": {
@@ -3388,8 +3392,8 @@
          "item_format": "MemMapToAttrAccessor",
          "accessor_config": {
             "mapping": "stac_discovery",
-             "types_mapping": "annotation_mapping/types",
-	     "packet_length": 288
+            "types_mapping": "annotation_mapping/types",
+            "packet_length": 288
          }
       },
       {
@@ -3421,8 +3425,8 @@
          "item_format": "MemMapToAttrAccessor",
          "accessor_config": {
             "mapping": "other_metadata",
-             "types_mapping": "l0_mapping/types",
-	     "packet_length": 288
+            "types_mapping": "l0_mapping/types",
+            "packet_length": 288
          }
       },
       {
@@ -3493,7 +3497,7 @@
          "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:orbitNumber[@type='start'])",
          "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:extension/s1:orbitProperties/s1:pass",
          "processing:level": "Text(L0)",
-         "processing:facility":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing/s1-level0:facility/@name",
+         "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing/s1-level0:facility/@name",
          "processing:software": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing/s1-level0:resource[2]/@name",
          "platform": "concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:number)",
          "instrument": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:instrument/s1-level0:familyName",

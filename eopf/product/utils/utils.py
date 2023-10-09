@@ -265,6 +265,36 @@ def bbox_block(
     return np.array([i_min, j_min, i_max, j_max]).reshape((4, 1, 1))
 
 
+def transformation_astype(eo_obj: EOObject, parameter: str) -> EOObject:
+    """Apply a specific dtype to a scaled variable
+
+    Parameters
+    ----------
+    eo_obj: EOObject
+
+    parameter: str
+        A string representation of numpy dtype
+    """
+    from eopf.product import EOVariable
+
+    try:
+        scale_dtype = np.dtype(parameter)
+    except KeyError:
+        KeyError("Unknown dtype")
+
+    if isinstance(eo_obj, EOVariable):
+        eov = EOVariable(
+            name=eo_obj.name,
+            data=eo_obj.data.astype(scale_dtype),
+            attrs=eo_obj.attrs,
+            dims=eo_obj.dims,
+            parent=eo_obj.parent,
+        )
+        return eov
+    else:
+        return eo_obj
+
+
 def transformation_expand_dims(eo_obj: EOObject, parameter: Dict[str, Any]) -> EOObject:
     """Expand dims of EOVariables data
 

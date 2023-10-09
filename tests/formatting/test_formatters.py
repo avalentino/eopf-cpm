@@ -135,7 +135,7 @@ def test_date_formatters(string: str, result: Any):
                         [30.914902973234536, 61.27798036451517],
                         [30.796545293721568, 60.294406065684655],
                         [29.048924522552475, 60.3312963250542],
-                    ]
+                    ],
                 ],
             ),
         ),
@@ -194,7 +194,7 @@ def test_xml_formatters(EMBEDED_TEST_DATA_FOLDER, string: str, result: Any):
             "to_processing_history(metadataSection/metadataObject[@ID='processing']/"
             "metadataWrap/xmlData/sentinel-safe:processing)",
             [0, 1],
-        )
+        ),
     ],
 )
 def test_xml_to_history_formatters(EMBEDED_TEST_DATA_FOLDER, string: str, result: Any):
@@ -220,8 +220,8 @@ def test_xml_to_history_formatters(EMBEDED_TEST_DATA_FOLDER, string: str, result
                     "sentinel-safe",
                     "S3A_OL_0_EFR____20200101T100749_202"
                     "00101T100947_20200101T115148_0118_053_179______LN1_O_NR_002.SEN3",
-                )
-            )
+                ),
+            ),
         )
         assert (
             len(
@@ -234,8 +234,8 @@ def test_xml_to_history_formatters(EMBEDED_TEST_DATA_FOLDER, string: str, result
                         "sentinel-safe",
                         "S3A_OL_0_EFR____20200101T100749_20200101"
                         "T100947_20200101T115148_0118_053_179______LN1_O_NR_002.SEN3",
-                    )
-                )
+                    ),
+                ),
             )
             != 0
         )

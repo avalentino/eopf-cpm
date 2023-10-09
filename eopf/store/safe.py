@@ -40,6 +40,7 @@ from eopf.product.utils import (
     join_eo_path_optional,
     mask_scaled,
     partition_eo_path,
+    transformation_astype,
     transformation_attributes,
     transformation_dimensions,
     transformation_expand_dims,
@@ -82,6 +83,7 @@ class EOSafeStore(EOProductStore):
         ("pack_bits", transformation_pack_bits),
         ("transpose", transformation_transpose),
         ("squeeze", transformation_squeeze),
+        ("astype", transformation_astype),
         ("dimensions", transformation_dimensions),  # dimensions should be after dimension dependant tranfo
     ]
     DEFAULT_REVERSE_PARAMETERS_TRANSFORMATIONS_LIST: list[tuple[str, Callable[["EOObject", Any], "EOObject"]]] = [

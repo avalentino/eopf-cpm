@@ -540,7 +540,7 @@ def test_hierarchy_html(product: EOProduct):
                     "platform": "S2B",
                     "sat:relative_orbit": 128,
                     "eopf:timeline": "NR",
-                }
+                },
             },
             "coords": [],
         },

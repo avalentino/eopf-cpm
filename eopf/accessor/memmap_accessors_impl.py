@@ -359,7 +359,8 @@ class MultipleFileMemMap:
                 elif output_type == "double":
                     param = np.frombuffer(
                         int(np.frombuffer(ctypes.c_double(parameter[0]), "uint64") << shift).to_bytes(  # type: ignore
-                            count_byte, "big"
+                            count_byte,
+                            "big",
                         ),
                         "uint8",
                         count_byte,
@@ -368,7 +369,8 @@ class MultipleFileMemMap:
                 elif output_type == "uint64":
                     param = np.frombuffer(
                         int(np.frombuffer(ctypes.c_uint64(parameter[0]), "uint64") << shift).to_bytes(  # type: ignore
-                            count_byte, "big"
+                            count_byte,
+                            "big",
                         ),
                         "uint8",
                         count_byte,
@@ -389,7 +391,8 @@ class MultipleFileMemMap:
                     if output_type == "float":
                         self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
                             int(np.frombuffer(ctypes.c_float(parameter[k]), "uint32") << shift).to_bytes(  # type: ignore # noqa
-                                count_byte, "big"
+                                count_byte,
+                                "big",
                             ),
                             "uint8",
                             count_byte,
@@ -398,7 +401,8 @@ class MultipleFileMemMap:
                     elif output_type == "double":
                         self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
                             int(np.frombuffer(ctypes.c_double(parameter[k]), "uint64") << shift).to_bytes(  # type: ignore # noqa
-                                count_byte, "big"
+                                count_byte,
+                                "big",
                             ),
                             "uint8",
                             count_byte,
@@ -407,7 +411,8 @@ class MultipleFileMemMap:
                     elif output_type == "uint64":
                         self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
                             int(np.frombuffer(ctypes.c_uint64(parameter[k]), "uint64") << shift).to_bytes(  # type: ignore # noqa
-                                count_byte, "big"
+                                count_byte,
+                                "big",
                             ),
                             "uint8",
                             count_byte,
@@ -468,7 +473,9 @@ class FixedMemMap(MultipleFileMemMap):
             self._n_packets = packet_number
             self._size = self.fixed_packet_length_bytes * self._n_packets
             self._packet_length_bytes = np.full(
-                self._n_packets, dtype="uint", fill_value=self.fixed_packet_length_bytes
+                self._n_packets,
+                dtype="uint",
+                fill_value=self.fixed_packet_length_bytes,
             )
             self._packet_offset_bytes = np.zeros(self._n_packets, dtype="uint")
             for i in range(self._n_packets):

@@ -1,5 +1,5 @@
 Logging
-=======
+========
 
 We provide the developers of eopf-cpm the ability to dynamically define and
 map logging configurations through the :py:class:`~eopf.logging.log.EOLogging`. Thus, the developer can easily

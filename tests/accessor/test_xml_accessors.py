@@ -71,7 +71,13 @@ xml angles accesor tests
     ],
 )
 def test_xml_angles_accessor(
-    EMBEDED_TEST_DATA_FOLDER, mapping, array_size, expected_data, xpath, is_group: bool, is_var: bool
+    EMBEDED_TEST_DATA_FOLDER,
+    mapping,
+    array_size,
+    expected_data,
+    xpath,
+    is_group: bool,
+    is_var: bool,
 ):
     # Create and open xml angles accessor
     with open(mapping) as mapping_file:
@@ -350,7 +356,7 @@ def test_write_manifest(EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR):
                     "properties": {
                         "start_datetime": "20210405T235959",
                         "end_datetime": "20210406T235959",
-                    }
+                    },
                 },
             )
             pass

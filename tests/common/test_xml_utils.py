@@ -26,7 +26,7 @@ def test_get_xpath_results(EMBEDED_TEST_DATA_FOLDER):
                 root,
                 "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids",
                 namespaces=xml_utils.get_namespaces(os.path.join(EMBEDED_TEST_DATA_FOLDER, "MTD_TL.xml")),
-            )
+            ),
         )
         != 0
     )
@@ -54,7 +54,7 @@ def test_get_text(EMBEDED_TEST_DATA_FOLDER):
                 root,
                 "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_NAME",
                 namespaces=xml_utils.get_namespaces(os.path.join(EMBEDED_TEST_DATA_FOLDER, "MTD_TL.xml")),
-            )
+            ),
         )
         == "WGS84 / UTM zone 34N"
     )
@@ -69,7 +69,7 @@ def test_filter_pos_list(EMBEDED_TEST_DATA_FOLDER):
             "metadataSection/metadataObject[@ID='measurementFrameSet']"
             "/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList",
             namespaces=xml_utils.get_namespaces(os.path.join(EMBEDED_TEST_DATA_FOLDER, "S3_OL_1_xfdumanifest.xml")),
-        )
+        ),
     )
     print(array)
     assert len(array) != 0

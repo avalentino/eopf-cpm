@@ -264,7 +264,7 @@ class XMLTPAccessor(EOAccessor):
         if self.status != AccessorStatus.OPEN:
             raise AccessorNotOpenError()
         filtered: Optional[str] = xml_utils.filter_pos_list(
-            xml_utils.get_xpath_results(self._root, key, namespaces=self._namespaces)
+            xml_utils.get_xpath_results(self._root, key, namespaces=self._namespaces),
         )
         if filtered is None or not len(filtered):
             raise KeyError(f"Incorrect xpath {key}")
@@ -297,7 +297,7 @@ class XMLTPAccessor(EOAccessor):
         if self.status != AccessorStatus.OPEN:
             raise AccessorNotOpenError()
         filtered: Optional[str] = xml_utils.filter_pos_list(
-            xml_utils.get_xpath_results(self._root, path, namespaces=self._namespaces)
+            xml_utils.get_xpath_results(self._root, path, namespaces=self._namespaces),
         )
         if filtered is not None:
             return len(filtered) == 1
@@ -424,7 +424,7 @@ class XMLManifestAccessor(EOAccessor):
             if key == "id":
                 try:
                     filtered = xml_utils.filter_pos_list(
-                        xml_utils.get_xpath_results(self._parsed_xml, value, self._namespaces)
+                        xml_utils.get_xpath_results(self._parsed_xml, value, self._namespaces),
                     )
                     if filtered is None:
                         raise XmlXpathError()

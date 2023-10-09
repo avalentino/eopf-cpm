@@ -54,7 +54,7 @@ def test_netcdf_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, point: Tuple, 
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
             "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
-        )
+        ),
     )
 
     netcdf_accessor.open()
@@ -71,7 +71,7 @@ def test_netcdf_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, point: Tuple, 
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
                 "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
-            )
+            ),
         )
         assert len(netcdf_accessor) != 0
         assert netcdf_accessor.is_group("")
@@ -88,7 +88,7 @@ def test_netcdf_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str):
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
             "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
-        )
+        ),
     )
     with pytest.raises(AccessorNotOpenError):
         len(netcdf_accessor)
@@ -112,7 +112,7 @@ def test_netcdf_accessor_write(OUTPUT_DIR):
         os.path.join(
             OUTPUT_DIR,
             "tmp_data.nc",
-        )
+        ),
     )
     netcdf_accessor.open(mode="w")
     netcdf_accessor["x_an"] = EOVariable(name="x_an", data=dask.array.zeros((500, 500)))
@@ -135,7 +135,7 @@ def test_netcdf_dimension_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, poin
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
             "S3B_SL_1_RBT____20230824T091058_cartesian_in.nc",
-        )
+        ),
     )
 
     netcdf_accessor.open()
@@ -150,7 +150,7 @@ def test_netcdf_dimension_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, poin
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
                 "S3B_SL_1_RBT____20230824T091058_cartesian_in.nc",
-            )
+            ),
         )
         assert len(netcdf_accessor) != 0
         assert not netcdf_accessor.is_group("")
@@ -169,7 +169,7 @@ def test_netcdf_dimension_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
             "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
-        )
+        ),
     )
     # Not supported, should raise an error ?
     netcdf_accessor.open(mode="w")
@@ -213,7 +213,7 @@ EONetCDFDAttrAccessor
                 "voltage_gain_applied_to_detector_signal_s1_an": 1.0,
                 "voltage_gain_applied_to_detector_signal_s1_an_str": 1.0,
             },
-        )
+        ),
     ],
 )
 def test_netcdf_to_attr_accessor(EMBEDED_TEST_DATA_FOLDER: str, mapping: dict, values: dict):
@@ -243,7 +243,7 @@ def test_netcdf_to_attr_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str):
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
             "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
-        )
+        ),
     )
     with pytest.raises(MissingArgumentError):
         netcdf_accessor.open()
@@ -284,7 +284,7 @@ def test_netcdfNCpy_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, point: Tup
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
             "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
-        )
+        ),
     )
 
     netcdf_accessor.open()
@@ -297,7 +297,7 @@ def test_netcdfNCpy_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, point: Tup
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
                 "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
-            )
+            ),
         )
         assert len(netcdf_accessor) != 0
         assert netcdf_accessor.is_group("")
@@ -318,7 +318,7 @@ def test_netcdfNCpy_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str):
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
             "S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
-        )
+        ),
     )
     with pytest.raises(AccessorNotOpenError):
         netcdf_accessor["x_an"]
@@ -350,7 +350,7 @@ def test_netcdfNCpy_accessor_write(OUTPUT_DIR):
         os.path.join(
             OUTPUT_DIR,
             "tmp_data.nc",
-        )
+        ),
     )
     netcdf_accessor.open(mode="w")
     netcdf_accessor["x_an"] = EOVariable(name="x_an", data=dask.array.zeros((500, 500)))

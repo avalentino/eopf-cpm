@@ -216,7 +216,7 @@
           </Values_List>
         </Azimuth>
       </Viewing_Incidence_Angles_Grids>
-      
+
       <Viewing_Incidence_Angles_Grids bandId="1" detectorId="1">
         <Zenith>
           <COL_STEP unit="m">5000</COL_STEP>
@@ -336,7 +336,7 @@
             <VALUES>1.23 1.23 1.23 1.23 1.23 1.23 1.23 1.23 1.23 1.23 1.23 1.23 1.23 1.23 1.23 1.23 1.23 1.23 1.23 1.23 1.23 1.23 1.23</VALUES>
           </Values_List>
         </Azimuth>
-      </Viewing_Incidence_Angles_Grids>     
+      </Viewing_Incidence_Angles_Grids>
     </Tile_Angles>
   </n1:Geometric_Info>
 </n1:Level-1C_Tile_ID>

@@ -50,13 +50,16 @@ from eopf.product.utils import (
     upsplit_eo_path,
 )
 from eopf.store.abstract import EOProductStore, StorageStatus
+from eopf.store.store_factory import EOStoreFactory
 
+from ..common.constants import OpeningMode
 from ..common.fsspec_utils import fs_match_path
 from ..common.functions_utils import nested_apply
 from ..common.path_utils import regex_path_append
 from .mapping_factory import EOMappingFactory
 
 
+@EOStoreFactory.register_store("safe")
 class EOSafeStore(EOProductStore):
     """Store representation to access to a Safe file on the given URL
 
@@ -249,7 +252,7 @@ class EOSafeStore(EOProductStore):
     # docstr-coverage: inherited
     def open(
         self,
-        mode: str = "r",
+        mode: OpeningMode = OpeningMode.OPEN,
         storage_options: Optional[dict[str, Any]] = None,
         chunk_sizes: Optional[dict[str, int]] = None,
         **kwargs: Any,
@@ -258,7 +261,7 @@ class EOSafeStore(EOProductStore):
             storage_options = {}
         # Must not read the product mapping between  super.open and accessor.open
         # Otherwise Hierachy accessor are opened twice.
-        super().open()
+        super().open(mode)
         if "s3" in self.url and "s3" not in storage_options:
             if all(key in storage_options.keys() for key in ["key", "secret", "client_kwargs"]):
                 key = storage_options["key"]
@@ -270,10 +273,9 @@ class EOSafeStore(EOProductStore):
         self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
         self._custom_chunk_size = chunk_sizes
         self._open_kwargs = kwargs
-        self.mode = mode
         self._scale_and_mask = kwargs.get("mask_and_scale", True)
         self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
-        if mode == "w":
+        if mode == OpeningMode.CREATE:
             if fsspec.utils.infer_compression(self.url):
                 raise NotImplementedError()
             try:
@@ -535,7 +537,8 @@ class SafeMappingManager:
         # _config_mapping contain the mapping config by target_path read from the json mapping.
         # It's a dictionary of list as we can have multiple mapping for the same target_path.
         self._config_mapping: dict[str, list[dict[str, Any]]] = dict()  # map source path to config read from Json
-        self._mode = "CLOSED"
+        self._mode = OpeningMode.OPEN
+        self._status = StorageStatus.CLOSE
         self._open_kwargs: dict[str, Any] = dict()
 
         self._is_compressed = False
@@ -553,10 +556,10 @@ class SafeMappingManager:
 
     def close_all(self) -> None:
         """Close all managed accessor and switch default mode to closed."""
-        self._mode = "CLOSED"
         for accessor, _ in self:
             if accessor.status == AccessorStatus.OPEN:
                 accessor.close()
+        self._status = StorageStatus.CLOSE
         self._is_compressed = False
 
     def __del__(self) -> None:
@@ -618,7 +621,7 @@ class SafeMappingManager:
                 results.append((accessor, _parse_local_path(accessor_local_path), conf))
         return results
 
-    def open_all(self, mode: str = "r", fsspec_kwargs: dict[str, Any] = {}, **kwargs: Any) -> None:
+    def open_all(self, mode: OpeningMode = OpeningMode.OPEN, fsspec_kwargs: dict[str, Any] = {}, **kwargs: Any) -> None:
         """Open all managed accessor and switch default mode to opened.
         On first opening read the json config file.
         """
@@ -633,6 +636,7 @@ class SafeMappingManager:
             # FIXME when opeing fail, otherwise we can't reopen it later with another mode.
             if accessor.status != AccessorStatus.OPEN:
                 accessor.open(mode, **_accessor_config, **kwargs)
+        self._status = StorageStatus.OPEN
 
     @property
     def product_type(self) -> str:
@@ -750,10 +754,10 @@ class SafeMappingManager:
                 if self._is_compressed:
                     accessor_file = self._uncompress_file(file_path)
                 else:
-                    if self._mode[0] in ["w", "W", "a", "A"]:
+                    if self._mode in [OpeningMode.UPDATE, OpeningMode.CREATE]:
                         file_path = self._manage_regex_path(file_path)
                     accessor_file = self._fs_map_access.fs.sep.join([self._fs_map_access.root, file_path])
-                if self._mode[0] not in ["r", "R", "c", "C"]:
+                if self._mode in [OpeningMode.UPDATE, OpeningMode.CREATE]:
                     # We are writing
                     parent_path, _ = upsplit_eo_path(file_path)
                     accessor_parent = self._fs_map_access.fs.sep.join([self._fs_map_access.root, parent_path])

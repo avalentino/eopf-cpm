@@ -18,13 +18,16 @@ class ModificationMode(enum.Enum):
 class ProductStoreParser(EOTriggeringKeyParser):
     MANDATORY_KEYS = ("id", "path", "store_type")
     OPTIONAL_KEYS = ("store_params",)
-    FACTORY = EOStoreFactory()
 
     def _parse(self, data_to_parse: Any, **kwargs: Any) -> tuple[Any, list[str]]:
         errors = self.check_mandatory(data_to_parse) + self.check_unknown(data_to_parse)
         store_type = data_to_parse.get("store_type")
-        if store_type and store_type not in self.FACTORY.item_formats:
-            errors.append(f"{store_type=} not recognized, should be one of {tuple(self.FACTORY.item_formats.keys())}.")
+
+        if store_type and not EOStoreFactory.check_product_store_available(store_type):
+            errors.append(
+                f"{store_type=} not recognized, should be one of "
+                f"{tuple(EOStoreFactory.get_product_stores_available().keys())}."
+            )
         if errors:
             return None, errors
         data_parsed = {
@@ -52,7 +55,7 @@ class ProductStoreParser(EOTriggeringKeyParser):
         eopf.product.store.EOProductStore
         eopf.product.store.store_factory.EOStoreFactory
         """
-        return self.FACTORY.get_store(path, item_format=store_type)
+        return EOStoreFactory.get_product_store(path, item_format=store_type)
 
     @abstractmethod
     def instanciate(self, **kwargs: Any) -> Any:

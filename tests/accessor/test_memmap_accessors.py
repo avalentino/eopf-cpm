@@ -10,6 +10,7 @@ from eopf.accessor.memmap_accessors import (
     MemMapToAttrAccessor,
     MultipleFilesMemMapAccessor,
 )
+from eopf.common.constants import OpeningMode
 from eopf.exceptions.errors import MissingArgumentError
 
 
@@ -147,7 +148,7 @@ def test_fixed_memmap_write_uint16(OUTPUT_DIR):
         ),
         packet_length_bytes=30,
     )
-    memmap_accesssor.open(mode="w", target_type="uint16")
+    memmap_accesssor.open(mode=OpeningMode.CREATE, target_type="uint16")
     memmap_accesssor._reconversion_attrs = numpy.asarray([32, 32, 32, 32, 32], dtype=numpy.uint8)
     param = numpy.zeros((len(memmap_accesssor._reconversion_attrs),), dtype="B")
     memmap_accesssor[0:16:16] = param
@@ -274,7 +275,7 @@ def test_memmap_properties(EMBEDED_TEST_DATA_FOLDER: str):
 @pytest.mark.unit
 def test_memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
     # File not found
-    with pytest.raises(FileNotFoundError):
+    with pytest.raises(IOError):
         memmap_accessor = MemMapAccessor(
             os.path.join(
                 EMBEDED_TEST_DATA_FOLDER,
@@ -337,7 +338,7 @@ def test_memmap_write_uint16(OUTPUT_DIR):
         packet_length_start_position_bytes=4,
         packet_length_stop_position_bytes=6,
     )
-    memmap_accesssor.open(mode="w", target_type="uint16")
+    memmap_accesssor.open(mode=OpeningMode.CREATE, target_type="uint16")
     memmap_accesssor._reconversion_attrs = numpy.asarray([32, 32, 32, 32, 32], dtype=numpy.uint8)
     param = numpy.zeros((len(memmap_accesssor._reconversion_attrs),), dtype="B")
     memmap_accesssor[0:16:16] = param
@@ -602,7 +603,7 @@ def test_s2memmap_write_uint16(OUTPUT_DIR):
         packet_length_start_position_bytes=10,
         packet_length_stop_position_bytes=12,
     )
-    memmap_accesssor.open(mode="w", target_type="uint16")
+    memmap_accesssor.open(mode=OpeningMode.CREATE, target_type="uint16")
     memmap_accesssor._reconversion_attrs = numpy.asarray([32, 32, 32, 32, 32], dtype=numpy.uint8)
     param = numpy.zeros((len(memmap_accesssor._reconversion_attrs),), dtype="B")
     memmap_accesssor[0:16:16] = param

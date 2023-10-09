@@ -25,9 +25,9 @@ from eopf.exceptions import (
 from eopf.product.utils import is_absolute_eo_path, product_relative_path
 from eopf.store.mapping_factory import EOMappingFactory
 
+from ..common.constants import OpeningMode
 from ..exceptions.warnings import NoMappingFile
 from ..store import EOProductStore, StorageStatus
-from ..store.store_factory import EOStoreFactory
 from .eo_container import EOContainer
 from .eo_group import EOGroup
 from .eo_variable import EOVariable
@@ -67,18 +67,15 @@ class EOProduct(EOContainer):
         attrs: Optional[MutableMapping[str, Any]] = None,
         type: str = "",
         strict: bool = False,
-        store_factory: Optional[EOStoreFactory] = None,
         mapping_factory: Optional[EOMappingFactory] = None,
     ) -> None:
-        if store_factory is None:
-            store_factory = EOStoreFactory(default_stores=True)
         if mapping_factory is None:
             mapping_factory = EOMappingFactory(default_mappings=True)
-        self._store_factory = store_factory
         self._mapping_factory = mapping_factory
         EOContainer.__init__(self, attrs=attrs)
         self._name: str = name
         self._store: Optional[EOProductStore] = None
+        self._mode: Optional[OpeningMode] = None
         self.__set_store(storage=storage)
         self.__type = ""
         self._strict = strict
@@ -277,7 +274,11 @@ class EOProduct(EOContainer):
         return self._name
 
     def open(
-        self, *, storage: Optional[Union[EOProductStore, str]] = None, mode: str = "r", **kwargs: Any
+        self,
+        *,
+        storage: Optional[Union[EOProductStore, str]] = None,
+        mode: OpeningMode = OpeningMode.OPEN,
+        **kwargs: Any,
     ) -> "EOProduct":
         """Setup the store to be readable or writable
 
@@ -297,16 +298,17 @@ class EOProduct(EOContainer):
         if self.store is None:
             raise StoreNotDefinedError("Store must be defined")
         self.store.open(mode=mode, **kwargs)
-        if mode in ["r", "r+", "w+"]:
+        if mode in [OpeningMode.OPEN, OpeningMode.UPDATE]:
             attributes = self.store[""].attrs
             self.attrs.update(attributes)
             self.set_type(attributes.get(self._TYPE_ATTR_STR, ""))
             # product_type should not appers in the attrs as it not CF compliant
             self.attrs.pop(self._TYPE_ATTR_STR, "")
-        if not self._strict and mode in ["r"]:
+        if not self._strict and mode in [OpeningMode.OPEN]:
             if "coordinates" not in self:
                 warnings.warn("No coordinate group in product read. Implicitly added.")
                 self["coordinates"] = EOGroup()
+        self._mode = mode
         return self
 
     # docstr-coverage: inherited

@@ -2,13 +2,16 @@ from typing import TYPE_CHECKING, Any, Iterator, MutableMapping, Optional
 
 from eopf.accessor.abstract import EOAccessor
 from eopf.accessor.zarr import EOZarrAccessor
+from eopf.common.constants import OpeningMode
 from eopf.exceptions import StoreNotOpenError
 from eopf.store.abstract import EOProductStore, StorageStatus
+from eopf.store.store_factory import EOStoreFactory
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
 
 
+@EOStoreFactory.register_store("zarr")
 class EOZarrStore(EOProductStore):
     """Store representation to access to a Zarr EOProduct on the given URL.
 
@@ -67,7 +70,7 @@ class EOZarrStore(EOProductStore):
 
     def open(
         self,
-        mode: str = "r",
+        mode: OpeningMode = OpeningMode.OPEN,
         consolidated: bool = True,
         delayed_writing: bool = True,
         zarr_kwargs: Optional[dict[str, Any]] = None,
@@ -82,7 +85,7 @@ class EOZarrStore(EOProductStore):
 
         Parameters
         ----------
-        mode: str, optional
+        mode: OpeningMode, optional
             mode to open the store
         consolidated: bool
             in reading mode, indicate if consolidate metadata file should be use or not

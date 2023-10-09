@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, Any, Iterator, MutableMapping, NamedTuple, Opt
 import fsspec
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
+from eopf.common.constants import OpeningMode
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import AccessorInvalidRequestError
 from eopf.product.eo_variable import EOVariable
@@ -56,7 +57,7 @@ class FilenameToVariableAccessor(EOAccessor):
 
     _fsmap: Optional[fsspec.FSMap] = None
 
-    def open(self, mode: str = "r", storage_options: dict[str, Any] = {}, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, storage_options: dict[str, Any] = {}, **kwargs: Any) -> None:
         super().open(mode, **kwargs)
         self._fsmap = fsspec.get_mapper(self.url, **storage_options)
 
@@ -113,7 +114,7 @@ class PathToAttrAccessor(EOAccessor):
     def __init__(self, url: str):
         super().__init__(url)
 
-    def open(self, mode: str = "r", storage_options: dict[str, Any] = {}, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, storage_options: dict[str, Any] = {}, **kwargs: Any) -> None:
         super().open(mode, **kwargs)
         self._fsmap = fsspec.get_mapper(self.url, **storage_options)
 

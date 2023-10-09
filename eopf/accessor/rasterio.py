@@ -14,6 +14,7 @@ import xarray
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.common import xml_utils
+from eopf.common.constants import OpeningMode
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import AccessorInvalidRequestError, MissingArgumentError
 from eopf.logging import EOLogging
@@ -48,7 +49,6 @@ class EORasterIOAccessor(EOAccessor):
     def __init__(self, url: str) -> None:
         super().__init__(url)
         self._ref: Optional[xarray.Dataset | xarray.DataArray | list[xarray.Dataset] | bool] = None
-        self._mode: str = ""
 
     def __getitem__(self, key: str) -> Any:
         from eopf.product.eo_group import EOGroup
@@ -104,7 +104,6 @@ class EORasterIOAccessor(EOAccessor):
         if self._ref is None:
             raise AccessorNotOpenError("Store must be open before access to it")
         super().close()
-        self._mode = ""
         self._ref = None
 
     # docstr-coverage: inherited
@@ -145,15 +144,14 @@ class EORasterIOAccessor(EOAccessor):
         return iter([])
 
     # docstr-coverage: inherited
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
         super().open(mode=mode)
         if "chunks" not in kwargs:
             kwargs["chunks"] = True
-        if mode == "r":
+        if mode == OpeningMode.OPEN:
             self._ref = rioxarray.open_rasterio(self.url, **kwargs)
         else:
             self._ref = True
-        self._mode = mode
 
     # docstr-coverage: inherited
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:  # pragma: no cover
@@ -217,8 +215,8 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         self._source_order: List[str] = []
         self._stores: List[EORasterIOAccessor] = []
 
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
-        if mode != "r":
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+        if mode != OpeningMode.OPEN:
             raise NotImplementedError()
 
         try:
@@ -347,7 +345,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         self._folded_dimension_size_xpath: Optional[str] = None
         self._dimension_to_fold = None
 
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
         super().open(**kwargs)
         try:
             self._dimension_to_fold = kwargs["dimension_to_fold"]

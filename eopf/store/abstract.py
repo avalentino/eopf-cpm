@@ -1,9 +1,10 @@
 import enum
 import warnings
-from abc import abstractmethod
+from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Iterator
 
+from eopf.common.constants import OpeningMode
 from eopf.exceptions import StoreNotOpenError
 from eopf.exceptions.warnings import AlreadyOpen
 
@@ -42,6 +43,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
     def __init__(self, url: str) -> None:
         self.url = url
         self._status = StorageStatus.CLOSE
+        self._mode: OpeningMode = OpeningMode.OPEN
 
     def __del__(self) -> None:
         if self._status != StorageStatus.CLOSE:
@@ -147,7 +149,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
             If the store is closed
         """
 
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
         """Open the store in the given mode
 
         Parameters
@@ -160,6 +162,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         if self._status == StorageStatus.OPEN:
             warnings.warn(AlreadyOpen())
         self._status = StorageStatus.OPEN
+        self._mode = mode
 
     @property
     def status(self) -> StorageStatus:
@@ -182,7 +185,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         return False
 
     @abstractmethod
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
         """Update attrs in the store
 
         Parameters
@@ -199,7 +202,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         """
 
 
-class EOReadOnlyStore(EOProductStore):
+class EOReadOnlyStore(EOProductStore, ABC):
     def __setitem__(self, k: str, v: "EOObject") -> None:
         raise NotImplementedError()
 
@@ -213,10 +216,10 @@ class EOReadOnlyStore(EOProductStore):
         """bool: this store can be write or not"""
         return False
 
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
         if mode != "r":
             raise NotImplementedError
         super().open(mode, **kwargs)
 
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
         raise NotImplementedError()

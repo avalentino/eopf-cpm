@@ -26,6 +26,7 @@ from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
 from eopf.accessor.netcdf_accessors import EONetCDFAccessor
 from eopf.common import xml_utils
+from eopf.common.constants import OpeningMode
 from eopf.exceptions import XmlManifestNetCDFError, XmlParsingError
 from eopf.exceptions.errors import (
     AccessorNotOpenError,
@@ -52,8 +53,8 @@ class XMLAnglesAccessor(EOAccessor):
         self._namespaces: dict[str, str] = {}
         self._root = None
 
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
-        if mode != "r":
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+        if mode != OpeningMode.OPEN:
             raise NotImplementedError()
         super().open()
 
@@ -198,10 +199,10 @@ class XMLTPAccessor(EOAccessor):
         self._xmltp_step: Any = {}
         self._root = None
 
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
         # Assure that given url is path to legacy product or path to MTD_TL.xml file
 
-        if mode == "r":
+        if mode == OpeningMode.OPEN:
             try:
                 self._xmltp_step = kwargs["step_path"]  # replace Any with actual type (typing issue)
                 self._xmltp_value = kwargs["values_path"]
@@ -210,7 +211,7 @@ class XMLTPAccessor(EOAccessor):
                 raise MissingArgumentError(f"Missing configuration parameter: {e}")
             self._root = xml_utils.parse_xml(self.url)
             super().open()
-        if mode == "w":
+        else:
             # do nothing
             pass
 
@@ -327,7 +328,7 @@ class XMLManifestAccessor(EOAccessor):
         self._pattern_writer: Optional[PatternWriter] = None
         self.LOGGER = EOLogging().get_logger(name="eopf.accessor.xml_accessor")
 
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
         """Open the store, the xml file and set the necessary configuration parameters
 
         Parameters
@@ -338,7 +339,7 @@ class XMLManifestAccessor(EOAccessor):
             extra kwargs through which configuration parameters are passed
         """
         self.LOGGER.debug(f"Opening file {self.url}")
-        if mode in ["w", "w+", "a"]:
+        if mode in [OpeningMode.CREATE, OpeningMode.UPDATE, OpeningMode.APPEND]:
             try:
                 pattern_infos = kwargs["path_template"]
             except KeyError as e:
@@ -350,7 +351,7 @@ class XMLManifestAccessor(EOAccessor):
             )
             super().open(mode=mode)
             return
-        if mode != "r":
+        if mode != OpeningMode.OPEN:
             raise NotImplementedError()
         # get configuration parameters
         try:
@@ -1057,7 +1058,7 @@ class XMLMultipleFilesAccessor(EOAccessor):
         self._target_type: Dict[str, Any] = {}
         self._is_array = False
 
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
         """Open the store in the given mode
 
         Parameters
@@ -1067,7 +1068,7 @@ class XMLMultipleFilesAccessor(EOAccessor):
         **kwargs: Any
             extra kwargs of open on library used
         """
-        if mode != "r":
+        if mode != OpeningMode.OPEN:
             raise NotImplementedError()
 
         super().open()

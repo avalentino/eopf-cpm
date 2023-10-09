@@ -70,7 +70,7 @@ def product() -> EOProduct:
             dims=("c1", "c2", "group2"),
         )
         product.add_group("group0")
-
+        product.set_type("S2MSIL1C")
         product.measurements["group1"].add_variable("variable_a")
 
         product["measurements/group1"].add_variable("group2/variable_b")
@@ -94,7 +94,13 @@ def product() -> EOProduct:
         product.add_variable("coordinates/coord_b", data=[1], dims=["c3"])
         product.add_variable("coordinates/g1/coord_c", data=[1], dims=["c2"])
         product.add_variable("coordinates/coord_d", data=[1], dims=["c2"])
-
+        product.attrs["properties"] = {
+            "start_datetime": "2021-01-01T01:01:01",
+            "end_datetime": "2021-01-01T01:01:01",
+            "platform": "S2B",
+            "sat:relative_orbit": 128,
+            "eopf:timeline": "NR",
+        }
     return product
 
 
@@ -147,6 +153,12 @@ def test_get_getattr(product):
         product.groupz
     with pytest.raises(AttributeError):
         product.variable_99
+
+
+@pytest.mark.unit
+def test_get_default_file_name_no_extension(product):
+    print(product.get_default_file_name_no_extension())
+    assert product.get_default_file_name_no_extension().startswith("S2MSIL1C_20210101T010101_0000_B128_T")
 
 
 @pytest.mark.unit
@@ -521,7 +533,15 @@ def test_hierarchy_html(product: EOProduct):
             },
             "group0": {"dims": (), "attrs": {}, "coords": []},
             "dims": (),
-            "attrs": {},
+            "attrs": {
+                "properties": {
+                    "start_datetime": "2021-01-01T01:01:01",
+                    "end_datetime": "2021-01-01T01:01:01",
+                    "platform": "S2B",
+                    "sat:relative_orbit": 128,
+                    "eopf:timeline": "NR",
+                },
+            },
             "coords": [],
         },
     }
@@ -557,7 +577,7 @@ def test_group_to_product(product):
 def test_short_name(product, mapping_filename, expected_invalid):
     # "", "/" target_path , and single target multi mapping short name collision are expected_invalid.
     # short name colision on different target_path  are the main other cause of real invalid short_names
-    assert len(product.short_names) == 0
+
     type = ""
     with open(mapping_filename) as f:
         mappin_data = json.load(f)
@@ -742,7 +762,7 @@ def test_determine_pixel_region_venice(input_data, geo_region, expected):
 def test_subset_product(input_data, region):
     input_store = EOZarrStore(input_data)
     with EOProduct("product", input_store).open(storage=input_store) as input_product:
-        assert cast(EOVariable, input_product.measurements.image.oa01_radiance)._has_higher_resolution(None)
+        assert cast(EOVariable, input_product.measurements.image.oa01_radiance).has_higher_resolution(None)
         output_product = input_product.subset(
             region,
         )
@@ -762,7 +782,7 @@ def test_subset_geo(input_data, geo_region):
     input_store = EOZarrStore(input_data)
     with EOProduct("product", input_store).open(storage=input_store) as input_product:
         reference = cast(EOVariable, input_product.measurements.image.oa01_radiance)
-        assert reference._has_higher_resolution(None)
+        assert reference.has_higher_resolution(None)
         assert reference.attrs["coordinates"].endswith("latitude longitude")
         assert reference.attrs["coordinates"].split(" ")[-2:] == ["latitude", "longitude"]
         assert reference.dims == ("rows", "columns")
@@ -797,7 +817,7 @@ def test_subset_variables(input_data, geo_region, variables):
     input_store = EOZarrStore(input_data)
     with EOProduct("product", input_store).open(storage=input_store) as input_product:
         reference = cast(EOVariable, input_product.measurements.image.oa02_radiance)  # type: ignore
-        assert reference._has_higher_resolution(None)
+        assert reference.has_higher_resolution(None)
         assert reference.attrs["coordinates"].endswith("latitude longitude")
         assert reference.attrs["coordinates"].split(" ")[-2:] == ["latitude", "longitude"]
         assert reference.dims == ("rows", "columns")

@@ -40,7 +40,7 @@ class EOAccessor(MutableMapping[str, Any]):
         self._config: dict[str, Any] = dict()
 
     def __del__(self) -> None:
-        if self._status != AccessorStatus.CLOSE:
+        if hasattr(self, "_status") and self._status != AccessorStatus.CLOSE:
             try:
                 self.close()
             except AccessorNotOpenError:

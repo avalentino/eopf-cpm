@@ -16,7 +16,7 @@ from eopf.accessor.grib import EOGribAccessor
 from eopf.accessor.memmap_accessors import (
     FixedMemMapAccessor,
     MemMapAccessor,
-    S2MemMapAccessor,
+    MultipleFilesMemMapAccessor,
 )
 from eopf.accessor.netcdf_accessors import (
     EONetCDFDAttrAccessor,
@@ -30,7 +30,7 @@ from eopf.accessor.rasterio import (
 from eopf.accessor.xml_accessors import (
     XMLAnglesAccessor,
     XMLManifestAccessor,
-    XMLMultiSourceAccessor,
+    XMLMultipleFilesAccessor,
     XMLTPAccessor,
 )
 
@@ -49,9 +49,9 @@ __all__ = [
     "FilenameToVariableAccessor",
     "PathToAttrAccessor",
     "EOMultiSourceRasterIOAccessor",
-    "XMLMultiSourceAccessor",
+    "XMLMultipleFilesAccessor",
     "EOFoldedMultiSourceRasterIOAccessor",
-    "S2MemMapAccessor",
+    "MultipleFilesMemMapAccessor",
     "EONetCDFDAttrAccessor",
     "EOAccessorFactory",
 ]

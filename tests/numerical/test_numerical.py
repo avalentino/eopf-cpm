@@ -1,78 +1,70 @@
 import dask
+import dask.array as da
 import numpy
 import pytest
 import scipy
-from pytest_lazyfixture import lazy_fixture
 
 from eopf.numerical.fitting import polynomial_fitting, polynomial_fitting_parralell
 from eopf.numerical.fourier import fft, fft2d, ifft, ifft2d
 from eopf.numerical.interpolate import linear1d, nearest1d
-from eopf.product import EOProduct
-from eopf.store.safe import EOSafeStore
 
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "legacy_product_path, numerical_func",
+    "shape, chunks, numerical_func",
     [
-        (lazy_fixture("S3_OL_1_ZIP"), [fft, ifft, fft2d, ifft2d]),
+        ((10000, 10000), (100, 100), [fft, ifft, fft2d, ifft2d]),
     ],
 )
-def test_fourier_transform(legacy_product_path, numerical_func):
-    product = EOProduct("S3_OLCI", storage=EOSafeStore(legacy_product_path))
-    with product.open():
-        product.load()
-        # iterate over each transform function
-        for transform in numerical_func:
-            variable = product[product.short_names["oa03_radiance"]]
-            # Verify that input variable shape and chunks differ
-            assert variable.data.shape != variable.data.chunks
-            assert len(variable.data[0].chunks[0]) > 1 and len(variable.data[1].chunks[0]) > 1
-            transform_fft = transform(variable.data)
-            # Verify that output is rechunked.
-            assert len(transform_fft[0].chunks[0]) == 1
-            assert len(variable.data[0].chunks[0]) != len(transform_fft[0].chunks[0])
-            # Verify data types of variable and FFT transform
-            assert variable.data.dtype != transform_fft.dtype
-            assert transform_fft.dtype == numpy.complex128
+def test_fourier_transform(shape, chunks, numerical_func):
+    # iterate over each transform function
+    for transform in numerical_func:
+        variable = da.random.random(size=shape, chunks=chunks)
+        # Verify that input variable shape and chunks differ
+        assert variable.shape != variable.chunks
+        assert len(variable.chunks[0]) > 1 and len(variable.chunks[1]) > 1
+        transform_fft = transform(variable)
+        # Verify that output is rechunked.
+        assert len(transform_fft[0].chunks[0]) == 1
+        assert len(variable.chunks[0]) != len(transform_fft[0].chunks[0])
+        # Verify data types of variable and FFT transform
+        assert variable.dtype != transform_fft.dtype
+        assert transform_fft.dtype == numpy.complex128
 
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "legacy_product_path, unidiminterpolation",
-    [(lazy_fixture("S3_OL_1_ZIP"), [nearest1d, linear1d])],
+    "shape, chunks, unidiminterpolation",
+    [((1000), (100), [nearest1d, linear1d])],
 )
-def test_interpolation(legacy_product_path, unidiminterpolation):
-    product = EOProduct("S3_OLCI", storage=EOSafeStore(legacy_product_path))
-    with product.open():
-        product.load()
-        variable_1 = product[product.short_names["oa04_radiance"]].data[0]
-        variable_2 = product[product.short_names["oa05_radiance"]].data[0]
-        for function in unidiminterpolation:
-            interpolate_func = function(variable_1, variable_2)
-            assert variable_1.shape[0] == len(interpolate_func.x)
-            assert variable_2.shape[0], len(interpolate_func.y)
-            import random
+def test_interpolation(shape, chunks, unidiminterpolation):
+    variable_1 = da.random.random(size=shape, chunks=chunks)
+    variable_2 = da.random.random(size=shape, chunks=chunks)
+    for function in unidiminterpolation:
+        interpolate_func = function(variable_1, variable_2)
+        assert variable_1.shape[0] == len(interpolate_func.x)
+        assert variable_2.shape[0], len(interpolate_func.y)
+        import random
 
+        random_point = random.choice(interpolate_func.x)
+        random_scalar = random.uniform(0, 1)
+
+        while random_scalar + random_point > max(interpolate_func.y):
             random_point = random.choice(interpolate_func.x)
             random_scalar = random.uniform(0, 1)
 
-            while random_scalar + random_point > max(interpolate_func.y):
-                random_point = random.choice(interpolate_func.x)
-                random_scalar = random.uniform(0, 1)
-
-            val = interpolate_func(random_point + random_scalar)
-            assert val > min(interpolate_func.x)
-            assert val < max(interpolate_func.x)
-            with pytest.raises(TypeError):
-                # Call function with numpy array instead of dask array
-                dummy_data1, dummy_data2 = numpy.ones(10), numpy.ones(20)
-                interpolate_func = function(dummy_data1, dummy_data2)
-            with pytest.raises(ValueError):
-                # Create two variables with different len
-                x = dask.array.random.random((10000, 10000), chunks=(1000, 1000))
-                y = dask.array.random.random((1000, 1000), chunks=(100, 100))
-                interpolate_func = function(x, y)
+        val = interpolate_func(random_point + random_scalar)
+        assert val > min(interpolate_func.x)
+        assert val < max(interpolate_func.x)
+        with pytest.raises(TypeError):
+            # Call function with numpy array instead of dask array
+            dummy_data1, dummy_data2 = numpy.ones(10), numpy.ones(20)
+            interpolate_func = function(dummy_data1, dummy_data2)
+        with pytest.raises(ValueError):
+            # Create two variables with different len
+            x = dask.array.random.random((10000, 10000), chunks=(1000, 1000))
+            y = dask.array.random.random((1000, 1000), chunks=(100, 100))
+            interpolate_func = function(x, y)
 
 
 @pytest.mark.unit
@@ -123,59 +115,53 @@ def test_filtering():
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "legacy_product_path",
+    "shape, chunks",
     [
-        (lazy_fixture("S3_OL_1_ZIP")),
+        ((1000), (100)),
     ],
 )
-def test_fitting(legacy_product_path):
+def test_fitting(shape, chunks):
     degree = 2
-    product = EOProduct("S3_OLCI", storage=EOSafeStore(legacy_product_path))
-    with product.open():
-        product.load()
-        variable_1 = product[product.short_names["oa01_radiance"]]
-        variable_2 = product[product.short_names["oa02_radiance"]]
-        # Test polyfit with multidimensional chunked arrays
-        fit = polynomial_fitting(variable_1.data[0], variable_2.data[0], degree).compute()
-        assert len(variable_1.data[0].chunks) == len(variable_2.data[0].chunks)
-        chunk_size = len(variable_1.data[0].chunks[0])
-        # polyfit produce a pair of coordinates (shaped degree+1) for each chunk
-        assert len(fit) == (degree + 1) * chunk_size  # min, med*n, max per each chunk
-        assert isinstance(fit, numpy.ndarray)  # fitting coefficients should be a numpy array
-        # Parallell fitting computes average of each coefficient
-        # Output lenght should be as desribed, degree + 1
-        computed_chunked_fit = polynomial_fitting_parralell(variable_1.data[0], variable_2.data[0], degree)
-        assert len(computed_chunked_fit[0]) == degree + 1
+    variable_1 = da.random.random(size=shape, chunks=chunks)
+    variable_2 = da.random.random(size=shape, chunks=chunks)
+    # Test polyfit with multidimensional chunked arrays
+    fit = polynomial_fitting(variable_1, variable_2, degree).compute()
+    assert len(variable_1.chunks) == len(variable_2.chunks)
+    chunk_size = len(variable_1.chunks[0])
+    # polyfit produce a pair of coordinates (shaped degree+1) for each chunk
+    assert len(fit) == (degree + 1) * chunk_size  # min, med*n, max per each chunk
+    assert isinstance(fit, numpy.ndarray)  # fitting coefficients should be a numpy array
+    # Parallell fitting computes average of each coefficient
+    # Output lenght should be as desribed, degree + 1
+    computed_chunked_fit = polynomial_fitting_parralell(variable_1, variable_2, degree)
+    assert len(computed_chunked_fit[0]) == degree + 1
 
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "legacy_product_path",
+    "shape, chunks",
     [
-        (lazy_fixture("S3_OL_1_ZIP")),
+        ((1000, 1000), (100, 100)),
     ],
 )
-def test_numerical_rechunking(legacy_product_path):
-    product = EOProduct("S3_OLCI", storage=EOSafeStore(legacy_product_path))
-    with product.open():
-        product.load()
-        variable = product[product.short_names["oa03_radiance"]].data
-        # Rechunk on specified axis
-        chunked_variable = variable.rechunk({0: -1})
-        # Verify if variable is chunked on axis 0
-        assert len(variable.chunks[0]) > 1
-        # Verify if rechunked variable is not chunked on axis 0
-        assert len(chunked_variable.chunks[0]) == 1
-        # Compare axis 0 (rechunked) and 1 of input-output.
-        assert variable.chunks[0] != chunked_variable.chunks[0]
-        assert variable.chunks[1] == chunked_variable.chunks[1]
-        # verify if data integrity is mentained.
-        assert numpy.array_equal(variable, chunked_variable)
-        # Rechunk on both axes
-        chunked_variable = variable.rechunk({0: -1, 1: -1})
-        assert len(chunked_variable.chunks[0]) == 1 and len(chunked_variable.chunks[1]) == 1
-        # Both axes rechunked, therefore input-output chunks are different
-        assert variable.chunks[0] != chunked_variable.chunks[0]
-        assert variable.chunks[1] != chunked_variable.chunks[1]
-        # verify if data integrity is mentained.
-        assert numpy.array_equal(variable, chunked_variable)
+def test_numerical_rechunking(shape, chunks):
+    variable = da.random.random(size=shape, chunks=chunks)
+    # Rechunk on specified axis
+    chunked_variable = variable.rechunk({0: -1})
+    # Verify if variable is chunked on axis 0
+    assert len(variable.chunks[0]) > 1
+    # Verify if rechunked variable is not chunked on axis 0
+    assert len(chunked_variable.chunks[0]) == 1
+    # Compare axis 0 (rechunked) and 1 of input-output.
+    assert variable.chunks[0] != chunked_variable.chunks[0]
+    assert variable.chunks[1] == chunked_variable.chunks[1]
+    # verify if data integrity is mentained.
+    assert numpy.array_equal(variable, chunked_variable)
+    # Rechunk on both axes
+    chunked_variable = variable.rechunk({0: -1, 1: -1})
+    assert len(chunked_variable.chunks[0]) == 1 and len(chunked_variable.chunks[1]) == 1
+    # Both axes rechunked, therefore input-output chunks are different
+    assert variable.chunks[0] != chunked_variable.chunks[0]
+    assert variable.chunks[1] != chunked_variable.chunks[1]
+    # verify if data integrity is mentained.
+    assert numpy.array_equal(variable, chunked_variable)

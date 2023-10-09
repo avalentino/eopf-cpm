@@ -9,7 +9,7 @@ def env_context(environ: dict[str, str]) -> Iterator[None]:
     old_environement = os.environ.copy()
     os.environ.update(environ)
     try:
-        yield
+        yield os.environ
     finally:
         os.environ.clear()
         os.environ.update(old_environement)

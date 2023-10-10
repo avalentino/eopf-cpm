@@ -44,7 +44,7 @@ def convert_file(
         source_kwargs = {}
     if source_filename.endswith(os.path.sep):
         source_filename = source_filename[:-1]
-    source_store: EOProductStore = EOStoreFactory.get_product_store(source_filename)
+    source_store: EOProductStore = EOStoreFactory.get_product_store_by_file(source_filename)(source_filename)
     if target_filename == "":
         if base_dir == "":
             raise MissingConfigurationParameter("Mandatory basepath if no output filename provided")
@@ -57,7 +57,7 @@ def convert_file(
     else:
         output_filename = target_filename
     # create target store based on extension
-    target_store: EOProductStore = EOStoreFactory.get_product_store(output_filename)
+    target_store: EOProductStore = EOStoreFactory.get_product_store_by_file(output_filename)(output_filename)
     return convert(source_store, target_store, source_kwargs, target_kwargs)
 
 

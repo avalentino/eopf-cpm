@@ -1,4 +1,4 @@
-from typing import Any, Callable, Optional, Type
+from typing import Any, Callable, Type
 
 from eopf.exceptions.errors import EOStoreFactoryNoRegisteredStoreError
 from eopf.store import EOProductStore
@@ -19,15 +19,17 @@ class EOStoreFactory:
         return inner_register
 
     @classmethod
-    def get_product_store(cls, file_path: str, item_format: Optional[str] = None) -> EOProductStore:
-        if item_format is not None:
-            if item_format in cls.product_formats.keys():
-                return cls.product_formats[item_format](file_path)
-            raise EOStoreFactoryNoRegisteredStoreError(f"No registered store with format : {item_format}")
+    def get_product_store_by_file(cls, file_path: str) -> Type[EOProductStore]:
         for store_type in cls.product_formats.values():
             if store_type.guess_can_read(file_path):
-                return store_type(file_path)
+                return store_type
         raise EOStoreFactoryNoRegisteredStoreError(f"No registered store compatible with : {file_path}")
+
+    @classmethod
+    def get_product_store_by_format(cls, item_format: str) -> Type[EOProductStore]:
+        if item_format in cls.product_formats.keys():
+            return cls.product_formats[item_format]
+        raise EOStoreFactoryNoRegisteredStoreError(f"No registered store with format : {item_format}")
 
     @classmethod
     def get_product_stores_available(cls) -> dict[str, Type[EOProductStore]]:

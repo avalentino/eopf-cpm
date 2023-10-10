@@ -1,11 +1,11 @@
 import enum
 from abc import abstractmethod
-from typing import Any
+from typing import Any, Optional
 
+from eopf.exceptions import TriggeringConfigurationError
 from eopf.product import EOProduct
 from eopf.store import EOProductStore
 from eopf.store.store_factory import EOStoreFactory
-
 from .general import EOTriggeringKeyParser
 
 
@@ -36,7 +36,9 @@ class ProductStoreParser(EOTriggeringKeyParser):
         }
         return data_parsed, errors
 
-    def instanciate_store(self, path: str = "", store_type: str = "", **kwargs: Any) -> EOProductStore:
+    def instanciate_store(
+        self, path: Optional[str] = None, store_type: Optional[str] = None, **kwargs: Any
+    ) -> EOProductStore:
         """Instantiate an EOProductStore from the given inputs
 
         Parameters
@@ -55,7 +57,9 @@ class ProductStoreParser(EOTriggeringKeyParser):
         eopf.product.store.EOProductStore
         eopf.product.store.store_factory.EOStoreFactory
         """
-        return EOStoreFactory.get_product_store(path, item_format=store_type)
+        if path is not None:
+            return EOStoreFactory.get_product_store_by_file(path)(path)
+        raise TriggeringConfigurationError("Either path or store_type requested")
 
     @abstractmethod
     def instanciate(self, **kwargs: Any) -> Any:

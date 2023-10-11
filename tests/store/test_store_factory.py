@@ -16,10 +16,10 @@ from eopf.store.store_factory import EOStoreFactory
 @pytest.mark.parametrize("filename, format, expected_type", [("netcdf.nc", "netcdf", EONetCDFStore)])
 def test_store_factory(filename, format, expected_type):
     factory = EOStoreFactory
-    store = factory.get_product_store_by_file(filename)
+    store = factory.get_product_store_by_file(filename)(filename)
     assert isinstance(store, expected_type)
 
-    store = factory.get_product_store_by_file(filename)
+    store = factory.get_product_store_by_file(filename)(filename)
     assert isinstance(store, EONetCDFStore)
 
     with pytest.raises(EOStoreFactoryNoRegisteredStoreError):

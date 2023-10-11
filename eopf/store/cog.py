@@ -197,25 +197,11 @@ class EOCogStoreCloud(EOProductStore):
         if self.url.startswith("zip"):
             # for ZIP, opened with a dict(s3=credentials)
             self._url_stripped = self.url.replace("zip::", "")
-            self._fsspec_handle = fsspec.open(
-                self.url,
-                mode.value,
-                s3=self._storage_options,
-                kwargs={
-                    "use_ssl": "False",
-                },
-            )
+            self._fsspec_handle = fsspec.open(self.url, mode.value, s3=self._storage_options, use_ssl=False)
             self._is_zip = True
         else:
             # For standard storage, opened with a hasable dict.
-            self._fsspec_handle = fsspec.open(
-                self.url,
-                mode.value,
-                **self._storage_options,
-                kwargs={
-                    "use_ssl": "False",
-                },
-            )
+            self._fsspec_handle = fsspec.open(self.url, mode.value, **self._storage_options, use_ssl=False)
         # Get mapper
         self._mapper = self._fsspec_handle.fs.get_mapper(self._fsspec_handle.path)
         super().open(mode)

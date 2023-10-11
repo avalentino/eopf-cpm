@@ -6,6 +6,7 @@ from eopf.exceptions import TriggeringConfigurationError
 from eopf.product import EOProduct
 from eopf.store import EOProductStore
 from eopf.store.store_factory import EOStoreFactory
+
 from .general import EOTriggeringKeyParser
 
 

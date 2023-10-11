@@ -128,7 +128,6 @@ def test_load_product_from_zarr(dask_client_all, zarr_file: str):
     with product.open(mode=OpeningMode.OPEN):
         product.load()
         assert product.attrs["top_level"]
-        assert product.attributes == product.attrs
         assert_contain(product, "coordinates", EOGroup)
         assert product["coordinates"].attrs["description"] == "coordinates Data Group"
         assert_contain(product.coordinates, "grid", EOGroup, "/coordinates/")

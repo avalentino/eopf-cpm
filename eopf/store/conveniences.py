@@ -1,7 +1,7 @@
 import contextlib
 import os.path
 from functools import wraps
-from typing import Any, Callable, Iterator, Optional, Union
+from typing import Any, Callable, Iterator, MutableMapping, Optional, Type, Union
 
 from dask.distributed import Client, LocalCluster
 
@@ -28,6 +28,13 @@ def format_kwargs(convert_kwargs: dict[str, Any]) -> dict[str, Any]:
         client = convert_kwargs.pop("client_kwargs")
         return dict(storage_options={"key": key, "secret": secret, "client_kwargs": client}, **convert_kwargs)
     return convert_kwargs
+
+
+def create_product(
+    filename: str, name: str, attrs: Optional[MutableMapping[str, Any]] = None, type: str = "", strict: bool = False
+) -> EOProduct:
+    store_class: Type[EOProductStore] = EOStoreFactory.get_product_store_by_file(filename)
+    return store_class.create_product(filename, name=name, attrs=attrs, type=type, strict=strict)
 
 
 def convert_file(

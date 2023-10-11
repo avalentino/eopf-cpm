@@ -2,7 +2,7 @@ import enum
 import warnings
 from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Iterator
+from typing import TYPE_CHECKING, Any, Iterator, Optional
 
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import StoreNotOpenError
@@ -10,6 +10,7 @@ from eopf.exceptions.warnings import AlreadyOpen
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
+    from eopf.product.eo_product import EOProduct
 
 
 class StorageStatus(enum.Enum):
@@ -39,6 +40,12 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
     sep: str = "/"
     # attrs used for conveting form zarr to safe
     _reconversion_attrs: Any = None
+
+    @classmethod
+    def create_product(
+        cls, url: str, name: str, attrs: Optional[MutableMapping[str, Any]] = None, type: str = "", strict: bool = False
+    ) -> "EOProduct":
+        return EOProduct(name=name, storage=cls(url=url), type=type, strict=strict, attrs=attrs)
 
     def __init__(self, url: str) -> None:
         self.url = url

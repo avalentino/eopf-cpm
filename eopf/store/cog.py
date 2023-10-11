@@ -56,7 +56,7 @@ class EOCogStore(EOProductStore):
     def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
         # Use wrapper-class if target path is an S3, otherwise, use normal CogStore
         if self.url.startswith("s3:") or self.url.startswith("zip::s3:"):
-            self._open_cloud(mode, **kwargs)
+            self._sub_store = self._open_cloud(mode, **kwargs)
         else:
             self._sub_store = self._open_local(mode, **kwargs)
         super().open(mode)

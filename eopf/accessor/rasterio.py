@@ -405,7 +405,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
                 raise NotImplementedError
             else:
                 folded_shape = [ndarray.shape[0], -1, folded_dimension_size, ndarray.shape[2]]
-            reshaped_ndarray = np.reshape(ndarray, folded_shape)
+            reshaped_ndarray = dask.array.reshape(ndarray, folded_shape)
             return EOVariable(data=reshaped_ndarray)
         else:
             raise KeyError("Missing configuration parameter: dimension_to_fold")

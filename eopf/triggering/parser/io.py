@@ -58,6 +58,8 @@ class ProductStoreParser(EOTriggeringKeyParser):
         eopf.product.store.EOProductStore
         eopf.product.store.store_factory.EOStoreFactory
         """
+        if store_type is not None and path is not None:
+            return EOStoreFactory.get_product_store_by_format(store_type)(path)
         if path is not None:
             return EOStoreFactory.get_product_store_by_file(path)(path)
         raise TriggeringConfigurationError("Either path or store_type requested")

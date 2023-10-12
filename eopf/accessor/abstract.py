@@ -4,6 +4,7 @@ from abc import abstractmethod
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Iterator
 
+from eopf.common.constants import OpeningMode
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.warnings import AlreadyOpen
 
@@ -36,7 +37,7 @@ class EOAccessor(MutableMapping[str, Any]):
     def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
         self.url = url
         self._status = AccessorStatus.CLOSE
-        self._mode: str = ""
+        self._mode: OpeningMode = OpeningMode.OPEN
         self._config: dict[str, Any] = dict()
 
     def __del__(self) -> None:
@@ -74,12 +75,12 @@ class EOAccessor(MutableMapping[str, Any]):
             If the store is closed
         """
 
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
         """Open the store in the given mode
 
         Parameters
         ----------
-        mode: str, optional
+        mode: OpeningMode, optional
             mode to open the store
         **kwargs: Any
             extra kwargs of open on library used
@@ -210,8 +211,8 @@ class EOReadOnlyAccessor(EOAccessor):
         """bool: this store can be erase or not"""
         return False
 
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
-        if "r" not in mode:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+        if mode not in [OpeningMode.OPEN, OpeningMode.UPDATE]:
             raise NotImplementedError
         super().open(mode, **kwargs)
 

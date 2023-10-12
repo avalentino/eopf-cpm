@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import List, Optional
 
 
 def join_path(*subpath: str, sep: str = "/") -> str:
@@ -29,3 +29,13 @@ def regex_path_append(path1: Optional[str], path2: Optional[str]) -> Optional[st
     if path1 is None:
         return path2
     return f"{path1}/{path2}"
+
+
+def remove_specific_extensions(path: str, exts: List[str]) -> str:
+    for suffix in exts:
+        path = path.removesuffix(suffix)
+    return path
+
+
+def add_extension(path: str, extension: str) -> str:
+    return path + extension

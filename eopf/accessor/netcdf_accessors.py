@@ -12,8 +12,10 @@ from netCDF4 import Dataset, Group, Variable
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
 from eopf.accessor.zarr import EOZarrAccessor
+from eopf.common.constants import OpeningMode
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import (
+    AccessorError,
     AccessorInvalidRequestError,
     MissingArgumentError,
     NetcdfIncompatibilityError,
@@ -96,13 +98,15 @@ class EONetCDFAccessor(EOAccessor):
         super().close()
 
     # docstr-coverage: inherited
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
-        if mode == "r":
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+        if mode == OpeningMode.OPEN:
             sub_accessor = self._open_with_zarr(mode, **kwargs)
             if sub_accessor is not None:
                 self._sub_accessor = self._open_with_zarr(mode, **kwargs)
-        else:
+        elif mode == OpeningMode.CREATE:
             self._sub_accessor = self._open_with_netcdf4py(mode, **kwargs)
+        else:
+            raise AccessorError(f"Unsupported mode : {mode}")
         super().open(mode)
 
     # docstr-coverage: inherited
@@ -137,7 +141,7 @@ class EONetCDFAccessor(EOAccessor):
     def guess_can_read(file_path: str) -> bool:
         return pathlib.Path(file_path).suffix in [".nc"]
 
-    def _open_with_netcdf4py(self, mode: str = "r", **kwargs: Any) -> "EOAccessor":
+    def _open_with_netcdf4py(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
 
         url = self.url
 
@@ -145,7 +149,7 @@ class EONetCDFAccessor(EOAccessor):
         sub_store.open(mode, **kwargs)
         return sub_store
 
-    def _open_with_zarr(self, mode: str = "r", **kwargs: Any) -> "EOAccessor":
+    def _open_with_zarr(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
         """Use kerchunk library to generate a json like string that can be used to read the netcdf file like a zarr.
         This allows parallel reading even with files on a S3.
         Parameters
@@ -248,8 +252,8 @@ class EONetCDFDimensionAccessor(EOAccessor):
         self._ds = None
 
     # docstr-coverage: inherited
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
-        if mode != "r":
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+        if mode != OpeningMode.OPEN:
             return
             # raise NotImplementedError
 
@@ -387,8 +391,8 @@ class EONetCDFDAttrAccessor(EOAccessor):
         super().close()
 
     # docstr-coverage: inherited
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
-        if mode != "r":
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+        if mode != OpeningMode.OPEN:
             return
             # raise NotImplementedError
 
@@ -403,7 +407,7 @@ class EONetCDFDAttrAccessor(EOAccessor):
             storage_options = kwargs.pop("storage_options", dict())
             self.url = fsspec.open_local(
                 "filecache::" + self.url,
-                mode=mode,
+                mode=mode.value,
                 s3=storage_options,
                 filecache={"cache_storage": "TMP"},
             )
@@ -613,16 +617,16 @@ class EONetCDFAccessorNCpy(EOAccessor):
         return itertools.chain(iter(current_node.groups), iter(current_node.variables))
 
     # docstr-coverage: inherited
-    def open(self, mode: str = "r", mask_and_scale: bool = True, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, mask_and_scale: bool = True, **kwargs: Any) -> None:
         super().open()
         if self.url.startswith("s3:"):
             # Get a local url to a read only local cache of the s3 file.
-            if mode != "r":
+            if mode != OpeningMode.OPEN:
                 raise AccessorInvalidRequestError("Netcdf Store can't write to S3.")
             storage_options = kwargs.pop("storage_options", dict())
             self.url = fsspec.open_local(
                 "filecache::" + self.url,
-                mode,
+                mode.value,
                 s3=storage_options,
                 filecache={"cache_storage": "TMP"},
             )
@@ -631,11 +635,10 @@ class EONetCDFAccessorNCpy(EOAccessor):
         self.complevel = kwargs.pop("netcdf_comp_level", self.complevel)
         self.shuffle = kwargs.pop("netcdf_shuffle", self.shuffle)
         try:
-            self._root = Dataset(self.url, mode, **kwargs)
+            self._root = Dataset(self.url, mode.value, **kwargs)
         except PermissionError:
             if pathlib.Path.exists(pathlib.Path(self.url)):
-                mode = "a"
-                self._root = Dataset(self.url, mode, **kwargs)
+                self._root = Dataset(self.url, mode="a", **kwargs)
             else:
                 raise FileNotFoundError(self.url)
         self._root.set_auto_maskandscale(False)

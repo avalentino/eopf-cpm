@@ -10,6 +10,7 @@ from zarr.hierarchy import Group
 from zarr.storage import FSStore, contains_array, contains_group
 
 from eopf.accessor.abstract import EOAccessor
+from eopf.common.constants import OpeningMode
 from eopf.exceptions import AccessorNotOpenError
 from eopf.product.utils import apply_mask_and_scale, convert_to_native, unscale_and_fill
 
@@ -85,7 +86,7 @@ class EOZarrAccessor(EOAccessor):
 
     def open(
         self,
-        mode: str = "r",
+        mode: OpeningMode = OpeningMode.OPEN,
         consolidated: bool = True,
         delayed_writing: bool = True,
         zarr_kwargs: Optional[dict[str, Any]] = None,
@@ -115,8 +116,7 @@ class EOZarrAccessor(EOAccessor):
         **kwargs: Any
             extra kwargs of open on library used.
         """
-        super().open()
-        self._mode = mode
+        super().open(mode)
         # dask can take specific kwargs (and probably zarr too).
 
         if zarr_kwargs is None:
@@ -126,7 +126,7 @@ class EOZarrAccessor(EOAccessor):
             dask_kwargs = {}
 
         dask_kwargs.setdefault("storage_options", dict())
-        if not mode.startswith("r") or "+" in mode:
+        if mode not in [OpeningMode.OPEN, OpeningMode.UPDATE]:
             dask_kwargs.setdefault("compressor", self.DEFAULT_COMPRESSOR)
             dask_kwargs.setdefault("compute", False)
             dask_kwargs.setdefault("overwrite", True)
@@ -143,13 +143,13 @@ class EOZarrAccessor(EOAccessor):
         self._dask_kwargs.update(**kwargs)
         self._scale_and_mask = mask_and_scale
 
-        if mode == "r" and consolidated:
+        if mode == OpeningMode.OPEN and consolidated:
             if "zip::s3" in self.url and "s3" not in zarr_kwargs["storage_options"]:
                 self._zarr_kwargs["storage_options"] = dict(s3=zarr_kwargs["storage_options"])
                 self._dask_kwargs["storage_options"] = dict(self._zarr_kwargs["storage_options"])
-            self._root: Group = zarr.open_consolidated(store=self.url, mode=mode, **self._zarr_kwargs)
+            self._root: Group = zarr.open_consolidated(store=self.url, mode=mode.value, **self._zarr_kwargs)
         else:
-            self._root: Group = zarr.open(store=self.url, mode=mode, **self._zarr_kwargs)
+            self._root: Group = zarr.open(store=self.url, mode=mode.value, **self._zarr_kwargs)
         self._fs = self._root.store
 
     def _compute(self) -> None:
@@ -168,7 +168,7 @@ class EOZarrAccessor(EOAccessor):
         super().close()
 
         # only if we write
-        if any(self._mode.startswith(mode) for mode in ("w", "a")) or "+" in self._mode:
+        if self._mode in [OpeningMode.CREATE, OpeningMode.UPDATE]:
             zarr.consolidate_metadata(self._root.store)
 
         self._root = None

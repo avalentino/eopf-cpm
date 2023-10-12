@@ -7,6 +7,7 @@ from eopf.computing.abstract import EOProcessingUnit
 from eopf.logging import EOLogging
 from eopf.product.eo_product import EOProduct
 
+from ..common.constants import OpeningMode
 from .dask_configuration.dask_context_manager import DaskContext
 from .parser.dask_context_parser import EODaskContextParser
 from .parser.general import EOProcessParser, parse_store_params
@@ -72,7 +73,7 @@ class EOTrigger(ABC):
                 store.url = os.path.join(store.url, output.name)
                 store_params = parse_store_params(output_store["parameters"])
                 stack.enter_context(
-                    output.open(mode="w", storage=store, **store_params),
+                    output.open(mode=OpeningMode.CREATE, storage=store, **store_params),
                 )
             if modif_mode in [ModificationMode.INPLACE, ModificationMode.NEWPRODUCT]:
                 output.write()

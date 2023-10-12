@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING, Any, Iterator, Optional
 
 from eopf.accessor.abstract import EOAccessor
 from eopf.accessor.netcdf_accessors import EONetCDFAccessor
+from eopf.common.constants import OpeningMode
 from eopf.exceptions import StoreNotOpenError
 from eopf.formatting.decorators import (
     formatable_method,
@@ -13,6 +14,7 @@ from eopf.formatting.decorators import (
 from eopf.product.utils import decode_all_attrs
 from eopf.store import EOProductStore
 from eopf.store.abstract import StorageStatus
+from eopf.store.store_factory import EOStoreFactory
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -20,6 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover
 from eopf.logging import EOLogging
 
 
+@EOStoreFactory.register_store("netcdf")
 class EONetCDFStore(EOProductStore):
     """
     Store representation to access NetCDF format of the given URL.
@@ -70,7 +73,7 @@ class EONetCDFStore(EOProductStore):
         super().close()
 
     # docstr-coverage: inherited
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
         self._sub_accessor = EONetCDFAccessor(self.url)
         if self._sub_accessor is None:
             raise Exception(f"Unable to create netcdf accessor on {self.url}")

@@ -3,6 +3,7 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from eopf import EONetCDFStore, EOProduct, EOZarrStore, convert
+from eopf.common.constants import OpeningMode
 from eopf.product.conveniences import init_product
 from eopf.store.conveniences import open_store
 from tests.store.test_product_store import _FILES, _FORMAT
@@ -19,10 +20,10 @@ def test_convert(dask_client_all, read_write_stores):
     write_store = cls_write_store(_FILES[f"{_FORMAT[cls_write_store]}1"])
 
     product = init_product("a_product", storage=read_store)
-    with open_store(product, mode="w"):
+    with open_store(product, mode=OpeningMode.CREATE):
         product.write()
     new_product = EOProduct("new_one", storage=convert(read_store, write_store))
-    with open_store(new_product, mode="r"):
+    with open_store(new_product, mode=OpeningMode.OPEN):
         new_product["measurements"]
         new_product["coordinates"]
 

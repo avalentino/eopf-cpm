@@ -15,6 +15,7 @@ import xarray as xr
 
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import EOReadOnlyAccessor
+from eopf.common.constants import OpeningMode
 from eopf.exceptions import AccessorNotOpenError
 from eopf.product import EOGroup, EOVariable
 from eopf.product.utils import downsplit_eo_path
@@ -36,7 +37,7 @@ class EOGribAccessor(EOReadOnlyAccessor):
         # open is the file reader class.
         self._ds: Optional[xr.Dataset] = None
 
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
         super().open(mode, **kwargs)
         # open is a class (constructor).
         self._ds = xr.open_dataset(self.url, engine="cfgrib", **kwargs)

@@ -3560,12 +3560,10 @@
       "vv_receive_channel_id": "s1*-vv-*[!annot|index].dat:(172,176):scalar_uint8",
       "vh_receive_channel_id": "s1*-vh-*[!annot|index].dat:(172,176):scalar_uint8",
       "instrument_configuration_id": "s1*-??-*[!annot|index].dat:(176,208):scalar_uint32",
-      "orbit_reference": {
-         "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:cycleNumber)",
-         "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:phaseIdentifier)",
-         "start_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s1-level0:acquisitionPeriod/s1-level0:extension/s1:timeANX/s1:startTimeANX",
-         "stop_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s1-level0:acquisitionPeriod/s1-level0:extension/s1:timeANX/s1:stopTimeANX"
-      }
+      "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:cycleNumber)",
+      "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:phaseIdentifier)",
+      "start_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s1-level0:acquisitionPeriod/s1-level0:extension/s1:timeANX/s1:startTimeANX",
+      "stop_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s1-level0:acquisitionPeriod/s1-level0:extension/s1:timeANX/s1:stopTimeANX"
    },
    "manifest_template_path": {
       "template_folder": "$EOPF_ROOT/product/store/templates",

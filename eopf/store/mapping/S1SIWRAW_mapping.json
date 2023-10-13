@@ -20,7 +20,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "packet sequence count"
+               "long_name": "packet sequence count for hh",
+               "short_name": "packet_sequence_count_hh",
+               "dimensions": "packet_total_number_hh",
+               "coordinates": "coarse_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -42,7 +45,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "packet data length"
+               "long_name": "packet data length for hh",
+               "short_name": "packet_data_length_hh",
+               "dimensions": "packet_total_number_hh",
+               "coordinates": "coarse_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -64,7 +70,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "packet sequence count"
+               "long_name": "packet sequence count for hv",
+               "short_name": "packet_sequence_count_hv",
+               "dimensions": "packet_total_number_hv",
+               "coordinates": "coarse_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -86,7 +95,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "packet data length"
+               "long_name": "packet data length for hv",
+               "short_name": "packet_data_length_hv",
+               "dimensions": "packet_total_number_hv",
+               "coordinates": "coarse_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -108,7 +120,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "packet sequence count"
+               "long_name": "packet sequence count for vv",
+               "short_name": "packet_sequence_count_vv",
+               "dimensions": "packet_total_number_vv",
+               "coordinates": "coarse_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -130,7 +145,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "packet data length"
+               "long_name": "packet data length for vv",
+               "short_name": "packet_data_length_vv",
+               "dimensions": "packet_total_number_vv",
+               "coordinates": "coarse_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -152,7 +170,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "packet sequence count"
+               "long_name": "packet sequence count for vh",
+               "short_name": "packet_sequence_count_vh",
+               "dimensions": "packet_total_number_vh",
+               "coordinates": "coarse_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -174,7 +195,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "packet data length"
+               "long_name": "packet data length for vh",
+               "short_name": "packet_data_length_vh",
+               "dimensions": "packet_total_number_vh",
+               "coordinates": "coarse_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -196,7 +220,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "coarse time"
+               "long_name": "coarse time for hh",
+               "short_name": "coarse_time_hh",
+               "dimensions": "packet_total_number_hh",
+               "coordinates": "coarse_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -218,7 +245,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "fine time"
+               "long_name": "fine time for hh",
+               "short_name": "fine_time_hh",
+               "dimensions": "packet_total_number_hh",
+               "coordinates": "fine_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -240,7 +270,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "coarse time"
+               "long_name": "coarse time for hv",
+               "short_name": "coarse_time_hv",
+               "dimensions": "packet_total_number_hv",
+               "coordinates": "coarse_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -262,7 +295,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "fine time"
+               "long_name": "fine time for hv",
+               "short_name": "fine_time_hv",
+               "dimensions": "packet_total_number_hv",
+               "coordinates": "fine_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -284,7 +320,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "coarse time"
+               "long_name": "coarse time for vv",
+               "short_name": "coarse_time_vv",
+               "dimensions": "packet_total_number_vv",
+               "coordinates": "coarse_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -306,7 +345,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "fine time"
+               "long_name": "fine time for vv",
+               "short_name": "fine_time_vv",
+               "dimensions": "packet_total_number_vv",
+               "coordinates": "fine_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -328,7 +370,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "coarse time"
+               "long_name": "coarse time for vh",
+               "short_name": "coarse_time_vh",
+               "dimensions": "packet_total_number_vh",
+               "coordinates": "coarse_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -350,7 +395,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "fine time"
+               "long_name": "fine time for vh",
+               "short_name": "fine_time_vh",
+               "dimensions": "packet_total_number_vh",
+               "coordinates": "fine_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -372,7 +420,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "data word index"
+               "long_name": "data word index for hh",
+               "short_name": "dataword_index_hh",
+               "dimensions": "packet_total_number_hh",
+               "coordinates": "coarse_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -394,7 +445,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "data word index"
+               "long_name": "data word index for hv",
+               "short_name": "dataword_index_hv",
+               "dimensions": "packet_total_number_hv",
+               "coordinates": "coarse_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -416,7 +470,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "data word index"
+               "long_name": "data word index for vv",
+               "short_name": "dataword_index_vv",
+               "dimensions": "packet_total_number_vv",
+               "coordinates": "coarse_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -438,7 +495,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "data word index"
+               "long_name": "data word index for vh",
+               "short_name": "dataword_index_vh",
+               "dimensions": "packet_total_number_vh",
+               "coordinates": "coarse_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -460,7 +520,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "data word"
+               "long_name": "data word for hh",
+               "short_name": "dataword_hh",
+               "dimensions": "packet_total_number_hh",
+               "coordinates": "coarse_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -482,7 +545,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "data word"
+               "long_name": "data word for hv",
+               "short_name": "dataword_hv",
+               "dimensions": "packet_total_number_hv",
+               "coordinates": "coarse_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -504,7 +570,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "data word"
+               "long_name": "data word for vv",
+               "short_name": "dataword_vv",
+               "dimensions": "packet_total_number_vv",
+               "coordinates": "coarse_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -526,7 +595,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "data word"
+               "long_name": "data word for vh",
+               "short_name": "dataword_vh",
+               "dimensions": "packet_total_number_vh",
+               "coordinates": "coarse_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -548,7 +620,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "source packet count"
+               "long_name": "source packet count for hh",
+               "short_name": "space_packet_count_hh",
+               "dimensions": "packet_total_number_hh",
+               "coordinates": "coarse_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -570,7 +645,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "source packet count"
+               "long_name": "source packet count for hv",
+               "short_name": "space_packet_count_hv",
+               "dimensions": "packet_total_number_hv",
+               "coordinates": "coarse_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -592,7 +670,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "source packet count"
+               "long_name": "source packet count for vv",
+               "short_name": "space_packet_count_vv",
+               "dimensions": "packet_total_number_vv",
+               "coordinates": "coarse_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -614,7 +695,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "source packet count"
+               "long_name": "source packet count for vh",
+               "short_name": "space_packet_count_vh",
+               "dimensions": "packet_total_number_vh",
+               "coordinates": "coarse_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -636,7 +720,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "pulse repetition interval count"
+               "long_name": "pulse repetition interval count for hh",
+               "short_name": "pri_count_hh",
+               "dimensions": "packet_total_number_hh",
+               "coordinates": "coarse_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -658,7 +745,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "pulse repetition interval count"
+               "long_name": "pulse repetition interval count for hv",
+               "short_name": "pri_count_hv",
+               "dimensions": "packet_total_number_hv",
+               "coordinates": "coarse_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -680,7 +770,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "pulse repetition interval count"
+               "long_name": "pulse repetition interval count for vv",
+               "short_name": "pri_count_vv",
+               "dimensions": "packet_total_number_vv",
+               "coordinates": "coarse_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -702,7 +795,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "pulse repetition interval count"
+               "long_name": "pulse repetition interval count for vh",
+               "short_name": "pri_count_vh",
+               "dimensions": "packet_total_number_vh",
+               "coordinates": "coarse_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -724,7 +820,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "parity error flag (0: nominal condition; 1: packet should be discarded)"
+               "long_name": "parity error flag (0: nominal condition; 1: packet should be discarded)",
+               "short_name": "error_flag_hh",
+               "dimensions": "packet_total_number_hh",
+               "coordinates": "coarse_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -746,7 +845,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "parity error flag (0: nominal condition; 1: packet should be discarded)"
+               "long_name": "parity error flag (0: nominal condition; 1: packet should be discarded)",
+               "short_name": "error_flag_hv",
+               "dimensions": "packet_total_number_hv",
+               "coordinates": "coarse_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -768,7 +870,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "parity error flag (0: nominal condition; 1: packet should be discarded)"
+               "long_name": "parity error flag (0: nominal condition; 1: packet should be discarded)",
+               "short_name": "error_flag_vv",
+               "dimensions": "packet_total_number_vv",
+               "coordinates": "coarse_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -790,7 +895,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "parity error flag (0: nominal condition; 1: packet should be discarded)"
+               "long_name": "parity error flag (0: nominal condition; 1: packet should be discarded)",
+               "short_name": "error_flag_vh",
+               "dimensions": "packet_total_number_vh",
+               "coordinates": "coarse_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -812,7 +920,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "block adaptive quantization mode"
+               "long_name": "block adaptive quantization mode",
+               "short_name": "baq_mode_hh",
+               "dimensions": "packet_total_number_hh",
+               "coordinates": "coarse_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -834,7 +945,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "block adaptive quantization length"
+               "long_name": "block adaptive quantization length",
+               "short_name": "baq_length_hh",
+               "dimensions": "packet_total_number_hh",
+               "coordinates": "coarse_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -856,7 +970,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "block adaptive quantization mode"
+               "long_name": "block adaptive quantization mode",
+               "short_name": "baq_mode_hv",
+               "dimensions": "packet_total_number_hv",
+               "coordinates": "coarse_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -878,7 +995,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "block adaptive quantization length"
+               "long_name": "block adaptive quantization length",
+               "short_name": "baq_length_hv",
+               "dimensions": "packet_total_number_hv",
+               "coordinates": "coarse_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -900,7 +1020,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "block adaptive quantization mode"
+               "long_name": "block adaptive quantization mode",
+               "short_name": "baq_mode_vv",
+               "dimensions": "packet_total_number_vv",
+               "coordinates": "coarse_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -922,7 +1045,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "block adaptive quantization length"
+               "long_name": "block adaptive quantization length",
+               "short_name": "baq_length_vv",
+               "dimensions": "packet_total_number_vv",
+               "coordinates": "coarse_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -944,7 +1070,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "block adaptive quantization mode"
+               "long_name": "block adaptive quantization mode",
+               "short_name": "baq_mode_vh",
+               "dimensions": "packet_total_number_vh",
+               "coordinates": "coarse_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -966,7 +1095,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "block adaptive quantization length"
+               "long_name": "block adaptive quantization length",
+               "short_name": "baq_length_vh",
+               "dimensions": "packet_total_number_vh",
+               "coordinates": "coarse_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -988,7 +1120,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "range decimation"
+               "long_name": "range decimation for hh",
+               "short_name": "range_decimation_hh",
+               "dimensions": "packet_total_number_hh",
+               "coordinates": "coarse_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -1010,7 +1145,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "range decimation"
+               "long_name": "range decimation for hv",
+               "short_name": "range_decimation_hv",
+               "dimensions": "packet_total_number_hv",
+               "coordinates": "coarse_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -1032,7 +1170,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "range decimation"
+               "long_name": "range decimation for vv",
+               "short_name": "range_decimation_vv",
+               "dimensions": "packet_total_number_vv",
+               "coordinates": "coarse_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -1054,7 +1195,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "range decimation"
+               "long_name": "range decimation for vh",
+               "short_name": "range_decimation_vh",
+               "dimensions": "packet_total_number_vh",
+               "coordinates": "coarse_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -1076,7 +1220,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "receive gain"
+               "long_name": "receive gain",
+               "short_name": "rx_gain_hh",
+               "dimensions": "packet_total_number_hh",
+               "coordinates": "coarse_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -1098,7 +1245,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "receive gain"
+               "long_name": "receive gain",
+               "short_name": "rx_gain_hv",
+               "dimensions": "packet_total_number_hv",
+               "coordinates": "coarse_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -1120,7 +1270,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "receive gain"
+               "long_name": "receive gain",
+               "short_name": "rx_gain_vv",
+               "dimensions": "packet_total_number_vv",
+               "coordinates": "coarse_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -1142,7 +1295,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "receive gain"
+               "long_name": "receive gain",
+               "short_name": "rx_gain_vh",
+               "dimensions": "packet_total_number_vh",
+               "coordinates": "coarse_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -1164,7 +1320,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "transmit ramp rate"
+               "long_name": "transmit ramp rate",
+               "short_name": "tx_ramp_rate_hh",
+               "dimensions": "packet_total_number_hh",
+               "coordinates": "coarse_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -1186,7 +1345,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "transmit ramp rate"
+               "long_name": "transmit ramp rate",
+               "short_name": "tx_ramp_rate_hv",
+               "dimensions": "packet_total_number_hv",
+               "coordinates": "coarse_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -1208,7 +1370,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "transmit ramp rate"
+               "long_name": "transmit ramp rate",
+               "short_name": "tx_ramp_rate_vv",
+               "dimensions": "packet_total_number_vv",
+               "coordinates": "coarse_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -1230,7 +1395,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "transmit ramp rate"
+               "long_name": "transmit ramp rate",
+               "short_name": "tx_ramp_rate_vh",
+               "dimensions": "packet_total_number_vh",
+               "coordinates": "coarse_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -1252,7 +1420,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "transmit pulse start frequency"
+               "long_name": "transmit pulse start frequency",
+               "short_name": "tx_pulse_start_freq_hh",
+               "dimensions": "packet_total_number_hh",
+               "coordinates": "coarse_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -1274,7 +1445,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "transmit pulse start frequency"
+               "long_name": "transmit pulse start frequency",
+               "short_name": "tx_pulse_start_freq_hv",
+               "dimensions": "packet_total_number_hv",
+               "coordinates": "coarse_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -1296,7 +1470,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "transmit pulse start frequency"
+               "long_name": "transmit pulse start frequency",
+               "short_name": "tx_pulse_start_freq_vv",
+               "dimensions": "packet_total_number_vv",
+               "coordinates": "coarse_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -1318,7 +1495,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "transmit pulse start frequency"
+               "long_name": "transmit pulse start frequency",
+               "short_name": "tx_pulse_start_freq_vh",
+               "dimensions": "packet_total_number_vh",
+               "coordinates": "coarse_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -1340,7 +1520,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "transmit pulse length"
+               "long_name": "transmit pulse length",
+               "short_name": "tx_pulse_length_hh",
+               "dimensions": "packet_total_number_hh",
+               "coordinates": "coarse_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -1362,7 +1545,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "transmit pulse length"
+               "long_name": "transmit pulse length",
+               "short_name": "tx_pulse_length_hv",
+               "dimensions": "packet_total_number_hv",
+               "coordinates": "coarse_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -1384,7 +1570,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "transmit pulse length"
+               "long_name": "transmit pulse length",
+               "short_name": "tx_pulse_length_vv",
+               "dimensions": "packet_total_number_vv",
+               "coordinates": "coarse_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -1406,7 +1595,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "transmit pulse length"
+               "long_name": "transmit pulse length",
+               "short_name": "tx_pulse_length_vh",
+               "dimensions": "packet_total_number_vh",
+               "coordinates": "coarse_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -1428,7 +1620,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "rank"
+               "long_name": "rank for hh",
+               "short_name": "rank_hh",
+               "dimensions": "packet_total_number_hh",
+               "coordinates": "coarse_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -1450,7 +1645,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "rank"
+               "long_name": "rank for hv",
+               "short_name": "rank_hv",
+               "dimensions": "packet_total_number_hv",
+               "coordinates": "coarse_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -1472,7 +1670,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "rank"
+               "long_name": "rank for vv",
+               "short_name": "rank_vv",
+               "dimensions": "packet_total_number_vv",
+               "coordinates": "coarse_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -1494,7 +1695,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "rank"
+               "long_name": "rank for vh",
+               "short_name": "rank_vh",
+               "dimensions": "packet_total_number_vh",
+               "coordinates": "coarse_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -1516,7 +1720,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "pulse repetition interval"
+               "long_name": "pulse repetition interval",
+               "short_name": "pri_hh",
+               "dimensions": "packet_total_number_hh",
+               "coordinates": "coarse_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -1538,7 +1745,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "pulse repetition interval"
+               "long_name": "pulse repetition interval",
+               "short_name": "pri_hv",
+               "dimensions": "packet_total_number_hv",
+               "coordinates": "coarse_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -1560,7 +1770,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "pulse repetition interval"
+               "long_name": "pulse repetition interval",
+               "short_name": "pri_vv",
+               "dimensions": "packet_total_number_vv",
+               "coordinates": "coarse_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -1582,7 +1795,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "pulse repetition interval"
+               "long_name": "pulse repetition interval",
+               "short_name": "pri_vh",
+               "dimensions": "packet_total_number_vh",
+               "coordinates": "coarse_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -1604,7 +1820,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "sampling window start time"
+               "long_name": "sampling window start time",
+               "short_name": "swst_hh",
+               "dimensions": "packet_total_number_hh",
+               "coordinates": "coarse_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -1626,7 +1845,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "sampling window start time"
+               "long_name": "sampling window start time",
+               "short_name": "swst_hv",
+               "dimensions": "packet_total_number_hv",
+               "coordinates": "coarse_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -1648,7 +1870,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "sampling window start time"
+               "long_name": "sampling window start time",
+               "short_name": "swst_vv",
+               "dimensions": "packet_total_number_vv",
+               "coordinates": "coarse_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -1670,7 +1895,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "sampling window start time"
+               "long_name": "sampling window start time",
+               "short_name": "swst_vh",
+               "dimensions": "packet_total_number_vh",
+               "coordinates": "coarse_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -1692,7 +1920,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "sampling window length"
+               "long_name": "sampling window length",
+               "short_name": "swl_hh",
+               "dimensions": "packet_total_number_hh",
+               "coordinates": "coarse_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -1714,7 +1945,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "sampling window length"
+               "long_name": "sampling window length",
+               "short_name": "swl_hv",
+               "dimensions": "packet_total_number_hv",
+               "coordinates": "coarse_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -1736,7 +1970,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "sampling window length"
+               "long_name": "sampling window length",
+               "short_name": "swl_vv",
+               "dimensions": "packet_total_number_vv",
+               "coordinates": "coarse_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -1758,7 +1995,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "sampling window length"
+               "long_name": "sampling window length",
+               "short_name": "swl_vh",
+               "dimensions": "packet_total_number_vh",
+               "coordinates": "coarse_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -1780,7 +2020,8 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "setting selector bus message"
+               "long_name": "setting selector bus message",
+               "short_name": "ssb_message_hh"
             },
             "dimensions": [
                "packet_total_number_hh",
@@ -1803,7 +2044,8 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "setting selector bus message"
+               "long_name": "setting selector bus message",
+               "short_name": "ssb_message_hv"
             },
             "dimensions": [
                "packet_total_number_hv",
@@ -1826,7 +2068,8 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "setting selector bus message"
+               "long_name": "setting selector bus message",
+               "short_name": "ssb_message_vv"
             },
             "dimensions": [
                "packet_total_number_vv",
@@ -1849,7 +2092,8 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "setting selector bus message"
+               "long_name": "setting selector bus message",
+               "short_name": "ssb_message_vh"
             },
             "dimensions": [
                "packet_total_number_vh",
@@ -1872,7 +2116,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "number of quads"
+               "long_name": "number of quads for hh",
+               "short_name": "number_of_quads_hh",
+               "dimensions": "packet_total_number_hh",
+               "coordinates": "coarse_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -1894,7 +2141,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "number of quads"
+               "long_name": "number of quads for hv",
+               "short_name": "number_of_quads_hv",
+               "dimensions": "packet_total_number_hv",
+               "coordinates": "coarse_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -1916,7 +2166,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "number of quads"
+               "long_name": "number of quads for vv",
+               "short_name": "number_of_quads_vv",
+               "dimensions": "packet_total_number_vv",
+               "coordinates": "coarse_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -1938,7 +2191,10 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "number of quads"
+               "long_name": "number of quads for vh",
+               "short_name": "number_of_quads_vh",
+               "dimensions": "packet_total_number_vh",
+               "coordinates": "coarse_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -1960,7 +2216,8 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "user data packet"
+               "long_name": "user data packet",
+               "short_name": "user_data_hh"
             },
             "dimensions": [
                "packet_total_number_hh",
@@ -1983,7 +2240,8 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "user data packet"
+               "long_name": "user data packet",
+               "short_name": "user_data_hv"
             },
             "dimensions": [
                "packet_total_number_hv",
@@ -2006,7 +2264,8 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "user data packet"
+               "long_name": "user data packet",
+               "short_name": "user_data_vv"
             },
             "dimensions": [
                "packet_total_number_vv",
@@ -2029,7 +2288,8 @@
          },
          "parameters": {
             "attributes": {
-               "long_name": "user data packet"
+               "long_name": "user data packet",
+               "short_name": "user_data_vh"
             },
             "dimensions": [
                "packet_total_number_vh",
@@ -2044,12 +2304,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "sensing time days elapsed since 01-01-2000"
+               "long_name": "sensing time days elapsed since 01-01-2000",
+               "short_name": "sensing_time_days_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -2063,12 +2328,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "sensing time days elapsed since 01-01-2000"
+               "long_name": "sensing time days elapsed since 01-01-2000",
+               "short_name": "sensing_time_days_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -2082,12 +2352,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "sensing time days elapsed since 01-01-2000"
+               "long_name": "sensing time days elapsed since 01-01-2000",
+               "short_name": "sensing_time_days_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -2101,12 +2376,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "sensing time days elapsed since 01-01-2000"
+               "long_name": "sensing time days elapsed since 01-01-2000",
+               "short_name": "sensing_time_days_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -2120,12 +2400,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "sensing time milliseconds elapsed since the beginning of day"
+               "long_name": "sensing time milliseconds elapsed since the beginning of day",
+               "short_name": "sensing_time_millisec_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -2139,12 +2424,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "sensing time milliseconds elapsed since the beginning of day"
+               "long_name": "sensing time milliseconds elapsed since the beginning of day",
+               "short_name": "sensing_time_millisec_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -2158,12 +2448,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "sensing time milliseconds elapsed since the beginning of day"
+               "long_name": "sensing time milliseconds elapsed since the beginning of day",
+               "short_name": "sensing_time_millisec_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -2177,12 +2472,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "sensing time milliseconds elapsed since the beginning of day"
+               "long_name": "sensing time milliseconds elapsed since the beginning of day",
+               "short_name": "sensing_time_millisec_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -2196,12 +2496,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "sensing time microseconds"
+               "long_name": "sensing time microseconds",
+               "short_name": "sensing_time_microsec_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -2215,12 +2520,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "sensing time microseconds"
+               "long_name": "sensing time microseconds",
+               "short_name": "sensing_time_microsec_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -2234,12 +2544,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "sensing time microseconds"
+               "long_name": "sensing time microseconds",
+               "short_name": "sensing_time_microsec_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -2253,12 +2568,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "sensing time microseconds"
+               "long_name": "sensing time microseconds",
+               "short_name": "sensing_time_microsec_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -2272,12 +2592,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "downlink time days elapsed since 20000101"
+               "long_name": "downlink time days elapsed since 20000101",
+               "short_name": "downlink_time_days_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -2291,12 +2616,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "downlink time days elapsed since 20000101"
+               "long_name": "downlink time days elapsed since 20000101",
+               "short_name": "downlink_time_days_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -2310,12 +2640,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "downlink time days elapsed since 20000101"
+               "long_name": "downlink time days elapsed since 20000101",
+               "short_name": "downlink_time_days_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -2329,12 +2664,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "downlink time days elapsed since 20000101"
+               "long_name": "downlink time days elapsed since 20000101",
+               "short_name": "downlink_time_days_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -2348,12 +2688,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "downlink time milliseconds elapsed since the beginning of day"
+               "long_name": "downlink time milliseconds elapsed since the beginning of day",
+               "short_name": "downlink_time_millisec_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -2367,12 +2712,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "downlink time milliseconds elapsed since the beginning of day"
+               "long_name": "downlink time milliseconds elapsed since the beginning of day",
+               "short_name": "downlink_time_millisec_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -2386,12 +2736,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "downlink time milliseconds elapsed since the beginning of day"
+               "long_name": "downlink time milliseconds elapsed since the beginning of day",
+               "short_name": "downlink_time_millisec_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -2405,12 +2760,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "sensing time milliseconds elapsed since the beginning of day"
+               "long_name": "sensing time milliseconds elapsed since the beginning of day",
+               "short_name": "downlink_time_millisec_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -2424,12 +2784,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "sensing time microseconds"
+               "long_name": "sensing time microseconds",
+               "short_name": "downlink_time_microsec_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -2443,12 +2808,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "downlink time microseconds"
+               "long_name": "downlink time microseconds",
+               "short_name": "downlink_time_microsec_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -2462,12 +2832,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "downlink time microseconds"
+               "long_name": "downlink time microseconds",
+               "short_name": "downlink_time_microsec_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -2481,12 +2856,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "downlink time microseconds"
+               "long_name": "downlink time microseconds",
+               "short_name": "downlink_time_microsec_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -2500,12 +2880,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "number of transfer frames containing the current packet hh"
+               "long_name": "number of transfer frames containing the current packet hh",
+               "short_name": "frames_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -2519,12 +2904,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "number of transfer frames containing the current packet hv"
+               "long_name": "number of transfer frames containing the current packet hv",
+               "short_name": "frames_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -2538,12 +2928,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "number of transfer frames containing the current packet vv"
+               "long_name": "number of transfer frames containing the current packet vv",
+               "short_name": "frames_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -2557,12 +2952,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "number of transfer frames containing the current packet vh"
+               "long_name": "number of transfer frames containing the current packet vh",
+               "short_name": "frames_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -2576,12 +2976,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "number of missing transfer frames containing the current packet hh"
+               "long_name": "number of missing transfer frames for the current packet hh",
+               "short_name": "missing_frames_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -2595,12 +3000,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "number of missing transfer frames containing the current packet hv"
+               "long_name": "number of missing transfer frames for the current packet hv",
+               "short_name": "missing_frames_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -2614,12 +3024,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "number of missing transfer frames containing the current packet vv"
+               "long_name": "number of missing transfer frames for the current packet vv",
+               "short_name": "missing_frames_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -2633,12 +3048,13 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint16",
-	     "packet_length_bytes": 26
+            "target_type": "annotation_mapping/types/uint16",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "number of missing transfer frames containing the current packet vh"
+               "long_name": "number of missing transfer frames for the current packet vh",
+               "short_name": "missing_frames_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -2652,12 +3068,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "crc error flag indicating detection of crc error in packet hh"
+               "long_name": "crc error flag indicating detection of crc error in packet hh",
+               "short_name": "crc_flag_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -2671,12 +3092,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "crc error flag indicating detection of crc error in packet hv"
+               "long_name": "crc error flag indicating detection of crc error in packet hv",
+               "short_name": "crc_flag_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -2690,12 +3116,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "crc error flag indicating detection of crc error in packet vv"
+               "long_name": "crc error flag indicating detection of crc error in packet vv",
+               "short_name": "crc_flag_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -2709,12 +3140,13 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length_bytes": 26
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "crc error flag indicating detection of crc error in packet vh"
+               "long_name": "crc error flag indicating detection of crc error in packet vh",
+               "short_name": "crc_flag_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -2722,18 +3154,24 @@
          }
       },
       {
-         "short_name": "vcid_present_flag_hh",
+         "short_name": "vcid_flag_hh",
          "source_path": "s1*-hh-*-annot.dat:(184,185)",
          "target_path": "/conditions/hh/vcid_present_flag",
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "flag set to 1 if vcid field contains vcid, 0 otherwise (hh)"
+               "long_name": "flag set to 1 if vcid field contains vcid, 0 otherwise (hh)",
+               "short_name": "vcid_flag_hh",
+               "coordinates": "coarse_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -2741,18 +3179,24 @@
          }
       },
       {
-         "short_name": "vcid_present_flag_hv",
+         "short_name": "vcid_flag_hv",
          "source_path": "s1*-hv-*-annot.dat:(184,185)",
          "target_path": "/conditions/hv/vcid_present_flag",
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "flag set to 1 if vcid field contains vcid, 0 otherwise (hv)"
+               "long_name": "flag set to 1 if vcid field contains vcid, 0 otherwise (hv)",
+               "short_name": "vcid_flag_hv",
+               "coordinates": "coarse_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -2760,18 +3204,24 @@
          }
       },
       {
-         "short_name": "vcid_present_flag_vv",
+         "short_name": "vcid_flag_vv",
          "source_path": "s1*-vv-*-annot.dat:(184,185)",
          "target_path": "/conditions/vv/vcid_present_flag",
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "flag set to 1 if vcid field contains vcid, 0 otherwise (vv)"
+               "long_name": "flag set to 1 if vcid field contains vcid, 0 otherwise (vv)",
+               "short_name": "vcid_flag_vv",
+               "coordinates": "coarse_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -2779,18 +3229,24 @@
          }
       },
       {
-         "short_name": "vcid_present_flag_vh",
+         "short_name": "vcid_flag_vh",
          "source_path": "s1*-vh-*-annot.dat:(184,185)",
          "target_path": "/conditions/vh/vcid_present_flag",
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "flag set to 1 if vcid field contains vcid, 0 otherwise (vh)"
+               "long_name": "flag set to 1 if vcid field contains vcid, 0 otherwise (vh)",
+               "short_name": "vcid_flag_vh",
+               "coordinates": "coarse_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -2804,12 +3260,18 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint8",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint8",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "virtual channel identifier for which the hh packet was multiplexed onto"
+               "long_name": "virtual channel identifier for which the hh packet was multiplexed onto",
+               "short_name": "vcid_hh",
+               "coordinates": "coarse_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -2823,12 +3285,18 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint8",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint8",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "virtual channel identifier for which the hv packet was multiplexed onto"
+               "long_name": "virtual channel identifier for which the hv packet was multiplexed onto",
+               "short_name": "vcid_hv",
+               "coordinates": "coarse_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -2842,12 +3310,18 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint8",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint8",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "virtual channel identifier for which the vv packet was multiplexed onto"
+               "long_name": "virtual channel identifier for which the vv packet was multiplexed onto",
+               "short_name": "vcid_vv",
+               "coordinates": "coarse_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -2861,12 +3335,18 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint8",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint8",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "virtual channel identifier for which the vh packet was multiplexed onto"
+               "long_name": "virtual channel identifier for which the vh packet was multiplexed onto",
+               "short_name": "vcid_vh",
+               "coordinates": "coarse_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -2880,12 +3360,18 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/scalar_uint8",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/scalar_uint8",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "hh channel information: 01 (binary) = C1, 10 (binary) = C2"
+               "long_name": "hh channel information: 01 (binary) = C1, 10 (binary) = C2",
+               "short_name": "channel_hh",
+               "coordinates": "coarse_time_hh"
             },
             "dimensions": [
                "packet_total_number_hh"
@@ -2899,12 +3385,18 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/scalar_uint8",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/scalar_uint8",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "hv channel information: 01 (binary) = C1, 10 (binary) = C2"
+               "long_name": "hv channel information: 01 (binary) = C1, 10 (binary) = C2",
+               "short_name": "channel_hv",
+               "coordinates": "coarse_time_hv"
             },
             "dimensions": [
                "packet_total_number_hv"
@@ -2918,12 +3410,18 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/scalar_uint8",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/scalar_uint8",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "vv channel information: 01 (binary) = C1, 10 (binary) = C2"
+               "long_name": "vv channel information: 01 (binary) = C1, 10 (binary) = C2",
+               "short_name": "channel_vv",
+               "coordinates": "coarse_time_vv"
             },
             "dimensions": [
                "packet_total_number_vv"
@@ -2937,12 +3435,18 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/scalar_uint8",
-	     "packet_length_bytes": 26
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/scalar_uint8",
+            "packet_length_bytes": 26
          },
          "parameters": {
             "attributes": {
-               "long_name": "vh channel information: 01 (binary) = C1, 10 (binary) = C2"
+               "long_name": "vh channel information: 01 (binary) = C1, 10 (binary) = C2",
+               "short_name": "channel_vh",
+               "coordinates": "coarse_time_vh"
             },
             "dimensions": [
                "packet_total_number_vh"
@@ -2956,12 +3460,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "acquisition time of the first hh packet of the block (UTC, expressed as MJD 1950)"
+               "long_name": "acquisition time of the first hh packet of the block (UTC, expressed as MJD 1950)",
+               "short_name": "index_date_time_hh"
             },
             "dimensions": [
                "index_number_hh"
@@ -2975,12 +3484,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "delta time between hh packets (applicable within current block but variable among blocks) expressed in milliseconds and fractions"
+               "long_name": "delta time between hh packets (applicable within current block but variable among blocks) expressed in milliseconds and fractions",
+               "short_name": "index_delta_time_hh"
             },
             "dimensions": [
                "index_number_hh"
@@ -2994,12 +3508,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "size in bytes of the hh packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)"
+               "long_name": "size in bytes of the hh packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)",
+               "short_name": "index_delta_size_hh"
             },
             "dimensions": [
                "index_number_hh"
@@ -3013,12 +3532,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "offset (expressed as number of packets) of the first hh packet of the block from the start of data object"
+               "long_name": "offset (expressed as number of packets) of the first hh packet of the block from the start of data object",
+               "short_name": "index_data_offset_hh"
             },
             "dimensions": [
                "index_number_hh"
@@ -3032,12 +3556,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "offset (expressed as number of bytes) of the first hh packet of the block from the start of data object"
+               "long_name": "offset (expressed as number of bytes) of the first hh packet of the block from the start of data object",
+               "short_name": "index_byte_offset_hh"
             },
             "dimensions": [
                "index_number_hh"
@@ -3051,12 +3580,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "flag set to 1 if the hh packet size is variable"
+               "long_name": "flag set to 1 if the hh packet size is variable",
+               "short_name": "index_var_size_flag_hh"
             },
             "dimensions": [
                "index_number_hh"
@@ -3070,12 +3604,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "acquisition time of the first vh packet of the block (UTC, expressed as MJD 1950))"
+               "long_name": "acquisition time of the first vh packet of the block (UTC, expressed as MJD 1950))",
+               "short_name": "index_date_time_vh"
             },
             "dimensions": [
                "index_number_vh"
@@ -3089,12 +3628,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "delta time between vh packets (applicable within current block but variable among blocks) expressed in milliseconds and fractions"
+               "long_name": "delta time between vh packets (applicable within current block but variable among blocks) expressed in milliseconds and fractions",
+               "short_name": "index_delta_time_vh"
             },
             "dimensions": [
                "index_number_vh"
@@ -3108,12 +3652,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "size in bytes of the vh packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)"
+               "long_name": "size in bytes of the vh packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)",
+               "short_name": "index_delta_size_vh"
             },
             "dimensions": [
                "index_number_vh"
@@ -3127,12 +3676,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "offset (expressed as number of packets) of the first vh packet of the block from the start of data object"
+               "long_name": "offset (expressed as number of packets) of the first vh packet of the block from the start of data object",
+               "short_name": "index_data_offset_vh"
             },
             "dimensions": [
                "index_number_vh"
@@ -3146,12 +3700,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "offset (expressed as number of bytes) of the first vh packet of the block from the start of data object"
+               "long_name": "offset (expressed as number of bytes) of the first vh packet of the block from the start of data object",
+               "short_name": "index_byte_offset_vh"
             },
             "dimensions": [
                "index_number_vh"
@@ -3165,12 +3724,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "flag set to 1 if the vh packet size is variable"
+               "long_name": "flag set to 1 if the vh packet size is variable",
+               "short_name": "index_var_size_flag_vh"
             },
             "dimensions": [
                "index_number_vh"
@@ -3184,12 +3748,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "acquisition time of the first vv packet of the block (UTC, expressed as MJD 1950)"
+               "long_name": "acquisition time of the first vv packet of the block (UTC, expressed as MJD 1950)",
+               "short_name": "index_date_time_vv"
             },
             "dimensions": [
                "index_number_vv"
@@ -3203,12 +3772,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "delta time between vv packets (applicable within current block but variable among blocks) expressed in milliseconds and fractions"
+               "long_name": "delta time between vv packets (applicable within current block but variable among blocks) expressed in milliseconds and fractions",
+               "short_name": "index_delta_time_vv"
             },
             "dimensions": [
                "index_number_vv"
@@ -3222,12 +3796,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "size in bytes of the vv packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)"
+               "long_name": "size in bytes of the vv packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)",
+               "short_name": "index_delta_size_vv"
             },
             "dimensions": [
                "index_number_vv"
@@ -3241,12 +3820,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "offset (expressed as number of packets) of the first vv packet of the block from the start of data object"
+               "long_name": "offset (expressed as number of packets) of the first vv packet of the block from the start of data object",
+               "short_name": "index_data_offset_vv"
             },
             "dimensions": [
                "index_number_vv"
@@ -3260,12 +3844,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "offset (expressed as number of bytes) of the first vv packet of the block from the start of data object"
+               "long_name": "offset (expressed as number of bytes) of the first vv packet of the block from the start of data object",
+               "short_name": "index_byte_offset_vv"
             },
             "dimensions": [
                "index_number_vv"
@@ -3279,12 +3868,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "flag set to 1 if the vv packet size is variable"
+               "long_name": "flag set to 1 if the vv packet size is variable",
+               "short_name": "index_var_size_flag_vv"
             },
             "dimensions": [
                "index_number_vv"
@@ -3298,12 +3892,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "acquisition time of the first hv packet of the block (UTC, expressed as MJD 1950)"
+               "long_name": "acquisition time of the first hv packet of the block (UTC, expressed as MJD 1950)",
+               "short_name": "index_date_time_hv"
             },
             "dimensions": [
                "index_number_hv"
@@ -3317,12 +3916,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "delta time between hv packets (applicable within current block but variable among blocks) expressed in milliseconds and fractions"
+               "long_name": "delta time between hv packets (applicable within current block but variable among blocks) expressed in milliseconds and fractions",
+               "short_name": "index_delta_time_hv"
             },
             "dimensions": [
                "index_number_hv"
@@ -3336,12 +3940,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "size in bytes of the hv packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)"
+               "long_name": "size in bytes of the hv packet pointed by the current index (valid for all the packets in the block if var_size_flag = 0, valid only for the first packet if var_size_flag = 1 and its value is > 0)",
+               "short_name": "index_delta_size_hv"
             },
             "dimensions": [
                "index_number_hv"
@@ -3355,12 +3964,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint32",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint32",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "offset (expressed as number of packets) of the first hv packet of the block from the start of data object"
+               "long_name": "offset (expressed as number of packets) of the first hv packet of the block from the start of data object",
+               "short_name": "index_data_offset_hv"
             },
             "dimensions": [
                "index_number_hv"
@@ -3374,12 +3988,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/uint64",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/uint64",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "offset (expressed as number of bytes) of the first hv packet of the block from the start of data object"
+               "long_name": "offset (expressed as number of bytes) of the first hv packet of the block from the start of data object",
+               "short_name": "index_byte_offset_hv"
             },
             "dimensions": [
                "index_number_hv"
@@ -3393,12 +4012,17 @@
          "is_optional": true,
          "item_format": "FixedMemMap",
          "accessor_config": {
-             "target_type": "annotation_mapping/types/bool",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "target_type": "annotation_mapping/types/bool",
+            "packet_length_bytes": 36
          },
          "parameters": {
             "attributes": {
-               "long_name": "flag set to 1 if the hv packet size is variable"
+               "long_name": "flag set to 1 if the hv packet size is variable",
+               "short_name": "index_var_size_flag_hv"
             },
             "dimensions": [
                "index_number_hv"
@@ -3411,9 +4035,13 @@
          "source_path": "s1*-??-*[!annot|index].dat",
          "item_format": "MemMapToAttrAccessor",
          "accessor_config": {
-             "mapping": "stac_discovery",
-             "types_mapping": "annotation_mapping/types",
-	     "packet_length_bytes": 36
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
+            "mapping": "stac_discovery",
+            "types_mapping": "annotation_mapping/types",
+            "packet_length_bytes": 26
          }
       },
       {
@@ -3422,6 +4050,10 @@
          "source_path": "manifest.safe",
          "item_format": "xmlmetadata",
          "accessor_config": {
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
             "mapping": "stac_discovery",
             "namespaces": "namespaces",
             "path_template": "manifest_template_path"
@@ -3433,6 +4065,10 @@
          "source_path": "manifest.safe",
          "item_format": "xmlmetadata",
          "accessor_config": {
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
             "mapping": "other_metadata",
             "namespaces": "namespaces",
             "path_template": "manifest_template_path"
@@ -3444,9 +4080,13 @@
          "source_path": "s1*-??-*[!annot|index].dat",
          "item_format": "MemMapToAttrAccessor",
          "accessor_config": {
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
             "mapping": "other_metadata",
             "types_mapping": "l0_mapping/types",
-	    "packet_length_bytes": 36
+            "packet_length_bytes": 26
          }
       },
       {
@@ -3455,6 +4095,10 @@
          "source_path": "manifest.safe:conditions",
          "item_format": "xmlmetadata",
          "accessor_config": {
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
             "mapping": "processing_history",
             "namespaces": "namespaces",
             "path_template": "manifest_template_path"
@@ -3518,7 +4162,7 @@
          "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:extension/s1:orbitProperties/s1:pass",
          "processing:level": "Text(L0)",
          "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing/s1-level0:facility/@name",
-         "processing:software": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing/s1-level0:resource/@name",
+         "processing:software": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing/s1-level0:resource[2]/@name",
          "platform": "concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:number)",
          "instrument": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:instrument/s1-level0:familyName",
          "mission": "Text(Sentinel-1)",
@@ -3556,15 +4200,15 @@
       "noise_isp_present": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:noiseISPPresent",
       "circulation_flag": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:circulationFlag)",
       "slice_product_flag": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:sliceProductFlag",
-      "slice_number": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:sliceNumber",
+      "slice_number": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:sliceNumber)",
       "total_number_of_slices": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:totalNumberOfSlices)",
-      "theoretical_length_of_slice_in_seconds": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:theoreticalSliceLength",
-      "slice_overlap_in_seconds": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:sliceOverlap",
-      "data_take_start_time": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:dataTakeStartTime)",
+      "theoretical_length_of_slice_in_seconds": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:theoreticalSliceLength)",
+      "slice_overlap_in_seconds": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:sliceOverlap)",
+      "data_take_start_time": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:dataTakeStartTimei)",
       "echo_compression_type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:echoCompressionType",
       "noise_compression_type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:noiseCompressionType",
       "cal_compression_type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:calCompressionType",
-      "first_burst_cycle_number": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:firstBurstCycleNumber)",
+      "first_burst_cycle_number": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:firstBurstCycleNumberi)",
       "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing)",
       "packet_version": "s1*-??-*[!annot|index].dat:(0,3):scalar_uint8",
       "packet_type": "s1*-??-*[!annot|index].dat:(3,4):scalar_bool",
@@ -3580,12 +4224,10 @@
       "vv_receive_channel_id": "s1*-vv-*[!annot|index].dat:(172,176):scalar_uint8",
       "vh_receive_channel_id": "s1*-vh-*[!annot|index].dat:(172,176):scalar_uint8",
       "instrument_configuration_id": "s1*-??-*[!annot|index].dat:(176,208):scalar_uint32",
-      "orbit_reference": {
-         "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:cycleNumber)",
-         "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:phaseIdentifier)",
-         "start_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s1-level0:acquisitionPeriod/s1-level0:extension/s1:timeANX/s1:startTimeANX",
-         "stop_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s1-level0:acquisitionPeriod/s1-level0:extension/s1:timeANX/s1:stopTimeANX"
-      }
+      "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:cycleNumber)",
+      "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:phaseIdentifier)",
+      "start_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s1-level0:acquisitionPeriod/s1-level0:extension/s1:timeANX/s1:startTimeANX",
+      "stop_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s1-level0:acquisitionPeriod/s1-level0:extension/s1:timeANX/s1:stopTimeANX"
    },
    "manifest_template_path": {
       "template_folder": "$EOPF_ROOT/product/store/templates",

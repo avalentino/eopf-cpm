@@ -4050,10 +4050,6 @@
          "source_path": "manifest.safe",
          "item_format": "xmlmetadata",
          "accessor_config": {
-            "primary_header_length_bytes" : 6,
-            "ancillary_header_length_bytes" : 0,
-            "packet_length_start_position_bytes" : 4,
-            "packet_length_stop_position_bytes": 6,
             "mapping": "stac_discovery",
             "namespaces": "namespaces",
             "path_template": "manifest_template_path"
@@ -4065,10 +4061,6 @@
          "source_path": "manifest.safe",
          "item_format": "xmlmetadata",
          "accessor_config": {
-            "primary_header_length_bytes" : 6,
-            "ancillary_header_length_bytes" : 0,
-            "packet_length_start_position_bytes" : 4,
-            "packet_length_stop_position_bytes": 6,
             "mapping": "other_metadata",
             "namespaces": "namespaces",
             "path_template": "manifest_template_path"
@@ -4095,10 +4087,6 @@
          "source_path": "manifest.safe:conditions",
          "item_format": "xmlmetadata",
          "accessor_config": {
-            "primary_header_length_bytes" : 6,
-            "ancillary_header_length_bytes" : 0,
-            "packet_length_start_position_bytes" : 4,
-            "packet_length_stop_position_bytes": 6,
             "mapping": "processing_history",
             "namespaces": "namespaces",
             "path_template": "manifest_template_path"

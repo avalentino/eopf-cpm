@@ -101,7 +101,6 @@ class EONetCDFAccessor(EOAccessor):
     # docstr-coverage: inherited
     def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
         if mode == OpeningMode.OPEN:
-            print(f"Opeing {self.url}")
             if "storage_options" in kwargs:
                 if not file_utils.exists(self.url, **kwargs["storage_options"]):
                     raise FileNotFoundError(f"File {self.url} not Found")
@@ -110,7 +109,7 @@ class EONetCDFAccessor(EOAccessor):
                     raise FileNotFoundError(f"File {self.url} not Found")
             sub_accessor = self._open_with_zarr(mode, **kwargs)
             if sub_accessor is not None:
-                self._sub_accessor = self._open_with_zarr(mode, **kwargs)
+                self._sub_accessor = sub_accessor
         elif mode == OpeningMode.CREATE:
             self._sub_accessor = self._open_with_netcdf4py(mode, **kwargs)
         else:

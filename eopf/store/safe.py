@@ -847,7 +847,7 @@ class SafeMappingManager:
         try:
             # This parts is used to resolve the path : for example "target_type":"l0_mapping/types/var_bytearray"
             # to resolve "l0_mapping/types/var_bytearray" in the json file
-            accessor_config = json_complete_file
+            accessor_config = {}
             for config_key, config_path in config_declarations.items():
                 if isinstance(config_path, (str, bytes, os.PathLike)):
                     tmp_dict: Dict[str, Any] = json_complete_file

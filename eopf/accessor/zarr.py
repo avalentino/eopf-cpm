@@ -147,7 +147,6 @@ class EOZarrAccessor(EOAccessor):
         # test if file exists, reference is a special case with kerchunk
         if mode == OpeningMode.OPEN and not self.url == "reference://":
             if "storage_options" in self._zarr_kwargs:
-                print(f"zarr ; {self.url}")
                 if not file_utils.exists(self.url, **self._zarr_kwargs["storage_options"]):
                     raise FileNotFoundError(f"File {self.url} not Found")
             else:

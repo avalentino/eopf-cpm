@@ -1,5 +1,4 @@
 import json
-import os
 from pathlib import Path
 from typing import Any, Dict
 
@@ -27,13 +26,10 @@ def exists(url: Any, **storage_options: Dict[str, Any]) -> bool:
     if url.startswith("s3:") or url.startswith("zip::s3:"):
         try:
             url_stripped = url.replace("zip::", "")
-            print(storage_options)
             s3_filesystem = fsspec.filesystem("s3", **storage_options)
             return s3_filesystem.exists(url_stripped)
         except FileNotFoundError:
             return False
     else:
-        print(url)
-        print(os.path.exists(url))
         local_filesystem = fsspec.filesystem("file")
         return local_filesystem.exists(url)

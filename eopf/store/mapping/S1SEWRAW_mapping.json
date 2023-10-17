@@ -4032,12 +4032,29 @@
       {
          "short_name": "stac_discovery",
          "target_path": "",
-         "source_path": "s1*-??-*[!annot|index].dat",
+         "source_path": "",
          "item_format": "MemMapToAttrAccessor",
          "accessor_config": {
              "mapping": "stac_discovery",
              "types_mapping": "annotation_mapping/types",
-	     "packet_length_bytes": 36
+             "primary_header_length_bytes" : 6,
+             "ancillary_header_length_bytes" : 0,
+             "packet_length_start_position_bytes" : 4,
+             "packet_length_stop_position_bytes": 6
+         }
+      },
+      {
+         "short_name": "other_metadata",
+         "target_path": "",
+         "source_path": "",
+         "item_format": "MemMapToAttrAccessor",
+         "accessor_config": {
+            "mapping": "other_metadata",
+            "types_mapping": "l0_mapping/types",
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6
          }
       },
       {
@@ -4060,21 +4077,6 @@
             "mapping": "other_metadata",
             "namespaces": "namespaces",
             "path_template": "manifest_template_path"
-         }
-      },
-      {
-         "short_name": "other_metadata",
-         "target_path": "",
-         "source_path": "s1*-??-*[!annot|index].dat",
-         "item_format": "MemMapToAttrAccessor",
-         "accessor_config": {
-            "primary_header_length_bytes" : 6,
-            "ancillary_header_length_bytes" : 0,
-            "packet_length_start_position_bytes" : 4,
-            "packet_length_stop_position_bytes": 6,
-            "mapping": "other_metadata",
-             "types_mapping": "l0_mapping/types",
-	     "packet_length_bytes": 36
          }
       },
       {

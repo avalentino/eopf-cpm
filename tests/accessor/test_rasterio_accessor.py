@@ -1,0 +1,218 @@
+import os
+from typing import Any
+from unittest.mock import patch
+
+import numpy as np
+import pytest
+import xarray
+
+from eopf.accessor import EORasterIOAccessor
+from eopf.accessor.conveniences import open_accessor
+from eopf.accessor.rasterio import EOMultiSourceRasterIOAccessor
+from eopf.common.constants import OpeningMode
+from eopf.exceptions.errors import (
+    AccessorInvalidRequestError,
+    AccessorNotOpenError,
+    MissingArgumentError,
+)
+from eopf.product import EOGroup, EOVariable
+from eopf.store.conveniences import open_store
+
+_FILES = {
+    "netcdf": "test_ncdf_file_.nc",
+    "netcdf0": "test_ncdf_read_file_.nc",
+    "netcdf1": "test_ncdf_write_file_.nc",
+    "json": "test_metadata_file_.json",
+    "zarr": "test_zarr_files_.zarr",
+    "zarr0": "test_zarr_read_files_.zarr",
+    "zarr1": "test_zarr_write_files_.zarr",
+    "cog": "test_cog.cog",
+}
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "store_cls, format_file, params",
+    [(EORasterIOAccessor, "tiff", {}), (EORasterIOAccessor, "jp2", {})],
+)
+def test_read_rasters(dask_client_all, store_cls: type[EORasterIOAccessor], format_file: str, params: dict[str, Any]):
+    file_name = f"a_file.{format_file}"
+    raster = store_cls(file_name)
+
+    with patch("rioxarray.open_rasterio") as mock_function:
+        data_val = [[1, 2, 3], [3, 4, 5], [6, 7, 8]]
+        coord_a = [1, 2, 4]
+        coord_b = [14, 5, 7]
+        mock_function.return_value = xarray.DataArray(
+            data_val,
+            coords={
+                "a": coord_a,
+                "b": coord_b,
+            },
+        )
+
+        with open_accessor(raster, mode=OpeningMode.OPEN, **params):
+            value = raster[""]
+            assert isinstance(value, EOGroup)
+            assert sum([1 for _ in raster]) == len(raster)
+
+            assert isinstance(value["value"], EOVariable)
+            assert np.array_equal(value["value"]._data, data_val)
+
+            assert isinstance(raster["value"], EOVariable)
+            assert np.array_equal(value["value"]._data, data_val)
+            assert raster.is_variable("value")
+            assert not raster.is_group("value")
+
+            assert isinstance(raster["coordinates"], EOGroup)
+            assert raster.is_group("coordinates")
+            assert not raster.is_variable("coordinates")
+
+            assert isinstance(raster["coordinates"]["a"], EOVariable)
+            assert np.array_equal(raster["coordinates"]["a"]._data, coord_a)
+            assert np.array_equal(raster["coordinates/a"]._data, coord_a)
+
+            assert isinstance(raster["coordinates"]["b"], EOVariable)
+            assert np.array_equal(raster["coordinates"]["b"]._data, coord_b)
+            assert np.array_equal(raster["coordinates/b"]._data, coord_b)
+
+            assert len([i for i in raster.iter("coordinates")]) == 2
+            assert len([i for i in raster.iter("value")]) == 0
+
+            not_existing_key = "not_existing_key"
+            with pytest.raises(AccessorInvalidRequestError):
+                raster[not_existing_key]
+            assert not raster.is_group(not_existing_key)
+            assert not raster.is_variable(not_existing_key)
+
+        for return_val in [xarray.Dataset(data_vars={"a": xarray.DataArray()}), [xarray.Dataset()]]:
+            mock_function.return_value = return_val
+            with open_accessor(raster, mode=OpeningMode.OPEN, **params):
+                with pytest.raises(NotImplementedError):
+                    raster[""]
+                with pytest.raises(NotImplementedError):
+                    [i for i in raster.iter("")]
+                with pytest.raises(NotImplementedError):
+                    [i for i in raster.iter("not_implemeted")]
+
+            with pytest.raises(AccessorNotOpenError):
+                raster.close()
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "format_file, params",
+    [
+        ("tiff", {"source_order": ["hh", "hv", "vv", "vh"]}),
+        ("jp2", {"source_order": ["hh", "hv", "vv", "vh"]}),
+    ],
+)
+def test_read_multi_rasters(dask_context, EMBEDED_TEST_DATA_FOLDER: str, format_file: str, params: dict[str, Any]):
+    file_pattern = os.path.join(EMBEDED_TEST_DATA_FOLDER, "rasterio", f"*.{format_file}")
+    raster = EOMultiSourceRasterIOAccessor(file_pattern)
+
+    with patch("rioxarray.open_rasterio") as mock_function:
+        data_val = [[1, 2, 3], [3, 4, 5], [6, 7, 8]]
+        coord_a = [1, 2, 4]
+        coord_b = [14, 5, 7]
+        mock_function.return_value = xarray.DataArray(
+            data_val,
+            coords={
+                "a": coord_a,
+                "b": coord_b,
+            },
+        )
+        with pytest.raises(NotImplementedError):
+            raster.open(mode=OpeningMode.CREATE)
+        with pytest.raises(MissingArgumentError):
+            raster.open()
+        with open_accessor(raster, mode=OpeningMode.OPEN, **params):
+            value = raster[""]
+            assert value.data.shape == (12, 3)
+            assert isinstance(value, EOVariable)
+            assert len(raster) == 0
+            with pytest.raises(NotImplementedError):
+                raster[""] = EOGroup()
+            with pytest.raises(NotImplementedError):
+                raster.write_attrs("", {})
+            assert not raster.is_group("")
+            assert not raster.is_group("truc")
+            assert not raster.is_variable("")
+            assert raster.is_variable("truc")
+
+
+@pytest.mark.unit
+def test_read_multi_rasters_errors():
+    with pytest.raises(FileNotFoundError):
+        EOMultiSourceRasterIOAccessor("truc")
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "store_cls, format_file, params",
+    [
+        (EORasterIOAccessor, "tiff", {}),
+        (EORasterIOAccessor, "jp2", {}),
+    ],
+)
+def test_rasters(dask_client_all, store_cls: type[EORasterIOAccessor], format_file: str, params: dict[str, Any]):
+    file_name = f"a_file.{format_file}"
+    raster = store_cls(file_name)
+    OpeningMode.CREATE
+    with patch("rioxarray.open_rasterio") as mock_function:
+        data_val = [[1, 2, 3], [3, 4, 5], [6, 7, 8]]
+        coord_a = [1, 2, 4]
+        coord_b = [14, 5, 7]
+        mock_function.return_value = xarray.DataArray(
+            data_val,
+            coords={
+                "a": coord_a,
+                "b": coord_b,
+            },
+        )
+        with open_store(raster, mode=OpeningMode.OPEN, **params):
+            value = raster[""]
+            assert isinstance(value, EOGroup)
+            assert sum([1 for _ in raster]) == len(raster)
+
+            assert isinstance(value["value"], EOVariable)
+            assert np.array_equal(value["value"]._data, data_val)
+
+            assert isinstance(raster["value"], EOVariable)
+            assert np.array_equal(value["value"]._data, data_val)
+            assert raster.is_variable("value")
+            assert not raster.is_group("value")
+
+            assert isinstance(raster["coordinates"], EOGroup)
+            assert raster.is_group("coordinates")
+            assert not raster.is_variable("coordinates")
+
+            assert isinstance(raster["coordinates"]["a"], EOVariable)
+            assert np.array_equal(raster["coordinates"]["a"]._data, coord_a)
+            assert np.array_equal(raster["coordinates/a"]._data, coord_a)
+
+            assert isinstance(raster["coordinates"]["b"], EOVariable)
+            assert np.array_equal(raster["coordinates"]["b"]._data, coord_b)
+            assert np.array_equal(raster["coordinates/b"]._data, coord_b)
+
+            assert len([i for i in raster.iter("coordinates")]) == 2
+            assert len([i for i in raster.iter("value")]) == 0
+
+            not_existing_key = "not_existing_key"
+            with pytest.raises(AccessorInvalidRequestError):
+                raster[not_existing_key]
+            assert not raster.is_group(not_existing_key)
+            assert not raster.is_variable(not_existing_key)
+
+        for return_val in [xarray.Dataset(data_vars={"a": xarray.DataArray()}), [xarray.Dataset()]]:
+            mock_function.return_value = return_val
+            with open_store(raster, mode=OpeningMode.OPEN, **params):
+                with pytest.raises(NotImplementedError):
+                    raster[""]
+                with pytest.raises(NotImplementedError):
+                    [i for i in raster.iter("")]
+                with pytest.raises(NotImplementedError):
+                    [i for i in raster.iter("not_implemeted")]
+
+            with pytest.raises(AccessorNotOpenError):
+                raster.close()

@@ -24,10 +24,14 @@ import rioxarray
 import xarray
 from rasterio.session import AWSSession
 
+from eopf.common import path_utils
+from eopf.common.constants import OpeningMode
 from eopf.exceptions import StoreNotOpenError
+from eopf.exceptions.errors import EOCogStoreInvalidPathError, EOStoreException
 from eopf.product.utils import decode_all_attrs, encode_all_attrs
 from eopf.store import EOProductStore, StorageStatus
 from eopf.store.netcdf import EONetCDFStore
+from eopf.store.store_factory import EOStoreFactory
 
 if TYPE_CHECKING:  # pragma: no cover
 
@@ -39,43 +43,142 @@ if TYPE_CHECKING:  # pragma: no cover
 warnings.filterwarnings("ignore", category=rasterio.errors.NotGeoreferencedWarning)
 
 
+@EOStoreFactory.register_store("cogs")
 class EOCogStore(EOProductStore):
+
     # Wrapper class
-    attributes_file_name = "attrs.json"
-    sep = "/"
+    ATTRIBUTES_FILE_NAME = "attrs.json"
 
     def __init__(self, url: str) -> None:
         super().__init__(url)
-        self.url: fsspec.core.OpenFile = url
-        self._ds = None
-        self._sub_store: Any = None
-        self._is_zip = False
-        self.mapper: fsspec.mapping.FSMap = None
+        self._sub_store: Optional[Union["EOCogStoreLOCAL", "EOCogStoreCloud"]] = None
 
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
-        self._mode: str = mode
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
         # Use wrapper-class if target path is an S3, otherwise, use normal CogStore
         if self.url.startswith("s3:") or self.url.startswith("zip::s3:"):
-            self._open_cloud(mode, **kwargs)
+            self._sub_store = self._open_cloud(mode, **kwargs)
         else:
             self._sub_store = self._open_local(mode, **kwargs)
         super().open(mode)
 
-    def _open_local(self, mode: str = "r", **kwargs: Any) -> "EOCogStoreLOCAL":
+    def _open_local(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOCogStoreLOCAL":
         sub_store = EOCogStoreLOCAL(self.url)
         sub_store.open(mode, **kwargs)
         return sub_store
 
-    def _open_cloud(self, mode: str = "r", **kwargs: Any) -> None:
-        self.storage_options = kwargs.pop("storage_options", dict())
+    def _open_cloud(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOCogStoreCloud":
+        sub_store = EOCogStoreCloud(self.url)
+        sub_store.open(mode, **kwargs)
+        return sub_store
+
+    def is_group(self, path: str) -> bool:
+        if self.status == StorageStatus.CLOSE:
+            raise StoreNotOpenError("Store must be open before access to it")
+        if self._sub_store is not None:
+            return self._sub_store.is_group(path)
+        else:
+            raise EOStoreException("Error on store : sub store is None")
+
+    def is_variable(self, path: str) -> bool:
+        if self.status == StorageStatus.CLOSE:
+            raise StoreNotOpenError("Store must be open before access to it")
+        if self._sub_store is not None:
+            return self._sub_store.is_variable(path)
+        else:
+            raise EOStoreException("Error on store : sub store is None")
+
+    def __len__(self) -> int:
+        if self.status == StorageStatus.CLOSE:
+            raise StoreNotOpenError("Store must be open before access to it")
+        if self._sub_store is not None:
+            return len(self._sub_store)
+        else:
+            raise EOStoreException("Error on store : sub store is None")
+
+    def iter(self, path: str) -> Iterator[str]:
+        if self.status == StorageStatus.CLOSE:
+            raise StoreNotOpenError("Store must be open before access to it")
+        # Return sub_accessor iter if it's set
+        if self._sub_store is not None:
+            yield from self._sub_store.iter(path)
+            return
+        else:
+            raise EOStoreException("Error on store : sub store is None")
+
+    def write_attrs(self, group_path: str, attrs: Any = ...) -> None:
+        if self.status == StorageStatus.CLOSE:
+            raise StoreNotOpenError("Store must be open before access to it")
+        if self._sub_store is not None:
+            return self._sub_store.write_attrs(group_path, attrs)
+        else:
+            raise EOStoreException("Error on store : sub store is None")
+
+    def __getitem__(self, key: str) -> "EOObject":
+        if self.status == StorageStatus.CLOSE:
+            raise StoreNotOpenError("Store must be open before access to it")
+        if self._sub_store is not None:
+            return self._sub_store[key]
+        else:
+            raise EOStoreException("Error on store : sub store is None")
+
+    def __setitem__(self, key: str, value: "EOObject") -> None:
+        if self.status == StorageStatus.CLOSE:
+            raise StoreNotOpenError("Store must be open before access to it")
+        if key.startswith("/"):
+            key = key[1:]
+        if self._sub_store is not None:
+            if not self._sub_store._reconversion_attrs and self._reconversion_attrs:
+                self._sub_store._reconversion_attrs = self._reconversion_attrs
+            self._sub_store[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        pass
+
+    # docstr-coverage: inherited
+    @staticmethod
+    def guess_can_read(file_path: str) -> bool:
+        # To be added .ZIP
+        return pathlib.Path(file_path).suffix in [".cogs"]
+
+    @staticmethod
+    def _guess_can_read_files(file_path: str) -> bool:
+        return pathlib.Path(file_path).suffix in [".nc", ".cog", ".tif"]
+
+    def read_attrs(self, dir_path: Path) -> dict[str, Any]:
+        if self.status == StorageStatus.CLOSE:
+            raise StoreNotOpenError("Store must be open before access to it")
+        if self._sub_store is not None:
+            return self._sub_store.read_attrs(dir_path)
+        else:
+            raise EOStoreException("Error on store : sub store is None")
+
+
+class EOCogStoreCloud(EOProductStore):
+
+    # Wrapper class
+    ATTRIBUTES_FILE_NAME = "attrs.json"
+
+    def __init__(self, url: str) -> None:
+        super().__init__(url)
+        self._url_stripped: Optional[str] = None
+        self._raster_env: Optional[rasterio.env.Env] = None
+        self._session: Optional[boto3.session.Session] = None
+        self._storage_options: Dict[str, Any] = {}
+        self._fsspec_handle: Optional[fsspec.core.OpenFile] = None
+        self._is_zip = False
+        self._mapper: Optional[fsspec.mapping.FSMap] = None
+
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+        # Use wrapper-class if target path is an S3, otherwise, use normal CogStore
+        self._storage_options = kwargs.pop("storage_options", dict())
         # To be fixed, bypass to eop.load() error when endpoint does not contain https
-        new_endpoint = self.storage_options["client_kwargs"]["endpoint_url"].replace("https://", "")
+        new_endpoint = self._storage_options["client_kwargs"]["endpoint_url"].replace("https://", "")
         local_cfg = dict(
-            key=self.storage_options["key"],
-            secret=self.storage_options["secret"],
+            key=self._storage_options["key"],
+            secret=self._storage_options["secret"],
             client_kwargs=dict(
                 endpoint_url=new_endpoint,
-                region_name=self.storage_options["client_kwargs"]["region_name"],
+                region_name=self._storage_options["client_kwargs"]["region_name"],
             ),
             use_ssl=False,
         )
@@ -93,60 +196,58 @@ class EOCogStore(EOProductStore):
         # Load URL, according to target, Standard or ZIP
         if self.url.startswith("zip"):
             # for ZIP, opened with a dict(s3=credentials)
-            self._url_name = self.url.replace("zip::", "")
-            self.url = fsspec.open(self.url, mode, s3=self.storage_options, use_ssl=False)
+            self._url_stripped = self.url.replace("zip::", "")
+            self._fsspec_handle = fsspec.open(self.url, mode.value, s3=self._storage_options, use_ssl=False)
             self._is_zip = True
         else:
             # For standard storage, opened with a hasable dict.
-            self.url = fsspec.open(self.url, mode, **self.storage_options, use_ssl=False)
+            self._fsspec_handle = fsspec.open(self.url, mode.value, **self._storage_options, use_ssl=False)
         # Get mapper
-        self.mapper = self.url.fs.get_mapper(self.url.path)
+        self._mapper = self._fsspec_handle.fs.get_mapper(self._fsspec_handle.path)
+        super().open(mode)
 
     def is_group(self, path: str) -> bool:
         if self.status == StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
-        if self._sub_store is not None:
-            return self._sub_store.is_group(path)
 
-        if self._is_zip:
+        if self._is_zip and self._mapper is not None:
             # Check if path is a directory inside ZIP
-            return self.mapper.fs.isdir(path)
+            return self._mapper.fs.isdir(path)
         # Compose ful path and check if it is a directory
-        group_path = self.url.path + self.sep + path
-        return self.url.fs.isdir(group_path)
+        if self._fsspec_handle is not None:
+            group_path = self._fsspec_handle.path + self.sep + path
+            return self._fsspec_handle.fs.isdir(group_path)
+        else:
+            raise EOStoreException("Error on store : fsspec handle is None")
 
     def is_variable(self, path: str) -> bool:
         if self.status == StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
-        if self._sub_store is not None:
-            return self._sub_store.is_variable(path)
 
-        if self._is_zip:
+        if self._is_zip and self._mapper is not None:
             # Check if (non composed) key is found inside ZIP file
             # tbd? return path in self.mapper.keys()
             for extension in [".cog", ".nc", ".tif"]:
-                if self.mapper.fs.isfile(self.add_extension(path, extension)):
+                if self._mapper.fs.isfile(path_utils.add_extension(path, extension)):
                     return True
             return False
-        # For standard S3, compose full path, and check if it's a file
-        file_path = self.url.path + self.sep + path
-        return self.url.fs.isfile(file_path)
+        if self._fsspec_handle is not None:
+            # For standard S3, compose full path, and check if it's a file
+            file_path = self._fsspec_handle.path + self.sep + path
+            return self._fsspec_handle.fs.isfile(file_path)
+        else:
+            raise EOStoreException("Error on store : fsspec handle is None")
 
     def __len__(self) -> int:
         if self.status == StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
-        if self._sub_store is not None:
-            return len(self._sub_store)
-        else:
-            return sum(1 for _ in self.iter(""))
+        return sum(1 for _ in self.iter(""))
 
     def iter(self, path: str) -> Iterator[str]:
         if self.status == StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
-        # Return sub_store iter if it's set
-        if self._sub_store is not None:
-            yield from self._sub_store.iter(path)
-            return
+        if self._mapper is None:
+            raise EOStoreException("Error on store : fsspec handle is None")
         # Compose key for top level group (should work for zip also)
         if self._is_zip:
             if path in ["", "/"]:
@@ -155,12 +256,12 @@ class EOCogStore(EOProductStore):
                 path = f"{path}/*"
         else:
             if path in ["", "/"]:
-                path = f"{self.mapper.root}/*"
+                path = f"{self._mapper.root}/*"
             else:
-                path = f"{self.mapper.root}{path}/*"
+                path = f"{self._mapper.root}{path}/*"
 
-        for item in self.mapper.fs.glob(path):
-            if self.mapper.fs.isdir(item) or self._guess_can_read_files(item):
+        for item in self._mapper.fs.glob(path):
+            if self._mapper.fs.isdir(item) or self._guess_can_read_files(item):
                 item = item.removesuffix(self.sep)
                 # Remove file extension
                 for extension in [".cog", ".nc", ".tif"]:
@@ -168,16 +269,11 @@ class EOCogStore(EOProductStore):
                 yield item.split(self.sep)[-1]
 
     def write_attrs(self, group_path: str, attrs: Any = ...) -> None:
-        if self.status == StorageStatus.CLOSE:
-            raise StoreNotOpenError("Store must be open before access to it")
-        return self._sub_store.write_attrs(group_path, attrs)
+        raise NotImplementedError("Not implemented on Cloud version")
 
     def __getitem__(self, key: str) -> "EOObject":
         if self.status == StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
-        if self._sub_store is not None:
-            return self._sub_store[key]
-
         if not self._is_zip:
             return self._standard_getitem(key)
         else:
@@ -187,52 +283,54 @@ class EOCogStore(EOProductStore):
         # Standard S3 Storage, directory hierarchy
         from eopf.product import EOGroup, EOVariable
 
+        if self._mapper is None:
+            raise EOStoreException("Error on store : fsspec handle is None")
+
         if key in ["", "/"]:
-            return EOGroup(attrs=self._read_attrs(key))
+            return EOGroup(attrs=self.read_attrs(Path(key)))
         # Remove // if needed and compose full path (mapper.root + key)
         key = key.removeprefix("//")
-        key_path = f"{self.mapper.root}/{key}"
+        key_path = f"{self._mapper.root}/{key}"
         # Return attributes if key is path to directory (group)
         if self.is_group(key):
-            return EOGroup(attrs=self._read_attrs(key))
+            return EOGroup(attrs=self.read_attrs(Path(key)))
         # If key is path to .nc or .cog file, build data and return EOV
         # guess_can_read() is needed since key can be <<group/variable>> or <<group/variable.cog>>
         if self._guess_can_read_files(key_path):
             if self.is_variable(key):
-                var_name, var_data = self._read_eov(key)
+                var_name, var_data = self.read_eov(key)
                 return EOVariable(var_name, data=var_data)
         else:
             # If cannot be read, try to append a accepted extension, and check if file exist
             for suffix in [".nc", ".cog", ".tif"]:
                 if self.is_variable(key + suffix):
                     # If composed variable path is found, build data and return EOV
-                    var_name, var_data = self._read_eov(key + suffix)
+                    var_name, var_data = self.read_eov(key + suffix)
                     return EOVariable(var_name, data=var_data)
         raise KeyError(f"{key_path} not found!")
 
     def _zip_getitem(self, key: str) -> "EOObject":
         from eopf.product import EOGroup, EOVariable
 
+        if self._mapper is None:
+            raise EOStoreException("Error on store : fsspec handle is None")
+
         # ZIPed target
         # For top level or directories, return attributes
-        if key in ["", "/"] or self.mapper.fs.isdir(key):
-            return EOGroup(attrs=self._read_attrs(key))
+        if key in ["", "/"] or self._mapper.fs.isdir(key):
+            return EOGroup(attrs=self.read_attrs(Path(key)))
         # if key is in mapper, build data and return EOV
         for suffix in [".nc", ".cog", ".tif"]:
-            if key + suffix in self.mapper.keys():
-                var_name, var_data = self._read_eov(key + suffix)
+            if key + suffix in self._mapper.keys():
+                var_name, var_data = self.read_eov(key + suffix)
                 return EOVariable(var_name, data=var_data)
         raise KeyError(f"{key} not found!")
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
-        if self.status == StorageStatus.CLOSE:
-            raise StoreNotOpenError("Store must be open before access to it")
-        if key.startswith("/"):
-            key = key[1:]
-        if self._sub_store is not None:
-            if not self._sub_store._reconversion_attrs and self._reconversion_attrs:
-                self._sub_store._reconversion_attrs = self._reconversion_attrs
-            self._sub_store[key] = value
+        raise NotImplementedError
+
+    def __delitem__(self, key: str) -> None:
+        raise NotImplementedError
 
     # docstr-coverage: inherited
     @staticmethod
@@ -244,39 +342,39 @@ class EOCogStore(EOProductStore):
     def _guess_can_read_files(file_path: str) -> bool:
         return pathlib.Path(file_path).suffix in [".nc", ".cog", ".tif"]
 
-    def _read_attrs(self, path: str) -> dict[str, Any]:
-        if self._sub_store is not None:
-            return self._sub_store._read_attrs(path)
-
+    def read_attrs(self, dir_path: Path) -> dict[str, Any]:
+        if self._mapper is None:
+            raise EOStoreException("Error on store : fsspec handle is None")
         import json
 
         # if path/attrs.json is file, read and return it as a dict, else return an empty dict
-        if self.mapper.fs.isfile(os.path.join(path, self.attributes_file_name)):
-            return json.loads(self.mapper[self.attributes_file_name])
+        if self._mapper.fs.isfile(os.path.join(dir_path, EOCogStore.ATTRIBUTES_FILE_NAME)):
+            return json.loads(self._mapper[EOCogStore.ATTRIBUTES_FILE_NAME])
         else:
             return {}
 
-    def _read_eov(self, path: str) -> tuple[str, Any]:
+    def read_eov(self, path: str) -> tuple[str, Any]:
         # Create variable name by removing extension if exists
-
+        if self._mapper is None or self._raster_env is None:
+            raise EOStoreException("Error on store : fsspec/rasterenv handle is None")
         variable_name: Optional[str] = None
         if self._guess_can_read_files(path):
-            variable_name = self.remove_extension(path.split("/")[-1])
+            variable_name = path_utils.remove_specific_extensions(path.split("/")[-1], [".cog", ".nc", ".tif"])
         else:
             # Check if file is cog or netcdf, raise valueError otherwise
             for extension in [".cog", ".nc", ".tif"]:
-                if self.mapper.fs.isfile(self.add_extension(path, extension)):
+                if self._mapper.fs.isfile(path_utils.add_extension(path, extension)):
                     variable_name = path.split("/")[-1]
-                    path = self.add_extension(path, extension)
+                    path = path_utils.add_extension(path, extension)
 
         if not variable_name:
-            raise ValueError(f"{path=} is not a valid one")
+            raise EOCogStoreInvalidPathError(f"{path=} is not a valid variable name")
 
         # Compose fullpath scheme
         if not self._is_zip:
-            full_file_path = f"s3://{self.mapper.root}/{path}"
+            full_file_path = f"s3://{self._mapper.root}/{path}"
         else:
-            full_file_path = f"zip+{self._url_name}!{path}"
+            full_file_path = f"zip+{self._url_stripped}!{path}"
 
         with self._raster_env:
             try:
@@ -287,22 +385,12 @@ class EOCogStore(EOProductStore):
                 if not self._is_zip:
                     variable_data: EOObject
                     data = EONetCDFStore(full_file_path)
-                    data.open(storage_options=self.storage_options)
+                    data.open(storage_options=self._storage_options)
                     variable_data = data[variable_name]
                     return variable_name, variable_data
                 else:
                     # To be added for zips
                     raise NotImplementedError()
-
-    @staticmethod
-    def remove_extension(path: str) -> str:
-        for suffix in [".cog", ".nc", ".tif"]:
-            path = path.removesuffix(suffix)
-        return path
-
-    @staticmethod
-    def add_extension(path: str, extension: str) -> str:
-        return path + extension
 
 
 class EOCogStoreLOCAL(EOProductStore):
@@ -320,7 +408,6 @@ class EOCogStoreLOCAL(EOProductStore):
 
     def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__(url)
-        self._mode: Optional[str] = None
         self._opened: bool = False
         self._driver: str = "COG"
         self._cog_kwargs: Dict[Any, Any] = {
@@ -350,11 +437,11 @@ class EOCogStoreLOCAL(EOProductStore):
         EOVariable / EOGroup
         """
         from eopf.product import EOVariable
-        from eopf.product.eo_object import _DIMENSIONS_NAME
+        from eopf.product.eo_object import DIMENSIONS_NAME
 
         if self.status == StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
-        if self._mode != "r":
+        if self._mode != OpeningMode.OPEN:
             raise NotImplementedError("Only available in reading mode")
 
         if key in ["", "/"]:
@@ -369,8 +456,8 @@ class EOCogStoreLOCAL(EOProductStore):
         for suffix in [".nc", ".cog", ".tif"]:
             if key_path.with_suffix(suffix).is_file():
                 eov_name = key_path.stem
-                eov = self._read_eov(key_path.with_suffix(suffix), eov_name)
-                existing_dims = eov.attrs.pop(_DIMENSIONS_NAME, tuple())
+                eov = self.read_eov(key_path.with_suffix(suffix), eov_name)
+                existing_dims = eov.attrs.pop(DIMENSIONS_NAME, tuple())
                 return EOVariable(eov_name, eov, dims=existing_dims)
         # Read directory and return EOGroup
         if key_path.is_dir():
@@ -383,11 +470,14 @@ class EOCogStoreLOCAL(EOProductStore):
         """Has no functionality within this store"""
         return self.iter("")
 
+    def __delitem__(self, key: str) -> None:
+        raise NotImplementedError
+
     def __len__(self) -> int:
         """Has no functionality within this store"""
         if self.status == StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
-        if self._mode != "r":
+        if self._mode != OpeningMode.OPEN:
             raise NotImplementedError("Only available in reading mode")
         return sum(1 for _ in self.iter(""))
 
@@ -415,7 +505,7 @@ class EOCogStoreLOCAL(EOProductStore):
 
         if self.status == StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
-        if self._mode != "w":
+        if self._mode != OpeningMode.CREATE:
             raise NotImplementedError("Only available in writing mode")
         if isinstance(value, EOVariable) or isinstance(value, xarray.DataArray):
             self._write_eov(value, init_path, key)
@@ -437,7 +527,6 @@ class EOCogStoreLOCAL(EOProductStore):
     # docstr-coverage: inherited
     def close(self) -> None:
         super().close()
-        self._mode = None
         self._opened = False
 
     # docstr-coverage: inherited
@@ -449,7 +538,7 @@ class EOCogStoreLOCAL(EOProductStore):
     def is_group(self, path: str) -> bool:
         if self.status != StorageStatus.OPEN:
             raise StoreNotOpenError()
-        if self._mode == "w":
+        if self._mode != OpeningMode.OPEN:
             raise NotImplementedError("Only available in reading mode")
         path = path.removeprefix(self.sep)
         url_path = Path(self.url).resolve()
@@ -462,7 +551,7 @@ class EOCogStoreLOCAL(EOProductStore):
         if self.status != StorageStatus.OPEN:
             raise StoreNotOpenError()
         # check if it is a file or not
-        if self._mode == "w":
+        if self._mode != OpeningMode.OPEN:
             raise NotImplementedError("Only available in reading mode")
         path = path.removeprefix(self.sep)
         url_path = Path(self.url).resolve()
@@ -486,32 +575,31 @@ class EOCogStoreLOCAL(EOProductStore):
                 yield item.removesuffix(item_path.suffix)
 
     # docstr-coverage: inherited
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
         super().open(mode=mode)
-        self._mode = mode
 
-        if self._mode == "w":
+        if self._mode == OpeningMode.CREATE:
             self._cog_kwargs = kwargs.pop("cog_kwargs", self._cog_kwargs)
             self._netCDF4_kwargs = kwargs.pop("_netCDF4_kwargs", self._netCDF4_kwargs)
 
-        if mode in ["r", "w"]:
+        if mode in [OpeningMode.OPEN, OpeningMode.CREATE]:
             self._opened = True
         else:
-            raise ValueError("Unsuported mode, only (r)ead or (w)rite")
+            raise ValueError("Unsuported mode, only OPEN or CREATE")
         # Make sure that URL is path to a dir
         if os.path.isfile(self.url):
             raise ValueError(f"{self.url} should be path to a directory")
         # Create output folder hierarchy if it doesn't exist (Only on write mode)
-        if mode == "w" and not os.path.isdir(self.url):
+        if mode == OpeningMode.CREATE and not os.path.isdir(self.url):
             os.makedirs(self.url, exist_ok=True)
 
     # docstr-coverage: inherited
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
         from json import dump
 
         if self.status != StorageStatus.OPEN:
             raise StoreNotOpenError()
-        if self._mode == "r":
+        if self._mode != OpeningMode.CREATE:
             raise NotImplementedError("Only available in writing mode")
 
         # if there are group attributes write then as json file inside the group
@@ -746,7 +834,7 @@ class EOCogStoreLOCAL(EOProductStore):
 
         # write the netCDF4 file
         nc = EONetCDFStore(abs_nc_path)
-        nc.open(mode="w", **self._netCDF4_kwargs)
+        nc.open(mode=OpeningMode.CREATE, **self._netCDF4_kwargs)
         nc[var_name] = value
         nc.close()
 
@@ -803,7 +891,7 @@ class EOCogStoreLOCAL(EOProductStore):
         else:
             self._write_netCDF4(value, file_path, os.path.basename(var_name))
 
-    def _read_eov(self, file: Path, eov_name: str) -> Union[xarray.DataArray, "EOVariable"]:
+    def read_eov(self, file: Path, eov_name: str) -> Union[xarray.DataArray, "EOVariable"]:
         """
         This metod is used to read a file and return it as rasterio dataset.
 
@@ -824,7 +912,7 @@ class EOCogStoreLOCAL(EOProductStore):
         """
 
         if str(file).endswith(".cog") or str(file).endswith(".tif"):
-            from eopf.product.eo_object import _DIMENSIONS_NAME
+            from eopf.product.eo_object import DIMENSIONS_NAME
 
             # Return rasterio dataset for .cog and .nc files.
             rio_data = rioxarray.open_rasterio(
@@ -843,8 +931,9 @@ class EOCogStoreLOCAL(EOProductStore):
             cogeo_attrs = decode_all_attrs(cogeo_raw_attrs.Tags["Image Metadata"])
             data.attrs = cogeo_attrs
             data.attrs["scale_factor"] = cogeo_raw_attrs.Profile.Scales[0]
-            if len(data.attrs[_DIMENSIONS_NAME]) == 2 and len(data.shape) == 3 and data.shape[0] == 1:
+            if len(data.attrs[DIMENSIONS_NAME]) == 2 and len(data.shape) == 3 and data.shape[0] == 1:
                 data = data[0, :, :]
+            rio_data.close()
             return data
         elif str(file).endswith(".nc"):
             from eopf.product import EOVariable
@@ -857,7 +946,7 @@ class EOCogStoreLOCAL(EOProductStore):
         else:
             raise IOError(f"Cog store can NOT read: {file}")
 
-    def _read_attrs(self, dir_path: Path) -> dict[str, Any]:
+    def read_attrs(self, dir_path: Path) -> dict[str, Any]:
         """
         This metod is used to read json attributes of an EOGroup.
 
@@ -892,7 +981,7 @@ class EOCogStoreLOCAL(EOProductStore):
         """
         from eopf.product import EOGroup
 
-        return EOGroup(attrs=self._read_attrs(dir_path))
+        return EOGroup(attrs=self.read_attrs(dir_path))
 
     # docstr-coverage: inherited
     @staticmethod

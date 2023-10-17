@@ -25,9 +25,9 @@ from eopf.exceptions import (
 from eopf.product.utils import is_absolute_eo_path, product_relative_path
 from eopf.store.mapping_factory import EOMappingFactory
 
-from ..logging import EOLogging
+from ..common.constants import OpeningMode
+from ..exceptions.warnings import NoMappingFile
 from ..store import EOProductStore, StorageStatus
-from ..store.store_factory import EOStoreFactory
 from .eo_container import EOContainer
 from .eo_group import EOGroup
 from .eo_variable import EOVariable
@@ -67,25 +67,22 @@ class EOProduct(EOContainer):
         attrs: Optional[MutableMapping[str, Any]] = None,
         type: str = "",
         strict: bool = False,
-        store_factory: Optional[EOStoreFactory] = None,
         mapping_factory: Optional[EOMappingFactory] = None,
     ) -> None:
-        self.logger = EOLogging().get_logger("eopf.product.eo_product")
-        if store_factory is None:
-            store_factory = EOStoreFactory(default_stores=True)
         if mapping_factory is None:
             mapping_factory = EOMappingFactory(default_mappings=True)
-        self._store_factory = store_factory
         self._mapping_factory = mapping_factory
         EOContainer.__init__(self, attrs=attrs)
         self._name: str = name
         self._store: Optional[EOProductStore] = None
+        self._mode: Optional[OpeningMode] = None
         self.__set_store(storage=storage)
         self.__type = ""
         self._strict = strict
         self.__short_names: dict[str, str] = dict()
         self.set_type(type)
         self._is_loaded = False
+        self._status = StorageStatus.CLOSE
 
     def __contains__(self, key: Any) -> bool:
         key = self.short_names.get(key, key)
@@ -130,6 +127,48 @@ class EOProduct(EOContainer):
     def __str__(self) -> str:
         return self.__repr__()
 
+    def open(
+        self,
+        *,
+        storage: Optional[Union[EOProductStore, str]] = None,
+        mode: OpeningMode = OpeningMode.OPEN,
+        **kwargs: Any,
+    ) -> "EOProduct":
+        """Setup the store to be readable or writable
+
+        if storage is given, the store is override by the new one.
+
+        Parameters
+        ----------
+        storage: EOProductStore or str, optional
+            the new store or a path url the target file system
+        mode: str, optional
+            mode to open the store
+        **kwargs: Any
+            extra kwargs to open the store
+        """
+        if storage is not None:
+            self.__set_store(storage=storage)
+        if self.store is None:
+            raise StoreNotDefinedError("Store must be defined")
+        self.store.open(mode=mode, **kwargs)
+        if mode in [OpeningMode.OPEN, OpeningMode.UPDATE]:
+            attributes = self.store[""].attrs
+            self.attrs.update(attributes)
+            self.set_type(attributes.get(self._TYPE_ATTR_STR, ""))
+            # product_type should not appers in the attrs as it not CF compliant
+            self.attrs.pop(self._TYPE_ATTR_STR, "")
+        if not self._strict and mode in [OpeningMode.OPEN]:
+            if "coordinates" not in self:
+                warnings.warn("No coordinate group in product read. Implicitly added.")
+                self["coordinates"] = EOGroup()
+        self._mode = mode
+        self._status = StorageStatus.OPEN
+        return self
+
+    def is_open(self) -> bool:
+        return self._status == StorageStatus.OPEN
+
     def add_group(self, name: str, attrs: dict[str, Any] = {}, dims: tuple[str, ...] = tuple()) -> "EOGroup":
         key = self.short_names.get(name, name)
         return super().add_group(key, attrs, dims)
@@ -137,16 +176,6 @@ class EOProduct(EOContainer):
     def add_variable(self, name: str, data: Optional[Any] = None, **kwargs: Any) -> "EOVariable":
         key = self.short_names.get(name, name)
         return super().add_variable(key, data, **kwargs)
-
-    @property
-    def attributes(self) -> dict[str, Any]:
-        """Attributes
-
-        See Also
-        --------
-        EOContainer.attrs
-        """
-        return self.attrs
 
     def get_default_file_name_no_extension(self) -> str:
         """
@@ -192,13 +221,15 @@ class EOProduct(EOContainer):
         platform_unit = attributes_dict_properties["platform"][-1]
         relative_orbit = attributes_dict_properties["sat:relative_orbit"]
         timeline_tag = "X"
-        if attributes_dict_properties["eopf:timeline"] in ["NR", "NRT", "24H", "STC", "ST"]:
+        if attributes_dict_properties["eopf:timeline"] in ["NR", "NRT", "NRT-3h"]:
             timeline_tag = "T"
+        elif attributes_dict_properties["eopf:timeline"] in ["ST", "24H", "STC", "Fast-24h"]:
+            timeline_tag = "_"
         elif attributes_dict_properties["eopf:timeline"] in ["NTC", "NT"]:
             timeline_tag = "S"
         else:
             raise StoreMissingAttr("Unrecognized eopf:timeline attribute, should be NRT/24H/STC/NTC")
-        crc = np.random.randint(0, 999, 1)[0]
+        crc = np.random.randint(100, 999, 1)[0]
         filename = (
             f"{product_type}_{start_datetime_str}_{duration_in_second:04d}_{platform_unit}{relative_orbit:03d}_"
             f"{timeline_tag}{crc}"
@@ -275,39 +306,6 @@ class EOProduct(EOContainer):
     def name(self) -> str:
         return self._name
 
-    def open(
-        self, *, storage: Optional[Union[EOProductStore, str]] = None, mode: str = "r", **kwargs: Any
-    ) -> "EOProduct":
-        """Setup the store to be readable or writable
-
-        if storage is given, the store is override by the new one.
-
-        Parameters
-        ----------
-        storage: EOProductStore or str, optional
-            the new store or a path url the target file system
-        mode: str, optional
-            mode to open the store
-        **kwargs: Any
-            extra kwargs to open the store
-        """
-        if storage is not None:
-            self.__set_store(storage=storage)
-        if self.store is None:
-            raise StoreNotDefinedError("Store must be defined")
-        self.store.open(mode=mode, **kwargs)
-        if mode in ["r", "r+", "w+"]:
-            attributes = self.store[""].attrs
-            self.attrs.update(attributes)
-            self.set_type(attributes.get(self._TYPE_ATTR_STR, ""))
-            # product_type should not appers in the attrs as it not CF compliant
-            self.attrs.pop(self._TYPE_ATTR_STR, "")
-        if not self._strict and mode in ["r"]:
-            if "coordinates" not in self:
-                warnings.warn("No coordinate group in product read. Implicitly added.")
-                self["coordinates"] = EOGroup()
-        return self
-
     # docstr-coverage: inherited
     @property
     def path(self) -> str:
@@ -328,10 +326,13 @@ class EOProduct(EOContainer):
         if short_names is None:
             short_names = dict()
             if type not in ["", " ", "\x00"]:
-                mapping = self._mapping_factory.get_mapping(product_type=type)
-                for data_mapping in mapping["data_mapping"]:
-                    if "short_name" in data_mapping and data_mapping.get("target_path", "") not in ["", "/"]:
-                        short_names[data_mapping["short_name"]] = data_mapping["target_path"]
+                try:
+                    mapping = self._mapping_factory.get_mapping(product_type=type)
+                    for data_mapping in mapping["data_mapping"]:
+                        if "short_name" in data_mapping and data_mapping.get("target_path", "") not in ["", "/"]:
+                            short_names[data_mapping["short_name"]] = data_mapping["target_path"]
+                except KeyError:
+                    warnings.warn(NoMappingFile(f"No mapping for {type}"))
         self.__short_names = short_names
 
     @property
@@ -417,9 +418,9 @@ class EOProduct(EOContainer):
         else:
             indent = ""
         for v in group.variables:
-            self.logger.info(indent + "└──", v[0])
+            print(f"{indent}└──{v[0]}")
         for g in group.groups:
-            self.logger.info(indent + "├──", g[0])
+            print(f"{indent}├──{g[0]}")
             self._create_structure(g, level + 2)
 
     def _init_similar(self) -> "EOProduct":

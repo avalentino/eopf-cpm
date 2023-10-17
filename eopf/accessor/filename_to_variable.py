@@ -7,7 +7,9 @@ from typing import TYPE_CHECKING, Any, Iterator, MutableMapping, NamedTuple, Opt
 import fsspec
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
+from eopf.common.constants import OpeningMode
 from eopf.exceptions import AccessorNotOpenError
+from eopf.exceptions.errors import AccessorInvalidRequestError
 from eopf.product.eo_variable import EOVariable
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -55,7 +57,7 @@ class FilenameToVariableAccessor(EOAccessor):
 
     _fsmap: Optional[fsspec.FSMap] = None
 
-    def open(self, mode: str = "r", storage_options: dict[str, Any] = {}, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, storage_options: dict[str, Any] = {}, **kwargs: Any) -> None:
         super().open(mode, **kwargs)
         self._fsmap = fsspec.get_mapper(self.url, **storage_options)
 
@@ -97,7 +99,7 @@ class FilenameToVariableAccessor(EOAccessor):
         if self._fsmap is None:
             raise AccessorNotOpenError()
         if path not in ["", self._fsmap.fs.sep]:
-            raise KeyError
+            raise AccessorInvalidRequestError(f"No {path} available in {self.url}")
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
         raise NotImplementedError()
@@ -109,7 +111,10 @@ class PathToAttrAccessor(EOAccessor):
 
     _fsmap: Optional[fsspec.FSMap] = None
 
-    def open(self, mode: str = "r", storage_options: dict[str, Any] = {}, **kwargs: Any) -> None:
+    def __init__(self, url: str):
+        super().__init__(url)
+
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, storage_options: dict[str, Any] = {}, **kwargs: Any) -> None:
         super().open(mode, **kwargs)
         self._fsmap = fsspec.get_mapper(self.url, **storage_options)
 
@@ -120,7 +125,7 @@ class PathToAttrAccessor(EOAccessor):
     def __getitem__(self, key: str) -> "EOObject":
         from eopf.product import EOGroup
 
-        self.check_node(key)
+        self._check_node(key)
 
         if "GRANULE" in self.url:
             # sentinel 2 granule folder
@@ -131,7 +136,11 @@ class PathToAttrAccessor(EOAccessor):
         elif "measurement" in self.url:
             # sentinel 1 level 2 measurement dataset
             group_name = "dataset"
+        else:
+            raise KeyError(f"No group found for {self.url}")
 
+        if len(glob(self.url)) == 0:
+            raise FileNotFoundError(f"No files found in {self.url}")
         path_name = str(Path(sorted(glob(self.url))[0]).name)
         return EOGroup(group_name, attrs={group_name: path_name})
 
@@ -145,22 +154,22 @@ class PathToAttrAccessor(EOAccessor):
         return 0
 
     def iter(self, path: str) -> Iterator[str]:
-        self.check_node(path)
+        self._check_node(path)
         return iter([])
 
     def is_group(self, path: str) -> bool:
-        self.check_node(path)
+        self._check_node(path)
         return False
 
     def is_variable(self, path: str) -> bool:
-        self.check_node(path)
+        self._check_node(path)
         return True
 
-    def check_node(self, path: str) -> None:
+    def _check_node(self, path: str) -> None:
         if self._fsmap is None:
             raise AccessorNotOpenError()
         if path not in ["", self._fsmap.fs.sep]:
-            raise KeyError
+            raise AccessorInvalidRequestError(f"No {path} available in {self.url}")
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
         # this a read-only accessor

@@ -1,7 +1,7 @@
 {
     "recognition":{
        "filename_pattern":"S1._.{2,}_SLC__1.*SAFE",
-       "product_type":"S1_L1_SLC",
+       "product_type":"S1_SLC",
        "version":"003.51"
     },
     "data_mapping":[
@@ -9,7 +9,7 @@
           "short_name":"polarisation",
           "source_path":"annotation/s1*.xml:adsHeader/polarisation",
           "target_path":"/coordinates/images/polarisation",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/polarisation_enum"
@@ -40,7 +40,7 @@
           "short_name":"swath",
           "source_path":"annotation/s1*.xml:adsHeader/swath",
           "target_path":"/coordinates/images/swath",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/swath_enum"
@@ -99,7 +99,7 @@
           "short_name":"start_time",
           "source_path":"annotation/s1*.xml:adsHeader/startTime",
           "target_path":"/coordinates/images/start_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -119,7 +119,7 @@
           "short_name":"stop_time",
           "source_path":"annotation/s1*.xml:adsHeader/stopTime",
           "target_path":"/coordinates/images/stop_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -139,7 +139,7 @@
           "short_name":"geolocation_grid_azimuth_time",
           "source_path":"annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#azimuthTime",
           "target_path":"/coordinates/geolocation_grid/azimuth_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -160,7 +160,7 @@
           "short_name":"geolocation_grid_slant_range_time",
           "source_path":"annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#slantRangeTime",
           "target_path":"/coordinates/geolocation_grid/slant_range_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -181,7 +181,7 @@
           "short_name":"geolocation_grid_line",
           "source_path":"annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#line",
           "target_path":"/coordinates/geolocation_grid/line",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -201,7 +201,7 @@
           "short_name":"geolocation_grid_pixel",
           "source_path":"annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#pixel",
           "target_path":"/coordinates/geolocation_grid/pixel",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -221,7 +221,7 @@
           "short_name":"geolocation_grid_latitude",
           "source_path":"annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#latitude",
           "target_path":"/coordinates/geolocation_grid/latitude",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -242,7 +242,7 @@
           "short_name":"geolocation_grid_longitude",
           "source_path":"annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#longitude",
           "target_path":"/coordinates/geolocation_grid/longitude",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -263,7 +263,7 @@
           "short_name":"geolocation_grid_height",
           "source_path":"annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#height",
           "target_path":"/coordinates/geolocation_grid/height",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -284,7 +284,7 @@
           "short_name":"geolocation_grid_incidence_angle",
           "source_path":"annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#incidenceAngle",
           "target_path":"/coordinates/geolocation_grid/incidence_angle",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -305,7 +305,7 @@
           "short_name":"geolocation_grid_elevation_angle",
           "source_path":"annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#elevationAngle",
           "target_path":"/coordinates/geolocation_grid/elevation_angle",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -326,7 +326,7 @@
           "short_name":"terrain_height_azimuth_time",
           "source_path":"annotation/s1*.xml:generalAnnotation/terrainHeightList/terrainHeight#azimuthTime",
           "target_path":"/coordinates/terrain_height/azimuth_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -347,7 +347,7 @@
           "short_name":"terrain_height_value",
           "source_path":"annotation/s1*.xml:generalAnnotation/terrainHeightList/terrainHeight#value",
           "target_path":"/coordinates/terrain_height/value",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -368,7 +368,7 @@
           "short_name":"coord_conversion_azimuth_time",
           "source_path":"annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#azimuthTime",
           "target_path":"/coordinates/coordinate_conversion/azimuth_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -390,7 +390,7 @@
           "short_name":"coord_conversion_slant_range_time",
           "source_path":"annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#slantRangeTime",
           "target_path":"/coordinates/coordinate_conversion/slant_range_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -412,7 +412,7 @@
           "short_name":"coord_conversion_sr0",
           "source_path":"annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#sr0",
           "target_path":"/coordinates/coordinate_conversion/sr0",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -434,7 +434,7 @@
           "short_name":"coord_conversion_srgr_coefficients",
           "source_path":"annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#srgrCoefficients",
           "target_path":"/coordinates/coordinate_conversion/srgr_coefficients",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -456,7 +456,7 @@
           "short_name":"coord_conversion_gr0",
           "source_path":"annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#gr0",
           "target_path":"/coordinates/coordinate_conversion/gr0",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -478,7 +478,7 @@
           "short_name":"coord_conversion_grsr_coefficients",
           "source_path":"annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#grsrCoefficients",
           "target_path":"/coordinates/coordinate_conversion/grsr_coefficients",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -500,7 +500,7 @@
           "short_name":"lines_per_burst",
           "source_path":"annotation/s1*.xml:swathTiming/linesPerBurst",
           "target_path":"/coordinates/swath_timing/lines_per_burst",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -519,7 +519,7 @@
           "short_name":"samples_per_burst",
           "source_path":"annotation/s1*.xml:swathTiming/samplesPerBurst",
           "target_path":"/coordinates/swath_timing/samples_per_burst",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -538,7 +538,7 @@
           "short_name":"burst_azimuth_time",
           "source_path":"annotation/s1*.xml:swathTiming/burstList/burst#azimuthTime",
           "target_path":"/coordinates/swath_timing/burst_azimuth_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -560,7 +560,7 @@
           "short_name":"burst_azimuth_anx_time",
           "source_path":"annotation/s1*.xml:swathTiming/burstList/burst#azimuthAnxTime",
           "target_path":"/coordinates/swath_timing/burst_azimuth_anx_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -582,7 +582,7 @@
           "short_name":"burst_sensing_time",
           "source_path":"annotation/s1*.xml:swathTiming/burstList/burst#sensingTime",
           "target_path":"/coordinates/swath_timing/burst_sensing_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -604,7 +604,7 @@
           "short_name":"burst_first_valid_sample",
           "source_path":"annotation/s1*.xml:swathTiming/burstList/burst#firstValidSample",
           "target_path":"/coordinates/swath_timing/burst_first_valid_sample",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -626,7 +626,7 @@
           "short_name":"burst_last_valid_sample",
           "source_path":"annotation/s1*.xml:swathTiming/burstList/burst#lastValidSample",
           "target_path":"/coordinates/swath_timing/burst_last_valid_sample",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -648,7 +648,7 @@
           "short_name":"burst_id",
           "source_path":"annotation/s1*.xml:swathTiming/burstList/burst#burstId",
           "target_path":"/coordinates/swath_timing/burst_id",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -669,7 +669,7 @@
           "short_name":"swath_bounds_swath",
           "source_path":"annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swath",
           "target_path":"/coordinates/swath_merge/swath_bounds",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -730,7 +730,7 @@
           "short_name":"swath_bounds_azimuth_time",
           "source_path":"annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#azimuthTime",
           "target_path":"/coordinates/swath_merge/azimuth_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -753,7 +753,7 @@
           "short_name":"swath_bounds_first_azimuth_line",
           "source_path":"annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#firstAzimuthLine",
           "target_path":"/coordinates/swath_merge/first_azimuth_line",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -776,7 +776,7 @@
           "short_name":"swath_bounds_first_range_sample",
           "source_path":"annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#firstRangeSample",
           "target_path":"/coordinates/swath_merge/first_range_sample",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -799,7 +799,7 @@
           "short_name":"swath_bounds_last_azimuth_line",
           "source_path":"annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#lastAzimuthLine",
           "target_path":"/coordinates/swath_merge/last_azimuth_line",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -822,7 +822,7 @@
           "short_name":"swath_bounds_last_range_sample",
           "source_path":"annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#lastRangeSample",
           "target_path":"/coordinates/swath_merge/last_range_sample",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -842,30 +842,10 @@
           }
        },
        {
-          "short_name":"grd_iw",
-          "source_path":"measurement/s1?-iw-grd*.tiff",
-          "target_path":"/measurements/s1_iw/grd_iw",
-          "item_format":"multi_source_raster",
-          "is_optional":true,
-          "accessor_config":{
-             "source_order":"xml_mapping/source_order"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"measurement data set for GRD IW"
-             },
-             "dimensions":[
-                "sub_image",
-                "azimuth",
-                "range"
-             ]
-          }
-       },
-       {
           "short_name":"iw_polarisation_map",
           "source_path":"annotation/s1?-iw1-*.xml:adsHeader/polarisation",
           "target_path":"/measurements/s1_iw/polarisation_map",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -963,30 +943,10 @@
           }
        },
        {
-          "short_name":"grd_ew",
-          "source_path":"measurement/s1?-ew-grd*.tiff",
-          "target_path":"/measurements/s1_ew/grd_ew",
-          "item_format":"multi_source_raster",
-          "is_optional":true,
-          "accessor_config":{
-             "source_order":"xml_mapping/source_order"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"measurement data set for GRD EW"
-             },
-             "dimensions":[
-                "sub_image",
-                "azimuth",
-                "range"
-             ]
-          }
-       },
-       {
           "short_name":"ew_polarisation_map",
           "source_path":"annotation/s1?-ew1-*.xml:adsHeader/polarisation",
           "target_path":"/measurements/s1_ew/polarisation_map",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -1132,7 +1092,7 @@
        {
           "short_name":"slc_sm",
           "source_path":"measurement/s1?-s?-slc*.tiff",
-          "target_path":"/measurements/s1_sm/slc",
+          "target_path":"/measurements/s1_sm/slc_sm",
           "item_format":"multi_source_raster",
           "is_optional":true,
           "accessor_config":{
@@ -1150,27 +1110,7 @@
           }
        },
        {
-          "short_name":"grd_sm",
-          "source_path":"measurement/s1?-s?-grd*.tiff",
-          "target_path":"/measurements/s1_sm/grd",
-          "item_format":"multi_source_raster",
-          "is_optional":true,
-          "accessor_config":{
-             "source_order":"xml_mapping/source_order"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"measurement data set for SLC SM"
-             },
-             "dimensions":[
-                "sub_image",
-                "azimuth",
-                "range"
-             ]
-          }
-       },
-       {
-          "short_name":"slc_wv_wv1",
+          "short_name":"slc_wv1",
           "source_path":"measurement/s1?-wv1-slc*.tiff",
           "target_path":"/measurements/s1_wv/slc_wv1",
           "item_format":"multi_source_raster",
@@ -1190,7 +1130,7 @@
           }
        },
        {
-          "short_name":"slc_wv_wv2",
+          "short_name":"slc_wv2",
           "source_path":"measurement/s1?-wv2-slc*.tiff",
           "target_path":"/measurements/s1_wv/slc_wv2",
           "item_format":"multi_source_raster",
@@ -1210,50 +1150,10 @@
           }
        },
        {
-          "short_name":"grd_wv_wv1",
-          "source_path":"measurement/s1?-wv1-grd*.tiff",
-          "target_path":"/measurements/s1_wv/grd_wv1",
-          "item_format":"multi_source_raster",
-          "is_optional":true,
-          "accessor_config":{
-             "source_order":"xml_mapping/source_order"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"measurement data set for GRD WV1 beam"
-             },
-             "dimensions":[
-                "burst_1",
-                "azimuth_1",
-                "range_1"
-             ]
-          }
-       },
-       {
-          "short_name":"grd_wv_wv2",
-          "source_path":"measurement/s1?-wv2-grd*.tiff",
-          "target_path":"/measurements/s1_wv/grd_wv2",
-          "item_format":"multi_source_raster",
-          "is_optional":true,
-          "accessor_config":{
-             "source_order":"xml_mapping/source_order"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"measurement data set for GRD WV2 beam"
-             },
-             "dimensions":[
-                "burst_2",
-                "azimuth_2",
-                "range_2"
-             ]
-          }
-       },
-       {
           "short_name":"product_quality_index",
           "source_path":"annotation/s1*.xml:qualityInformation/productQualityIndex",
           "target_path":"/quality/general_quality_information/product_quality_index",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -1272,7 +1172,7 @@
           "short_name":"i_input_data_mean",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/iInputDataMean",
           "target_path":"/quality/downlink_quality/i_input_data_mean",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -1291,7 +1191,7 @@
           "short_name":"q_input_data_mean",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/qInputDataMean",
           "target_path":"/quality/downlink_quality/q_input_data_mean",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -1310,7 +1210,7 @@
           "short_name":"input_data_mean_outside_nominal_range_flag",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/inputDataMeanOutsideNominalRangeFlag",
           "target_path":"/quality/downlink_quality/input_data_mean_outside_nominal_range_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -1329,7 +1229,7 @@
           "short_name":"i_input_data_std_dev",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/iInputDataStdDev",
           "target_path":"/quality/downlink_quality/i_input_data_std_dev",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -1348,7 +1248,7 @@
           "short_name":"q_input_data_std_dev",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/qInputDataStdDev",
           "target_path":"/quality/downlink_quality/q_input_data_std_dev",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -1367,7 +1267,7 @@
           "short_name":"input_data_st_dev_outside_nominal_range_flag",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/inputDataStDevOutsideNominalRangeFlag",
           "target_path":"/quality/downlink_quality/input_data_st_dev_outside_nominal_range_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -1386,7 +1286,7 @@
           "short_name":"num_downlink_input_data_gaps",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/numDownlinkInputDataGaps",
           "target_path":"/quality/downlink_quality/num_downlink_input_data_gaps",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -1405,7 +1305,7 @@
           "short_name":"downlink_gaps_in_input_data_significant_flag",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/downlinkGapsInInputDataSignificantFlag",
           "target_path":"/quality/downlink_quality/downlink_gaps_in_input_data_significant_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -1424,7 +1324,7 @@
           "short_name":"num_downlink_input_missing_lines",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/numDownlinkInputMissingLines",
           "target_path":"/quality/downlink_quality/num_downlink_input_missing_lines",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -1443,7 +1343,7 @@
           "short_name":"downlink_missing_lines_significant_flag",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/downlinkMissingLinesSignificantFlag",
           "target_path":"/quality/downlink_quality/downlink_missing_lines_significant_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -1462,7 +1362,7 @@
           "short_name":"num_instrument_input_data_gaps",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/numInstrumentInputDataGaps",
           "target_path":"/quality/downlink_quality/num_instrument_input_data_gaps",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -1481,7 +1381,7 @@
           "short_name":"instrument_gaps_in_input_data_significant_flag",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/instrumentGapsInInputDataSignificantFlag",
           "target_path":"/quality/downlink_quality/instrument_gaps_in_input_data_significant_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -1500,7 +1400,7 @@
           "short_name":"num_instrument_input_missing_lines",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/numInstrumentInputMissingLines",
           "target_path":"/quality/downlink_quality/num_instrument_input_missing_lines",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -1519,7 +1419,7 @@
           "short_name":"instrument_missing_lines_significant_flag",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/instrumentMissingLinesSignificantFlag",
           "target_path":"/quality/downlink_quality/instrument_missing_lines_significant_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -1538,7 +1438,7 @@
           "short_name":"num_ssb_error_input_data_gaps",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/numSsbErrorInputDataGaps",
           "target_path":"/quality/downlink_quality/num_ssb_error_input_data_gaps",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -1557,7 +1457,7 @@
           "short_name":"ssb_error_gaps_in_input_data_significant_flag",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/ssbErrorGapsInInputDataSignificantFlag",
           "target_path":"/quality/downlink_quality/ssb_error_gaps_in_input_data_significant_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -1576,7 +1476,7 @@
           "short_name":"num_ssb_error_input_missing_lines",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/numSsbErrorInputMissingLines",
           "target_path":"/quality/downlink_quality/num_ssb_error_input_missing_lines",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -1595,7 +1495,7 @@
           "short_name":"ssb_error_missing_lines_significant_flag",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/ssbErrorMissingLinesSignificantFlag",
           "target_path":"/quality/downlink_quality/ssb_error_missing_lines_significant_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -1614,7 +1514,7 @@
           "short_name":"chirp_source_used",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/chirpSourceUsed",
           "target_path":"/quality/downlink_quality/chirp_source_used",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/chirp_source_enum"
@@ -1641,7 +1541,7 @@
           "short_name":"pg_source_used",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/pgSourceUsed",
           "target_path":"/quality/downlink_quality/pg_source_used",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/pg_source_enum"
@@ -1668,7 +1568,7 @@
           "short_name":"rrf_spectrum_used",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/rrfSpectrumUsed",
           "target_path":"/quality/downlink_quality/rrf_spectrum_used",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/rrf_spectrum_enum"
@@ -1697,7 +1597,7 @@
           "short_name":"replica_reconstruction_failed_flag",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/replicaReconstructionFailedFlag",
           "target_path":"/quality/downlink_quality/replica_reconstruction_failed_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -1716,7 +1616,7 @@
           "short_name":"mean_pg_product_amplitude",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/meanPgProductAmplitude",
           "target_path":"/quality/downlink_quality/mean_pg_product_amplitude",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -1735,7 +1635,7 @@
           "short_name":"std_dev_pg_product_amplitude",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/stdDevPgProductAmplitude",
           "target_path":"/quality/downlink_quality/std_dev_pg_product_amplitude",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -1754,7 +1654,7 @@
           "short_name":"mean_pg_product_phase",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/meanPgProductPhase",
           "target_path":"/quality/downlink_quality/mean_pg_product_phase",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -1774,7 +1674,7 @@
           "short_name":"std_dev_pg_product_phase",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/stdDevPgProductPhase",
           "target_path":"/quality/downlink_quality/std_dev_pg_product_phase",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -1794,7 +1694,7 @@
           "short_name":"pg_product_derivation_failed_flag",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/pgProductDerivationFailedFlag",
           "target_path":"/quality/downlink_quality/pg_product_derivation_failed_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -1813,7 +1713,7 @@
           "short_name":"invalid_downlink_params_flag",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/downlinkQuality/invalidDownlinkParamsFlag",
           "target_path":"/quality/downlink_quality/invalid_downlink_params_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -1832,7 +1732,7 @@
           "short_name":"i_bias",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/rawDataAnalysisQuality/iBias",
           "target_path":"/quality/raw_data_analysis_quality/i_bias",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -1851,7 +1751,7 @@
           "short_name":"i_bias_significance_flag",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/rawDataAnalysisQuality/iBiasSignificanceFlag",
           "target_path":"/quality/raw_data_analysis_quality/i_bias_significance_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -1870,7 +1770,7 @@
           "short_name":"q_bias",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/rawDataAnalysisQuality/qBias",
           "target_path":"/quality/raw_data_analysis_quality/q_bias",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -1889,7 +1789,7 @@
           "short_name":"q_bias_significance_flag",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/rawDataAnalysisQuality/qBiasSignificanceFlag",
           "target_path":"/quality/raw_data_analysis_quality/q_bias_significance_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -1908,7 +1808,7 @@
           "short_name":"iq_gain_imbalance",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/rawDataAnalysisQuality/iqGainImbalance",
           "target_path":"/quality/raw_data_analysis_quality/iq_gain_imbalance",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -1927,7 +1827,7 @@
           "short_name":"iq_gain_significance_flag",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/rawDataAnalysisQuality/iqGainSignificanceFlag",
           "target_path":"/quality/raw_data_analysis_quality/iq_gain_significance_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -1946,7 +1846,7 @@
           "short_name":"iq_quadrature_departure",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/rawDataAnalysisQuality/iqQuadratureDeparture",
           "target_path":"/quality/raw_data_analysis_quality/iq_quadrature_departure",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -1965,7 +1865,7 @@
           "short_name":"iq_quadrature_departure_significance_flag",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/rawDataAnalysisQuality/iqQuadratureDepartureSignificanceFlag",
           "target_path":"/quality/raw_data_analysis_quality/iq_quadrature_departure_significance_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -1984,7 +1884,7 @@
           "short_name":"dc_method",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/dopplerCentroidQuality/dcMethod",
           "target_path":"/quality/doppler_centroid_quality/dc_method",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/dc_method_enum"
@@ -2013,7 +1913,7 @@
           "short_name":"doppler_centroid_uncertain_flag",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/dopplerCentroidQuality/dopplerCentroidUncertainFlag",
           "target_path":"/quality/doppler_centroid_quality/doppler_centroid_uncertain_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -2032,7 +1932,7 @@
           "short_name":"output_data_mean",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/imageQuality/imageStatistics/outputDataMean",
           "target_path":"/quality/image_quality/output_data_mean",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/complex"
@@ -2051,7 +1951,7 @@
           "short_name":"output_data_std_dev",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/imageQuality/imageStatistics/outputDataStdDev",
           "target_path":"/quality/image_quality/output_data_std_dev",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/complex"
@@ -2070,7 +1970,7 @@
           "short_name":"output_data_mean_outside_nominal_range_flag",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/imageQuality/outputDataMeanOutsideNominalRangeFlag",
           "target_path":"/quality/image_quality/output_data_mean_outside_nominal_range_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -2089,7 +1989,7 @@
           "short_name":"output_data_st_dev_outside_nominal_range_flag",
           "source_path":"annotation/s1*.xml:qualityInformation/qualityDataList/qualityData[1]/imageQuality/outputDataStDevOutsideNominalRangeFlag",
           "target_path":"/quality/image_quality/output_data_st_dev_outside_nominal_range_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -2108,7 +2008,7 @@
           "short_name":"downlink_info_swath",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#swath",
           "target_path":"/quality/downlink_information/swath",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/swath_enum"
@@ -2168,7 +2068,7 @@
           "short_name":"downlink_information_azimuth_time",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#azimuthTime",
           "target_path":"/quality/downlink_information/azimuth_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -2189,7 +2089,7 @@
           "short_name":"downlink_information_first_line_sensing_time",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#firstLineSensingTime",
           "target_path":"/quality/downlink_information/first_line_sensing_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -2210,7 +2110,7 @@
           "short_name":"downlink_information_last_line_sensing_time",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#lastLineSensingTime",
           "target_path":"/quality/downlink_information/last_line_sensing_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -2231,7 +2131,7 @@
           "short_name":"downlink_information_prf",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#prf",
           "target_path":"/quality/downlink_information/prf",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -2252,7 +2152,7 @@
           "short_name":"bit_error_count_num_err_sync_marker",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrSyncMarker",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_sync_marker",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2272,7 +2172,7 @@
           "short_name":"bit_error_count_num_err_data_take_id",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrDataTakeId",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_data_take_id",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2292,7 +2192,7 @@
           "short_name":"bit_error_count_num_err_ecc_number",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrEccNumber",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_ecc_number",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2312,7 +2212,7 @@
           "short_name":"bit_error_count_num_err_test_mode",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrTestMode",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_test_mode",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2332,7 +2232,7 @@
           "short_name":"bit_error_count_num_err_rx_channel_id",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrRxChannelId",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_rx_channel_id",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2352,7 +2252,7 @@
           "short_name":"bit_error_count_num_err_instrument_config_id",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrInstrumentConfigId",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_instrument_config_id",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2372,7 +2272,7 @@
           "short_name":"bit_error_count_num_err_packet_count",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrPacketCount",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_packet_count",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2392,7 +2292,7 @@
           "short_name":"bit_error_count_num_err_pri_count",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrPriCount",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_pri_count",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2412,7 +2312,7 @@
           "short_name":"bit_error_count_num_err_ssb_error_flag",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrSsbErrorFlag",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_ssb_error_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2432,7 +2332,7 @@
           "short_name":"bit_error_count_num_err_baq_mode",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrBaqMode",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_baq_mode",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2452,7 +2352,7 @@
           "short_name":"bit_error_count_num_err_baq_block_length",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrBaqBlockLength",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_baq_block_length",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2472,7 +2372,7 @@
           "short_name":"bit_error_count_num_err_range_decimation",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrRangeDecimation",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_range_decimation",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2492,7 +2392,7 @@
           "short_name":"bit_error_count_num_err_rx_gain",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrRxGain",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_rx_gain",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2512,7 +2412,7 @@
           "short_name":"bit_error_count_num_err_tx_ramp_rate",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrTxRampRate",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_tx_ramp_rate",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2532,7 +2432,7 @@
           "short_name":"bit_error_count_num_err_tx_pulse_start_frequency",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrTxPulseStartFrequency",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_tx_pulse_start_frequency",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2552,7 +2452,7 @@
           "short_name":"bit_error_count_num_err_rank",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrRank",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_rank",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2572,7 +2472,7 @@
           "short_name":"bit_error_count_num_err_pri",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrPri",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_pri",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2592,7 +2492,7 @@
           "short_name":"bit_error_count_num_err_swst",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrSwst",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_swst",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2612,7 +2512,7 @@
           "short_name":"bit_error_count_num_err_swl",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrSwl",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_swl",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2632,7 +2532,7 @@
           "short_name":"bit_error_count_num_err_polarisation",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrPolarisation",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_polarisation",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2652,7 +2552,7 @@
           "short_name":"bit_error_count_num_err_temp_comp",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrTempComp",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_temp_comp",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2672,7 +2572,7 @@
           "short_name":"bit_error_count_num_err_elevation_beam_address",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrElevationBeamAddress",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_elevation_beam_address",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2692,7 +2592,7 @@
           "short_name":"bit_error_count_num_err_azimuth_beam_address",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrAzimuthBeamAddress",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_azimuth_beam_address",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2712,7 +2612,7 @@
           "short_name":"bit_error_count_num_err_sas_test_mode",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrSasTestMode",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_sas_test_mode",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2732,7 +2632,7 @@
           "short_name":"bit_error_count_num_err_cal_type",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrCalType",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_cal_type",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2752,7 +2652,7 @@
           "short_name":"bit_error_count_num_err_calibration_beam_address",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrCalibrationBeamAddress",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_calibration_beam_address",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2772,7 +2672,7 @@
           "short_name":"bit_error_count_num_err_cal_mode",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrCalMode",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_cal_mode",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2792,7 +2692,7 @@
           "short_name":"bit_error_count_num_err_tx_pulse_number",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrTxPulseNumber",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_tx_pulse_number",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2812,7 +2712,7 @@
           "short_name":"bit_error_count_num_err_signal_type",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrSignalType",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_signal_type",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2832,7 +2732,7 @@
           "short_name":"bit_error_count_num_err_swap_flag",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrSwapFlag",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_swap_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2852,7 +2752,7 @@
           "short_name":"bit_error_count_num_err_swath_number",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrSwathNumber",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_swath_number",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2872,7 +2772,7 @@
           "short_name":"bit_error_count_num_err_number_of_quads",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numErrNumberOfQuads",
           "target_path":"/quality/downlink_information/bit_error_count/num_err_number_of_quads",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2892,7 +2792,7 @@
           "short_name":"bit_error_count_num_isp_header_errors",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#bitErrorCount/numIspHeaderErrors",
           "target_path":"/quality/downlink_information/bit_error_count/num_isp_header_errors",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2912,7 +2812,7 @@
           "short_name":"downlink_values_pri",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/pri",
           "target_path":"/quality/downlink_information/downlink_values/pri",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -2933,7 +2833,7 @@
           "short_name":"downlink_values_rank",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/rank",
           "target_path":"/quality/downlink_information/downlink_values/rank",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2953,7 +2853,7 @@
           "short_name":"downlink_values_ecc_number",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/eccNumber",
           "target_path":"/quality/downlink_information/downlink_values/ecc_number",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2973,7 +2873,7 @@
           "short_name":"downlink_values_rx_channel_id",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/rxChannelId",
           "target_path":"/quality/downlink_information/downlink_values/rx_channel_id",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -2993,7 +2893,7 @@
           "short_name":"downlink_values_instrument_config_id",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/instrumentConfigId",
           "target_path":"/quality/downlink_information/downlink_values/instrument_config_id",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -3013,7 +2913,7 @@
           "short_name":"downlink_values_rx_gain",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/rxGain",
           "target_path":"/quality/downlink_information/downlink_values/rx_gain",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3033,7 +2933,7 @@
           "short_name":"downlink_values_tx_pulse_length",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/txPulseLength",
           "target_path":"/quality/downlink_information/downlink_values/tx_pulse_length",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3054,7 +2954,7 @@
           "short_name":"downlink_values_tx_pulse_start_frequency",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/txPulseStartFrequency",
           "target_path":"/quality/downlink_information/downlink_values/tx_pulse_start_frequency",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3075,7 +2975,7 @@
           "short_name":"downlink_values_tx_pulse_ramp_rate",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/txPulseRampRate",
           "target_path":"/quality/downlink_information/downlink_values/tx_pulse_ramp_rate",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3096,7 +2996,7 @@
           "short_name":"downlink_values_swath_number",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/swathNumber",
           "target_path":"/quality/downlink_information/downlink_values/swath_number",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -3116,7 +3016,7 @@
           "short_name":"downlink_values_swst_azimuth_time",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/swstList/swst#azimuthTime",
           "target_path":"/quality/downlink_information/downlink_values/swst_azimuth_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -3138,7 +3038,7 @@
           "short_name":"downlink_values_swst_value",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/swstList/swst#value",
           "target_path":"/quality/downlink_information/downlink_values/swst_value",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3160,7 +3060,7 @@
           "short_name":"downlink_values_swl_azimuth_time",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/swlList/swl#azimuthTime",
           "target_path":"/quality/downlink_information/downlink_values/swl_azimuth_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -3182,7 +3082,7 @@
           "short_name":"downlink_values_swl_value",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/swlList/swl#value",
           "target_path":"/quality/downlink_information/downlink_values/swl_value",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3204,7 +3104,7 @@
           "short_name":"data_format_baq_block_length",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/dataFormat/baqBlockLength",
           "target_path":"/quality/downlink_information/downlink_values/data_format/baq_block_length",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -3224,7 +3124,7 @@
           "short_name":"data_format_echo_format",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/dataFormat/echoFormat",
           "target_path":"/quality/downlink_information/downlink_values/data_format/echo_format",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/data_format_enum"
@@ -3274,7 +3174,7 @@
           "short_name":"data_format_noise_format",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/dataFormat/noiseFormat",
           "target_path":"/quality/downlink_information/downlink_values/data_format/noise_format",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/data_format_enum"
@@ -3324,7 +3224,7 @@
           "short_name":"data_format_calibration_format",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/dataFormat/calibrationFormat",
           "target_path":"/quality/downlink_information/downlink_values/data_format/calibration_format",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/data_format_enum"
@@ -3374,7 +3274,7 @@
           "short_name":"data_format_mean_bit_rate",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/dataFormat/meanBitRate",
           "target_path":"/quality/downlink_information/downlink_values/data_format/mean_bit_rate",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3395,7 +3295,7 @@
           "short_name":"range_decimation_decimation_filter_bandwidth",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/rangeDecimation/decimationFilterBandwidth",
           "target_path":"/quality/downlink_information/downlink_values/range_decimation/decimation_filter_bandwidth",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3416,7 +3316,7 @@
           "short_name":"range_decimation_sampling_frequency_after_decimation",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/rangeDecimation/samplingFrequencyAfterDecimation",
           "target_path":"/quality/downlink_information/downlink_values/range_decimation/sampling_frequency_after_decimation",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3437,7 +3337,7 @@
           "short_name":"range_decimation_filter_length",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/rangeDecimation/filterLength",
           "target_path":"/quality/downlink_information/downlink_values/range_decimation/filter_length",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -3458,7 +3358,7 @@
           "short_name":"pointing_status_azimuth_time",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/pointingStatusList/pointingStatus#azimuthTime",
           "target_path":"/quality/downlink_information/downlink_values/pointing_status/azimuth_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -3480,7 +3380,7 @@
           "short_name":"pointing_status_aocs_op_mode",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/pointingStatusList/pointingStatus#aocsOpMode",
           "target_path":"/quality/downlink_information/downlink_values/pointing_status/aocs_op_mode",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/aocs_op_mode_enum"
@@ -3511,7 +3411,7 @@
           "short_name":"pointing_status_roll_error_flag",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/pointingStatusList/pointingStatus#rollErrorFlag",
           "target_path":"/quality/downlink_information/downlink_values/pointing_status/roll_error_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -3532,7 +3432,7 @@
           "short_name":"pointing_status_pitch_error_flag",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/pointingStatusList/pointingStatus#pitchErrorFlag",
           "target_path":"/quality/downlink_information/downlink_values/pointing_status/pitch_error_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -3553,7 +3453,7 @@
           "short_name":"pointing_status_yaw_error_flag",
           "source_path":"annotation/s1*.xml:generalAnnotation/downlinkInformationList/downlinkInformation#downlinkValues/pointingStatusList/pointingStatus#yawErrorFlag",
           "target_path":"/quality/downlink_information/downlink_values/pointing_status/yaw_error_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -3574,7 +3474,7 @@
           "short_name":"raw_data_analysis_azimuth_time",
           "source_path":"annotation/s1*.xml:generalAnnotation/rawDataAnalysisList/rawDataAnalysis#azimuthTime",
           "target_path":"/quality/raw_data_analysis/azimuth_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -3595,7 +3495,7 @@
           "short_name":"raw_data_analysis_i_bias",
           "source_path":"annotation/s1*.xml:generalAnnotation/rawDataAnalysisList/rawDataAnalysis#iBias",
           "target_path":"/quality/raw_data_analysis/i_bias",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3615,7 +3515,7 @@
           "short_name":"raw_data_analysis_q_bias",
           "source_path":"annotation/s1*.xml:generalAnnotation/rawDataAnalysisList/rawDataAnalysis#qBias",
           "target_path":"/quality/raw_data_analysis/q_bias",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3635,7 +3535,7 @@
           "short_name":"raw_data_analysis_iq_quadrature_departure",
           "source_path":"annotation/s1*.xml:generalAnnotation/rawDataAnalysisList/rawDataAnalysis#iqQuadratureDeparture",
           "target_path":"/quality/raw_data_analysis/iq_quadrature_departure",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3655,7 +3555,7 @@
           "short_name":"raw_data_analysis_iq_gain_imbalance",
           "source_path":"annotation/s1*.xml:generalAnnotation/rawDataAnalysisList/rawDataAnalysis#iqGainImbalance",
           "target_path":"/quality/raw_data_analysis/iq_gain_imbalance",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3675,7 +3575,7 @@
           "short_name":"support_i_bias_upper_bound",
           "source_path":"annotation/s1*.xml:generalAnnotation/rawDataAnalysisList/rawDataAnalysis#support/iBiasUpperBound",
           "target_path":"/quality/raw_data_analysis/support/i_bias_upper_bound",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3695,7 +3595,7 @@
           "short_name":"support_i_bias_lower_bound",
           "source_path":"annotation/s1*.xml:generalAnnotation/rawDataAnalysisList/rawDataAnalysis#support/iBiasLowerBound",
           "target_path":"/quality/raw_data_analysis/support/i_bias_lower_bound",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3715,7 +3615,7 @@
           "short_name":"support_q_bias_upper_bound",
           "source_path":"annotation/s1*.xml:generalAnnotation/rawDataAnalysisList/rawDataAnalysis#support/qBiasUpperBound",
           "target_path":"/quality/raw_data_analysis/support/q_bias_upper_bound",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3735,7 +3635,7 @@
           "short_name":"support_q_bias_lower_bound",
           "source_path":"annotation/s1*.xml:generalAnnotation/rawDataAnalysisList/rawDataAnalysis#support/qBiasLowerBound",
           "target_path":"/quality/raw_data_analysis/support/q_bias_lower_bound",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3755,7 +3655,7 @@
           "short_name":"support_iq_gain_upper_bound",
           "source_path":"annotation/s1*.xml:generalAnnotation/rawDataAnalysisList/rawDataAnalysis#support/iqGainUpperBound",
           "target_path":"/quality/raw_data_analysis/support/iq_gain_upper_bound",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3775,7 +3675,7 @@
           "short_name":"support_iq_gain_lower_bound",
           "source_path":"annotation/s1*.xml:generalAnnotation/rawDataAnalysisList/rawDataAnalysis#support/iqGainLowerBound",
           "target_path":"/quality/raw_data_analysis/support/iq_gain_lower_bound",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3795,7 +3695,7 @@
           "short_name":"support_iq_quadrature_departure_upper_bound",
           "source_path":"annotation/s1*.xml:generalAnnotation/rawDataAnalysisList/rawDataAnalysis#support/iqQuadratureDepartureUpperBound",
           "target_path":"/quality/raw_data_analysis/support/iq_quadrature_departure_upper_bound",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3815,7 +3715,7 @@
           "short_name":"support_iq_quadrature_departure_lower_bound",
           "source_path":"annotation/s1*.xml:generalAnnotation/rawDataAnalysisList/rawDataAnalysis#support/iqQuadratureDepartureLowerBound",
           "target_path":"/quality/raw_data_analysis/support/iq_quadrature_departure_lower_bound",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3835,7 +3735,7 @@
           "short_name":"support_i_bias_used_for_correction",
           "source_path":"annotation/s1*.xml:generalAnnotation/rawDataAnalysisList/rawDataAnalysis#support/iBiasUsedForCorrection",
           "target_path":"/quality/raw_data_analysis/support/i_bias_used_for_correction",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3855,7 +3755,7 @@
           "short_name":"support_q_bias_used_for_correction",
           "source_path":"annotation/s1*.xml:generalAnnotation/rawDataAnalysisList/rawDataAnalysis#support/qBiasUsedForCorrection",
           "target_path":"/quality/raw_data_analysis/support/q_bias_used_for_correction",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3875,7 +3775,7 @@
           "short_name":"support_iq_gain_imbalance_used_for_correction",
           "source_path":"annotation/s1*.xml:generalAnnotation/rawDataAnalysisList/rawDataAnalysis#support/iqGainImbalanceUsedForCorrection",
           "target_path":"/quality/raw_data_analysis/support/iq_gain_imbalance_used_for_correction",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3895,7 +3795,7 @@
           "short_name":"support_iq_quadrature_departure_used_for_correction",
           "source_path":"annotation/s1*.xml:generalAnnotation/rawDataAnalysisList/rawDataAnalysis#support/iqQuadratureDepartureUsedForCorrection",
           "target_path":"/quality/raw_data_analysis/support/iq_quadrature_departure_used_for_correction",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -3915,7 +3815,7 @@
           "short_name":"replica_swath",
           "source_path":"annotation/s1*.xml:generalAnnotation/replicaInformationList/replicaInformation#swath",
           "target_path":"/quality/replica_information/swath",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/swath_enum"
@@ -3975,7 +3875,7 @@
           "short_name":"replica_information_azimuth_time",
           "source_path":"annotation/s1*.xml:generalAnnotation/replicaInformationList/replicaInformation#replicaList/replica#azimuthTime",
           "target_path":"/quality/replica_information/azimuth_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -3997,7 +3897,7 @@
           "short_name":"replica_information_cross_correlation_bandwidth",
           "source_path":"annotation/s1*.xml:generalAnnotation/replicaInformationList/replicaInformation#replicaList/replica#crossCorrelationBandwidth",
           "target_path":"/quality/replica_information/cross_correlation_bandwidth",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -4019,7 +3919,7 @@
           "short_name":"replica_information_cross_correlation_pslr",
           "source_path":"annotation/s1*.xml:generalAnnotation/replicaInformationList/replicaInformation#replicaList/replica#crossCorrelationPslr",
           "target_path":"/quality/replica_information/cross_correlation_pslr",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -4041,7 +3941,7 @@
           "short_name":"replica_information_cross_correlation_islr",
           "source_path":"annotation/s1*.xml:generalAnnotation/replicaInformationList/replicaInformation#replicaList/replica#crossCorrelationIslr",
           "target_path":"/quality/replica_information/cross_correlation_islr",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -4063,7 +3963,7 @@
           "short_name":"replica_information_cross_correlation_peak_location",
           "source_path":"annotation/s1*.xml:generalAnnotation/replicaInformationList/replicaInformation#replicaList/replica#crossCorrelationPeakLocation",
           "target_path":"/quality/replica_information/cross_correlation_peak_location",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -4085,7 +3985,7 @@
           "short_name":"replica_information_reconstructed_replica_valid_flag",
           "source_path":"annotation/s1*.xml:generalAnnotation/replicaInformationList/replicaInformation#replicaList/replica#reconstructedReplicaValidFlag",
           "target_path":"/quality/replica_information/reconstructed_replica_valid_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -4106,7 +4006,7 @@
           "short_name":"replica_information_pg_product_amplitude",
           "source_path":"annotation/s1*.xml:generalAnnotation/replicaInformationList/replicaInformation#replicaList/replica#pgProductAmplitude",
           "target_path":"/quality/replica_information/pg_product_amplitude",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -4127,7 +4027,7 @@
           "short_name":"replica_information_pg_product_phase",
           "source_path":"annotation/s1*.xml:generalAnnotation/replicaInformationList/replicaInformation#replicaList/replica#pgProductPhase",
           "target_path":"/quality/replica_information/pg_product_phase",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -4148,7 +4048,7 @@
           "short_name":"replica_information_model_pg_product_amplitude",
           "source_path":"annotation/s1*.xml:generalAnnotation/replicaInformationList/replicaInformation#replicaList/replica#modelPgProductAmplitude",
           "target_path":"/quality/replica_information/model_pg_product_amplitude",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -4169,7 +4069,7 @@
           "short_name":"replica_information_model_pg_product_phase",
           "source_path":"annotation/s1*.xml:generalAnnotation/replicaInformationList/replicaInformation#replicaList/replica#modelPgProductPhase",
           "target_path":"/quality/replica_information/model_pg_product_phase",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -4191,7 +4091,7 @@
           "short_name":"replica_information_relative_pg_product_valid_flag",
           "source_path":"annotation/s1*.xml:generalAnnotation/replicaInformationList/replicaInformation#replicaList/replica#relativePgProductValidFlag",
           "target_path":"/quality/replica_information/relative_pg_product_valid_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -4212,7 +4112,7 @@
           "short_name":"replica_information_absolute_pg_product_valid_flag",
           "source_path":"annotation/s1*.xml:generalAnnotation/replicaInformationList/replicaInformation#replicaList/replica#absolutePgProductValidFlag",
           "target_path":"/quality/replica_information/absolute_pg_product_valid_flag",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -4233,7 +4133,7 @@
           "short_name":"replica_information_internal_time_delay",
           "source_path":"annotation/s1*.xml:generalAnnotation/replicaInformationList/replicaInformation#replicaList/replica#internalTimeDelay",
           "target_path":"/quality/replica_information/internal_time_delay",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -4255,7 +4155,7 @@
           "short_name":"reference_replica_azimuth_time",
           "source_path":"annotation/s1*.xml:generalAnnotation/replicaInformationList/replicaInformation#referenceReplica/azimuthTime",
           "target_path":"/quality/replica_information/reference_replica/azimuth_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -4276,7 +4176,7 @@
           "short_name":"reference_replica_chirp_source",
           "source_path":"annotation/s1*.xml:generalAnnotation/replicaInformationList/replicaInformation#referenceReplica/chirpSource",
           "target_path":"/quality/replica_information/reference_replica/chirp_source",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/chirp_source_enum"
@@ -4304,7 +4204,7 @@
           "short_name":"reference_replica_pg_source",
           "source_path":"annotation/s1*.xml:generalAnnotation/replicaInformationList/replicaInformation#referenceReplica/pgSource",
           "target_path":"/quality/replica_information/reference_replica/pg_source",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/pg_source_enum"
@@ -4332,7 +4232,7 @@
           "short_name":"reference_replica_amplitude_coefficients",
           "source_path":"annotation/s1*.xml:generalAnnotation/replicaInformationList/replicaInformation#referenceReplica/amplitudeCoefficients",
           "target_path":"/quality/replica_information/reference_replica/amplitude_coefficients",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -4353,7 +4253,7 @@
           "short_name":"reference_replica_phase_coefficients",
           "source_path":"annotation/s1*.xml:generalAnnotation/replicaInformationList/replicaInformation#referenceReplica/phaseCoefficients",
           "target_path":"/quality/replica_information/reference_replica/phase_coefficients",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -4374,7 +4274,7 @@
           "short_name":"reference_replica_time_delay",
           "source_path":"annotation/s1*.xml:generalAnnotation/replicaInformationList/replicaInformation#referenceReplica/timeDelay",
           "target_path":"/quality/replica_information/reference_replica/time_delay",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -4395,7 +4295,7 @@
           "short_name":"reference_replica_gain",
           "source_path":"annotation/s1*.xml:generalAnnotation/replicaInformationList/replicaInformation#referenceReplica/gain",
           "target_path":"/quality/replica_information/reference_replica/gain",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/complex"
@@ -4415,7 +4315,7 @@
           "short_name":"image_information_product_first_line_utc_time",
           "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/productFirstLineUtcTime",
           "target_path":"/quality/image_information/product_first_line_utc_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -4435,7 +4335,7 @@
           "short_name":"image_information_product_last_line_utc_time",
           "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/productLastLineUtcTime",
           "target_path":"/quality/image_information/product_last_line_utc_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -4455,7 +4355,7 @@
           "short_name":"image_information_ascending_node_time",
           "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/ascendingNodeTime",
           "target_path":"/quality/image_information/ascending_node_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -4475,7 +4375,7 @@
           "short_name":"image_information_anchor_time",
           "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/anchorTime",
           "target_path":"/quality/image_information/anchor_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -4495,7 +4395,7 @@
           "short_name":"image_information_product_composition",
           "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/productComposition",
           "target_path":"/quality/image_information/product_composition",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/product_composition_enum"
@@ -4524,7 +4424,7 @@
           "short_name":"image_information_slant_range_time",
           "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/slantRangeTime",
           "target_path":"/quality/image_information/slant_range_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -4544,7 +4444,7 @@
           "short_name":"image_information_slice_number",
           "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/sliceNumber",
           "target_path":"/quality/image_information/slice_number",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -4563,7 +4463,7 @@
           "short_name":"image_information_pixel_value",
           "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/pixelValue",
           "target_path":"/quality/image_information/pixel_value",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/pixel_value_enum"
@@ -4590,7 +4490,7 @@
           "short_name":"image_information_output_pixels",
           "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/outputPixels",
           "target_path":"/quality/image_information/output_pixels",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/output_pixels_enum"
@@ -4621,7 +4521,7 @@
           "short_name":"image_information_range_pixel_spacing",
           "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/rangePixelSpacing",
           "target_path":"/quality/image_information/range_pixel_spacing",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -4641,7 +4541,7 @@
           "short_name":"image_information_azimuth_pixel_spacing",
           "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/azimuthPixelSpacing",
           "target_path":"/quality/image_information/azimuth_pixel_spacing",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -4661,7 +4561,7 @@
           "short_name":"image_information_azimuth_time_interval",
           "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/azimuthTimeInterval",
           "target_path":"/quality/image_information/azimuth_time_interval",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -4681,7 +4581,7 @@
           "short_name":"image_information_azimuth_frequency",
           "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/azimuthFrequency",
           "target_path":"/quality/image_information/azimuth_frequency",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -4701,7 +4601,7 @@
           "short_name":"image_information_number_of_samples",
           "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/numberOfSamples",
           "target_path":"/quality/image_information/number_of_samples",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -4720,7 +4620,7 @@
           "short_name":"image_information_number_of_lines",
           "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/numberOfLines",
           "target_path":"/quality/image_information/number_of_lines",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -4739,7 +4639,7 @@
           "short_name":"image_information_zero_dop_minus_acq_time",
           "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/zeroDopMinusAcqTime",
           "target_path":"/quality/image_information/zero_dop_minus_acq_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -4759,7 +4659,7 @@
           "short_name":"image_information_incidence_angle_mid_swath",
           "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/incidenceAngleMidSwath",
           "target_path":"/quality/image_information/incidence_angle_mid_swath",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -4779,7 +4679,7 @@
           "short_name":"image_information_output_data_mean",
           "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/imageStatistics/outputDataMean",
           "target_path":"/quality/image_information/output_data_mean",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/complex"
@@ -4798,7 +4698,7 @@
           "short_name":"image_information_output_data_std_dev",
           "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/imageStatistics/outputDataStdDev",
           "target_path":"/quality/image_information/output_data_std_dev",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/complex"
@@ -4817,7 +4717,7 @@
           "short_name":"slices_slice_number",
           "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/sliceList/slice#sliceNumber",
           "target_path":"/quality/image_information/slices/slice_number",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -4838,7 +4738,7 @@
           "short_name":"slices_sensing_start_time",
           "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/sliceList/slice#sensingStartTime",
           "target_path":"/quality/image_information/slices/sensing_start_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -4860,7 +4760,7 @@
           "short_name":"slices_sensing_stop_time",
           "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/sliceList/slice#sensingStopTime",
           "target_path":"/quality/image_information/slices/sensing_stop_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -4882,7 +4782,7 @@
           "short_name":"processing_information_raw_data_analysis_used",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/rawDataAnalysisUsed",
           "target_path":"/quality/processing_information/raw_data_analysis_used",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -4901,7 +4801,7 @@
           "short_name":"processing_information_orbit_data_file_used",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/orbitDataFileUsed",
           "target_path":"/quality/processing_information/orbit_data_file_used",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -4920,7 +4820,7 @@
           "short_name":"processing_information_attitude_data_file_used",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/attitudeDataFileUsed",
           "target_path":"/quality/processing_information/attitude_data_file_used",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -4939,7 +4839,7 @@
           "short_name":"processing_information_rx_variation_correction_applied",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/rxVariationCorrectionApplied",
           "target_path":"/quality/processing_information/rx_variation_correction_applied",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -4958,7 +4858,7 @@
           "short_name":"processing_information_antenna_elevation_pattern_applied",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/antennaElevationPatternApplied",
           "target_path":"/quality/processing_information/antenna_elevation_pattern_applied",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -4977,7 +4877,7 @@
           "short_name":"processing_information_antenna_azimuth_pattern_applied",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/antennaAzimuthPatternApplied",
           "target_path":"/quality/processing_information/antenna_azimuth_pattern_applied",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -4996,7 +4896,7 @@
           "short_name":"processing_information_antenna_azimuth_element_pattern_applied",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/antennaAzimuthElementPatternApplied",
           "target_path":"/quality/processing_information/antenna_azimuth_element_pattern_applied",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -5015,7 +4915,7 @@
           "short_name":"processing_information_dc_method",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/dcMethod",
           "target_path":"/quality/processing_information/dc_method",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/dc_method_enum"
@@ -5044,7 +4944,7 @@
           "short_name":"processing_information_dc_input_data",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/dcInputData",
           "target_path":"/quality/processing_information/dc_input_data",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/dc_input_data_enum"
@@ -5071,7 +4971,7 @@
           "short_name":"processing_information_range_spreading_loss_compensation_applied",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/rangeSpreadingLossCompensationApplied",
           "target_path":"/quality/processing_information/range_spreading_loss_compensation_applied",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -5090,7 +4990,7 @@
           "short_name":"processing_information_srgr_conversion_applied",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/srgrConversionApplied",
           "target_path":"/quality/processing_information/srgr_conversion_applied",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -5109,7 +5009,7 @@
           "short_name":"processing_information_detection_performed",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/detectionPerformed",
           "target_path":"/quality/processing_information/detection_performed",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -5128,7 +5028,7 @@
           "short_name":"processing_information_thermal_noise_correction_performed",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/thermalNoiseCorrectionPerformed",
           "target_path":"/quality/processing_information/thermal_noise_correction_performed",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -5147,7 +5047,7 @@
           "short_name":"processing_information_rfi_mitigation_performed",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/rfiMitigationPerformed",
           "target_path":"/quality/processing_information/rfi_mitigation_performed",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/rfi_mitigation_performed_enum"
@@ -5176,7 +5076,7 @@
           "short_name":"processing_information_rfi_mitigation_domain",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/rfiMitigationDomain",
           "target_path":"/quality/processing_information/rfi_mitigation_domain",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/rfi_mitigation_domain_enum"
@@ -5205,7 +5105,7 @@
           "short_name":"processing_information_chirp_source",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/chirpSource",
           "target_path":"/quality/processing_information/chirp_source",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/chirp_source_enum"
@@ -5232,7 +5132,7 @@
           "short_name":"processing_information_pg_source",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/pgSource",
           "target_path":"/quality/processing_information/pg_source",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/pg_source_enum"
@@ -5259,7 +5159,7 @@
           "short_name":"processing_information_rrf_spectrum",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/rrfSpectrum",
           "target_path":"/quality/processing_information/rrf_spectrum",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/rrf_spectrum_enum"
@@ -5288,7 +5188,7 @@
           "short_name":"processing_information_application_lut_id",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/applicationLutId",
           "target_path":"/quality/processing_information/application_lut_id",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/string"
@@ -5306,7 +5206,7 @@
           "short_name":"processing_information_reference_range",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/referenceRange",
           "target_path":"/quality/processing_information/reference_range",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -5326,7 +5226,7 @@
           "short_name":"processing_information_ellipsoid_name",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/ellipsoidName",
           "target_path":"/quality/processing_information/ellipsoid_name",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/string"
@@ -5344,7 +5244,7 @@
           "short_name":"processing_information_ellipsoid_semi_major_axis",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/ellipsoidSemiMajorAxis",
           "target_path":"/quality/processing_information/ellipsoid_semi_major_axis",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -5364,7 +5264,7 @@
           "short_name":"processing_information_ellipsoid_semi_minor_axis",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/ellipsoidSemiMinorAxis",
           "target_path":"/quality/processing_information/ellipsoid_semi_minor_axis",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -5384,7 +5284,7 @@
           "short_name":"processing_information_bistatic_delay_correction_applied",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/bistaticDelayCorrectionApplied",
           "target_path":"/quality/processing_information/bistatic_delay_correction_applied",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -5403,7 +5303,7 @@
           "short_name":"processing_information_tops_filter_convention",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/topsFilterConvention",
           "target_path":"/quality/processing_information/tops_filter_convention",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/tops_filter_convention_enum"
@@ -5430,7 +5330,7 @@
           "short_name":"processing_information_orbit_source",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/orbitSource",
           "target_path":"/quality/processing_information/orbit_source",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/orbit_attitude_source_enum"
@@ -5457,7 +5357,7 @@
           "short_name":"processing_information_attitude_source",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/attitudeSource",
           "target_path":"/quality/processing_information/attitude_source",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/orbit_attitude_source_enum"
@@ -5484,7 +5384,7 @@
           "short_name":"swath_proc_params_swath",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/swathProcParamsList/swathProcParams#swath",
           "target_path":"/quality/processing_information/swath_proc_params/swath",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/swath_enum"
@@ -5544,7 +5444,7 @@
           "short_name":"swath_proc_params_processor_scaling_factor",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/swathProcParamsList/swathProcParams#processorScalingFactor",
           "target_path":"/quality/processing_information/swath_proc_params/processor_scaling_factor",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -5564,7 +5464,7 @@
           "short_name":"range_processing_window_type",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/swathProcParamsList/swathProcParams#rangeProcessing/windowType",
           "target_path":"/quality/processing_information/swath_proc_params/range_processing/window_type",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/window_type_enum"
@@ -5594,7 +5494,7 @@
           "short_name":"range_processing_window_coefficient",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/swathProcParamsList/swathProcParams#rangeProcessing/windowCoefficient",
           "target_path":"/quality/processing_information/swath_proc_params/range_processing/window_coefficient",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -5614,7 +5514,7 @@
           "short_name":"range_processing_total_bandwidth",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/swathProcParamsList/swathProcParams#rangeProcessing/totalBandwidth",
           "target_path":"/quality/processing_information/swath_proc_params/range_processing/total_bandwidth",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -5635,7 +5535,7 @@
           "short_name":"range_processing_processing_bandwidth",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/swathProcParamsList/swathProcParams#rangeProcessing/processingBandwidth",
           "target_path":"/quality/processing_information/swath_proc_params/range_processing/processing_bandwidth",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -5656,7 +5556,7 @@
           "short_name":"range_processing_look_bandwidth",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/swathProcParamsList/swathProcParams#rangeProcessing/lookBandwidth",
           "target_path":"/quality/processing_information/swath_proc_params/range_processing/look_bandwidth",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -5677,7 +5577,7 @@
           "short_name":"range_processing_number_of_looks",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/swathProcParamsList/swathProcParams#rangeProcessing/numberOfLooks",
           "target_path":"/quality/processing_information/swath_proc_params/range_processing/number_of_looks",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -5697,7 +5597,7 @@
           "short_name":"range_processing_look_overlap",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/swathProcParamsList/swathProcParams#rangeProcessing/lookOverlap",
           "target_path":"/quality/processing_information/swath_proc_params/range_processing/look_overlap",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -5718,7 +5618,7 @@
           "short_name":"azimuth_processing_window_type",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/swathProcParamsList/swathProcParams#azimuthProcessing/windowType",
           "target_path":"/quality/processing_information/swath_proc_params/azimuth_processing/window_type",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/window_type_enum"
@@ -5748,7 +5648,7 @@
           "short_name":"azimuth_processing_window_coefficient",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/swathProcParamsList/swathProcParams#azimuthProcessing/windowCoefficient",
           "target_path":"/quality/processing_information/swath_proc_params/azimuth_processing/window_coefficient",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -5768,7 +5668,7 @@
           "short_name":"azimuth_processing_total_bandwidth",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/swathProcParamsList/swathProcParams#azimuthProcessing/totalBandwidth",
           "target_path":"/quality/processing_information/swath_proc_params/azimuth_processing/total_bandwidth",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -5789,7 +5689,7 @@
           "short_name":"azimuth_processing_processing_bandwidth",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/swathProcParamsList/swathProcParams#azimuthProcessing/processingBandwidth",
           "target_path":"/quality/processing_information/swath_proc_params/azimuth_processing/processing_bandwidth",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -5810,7 +5710,7 @@
           "short_name":"azimuth_processing_look_bandwidth",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/swathProcParamsList/swathProcParams#azimuthProcessing/lookBandwidth",
           "target_path":"/quality/processing_information/swath_proc_params/azimuth_processing/look_bandwidth",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -5831,7 +5731,7 @@
           "short_name":"azimuth_processing_number_of_looks",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/swathProcParamsList/swathProcParams#azimuthProcessing/numberOfLooks",
           "target_path":"/quality/processing_information/swath_proc_params/azimuth_processing/number_of_looks",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -5851,7 +5751,7 @@
           "short_name":"azimuth_processing_look_overlap",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/swathProcParamsList/swathProcParams#azimuthProcessing/lookOverlap",
           "target_path":"/quality/processing_information/swath_proc_params/azimuth_processing/look_overlap",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -5872,7 +5772,7 @@
           "short_name":"input_dimensions_azimuth_time",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/inputDimensionsList/inputDimensions#azimuthTime",
           "target_path":"/quality/processing_information/input_dimensions/azimuth_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -5893,7 +5793,7 @@
           "short_name":"input_dimensions_swath",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/inputDimensionsList/inputDimensions#swath",
           "target_path":"/quality/processing_information/input_dimensions/swath",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/swath_enum"
@@ -5953,7 +5853,7 @@
           "short_name":"input_dimensions_number_of_input_samples",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/inputDimensionsList/inputDimensions#numberOfInputSamples",
           "target_path":"/quality/processing_information/input_dimensions/number_of_input_samples",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -5973,7 +5873,7 @@
           "short_name":"input_dimensions_number_of_input_lines",
           "source_path":"annotation/s1*.xml:imageAnnotation/processingInformation/inputDimensionsList/inputDimensions#numberOfInputLines",
           "target_path":"/quality/processing_information/input_dimensions/number_of_input_lines",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -5993,7 +5893,7 @@
           "short_name":"rfi_mitigation_applied",
           "source_path":"annotation/rfi/rfi-s1*.xml:rfiMitigationApplied",
           "target_path":"/quality/rfi/rfi_mitigation_applied",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/rfi_mitigation_applied_enum"
@@ -6024,7 +5924,7 @@
           "short_name":"rfi_detection_from_noise_report_noise_sensing_time",
           "source_path":"annotation/rfi/rfi-s1*.xml:rfiDetectionFromNoiseReportList/rfiDetectionFromNoiseReport#noiseSensingTime",
           "target_path":"/quality/rfi/rfi_detection_from_noise_report/noise_sensing_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -6046,7 +5946,7 @@
           "short_name":"rfi_detection_from_noise_report_rfi_detected",
           "source_path":"annotation/rfi/rfi-s1*.xml:rfiDetectionFromNoiseReportList/rfiDetectionFromNoiseReport#rfiDetected",
           "target_path":"/quality/rfi/rfi_detection_from_noise_report/rfi_detected",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -6067,7 +5967,7 @@
           "short_name":"rfi_detection_from_noise_report_max_kl_divergence",
           "source_path":"annotation/rfi/rfi-s1*.xml:rfiDetectionFromNoiseReportList/rfiDetectionFromNoiseReport#maxKLDivergence",
           "target_path":"/quality/rfi/rfi_detection_from_noise_report/max_kl_divergence",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -6088,7 +5988,7 @@
           "short_name":"rfi_detection_from_noise_report_max_fisher_z",
           "source_path":"annotation/rfi/rfi-s1*.xml:rfiDetectionFromNoiseReportList/rfiDetectionFromNoiseReport#maxFisherZ",
           "target_path":"/quality/rfi/rfi_detection_from_noise_report/max_fisher_z",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -6109,7 +6009,7 @@
           "short_name":"rfi_detection_from_noise_report_max_rfi_psd",
           "source_path":"annotation/rfi/rfi-s1*.xml:rfiDetectionFromNoiseReportList/rfiDetectionFromNoiseReport#maxRfiPsd",
           "target_path":"/quality/rfi/rfi_detection_from_noise_report/max_rfi_psd",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -6130,7 +6030,7 @@
           "short_name":"rfi_burst_report_azimuth_time",
           "source_path":"annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#azimuthTime",
           "target_path":"/quality/rfi/rfi_burst_report/azimuth_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -6152,7 +6052,7 @@
           "short_name":"rfi_burst_report_in_band_out_band_power_ratio",
           "source_path":"annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#inBandOutBandPowerRatio",
           "target_path":"/quality/rfi/rfi_burst_report/in_band_out_band_power_ratio",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -6173,7 +6073,7 @@
           "short_name":"time_domain_rfi_report_percentage_affected_lines",
           "source_path":"annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#timeDomainRfiReport/percentageAffectedLines",
           "target_path":"/quality/rfi/rfi_burst_report/time_domain_rfi_report/percentage_affected_lines",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -6194,7 +6094,7 @@
           "short_name":"time_domain_rfi_report_avg_percentage_affected_samples",
           "source_path":"annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#timeDomainRfiReport/avgPercentageAffectedSamples",
           "target_path":"/quality/rfi/rfi_burst_report/time_domain_rfi_report/avg_percentage_affected_samples",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -6215,7 +6115,7 @@
           "short_name":"time_domain_rfi_report_max_percentage_affected_samples",
           "source_path":"annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#timeDomainRfiReport/maxPercentageAffectedSamples",
           "target_path":"/quality/rfi/rfi_burst_report/time_domain_rfi_report/max_percentage_affected_samples",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -6236,7 +6136,7 @@
           "short_name":"frequency_domain_rfi_burst_report_num_sub_blocks",
           "source_path":"annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#frequencyDomainRfiBurstReport/numSubBlocks",
           "target_path":"/quality/rfi/rfi_burst_report/frequency_domain_rfi_burst_report/num_sub_blocks",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -6257,7 +6157,7 @@
           "short_name":"frequency_domain_rfi_burst_report_sub_block_size",
           "source_path":"annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#frequencyDomainRfiBurstReport/subBlockSize",
           "target_path":"/quality/rfi/rfi_burst_report/frequency_domain_rfi_burst_report/sub_block_size",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -6278,7 +6178,7 @@
           "short_name":"frequency_domain_rfi_burst_report_percentage_blocks_persistent_rfi",
           "source_path":"annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#frequencyDomainRfiBurstReport/percentageBlocksPersistentRfi",
           "target_path":"/quality/rfi/rfi_burst_report/frequency_domain_rfi_burst_report/percentage_blocks_persistent_rfi",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -6299,7 +6199,7 @@
           "short_name":"frequency_domain_rfi_burst_report_max_percentage_bw_affected_persistent_rfi",
           "source_path":"annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#frequencyDomainRfiBurstReport/maxPercentageBWAffectedPersistentRfi",
           "target_path":"/quality/rfi/rfi_burst_report/frequency_domain_rfi_burst_report/max_percentage_bw_affected_persistent_rfi",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -6320,7 +6220,7 @@
           "short_name":"isolated_rfi_report_percentage_affected_lines",
           "source_path":"annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#frequencyDomainRfiBurstReport/isolatedRfiReport/percentageAffectedLines",
           "target_path":"/quality/rfi/rfi_burst_report/frequency_domain_rfi_burst_report/isolated_rfi_report/percentage_affected_lines",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -6341,7 +6241,7 @@
           "short_name":"isolated_rfi_report_max_percentage_affected_bw",
           "source_path":"annotation/rfi/rfi-s1*.xml:rfiBurstReportList/rfiBurstReport#frequencyDomainRfiBurstReport/isolatedRfiReport/maxPercentageAffectedBW",
           "target_path":"/quality/rfi/rfi_burst_report/frequency_domain_rfi_burst_report/isolated_rfi_report/max_percentage_affected_bw",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -6362,7 +6262,7 @@
           "short_name":"absolute_calibration_constant",
           "source_path":"annotation/calibration/calibration-s1*.xml:calibrationInformation/absoluteCalibrationConstant",
           "target_path":"/quality/calibration/absolute_calibration_constant",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -6381,7 +6281,7 @@
           "short_name":"calibration_vectors_azimuth_time",
           "source_path":"annotation/calibration/calibration-s1*.xml:calibrationVectorList/calibrationVector#azimuthTime",
           "target_path":"/quality/calibration/calibration_vectors/azimuth_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -6401,7 +6301,7 @@
           "short_name":"calibration_vectors_line",
           "source_path":"annotation/calibration/calibration-s1*.xml:calibrationVectorList/calibrationVector#line",
           "target_path":"/quality/calibration/calibration_vectors/line",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -6421,7 +6321,7 @@
           "short_name":"calibration_vectors_pixel",
           "source_path":"annotation/calibration/calibration-s1*.xml:calibrationVectorList/calibrationVector#pixel",
           "target_path":"/quality/calibration/calibration_vectors/pixel",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -6442,7 +6342,7 @@
           "short_name":"calibration_vectors_sigma_nought",
           "source_path":"annotation/calibration/calibration-s1*.xml:calibrationVectorList/calibrationVector#sigmaNought",
           "target_path":"/quality/calibration/calibration_vectors/sigma_nought",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -6463,7 +6363,7 @@
           "short_name":"calibration_vectors_beta_nought",
           "source_path":"annotation/calibration/calibration-s1*.xml:calibrationVectorList/calibrationVector#betaNought",
           "target_path":"/quality/calibration/calibration_vectors/beta_nought",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -6484,7 +6384,7 @@
           "short_name":"calibration_vectors_gamma",
           "source_path":"annotation/calibration/calibration-s1*.xml:calibrationVectorList/calibrationVector#gamma",
           "target_path":"/quality/calibration/calibration_vectors/gamma",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -6505,7 +6405,7 @@
           "short_name":"calibration_vectors_dn",
           "source_path":"annotation/calibration/calibration-s1*.xml:calibrationVectorList/calibrationVector#dn",
           "target_path":"/quality/calibration/calibration_vectors/dn",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -6526,7 +6426,7 @@
           "short_name":"noise_range_vectors_azimuth_time",
           "source_path":"annotation/calibration/noise-s1*.xml:noiseRangeVectorList/noiseRangeVector#azimuthTime",
           "target_path":"/quality/noise/range_vectors/azimuth_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -6547,7 +6447,7 @@
           "short_name":"noise_range_vectors_line",
           "source_path":"annotation/calibration/noise-s1*.xml:noiseRangeVectorList/noiseRangeVector#line",
           "target_path":"/quality/noise/range_vectors/line",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -6567,7 +6467,7 @@
           "short_name":"noise_range_vectors_pixel",
           "source_path":"annotation/calibration/noise-s1*.xml:noiseRangeVectorList/noiseRangeVector#pixel",
           "target_path":"/quality/noise/range_vectors/pixel",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -6588,7 +6488,7 @@
           "short_name":"noise_range_vectors_noise_range_lut",
           "source_path":"annotation/calibration/noise-s1*.xml:noiseRangeVectorList/noiseRangeVector#noiseRangeLut",
           "target_path":"/quality/noise/range_vectors/noise_range_lut",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -6609,7 +6509,7 @@
           "short_name":"noise_azimuth_vectors_swath",
           "source_path":"annotation/calibration/noise-s1*.xml:noiseAzimuthVectorList/noiseAzimuthVector#swath",
           "target_path":"/quality/noise/azimuth_vectors/swath",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -6670,7 +6570,7 @@
           "short_name":"noise_azimuth_vectors_first_azimuth_line",
           "source_path":"annotation/calibration/noise-s1*.xml:noiseAzimuthVectorList/noiseAzimuthVector#firstAzimuthLine",
           "target_path":"/quality/noise/azimuth_vectors/first_azimuth_line",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -6691,7 +6591,7 @@
           "short_name":"noise_azimuth_vectors_last_azimuth_line",
           "source_path":"annotation/calibration/noise-s1*.xml:noiseAzimuthVectorList/noiseAzimuthVector#lastAzimuthLine",
           "target_path":"/quality/noise/azimuth_vectors/last_azimuth_line",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -6712,7 +6612,7 @@
           "short_name":"noise_azimuth_vectors_first_range_sample",
           "source_path":"annotation/calibration/noise-s1*.xml:noiseAzimuthVectorList/noiseAzimuthVector#firstRangeSample",
           "target_path":"/quality/noise/azimuth_vectors/first_range_sample",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -6733,7 +6633,7 @@
           "short_name":"noise_azimuth_vectors_last_range_sample",
           "source_path":"annotation/calibration/noise-s1*.xml:noiseAzimuthVectorList/noiseAzimuthVector#lastRangeSample",
           "target_path":"/quality/noise/azimuth_vectors/last_range_sample",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -6754,7 +6654,7 @@
           "short_name":"noise_azimuth_vectors_line",
           "source_path":"annotation/calibration/noise-s1*.xml:noiseAzimuthVectorList/noiseAzimuthVector#line",
           "target_path":"/quality/noise/azimuth_vectors/line",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -6776,7 +6676,7 @@
           "short_name":"noise_azimuth_vectors_noise_azimuth_lut",
           "source_path":"annotation/calibration/noise-s1*.xml:noiseAzimuthVectorList/noiseAzimuthVector#noiseAzimuthLut",
           "target_path":"/quality/noise/azimuth_vectors/noise_azimuth_lut",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "is_optional":true,
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
@@ -6798,7 +6698,7 @@
           "short_name":"orbit_time",
           "source_path":"annotation/s1*.xml:generalAnnotation/orbitList/orbit#time",
           "target_path":"/conditions/orbit/time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -6819,7 +6719,7 @@
           "short_name":"orbit_frame",
           "source_path":"annotation/s1*.xml:generalAnnotation/orbitList/orbit#frame",
           "target_path":"/conditions/orbit/frame",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/reference_frame_enum"
@@ -6873,7 +6773,7 @@
           "short_name":"position_x",
           "source_path":"annotation/s1*.xml:generalAnnotation/orbitList/orbit#position/x",
           "target_path":"/conditions/orbit/position/x",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -6894,7 +6794,7 @@
           "short_name":"position_y",
           "source_path":"annotation/s1*.xml:generalAnnotation/orbitList/orbit#position/y",
           "target_path":"/conditions/orbit/position/y",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -6915,7 +6815,7 @@
           "short_name":"position_z",
           "source_path":"annotation/s1*.xml:generalAnnotation/orbitList/orbit#position/z",
           "target_path":"/conditions/orbit/position/z",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -6936,7 +6836,7 @@
           "short_name":"velocity_x",
           "source_path":"annotation/s1*.xml:generalAnnotation/orbitList/orbit#velocity/x",
           "target_path":"/conditions/orbit/velocity/x",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -6957,7 +6857,7 @@
           "short_name":"velocity_y",
           "source_path":"annotation/s1*.xml:generalAnnotation/orbitList/orbit#velocity/y",
           "target_path":"/conditions/orbit/velocity/y",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -6978,7 +6878,7 @@
           "short_name":"velocity_z",
           "source_path":"annotation/s1*.xml:generalAnnotation/orbitList/orbit#velocity/z",
           "target_path":"/conditions/orbit/velocity/z",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -6999,7 +6899,7 @@
           "short_name":"attitude_time",
           "source_path":"annotation/s1*.xml:generalAnnotation/attitudeList/attitude#time",
           "target_path":"/conditions/attitude/time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -7020,7 +6920,7 @@
           "short_name":"attitude_frame",
           "source_path":"annotation/s1*.xml:generalAnnotation/attitudeList/attitude#frame",
           "target_path":"/conditions/attitude/frame",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/reference_frame_enum"
@@ -7074,7 +6974,7 @@
           "short_name":"attitude_q0",
           "source_path":"annotation/s1*.xml:generalAnnotation/attitudeList/attitude#q0",
           "target_path":"/conditions/attitude/q0",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7094,7 +6994,7 @@
           "short_name":"attitude_q1",
           "source_path":"annotation/s1*.xml:generalAnnotation/attitudeList/attitude#q1",
           "target_path":"/conditions/attitude/q1",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7114,7 +7014,7 @@
           "short_name":"attitude_q2",
           "source_path":"annotation/s1*.xml:generalAnnotation/attitudeList/attitude#q2",
           "target_path":"/conditions/attitude/q2",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7134,7 +7034,7 @@
           "short_name":"attitude_q3",
           "source_path":"annotation/s1*.xml:generalAnnotation/attitudeList/attitude#q3",
           "target_path":"/conditions/attitude/q3",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7154,7 +7054,7 @@
           "short_name":"attitude_wx",
           "source_path":"annotation/s1*.xml:generalAnnotation/attitudeList/attitude#wx",
           "target_path":"/conditions/attitude/wx",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7175,7 +7075,7 @@
           "short_name":"attitude_wy",
           "source_path":"annotation/s1*.xml:generalAnnotation/attitudeList/attitude#wy",
           "target_path":"/conditions/attitude/wy",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7196,7 +7096,7 @@
           "short_name":"attitude_wz",
           "source_path":"annotation/s1*.xml:generalAnnotation/attitudeList/attitude#wz",
           "target_path":"/conditions/attitude/wz",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7217,7 +7117,7 @@
           "short_name":"attitude_roll",
           "source_path":"annotation/s1*.xml:generalAnnotation/attitudeList/attitude#roll",
           "target_path":"/conditions/attitude/roll",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7238,7 +7138,7 @@
           "short_name":"attitude_pitch",
           "source_path":"annotation/s1*.xml:generalAnnotation/attitudeList/attitude#pitch",
           "target_path":"/conditions/attitude/pitch",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7259,7 +7159,7 @@
           "short_name":"attitude_yaw",
           "source_path":"annotation/s1*.xml:generalAnnotation/attitudeList/attitude#yaw",
           "target_path":"/conditions/attitude/yaw",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7280,7 +7180,7 @@
           "short_name":"azimuth_fm_rate_azimuth_time",
           "source_path":"annotation/s1*.xml:generalAnnotation/azimuthFmRateList/azimuthFmRate#azimuthTime",
           "target_path":"/conditions/azimuth_fm_rate/azimuth_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -7301,7 +7201,7 @@
           "short_name":"azimuth_fm_rate_t0",
           "source_path":"annotation/s1*.xml:generalAnnotation/azimuthFmRateList/azimuthFmRate#t0",
           "target_path":"/conditions/azimuth_fm_rate/t0",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7322,7 +7222,7 @@
           "short_name":"azimuth_fm_rate_azimuth_fm_rate_polynomial",
           "source_path":"annotation/s1*.xml:generalAnnotation/azimuthFmRateList/azimuthFmRate#azimuthFmRatePolynomial",
           "target_path":"/conditions/azimuth_fm_rate/azimuth_fm_rate_polynomial",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7344,7 +7244,7 @@
           "short_name":"doppler_centroid_azimuth_time",
           "source_path":"annotation/s1*.xml:dopplerCentroid/dcEstimateList/dcEstimate#azimuthTime",
           "target_path":"/conditions/doppler_centroid/azimuth_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -7365,7 +7265,7 @@
           "short_name":"doppler_centroid_t0",
           "source_path":"annotation/s1*.xml:dopplerCentroid/dcEstimateList/dcEstimate#t0",
           "target_path":"/conditions/doppler_centroid/t0",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7386,7 +7286,7 @@
           "short_name":"doppler_centroid_geometry_dc_polynomial",
           "source_path":"annotation/s1*.xml:dopplerCentroid/dcEstimateList/dcEstimate#geometryDcPolynomial",
           "target_path":"/conditions/doppler_centroid/geometry_dc_polynomial",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7407,7 +7307,7 @@
           "short_name":"doppler_centroid_data_dc_polynomial",
           "source_path":"annotation/s1*.xml:dopplerCentroid/dcEstimateList/dcEstimate#dataDcPolynomial",
           "target_path":"/conditions/doppler_centroid/data_dc_polynomial",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7428,7 +7328,7 @@
           "short_name":"doppler_centroid_data_dc_rms_error",
           "source_path":"annotation/s1*.xml:dopplerCentroid/dcEstimateList/dcEstimate#dataDcRmsError",
           "target_path":"/conditions/doppler_centroid/data_dc_rms_error",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7448,7 +7348,7 @@
           "short_name":"doppler_centroid_data_dc_rms_error_above_threshold",
           "source_path":"annotation/s1*.xml:dopplerCentroid/dcEstimateList/dcEstimate#dataDcRmsErrorAboveThreshold",
           "target_path":"/conditions/doppler_centroid/data_dc_rms_error_above_threshold",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/bool"
@@ -7468,7 +7368,7 @@
           "short_name":"doppler_centroid_fine_dce_azimuth_start_time",
           "source_path":"annotation/s1*.xml:dopplerCentroid/dcEstimateList/dcEstimate#fineDceAzimuthStartTime",
           "target_path":"/conditions/doppler_centroid/fine_dce_azimuth_start_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -7489,7 +7389,7 @@
           "short_name":"doppler_centroid_fine_dce_azimuth_stop_time",
           "source_path":"annotation/s1*.xml:dopplerCentroid/dcEstimateList/dcEstimate#fineDceAzimuthStopTime",
           "target_path":"/conditions/doppler_centroid/fine_dce_azimuth_stop_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -7510,7 +7410,7 @@
           "short_name":"fine_dce_slant_range_time",
           "source_path":"annotation/s1*.xml:dopplerCentroid/dcEstimateList/dcEstimate#fineDceList/fineDce#slantRangeTime",
           "target_path":"/conditions/doppler_centroid/fine_dce/slant_range_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7532,7 +7432,7 @@
           "short_name":"fine_dce_frequency",
           "source_path":"annotation/s1*.xml:dopplerCentroid/dcEstimateList/dcEstimate#fineDceList/fineDce#frequency",
           "target_path":"/conditions/doppler_centroid/fine_dce/frequency",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7554,7 +7454,7 @@
           "short_name":"antenna_pattern_swath",
           "source_path":"annotation/s1*.xml:antennaPattern/antennaPatternList/antennaPattern#swath",
           "target_path":"/conditions/antenna_pattern/swath",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/swath_enum"
@@ -7614,7 +7514,7 @@
           "short_name":"antenna_pattern_azimuth_time",
           "source_path":"annotation/s1*.xml:antennaPattern/antennaPatternList/antennaPattern#azimuthTime",
           "target_path":"/conditions/antenna_pattern/azimuth_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -7635,7 +7535,7 @@
           "short_name":"antenna_pattern_slant_range_time",
           "source_path":"annotation/s1*.xml:antennaPattern/antennaPatternList/antennaPattern#slantRangeTime",
           "target_path":"/conditions/antenna_pattern/slant_range_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7657,7 +7557,7 @@
           "short_name":"antenna_pattern_elevation_angle",
           "source_path":"annotation/s1*.xml:antennaPattern/antennaPatternList/antennaPattern#elevationAngle",
           "target_path":"/conditions/antenna_pattern/elevation_angle",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7679,7 +7579,7 @@
           "short_name":"antenna_pattern_elevation_pattern",
           "source_path":"annotation/s1*.xml:antennaPattern/antennaPatternList/antennaPattern#elevationPattern",
           "target_path":"/conditions/antenna_pattern/elevation_pattern",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7700,7 +7600,7 @@
           "short_name":"antenna_pattern_incidence_angle",
           "source_path":"annotation/s1*.xml:antennaPattern/antennaPatternList/antennaPattern#incidenceAngle",
           "target_path":"/conditions/antenna_pattern/incidence_angle",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7722,7 +7622,7 @@
           "short_name":"antenna_pattern_terrain_height",
           "source_path":"annotation/s1*.xml:antennaPattern/antennaPatternList/antennaPattern#terrainHeight",
           "target_path":"/conditions/antenna_pattern/terrain_height",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7742,7 +7642,7 @@
           "short_name":"antenna_pattern_roll",
           "source_path":"annotation/s1*.xml:antennaPattern/antennaPatternList/antennaPattern#roll",
           "target_path":"/conditions/antenna_pattern/roll",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7763,7 +7663,7 @@
           "short_name":"noise_swath",
           "source_path":"annotation/s1*.xml:generalAnnotation/noiseList/noise#swath",
           "target_path":"/conditions/noise/swath",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/swath_enum"
@@ -7823,7 +7723,7 @@
           "short_name":"noise_azimuth_time",
           "source_path":"annotation/s1*.xml:generalAnnotation/noiseList/noise#azimuthTime",
           "target_path":"/conditions/noise/azimuth_time",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/datetime"
@@ -7844,7 +7744,7 @@
           "short_name":"noise_noise_power_correction_factor",
           "source_path":"annotation/s1*.xml:generalAnnotation/noiseList/noise#noisePowerCorrectionFactor",
           "target_path":"/conditions/noise/noise_power_correction_factor",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/float"
@@ -7864,7 +7764,7 @@
           "short_name":"noise_number_of_noise_lines",
           "source_path":"annotation/s1*.xml:generalAnnotation/noiseList/noise#numberOfNoiseLines",
           "target_path":"/conditions/noise/number_of_noise_lines",
-          "item_format":"xmlmultisource",
+          "item_format":"xmlmultifiles",
           "accessor_config":{
              "source_order":"xml_mapping/source_order",
              "target_type":"xml_mapping/types/int"
@@ -7891,24 +7791,15 @@
           }
        },
        {
-          "short_name":"metadata",
-          "target_path":"conditions",
-          "source_path":"manifest.safe",
-          "item_format":"xmlmetadata",
-          "accessor_config":{
-             "mapping":"conditions_metadata",
-             "namespaces":"namespaces"
-          }
-       },
-       {
-          "short_name":"processing_history",
-          "target_path":"conditions",
-          "source_path":"manifest.safe",
-          "item_format":"xmlmetadata",
-          "accessor_config":{
-             "mapping":"processing_history",
-             "namespaces":"namespaces"
-          }
+         "short_name": "other_metadata",
+         "target_path": "",
+         "source_path": "manifest.safe",
+         "item_format": "xmlmetadata",
+         "accessor_config": {
+            "mapping": "other_metadata",
+            "namespaces": "namespaces",
+            "path_template": "manifest_template_path"
+        }
        }
     ],
     "xml_mapping":{
@@ -8166,8 +8057,13 @@
     "stac_discovery":{
        "type":"Text(Feature)",
        "stac_version":"Text(1.0.0)",
-       "stac_extensions":[
-          "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)"
+	   "stac_extensions": [
+          "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
+          "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
+          "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
+          "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
+          "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
+          "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
        ],
        "id":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productClassDescription",
        "geometry":"to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:frame/safe:footPrint/gml:coordinates)",
@@ -8176,44 +8072,38 @@
           "datetime":"Text(null)",
           "start_datetime":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:startTime",
           "end_datetime":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:stopTime",
-          "start_datetime_anx":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:extension/s1:timeANX/s1:startTimeANX",
-          "end_datetime_anx":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:extension/s1:timeANX/s1:stopTimeANX",
+          "created":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/@stop",
           "platform":"concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:number)",
-          "instrument":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:familyName/@abbreviation",
-          "instrument_mode":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
-          "instrument_swath":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:swath",
+          "instrument":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:familyName",
+          "mission":"Text(Sentinel-1)",
+          "sat:anx_datetime":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:extension/s1:timeANX/s1:ascendingNodeTime",
+          "sat:anx_datetime":"metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:ascendingNodeTime",
+          "sat:absolute_orbit":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='start'])",
+          "sat:relative_orbit":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='start'])",
+          "sat:orbit_state":"metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:pass",
+          "sat:platform_international_designator":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier",
+          "eopf:instrument_mode":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
+          "eopf:instrument_swath":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:swath",
+          "eopf:data_take_id":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:missionDataTakeID",
+          "eopf:type":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productType",
+          "eopf:timeline":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory",
+          "processing:facility":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility",
+          "processing:sofware":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/safe:software",
+          "processing:level":"Text(L1)",
           "providers":[
              {
-                "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:resource[@role='Level-1*']/safe:processing/safe:facility/@name",
+                "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/@name",
                 "roles":[
                    "Text(processor)"
                 ]
              },
              {
-                "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/resource[@role='Level-1*']/safe:processing/safe:facility/@organisation",
+                "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/@organisation",
                 "roles":[
                    "Text(producer)"
                 ]
              }
-          ],
-          "eopf:product":{
-             "name":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productClassDescription",
-             "class":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productClass",
-             "composition":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productComposition",
-             "type":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productType",
-             "timeliness_category":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory",
-             "instrument_configuration_id":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:instrumentConfigurationID)",
-             "mission_data_take_id":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:missionDataTakeID)",
-             "transmitterReceiverPolarisation_1":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:transmitterReceiverPolarisation[1]",
-             "transmitterReceiverPolarisation_2":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:transmitterReceiverPolarisation[2]",
-             "slice_product_flag":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:sliceProductFlag",
-             "slice_number":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:sliceNumber)",
-             "total_slices":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:totalSlices)",
-             "absolute_orbit_number_start":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='start'])",
-             "absolute_orbit_number_stop":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='stop'])",
-             "relative_orbit_number_start":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='start'])",
-             "relative_orbit_number_stop":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='stop'])"
-          }
+          ]
        },
        "links":[
           {
@@ -8226,21 +8116,22 @@
 
        ]
     },
-    "conditions_metadata":{
-       "orbit_reference":{
-          "cycle_number":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:cycleNumber)",
-          "phase_identifier":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:phaseIdentifier)",
-          "orbit_pass":"metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:pass",
-          "ascending_node_time":"metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:ascendingNodeTime"
-       },
-       "platform":{
-          "nssdc_identifier":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier"
-       }
-    },
-    "processing_history":{
-       "id":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productClassDescription",
-       "safe_namespace": "safe",
-       "history":"to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)"
+    "other_metadata":{
+             "cycle_number":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:cycleNumber)",
+             "phase_identifier":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:phaseIdentifier)",
+             "class":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productClass",
+             "composition":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productComposition",
+             "start_datetime_anx":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:extension/s1:timeANX/s1:startTimeANX",
+             "end_datetime_anx":"metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:extension/s1:timeANX/s1:stopTimeANX",
+             "leap_second_occurence":"is_optional(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:extension/s1:leapSecondInformation/s1:utcTimeOfOccurence)",
+             "leap_second_sign":"is_optional(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:extension/s1:leapSecondInformation/s1:sign)",
+             "instrument_configuration_id":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:instrumentConfigurationID)",
+             "transmitter_polarisation":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:transmitterReceiverPolarisation[1]",
+             "receiver_polarisation":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:transmitterReceiverPolarisation[2]",
+             "slice_product_flag":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:sliceProductFlag",
+             "slice_number":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:sliceNumber)",
+             "total_slices":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:totalSlices)",
+             "history":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing"
     },
     "namespaces":{
        "xfdu":"urn:ccsds:schema:xfdu:1",

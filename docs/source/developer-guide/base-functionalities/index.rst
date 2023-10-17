@@ -11,7 +11,9 @@ examples that describe how to use the base features of the eopf cpm framework.
    :maxdepth: 2
    :caption: Base functionalities
 
+   Configuration <configuration>
    Tracing <tracing>
    Logging <logging>
    Progress <progress>
+   Exceptions/Warnings <exceptions_dev>
    Testing <testing>

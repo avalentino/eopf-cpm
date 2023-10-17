@@ -9,8 +9,12 @@
         "short_name":"pid",
         "source_path":"ISPData.dat:(5,12,7)",
         "target_path":"/conditions/pid",
-        "item_format":"L0packetlist",
+        "item_format":"MemMap",
         "accessor_config":{
+           "primary_header_length_bytes" : 6,
+           "ancillary_header_length_bytes" : 0,
+           "packet_length_start_position_bytes" : 4,
+           "packet_length_stop_position_bytes": 6,
            "target_type":"l0_mapping/types/uint8"
         },
         "parameters":{
@@ -26,8 +30,12 @@
         "short_name":"pcat",
         "source_path":"ISPData.dat:(12,16,4)",
         "target_path":"/conditions/pcat",
-        "item_format":"L0packetlist",
+        "item_format":"MemMap",
         "accessor_config":{
+           "primary_header_length_bytes" : 6,
+           "ancillary_header_length_bytes" : 0,
+           "packet_length_start_position_bytes" : 4,
+           "packet_length_stop_position_bytes": 6,
            "target_type":"l0_mapping/types/uint8"
         },
         "parameters":{
@@ -43,8 +51,12 @@
         "short_name":"packet_sequence_count",
         "source_path":"ISPData.dat:(18,32,14)",
         "target_path":"/conditions/packet_sequence_count",
-        "item_format":"L0packetlist",
+        "item_format":"MemMap",
         "accessor_config":{
+           "primary_header_length_bytes" : 6,
+           "ancillary_header_length_bytes" : 0,
+           "packet_length_start_position_bytes" : 4,
+           "packet_length_stop_position_bytes": 6,
            "target_type":"l0_mapping/types/uint16"
         },
         "parameters":{
@@ -60,8 +72,12 @@
         "short_name":"packet_data_length",
         "source_path":"ISPData.dat:(32,48,16)",
         "target_path":"/conditions/packet_data_length",
-        "item_format":"L0packetlist",
+        "item_format":"MemMap",
         "accessor_config":{
+           "primary_header_length_bytes" : 6,
+           "ancillary_header_length_bytes" : 0,
+           "packet_length_start_position_bytes" : 4,
+           "packet_length_stop_position_bytes": 6,
            "target_type":"l0_mapping/types/uint16"
         },
         "parameters":{
@@ -77,8 +93,12 @@
         "short_name":"service_packet_type",
         "source_path":"ISPData.dat:(56,64,8)",
         "target_path":"/conditions/service_packet_type",
-        "item_format":"L0packetlist",
+        "item_format":"MemMap",
         "accessor_config":{
+           "primary_header_length_bytes" : 6,
+           "ancillary_header_length_bytes" : 0,
+           "packet_length_start_position_bytes" : 4,
+           "packet_length_stop_position_bytes": 6,
            "target_type":"l0_mapping/types/uint8"
         },
         "parameters":{
@@ -94,8 +114,12 @@
         "short_name":"service_packet_subtype",
         "source_path":"ISPData.dat:(64,72,8)",
         "target_path":"/conditions/service_packet_subtype",
-        "item_format":"L0packetlist",
+        "item_format":"MemMap",
         "accessor_config":{
+           "primary_header_length_bytes" : 6,
+           "ancillary_header_length_bytes" : 0,
+           "packet_length_start_position_bytes" : 4,
+           "packet_length_stop_position_bytes": 6,
            "target_type":"l0_mapping/types/uint8"
         },
         "parameters":{
@@ -111,8 +135,12 @@
         "short_name":"destination_id",
         "source_path":"ISPData.dat:(72,80,8)",
         "target_path":"/conditions/destination_id",
-        "item_format":"L0packetlist",
+        "item_format":"MemMap",
         "accessor_config":{
+           "primary_header_length_bytes" : 6,
+           "ancillary_header_length_bytes" : 0,
+           "packet_length_start_position_bytes" : 4,
+           "packet_length_stop_position_bytes": 6,
            "target_type":"l0_mapping/types/uint8"
         },
         "parameters":{
@@ -128,8 +156,12 @@
         "short_name":"coarse_time",
         "source_path":"ISPData.dat:(80,112,32)",
         "target_path":"/coordinates/coarse_time",
-        "item_format":"L0packetlist",
+        "item_format":"MemMap",
         "accessor_config":{
+           "primary_header_length_bytes" : 6,
+           "ancillary_header_length_bytes" : 0,
+           "packet_length_start_position_bytes" : 4,
+           "packet_length_stop_position_bytes": 6,
            "target_type":"l0_mapping/types/uint32"
         },
         "parameters":{
@@ -145,8 +177,12 @@
         "short_name":"fine_time",
         "source_path":"ISPData.dat:(112,136,24)",
         "target_path":"/coordinates/fine_time",
-        "item_format":"L0packetlist",
+        "item_format":"MemMap",
         "accessor_config":{
+           "primary_header_length_bytes" : 6,
+           "ancillary_header_length_bytes" : 0,
+           "packet_length_start_position_bytes" : 4,
+           "packet_length_stop_position_bytes": 6,
            "target_type":"l0_mapping/types/uint32"
         },
         "parameters":{
@@ -162,8 +198,12 @@
         "short_name":"time_status",
         "source_path":"ISPData.dat:(136,144,1)",
         "target_path":"/conditions/time_status",
-        "item_format":"L0packetlist",
+        "item_format":"MemMap",
         "accessor_config":{
+           "primary_header_length_bytes" : 6,
+           "ancillary_header_length_bytes" : 0,
+           "packet_length_start_position_bytes" : 4,
+           "packet_length_stop_position_bytes": 6,
            "target_type":"l0_mapping/types/bool"
         },
         "parameters":{
@@ -179,8 +219,12 @@
         "short_name":"user_data",
         "source_path":"ISPData.dat:(144,None,-1)",
         "target_path":"/measurements/user_data",
-        "item_format":"L0packetlist",
+        "item_format":"MemMap",
         "accessor_config":{
+           "primary_header_length_bytes" : 6,
+           "ancillary_header_length_bytes" : 0,
+           "packet_length_start_position_bytes" : 4,
+           "packet_length_stop_position_bytes": 6,
            "target_type":"l0_mapping/types/var_bytearray"
         },
         "parameters":{
@@ -195,11 +239,12 @@
      },
      {
         "short_name":"fep",
-        "source_path":"ISPAnnotation.dat:(0,144,30)",
+        "source_path":"ISPAnnotation.dat:(0,144)",
         "target_path":"/conditions/fep",
-        "item_format":"L0annotationlist",
+        "item_format":"FixedMemMap",
         "accessor_config":{
-           "target_type":"annotation_mapping/types/bytearray"
+            "target_type":"annotation_mapping/types/bytearray",
+	    "packet_length_bytes": 30
         },
         "parameters":{
            "attributes":{
@@ -213,11 +258,12 @@
      },
      {
         "short_name":"gps_time_days",
-        "source_path":"ISPAnnotation.dat:(144,176,30)",
+        "source_path":"ISPAnnotation.dat:(144,176)",
         "target_path":"/coordinates/gps_time_days",
-        "item_format":"L0annotationlist",
+        "item_format":"FixedMemMap",
         "accessor_config":{
-           "target_type":"annotation_mapping/types/uint32"
+            "target_type":"annotation_mapping/types/uint32",
+	    "packet_length_bytes": 30
         },
         "parameters":{
            "attributes":{
@@ -230,11 +276,12 @@
      },
      {
         "short_name":"gps_time_seconds",
-        "source_path":"ISPAnnotation.dat:(176,208,30)",
+        "source_path":"ISPAnnotation.dat:(176,208)",
         "target_path":"/coordinates/gps_time_seconds",
-        "item_format":"L0annotationlist",
+        "item_format":"FixedMemMap",
         "accessor_config":{
-           "target_type":"annotation_mapping/types/uint32"
+            "target_type":"annotation_mapping/types/uint32",
+	    "packet_length_bytes": 30
         },
         "parameters":{
            "attributes":{
@@ -247,11 +294,12 @@
      },
      {
         "short_name":"gps_time_microseconds",
-        "source_path":"ISPAnnotation.dat:(208,240,30)",
+        "source_path":"ISPAnnotation.dat:(208,240)",
         "target_path":"/coordinates/gps_time_microseconds",
-        "item_format":"L0annotationlist",
+        "item_format":"FixedMemMap",
         "accessor_config":{
-           "target_type":"annotation_mapping/types/uint32"
+            "target_type":"annotation_mapping/types/uint32",
+	    "packet_length_bytes": 30
         },
         "parameters":{
            "attributes":{
@@ -272,6 +320,17 @@
             "namespaces":"namespaces",
             "path_template": "manifest_template_path"
         }
+     },
+     {
+         "short_name": "other_metadata",
+         "target_path": "",
+         "source_path": "ISPData.dat",
+         "item_format": "MemMapToAttrAccessor",
+         "accessor_config": {
+             "mapping": "other_metadata",
+             "types_mapping": "annotation_mapping/types",
+	     "packet_length_bytes": 30
+         }
      },
      {
         "short_name":"other_metadata",
@@ -345,13 +404,13 @@
         "instrument":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:familyName/@abbreviation",
         "providers":[
            {
-              "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L0 Product']/sentinel-safe:processing/sentinel-safe:facility/@name",
+              "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/@name",
               "roles":[
                  "Text(processor)"
               ]
            },
            {
-              "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L0 Product']/sentinel-safe:processing/sentinel-safe:facility/@organisation",
+              "name":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/@organisation",
               "roles":[
                  "Text(producer)"
               ]
@@ -427,11 +486,11 @@
         "type":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:type",
         "duration":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:duration)"
      },
-		 "packet_version_number":"ISPData.dat:(0,3,3)",
-		 "packet_type":"ISPData.dat:(3,4,1)",
-		 "datafield_header_flag":"ISPData.dat:(4,5,1)",
-		 "grouping_flags":"ISPData.dat:(16,18,2)",
-		 "pus_version":"ISPData.dat:(49,56,3)"
+     "packet_version":"ISPData.dat:(0,3):scalar_uint8",
+     "packet_type":"ISPData.dat:(3,4):scalar_uint8",
+     "header_flag":"ISPData.dat:(4,5):scalar_bool",
+     "sequence_flag":"ISPData.dat:(16,18):scalar_uint8",
+     "packet_category":"ISPData.dat:(49,56):scalar_uint8"
   },
 
   "manifest_template_path": {

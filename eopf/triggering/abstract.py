@@ -3,12 +3,13 @@ import os
 from abc import ABC
 from typing import Any
 
-from eopf.computing.abstract import EOProcessingUnit, EOProcessor
+from eopf.computing.abstract import EOProcessingUnit
 from eopf.logging import EOLogging
 from eopf.product.eo_product import EOProduct
 
-from .conf.dask_configuration import DaskContext
-from .parser.dask_context import EODaskContextParser
+from ..common.constants import OpeningMode
+from .dask_configuration.dask_context_manager import DaskContext
+from .parser.dask_context_parser import EODaskContextParser
 from .parser.general import EOProcessParser, parse_store_params
 from .parser.io import EOIOParser, ModificationMode
 from .parser.logging import EOLoggingConfParser
@@ -61,7 +62,7 @@ class EOTrigger(ABC):
                 stack.enter_context(product)
                 products.append(product)
 
-            if isinstance(processing_unit, EOProcessor):
+            if isinstance(processing_unit, EOProcessingUnit):
                 output = processing_unit.run_validating(*products)
             else:
                 output = processing_unit.run(*products)
@@ -72,13 +73,13 @@ class EOTrigger(ABC):
                 store.url = os.path.join(store.url, output.name)
                 store_params = parse_store_params(output_store["parameters"])
                 stack.enter_context(
-                    output.open(mode="w", storage=store, **store_params),
+                    output.open(mode=OpeningMode.CREATE, storage=store, **store_params),
                 )
             if modif_mode in [ModificationMode.INPLACE, ModificationMode.NEWPRODUCT]:
                 output.write()
                 logger.info("Starting the computation on the cluster ...")
 
-        logger.info("Computation finished and the output product written! ")
+        logger.info("Computation finished and output product written! ")
 
     @staticmethod
     def extract_from_payload(

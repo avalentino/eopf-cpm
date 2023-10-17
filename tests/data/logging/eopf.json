@@ -3,7 +3,7 @@
     "loggers": {
         "eopf": {
             "handlers": ["console"],
-            "level" : "INFO",
+            "level" : "DEBUG",
             "propagate" : 0
         }
     },
@@ -15,22 +15,16 @@
             "format": "%(asctime)s : %(levelname)s : %(module)s : %(funcName)s : %(lineno)d : (Process Details : (%(process)d, %(processName)s), Thread Details : (%(thread)d, %(threadName)s))\nLog : %(message)s"
         }
     },
-
     "handlers": {
         "file": {
             "class": "logging.NullHandler",
-            "level": "INFO",
+            "level": "DEBUG",
             "formatter": "file"
         },
         "console": {
             "class": "logging.StreamHandler",
-            "level": "INFO",
+            "level": "DEBUG",
             "formatter": "console"
         }
-    },
-
-    "root": {
-        "level": "INFO",
-        "handlers": ["file", "console"]
     }
 }

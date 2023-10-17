@@ -8,7 +8,7 @@ import dask.array as da
 import numpy as np
 
 from eopf.common import path_utils
-from eopf.exceptions import EOObjectExistError, StoreNotDefinedError
+from eopf.exceptions import EOContainerExistError, StoreNotDefinedError
 from eopf.product.eo_abstract import EOAbstract
 from eopf.product.utils import (
     bbox_block,
@@ -16,6 +16,12 @@ from eopf.product.utils import (
     is_absolute_eo_path,
     norm_eo_path,
     product_relative_path,
+)
+
+from ..exceptions.errors import (
+    EOContainerInvalidRequestError,
+    EOContainerResolutionError,
+    MissingArgumentError,
 )
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -57,7 +63,10 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
         if subkeys:
             sub_container = self[key]
             if not isinstance(sub_container, EOContainer):  # sub_container is a EOVariable
-                raise KeyError("EOVariable not support support item assignment")
+                raise KeyError(
+                    f"{key} refers to an EOVariable that doesn't support item "
+                    f"assignment with an EOObject ( xarray.DataArray)",
+                )
             sub_container[subkeys] = value
             return
 
@@ -113,7 +122,7 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
         item: "EOObject"
 
         if key not in self._groups and (self.store is None or self.store.status == StorageStatus.CLOSE):
-            raise KeyError(f"Invalide EOGroup item name {key}")
+            raise KeyError(f"Invalid EOGroup item name {key}")
         elif key in self._groups:
             item = self._groups[key]
         elif self.store is not None:
@@ -125,7 +134,7 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
 
         if subkey is not None:
             if not isinstance(item, EOGroup):
-                raise TypeError
+                raise KeyError(f"Item {key}/{subkey} is not a Group")
             return item[subkey]
         return item
 
@@ -145,7 +154,10 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
         else:
             sub_container = self[name]
             if not isinstance(sub_container, EOContainer):  # sub_container is a EOVariable
-                raise KeyError("EOVariable not support item deletion")
+                raise KeyError(
+                    f"{key} refers to an EOVariable that doesn't support item deletion thought "
+                    f"a container ( xarray.DataArray )",
+                )
             del sub_container[keys]
 
     def __len__(self) -> int:
@@ -236,7 +248,7 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
 
         if keys is None:
             if path in self:
-                raise EOObjectExistError(f"Object {path} already exist in {self.name}")
+                raise EOContainerExistError(f"Object {path} already exist in {self.name}")
             return add_local_method(self, path, *args, **kwargs)
 
         if path in self._groups:
@@ -266,7 +278,7 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
         if name == "":
             name = group.name
         if name == "":
-            raise ValueError("group name can't be empty")
+            raise EOContainerInvalidRequestError("group name can't be empty")
         group._repath(name, self)
         self._groups[name] = group
         return group
@@ -304,7 +316,7 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
         if name == "":
             name = getattr(data, "name", "")
         if name == "":
-            raise ValueError("variable name can't be empty")
+            raise EOContainerInvalidRequestError("variable name can't be empty")
         if new_eo or not isinstance(data, EOVariable):
             variable = EOVariable(name, data, self, **kwargs)
         else:
@@ -420,9 +432,9 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
         x_var = self.product.coordinates._find_coordinate(x_varname, reference)
         y_var = self.product.coordinates._find_coordinate(y_varname, reference)
         if x_var is None:
-            raise ValueError(f"Can't find coordinates for {x_varname}")
+            raise EOContainerInvalidRequestError(f"Can't find coordinates for {x_varname}")
         if y_var is None:
-            raise ValueError(f"Can't find coordinates for {y_varname}")
+            raise EOContainerInvalidRequestError(f"Can't find coordinates for {y_varname}")
         if len(x_var.data.shape) == 1 and len(y_var.data.shape) == 1:
             # 1-D coordinate variables
             x_data = x_var.data.compute()
@@ -551,25 +563,25 @@ class EOContainer(EOAbstract, MutableMapping[str, "EOObject"]):
         from .eo_variable import EOVariable
 
         if region is None and geo_region is None and variables is None:
-            raise KeyError("either region or variables expected as parameter to Subset")
+            raise MissingArgumentError("either region or variables expected as parameter to Subset")
         ref_var: Optional[EOVariable]
         if reference:
             ref_var = cast(EOVariable, self.product[reference])
         else:
             ref_var = self._find_highest_resolution_variable(variables=variables)
             if ref_var is None:
-                raise ValueError("no 2-D measurements variable found as reference")
+                raise EOContainerResolutionError("no 2-D measurements variable found as reference resolution")
         if geo_region is not None:
             geo_box = geo_region
             if geo_box[2] <= 0 or geo_box[3] <= 0:
-                raise ValueError(f"non-positive extent in region {geo_region}")
+                raise EOContainerResolutionError(f"non-positive extent in region {geo_region}")
             pixel_box = self.determine_pixel_region(ref_var, geo_box)
         elif region:
             pixel_box = region
             if pixel_box[2] <= 0 or pixel_box[3] <= 0:
-                raise ValueError(f"non-positive extent in region {region}")
+                raise EOContainerResolutionError(f"non-positive extent in region {region}")
         else:
-            raise ValueError("Missing region information")
+            raise EOContainerResolutionError("Missing region information")
         return self._subset(pixel_box, ref_var.path, variables)
 
     def walk(self) -> Iterator["EOObject"]:

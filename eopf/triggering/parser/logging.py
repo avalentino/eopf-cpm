@@ -1,6 +1,6 @@
 from typing import Any
 
-from eopf.exceptions import EOTriggeringConfigurationError
+from eopf.exceptions import TriggeringConfigurationError
 
 from .general import EOTriggeringKeyParser
 
@@ -41,7 +41,7 @@ class EOLoggingConfParser(EOTriggeringKeyParser):
             for d in data:
                 merged_data |= d
             return merged_data
-        raise EOTriggeringConfigurationError("loggers configurations should have the same style.")
+        raise TriggeringConfigurationError("loggers configurations should have the same style.")
 
     def _check_conf_validity(self, data_to_parse: dict[str, Any]) -> list[str]:
         """Ensure style configuration is respected and correctly used"""

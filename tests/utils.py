@@ -109,7 +109,13 @@ def assert_issubdict(set_dict: dict, subset_dict: dict) -> bool:
     assert (set_dict | subset_dict) == set_dict
 
 
-def assert_eoobject_equal(obj1: "EOObject", obj2: "EOObject", compare_privates_attr=False, compare_eop_attrs=True):
+def assert_eoobject_equal(
+    obj1: "EOObject",
+    obj2: "EOObject",
+    compare_privates_attr=False,
+    compare_eop_attrs=True,
+    check_history=True,
+):
     """Check both objects have the same attributes, and if existing the same data.
     Does not check childs of containers.
     """
@@ -136,6 +142,12 @@ def assert_eoobject_equal(obj1: "EOObject", obj2: "EOObject", compare_privates_a
         if "dataset" in attrs1:
             attrs1.pop("dataset")
         # for slstr l1 and l2 on zarr to safe conversion the eop attrs differ
+
+        # in the case of zarr to safe conversions we do not test the history since this depends on the templates
+        if not check_history:
+            attrs1.pop("history")
+            attrs2.pop("history")
+
         if isinstance(obj1, EOProduct) and compare_eop_attrs:
             np.testing.assert_equal(attrs1, attrs2, verbose=True)
 
@@ -155,10 +167,10 @@ def assert_eovariable_equal(variable1: EOVariable, variable2: EOVariable):
         if source_data.dtype == np.dtype("datetime64[us]"):
             source_data = source_data.astype("datetime64[s]").astype(np.int32)
         if variable1.is_masked and variable2.is_masked:
-            compResult = np.ma.allclose(source_data, target_data, atol=atol)
+            compResult = dask.array.allclose(source_data, target_data, atol=atol)
         else:
             if np.issubdtype(source_data.dtype, np.inexact):
-                compResult = np.allclose(source_data, target_data, equal_nan=True, atol=atol)
+                compResult = dask.array.allclose(source_data, target_data, equal_nan=True, atol=atol)
             else:
                 compResult = np.array_equal(
                     source_data,

@@ -39,7 +39,7 @@ API Reference
 See https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/api/eopf.html for the latest release API
 
 License
-=======
+========
 
 EOPF CPM is licensed under the Apache License, Version 2.0. See LICENSE.txt for the full license text.
 

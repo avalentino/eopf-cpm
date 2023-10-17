@@ -162,7 +162,7 @@ The group coordinates is so called because all its variables can be associated t
 
 The EOPF-CPM framework has a mechanism based on short names that makes it easy to retrieve and write EOProduct variables.
 This mechanism works thanks to the system of configuration files defining the EOProducts structures,
-each EOProduct tagged with its :py:attr:`~eopf.product.eo_product.EOProduct.product_type` has its own structure with groups, subgroups and the variables definitions,
+each EOProduct tagged with its STAC attribute "eopf:type" has its own structure with groups, subgroups and the variables definitions,
 so the short names are introduced like keywords to facilitate referencing paths towards these variables.
 
 .. jupyter-execute::
@@ -170,7 +170,7 @@ so the short names are introduced like keywords to facilitate referencing paths 
     from eopf.product import EOVariable
     # The OLCI L1 product is supported by EOPF-CPM,
     # so we can provide a product type and start using the short name facility.
-    olci_l1.attrs["product_type"] = "S3_OL_1_EFR"
+    olci_l1.attrs["eopf:type"] = "S3_OL_1_EFR"
     # adding a new variable using short_names
     olci_l1['oa03_radiance'] = EOVariable('oa03_radiance' , data = data, dims = ('rows','columns'))
     olci_l1
@@ -178,13 +178,13 @@ so the short names are introduced like keywords to facilitate referencing paths 
 | **Global Attributes**
 
 An EOProduct can have attributes, exactly as for EOVariable and EOGroup, and they can easily be
-defined in a similar way as the product_type attribute defined before via the attributes dictionary.
+defined in a similar way as the "eopf:type" attribute defined before via the attributes dictionary.
 
 .. jupyter-execute::
 
     from eopf.product import EOVariable
     # The OLCI L1 product is supported by EOPF-CPM,
-    olci_l1.attrs["product_type"] = "S3_OL_1_EFR"
+    olci_l1.attrs["eopf:type"] = "S3_OL_1_EFR"
     olci_l1.attrs["bbox"] = [52.455, 3.16201, 39.5462, 23.1664]
     olci_l1.attrs["id"] = olci_l1.name.split('.zarr')[0]
     olci_l1

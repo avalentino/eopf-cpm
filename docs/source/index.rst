@@ -16,6 +16,16 @@ The **Core Python Modules ( CPM )** framework comes with the main following modu
 
       eopf.product module
 
+:py:mod:`eopf.store`:
+   Provides convenience functions for reading and writing of new structured
+   :py:class:`~eopf.product.eo_product.EOProduct`.
+
+:py:mod:`eopf.exceptions.errors`:
+   Provides exceptions relatives to CPM errors.
+
+:py:mod:`eopf.exceptions.warnings`:
+   Provides warnings relatives to CPM warnings.
+
 :py:mod:`eopf.computing`:
    Provides to the processor developers a homogeneous API allowing
    the implementation of the parallelism features whatever the used execution context.
@@ -76,7 +86,8 @@ __ https://www.apache.org/licenses/LICENSE-2.0.html
    :caption: For users
 
    Installation <installation>
-   Configuration <configuration>
+   Dask Configuration <dask>
+   Exceptions/Warnings <exceptions>
    EOProduct User Guide <eoproduct-user-guide/index>
    EOProcessors Orchestration Guide <orchestration-guide/index>
    Developer Guide <developer-guide/index>

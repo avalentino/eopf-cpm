@@ -30,8 +30,16 @@ or::
 
     $ pre-commit run --all-files
 
+
+ CI/CD
+-------
+The CI/CD will execute a list of tools to ensure that the code is clean. If the CI computation fails the branch won't be able to be merged.
+
+See https://sde.pages.eopf.copernicus.eu/sde/main/user-manual/integration-testing.html
+
+
 Testing
-=======
+========
 
 Test are written using `pytest`_ and provided in the ``tests`` folder.
 To run all the tests, be sure to have the needed data or filter them by marks (described below).

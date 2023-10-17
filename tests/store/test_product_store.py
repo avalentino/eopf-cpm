@@ -16,7 +16,7 @@ from pytest_lazyfixture import lazy_fixture
 
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import StoreNotOpenError
-from eopf.exceptions.warnings import AlreadyOpen
+from eopf.exceptions.warnings import AlreadyOpen, StoreNotOpen
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product
 from eopf.store import EOProductStore
@@ -46,6 +46,7 @@ _FILES = {
     "zarr0": "test_zarr_read_files_.zarr",
     "zarr1": "test_zarr_write_files_.zarr",
     "cog": "test_cog.cog",
+    "notfound": "test_not_here",
 }
 
 
@@ -125,6 +126,7 @@ def zarr_file(OUTPUT_DIR: str):
 @pytest.mark.unit
 def test_load_product_from_zarr(dask_client_all, zarr_file: str):
     product = EOProduct("a_product", storage=zarr_file)
+    print(f"store: {zarr_file}")
     with product.open(mode=OpeningMode.OPEN):
         product.load()
         assert product.attrs["top_level"]
@@ -265,6 +267,51 @@ def test_read_stores(dask_client_all, store: Type[EOProductStore], file):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize(
+    "store, file",
+    [
+        (EOZarrStore, _FILES["notfound"]),
+        (EONetCDFStore, _FILES["notfound"]),
+        (EOCogStore, _FILES["notfound"]),
+        (
+            EOZarrStore,
+            "zip::olci_zarr_test_nothere.zip",
+        ),
+        (
+            EOZarrStore,
+            "olci_zarr_test_nothere.zarr",
+        ),
+        (
+            EONetCDFStore,
+            "olci_netcdf_test_nothere.nc",
+        ),
+        (
+            EONetCDFStore,
+            "zip::olci_netcdf_test_nothere.zip",
+        ),
+        (
+            EOSafeStore,
+            "zip::" + "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T1411"
+            "02_0179_053_179_2520_LN1_O_NT_002_nothere.zip",
+        ),
+        (
+            EOCogStore,
+            "OLCI_COG_nothere",
+        ),
+        (
+            EOCogStore,
+            "zip::OLCI_COG_nothere.zip",
+        ),
+    ],
+)
+def test_read_stores_notfound_products(dask_client_all, store: Type[EOProductStore], file):
+    store_instance = store(file)
+    with pytest.raises(FileNotFoundError):
+        with open_store(store_instance, mode=OpeningMode.OPEN):
+            pass
+
+
+@pytest.mark.unit
 def test_abstract_store_cant_be_instantiate():
     with pytest.raises(TypeError):
         EOProductStore("not_instantiable")
@@ -300,9 +347,6 @@ def test_store_must_be_open_read_method(store_cls):
     with pytest.raises(StoreNotOpenError):
         for _ in store:
             continue
-
-    with pytest.raises(StoreNotOpenError):
-        store.close()
 
 
 @pytest.mark.unit
@@ -352,9 +396,9 @@ def test_store_structure(dask_client_all, store: Type[EOProductStore], file):
 @pytest.mark.parametrize(
     "store, file, exceptions",
     [
-        (EOZarrStore, zarr.MemoryStore(), (AlreadyOpen, StoreNotOpenError)),
-        (EONetCDFStore, _FILES["netcdf"], (AlreadyOpen, StoreNotOpenError)),
-        (EOCogStore, _FILES["cog"], (AlreadyOpen, StoreNotOpenError)),
+        (EOZarrStore, zarr.MemoryStore(), (AlreadyOpen, StoreNotOpen)),
+        (EONetCDFStore, _FILES["netcdf"], (AlreadyOpen, StoreNotOpen)),
+        (EOCogStore, _FILES["cog"], (AlreadyOpen, StoreNotOpen)),
     ],
 )
 def test_open_close_already(store, file, exceptions):
@@ -362,7 +406,7 @@ def test_open_close_already(store, file, exceptions):
     with open_store(store_instance, mode=OpeningMode.CREATE):
         with pytest.raises(exceptions[0]):
             store_instance.open()
-    with pytest.raises(exceptions[1]):
+    with pytest.warns(exceptions[1]):
         store_instance.close()
 
 
@@ -465,13 +509,15 @@ def test_zarr_open_on_different_fs(
     product: EOProduct = EOProduct(product_name, storage=product_storage)
     with patch("dask.array.core.get_mapper") as mock_dask:
         with patch("fsspec.get_mapper") as mock_zarr:
-            mock_dask.return_value = fsspec.FSMap(fakefilename, LocalFileSystem())
-            mock_zarr.return_value = fsspec.FSMap(fakefilename, LocalFileSystem())
-            with product.open(storage_options=open_kwargs):
-                product.load()
-            assert mock_zarr.call_count == 1
-            mock_zarr.assert_called_with(product.store.url, **open_kwargs)
-            assert mock_dask.call_count == 10
+            with patch("eopf.common.file_utils.exists") as file_utils_mock:
+                file_utils_mock.return_value = True
+                mock_dask.return_value = fsspec.FSMap(fakefilename, LocalFileSystem())
+                mock_zarr.return_value = fsspec.FSMap(fakefilename, LocalFileSystem())
+                with product.open(storage_options=open_kwargs):
+                    product.load()
+                assert mock_zarr.call_count == 1
+                mock_zarr.assert_called_with(product.store.url, **open_kwargs)
+                assert mock_dask.call_count == 10
 
 
 @pytest.mark.real_s3
@@ -501,6 +547,58 @@ def test_read_real_s3(dask_client_all, store: type, path: str, open_kwargs: dict
     with product.open(storage_options=open_kwargs):
         product.load()
         print(*product)
+
+
+@pytest.mark.real_s3
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "store, path, open_kwargs",
+    [
+        (
+            EOZarrStore,
+            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test_nothere.zip",
+            dict(S3_CONFIG_REAL),
+        ),
+        (
+            EOZarrStore,
+            f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test_nothere.zarr",
+            dict(S3_CONFIG_REAL),
+        ),
+        (
+            EONetCDFStore,
+            f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_netcdf_test_nothere.nc",
+            dict(S3_CONFIG_REAL),
+        ),
+        (
+            EONetCDFStore,
+            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_netcdf_test_nothere.zip",
+            dict(S3_CONFIG_REAL),
+        ),
+        (
+            EOSafeStore,
+            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/"
+            + "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T1411"
+            "02_0179_053_179_2520_LN1_O_NT_002_nothere.zip",
+            dict(S3_CONFIG_REAL),
+        ),
+        (
+            EOCogStore,
+            f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG_nothere",
+            dict(S3_CONFIG_REAL),
+        ),
+        (
+            EOCogStore,
+            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG_nothere.zip",
+            dict(S3_CONFIG_REAL),
+        ),
+    ],
+)
+def test_read_real_s3_not_found(store: type, path: str, open_kwargs: dict[str, Any]):
+    print(f"Opening : {path}")
+    product = EOProduct("s3_test_product", storage=store(path))
+    with pytest.raises(FileNotFoundError):
+        with product.open(storage_options=open_kwargs):
+            print(*product)
 
 
 @pytest.mark.real_s3

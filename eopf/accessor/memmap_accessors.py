@@ -475,8 +475,11 @@ class MemMapToAttrAccessor(EOAccessor):
                         raise IOError(f"Can not read slice {key} due to {e}")
 
                     # read data
+                    print(file_path)
+                    print(f"loading {self._fixed_packet_length_bytes}")
                     memmap = FixedMemMap(file_path, self._fixed_packet_length_bytes)
                     memmap.load_buffer()
+                    print("loaded")
                     retrieved_data = memmap.parse_key(
                         offset_in_bits=slice_key.start,
                         length_in_bits=slice_key.stop - slice_key.start,

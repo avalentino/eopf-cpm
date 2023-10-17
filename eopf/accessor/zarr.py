@@ -10,6 +10,7 @@ from zarr.hierarchy import Group
 from zarr.storage import FSStore, contains_array, contains_group
 
 from eopf.accessor.abstract import EOAccessor
+from eopf.common import file_utils
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import AccessorNotOpenError
 from eopf.product.utils import apply_mask_and_scale, convert_to_native, unscale_and_fill
@@ -142,6 +143,16 @@ class EOZarrAccessor(EOAccessor):
         self._zarr_kwargs.update(**kwargs)
         self._dask_kwargs.update(**kwargs)
         self._scale_and_mask = mask_and_scale
+
+        # test if file exists, reference is a special case with kerchunk
+        if mode == OpeningMode.OPEN and not self.url == "reference://":
+            if "storage_options" in self._zarr_kwargs:
+                print(f"zarr ; {self.url}")
+                if not file_utils.exists(self.url, **self._zarr_kwargs["storage_options"]):
+                    raise FileNotFoundError(f"File {self.url} not Found")
+            else:
+                if not file_utils.exists(self.url, **dict()):
+                    raise FileNotFoundError(f"File {self.url} not Found")
 
         if mode == OpeningMode.OPEN and consolidated:
             if "zip::s3" in self.url and "s3" not in zarr_kwargs["storage_options"]:

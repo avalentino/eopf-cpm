@@ -496,6 +496,7 @@ class FixedMemMap(MultipleFileMemMap):
                 f"Packet length doesn't match with the file: {self._size} / "
                 f"{self.fixed_packet_length_bytes} on {self.url}",
             )
+
         self._n_packets_per_file[self.url] = int(self._size / self.fixed_packet_length_bytes)
         self._n_packets = self._n_packets_per_file[self.url]
         self._packet_length_per_file_bytes[self.url] = np.full(
@@ -504,8 +505,9 @@ class FixedMemMap(MultipleFileMemMap):
             fill_value=self.fixed_packet_length_bytes,
         )
         self._packet_offset_per_file_bytes[self.url] = np.zeros(self._n_packets_per_file[self.url], dtype="uint")
-        for i in range(self._n_packets):
-            self._packet_offset_per_file_bytes[self.url][i] = i * self.fixed_packet_length_bytes
+        self._packet_offset_per_file_bytes[self.url] = range(
+            0, self._n_packets * self.fixed_packet_length_bytes, self.fixed_packet_length_bytes
+        )
 
         # End for each url
         # Clear buffer

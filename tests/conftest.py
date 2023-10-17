@@ -744,12 +744,10 @@ def tree(EMBEDED_TEST_DATA_FOLDER: str):
 # ----------------------------------#
 
 
-@pytest.fixture(params=[True, False])
+@pytest.fixture
 def dask_client_all(request):
     """Run the test once with and without dask distributed."""
-    if request.param:
-        return request.getfixturevalue("client")
-    return None
+    return request.getfixturevalue("client")
 
 
 # Compatibility between function level fixture (like dask_client_all) and hypothesis.

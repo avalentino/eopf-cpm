@@ -3,7 +3,6 @@ import os
 import pathlib
 import re
 import tempfile
-from functools import reduce
 from typing import (
     Any,
     Callable,
@@ -848,15 +847,17 @@ class SafeMappingManager:
         try:
             # This parts is used to resolve the path : for example "target_type":"l0_mapping/types/var_bytearray"
             # to resolve "l0_mapping/types/var_bytearray" in the json file
-            accessor_config = {
-                config_key: reduce(
-                    dict.get,  # type: ignore[arg-type]
-                    partition_eo_path(str(config_path)),
-                    json_complete_file,
-                )
-                for config_key, config_path in config_declarations.items()
-                if isinstance(config_path, (str, bytes, os.PathLike))
-            }
+            accessor_config = json_complete_file
+            for config_key, config_path in config_declarations.items():
+                if isinstance(config_path, (str, bytes, os.PathLike)):
+                    tmp_dict: Dict[str, Any] = json_complete_file
+                    for element in iter(partition_eo_path(str(config_path))):
+                        if dict.get(tmp_dict, element) is None:
+                            raise EOSafeStoreInvalidPathError(
+                                f" {element} from {config_path!r} not found in the mapping"
+                            )
+                        tmp_dict = dict.get(tmp_dict, element)  # type: ignore
+                    accessor_config[config_key] = tmp_dict
         except TypeError as e:
             raise TypeError("error in " + str(e)) from e
 

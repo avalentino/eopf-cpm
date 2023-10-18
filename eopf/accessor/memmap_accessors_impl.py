@@ -7,7 +7,9 @@ import dask
 import dask.array as da
 import numpy as np
 
+from eopf.common import file_utils
 from eopf.config.conf import EOPFConfiguration, register_requested_parameter
+from eopf.exceptions.errors import AccessorInvalidRequestError
 from eopf.logging import EOLogging
 
 PACKET_CACHE_SIZE_PARAM_NAME: str = "accessors_memmap_packet_cache_size"
@@ -86,6 +88,8 @@ class MultipleFileMemMap:
             return
 
         for url in self.urls:
+            if not file_utils.exists(url):
+                raise FileNotFoundError(f"{url} not found")
             try:
                 with self._builtin_open(url, "rb") as f:
                     self._buffer = np.fromfile(f, np.dtype("B"))
@@ -317,6 +321,12 @@ class MultipleFileMemMap:
         if self._buffer is None:
             raise IOError("Buffer is not initialized !")
 
+        if isinstance(parameter, np.ndarray):
+            if parameter.size == 0 and length_in_bits != 0:
+                raise AccessorInvalidRequestError("Given data is 0 length while it should not")
+        elif len(parameter) == 0 and length_in_bits != 0:
+            raise AccessorInvalidRequestError("Given data is 0 length while it should not")
+
         if output_type == "var_bytearray":
             start_byte = int(offset_in_bits // 8)
             for k in range(int(self._n_packets)):
@@ -493,8 +503,8 @@ class FixedMemMap(MultipleFileMemMap):
 
         if self._size % self.fixed_packet_length_bytes != 0:
             warnings.warn(
-                f"Packet length doesn't match with the file: {self._size} / "
-                f"{self.fixed_packet_length_bytes} on {self.url}",
+                f"Packet length doesn't match with the file size : {self._size} % "
+                f"{self.fixed_packet_length_bytes} != 0 on {self.url}",
             )
 
         self._n_packets_per_file[self.url] = int(self._size / self.fixed_packet_length_bytes)

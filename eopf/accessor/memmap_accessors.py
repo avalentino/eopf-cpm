@@ -9,7 +9,11 @@ import numpy as np
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus, EOAccessor
 from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap, MultipleFileMemMap
-from eopf.exceptions.errors import AccessorInvalidRequestError, MissingArgumentError
+from eopf.exceptions.errors import (
+    AccessorInvalidMode,
+    AccessorRetrieveError,
+    MissingArgumentError,
+)
 from eopf.logging.log import EOLogging
 from eopf.product import EOVariable
 
@@ -379,7 +383,15 @@ class MemMapToAttrAccessor(EOAccessor):
 
     DAT_FILE_IDENTIFIER = ".dat"
     MAPPING_PATH_DELIMITER = ":"
-    PATCKET_LEN_ATTR = "packet_length_bytes"
+    ATTR_PATH_DELIMITER = "/"
+    MANDATORY_CONFIG_PARAMS = [
+        "mapping",
+        "types_mapping",
+        "primary_header_length_bytes",
+        "ancillary_header_length_bytes",
+        "packet_length_start_position_bytes",
+        "packet_length_stop_position_bytes",
+    ]
 
     def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__(url)
@@ -390,9 +402,8 @@ class MemMapToAttrAccessor(EOAccessor):
 
     def open(self, mode: str = "r", **kwargs: Any) -> None:
 
-        # check mandatory config parameters
-        mandatory_config_params = ["mapping", "types_mapping"]
-        for p in mandatory_config_params:
+        # check mandatory config parameterss
+        for p in self.MANDATORY_CONFIG_PARAMS:
             if p not in kwargs.keys():
                 raise MissingArgumentError(f"Missing configuration parameter: {p}")
 
@@ -400,53 +411,65 @@ class MemMapToAttrAccessor(EOAccessor):
         self.kwargs = kwargs
 
         # check the existence of the product when reading
-        if mode == "r" and not Path(self.url).is_dir():
-            raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
-
-        super().open(mode=mode)
+        if mode == "r":
+            if not Path(self.url).is_dir():
+                raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
+            else:
+                super().open(mode=mode)
+        else:
+            raise AccessorInvalidMode("This accessor is read only")
 
     def close(self) -> None:
         return super().close()
 
-    def parse_dat_attr(self, mapping_path: str, eop_path: str) -> Dict[str, Any]:
+    def _parse_dat_attr(self, mapping_path: str, attr_path: str) -> Dict[str, Any]:
         from ast import literal_eval
 
         from eopf.formatting import EOFormatterFactory
 
-        expanded_dat_attr = {}
+        expanded_dat_attr: Dict[str, Any] = {}
 
-        _, formatter, unformatted_mapping_path = EOFormatterFactory().get_formatter(mapping_path)
-
-        file_regex, slice_tuple, dtype = unformatted_mapping_path.split(self.MAPPING_PATH_DELIMITER)
-        file_path_regex = str(Path(self.url).joinpath(file_regex))
+        # determine if any formatting is applied after retrieving the data
+        formatter_name, formatter, unformatted_mapping_path = EOFormatterFactory().get_formatter(mapping_path)
         expanded_dat_attr["formatter"] = formatter
+
+        # split initial config
+        file_regex, slice_tuple, dtype = unformatted_mapping_path.split(self.MAPPING_PATH_DELIMITER)
+
+        # determine the file matching the regex from the product
+        file_path_regex = str(Path(self.url).joinpath(file_regex))
+        # we only consider the first match, the regex should be specific enough
+        expanded_dat_attr["file_regex"] = file_regex
         expanded_dat_attr["file_path"] = next(glob.iglob(file_path_regex), None)
-        expanded_dat_attr["eop_path"] = eop_path
+
+        expanded_dat_attr["attr_path"] = attr_path
         expanded_dat_attr["slice"] = slice(*literal_eval(slice_tuple))
         expanded_dat_attr["dtype"] = self.kwargs["types_mapping"][dtype]
+
         return expanded_dat_attr
 
-    def extract_dat_attrs(self, dict_attrs: Dict[str, Any], eop_path: Path) -> list[Dict[str, Any]]:
+    def _extract_dat_attrs(self, dict_attrs: Dict[str, Any], attr_path: Path) -> list[Dict[str, Any]]:
 
         list_dat_attrs = []
         for k in dict_attrs:
             if isinstance(dict_attrs[k], dict):
                 # recursively parse sub dictionaries of attrs
-                sub_dict_attrs = self.extract_dat_attrs(dict_attrs[k], eop_path.joinpath(k))
+                sub_dict_attrs = self._extract_dat_attrs(dict_attrs[k], attr_path.joinpath(k))
                 if len(sub_dict_attrs) > 0:
                     # add subdicts only when the contain some relevant keys
                     list_dat_attrs.extend(sub_dict_attrs)
             elif isinstance(dict_attrs[k], str) and self.DAT_FILE_IDENTIFIER in dict_attrs[k]:
-                list_dat_attrs.append(self.parse_dat_attr(dict_attrs[k], str(eop_path.joinpath(k))))
+                list_dat_attrs.append(self._parse_dat_attr(dict_attrs[k], str(attr_path.joinpath(k))))
 
         return list_dat_attrs
 
-    def dict_add(self, dict: Dict[str, Any], dict_path: list[str], value: Any) -> Dict[str, Any]:
+    def _dict_add(self, dict: Dict[str, Any], dict_path: list[str], value: Any) -> Dict[str, Any]:
+
         if len(dict_path) > 1:
             k = dict_path.pop(0)
             if k not in dict:
                 dict[k] = {}
-            dict[k] = self.dict_add(dict[k], dict_path, value)
+            dict[k] = self._dict_add(dict[k], dict_path, value)
         elif len(dict_path) == 1:
             k = dict_path.pop(0)
             dict[k] = value
@@ -454,6 +477,20 @@ class MemMapToAttrAccessor(EOAccessor):
             pass
 
         return dict
+
+    def _index_by_file(self, list_dat_attrs: list[Dict[str, Any]]) -> Dict[str, Any]:
+
+        file_indexed_dat_attrs: Dict[str, Any] = {}
+        for attr in list_dat_attrs:
+            attr_file_path = attr["file_path"]
+            if attr_file_path in file_indexed_dat_attrs.keys():
+                attr.pop("file_path")
+                file_indexed_dat_attrs[attr_file_path].append(attr)
+            else:
+                attr.pop("file_path")
+                file_indexed_dat_attrs[attr_file_path] = [attr]
+
+        return file_indexed_dat_attrs
 
     def __getitem__(self, _: Any) -> "EOObject":
         """
@@ -475,47 +512,71 @@ class MemMapToAttrAccessor(EOAccessor):
         from eopf.product.eo_group import EOGroup
 
         # get list of dat attrs
-        list_dat_attrs = self.extract_dat_attrs(self.kwargs["mapping"], Path("/"))
+        list_dat_attrs = self._extract_dat_attrs(self.kwargs["mapping"], Path(self.ATTR_PATH_DELIMITER))
 
-        # index dat attrs by file
-        file_indexed_dat_attrs: Dict[str, Any] = {}
-        for attr in list_dat_attrs:
-            attr_file_path = attr["file_path"]
-            if attr_file_path in file_indexed_dat_attrs.keys():
-                attr.pop("file_path")
-                file_indexed_dat_attrs[attr_file_path].append(attr)
-            else:
-                attr.pop("file_path")
-                file_indexed_dat_attrs[attr_file_path] = [attr]
+        # index .dat attrs by file, for efficient memory use
+        file_indexed_dat_attrs = self._index_by_file(list_dat_attrs)
 
-        attrs: Dict[str, Any] = {}
+        # dictionary of EOG attrs
+        eog_attrs: Dict[str, Any] = {}
 
+        # iterate over all files
         for file_path in file_indexed_dat_attrs.keys():
             if file_path is None:
-                continue
-            memmap = MemMap(
-                url=file_path,
-                primary_header_length_bytes=self.kwargs["primary_header_length_bytes"],
-                ancillary_header_length_bytes=self.kwargs["ancillary_header_length_bytes"],
-                packet_length_start_position_bytes=self.kwargs["packet_length_start_position_bytes"],
-                packet_length_stop_position_bytes=self.kwargs["packet_length_stop_position_bytes"],
-            )
-            memmap.load_buffer()
-            for dat_attr in file_indexed_dat_attrs[file_path]:
-                retrieved_data = memmap.parse_key(
-                    offset_in_bits=dat_attr["slice"].start,
-                    length_in_bits=dat_attr["slice"].stop - dat_attr["slice"].start,
-                    output_type=dat_attr["dtype"],
-                ).compute()[0]
-                if dat_attr["formatter"] is not None:
-                    retrieved_data = dat_attr["formatter"].format(retrieved_data)
-                eop_path_list = dat_attr["eop_path"].split("/")[1:]
-                self.dict_add(attrs, eop_path_list, retrieved_data)
+                from eopf.formatting.basic_formatters import IsOptional
 
-            memmap.reset()
-            del memmap
+                # iterate over all dat attrs which could not be retrieved
+                for dat_attr in file_indexed_dat_attrs[file_path]:
+                    if type(dat_attr["formatter"]) is IsOptional:
+                        # if the file does not exist and is declared as optional add it to attr
 
-        eog: EOGroup = EOGroup("product_metadata", attrs=attrs)
+                        # just follow the is_optional convetion for specifying no data
+                        retrieved_value = dat_attr["formatter"].format(None)
+
+                        # add retrieved value to eog attrs at the specific attr_path
+                        attr_path_list = dat_attr["attr_path"].split(self.ATTR_PATH_DELIMITER)[1:]
+                        self._dict_add(eog_attrs, attr_path_list, retrieved_value)
+                    else:
+                        raise AccessorRetrieveError(
+                            f"No file match for {dat_attr['attr_path']} with regex {dat_attr['file_regex']} under {self.url}",  # noqa
+                        )
+            else:
+                # create a memmap for each file and retrieve all requested data from it
+                memmap = MemMap(
+                    url=file_path,
+                    primary_header_length_bytes=self.kwargs["primary_header_length_bytes"],
+                    ancillary_header_length_bytes=self.kwargs["ancillary_header_length_bytes"],
+                    packet_length_start_position_bytes=self.kwargs["packet_length_start_position_bytes"],
+                    packet_length_stop_position_bytes=self.kwargs["packet_length_stop_position_bytes"],
+                )
+                memmap.load_buffer()
+                for dat_attr in file_indexed_dat_attrs[file_path]:
+                    # iterate over all .dat attr to be retrieved from currnet file
+                    try:
+                        retrieved_data = memmap.parse_key(
+                            offset_in_bits=dat_attr["slice"].start,
+                            length_in_bits=dat_attr["slice"].stop - dat_attr["slice"].start,
+                            output_type=dat_attr["dtype"],
+                        )
+                        if len(retrieved_data) == 0:
+                            raise AccessorRetrieveError(f"Empty data retrieved from {file_path} for {dat_attr}")
+                        # this accessor can only return one element, not a list
+                        retrieved_value = retrieved_data[0].compute()
+                    except Exception as e:
+                        raise AccessorRetrieveError(e)
+
+                    # apply any formatting if necessary
+                    if dat_attr["formatter"] is not None:
+                        retrieved_value = dat_attr["formatter"].format(retrieved_value)
+
+                    # add retrieved value to eog attrs at the specific attr_path
+                    attr_path_list = dat_attr["attr_path"].split(self.ATTR_PATH_DELIMITER)[1:]
+                    self._dict_add(eog_attrs, attr_path_list, retrieved_value)
+
+                memmap.reset()
+                del memmap
+
+        eog: EOGroup = EOGroup("product_metadata", attrs=eog_attrs)
 
         return eog
 
@@ -546,4 +607,3 @@ class MemMapToAttrAccessor(EOAccessor):
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
         pass
-        # §raise NotImplementedError()

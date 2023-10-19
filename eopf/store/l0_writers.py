@@ -20,14 +20,14 @@ class L0Writers:
             packet_length_start_position_bytes=4,
             packet_length_stop_position_bytes=6,
         )
-        ispdat.build_buffer(np.asarray(source["/conditions/hh/packet_data_length_hh"].data))
+        ispdat.build_buffer(np.asarray(source["/conditions/packet_data_length"].data))
 
-        ispdat.write_key(0, 3, np.asarray(source.attrs["packet_version"]), "s_uint8")
-        ispdat.write_key(3, 1, np.asarray(source.attrs["packet_type"]), "s_uint8")
-        ispdat.write_key(4, 1, np.asarray(source.attrs["header_flag"]), "s_bool")
+        ispdat.write_key(0, 3, np.asarray([source.attrs["packet_version"]]), "s_uint8")
+        ispdat.write_key(3, 1, np.asarray([source.attrs["packet_type"]]), "s_uint8")
+        ispdat.write_key(4, 1, np.asarray([source.attrs["header_flag"]]), "s_bool")
         ispdat.write_key(5, 7, np.asarray(source["/conditions/pid"].data), "uint8")
         ispdat.write_key(12, 4, np.asarray(source["/conditions/pcat"].data), "uint8")
-        ispdat.write_key(16, 2, np.asarray(source.attrs["sequence_flag"]), "s_uint8")
+        ispdat.write_key(16, 2, np.asarray([source.attrs["sequence_flag"]]), "s_uint8")
         ispdat.write_key(
             18,
             14,
@@ -35,7 +35,7 @@ class L0Writers:
             "uint16",
         )
         ispdat.write_key(32, 16, np.asarray(source["/conditions/packet_data_length"].data), "uint8")
-        ispdat.write_key(49, 7, np.asarray(source.attrs["packet_category"]), "s_uint8")
+        ispdat.write_key(49, 7, np.asarray([source.attrs["packet_category"]]), "s_uint8")
         ispdat.write_key(56, 8, np.asarray(source["/conditions/service_packet_type"].data), "uint8")
         ispdat.write_key(
             64,

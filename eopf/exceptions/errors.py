@@ -175,6 +175,10 @@ class AccessorInvalidMode(AccessorError):
     """Raised when opening an accessor in an invalid mode"""
 
 
+class AccessorInvalidMappingParameters(AccessorError):
+    """Raised when parameters comming from mapping are invalid"""
+
+
 """
 Logging Exceptions
 """

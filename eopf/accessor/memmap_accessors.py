@@ -10,6 +10,7 @@ from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus, EOAccessor
 from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap, MultipleFileMemMap
 from eopf.exceptions.errors import (
+    AccessorInvalidMappingParameters,
     AccessorInvalidMode,
     AccessorRetrieveError,
     MissingArgumentError,
@@ -396,9 +397,7 @@ class MemMapToAttrAccessor(EOAccessor):
     def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__(url)
         self.url = url  # path to the product dir
-
         self._log = EOLogging().get_logger()
-        self._dat_attrs: Dict[str, Any] = {}
 
     def open(self, mode: str = "r", **kwargs: Any) -> None:
 
@@ -412,8 +411,8 @@ class MemMapToAttrAccessor(EOAccessor):
 
         # check the existence of the product when reading
         if mode == "r":
-            if not Path(self.url).is_dir():
-                raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
+            if not Path(self.url).exists():
+                raise IOError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
             else:
                 super().open(mode=mode)
         else:
@@ -429,22 +428,25 @@ class MemMapToAttrAccessor(EOAccessor):
 
         expanded_dat_attr: Dict[str, Any] = {}
 
-        # determine if any formatting is applied after retrieving the data
-        formatter_name, formatter, unformatted_mapping_path = EOFormatterFactory().get_formatter(mapping_path)
-        expanded_dat_attr["formatter"] = formatter
+        try:
+            # determine if any formatting is applied after retrieving the data
+            _, formatter, unformatted_mapping_path = EOFormatterFactory().get_formatter(mapping_path)
+            expanded_dat_attr["formatter"] = formatter
 
-        # split initial config
-        file_regex, slice_tuple, dtype = unformatted_mapping_path.split(self.MAPPING_PATH_DELIMITER)
+            # split initial config
+            file_regex, slice_tuple, dtype = unformatted_mapping_path.split(self.MAPPING_PATH_DELIMITER)
 
-        # determine the file matching the regex from the product
-        file_path_regex = str(Path(self.url).joinpath(file_regex))
-        # we only consider the first match, the regex should be specific enough
-        expanded_dat_attr["file_regex"] = file_regex
-        expanded_dat_attr["file_path"] = next(glob.iglob(file_path_regex), None)
+            # determine the file matching the regex from the product
+            file_path_regex = str(Path(self.url).joinpath(file_regex))
+            # we only consider the first match, the regex should be specific enough
+            expanded_dat_attr["file_regex"] = file_regex
+            expanded_dat_attr["file_path"] = next(glob.iglob(file_path_regex), None)
 
-        expanded_dat_attr["attr_path"] = attr_path
-        expanded_dat_attr["slice"] = slice(*literal_eval(slice_tuple))
-        expanded_dat_attr["dtype"] = self.kwargs["types_mapping"][dtype]
+            expanded_dat_attr["attr_path"] = attr_path
+            expanded_dat_attr["slice"] = slice(*literal_eval(slice_tuple))
+            expanded_dat_attr["dtype"] = self.kwargs["types_mapping"][dtype]
+        except Exception as e:
+            raise AccessorInvalidMappingParameters(f"Mapping parameter due to: {e}")
 
         return expanded_dat_attr
 

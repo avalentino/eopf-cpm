@@ -560,9 +560,6 @@ class MemMapToAttrAccessor(EOAccessor):
                             length_in_bits=dat_attr["slice"].stop - dat_attr["slice"].start,
                             output_type=dat_attr["dtype"],
                         )
-                        if len(retrieved_data) == 0:
-                            raise AccessorRetrieveError(f"Empty data retrieved from {file_path} for {dat_attr}")
-                        # this accessor can only return one element, not a list
                         retrieved_value = retrieved_data[0].compute()
                     except Exception as e:
                         raise AccessorRetrieveError(e)

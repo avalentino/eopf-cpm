@@ -366,6 +366,25 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         memmap_to_att_accessor.open(mode="r", **memmap_kwargs)
         memmap_to_att_accessor["/"]
 
+    # Data can not be retrieved due to invalid start and stop, i.e., -1 to 0
+    with pytest.raises(AccessorRetrieveError):
+        memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
+
+        memmap_kwargs = {
+            "primary_header_length_bytes": 6,
+            "ancillary_header_length_bytes": 0,
+            "packet_length_start_position_bytes": 4,
+            "packet_length_stop_position_bytes": 6,
+            "mapping": {
+                "hh_receive_channel_id": "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-"
+                "059698-annot.dat:(-1,0):scalar_uint8",
+            },
+            "types_mapping": {"scalar_uint8": "s_uint8"},
+        }
+
+        memmap_to_att_accessor.open(mode="r", **memmap_kwargs)
+        memmap_to_att_accessor["/"]
+
 
 """
 MemMap tests

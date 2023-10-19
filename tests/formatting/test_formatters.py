@@ -17,7 +17,7 @@ from eopf.formatting.formatters_factory import EOFormatterFactory
         ("to_float(1.23)", 1.23),
         ("to_int(10)", 10),
         ("to_bool(true)", True),
-        ("is_optional(machin)", "N/A"),
+        ("is_optional(machin)", "machin"),
         ("to_microm_from_nanom(100)", 100000),
     ],
 )

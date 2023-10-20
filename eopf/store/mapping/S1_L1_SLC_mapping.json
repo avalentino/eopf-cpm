@@ -8143,5 +8143,9 @@
        "s1sarl2":"http://www.esa.int/safe/sentinel-1.0/sentinel-1/sar/level-2",
        "gx":"http://www.google.com/kml/ext/2.2",
        "xsi":"http://www.w3.org/2001/XMLSchema-instance"
-    }
+    },
+    "manifest_template_path":{
+      "template_folder":"$EOPF_ROOT/store/templates",
+      "template_name":"S1_L1_GRD_manifest.safe"
+   }
  }

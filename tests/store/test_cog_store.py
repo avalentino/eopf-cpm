@@ -82,10 +82,6 @@ def test_write_cog(OUTPUT_DIR):
 
     # Test setitem
 
-    # Try to set an item when open mode is reading
-    with pytest.raises(NotImplementedError), open_store(cog_store, mode=OpeningMode.OPEN):
-        cog_store["name"] = EOVariable("name", data=[])
-
     # Try to set an item when item type is not EOV, EOG, DataArray
     with pytest.raises(NotImplementedError), open_store(cog_store, mode=OpeningMode.CREATE):
         cog_store["name"] = "incorrect_data_type"
@@ -93,6 +89,9 @@ def test_write_cog(OUTPUT_DIR):
     with open_store(cog_store, mode=OpeningMode.CREATE):
         cog_store["empty_group"] = EOGroup("empty_group")
         assert os.path.isdir(os.path.join(target_dir, "empty_group"))
+    # Try to set an item when open mode is reading
+    with pytest.raises(NotImplementedError), open_store(cog_store, mode=OpeningMode.OPEN):
+        cog_store["name"] = EOVariable("name", data=[])
     with open_store(cog_store, mode=OpeningMode.OPEN):
         assert cog_store.is_group("empty_group")
     # Set EOV with data, open in write mode and use setitem to write them

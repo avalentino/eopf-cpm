@@ -12,6 +12,7 @@ from netCDF4 import Dataset, Group, Variable
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
 from eopf.accessor.zarr import EOZarrAccessor
+from eopf.common import file_utils
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import (
@@ -100,9 +101,15 @@ class EONetCDFAccessor(EOAccessor):
     # docstr-coverage: inherited
     def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
         if mode == OpeningMode.OPEN:
+            if "storage_options" in kwargs:
+                if not file_utils.exists(self.url, **kwargs["storage_options"]):
+                    raise FileNotFoundError(f"File {self.url} not Found")
+            else:
+                if not file_utils.exists(self.url, **dict()):
+                    raise FileNotFoundError(f"File {self.url} not Found")
             sub_accessor = self._open_with_zarr(mode, **kwargs)
             if sub_accessor is not None:
-                self._sub_accessor = self._open_with_zarr(mode, **kwargs)
+                self._sub_accessor = sub_accessor
         elif mode == OpeningMode.CREATE:
             self._sub_accessor = self._open_with_netcdf4py(mode, **kwargs)
         else:

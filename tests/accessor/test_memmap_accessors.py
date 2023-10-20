@@ -1,7 +1,6 @@
 import os
 
 import numpy
-import numpy as np
 import pytest
 
 from eopf.accessor.memmap_accessors import (
@@ -140,7 +139,7 @@ def test_fixed_memmap_open_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
     assert numpy_array.shape[1] == 18
     assert numpy_array.shape[0] == 13635
     print(numpy_array[0])
-    assert np.allclose(numpy_array[0], [0, 0, 30, 170, 0, 0, 67, 251, 0, 3, 190, 187, 30, 170, 1, 83, 17, 122])
+    assert numpy.allclose(numpy_array[0], [0, 0, 30, 170, 0, 0, 67, 251, 0, 3, 190, 187, 30, 170, 1, 83, 17, 122])
     fixed_memmap_accesssor.close()
 
 
@@ -175,7 +174,7 @@ def test_memmap_to_attr(EMBEDED_TEST_DATA_FOLDER: str):
         "types_mapping": {"scalar_uint8": "s_uint8"},
     }
 
-    memmap_to_att_accessor.open(mode="r", **memmap_kwargs)
+    memmap_to_att_accessor.open(mode=OpeningMode.OPEN, **memmap_kwargs)
     assert len(memmap_to_att_accessor["/"].attrs) == 1
     assert memmap_to_att_accessor["/"].attrs["hh_receive_channel_id"] == 0
     memmap_to_att_accessor.close()
@@ -209,7 +208,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
             "types_mapping": {"scalar_uint8": "s_uint8"},
         }
 
-        memmap_to_att_accessor.open(mode="r", **memmap_kwargs)
+        memmap_to_att_accessor.open(**memmap_kwargs)
 
     # Missing conf param primary_header_length_bytes
     with pytest.raises(MissingArgumentError):
@@ -226,7 +225,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
             "types_mapping": {"scalar_uint8": "s_uint8"},
         }
 
-        memmap_to_att_accessor.open(mode="r", **memmap_kwargs)
+        memmap_to_att_accessor.open(**memmap_kwargs)
 
     # Missing conf param ancillary_header_length_bytes
     with pytest.raises(MissingArgumentError):
@@ -243,7 +242,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
             "types_mapping": {"scalar_uint8": "s_uint8"},
         }
 
-        memmap_to_att_accessor.open(mode="r", **memmap_kwargs)
+        memmap_to_att_accessor.open(**memmap_kwargs)
 
     # Missing conf param packet_length_start_position_bytes
     with pytest.raises(MissingArgumentError):
@@ -277,7 +276,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
             "types_mapping": {"scalar_uint8": "s_uint8"},
         }
 
-        memmap_to_att_accessor.open(mode="r", **memmap_kwargs)
+        memmap_to_att_accessor.open(**memmap_kwargs)
 
     # Missing conf param mapping
     with pytest.raises(MissingArgumentError):
@@ -308,7 +307,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
             },
         }
 
-        memmap_to_att_accessor.open(mode="r", **memmap_kwargs)
+        memmap_to_att_accessor.open(**memmap_kwargs)
 
     # Missing invalid open mode w
     with pytest.raises(AccessorInvalidMode):
@@ -346,7 +345,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
             "types_mapping": {"scalar_uint8": "s_uint8"},
         }
 
-        memmap_to_att_accessor.open(mode="r", **memmap_kwargs)
+        memmap_to_att_accessor.open(**memmap_kwargs)
         memmap_to_att_accessor["/"]
 
     # File nothing.dat does not exist
@@ -364,7 +363,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
             "types_mapping": {"scalar_uint8": "s_uint8"},
         }
 
-        memmap_to_att_accessor.open(mode="r", **memmap_kwargs)
+        memmap_to_att_accessor.open(**memmap_kwargs)
         memmap_to_att_accessor["/"]
 
     # Data can not be retrieved due to invalid start and stop, i.e., -1 to 0
@@ -383,7 +382,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
             "types_mapping": {"scalar_uint8": "s_uint8"},
         }
 
-        memmap_to_att_accessor.open(mode="r", **memmap_kwargs)
+        memmap_to_att_accessor.open(**memmap_kwargs)
         memmap_to_att_accessor["/"]
 
 
@@ -539,7 +538,7 @@ def test_memmap_open_var_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
     numpy_array = memmap_accesssor[544:None:-1].data.compute()
     assert numpy_array.shape[1] == 6
     assert numpy_array.shape[0] == 2
-    assert np.allclose(numpy_array[0], [0, 0, 30, 170, 0, 0, 67, 251, 0, 3, 190, 187, 30, 170, 1, 83, 17, 122])
+    assert numpy.allclose(numpy_array[0], [0, 0, 30, 170, 0, 0, 67, 251, 0, 3, 190, 187, 30, 170, 1, 83, 17, 122])
     memmap_accesssor.close()
 
 """
@@ -562,7 +561,7 @@ def test_memmap_open_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
     numpy_array = memmap_accesssor[472:520:48].data.compute()
     assert numpy_array.shape[1] == 6
     assert numpy_array.shape[0] == 2
-    assert np.allclose(numpy_array[0], [101, 0, 0, 0, 0, 0])
+    assert numpy.allclose(numpy_array[0], [101, 0, 0, 0, 0, 0])
     memmap_accesssor.close()
 
 
@@ -698,7 +697,7 @@ def test_s2memmap_open_var_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
     assert numpy_array.shape[1] == 11784
     assert numpy_array.shape[0] == 24
     # testing the first 18 elements only
-    assert np.allclose(numpy_array[0][:18], [113, 0, 134, 0, 0, 0, 197, 0, 102, 54, 105, 0, 113, 0, 134, 0, 0, 0])
+    assert numpy.allclose(numpy_array[0][:18], [113, 0, 134, 0, 0, 0, 197, 0, 102, 54, 105, 0, 113, 0, 134, 0, 0, 0])
     memmap_accesssor.close()
 
 
@@ -719,7 +718,7 @@ def test_s2memmap_open_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
     numpy_array = memmap_accesssor[472:520:48].data.compute()
     assert numpy_array.shape[1] == 6
     assert numpy_array.shape[0] == 24
-    assert np.allclose(numpy_array[0], [0, 0, 0, 197, 0, 102])
+    assert numpy.allclose(numpy_array[0], [0, 0, 0, 197, 0, 102])
     memmap_accesssor.close()
 
 

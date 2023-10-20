@@ -1,8 +1,8 @@
 import errno
 import glob
 import os
-from pathlib import Path
-from typing import TYPE_CHECKING, Any, Dict, Iterator, MutableMapping
+from pathlib import Path, PurePath
+from typing import TYPE_CHECKING, Any, Dict, Iterator, MutableMapping, Optional
 
 import numpy as np
 
@@ -17,6 +17,8 @@ from eopf.exceptions.errors import (
     AccessorRetrieveError,
     MissingArgumentError,
 )
+from eopf.formatting import EOFormatterFactory
+from eopf.formatting.abstract import EOAbstractFormatter
 from eopf.logging.log import EOLogging
 from eopf.product import EOVariable
 
@@ -387,11 +389,73 @@ class FixedMemMapAccessor(EOAccessor):
             self._target_type = conf["target_type"]
 
 
+class DatAttr:
+
+    MAPPING_PATH_DELIMITER = ":"
+
+    def __init__(
+        self,
+        mapping_path: str,
+        attr_path: PurePath,
+        types_mapping: Dict[str, Any],
+        product_path: str,
+    ) -> None:
+
+        from ast import literal_eval
+
+        self._formatter: Optional[EOAbstractFormatter]
+        self._file_regex: str
+        self._file_path: str
+        self._attr_path: PurePath = attr_path
+        self._slice: slice
+        self._dtype: str
+
+        try:
+            # determine if any formatting is applied after retrieving the data
+            _, self._formatter, unformatted_mapping_path = EOFormatterFactory().get_formatter(mapping_path)
+
+            # split initial config
+            self._file_regex, slice_tuple, dtype = unformatted_mapping_path.split(self.MAPPING_PATH_DELIMITER)
+
+            # determine the file matching the regex from the product
+            # we only consider the first match, the regex should be specific enough
+            file_path_regex = str(Path(product_path).joinpath(self._file_regex))
+            self._file_path = next(glob.iglob(file_path_regex), "null")
+
+            self._slice = slice(*literal_eval(slice_tuple))
+            self._dtype = types_mapping[dtype]
+        except Exception as e:
+            raise AccessorInvalidMappingParameters(f"Mapping parameter due to: {e}")
+
+    @property
+    def formatter(self) -> Optional[EOAbstractFormatter]:
+        return self._formatter
+
+    @property
+    def file_regex(self) -> str:
+        return self._file_regex
+
+    @property
+    def file_path(self) -> str:
+        return self._file_path
+
+    @property
+    def attr_path(self) -> PurePath:
+        return self._attr_path
+
+    @property
+    def slice(self) -> slice:
+        return self._slice
+
+    @property
+    def dtype(self) -> str:
+        return self._dtype
+
+
 @EOAccessorFactory.register_accessor("MemMapToAttrAccessor")
 class MemMapToAttrAccessor(EOAccessor):
 
     DAT_FILE_IDENTIFIER = ".dat"
-    MAPPING_PATH_DELIMITER = ":"
     ATTR_PATH_DELIMITER = "/"
     MANDATORY_CONFIG_PARAMS = [
         "mapping",
@@ -429,36 +493,23 @@ class MemMapToAttrAccessor(EOAccessor):
     def close(self) -> None:
         return super().close()
 
-    def _parse_dat_attr(self, mapping_path: str, attr_path: str) -> Dict[str, Any]:
-        from ast import literal_eval
+    def _extract_dat_attrs(self, dict_attrs: Dict[str, Any], attr_path: PurePath) -> list[DatAttr]:
+        """
+        This method recursively find dat attrs among the dict of attrs and adds them to a list
 
-        from eopf.formatting import EOFormatterFactory
+        Parameters
+        ----------
+        dict_attrs: Dict[str, Any]
+            dict of attrs containing dat attrs
 
-        expanded_dat_attr: Dict[str, Any] = {}
+        attr_path: PurePath
+            target path of the attr
 
-        try:
-            # determine if any formatting is applied after retrieving the data
-            _, formatter, unformatted_mapping_path = EOFormatterFactory().get_formatter(mapping_path)
-            expanded_dat_attr["formatter"] = formatter
-
-            # split initial config
-            file_regex, slice_tuple, dtype = unformatted_mapping_path.split(self.MAPPING_PATH_DELIMITER)
-
-            # determine the file matching the regex from the product
-            file_path_regex = str(Path(self.url).joinpath(file_regex))
-            # we only consider the first match, the regex should be specific enough
-            expanded_dat_attr["file_regex"] = file_regex
-            expanded_dat_attr["file_path"] = next(glob.iglob(file_path_regex), None)
-
-            expanded_dat_attr["attr_path"] = attr_path
-            expanded_dat_attr["slice"] = slice(*literal_eval(slice_tuple))
-            expanded_dat_attr["dtype"] = self.kwargs["types_mapping"][dtype]
-        except Exception as e:
-            raise AccessorInvalidMappingParameters(f"Mapping parameter due to: {e}")
-
-        return expanded_dat_attr
-
-    def _extract_dat_attrs(self, dict_attrs: Dict[str, Any], attr_path: Path) -> list[Dict[str, Any]]:
+        Return
+        ----------
+        list[DatAttr]
+            list of dat attrs
+        """
 
         list_dat_attrs = []
         for k in dict_attrs:
@@ -469,37 +520,71 @@ class MemMapToAttrAccessor(EOAccessor):
                     # add subdicts only when the contain some relevant keys
                     list_dat_attrs.extend(sub_dict_attrs)
             elif isinstance(dict_attrs[k], str) and self.DAT_FILE_IDENTIFIER in dict_attrs[k]:
-                list_dat_attrs.append(self._parse_dat_attr(dict_attrs[k], str(attr_path.joinpath(k))))
+                cur_attr_path = attr_path.joinpath(k)
+                dat_attr = DatAttr(dict_attrs[k], cur_attr_path, self.kwargs["types_mapping"], self.url)
+                list_dat_attrs.append(dat_attr)
 
         return list_dat_attrs
 
-    def _dict_add(self, dict: Dict[str, Any], dict_path: list[str], value: Any) -> Dict[str, Any]:
+    def _dict_update(self, dict: Dict[str, Any], path: PurePath, value: Any) -> Dict[str, Any]:
+        """
+        This method recursively add a key value pair in dictionary at a specific path
 
-        if len(dict_path) > 1:
-            k = dict_path.pop(0)
+        Parameters
+        ----------
+        dict: Dict[str, Any]
+            input dictionary
+
+        path: PurePath
+            a key path
+
+        value: Any
+            the value to be added at dict_path
+
+        Return
+        ----------
+        Dict[str, Any]
+            updated dictionary
+        """
+
+        if len(path.parts) > 1:
+            k = path.parts[0]
+            sub_path = PurePath()
+            for p in path.parts[1:]:
+                sub_path = sub_path.joinpath(p)
             if k not in dict:
                 dict[k] = {}
-            dict[k] = self._dict_add(dict[k], dict_path, value)
-        elif len(dict_path) == 1:
-            k = dict_path.pop(0)
+            dict[k] = self._dict_update(dict[k], sub_path, value)
+        elif len(path.parts) == 1:
+            k = path.parts[0]
             dict[k] = value
         else:
             pass
 
         return dict
 
-    def _index_by_file(self, list_dat_attrs: list[Dict[str, Any]]) -> Dict[str, Any]:
+    def _index_by_file(self, list_dat_attrs: list[DatAttr]) -> Dict[str, list[DatAttr]]:
+        """
+        This method indexes a list of dat attrs per file and returns a dictionary with
+        keys beeing files and values as list of dat attrs
 
-        file_indexed_dat_attrs: Dict[str, Any] = {}
+        Parameters
+        ----------
+        list_dat_attrs: list[DatAttr])
+            list of dat attrs
+
+        Return
+        ----------
+        Dict[str, list[DatAttr]]
+            a dictionary of dat attrs indexed by file
+        """
+
+        file_indexed_dat_attrs: Dict[str, list[DatAttr]] = {}
         for attr in list_dat_attrs:
-            attr_file_path = attr["file_path"]
-            if attr_file_path in file_indexed_dat_attrs.keys():
-                attr.pop("file_path")
-                file_indexed_dat_attrs[attr_file_path].append(attr)
-
+            if attr.file_path in file_indexed_dat_attrs.keys():
+                file_indexed_dat_attrs[attr.file_path].append(attr)
             else:
-                attr.pop("file_path")
-                file_indexed_dat_attrs[attr_file_path] = [attr]
+                file_indexed_dat_attrs[attr.file_path] = [attr]
 
         return file_indexed_dat_attrs
 
@@ -523,7 +608,7 @@ class MemMapToAttrAccessor(EOAccessor):
         from eopf.product.eo_group import EOGroup
 
         # get list of dat attrs
-        list_dat_attrs = self._extract_dat_attrs(self.kwargs["mapping"], Path(self.ATTR_PATH_DELIMITER))
+        list_dat_attrs = self._extract_dat_attrs(self.kwargs["mapping"], PurePath())
 
         # index .dat attrs by file, for efficient memory use
         file_indexed_dat_attrs = self._index_by_file(list_dat_attrs)
@@ -533,23 +618,22 @@ class MemMapToAttrAccessor(EOAccessor):
 
         # iterate over all files
         for file_path in file_indexed_dat_attrs.keys():
-            if file_path is None:
+            if file_path == "null":
                 from eopf.formatting.basic_formatters import IsOptional
 
                 # iterate over all dat attrs which could not be retrieved
                 for dat_attr in file_indexed_dat_attrs[file_path]:
-                    if type(dat_attr["formatter"]) is IsOptional:
+                    if type(dat_attr.formatter) is IsOptional:
                         # if the file does not exist and is declared as optional add it to attr
 
                         # just follow the is_optional convetion for specifying no data
-                        retrieved_value = dat_attr["formatter"].format(None)
+                        retrieved_value = dat_attr.formatter.format(None)
 
                         # add retrieved value to eog attrs at the specific attr_path
-                        attr_path_list = dat_attr["attr_path"].split(self.ATTR_PATH_DELIMITER)[1:]
-                        self._dict_add(eog_attrs, attr_path_list, retrieved_value)
+                        self._dict_update(eog_attrs, dat_attr.attr_path, retrieved_value)
                     else:
                         raise AccessorRetrieveError(
-                            f"No file match for {dat_attr['attr_path']} with regex {dat_attr['file_regex']} under {self.url}",  # noqa
+                            f"No file match for {dat_attr.attr_path} with regex {dat_attr.file_regex} under {self.url}",  # noqa
                         )
             else:
                 # create a memmap for each file and retrieve all requested data from it
@@ -565,21 +649,20 @@ class MemMapToAttrAccessor(EOAccessor):
                     # iterate over all .dat attr to be retrieved from currnet file
                     try:
                         retrieved_data = memmap.parse_key(
-                            offset_in_bits=dat_attr["slice"].start,
-                            length_in_bits=dat_attr["slice"].stop - dat_attr["slice"].start,
-                            output_type=dat_attr["dtype"],
+                            offset_in_bits=dat_attr.slice.start,
+                            length_in_bits=dat_attr.slice.stop - dat_attr.slice.start,
+                            output_type=dat_attr.dtype,
                         )
                         retrieved_value = retrieved_data[0].compute()
                     except Exception as e:
                         raise AccessorRetrieveError(e)
 
                     # apply any formatting if necessary
-                    if dat_attr["formatter"] is not None:
-                        retrieved_value = dat_attr["formatter"].format(retrieved_value)
+                    if dat_attr.formatter is not None:
+                        retrieved_value = dat_attr.formatter.format(retrieved_value)
 
                     # add retrieved value to eog attrs at the specific attr_path
-                    attr_path_list = dat_attr["attr_path"].split(self.ATTR_PATH_DELIMITER)[1:]
-                    self._dict_add(eog_attrs, attr_path_list, retrieved_value)
+                    self._dict_update(eog_attrs, dat_attr.attr_path, retrieved_value)
 
                 memmap.reset()
                 del memmap

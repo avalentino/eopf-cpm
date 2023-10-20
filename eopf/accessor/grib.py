@@ -17,7 +17,8 @@ from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import EOReadOnlyAccessor
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import AccessorNotOpenError
-from eopf.product import EOGroup, EOVariable
+from eopf.product import EOVariable
+from eopf.product.eo_group import EOGroup
 from eopf.product.utils import downsplit_eo_path
 
 if TYPE_CHECKING:  # pragma: no cover

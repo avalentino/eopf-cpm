@@ -103,6 +103,8 @@ class EOSafeStore(EOProductStore):
         mapping_factory: Optional[EOMappingFactory] = None,
         parameters_transformations: Optional[list[tuple[str, Callable[["EOObject", Any], "EOObject"]]]] = None,
         reverse_parameters_transformations: Optional[list[tuple[str, Callable[["EOObject", Any], "EOObject"]]]] = None,
+        *args: Any,
+        **kwargs: Any,
     ) -> None:
         self.LOGGER = EOLogging().get_logger("eopf.store.safe")
         if accessor_factory is None:
@@ -120,7 +122,7 @@ class EOSafeStore(EOProductStore):
         else:
             self._reverse_parameters_transformations = reverse_parameters_transformations
         # FIXME Need to think of a way to manage urlak ospath on windows. Especially with the path in the json.
-        super().__init__(url)
+        super().__init__(url, *args, **kwargs)
         self._mapping_manager = SafeMappingManager(
             url,
             self._accessor_factory,

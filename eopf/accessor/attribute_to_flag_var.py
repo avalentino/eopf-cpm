@@ -94,7 +94,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
 
     @unformatable_method()
     def __setitem__(self, key: str, value: EOObject) -> None:
-        from eopf.product.eo_group import EOGroup
+        from eopf.product import EOGroup
 
         if self.store is None:
             raise AccessorNotOpenError()

@@ -63,8 +63,8 @@ class EOZarrStore(EOProductStore):
     """
 
     # docstr-coverage: inherited
-    def __init__(self, url: str) -> None:
-        super().__init__(url)
+    def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
+        super().__init__(url, *args, **kwargs)
         self._sub_accessor: Optional[EOZarrAccessor] = None
         # docstr-coverage: inherited
 

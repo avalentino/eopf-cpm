@@ -39,8 +39,8 @@ class EONetCDFStore(EOProductStore):
     """
 
     # docstr-coverage: inherited
-    def __init__(self, url: str) -> None:
-        super().__init__(url)
+    def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
+        super().__init__(url=url, *args, **kwargs)
         # Define the whole module LOGGER, sub logger of eopf.store
         self.LOGGER = EOLogging().get_logger("eopf.store.netcdf")
         self._sub_accessor: Optional[EONetCDFAccessor] = None

@@ -49,8 +49,8 @@ class EOCogStore(EOProductStore):
     # Wrapper class
     ATTRIBUTES_FILE_NAME = "attrs.json"
 
-    def __init__(self, url: str) -> None:
-        super().__init__(url)
+    def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
+        super().__init__(url, *args, **kwargs)
         self._sub_store: Optional[Union["EOCogStoreLOCAL", "EOCogStoreCloud"]] = None
 
     def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:

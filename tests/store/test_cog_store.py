@@ -129,7 +129,7 @@ def test_write_cog(OUTPUT_DIR):
 )
 def test_s3_reading_cog_store(dask_client_all, store: type, path: str, storage_options: dict[str, Any]):
     cog_store = store(path)
-    product = EOProduct("s3_test_product", storage=cog_store)
+    product = EOProduct("s3_test_product", storage_driver=cog_store)
     with product.open(storage_options=storage_options):
         product.load()
         print(*product)

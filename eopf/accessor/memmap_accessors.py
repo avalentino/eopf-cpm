@@ -518,7 +518,7 @@ class MemMapToAttrAccessor(EOAccessor):
         ----------
         EOVariable
         """
-        from eopf.product.eo_group import EOGroup
+        from eopf.product import EOGroup
 
         dat_attrs = self._parse_attr_dict(self._attrs_mapping)
         eog: EOGroup = EOGroup("product_metadata", attrs=dat_attrs)

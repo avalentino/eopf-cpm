@@ -9,7 +9,7 @@ import pytest
 from hypothesis import strategies as st
 
 from eopf.product import EOProduct, EOVariable
-from eopf.product.eo_container import EOContainer
+from eopf.product.eo_group import EOGroup
 from eopf.product.utils import EOVarScaleMaskConfig
 from tests.data_retrieval import TEST_DATA_PATH, TEST_ONLY_ONE_PRODUCT
 
@@ -98,7 +98,7 @@ def compute_tree_structure(tree) -> dict:
     return _compute_rec(root)
 
 
-def assert_contain(container: EOContainer, path: str, expect_type, path_offset="/") -> None:
+def assert_contain(container: EOGroup, path: str, expect_type, path_offset="/") -> None:
     obj = container[path]
     assert obj.path == path_offset + path
     assert obj.name == path.rpartition("/")[2]

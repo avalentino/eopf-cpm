@@ -16,7 +16,7 @@ from eopf.product.utils import join_eo_path
 from eopf.store import EOProductStore, StorageStatus
 
 if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_container import EOContainer
+    from eopf.product.eo_group import EOGroup
     from eopf.product.eo_product import EOProduct
 
 
@@ -42,11 +42,11 @@ class EOObject(EOAbstract):
     def __init__(
         self,
         name: str,
-        parent: "Optional[EOContainer]" = None,
+        parent: "Optional[EOGroup]" = None,
         dims: tuple[str, ...] = tuple(),
     ) -> None:
         self._name: str = ""
-        self._parent: Optional["EOContainer"] = None
+        self._parent: Optional["EOGroup"] = None
         self._repath(name, parent)
         self.assign_dims(dims=dims)
 
@@ -67,7 +67,7 @@ class EOObject(EOAbstract):
         elif not dims and DIMENSIONS_NAME in self.attrs:
             del self.attrs[DIMENSIONS_NAME]
 
-    def _repath(self, name: str, parent: "Optional[EOContainer]") -> None:
+    def _repath(self, name: str, parent: "Optional[EOGroup]") -> None:
         """Set the name, product and relative_path attributes of this EObject.
         This method won't repath the object in a way that result in it being the child of multiple product,
         or at multiple path.
@@ -100,7 +100,10 @@ class EOObject(EOAbstract):
         if self.parent is None:
             warnings.warn("Coordinates can't be retrieved from an EOObject outside an EOProduct")
             return MappingProxyType({})
-        coords_group = self.product.coordinates
+        coords_group = self.product.coordinates.get("/")
+        # Product has no coordinates group ?
+        if coords_group is None:
+            return MappingProxyType({})
         coords_list = coords_group._find_by_dim(self.dims)
         return MappingProxyType({coord.path: coord for coord in coords_list})
 
@@ -115,7 +118,7 @@ class EOObject(EOAbstract):
         return self._name
 
     @property
-    def parent(self) -> "Optional[EOContainer]":
+    def parent(self) -> "Optional[EOGroup]":
         """
         Parent Container/Product of this object in it's Product.
 
@@ -137,7 +140,7 @@ class EOObject(EOAbstract):
     @property
     def product(self) -> "EOProduct":
         if self.parent is None:
-            raise InvalidProductError("Undefined product")
+            raise InvalidProductError("Undefined parent")
         return self.parent.product
 
     # docstr-coverage: inherited

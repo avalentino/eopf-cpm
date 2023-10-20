@@ -26,7 +26,6 @@ def convert_to_native(obj: Any) -> Any:
         either the obj converted to native Python data type,
         or the obj as received
     """
-
     # check dict
     if isinstance(obj, dict):
         res = {}
@@ -41,6 +40,10 @@ def convert_to_native(obj: Any) -> Any:
     # check numpy
     if isinstance(obj, np.ndarray):
         return [convert_to_native(i) for i in obj.tolist()]
+
+    # check numpy bool_
+    if isinstance(obj, np.bool_):
+        return bool(obj)
 
     # check np int
     if isinstance(obj, (*get_managed_numpy_dtype("int"), int)) and not isinstance(obj, bool):

@@ -24,7 +24,7 @@ import rioxarray
 import xarray
 from rasterio.session import AWSSession
 
-from eopf.common import path_utils
+from eopf.common import file_utils, path_utils
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import StoreNotOpenError
 from eopf.exceptions.errors import EOCogStoreInvalidPathError, EOStoreException
@@ -193,6 +193,10 @@ class EOCogStoreCloud(EOProductStore):
             AWSSession(self._session, endpoint_url=local_cfg["client_kwargs"]["endpoint_url"]),
             AWS_VIRTUAL_HOSTING="False",
         )
+        if mode == OpeningMode.OPEN:
+            if not file_utils.exists(self.url, **self._storage_options):
+                raise FileNotFoundError(f"File {self.url} not Found")
+
         # Load URL, according to target, Standard or ZIP
         if self.url.startswith("zip"):
             # for ZIP, opened with a dict(s3=credentials)
@@ -586,9 +590,10 @@ class EOCogStoreLOCAL(EOProductStore):
             self._opened = True
         else:
             raise ValueError("Unsuported mode, only OPEN or CREATE")
-        # Make sure that URL is path to a dir
-        if os.path.isfile(self.url):
-            raise ValueError(f"{self.url} should be path to a directory")
+        # Make sure that URL exists
+        if mode == OpeningMode.OPEN and not file_utils.exists(self.url):
+            raise FileNotFoundError(f"File {self.url} not found")
+
         # Create output folder hierarchy if it doesn't exist (Only on write mode)
         if mode == OpeningMode.CREATE and not os.path.isdir(self.url):
             os.makedirs(self.url, exist_ok=True)

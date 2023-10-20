@@ -3445,19 +3445,8 @@
          "item_format": "MemMapToAttrAccessor",
          "accessor_config": {
             "mapping": "other_metadata",
-             "types_mapping": "l0_mapping/types",
-	     "packet_length_bytes": 36
-         }
-      },
-      {
-         "short_name": "processing_history",
-         "target_path": "",
-         "source_path": "manifest.safe:conditions",
-         "item_format": "xmlmetadata",
-         "accessor_config": {
-            "mapping": "processing_history",
-            "namespaces": "namespaces",
-            "path_template": "manifest_template_path"
+            "types_mapping": "l0_mapping/types",
+            "packet_length_bytes": 36
          }
       }
    ],

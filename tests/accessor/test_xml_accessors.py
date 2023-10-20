@@ -16,6 +16,7 @@ from eopf.accessor import (
 )
 from eopf.accessor.conveniences import open_accessor
 from eopf.common import env_utils
+from eopf.common.constants import OpeningMode
 from eopf.exceptions.errors import AccessorNotOpenError, MissingArgumentError
 from eopf.product import EOGroup, EOVariable
 
@@ -187,7 +188,7 @@ def test_xml_tiepoints_accessor(EMBEDED_TEST_DATA_FOLDER, mapping, ul, dummy_arr
     with pytest.raises(MissingArgumentError):
         tp_accessor.open()
     # No effects
-    tp_accessor.open(mode="w")
+    tp_accessor.open(mode=OpeningMode.CREATE)
     tp_accessor[""] = EOVariable()
     # error not open
     with pytest.raises(AccessorNotOpenError):
@@ -344,7 +345,7 @@ def test_write_manifest(EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR):
     with env_utils.env_context_eopf():
         with open_accessor(
             manifest,
-            mode="w",
+            mode=OpeningMode.CREATE,
             path_template={
                 "template_folder": EMBEDED_TEST_DATA_FOLDER,
                 "template_name": "xml_manifest_template.xml",
@@ -400,7 +401,7 @@ def test_xml_multi_files_accessor(EMBEDED_TEST_DATA_FOLDER, xpath, source_order,
     accessor = XMLMultipleFilesAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "xmlmultifiles", "s1*.xml"))
     with open_accessor(
         accessor,
-        mode="r",
+        mode=OpeningMode.OPEN,
         source_order=source_order,
         target_type=target_type,
     ):
@@ -422,7 +423,7 @@ def test_xml_multi_files_error_cases(EMBEDED_TEST_DATA_FOLDER):
         accessor = XMLMultipleFilesAccessor("")
     with pytest.raises(NotImplementedError):
         accessor = XMLMultipleFilesAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "xmlmultifiles", "s1*.xml"))
-        accessor.open(mode="w")
+        accessor.open(mode=OpeningMode.CREATE)
     with pytest.raises(TypeError):
         accessor = XMLMultipleFilesAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "xmlmultifiles", "s1*.xml"))
-        accessor.open(mode="r")
+        accessor.open(mode=OpeningMode.OPEN)

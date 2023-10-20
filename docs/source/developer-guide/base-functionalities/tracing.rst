@@ -1,5 +1,5 @@
 Tracing
-=======
+========
 
 The tracing module provides two functions for basic tracing and continuous tracing.
 

@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover
 
 
 # Must match xarray zarr one for cross compatibility.
-_DIMENSIONS_NAME = zarr.DIMENSION_KEY
+DIMENSIONS_NAME = zarr.DIMENSION_KEY
 
 
 class EOObject(EOAbstract):
@@ -63,9 +63,9 @@ class EOObject(EOAbstract):
             dimensions to assign
         """
         if dims:
-            self.attrs[_DIMENSIONS_NAME] = dims
-        elif not dims and _DIMENSIONS_NAME in self.attrs:
-            del self.attrs[_DIMENSIONS_NAME]
+            self.attrs[DIMENSIONS_NAME] = dims
+        elif not dims and DIMENSIONS_NAME in self.attrs:
+            del self.attrs[DIMENSIONS_NAME]
 
     def _repath(self, name: str, parent: "Optional[EOContainer]") -> None:
         """Set the name, product and relative_path attributes of this EObject.
@@ -107,7 +107,7 @@ class EOObject(EOAbstract):
     @property
     def dims(self) -> tuple[str, ...]:
         """tuple[str, ...]: dimensions"""
-        return tuple(self.attrs.get(_DIMENSIONS_NAME, tuple()))
+        return tuple(self.attrs.get(DIMENSIONS_NAME, tuple()))
 
     # docstr-coverage: inherited
     @property

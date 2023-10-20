@@ -6,6 +6,7 @@ from typing import Any, Callable, Optional, Union
 
 import fsspec
 
+from eopf.common.constants import OpeningMode
 from eopf.product import EOProduct
 from eopf.store.zarr import EOZarrStore
 
@@ -44,7 +45,7 @@ def _retrieve_product(storage: str, **store_params: Any) -> Optional[EOProduct]:
 
     _, name = fsspec.core.split_protocol(storage)
     try:
-        return EOProduct(name, store).open(mode="r", **store_params)
+        return EOProduct(name, store).open(mode=OpeningMode.OPEN, **store_params)
     except Exception as e:
         logger.debug(f"The breakpoint is not found due to: {e}")
         return None
@@ -67,9 +68,9 @@ def _write_product(product: EOProduct, storage: str, **store_params: Any) -> EOP
     EOProduct
     """
     store = EOZarrStore(storage)
-    with product.open(mode="w", storage=store, **store_params):
+    with product.open(mode=OpeningMode.CREATE, storage=store, **store_params):
         product.write()
-    return EOProduct(product.name, store).open(mode="r", **store_params)
+    return EOProduct(product.name, store).open(mode=OpeningMode.OPEN, **store_params)
 
 
 def eopf_breakpoint(

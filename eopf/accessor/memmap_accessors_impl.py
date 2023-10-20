@@ -128,7 +128,7 @@ class MultipleFileMemMap:
         # Mark as loaded
         self._loaded = True
 
-    def load_packets(self, url: str, sl: slice, dtype: Any = np.dtype("B")) -> Any:
+    def _load_packets(self, url: str, sl: slice, dtype: Any = np.dtype("B")) -> Any:
         """
         load those packets
         """
@@ -137,7 +137,7 @@ class MultipleFileMemMap:
             length_to_load_bytes = int(np.sum(self._packet_length_per_file_bytes[url][sl.start : sl.stop]))
             return np.fromfile(f, dtype=dtype, count=length_to_load_bytes, offset=offset_in_file_bytes)
 
-    def load_chunk(
+    def _load_chunk(
         self,
         url: str,
         start_byte: int,
@@ -159,7 +159,7 @@ class MultipleFileMemMap:
                 nb_packets,
                 dtype=output_type,
             )
-        buffer = self.load_packets(url, sl, dtype=np.dtype("B"))
+        buffer = self._load_packets(url, sl, dtype=np.dtype("B"))
         offset_buffer = start_byte
         if count_byte < 0:
             for p in range(nb_packets):
@@ -190,9 +190,9 @@ class MultipleFileMemMap:
 
     def parse_key(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Any:
         if not self._loaded:
-            raise IOError(f"Files are not loaded {self.urls[0]}!")
+            self.load_buffer()
         chunks: List[Any] = []
-        loader = dask.delayed(self.load_chunk)
+        loader = dask.delayed(self._load_chunk)
         nb_packet_cache: int = EOPFConfiguration().__getattr__(PACKET_CACHE_SIZE_PARAM_NAME)
         if output_type == "var_bytearray":
 

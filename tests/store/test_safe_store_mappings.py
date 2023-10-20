@@ -5,6 +5,7 @@ from typing import Any, List
 import pytest
 from pytest_lazyfixture import lazy_fixture
 
+from eopf.common.constants import OpeningMode
 from eopf.product import EOProduct
 from eopf.product.eo_object import EOObject
 from eopf.store import EOProductStore
@@ -561,7 +562,7 @@ def test_eop_write(
     source_product = EOProduct("", storage=source_store, mapping_factory=mapping_factory)
     source_product.open()
     source_product.load()
-    with source_product.open(storage=target_store, mode="w") as eop:
+    with source_product.open(storage=target_store, mode=OpeningMode.CREATE) as eop:
         eop.write()
 
     # check the product has been written

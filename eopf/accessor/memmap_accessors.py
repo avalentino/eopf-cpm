@@ -9,7 +9,9 @@ import numpy as np
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus, EOAccessor
 from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap, MultipleFileMemMap
+from eopf.common.constants import OpeningMode
 from eopf.exceptions.errors import (
+    AccessorError,
     AccessorInvalidMappingParameters,
     AccessorInvalidMode,
     AccessorRetrieveError,
@@ -46,7 +48,7 @@ class MemMapAccessor(EOAccessor):
         self.url = url
         self._target_type = None
 
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
         try:
             self._target_type = kwargs["target_type"]
         except KeyError as e:
@@ -55,14 +57,16 @@ class MemMapAccessor(EOAccessor):
         if self._status == AccessorStatus.OPEN:
             return
 
-        if mode == "r" and not os.path.isfile(self.url):
+        if mode == OpeningMode.OPEN and not os.path.isfile(self.url):
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
         super().open(mode=mode)
-        if mode == "r":
+        if mode == OpeningMode.OPEN:
             self._memmap.load_buffer()
-        elif mode == "w":
+        elif mode == OpeningMode.CREATE:
             self._memmap._tobesaved = True
+        else:
+            raise AccessorError(f"Unsupported mode : {mode}")
 
     def close(self) -> None:
         if self._memmap._tobesaved is True:
@@ -169,7 +173,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
             )
         self._target_type = None
 
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
         try:
             self._target_type = kwargs["target_type"]
         except KeyError as e:
@@ -177,17 +181,19 @@ class MultipleFilesMemMapAccessor(EOAccessor):
 
         if self._status == AccessorStatus.OPEN:
             return
-        if len(self._urls) == 0 and mode == "r":
+        if len(self._urls) == 0 and mode == OpeningMode.OPEN:
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
         for url in self._urls:
-            if mode == "r" and not os.path.isfile(url):
+            if mode == OpeningMode.OPEN and not os.path.isfile(url):
                 raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), url)
         super().open(mode=mode)
-        if mode == "r":
+        if mode == OpeningMode.OPEN:
             self._memmap.load_buffer()
-        elif mode == "w":
+        elif mode == OpeningMode.CREATE:
             self._memmap._tobesaved = True
+        else:
+            raise AccessorError(f"Unsupported mode : {mode}")
 
     def close(self) -> None:
         if self._memmap._tobesaved is True:
@@ -283,7 +289,7 @@ class FixedMemMapAccessor(EOAccessor):
         self.url = url
         self._target_type = None
 
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
         try:
             self._target_type = kwargs["target_type"]
         except KeyError as e:
@@ -292,14 +298,16 @@ class FixedMemMapAccessor(EOAccessor):
         if self._status == AccessorStatus.OPEN:
             return
 
-        if mode == "r" and not os.path.isfile(self.url):
+        if mode == OpeningMode.OPEN and not os.path.isfile(self.url):
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
         super().open(mode=mode)
-        if mode == "r":
+        if mode == OpeningMode.OPEN:
             self._memmap.load_buffer()
-        elif mode == "w":
+        elif mode == OpeningMode.CREATE:
             self._memmap._tobesaved = True
+        else:
+            raise AccessorError(f"Unsupported mode : {mode}")
 
     def close(self) -> None:
         if self._memmap._tobesaved is True:
@@ -399,7 +407,7 @@ class MemMapToAttrAccessor(EOAccessor):
         self.url = url  # path to the product dir
         self._log = EOLogging().get_logger()
 
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
 
         # check mandatory config parameterss
         for p in self.MANDATORY_CONFIG_PARAMS:
@@ -410,7 +418,7 @@ class MemMapToAttrAccessor(EOAccessor):
         self.kwargs = kwargs
 
         # check the existence of the product when reading
-        if mode == "r":
+        if mode == OpeningMode.OPEN:
             if not Path(self.url).exists():
                 raise IOError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
             else:
@@ -488,6 +496,7 @@ class MemMapToAttrAccessor(EOAccessor):
             if attr_file_path in file_indexed_dat_attrs.keys():
                 attr.pop("file_path")
                 file_indexed_dat_attrs[attr_file_path].append(attr)
+
             else:
                 attr.pop("file_path")
                 file_indexed_dat_attrs[attr_file_path] = [attr]

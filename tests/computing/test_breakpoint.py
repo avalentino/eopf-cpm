@@ -4,6 +4,7 @@ from unittest import mock
 
 import pytest
 
+from eopf.common.constants import OpeningMode
 from eopf.computing import eopf_breakpoint, eopf_class_breakpoint
 from eopf.computing.breakpoint import BreakMode, _retrieve_product, _write_product
 from eopf.product import EOProduct
@@ -39,7 +40,7 @@ class FakeClass:
 @pytest.fixture
 def fake_retrieve_product(OUTPUT_DIR):
     fake_retrieve_product = init_product("product", storage=os.path.join(OUTPUT_DIR, "fake_retrieve_computing.zarr"))
-    with fake_retrieve_product.open(mode="w"):
+    with fake_retrieve_product.open(mode=OpeningMode.CREATE):
         fake_retrieve_product.write()
         url = fake_retrieve_product.store.url
     return url
@@ -179,7 +180,10 @@ def test_write_product():
     assert open_product.call_count == 2
     assert all(
         ("mode", mode) in kwargs
-        for mode, kwargs in zip(["w", "r"], [c.kwargs.items() for c in open_product.call_args_list])
+        for mode, kwargs in zip(
+            [OpeningMode.CREATE, OpeningMode.OPEN],
+            [c.kwargs.items() for c in open_product.call_args_list],
+        )
     )
     assert write_product.call_count == 1
 

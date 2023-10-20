@@ -8,6 +8,7 @@ import xarray
 from lxml import etree
 from pytest_lazyfixture import lazy_fixture
 
+from eopf.common.constants import OpeningMode
 from eopf.exceptions import (
     EOContainerExistError,
     EOObjectMultipleParentError,
@@ -64,7 +65,7 @@ class EmptyTestStore(EOProductStore):
 def product() -> EOProduct:
     product: EOProduct = init_product("product_name", storage=EmptyTestStore(""))
     product._is_loaded = True
-    with product.open(mode="w"):
+    with product.open(mode=OpeningMode.CREATE):
         product.add_group(
             "measurements/group1",
             dims=("c1", "c2", "group2"),
@@ -108,7 +109,7 @@ def product() -> EOProduct:
 def test_product_store_is_valid():
     product = EOProduct("a_product")
     with pytest.raises(TypeError):
-        product.open(mode="r", storage=1)
+        product.open(mode=OpeningMode.OPEN, storage=1)
 
 
 @pytest.mark.unit
@@ -129,7 +130,7 @@ def test_browse_product(product):
     with (
         patch.object(EmptyTestStore, "iter", return_value=iter(["a", "b"])) as iter_method,
         patch.object(EmptyTestStore, "__getitem__", return_value=EOGroup()),
-        product.open(mode="r"),
+        product.open(mode=OpeningMode.OPEN),
     ):
         assert sorted(["group0", "measurements", "coordinates", "a", "b"]) == sorted([i for i in product])
         assert product.get("a") is not None
@@ -349,7 +350,7 @@ def test_create_product_on_memory():
     product = init_product("product_name")
 
     with pytest.raises(StoreNotDefinedError):
-        product.open(mode="w")
+        product.open(mode=OpeningMode.CREATE)
 
     with pytest.raises(StoreNotDefinedError):
         product._store_key("a key")
@@ -370,7 +371,7 @@ def test_write_product(product):
 
     with (
         patch.object(EmptyTestStore, "__setitem__", side_effect=print_key_val, return_value=None) as mock_method,
-        product.open(mode="w"),
+        product.open(mode=OpeningMode.CREATE),
     ):
         product.write()
 
@@ -391,7 +392,7 @@ def test_load_product(product):
 
     with (
         patch.object(EmptyTestStore, "__getitem__", return_value=(EOGroup())) as mock_method,
-        product.open(mode="r"),
+        product.open(mode=OpeningMode.OPEN),
     ):
         product.load()
 

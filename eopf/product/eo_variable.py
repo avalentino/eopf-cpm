@@ -25,7 +25,7 @@ from eopf.exceptions.errors import (
     EOVariableSubSetError,
 )
 from eopf.product.eo_mixins import EOVariableOperatorsMixin
-from eopf.product.eo_object import _DIMENSIONS_NAME, EOObject
+from eopf.product.eo_object import DIMENSIONS_NAME, EOObject
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_container import EOContainer
@@ -66,9 +66,9 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     ):
         attrs = dict(attrs) if attrs is not None else {}
 
-        from .eo_object import _DIMENSIONS_NAME
+        from .eo_object import DIMENSIONS_NAME
 
-        existing_dims = attrs.pop(_DIMENSIONS_NAME, None)  # ignore data.attrs as if it exists we prefer data.dims
+        existing_dims = attrs.pop(DIMENSIONS_NAME, None)  # ignore data.attrs as if it exists we prefer data.dims
         if isinstance(data, EOVariable):
             data = data._data  # xarray.DataArray
         if isinstance(data, xarray.DataArray):
@@ -105,7 +105,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         # we let our current data to work with their dimensions
         attrs = copy.deepcopy(self.attrs)
-        attrs.pop(_DIMENSIONS_NAME, None)
+        attrs.pop(DIMENSIONS_NAME, None)
         dims = self.dims if len(data.shape) == len(self.dims) else tuple()
         return EOVariable(data=data, attrs=attrs, dims=dims)
 
@@ -578,13 +578,13 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         return len(self._data)
 
     def __str__(self) -> str:
-        from .eo_object import _DIMENSIONS_NAME
+        from .eo_object import DIMENSIONS_NAME
 
         if self.coordinates:
             coordinates = "\n".join(["Coordinates:", *map(lambda x: f"    {x}", self.coordinates.keys())])
         else:
             coordinates = ""
-        attrs = [f"    {key}: {value}" for key, value in self.attrs.items() if key != _DIMENSIONS_NAME]
+        attrs = [f"    {key}: {value}" for key, value in self.attrs.items() if key != DIMENSIONS_NAME]
         if attrs:
             attributes = "\n".join(["Attributes:", *attrs])
         else:

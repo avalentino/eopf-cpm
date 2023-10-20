@@ -1,5 +1,5 @@
 Testing
-=======
+========
 
 For testing purposes we mainly rely on the **pytest** library to develop and run. All tests can be found on the *EOPF-CPM/tests* folder.
 The tests are logically divided into unit and integration tests.

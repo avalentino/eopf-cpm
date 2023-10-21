@@ -2,7 +2,7 @@ import errno
 import glob
 import os
 from pathlib import Path, PurePath
-from typing import TYPE_CHECKING, Any, Dict, Iterator, MutableMapping, Optional
+from typing import TYPE_CHECKING, Any, Dict, Iterator, MutableMapping
 
 import numpy as np
 
@@ -403,7 +403,7 @@ class DatAttr:
 
         from ast import literal_eval
 
-        self._formatter: Optional[EOAbstractFormatter]
+        self._formatters: list[EOAbstractFormatter] = []
         self._file_regex: str
         self._file_path: str
         self._attr_path: PurePath = attr_path
@@ -411,8 +411,11 @@ class DatAttr:
         self._dtype: str
 
         try:
-            # determine if any formatting is applied after retrieving the data
-            _, self._formatter, unformatted_mapping_path = EOFormatterFactory().get_formatter(mapping_path)
+            # recursively determine the possible formatters
+            _, formatter, unformatted_mapping_path = EOFormatterFactory().get_formatter(mapping_path)
+            while formatter is not None:
+                self._formatters.append(formatter)
+                _, formatter, unformatted_mapping_path = EOFormatterFactory().get_formatter(unformatted_mapping_path)
 
             # split initial config
             self._file_regex, slice_tuple, dtype = unformatted_mapping_path.split(self.MAPPING_PATH_DELIMITER)
@@ -428,8 +431,8 @@ class DatAttr:
             raise AccessorInvalidMappingParameters(f"Mapping parameter due to: {e}")
 
     @property
-    def formatter(self) -> Optional[EOAbstractFormatter]:
-        return self._formatter
+    def formatters(self) -> list[EOAbstractFormatter]:
+        return self._formatters
 
     @property
     def file_regex(self) -> str:
@@ -548,17 +551,21 @@ class MemMapToAttrAccessor(EOAccessor):
         """
 
         if len(path.parts) > 1:
+            # key value should be added added in sub dict
             k = path.parts[0]
             sub_path = PurePath()
             for p in path.parts[1:]:
                 sub_path = sub_path.joinpath(p)
             if k not in dict:
                 dict[k] = {}
+            # recurse in sub dict
             dict[k] = self._dict_update(dict[k], sub_path, value)
         elif len(path.parts) == 1:
+            # key value should be added at current level
             k = path.parts[0]
             dict[k] = value
         else:
+            # no key
             pass
 
         return dict
@@ -623,11 +630,17 @@ class MemMapToAttrAccessor(EOAccessor):
 
                 # iterate over all dat attrs which could not be retrieved
                 for dat_attr in file_indexed_dat_attrs[file_path]:
-                    if type(dat_attr.formatter) is IsOptional:
+                    # check if among the formmater we have the is_optional one
+                    is_optional = False
+                    for formatter in dat_attr.formatters:
+                        if type(formatter) is IsOptional:
+                            is_optional = True
+
+                    if is_optional:
                         # if the file does not exist and is declared as optional add it to attr
 
                         # just follow the is_optional convetion for specifying no data
-                        retrieved_value = dat_attr.formatter.format(None)
+                        retrieved_value = IsOptional().format(None)
 
                         # add retrieved value to eog attrs at the specific attr_path
                         self._dict_update(eog_attrs, dat_attr.attr_path, retrieved_value)
@@ -657,9 +670,10 @@ class MemMapToAttrAccessor(EOAccessor):
                     except Exception as e:
                         raise AccessorRetrieveError(e)
 
-                    # apply any formatting if necessary
-                    if dat_attr.formatter is not None:
-                        retrieved_value = dat_attr.formatter.format(retrieved_value)
+                    # recursively apply formatting when needed
+                    while len(dat_attr.formatters) > 0:
+                        formatter = dat_attr.formatters.pop()
+                        retrieved_value = formatter.format(retrieved_value)
 
                     # add retrieved value to eog attrs at the specific attr_path
                     self._dict_update(eog_attrs, dat_attr.attr_path, retrieved_value)
@@ -668,7 +682,6 @@ class MemMapToAttrAccessor(EOAccessor):
                 del memmap
 
         eog: EOGroup = EOGroup("product_metadata", attrs=eog_attrs)
-
         return eog
 
     def __iter__(self) -> Iterator[str]:

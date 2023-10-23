@@ -516,7 +516,9 @@ class FixedMemMap(MultipleFileMemMap):
         )
         self._packet_offset_per_file_bytes[self.url] = np.zeros(self._n_packets_per_file[self.url], dtype="uint")
         self._packet_offset_per_file_bytes[self.url] = range(
-            0, self._n_packets * self.fixed_packet_length_bytes, self.fixed_packet_length_bytes
+            0,
+            self._n_packets * self.fixed_packet_length_bytes,
+            self.fixed_packet_length_bytes,
         )
 
         # End for each url

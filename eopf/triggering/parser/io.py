@@ -27,7 +27,7 @@ class ProductStoreParser(EOTriggeringKeyParser):
         if store_type and not EOStoreFactory.check_product_store_available(store_type):
             errors.append(
                 f"{store_type=} not recognized, should be one of "
-                f"{tuple(EOStoreFactory.get_product_stores_available().keys())}."
+                f"{tuple(EOStoreFactory.get_product_stores_available().keys())}.",
             )
         if errors:
             return None, errors

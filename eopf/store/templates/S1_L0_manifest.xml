@@ -15,8 +15,8 @@
       <metadataSection>Not Available<metadataObject ID="acquisitionPeriod" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Acquisition Period">Not Available<xmlData>Not Available<ns1:acquisitionPeriod>Not Available<ns1:startTime>{{ PRODUCT['properties']['start_datetime'] }}</ns1:startTime>
                      <ns1:stopTime>{{ PRODUCT['properties']['end_datetime'] }}</ns1:stopTime>
                      <ns1:extension>
-                           <ns2:timeANX>Not Available<ns2:startTimeANX>{{ PRODUCT['orbit_reference']['start_datetime_anx'] }}</ns2:startTimeANX>
-                           <ns2:stopTimeANX>{{ PRODUCT['orbit_reference']['stop_datetime_anx'] }}</ns2:stopTimeANX>
+                           <ns2:timeANX>Not Available<ns2:startTimeANX>{{ PRODUCT['start_datetime_anx'] }}</ns2:startTimeANX>
+                           <ns2:stopTimeANX>{{ PRODUCT['stop_datetime_anx'] }}</ns2:stopTimeANX>
                         </ns2:timeANX>
                      </ns1:extension>
                   </ns1:acquisitionPeriod>
@@ -72,8 +72,8 @@
                      <ns1:orbitNumber type="stop">Not Available</ns1:orbitNumber>
                      <ns1:relativeOrbitNumber type="start">{{ PRODUCT['properties']['sat:relative_orbit'] }}</ns1:relativeOrbitNumber>
                      <ns1:relativeOrbitNumber type="stop">Not Available</ns1:relativeOrbitNumber>
-                     <ns1:cycleNumber>{{ PRODUCT['orbit_reference']['cycle_number'] }}</ns1:cycleNumber>
-                     <ns1:phaseIdentifier>{{ PRODUCT['orbit_reference']['phase_identifier'] }}</ns1:phaseIdentifier>
+                     <ns1:cycleNumber>{{ PRODUCT['cycle_number'] }}</ns1:cycleNumber>
+                     <ns1:phaseIdentifier>{{ PRODUCT['phase_identifier'] }}</ns1:phaseIdentifier>
                      <ns1:extension>
                         <ns2:orbitProperties>
                            <ns2:pass>{{ PRODUCT['properties']['sat:orbit_state'] }}</ns2:pass>

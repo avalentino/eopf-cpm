@@ -43,7 +43,12 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
 
     @classmethod
     def create_product(
-        cls, url: str, name: str, attrs: Optional[MutableMapping[str, Any]] = None, type: str = "", strict: bool = False
+        cls,
+        url: str,
+        name: str,
+        attrs: Optional[MutableMapping[str, Any]] = None,
+        type: str = "",
+        strict: bool = False,
     ) -> "EOProduct":
         return EOProduct(name=name, storage=cls(url=url), type=type, strict=strict, attrs=attrs)
 

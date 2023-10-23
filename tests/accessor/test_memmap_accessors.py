@@ -1,7 +1,6 @@
 import os
 
 import numpy
-import numpy as np
 import pytest
 
 from eopf.accessor.memmap_accessors import (
@@ -11,7 +10,12 @@ from eopf.accessor.memmap_accessors import (
     MultipleFilesMemMapAccessor,
 )
 from eopf.common.constants import OpeningMode
-from eopf.exceptions.errors import MissingArgumentError
+from eopf.exceptions.errors import (
+    AccessorInvalidMappingParameters,
+    AccessorInvalidMode,
+    AccessorRetrieveError,
+    MissingArgumentError,
+)
 
 
 @pytest.mark.unit
@@ -135,7 +139,7 @@ def test_fixed_memmap_open_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
     assert numpy_array.shape[1] == 18
     assert numpy_array.shape[0] == 13635
     print(numpy_array[0])
-    assert np.allclose(numpy_array[0], [0, 0, 30, 170, 0, 0, 67, 251, 0, 3, 190, 187, 30, 170, 1, 83, 17, 122])
+    assert numpy.allclose(numpy_array[0], [0, 0, 30, 170, 0, 0, 67, 251, 0, 3, 190, 187, 30, 170, 1, 83, 17, 122])
     fixed_memmap_accesssor.close()
 
 
@@ -156,82 +160,230 @@ def test_fixed_memmap_write_uint16(OUTPUT_DIR):
 
 @pytest.mark.unit
 def test_memmap_to_attr(EMBEDED_TEST_DATA_FOLDER: str):
-    memmap_to_att_accesssor = MemMapToAttrAccessor(
-        os.path.join(
-            EMBEDED_TEST_DATA_FOLDER,
-            "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-059698-annot.dat",
-        ),
-        packet_length_bytes=30,
-    )
-    attr_mapping = {
-        "hh_receive_channel_id": "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-"
-        "059698-annot.dat:(172,176):scalar_uint8",
+    memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
+
+    memmap_kwargs = {
+        "primary_header_length_bytes": 6,
+        "ancillary_header_length_bytes": 0,
+        "packet_length_start_position_bytes": 4,
+        "packet_length_stop_position_bytes": 6,
+        "mapping": {
+            "hh_receive_channel_id": "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-"
+            "059698-annot.dat:(172,176):scalar_uint8",
+        },
+        "types_mapping": {"scalar_uint8": "s_uint8"},
     }
-    memmap_to_att_accesssor.open(types_mapping={"scalar_uint8": "s_uint8"}, mapping=attr_mapping)
-    assert len(memmap_to_att_accesssor["/"].attrs) == 1
-    assert memmap_to_att_accesssor["/"].attrs["hh_receive_channel_id"] == 0
-    memmap_to_att_accesssor.close()
+
+    memmap_to_att_accessor.open(mode=OpeningMode.OPEN, **memmap_kwargs)
+    assert len(memmap_to_att_accessor["/"].attrs) == 1
+    assert memmap_to_att_accessor["/"].attrs["hh_receive_channel_id"] == 0
+    memmap_to_att_accessor.close()
 
 
 @pytest.mark.unit
 def test_memmap_to_attr_properties(EMBEDED_TEST_DATA_FOLDER: str):
-    memmap_to_att_accesssor = MemMapToAttrAccessor(
-        os.path.join(
-            EMBEDED_TEST_DATA_FOLDER,
-            "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-059698-annot.dat",
-        ),
-        packet_length_bytes=30,
-    )
+    memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
 
-    assert not memmap_to_att_accesssor.is_group("")
-    assert memmap_to_att_accesssor.is_variable("")
-    assert len(memmap_to_att_accesssor) == 0
+    assert not memmap_to_att_accessor.is_group("")
+    assert memmap_to_att_accessor.is_variable("")
+    assert len(memmap_to_att_accessor) == 0
 
 
 @pytest.mark.unit
 def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
-    attr_mapping = {
-        "hh_receive_channel_id": "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-"
-        "059698-annot.dat:(172,176):scalar_uint8",
-    }
+
     # File not found
-    with pytest.raises(FileNotFoundError):
-        memmap_to_att_accesssor = MemMapToAttrAccessor(
-            os.path.join(
-                EMBEDED_TEST_DATA_FOLDER,
-                "machin",
-                "Fi9698-annot.dat",
-            ),
-            packet_length_bytes=30,
-        )
-        memmap_to_att_accesssor.open(types_mapping={"scalar_uint8": "s_uint8"}, mapping=attr_mapping)
-    # Missing conf param
+    with pytest.raises(IOError):
+        memmap_to_att_accessor = MemMapToAttrAccessor("/tmp/nothing/")
+
+        memmap_kwargs = {
+            "primary_header_length_bytes": 6,
+            "ancillary_header_length_bytes": 0,
+            "packet_length_start_position_bytes": 4,
+            "packet_length_stop_position_bytes": 6,
+            "mapping": {
+                "hh_receive_channel_id": "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-"
+                "059698-annot.dat:(172,176):scalar_uint8",
+            },
+            "types_mapping": {"scalar_uint8": "s_uint8"},
+        }
+
+        memmap_to_att_accessor.open(**memmap_kwargs)
+
+    # Missing conf param primary_header_length_bytes
     with pytest.raises(MissingArgumentError):
-        memmap_to_att_accesssor = MemMapToAttrAccessor(
-            os.path.join(
-                EMBEDED_TEST_DATA_FOLDER,
-                "Fi9698-annot.dat",
-            ),
-        )
-    # Missing type param
+        memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
+
+        memmap_kwargs = {
+            "ancillary_header_length_bytes": 0,
+            "packet_length_start_position_bytes": 4,
+            "packet_length_stop_position_bytes": 6,
+            "mapping": {
+                "hh_receive_channel_id": "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-"
+                "059698-annot.dat:(172,176):scalar_uint8",
+            },
+            "types_mapping": {"scalar_uint8": "s_uint8"},
+        }
+
+        memmap_to_att_accessor.open(**memmap_kwargs)
+
+    # Missing conf param ancillary_header_length_bytes
     with pytest.raises(MissingArgumentError):
-        mmemmap_to_att_accesssor = MemMapToAttrAccessor(
-            os.path.join(
-                EMBEDED_TEST_DATA_FOLDER,
-                "Fi9698-annot.dat",
-            ),
-            packet_length_bytes=30,
-        )
-        memmap_to_att_accesssor.open(mapping=attr_mapping)
-    # not an attr accessor
-    mmemmap_to_att_accesssor = MemMapToAttrAccessor(
-        os.path.join(
-            EMBEDED_TEST_DATA_FOLDER,
-            "Fi9698-annot.dat",
-        ),
-        packet_length_bytes=30,
-    )
-    mmemmap_to_att_accesssor.write_attrs("", dict())
+        memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
+
+        memmap_kwargs = {
+            "primary_header_length_bytes": 6,
+            "packet_length_start_position_bytes": 4,
+            "packet_length_stop_position_bytes": 6,
+            "mapping": {
+                "hh_receive_channel_id": "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-"
+                "059698-annot.dat:(172,176):scalar_uint8",
+            },
+            "types_mapping": {"scalar_uint8": "s_uint8"},
+        }
+
+        memmap_to_att_accessor.open(**memmap_kwargs)
+
+    # Missing conf param packet_length_start_position_bytes
+    with pytest.raises(MissingArgumentError):
+        memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
+
+        memmap_kwargs = {
+            "primary_header_length_bytes": 6,
+            "ancillary_header_length_bytes": 0,
+            "packet_length_stop_position_bytes": 6,
+            "mapping": {
+                "hh_receive_channel_id": "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-"
+                "059698-annot.dat:(172,176):scalar_uint8",
+            },
+            "types_mapping": {"scalar_uint8": "s_uint8"},
+        }
+
+        memmap_to_att_accessor.open(mode="r", **memmap_kwargs)
+
+    # Missing conf param packet_length_stop_position_bytes
+    with pytest.raises(MissingArgumentError):
+        memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
+
+        memmap_kwargs = {
+            "primary_header_length_bytes": 6,
+            "ancillary_header_length_bytes": 0,
+            "packet_length_start_position_bytes": 4,
+            "mapping": {
+                "hh_receive_channel_id": "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-"
+                "059698-annot.dat:(172,176):scalar_uint8",
+            },
+            "types_mapping": {"scalar_uint8": "s_uint8"},
+        }
+
+        memmap_to_att_accessor.open(**memmap_kwargs)
+
+    # Missing conf param mapping
+    with pytest.raises(MissingArgumentError):
+        memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
+
+        memmap_kwargs = {
+            "primary_header_length_bytes": 6,
+            "ancillary_header_length_bytes": 0,
+            "packet_length_start_position_bytes": 4,
+            "packet_length_stop_position_bytes": 6,
+            "types_mapping": {"scalar_uint8": "s_uint8"},
+        }
+
+        memmap_to_att_accessor.open(mode="r", **memmap_kwargs)
+
+    # Missing conf param types_mapping
+    with pytest.raises(MissingArgumentError):
+        memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
+
+        memmap_kwargs = {
+            "primary_header_length_bytes": 6,
+            "ancillary_header_length_bytes": 0,
+            "packet_length_start_position_bytes": 4,
+            "packet_length_stop_position_bytes": 6,
+            "mapping": {
+                "hh_receive_channel_id": "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-"
+                "059698-annot.dat:(172,176):scalar_uint8",
+            },
+        }
+
+        memmap_to_att_accessor.open(**memmap_kwargs)
+
+    # Missing invalid open mode w
+    with pytest.raises(AccessorInvalidMode):
+
+        memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
+
+        memmap_kwargs = {
+            "primary_header_length_bytes": 6,
+            "ancillary_header_length_bytes": 0,
+            "packet_length_start_position_bytes": 4,
+            "packet_length_stop_position_bytes": 6,
+            "mapping": {
+                "hh_receive_channel_id": "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-"
+                "059698-annot.dat:(172,176):scalar_uint8",
+            },
+            "types_mapping": {"scalar_uint8": "s_uint8"},
+        }
+
+        memmap_to_att_accessor.open(mode="w", **memmap_kwargs)
+
+    # Mapping is missing params, i.e. dtype
+    with pytest.raises(AccessorInvalidMappingParameters):
+
+        memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
+
+        memmap_kwargs = {
+            "primary_header_length_bytes": 6,
+            "ancillary_header_length_bytes": 0,
+            "packet_length_start_position_bytes": 4,
+            "packet_length_stop_position_bytes": 6,
+            "mapping": {
+                "hh_receive_channel_id": "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-"
+                "059698-annot.dat:(172,176)",
+            },
+            "types_mapping": {"scalar_uint8": "s_uint8"},
+        }
+
+        memmap_to_att_accessor.open(**memmap_kwargs)
+        memmap_to_att_accessor["/"]
+
+    # File nothing.dat does not exist
+    with pytest.raises(AccessorRetrieveError):
+        memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
+
+        memmap_kwargs = {
+            "primary_header_length_bytes": 6,
+            "ancillary_header_length_bytes": 0,
+            "packet_length_start_position_bytes": 4,
+            "packet_length_stop_position_bytes": 6,
+            "mapping": {
+                "hh_receive_channel_id": "nothing.dat:(172,176):scalar_uint8",
+            },
+            "types_mapping": {"scalar_uint8": "s_uint8"},
+        }
+
+        memmap_to_att_accessor.open(**memmap_kwargs)
+        memmap_to_att_accessor["/"]
+
+    # Data can not be retrieved due to invalid start and stop, i.e., -1 to 0
+    with pytest.raises(AccessorRetrieveError):
+        memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
+
+        memmap_kwargs = {
+            "primary_header_length_bytes": 6,
+            "ancillary_header_length_bytes": 0,
+            "packet_length_start_position_bytes": 4,
+            "packet_length_stop_position_bytes": 6,
+            "mapping": {
+                "hh_receive_channel_id": "FixedMemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-"
+                "059698-annot.dat:(-1,0):scalar_uint8",
+            },
+            "types_mapping": {"scalar_uint8": "s_uint8"},
+        }
+
+        memmap_to_att_accessor.open(**memmap_kwargs)
+        memmap_to_att_accessor["/"]
 
 
 """
@@ -386,7 +538,7 @@ def test_memmap_open_var_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
     numpy_array = memmap_accesssor[544:None:-1].data.compute()
     assert numpy_array.shape[1] == 6
     assert numpy_array.shape[0] == 2
-    assert np.allclose(numpy_array[0], [0, 0, 30, 170, 0, 0, 67, 251, 0, 3, 190, 187, 30, 170, 1, 83, 17, 122])
+    assert numpy.allclose(numpy_array[0], [0, 0, 30, 170, 0, 0, 67, 251, 0, 3, 190, 187, 30, 170, 1, 83, 17, 122])
     memmap_accesssor.close()
 
 """
@@ -409,7 +561,7 @@ def test_memmap_open_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
     numpy_array = memmap_accesssor[472:520:48].data.compute()
     assert numpy_array.shape[1] == 6
     assert numpy_array.shape[0] == 2
-    assert np.allclose(numpy_array[0], [101, 0, 0, 0, 0, 0])
+    assert numpy.allclose(numpy_array[0], [101, 0, 0, 0, 0, 0])
     memmap_accesssor.close()
 
 
@@ -545,7 +697,7 @@ def test_s2memmap_open_var_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
     assert numpy_array.shape[1] == 11784
     assert numpy_array.shape[0] == 24
     # testing the first 18 elements only
-    assert np.allclose(numpy_array[0][:18], [113, 0, 134, 0, 0, 0, 197, 0, 102, 54, 105, 0, 113, 0, 134, 0, 0, 0])
+    assert numpy.allclose(numpy_array[0][:18], [113, 0, 134, 0, 0, 0, 197, 0, 102, 54, 105, 0, 113, 0, 134, 0, 0, 0])
     memmap_accesssor.close()
 
 
@@ -566,7 +718,7 @@ def test_s2memmap_open_bytearray(EMBEDED_TEST_DATA_FOLDER: str):
     numpy_array = memmap_accesssor[472:520:48].data.compute()
     assert numpy_array.shape[1] == 6
     assert numpy_array.shape[0] == 24
-    assert np.allclose(numpy_array[0], [0, 0, 0, 197, 0, 102])
+    assert numpy.allclose(numpy_array[0], [0, 0, 0, 197, 0, 102])
     memmap_accesssor.close()
 
 

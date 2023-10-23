@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any, Iterator, Optional
 
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import StoreNotOpenError
-from eopf.exceptions.warnings import AlreadyOpen
+from eopf.exceptions.warnings import AlreadyOpen, StoreNotOpen
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -78,7 +78,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
     def close(self) -> None:
         """Close the store"""
         if self._status == StorageStatus.CLOSE:
-            raise StoreNotOpenError("Store must be open before close it")
+            warnings.warn(StoreNotOpen())
         self._status = StorageStatus.CLOSE
 
     @property

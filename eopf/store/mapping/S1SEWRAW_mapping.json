@@ -4078,17 +4078,6 @@
             "namespaces": "namespaces",
             "path_template": "manifest_template_path"
          }
-      },
-      {
-         "short_name": "processing_history",
-         "target_path": "",
-         "source_path": "manifest.safe:conditions",
-         "item_format": "xmlmetadata",
-         "accessor_config": {
-            "mapping": "processing_history",
-            "namespaces": "namespaces",
-            "path_template": "manifest_template_path"
-         }
       }
    ],
    "l0_mapping": {

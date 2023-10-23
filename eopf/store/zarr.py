@@ -106,8 +106,9 @@ class EOZarrStore(EOProductStore):
 
     # docstr-coverage: inherited
     def close(self) -> None:
-        self.sub_accessor.close()
-        self._sub_accessor = None
+        if self.status is StorageStatus.OPEN:
+            self.sub_accessor.close()
+            self._sub_accessor = None
         super().close()
 
     # docstr-coverage: inherited

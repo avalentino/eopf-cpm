@@ -158,7 +158,7 @@ if [ "${SELECTOR#"$CURRENT"}" != "$SELECTOR" -o "$SELECTOR" == "ANY" ]; then
 	run_test "S1_L0_WV" "safe" "zarr" "CONVERT" "COMPARE_L0" "S1_L0_WV and zarr"
 
 	## S1 L0 WV zarr to safe
-	run_test "S1_L0_WC" "zarr" "safe" "INVCONVERT" "CONVERT_ANY" "S1_L0_WV_ZARR"
+	run_test "S1_L0_WV" "zarr" "safe" "INVCONVERT" "CONVERT_ANY" "S1_L0_WV_ZARR"
     fi
     ## S1 L1
     SUBCURRENT="S1_L1"

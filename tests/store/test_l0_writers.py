@@ -18,7 +18,7 @@ def test_s3_l0_writers(OUTPUT_DIR):
         if key == "/conditions/packet_data_length":
             return numpy.full(1, fill_value=30, dtype=uint32)
         if key == "/measurements/user_data":
-            return numpy.full((1, int((240 - 144) / 8)), fill_value=1, dtype=uint8)
+            return numpy.full((1, int((296 - 144) / 8)), fill_value=1, dtype=uint8)
         if key == "/conditions/fep":
             return numpy.full((1, int(144 / 8)), fill_value=1, dtype=uint8)
         return numpy.full(1, fill_value=1, dtype=uint8)

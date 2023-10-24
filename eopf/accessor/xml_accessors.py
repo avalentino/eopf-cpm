@@ -685,6 +685,7 @@ class XMLManifestAccessor(EOAccessor):
                 except Exception as e:
                     self.LOGGER.debug(f"Invalid xpath {xpath} : {e}")
                     data = None
+                    # breakpoint()
                 if data is None:
                     # If xpath cannot be read, check for nested wrapper
                     _, wf, wxpth = EOFormatterFactory().get_formatter(xpath)
@@ -700,7 +701,7 @@ class XMLManifestAccessor(EOAccessor):
                     except Exception as e:
                         self.LOGGER.debug(f"Invalid xpath {wxpth} : {e}")
                     # Else, if there is no nested wrapper and data is empty, return is_optional()
-                    return formatter.format(xpath)
+                    return formatter.format(None)
                 # Return data if found
                 return data
             elif formatter_name == image_size_formatter_name:

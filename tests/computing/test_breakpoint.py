@@ -181,7 +181,8 @@ def test_write_product():
     assert all(
         ("mode", mode) in kwargs
         for mode, kwargs in zip(
-            [OpeningMode.CREATE, OpeningMode.OPEN], [c.kwargs.items() for c in open_product.call_args_list]
+            [OpeningMode.CREATE, OpeningMode.OPEN],
+            [c.kwargs.items() for c in open_product.call_args_list],
         )
     )
     assert write_product.call_count == 1

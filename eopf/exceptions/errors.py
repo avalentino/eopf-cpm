@@ -164,7 +164,19 @@ class AccessorNotOpenError(AccessorError):
 
 
 class AccessorInvalidRequestError(AccessorError):
-    """Raised whan an invalid request is done on an accessor for example non existing path"""
+    """Raised when an invalid request is done on an accessor for example non existing path"""
+
+
+class AccessorRetrieveError(AccessorError):
+    """Raised when retrieving the data via the accessor is failing"""
+
+
+class AccessorInvalidMode(AccessorError):
+    """Raised when opening an accessor in an invalid mode"""
+
+
+class AccessorInvalidMappingParameters(AccessorError):
+    """Raised when parameters comming from mapping are invalid"""
 
 
 """

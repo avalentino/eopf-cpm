@@ -856,7 +856,7 @@ class SafeMappingManager:
                     for element in iter(partition_eo_path(str(config_path))):
                         if dict.get(tmp_dict, element) is None:
                             raise EOSafeStoreInvalidPathError(
-                                f" {element} from {config_path!r} not found in the mapping"
+                                f" {element} from {config_path!r} not found in the mapping",
                             )
                         tmp_dict = dict.get(tmp_dict, element)  # type: ignore
                     accessor_config[config_key] = tmp_dict

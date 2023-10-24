@@ -539,9 +539,9 @@ def test_zarr_open_on_different_fs(
         (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG", S3_CONFIG_REAL),
     ],
 )
-def test_read_real_s3(dask_client_all, store: type, path: str, open_kwargs: dict[str, Any]):
+def test_read_real_s3(dask_client_all, store: Type[EOProductStore], path: str, open_kwargs: dict[str, Any]):
     print(f"Opening : {path}")
-    product = EOProduct("s3_test_product", storage_driver=store(path))
+    product = EOProduct("s3_test_product", storage_driver=store, url=path)
     with product.open(storage_options=open_kwargs):
         product.load()
         print(*product)
@@ -591,9 +591,9 @@ def test_read_real_s3(dask_client_all, store: type, path: str, open_kwargs: dict
         ),
     ],
 )
-def test_read_real_s3_not_found(store: type, path: str, open_kwargs: dict[str, Any]):
+def test_read_real_s3_not_found(store: Type[EOProductStore], path: str, open_kwargs: dict[str, Any]):
     print(f"Opening : {path}")
-    product = EOProduct("s3_test_product", storage=store(path))
+    product = EOProduct("s3_test_product", storage_driver=store, url=path)
     with pytest.raises(FileNotFoundError):
         with product.open(storage_options=open_kwargs):
             print(*product)
@@ -631,7 +631,7 @@ def test_write_real_s3(dask_client_all, w_store: type, w_path: str, w_kwargs: di
         (EOZarrStore, lazy_fixture("S3_OL_1_ZARR"), {}),
     ],
 )
-def test_iterate_variables_and_groups(store_cls, target, store_params):
+def test_iterate_variables_and_groups(store_cls, target: str, store_params):
     store = store_cls
     product = EOProduct("opened_product", storage_driver=store, url=target)
     with product.open(**store_params):

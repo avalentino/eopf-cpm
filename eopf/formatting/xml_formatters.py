@@ -135,8 +135,13 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
         Any:
             Returns the input
         """
-        xml_node, self.namespaces, product_name, safe_namespace, url = packed_data
-        self.safe_namespace = "sentinel-safe" if safe_namespace is None else safe_namespace
+        xml_node, self.namespaces, product_name, url = packed_data
+        # Sentinel 1 OCN products have a specific safe_namespace
+        # contrary to all other products
+        if "_OCN_" in url:
+            self.safe_namespace = "safe"
+        else:
+            self.safe_namespace = "sentinel-safe"
         accu: List[Any] = list()
 
         # determine the product level based on the url of the product

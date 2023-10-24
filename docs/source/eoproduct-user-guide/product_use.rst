@@ -41,7 +41,7 @@ For now the store has to be manually selected and only :py:class:`~eopf.store.sa
     from eopf.product import EOProduct
     # Open a product
     input_product = "<somewhere>/S2A_MSIL1C_20220314T092031_N0400_R093_T35VPH_20220314T093837.SAFE"
-    eoproduct_l1c = EOProduct("S2A_MSIL1C_20220314T092031_N0400_R093_T35VPH_20220314T093837", storage=EOSafeStore(input_product))
+    eoproduct_l1c = EOProduct("S2A_MSIL1C_20220314T092031_N0400_R093_T35VPH_20220314T093837", storage_driver=EOSafeStore, url=input_product)
     eoproduct_l1c
 
 
@@ -59,7 +59,7 @@ Let's create an example of an OLCI L1 product with the same top level structure 
     from eopf.product import EOProduct
     # Create an EOProduct
     # give a name to the EOProduct to be created , the only mondatory field.
-    name = "S3OL1EFR_20221005T144345_0119_073_247_LN1_O_NR.zarr"
+    name = "S3OL1EFR_20221005T144345_0119_073_247_LN1_O_NR"
     olci_l1 = EOProduct(name = name)
     olci_l1
 

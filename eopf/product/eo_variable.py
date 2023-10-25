@@ -28,7 +28,7 @@ from eopf.product.eo_mixins import EOVariableOperatorsMixin
 from eopf.product.eo_object import DIMENSIONS_NAME, EOObject
 
 if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_container import EOContainer
+    from eopf.product.eo_group import EOGroup
 
 
 class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
@@ -59,7 +59,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         self,
         name: str = "",
         data: Optional[Any] = None,
-        parent: Optional["EOContainer"] = None,
+        parent: Optional["EOGroup"] = None,
         attrs: Optional[MutableMapping[str, Any]] = None,
         dims: tuple[str, ...] = tuple(),
         **kwargs: Any,
@@ -535,7 +535,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         Returns
         -------
-        New EOContainer with selected extent and/or measurement variables
+        New EOGroup with selected extent and/or measurement variables
         """
         ref_var: Optional[EOVariable]
         if isinstance(reference, str) and reference:

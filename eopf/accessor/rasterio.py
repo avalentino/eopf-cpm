@@ -51,7 +51,7 @@ class EORasterIOAccessor(EOAccessor):
         self._ref: Optional[xarray.Dataset | xarray.DataArray | list[xarray.Dataset] | bool] = None
 
     def __getitem__(self, key: str) -> Any:
-        from eopf.product.eo_group import EOGroup
+        from eopf.product import EOGroup
         from eopf.product.eo_variable import EOVariable
 
         if self._ref is None:

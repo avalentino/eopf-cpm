@@ -10,7 +10,7 @@ from pytest_lazyfixture import lazy_fixture
 
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import (
-    EOContainerExistError,
+    EOGroupExistError,
     EOObjectMultipleParentError,
     InvalidProductError,
     StoreNotDefinedError,
@@ -19,7 +19,6 @@ from eopf.exceptions import (
 from eopf.exceptions.errors import EOPathError
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product
-from eopf.product.eo_container import EOContainer
 from eopf.product.utils import upsplit_eo_path
 from eopf.store import EOProductStore
 from eopf.store.zarr import EOZarrStore
@@ -63,7 +62,7 @@ class EmptyTestStore(EOProductStore):
 
 @pytest.fixture
 def product() -> EOProduct:
-    product: EOProduct = init_product("product_name", storage=EmptyTestStore(""))
+    product: EOProduct = init_product("product_name", storage_driver=EmptyTestStore, url="")
     product._is_loaded = True
     with product.open(mode=OpeningMode.CREATE):
         product.add_group(
@@ -109,7 +108,7 @@ def product() -> EOProduct:
 def test_product_store_is_valid():
     product = EOProduct("a_product")
     with pytest.raises(TypeError):
-        product.open(mode=OpeningMode.OPEN, storage=1)
+        product.open(mode=OpeningMode.OPEN, storage_driver=1, url="")
 
 
 @pytest.mark.unit
@@ -164,13 +163,13 @@ def test_get_default_file_name_no_extension(product):
 
 @pytest.mark.unit
 def test_invalids_add(product):
-    with pytest.raises(EOContainerExistError):
+    with pytest.raises(EOGroupExistError):
         product.add_variable("measurements/group1/group2/variable_c")
-    with pytest.raises(EOContainerExistError):
+    with pytest.raises(EOGroupExistError):
         product["measurements/group1/group2"].add_variable("variable_d")
-    with pytest.raises(EOContainerExistError):
+    with pytest.raises(EOGroupExistError):
         product.add_group("measurements/group1/group2b")
-    with pytest.raises(EOContainerExistError):
+    with pytest.raises(EOGroupExistError):
         product.measurements["group1"].add_group("group2b")
     with pytest.raises(EOPathError):
         product.add_variable("")
@@ -375,7 +374,7 @@ def test_write_product(product):
     ):
         product.write()
 
-    assert mock_method.call_count == 21
+    assert mock_method.call_count == 22
     assert product._store is not None, "store must be set"
 
     product._store = None
@@ -454,7 +453,7 @@ def test_product_tree(product, capsys):
 def test_hierarchy_html(product: EOProduct):
     tree = etree.HTML(product._repr_html_())
     tree_structure = compute_tree_structure(tree)
-    assert tree_structure == {
+    result_structure = {
         "product_name": {
             "coordinates": {
                 "coord_a": {
@@ -546,6 +545,9 @@ def test_hierarchy_html(product: EOProduct):
             "coords": [],
         },
     }
+    print(tree_structure)
+    print(result_structure)
+    assert tree_structure == result_structure
 
 
 @pytest.mark.unit
@@ -595,7 +597,7 @@ def test_short_name(product, mapping_filename, expected_invalid):
             assert product.add_variable(short_name).path == path
             assert short_name in product
             assert product[short_name].path == path
-            with pytest.raises(EOContainerExistError):
+            with pytest.raises(EOGroupExistError):
                 assert product.add_group(short_name).path == path
             del product[short_name]
         assert product.add_group(short_name).path.strip("/") == path.strip("/")
@@ -621,8 +623,8 @@ def indexable_geo_eoproduct():
     image = product.add_group("measurements/image")
     for i in map(lambda x: f"{x:02d}", range(20)):
         image.add_variable(i, data=np.random.sample(size=(20, 20)))
-    product.coordinates.add_variable("lat", data=range(20))
-    product.coordinates.add_variable("lon", data=range(20))
+    product.coordinates.get("/").add_variable("lat", data=range(20))
+    product.coordinates.get("/").add_variable("lon", data=range(20))
     return product
 
 
@@ -668,7 +670,7 @@ def indexable_geo_eoproduct():
     ],
 )
 def test_indexing_and_filtering(
-    container: EOContainer,
+    container: EOGroup,
     region: Optional[tuple[int, int, int, int]],
     geo_region: Optional[tuple[float, ...]],
     variables: Optional[list[str]],
@@ -717,8 +719,8 @@ def test_determine_pixel_region(testdata_lat, testdata_lon, geo_region, expected
     product = EOProduct("dummy")
     product.add_group("measurements")
     product.add_group("coordinates")
-    product.coordinates.add_variable("lat", testdata_lat, dims=testdata_lat.shape)
-    product.coordinates.add_variable("lon", testdata_lon, dims=testdata_lon.shape)
+    product.coordinates.get("/").add_variable("lat", testdata_lat, dims=testdata_lat.shape)
+    product.coordinates.get("/").add_variable("lon", testdata_lon, dims=testdata_lon.shape)
     ref = product.measurements.add_variable(
         "refl_1",
         np.arange(6 * 5).reshape((6, 5)),
@@ -738,13 +740,13 @@ def test_determine_pixel_region(testdata_lat, testdata_lon, geo_region, expected
 def test_determine_pixel_region_venice(input_data, geo_region, expected):
     input_store = EOZarrStore(input_data)
     input_product = EOProduct("indexable_product", input_store)
-    with input_product.open(storage=input_store):
+    with input_product.open(storage_driver=input_store):
         reference = input_product.measurements.image.oa01_radiance  # type: ignore
         assert reference.attrs["coordinates"].endswith("latitude longitude")
         assert reference.attrs["coordinates"].split(" ")[-2:] == ["latitude", "longitude"]
         assert reference.dims == ("rows", "columns")
-        assert reference.dims == input_product.coordinates.image_grid.latitude.dims  # type: ignore
-        assert reference.dims == input_product.coordinates.image_grid.longitude.dims  # type: ignore
+        assert reference.dims == input_product.coordinates.get("/").image_grid.latitude.dims  # type: ignore
+        assert reference.dims == input_product.coordinates.get("/").image_grid.longitude.dims  # type: ignore
         region = input_product.determine_pixel_region(
             input_product.measurements.image.oa01_radiance,
             geo_region,
@@ -762,7 +764,7 @@ def test_determine_pixel_region_venice(input_data, geo_region, expected):
 )
 def test_subset_product(input_data, region):
     input_store = EOZarrStore(input_data)
-    with EOProduct("product", input_store).open(storage=input_store) as input_product:
+    with EOProduct("product", input_store).open(storage_driver=input_store) as input_product:
         assert cast(EOVariable, input_product.measurements.image.oa01_radiance).has_higher_resolution(None)
         output_product = input_product.subset(
             region,
@@ -781,14 +783,14 @@ def test_subset_geo(input_data, geo_region):
     and that there are no exceptions raised.
     """
     input_store = EOZarrStore(input_data)
-    with EOProduct("product", input_store).open(storage=input_store) as input_product:
+    with EOProduct("product", input_store).open(storage_driver=input_store) as input_product:
         reference = cast(EOVariable, input_product.measurements.image.oa01_radiance)
         assert reference.has_higher_resolution(None)
         assert reference.attrs["coordinates"].endswith("latitude longitude")
         assert reference.attrs["coordinates"].split(" ")[-2:] == ["latitude", "longitude"]
         assert reference.dims == ("rows", "columns")
-        assert reference.dims == input_product.coordinates.image_grid.latitude.dims  # type: ignore
-        assert reference.dims == input_product.coordinates.image_grid.longitude.dims  # type: ignore
+        assert reference.dims == input_product.coordinates.get("/").image_grid.latitude.dims  # type: ignore
+        assert reference.dims == input_product.coordinates.get("/").image_grid.longitude.dims  # type: ignore
         output_product = input_product.subset(
             geo_region=geo_region,
         )
@@ -816,14 +818,14 @@ def S3_VARIABLES():
 )
 def test_subset_variables(input_data, geo_region, variables):
     input_store = EOZarrStore(input_data)
-    with EOProduct("product", input_store).open(storage=input_store) as input_product:
+    with EOProduct("product", input_store).open(storage_driver=input_store) as input_product:
         reference = cast(EOVariable, input_product.measurements.image.oa02_radiance)  # type: ignore
         assert reference.has_higher_resolution(None)
         assert reference.attrs["coordinates"].endswith("latitude longitude")
         assert reference.attrs["coordinates"].split(" ")[-2:] == ["latitude", "longitude"]
         assert reference.dims == ("rows", "columns")
-        assert reference.dims == input_product.coordinates.image_grid.latitude.dims  # type: ignore
-        assert reference.dims == input_product.coordinates.image_grid.longitude.dims  # type: ignore
+        assert reference.dims == input_product.coordinates.get("/").image_grid.latitude.dims  # type: ignore
+        assert reference.dims == input_product.coordinates.get("/").image_grid.longitude.dims  # type: ignore
         output_product = input_product.subset(
             geo_region=geo_region,
             variables=variables,

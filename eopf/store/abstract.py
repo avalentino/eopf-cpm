@@ -50,9 +50,9 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         type: str = "",
         strict: bool = False,
     ) -> "EOProduct":
-        return EOProduct(name=name, storage=cls(url=url), type=type, strict=strict, attrs=attrs)
+        return EOProduct(name=name, storage_driver=cls, url=url, type=type, strict=strict, attrs=attrs)
 
-    def __init__(self, url: str) -> None:
+    def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
         self.url = url
         self._status = StorageStatus.CLOSE
         self._mode: OpeningMode = OpeningMode.OPEN

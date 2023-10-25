@@ -127,8 +127,8 @@ def test_write_cog(OUTPUT_DIR):
     ],
 )
 def test_s3_reading_cog_store(dask_client_all, store: type, path: str, storage_options: dict[str, Any]):
-    cog_store = store(path)
-    product = EOProduct("s3_test_product", storage=cog_store)
+    cog_store = store
+    product = EOProduct("s3_test_product", storage_driver=cog_store, url=path)
     with product.open(storage_options=storage_options):
         product.load()
         print(*product)
@@ -139,7 +139,7 @@ def test_s3_reading_cog_store(dask_client_all, store: type, path: str, storage_o
             product["invalid_key"]
         # Test iter
         expected_top_level_groups = ["conditions", "coordinates", "measurements", "quality"]
-        actual_top_level_groups = [str(x) for x in cog_store.iter("")]
+        actual_top_level_groups = [str(x) for x in product.store.iter("")]
         assert expected_top_level_groups == actual_top_level_groups
 
         # Test len

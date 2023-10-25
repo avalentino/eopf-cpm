@@ -212,8 +212,8 @@ def test_EOQCProcessor_productType(eoqcProcessor):
 )
 def test_create_quality_group(store_type, sample_config_path):
     eoqcProcessor = EOQCProcessor(config_path=sample_config_path)
-    store = EOSafeStore(store_type)
-    product = EOProduct("my_product", storage=store)
+    store = EOSafeStore
+    product = EOProduct("my_product", storage_driver=store, url=store_type)
     empty_product = EOProduct("empty_product")
     with open_store(product):
         eoqcProcessor.run(eoproduct=product, update_attrs=True, write_report=False)
@@ -228,8 +228,8 @@ def test_create_quality_group(store_type, sample_config_path):
     [(lazy_fixture("S3_OL_1_ZIP"), True), (lazy_fixture("S3_OL_1_ZIP"), False)],
 )
 def test_update_attribute(store_type, eoqcProcessor, update_attrs):
-    store = EOSafeStore(store_type)
-    product = EOProduct("my_product", storage=store)
+    store = EOSafeStore
+    product = EOProduct("my_product", storage_driver=store, url=store_type)
     with open_store(product):
         eoqcProcessor.run(eoproduct=product, update_attrs=update_attrs, write_report=False)
         if update_attrs:
@@ -245,8 +245,8 @@ def test_update_attribute(store_type, eoqcProcessor, update_attrs):
     [(lazy_fixture("S3_OL_1_ZIP"))],
 )
 def test_qc_exception(store_type, eoqcProcessor):
-    store = EOSafeStore(store_type)
-    product = EOProduct("my_product", storage=store)
+    store = EOSafeStore
+    product = EOProduct("my_product", storage_driver=store, url=store_type)
     with (
         open_store(product),
         mock.patch("eopf.qualitycontrol.eo_qc.EOQCValidRange.check", side_effect=Exception()),
@@ -265,8 +265,8 @@ def test_qc_exception(store_type, eoqcProcessor):
     ],
 )
 def test_write_report(store_type, eoqcProcessor, write_report, report_path):
-    store = EOSafeStore(store_type)
-    product = EOProduct("my_product", storage=store)
+    store = EOSafeStore
+    product = EOProduct("my_product", storage_driver=store, url=store_type)
     with open_store(product):
         if write_report and report_path is not None:
             eoqcProcessor.run(eoproduct=product, update_attrs=False, write_report=write_report, report_path=report_path)
@@ -300,8 +300,8 @@ def test_error_writing_report(store_type, report_path, sample_config_path):
     modified_check.message_if_failed = EOQCValidRange(**check_data("unvalid_valid_range"))
     # Change it in the config
     broken_eoqcProcessor.qc_config["crash_test"] = modified_check
-    store = EOSafeStore(store_type)
-    product = EOProduct("my_product", storage=store)
+    store = EOSafeStore
+    product = EOProduct("my_product", storage_driver=store, url=store_type)
     with open_store(product):
         with pytest.raises(Exception):
             broken_eoqcProcessor.run(eoproduct=product, update_attrs=False, write_report=True, report_path=report_path)
@@ -313,7 +313,7 @@ def test_error_writing_report(store_type, report_path, sample_config_path):
 @pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "store_type, test_check, result",
+    "product_name, test_check, result",
     [
         (lazy_fixture("S3_OL_1_ZIP"), EOQCValidRange(**check_data("valid_valid_range")), True),
         (lazy_fixture("S3_OL_1_ZIP"), EOQCValidRange(**check_data("unvalid_valid_range")), False),
@@ -322,8 +322,8 @@ def test_error_writing_report(store_type, report_path, sample_config_path):
         (lazy_fixture("S3_OL_1_ZIP"), EOQCFormula(**check_data("security_issue_formula")), False),
     ],
 )
-def test_checks(store_type, test_check, result):
-    store = EOSafeStore(store_type)
-    product = EOProduct("my_product", storage=store)
+def test_checks(product_name, test_check, result):
+    store = EOSafeStore
+    product = EOProduct("my_product", storage_driver=store, url=product_name)
     with open_store(product):
         assert test_check.check(product) == result

@@ -612,7 +612,7 @@ class MemMapToAttrAccessor(EOAccessor):
         ----------
         EOVariable
         """
-        from eopf.product.eo_group import EOGroup
+        from eopf.product import EOGroup
 
         # get list of dat attrs
         list_dat_attrs = self._extract_dat_attrs(self.kwargs["mapping"], PurePath())

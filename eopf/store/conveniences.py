@@ -55,21 +55,25 @@ def convert_file(
         source_kwargs = {}
     if source_filename.endswith(os.path.sep):
         source_filename = source_filename[:-1]
-    source_store: EOProductStore = EOStoreFactory.get_product_store_by_file(source_filename)(source_filename)
+    source_store_driver: Type[EOProductStore] = EOStoreFactory.get_product_store_by_file(source_filename)
     if target_filename == "":
         if base_dir == "":
             raise MissingConfigurationParameter("Mandatory basepath if no output filename provided")
         output_filename = os.path.join(
             base_dir,
-            product.EOProduct("default", storage=source_store).open().get_default_file_name_no_extension()
+            product.EOProduct("default", url=source_filename, storage_driver=source_store_driver)
+            .open()
+            .get_default_file_name_no_extension()
             + "."
             + output_extension,
         )
     else:
         output_filename = target_filename
     # create target store based on extension
-    target_store: EOProductStore = EOStoreFactory.get_product_store_by_file(output_filename)(output_filename)
-    return convert(source_store, target_store, source_kwargs, target_kwargs)
+    target_store_driver: Type[EOProductStore] = EOStoreFactory.get_product_store_by_file(output_filename)
+    return convert(
+        source_store_driver(source_filename), target_store_driver(output_filename), source_kwargs, target_kwargs
+    )
 
 
 def convert(
@@ -105,7 +109,7 @@ def convert(
 
     Returns
     -------
-    EOProductStore
+    EOProductStore the target store updated
     """
     if target_kwargs is None:
         target_kwargs = {}
@@ -164,7 +168,7 @@ def convert(
         if target.product_type in l0_prods:  # type: ignore
             from eopf.product import EOProduct
 
-            source_eop = EOProduct("source_product", storage=source)
+            source_eop = EOProduct("source_product", storage_driver=source.__class__, url=source.url)
             source_eop.open()
             source_eop.load()
             if target.product_type in ["S1SIWRAW", "S1SEWRAW", "S1SWVRAW", "S1SSMRAW"]:  # type: ignore
@@ -232,8 +236,8 @@ def remote_dask_cluster(config: dict[Any, Any]) -> Any:
     ...
     >>> @remote_dask_cluster(dask_context)
     >>> def convert_to_native():
-    ...     safe_store = store.EOSafeStore("data/olci.SEN3")
-    ...     nc_store = store.EONetCDFStore("data/olci.nc")
+    ...     safe_store = EOSafeStore("data/olci.SEN3")
+    ...     nc_store = EONetCDFStore("data/olci.nc")
     ...     convert(safe_store, nc_store)
     """
     logger = EOLogging().get_logger("eopf.store.conveniences")

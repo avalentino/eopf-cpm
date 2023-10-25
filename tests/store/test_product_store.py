@@ -125,19 +125,19 @@ def zarr_file(OUTPUT_DIR: str):
 
 @pytest.mark.unit
 def test_load_product_from_zarr(dask_client_all, zarr_file: str):
-    product = EOProduct("a_product", storage=zarr_file)
+    product = EOProduct("a_product", url=zarr_file)
     print(f"store: {zarr_file}")
     with product.open(mode=OpeningMode.OPEN):
         product.load()
         assert product.attrs["top_level"]
         assert_contain(product, "coordinates", EOGroup)
         assert product["coordinates"].attrs["description"] == "coordinates Data Group"
-        assert_contain(product.coordinates, "grid", EOGroup, "/coordinates/")
-        assert_contain(product.coordinates.grid, "radiance", EOVariable, "/coordinates/grid/")
-        assert_contain(product.coordinates.grid, "orphan", EOVariable, "/coordinates/grid/")
-        assert_contain(product.coordinates, "tie_point", EOGroup, "/coordinates/")
-        assert_contain(product.coordinates.tie_point, "radiance", EOVariable, "/coordinates/tie_point/")
-        assert_contain(product.coordinates.tie_point, "orphan", EOVariable, "/coordinates/tie_point/")
+        assert_contain(product.coordinates.get("/"), "grid", EOGroup, "/coordinates/")
+        assert_contain(product.coordinates.get("/").grid, "radiance", EOVariable, "/coordinates/grid/")
+        assert_contain(product.coordinates.get("/").grid, "orphan", EOVariable, "/coordinates/grid/")
+        assert_contain(product.coordinates.get("/"), "tie_point", EOGroup, "/coordinates/")
+        assert_contain(product.coordinates.get("/").tie_point, "radiance", EOVariable, "/coordinates/tie_point/")
+        assert_contain(product.coordinates.get("/").tie_point, "orphan", EOVariable, "/coordinates/tie_point/")
 
         assert_contain(product, "measurements", EOGroup)
         assert product["measurements"].attrs["description"] == "measurements Data Group"
@@ -456,10 +456,11 @@ def test_convert(dask_client_all, read_write_stores):
     read_store = cls_read_store(_FILES[f"{_FORMAT[cls_read_store]}0"])
     write_store = cls_write_store(_FILES[f"{_FORMAT[cls_write_store]}1"])
 
-    product = init_product("a_product", storage=read_store)
+    product = init_product("a_product", storage_driver=cls_read_store, url=_FILES[f"{_FORMAT[cls_read_store]}0"])
     with open_store(product, mode=OpeningMode.CREATE):
         product.write()
-    new_product = EOProduct("new_one", storage=convert(read_store, write_store))
+    converted_store = convert(read_store, write_store)
+    new_product = EOProduct("new_one", storage_driver=cls_write_store, url=converted_store.url)
     with open_store(new_product, mode=OpeningMode.OPEN):
         new_product["measurements"]
         new_product["coordinates"]
@@ -471,16 +472,13 @@ def test_convert(dask_client_all, read_write_stores):
 )
 def test_convert_file(dask_client_all, read_write_stores):
     cls_read_store, cls_write_store = read_write_stores
-    read_store = cls_read_store(_FILES[f"{_FORMAT[cls_read_store]}0"])
     # write_store = cls_write_store(_FILES[f"{_FORMAT[cls_write_store]}1"])
 
-    product = init_product("a_product", storage=read_store)
+    product = init_product("a_product", storage_driver=cls_read_store, url=_FILES[f"{_FORMAT[cls_read_store]}0"])
     with open_store(product, mode=OpeningMode.CREATE):
         product.write()
-    new_product = EOProduct(
-        "new_one",
-        storage=convert_file(_FILES[f"{_FORMAT[cls_read_store]}0"], _FILES[f"{_FORMAT[cls_read_store]}1"]),
-    )
+    converted_store = convert_file(_FILES[f"{_FORMAT[cls_read_store]}0"], _FILES[f"{_FORMAT[cls_write_store]}1"])
+    new_product = EOProduct("new_one", storage_driver=cls_write_store, url=converted_store.url)
     with open_store(new_product, mode=OpeningMode.OPEN):
         new_product["measurements"]
         new_product["coordinates"]
@@ -506,7 +504,7 @@ def test_zarr_open_on_different_fs(
     fakefilename: str,
     open_kwargs: dict[str, Any],
 ):
-    product: EOProduct = EOProduct(product_name, storage=product_storage)
+    product: EOProduct = EOProduct(product_name, url=product_storage)
     with patch("dask.array.core.get_mapper") as mock_dask:
         with patch("fsspec.get_mapper") as mock_zarr:
             with patch("eopf.common.file_utils.exists") as file_utils_mock:
@@ -541,9 +539,9 @@ def test_zarr_open_on_different_fs(
         (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG", S3_CONFIG_REAL),
     ],
 )
-def test_read_real_s3(dask_client_all, store: type, path: str, open_kwargs: dict[str, Any]):
+def test_read_real_s3(dask_client_all, store: Type[EOProductStore], path: str, open_kwargs: dict[str, Any]):
     print(f"Opening : {path}")
-    product = EOProduct("s3_test_product", storage=store(path))
+    product = EOProduct("s3_test_product", storage_driver=store, url=path)
     with product.open(storage_options=open_kwargs):
         product.load()
         print(*product)
@@ -593,9 +591,9 @@ def test_read_real_s3(dask_client_all, store: type, path: str, open_kwargs: dict
         ),
     ],
 )
-def test_read_real_s3_not_found(store: type, path: str, open_kwargs: dict[str, Any]):
+def test_read_real_s3_not_found(store: Type[EOProductStore], path: str, open_kwargs: dict[str, Any]):
     print(f"Opening : {path}")
-    product = EOProduct("s3_test_product", storage=store(path))
+    product = EOProduct("s3_test_product", storage_driver=store, url=path)
     with pytest.raises(FileNotFoundError):
         with product.open(storage_options=open_kwargs):
             print(*product)
@@ -633,9 +631,9 @@ def test_write_real_s3(dask_client_all, w_store: type, w_path: str, w_kwargs: di
         (EOZarrStore, lazy_fixture("S3_OL_1_ZARR"), {}),
     ],
 )
-def test_iterate_variables_and_groups(store_cls, target, store_params):
-    store = store_cls(target)
-    product = EOProduct("opened_product", storage=store)
+def test_iterate_variables_and_groups(store_cls, target: str, store_params):
+    store = store_cls
+    product = EOProduct("opened_product", storage_driver=store, url=target)
     with product.open(**store_params):
         for item in product.walk():
             if isinstance(item, EOGroup):

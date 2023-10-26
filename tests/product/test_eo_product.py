@@ -571,7 +571,7 @@ def test_group_to_product(product):
         # todo: temporary : until S2 mapping fix
         (lazy_fixture("S2_MSIL1C_MAPPING"), 8),
         (lazy_fixture("S3_OL_1_MAPPING"), 2),  # invalid for other_metadata, processing_history and stac_discovery
-        (lazy_fixture("S3_SL_1_RBT_MAPPING"), 4),
+        (lazy_fixture("S3_SL_1_RBT_MAPPING"), 3),
         (lazy_fixture("S3_SY_2_SYN_MAPPING"), 3),
     ],
 )

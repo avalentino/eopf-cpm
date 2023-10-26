@@ -121,12 +121,8 @@ Integration tests
 
         # "item_format": "netcdf"
         (lazy_fixture("S1_IW_OCN_ZIP"), ["/measurements/osw/ambiguity_factor"]),
-        # "item_format": "attribute_element_to_flag_variable",
-        # (lazy_fixture("S1_IW_OCN_ZIP"), "/conditions/osw/polarisation"),
-
-        # "item_format": "attribute_element_to_flag_variable", "netcdf"
-        (lazy_fixture("S1_SM_OCN_ZIP"), ["/coordinates/owi/longitude"]),
-        # (lazy_fixture("S1_SM_OCN_ZIP"), "/conditions/osw/polarisation"),
+        (lazy_fixture("S1_SM_OCN_ZIP"), ["/coordinates/owi_longitude"]),
+        (lazy_fixture("S1_SM_OCN_ZIP"), ["/coordinates/osw_jx"]),
 
         # "item_format": "xmlangles",
         (
@@ -649,8 +645,8 @@ def test_compare_products(
         (lazy_fixture("S1_L0_SM_ZARR"), lazy_fixture("S1_L0_SM_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 168, True, False), # noqa
         (lazy_fixture("S1_L0_WV_ZARR"), lazy_fixture("S1_L0_WV_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 168, True, False), # noqa
         # TBD to be fixed in version 1.4.0
-        # (lazy_fixture("S1_IW_OCN_ZARR"), lazy_fixture("S1_IW_OCN_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 168, True), # noqa
-        # (lazy_fixture("S1_SM_OCN_ZARR"), lazy_fixture("S1_SM_OCN_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 168, True), # noqa
+        (lazy_fixture("S1_IW_OCN_ZARR"), lazy_fixture("S1_IW_OCN_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 168, True, True), # noqa
+        (lazy_fixture("S1_SM_OCN_ZARR"), lazy_fixture("S1_SM_OCN_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 168, True, True), # noqa
 
         (lazy_fixture("S2_MSIL1C_ZARR"), lazy_fixture("S2_MSIL1C_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True, True),  # noqa
         (lazy_fixture("S2_MSIL2A_ZARR"), lazy_fixture("S2_MSIL2A_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True, True),  # noqa

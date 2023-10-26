@@ -415,10 +415,6 @@ class XMLManifestAccessor(EOAccessor):
         internal_dict: dict
             dictionary containing converted values (using get_xpath_results or conversion functions)
         """
-        # Recover and remove safe namespace for processing history (if mentioned)
-        self._safe_ns = attributes_dict.get("safe_namespace", None)
-        if self._safe_ns:
-            attributes_dict.pop("safe_namespace")
         # This function is used to parse an convert each value from attributes dictionary
         internal_dict = dict()
         for key, value in attributes_dict.items():
@@ -673,7 +669,6 @@ class XMLManifestAccessor(EOAccessor):
                         self._get_single_xml_raw_data(xpath),
                         self._namespaces,
                         self._product_name,
-                        self._safe_ns,
                         self.url,
                     ),
                 )
@@ -685,7 +680,6 @@ class XMLManifestAccessor(EOAccessor):
                 except Exception as e:
                     self.LOGGER.debug(f"Invalid xpath {xpath} : {e}")
                     data = None
-                    # breakpoint()
                 if data is None:
                     # If xpath cannot be read, check for nested wrapper
                     _, wf, wxpth = EOFormatterFactory().get_formatter(xpath)

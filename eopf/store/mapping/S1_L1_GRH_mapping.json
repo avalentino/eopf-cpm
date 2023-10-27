@@ -4501,6 +4501,29 @@
           }
        },
        {
+          "short_name":"image_slice_num",
+          "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/sliceList/slice#sliceNumber",
+          "target_path":"/quality/image_information/slice_num",
+          "item_format":"xmlmultifiles",
+          "accessor_config":{
+             "source_order":"xml_mapping/source_order",
+             "target_type":"xml_mapping/types/int"
+          },
+          "parameters":{
+             "attributes":{
+                "long_name":"if product composition type is slice, this is the number of the current slice within the multi-slice segment; if product composition type is individual or assembled, the slice number is 0",
+                "short_name":"image_slice_number",
+                "dtype":"<u4",
+                "dimensions":"sub_image",
+                "_FillValue":"NaN"
+             },
+             "dimensions":[
+                "sub_image",
+                "slice_dim"
+             ]
+          }
+       },
+       {
           "short_name":"image_slice_number",
           "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/sliceNumber",
           "target_path":"/quality/image_information/slice_number",
@@ -4809,30 +4832,6 @@
              },
              "dimensions":[
                 "sub_image"
-             ]
-          }
-       },
-       {
-          "short_name":"image_slice_number",
-          "source_path":"annotation/s1*.xml:imageAnnotation/imageInformation/sliceList/slice#sliceNumber",
-          "target_path":"/quality/image_information/slice_number",
-          "item_format":"xmlmultifiles",
-          "is_optional":true,
-          "accessor_config":{
-             "source_order":"xml_mapping/source_order",
-             "target_type":"xml_mapping/types/int"
-          },
-          "parameters":{
-             "attributes":{
-                "long_name":"if product composition type is slice, this is the number of the current slice within the multi-slice segment; if product composition type is individual or assembled, this is 0",
-                "short_name":"image_slice_number",
-                "dtype":"<u4",
-                "dimensions":"sub_image slice_dim",
-                "_FillValue":"NaN"
-             },
-             "dimensions":[
-                "sub_image",
-                "slice_dim"
              ]
           }
        },
@@ -5522,7 +5521,7 @@
              "attributes":{
                 "long_name":"source of the orbit data used, set to ancillary if the orbit information is extracted from the sub-commutated ancillary data in the source packet headers, set to auxiliary if the orbit information is extracted from an input auxiliary file",
                 "flag_meanings":[
-                   "Ancillary",
+                   "Downlink",
                    "Auxiliary"
                 ],
                 "flag_values":[
@@ -8670,7 +8669,7 @@
              "enumeration":{
                 "Time":0,
                 "Frequency":1,
-                "TimeFrequency":2
+                "TimeAndFrequency":2
              },
              "default_value":-1
           },
@@ -8685,7 +8684,7 @@
           "orbit_attitude_source_enum":{
              "name":"int32",
              "enumeration":{
-                "Ancillary":0,
+                "Downlink":0,
                 "Auxiliary":1
              },
              "default_value":-1

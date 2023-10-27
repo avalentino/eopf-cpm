@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Iterable, Optional
 from xarray.backends import zarr
 
 from eopf.common import path_utils
+from eopf.common.constants import OpeningMode
 from eopf.exceptions import (
     EOObjectMultipleParentError,
     InvalidProductError,
@@ -49,6 +50,8 @@ class EOObject(EOAbstract):
         self._parent: Optional["EOGroup"] = None
         self._repath(name, parent)
         self.assign_dims(dims=dims)
+        # consider dirty at creation
+        self._dirty = True
 
     def __getattr__(self, attr: str) -> "EOObject":
         # make mypy check dynamic attrs for all subtypes
@@ -66,6 +69,7 @@ class EOObject(EOAbstract):
             self.attrs[DIMENSIONS_NAME] = dims
         elif not dims and DIMENSIONS_NAME in self.attrs:
             del self.attrs[DIMENSIONS_NAME]
+        self._dirty = True
 
     def _repath(self, name: str, parent: "Optional[EOGroup]") -> None:
         """Set the name, product and relative_path attributes of this EObject.
@@ -93,6 +97,7 @@ class EOObject(EOAbstract):
 
         self._name = name
         self._parent = parent
+        self._dirty = True
 
     @property
     def coordinates(self) -> MappingProxyType[str, "EOObject"]:
@@ -116,6 +121,16 @@ class EOObject(EOAbstract):
     @property
     def name(self) -> str:
         return self._name
+
+    @property
+    def dirty(self) -> bool:
+        """
+        Get the dirty flag if the content was modified, usefull to know if we need to write it
+        Returns
+        -------
+        the dirty flag
+        """
+        return self._dirty
 
     @property
     def parent(self) -> "Optional[EOGroup]":
@@ -162,10 +177,13 @@ class EOObject(EOAbstract):
     # docstr-coverage: inherited
     def write(self) -> None:
         if self.store is None:  # pragma: no cover
-            raise StoreNotDefinedError("Store must be defined")
-        if self.store.status == StorageStatus.CLOSE:
-            raise StoreNotOpenError("Store must be open")
-        super().write()
+            raise StoreNotDefinedError("Store must be defined to write")
+        if self.store.status == StorageStatus.CLOSE and self.store.mode not in [
+            OpeningMode.CREATE,
+            OpeningMode.UPDATE,
+            OpeningMode.APPEND,
+        ]:
+            raise StoreNotOpenError("Store must be open and in correct mode to write")
         self.store[path_utils.join_path(*self.relative_path, self.name, sep=self.store.sep)] = self
 
     def _find_by_dim(self, dims: Iterable[str], shape: Optional[tuple[int, ...]] = None) -> list["EOObject"]:

@@ -96,6 +96,9 @@ class EOProduct(EOGroup):
         self._is_loaded = False
         self._status = StorageStatus.CLOSE
 
+    def __del__(self) -> None:
+        self.close()
+
     def __contains__(self, key: Any) -> bool:
         key = self.short_names.get(key, key)
         if is_absolute_eo_path(key):
@@ -109,6 +112,7 @@ class EOProduct(EOGroup):
             self.__delitem__(key[1:])
         else:
             super().__delitem__(key)
+        self._dirty = True
 
     def __enter__(self) -> "EOProduct":
         return self
@@ -119,8 +123,7 @@ class EOProduct(EOGroup):
         exc_value: Optional[BaseException],
         traceback: Optional[TracebackType],
     ) -> None:
-        if self.store is not None:  # pragma: no cover
-            self.store.close()
+        self.close()
 
     def __getitem__(self, key: str) -> "EOObject":
         # Support short name to path conversion
@@ -134,6 +137,7 @@ class EOProduct(EOGroup):
         # Support short name to path conversion
         key = self.short_names.get(key, key)
         super().__setitem__(key, value)
+        self._dirty = True
 
     def __str__(self) -> str:
         return self.__repr__()
@@ -171,7 +175,7 @@ class EOProduct(EOGroup):
             self._url = url
             self.__set_store(storage=url)
         if self.store is None:
-            raise StoreNotDefinedError("Store must be defined to Open")
+            raise StoreNotDefinedError("Store must be defined to Open an EOProduct")
         self.store.open(mode=mode, **kwargs)
         if mode in [OpeningMode.OPEN, OpeningMode.UPDATE]:
             attributes = self.store[""].attrs
@@ -189,6 +193,24 @@ class EOProduct(EOGroup):
 
     def is_open(self) -> bool:
         return self._status == StorageStatus.OPEN
+
+    def write(self) -> None:
+        if self._mode in [OpeningMode.UPDATE, OpeningMode.CREATE, OpeningMode.APPEND]:
+            if self.store is None:
+                raise StoreNotDefinedError("Store must be defined to write an EOProduct")
+            if self.store.status == StorageStatus.CLOSE:
+                raise StoreNotOpenError("Store must be open to write the EOProduct")
+            self.store.write_attrs("", attrs=self.attrs)
+            super().write()
+            # Do some finalization on store level in case of asynchrnuous stuff ( delayed)
+            self.store.write()
+        else:
+            warnings.warn("Can't write a product not in compatible mode")
+
+    def close(self) -> None:
+        if self.store is not None and self.is_open() and self.store.is_open():
+            self.store.close()
+            self._store = None
 
     def add_group(self, name: str, attrs: dict[str, Any] = {}, dims: tuple[str, ...] = tuple()) -> "EOGroup":
         key = self.short_names.get(name, name)
@@ -424,13 +446,6 @@ class EOProduct(EOGroup):
             raise InvalidProductError(f"Invalid product {self}, missing mandatory groups.")
 
     # docstr-coverage: inherited
-    def write(self) -> None:
-        if self.store is None:
-            raise StoreNotDefinedError("Store must be defined")
-        if self.store.status == StorageStatus.CLOSE:
-            raise StoreNotOpenError("Store must be open")
-        self.store.write_attrs("", attrs=self.attrs)
-        super().write()
 
     def _add_local_variable(self, name: str = "", data: Any = None, new_eo: bool = True, **kwargs: Any) -> "EOVariable":
         if self._strict:

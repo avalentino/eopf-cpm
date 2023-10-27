@@ -93,8 +93,26 @@ class EOAccessor(MutableMapping[str, Any]):
     def close(self) -> None:
         """Close the store"""
         if self._status == AccessorStatus.CLOSE:
-            raise AccessorNotOpenError("Store must be open before close it")
+            raise AccessorNotOpenError("Accessor must be open before close it")
         self._status = AccessorStatus.CLOSE
+
+    def write(self) -> None:
+        """
+        Write non synchronized subgroups, variables to the accessor
+
+        the accessor must be opened to work
+
+        Parameters
+        ----------
+
+        Raises
+        ------
+        AccessorNotOpenError
+            Trying to write in a closed store
+
+        See Also
+        --------
+        """
 
     @property
     def status(self) -> AccessorStatus:

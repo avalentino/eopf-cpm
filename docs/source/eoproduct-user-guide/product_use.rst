@@ -111,6 +111,7 @@ Let's create an example of an OLCI L1 product with the same top level structure 
     oa01_radiance = olci_l1.add_variable("measurements/image/oa01_radiance", data = data, attrs = attrs,dims=dims)
     oa01_radiance
 
+
 | **EOVariable chunking**
 
 Dask uses chunks of data to split the workload among workers. The chunksize is then use to define the size of the chunks
@@ -149,7 +150,7 @@ The group coordinates is so called because all its variables can be associated t
     # check it by exploring the olci_l1 product tree
     olci_l1
 
-|
+
 
 .. jupyter-execute::
 
@@ -207,19 +208,25 @@ You can write an EOProduct in Zarr, NetCDF, CoG or in the SAFE original format. 
 
 | **EOProduct writing**
 
+Depending on the store the '_FillValue','add_offset','scale_factor','valid_max' and 'valid_min' will be applied
+using the :py:function:`~eopf.product.utils.apply_mask_and_scale`. Zarr store and NetCdf stores does it,
+SafeStorr is depending on the mapping
+(see https://cfconventions.org/Data/cf-conventions/cf-conventions-1.10/cf-conventions.html)
+
 .. jupyter-execute::
 
     # The first thing to do is importing the desired Store
     from eopf.store.zarr import EOZarrStore
-    from eopf.store.conveniences import convert
-    # utility fonction to open a store
-    from eopf.store.conveniences import open_store
     # write an EOProduct in zarr format
-    # Use the convertion for now
     try:
-        convert(olci_l1, EOZarrStore(name))
+        # Associate a store to the eoproduct
+        olci_l1.open(storage_driver=EOZarrStore, url="test.zarr", mode=eopf.common.constants.OpeningMode.CREATE)
+        # Actually write the product to the store
+        olci_l1.write()
+        # close the product
+        olci_l1.close()
     except Exception as e:
-        print(f"Can't convert {e}")
+        print(f"Can't write {e}")
 
 
 .. _Common data model: https://docs.unidata.ucar.edu/netcdf-c/current/netcdf_data_model.html

@@ -123,6 +123,9 @@ class EOZarrStore(EOProductStore):
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
         self.sub_accessor.write_attrs(group_path, attrs)
 
+    def write(self) -> None:
+        self.sub_accessor.write()
+
     # docstr-coverage: inherited
     def iter(self, path: str) -> Iterator[str]:
         return self.sub_accessor.iter(path)

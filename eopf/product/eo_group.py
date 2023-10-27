@@ -83,6 +83,8 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
 
         if key == "":
             raise KeyError("Invalid key")
+        # set as dirty to overwrite output when writing
+        self._dirty = True
         if is_absolute_eo_path(key):
             self.product[product_relative_path(self.path, key)] = value
             return
@@ -172,13 +174,19 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             raise KeyError("__delitem__ can't take an absolute path as argument")
         if key in self._variables:
             del self._variables[key]
+            # set as dirty to overwrite output when writing
+            self._dirty = True
             return
         name, keys = downsplit_eo_path(key)
 
         if keys is None:
             if name in self._groups:
+                # set as dirty to overwrite output when writing
+                self._dirty = True
                 del self._groups[name]
             if self.store is not None and (store_key := self._store_key(name)) in self.store:
+                # set as dirty to overwrite output when writing
+                self._dirty = True
                 del self.store[store_key]
         else:
             sub_container = self[name]
@@ -188,6 +196,8 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
                     f"a container ( xarray.DataArray )",
                 )
             del sub_container[keys]
+            # set as dirty to overwrite output when writing
+            self._dirty = True
 
     def __len__(self) -> int:
         return len(set(self))
@@ -418,6 +428,9 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         def local_adder(subcontainer: EOGroup, name: str) -> "EOGroup":
             return subcontainer._add_local_group(name, attrs=attrs, dims=dims)
 
+        # set as dirty to overwrite output when writing
+        self._dirty = True
+
         if is_absolute_eo_path(name):
             return self.product.add_group(product_relative_path(self.path, name))
 
@@ -455,6 +468,9 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
 
         def local_adder(subcontainer: EOGroup, name: str, data: Optional[Any], **kwargs: Any) -> "EOVariable":
             return subcontainer._add_local_variable(name, data, **kwargs)
+
+        # set as dirty to overwrite output when writing
+        self._dirty = True
 
         if is_absolute_eo_path(name):
             return self.product.add_variable(product_relative_path(self.path, name), data=data, **kwargs)
@@ -586,11 +602,13 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         EOProduct.load
         """
         if self.store is None:  # pragma: no cover
-            raise StoreNotDefinedError("Store must be defined")
-
+            raise StoreNotDefinedError("Store must be defined to write group")
+        # this write self to store
         super().write()
+        # then go for sub groups and sub variables
         for name in self:
             self[name].write()
+        self._dirty = False
 
     def subset(
         self,

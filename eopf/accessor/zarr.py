@@ -94,7 +94,7 @@ class EOZarrAccessor(EOAccessor):
         dask_kwargs: Optional[dict[str, Any]] = None,
         mask_and_scale: bool = True,
         **kwargs: Any,
-    ) -> None:
+    ) -> "EOAccessor":
         """Open the file in the given mode
 
         library specifics parameters :
@@ -161,6 +161,7 @@ class EOZarrAccessor(EOAccessor):
         else:
             self._root = zarr.open(store=self.url, mode=mode.value, **self._zarr_kwargs)
         self._fs = self._root.store
+        return self
 
     def _compute(self) -> None:
         if len(self._delayed_list) > 0:

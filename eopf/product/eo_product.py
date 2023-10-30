@@ -195,7 +195,9 @@ class EOProduct(EOGroup):
         return self._status == StorageStatus.OPEN
 
     def write(self) -> None:
+        print(self._mode)
         if self._mode in [OpeningMode.UPDATE, OpeningMode.CREATE, OpeningMode.APPEND]:
+            print("write mode")
             if self.store is None:
                 raise StoreNotDefinedError("Store must be defined to write an EOProduct")
             if self.store.status == StorageStatus.CLOSE:
@@ -208,9 +210,10 @@ class EOProduct(EOGroup):
             warnings.warn("Can't write a product not in compatible mode")
 
     def close(self) -> None:
-        if self.store is not None and self.is_open() and self.store.is_open():
-            self.store.close()
-            self._store = None
+        if self.is_open():
+            if self.store is not None and self.store.is_open():
+                self.store.close()
+            self._status = StorageStatus.CLOSE
 
     def add_group(self, name: str, attrs: dict[str, Any] = {}, dims: tuple[str, ...] = tuple()) -> "EOGroup":
         key = self.short_names.get(name, name)

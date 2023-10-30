@@ -21,7 +21,7 @@ from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product
 from eopf.store import EOProductStore
 from eopf.store.cog import EOCogStore
-from eopf.store.conveniences import convert, convert_file, open_store
+from eopf.store.conveniences import convert, convert_file
 from eopf.store.netcdf import EONetCDFStore
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
@@ -227,7 +227,7 @@ def test_check_capabilities(store, file, readable, writable, listable, erasable)
 )
 def test_write_stores(dask_client_all, store: Type[EOProductStore], file, decoder_type: Any):
     store_instance = store(file)
-    with open_store(store_instance, mode=OpeningMode.CREATE):
+    with store_instance.open(mode=OpeningMode.CREATE):
         store_instance["a_group"] = EOGroup()
         store_instance.write_attrs("a_group", attrs={"description": "value"})
         store_instance["a_group/a_variable"] = EOVariable(data=[])
@@ -251,12 +251,12 @@ def test_write_stores(dask_client_all, store: Type[EOProductStore], file, decode
 )
 def test_read_stores(dask_client_all, store: Type[EOProductStore], file):
     store_instance = store(file)
-    with open_store(store_instance, mode=OpeningMode.CREATE):
+    with store_instance.open(mode=OpeningMode.CREATE):
         store_instance["a_group"] = EOGroup()
         store_instance["a_group/a_variable"] = EOVariable(data=[])
 
     if not isinstance(store_instance, EONetCDFStore):
-        with open_store(store_instance, mode=OpeningMode.OPEN):
+        with store_instance.open(mode=OpeningMode.OPEN):
             assert isinstance(store_instance["a_group"], EOGroup)
             # TODO : this is the part that trigger an fsspec thread leak
             # assert isinstance(store_instance["a_group/a_variable"], EOVariable)
@@ -307,7 +307,7 @@ def test_read_stores(dask_client_all, store: Type[EOProductStore], file):
 def test_read_stores_notfound_products(dask_client_all, store: Type[EOProductStore], file):
     store_instance = store(file)
     with pytest.raises(FileNotFoundError):
-        with open_store(store_instance, mode=OpeningMode.OPEN):
+        with store_instance.open(mode=OpeningMode.OPEN):
             pass
 
 
@@ -378,7 +378,7 @@ def test_store_must_be_open_write_method(store_cls):
 )
 def test_store_structure(dask_client_all, store: Type[EOProductStore], file):
     store_instance = store(file)
-    with open_store(store_instance, mode=OpeningMode.CREATE):
+    with store_instance.open(mode=OpeningMode.CREATE):
         store_instance["a_group"] = EOGroup()
         store_instance["another_one"] = EOGroup()
         store_instance["a_final_one"] = EOGroup()
@@ -403,7 +403,7 @@ def test_store_structure(dask_client_all, store: Type[EOProductStore], file):
 )
 def test_open_close_already(store, file, exceptions):
     store_instance = store(file)
-    with open_store(store_instance, mode=OpeningMode.CREATE):
+    with store_instance.open(mode=OpeningMode.CREATE):
         with pytest.raises(exceptions[0]):
             store_instance.open()
     with pytest.warns(exceptions[1]):
@@ -457,11 +457,11 @@ def test_convert(dask_client_all, read_write_stores):
     write_store = cls_write_store(_FILES[f"{_FORMAT[cls_write_store]}1"])
 
     product = init_product("a_product", storage_driver=cls_read_store, url=_FILES[f"{_FORMAT[cls_read_store]}0"])
-    with open_store(product, mode=OpeningMode.CREATE):
+    with product.open(mode=OpeningMode.CREATE):
         product.write()
     converted_store = convert(read_store, write_store)
     new_product = EOProduct("new_one", storage_driver=cls_write_store, url=converted_store.url)
-    with open_store(new_product, mode=OpeningMode.OPEN):
+    with new_product.open(mode=OpeningMode.OPEN):
         new_product["measurements"]
         new_product["coordinates"]
 
@@ -475,11 +475,11 @@ def test_convert_file(dask_client_all, read_write_stores):
     # write_store = cls_write_store(_FILES[f"{_FORMAT[cls_write_store]}1"])
 
     product = init_product("a_product", storage_driver=cls_read_store, url=_FILES[f"{_FORMAT[cls_read_store]}0"])
-    with open_store(product, mode=OpeningMode.CREATE):
+    with product.open(mode=OpeningMode.CREATE):
         product.write()
     converted_store = convert_file(_FILES[f"{_FORMAT[cls_read_store]}0"], _FILES[f"{_FORMAT[cls_write_store]}1"])
     new_product = EOProduct("new_one", storage_driver=cls_write_store, url=converted_store.url)
-    with open_store(new_product, mode=OpeningMode.OPEN):
+    with new_product.open(mode=OpeningMode.OPEN):
         new_product["measurements"]
         new_product["coordinates"]
 

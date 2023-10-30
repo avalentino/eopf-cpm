@@ -2,7 +2,8 @@ import enum
 import warnings
 from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Iterator, Optional
+from types import TracebackType
+from typing import TYPE_CHECKING, Any, Iterator, Optional, Type
 
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import StoreNotOpenError
@@ -59,7 +60,23 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
 
     def __del__(self) -> None:
         if self._status != StorageStatus.CLOSE:
-            warnings.warn("Trying to close the store at __del__ can result in incorrect behaviour")
+            try:
+                self.close()
+            except StoreNotOpenError:
+                # Caused by deletion caused by exceptions in the init issues.
+                self._status = StorageStatus.CLOSE
+                pass
+
+    def __enter__(self) -> "EOProductStore":
+        return self
+
+    def __exit__(
+        self,
+        exc_type: Optional[Type[BaseException]],
+        exc_value: Optional[BaseException],
+        traceback: Optional[TracebackType],
+    ) -> None:
+        if self._status != StorageStatus.CLOSE:
             try:
                 self.close()
             except StoreNotOpenError:
@@ -73,7 +90,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
     def __iter__(self) -> Iterator[str]:
         return self.iter("")
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":
         """Open the store in the given mode
 
         Parameters
@@ -87,6 +104,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
             warnings.warn(AlreadyOpen())
         self._status = StorageStatus.OPEN
         self._mode = mode
+        return self
 
     def is_open(self) -> bool:
         return self._status == StorageStatus.OPEN
@@ -257,10 +275,11 @@ class EOReadOnlyStore(EOProductStore, ABC):
         """bool: this store can be write or not"""
         return False
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":
         if mode != "r":
             raise NotImplementedError
         super().open(mode, **kwargs)
+        return self
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
         raise NotImplementedError()

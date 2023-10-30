@@ -57,9 +57,12 @@ class FilenameToVariableAccessor(EOAccessor):
 
     _fsmap: Optional[fsspec.FSMap] = None
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, storage_options: dict[str, Any] = {}, **kwargs: Any) -> None:
+    def open(
+        self, mode: OpeningMode = OpeningMode.OPEN, storage_options: dict[str, Any] = {}, **kwargs: Any
+    ) -> "EOAccessor":
         super().open(mode, **kwargs)
         self._fsmap = fsspec.get_mapper(self.url, **storage_options)
+        return self
 
     def close(self) -> None:
         super().close()
@@ -114,9 +117,12 @@ class PathToAttrAccessor(EOAccessor):
     def __init__(self, url: str):
         super().__init__(url)
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, storage_options: dict[str, Any] = {}, **kwargs: Any) -> None:
+    def open(
+        self, mode: OpeningMode = OpeningMode.OPEN, storage_options: dict[str, Any] = {}, **kwargs: Any
+    ) -> "EOAccessor":
         super().open(mode, **kwargs)
         self._fsmap = fsspec.get_mapper(self.url, **storage_options)
+        return self
 
     def close(self) -> None:
         super().close()

@@ -74,12 +74,13 @@ class EONetCDFStore(EOProductStore):
         super().close()
 
     # docstr-coverage: inherited
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":
         self._sub_accessor = EONetCDFAccessor(self.url)
         if self._sub_accessor is None:
             raise Exception(f"Unable to create netcdf accessor on {self.url}")
         self._sub_accessor.open(mode=mode, **kwargs)
         super().open(mode)
+        return self
 
     # docstr-coverage: inherited
     @unformatable_method()

@@ -220,11 +220,11 @@ SafeStorr is depending on the mapping
     # write an EOProduct in zarr format
     try:
         # Associate a store to the eoproduct
-        olci_l1.open(storage_driver=EOZarrStore, url="test.zarr", mode=eopf.common.constants.OpeningMode.CREATE)
-        # Actually write the product to the store
-        olci_l1.write()
-        # close the product
-        olci_l1.close()
+        with olci_l1.open(storage_driver=EOZarrStore, url="test.zarr", mode=eopf.common.constants.OpeningMode.CREATE):
+            # Actually write the product to the store
+            olci_l1.write()
+            # the product will be automatically closed as it is a context manager
+            # but you can manually do olci_l1.close()
     except Exception as e:
         print(f"Can't write {e}")
 

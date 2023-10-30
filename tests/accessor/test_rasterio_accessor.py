@@ -16,7 +16,6 @@ from eopf.exceptions.errors import (
     MissingArgumentError,
 )
 from eopf.product import EOGroup, EOVariable
-from eopf.store.conveniences import open_store
 
 _FILES = {
     "netcdf": "test_ncdf_file_.nc",
@@ -170,7 +169,7 @@ def test_rasters(dask_client_all, store_cls: type[EORasterIOAccessor], format_fi
                 "b": coord_b,
             },
         )
-        with open_store(raster, mode=OpeningMode.OPEN, **params):
+        with raster.open(mode=OpeningMode.OPEN, **params):
             value = raster[""]
             assert isinstance(value, EOGroup)
             assert sum([1 for _ in raster]) == len(raster)
@@ -206,7 +205,7 @@ def test_rasters(dask_client_all, store_cls: type[EORasterIOAccessor], format_fi
 
         for return_val in [xarray.Dataset(data_vars={"a": xarray.DataArray()}), [xarray.Dataset()]]:
             mock_function.return_value = return_val
-            with open_store(raster, mode=OpeningMode.OPEN, **params):
+            with raster.open(mode=OpeningMode.OPEN, **params):
                 with pytest.raises(NotImplementedError):
                     raster[""]
                 with pytest.raises(NotImplementedError):

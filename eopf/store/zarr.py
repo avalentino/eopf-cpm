@@ -77,7 +77,7 @@ class EOZarrStore(EOProductStore):
         dask_kwargs: Optional[dict[str, Any]] = None,
         mask_and_scale: bool = True,
         **kwargs: Any,
-    ) -> None:
+    ) -> "EOProductStore":
         """Open the store in the given mode
 
         library specifics parameters :
@@ -103,6 +103,7 @@ class EOZarrStore(EOProductStore):
         self._sub_accessor = EOZarrAccessor(self.url)
         self._sub_accessor.open(mode, consolidated, delayed_writing, zarr_kwargs, dask_kwargs, mask_and_scale, **kwargs)
         super().open()
+        return self
 
     # docstr-coverage: inherited
     def close(self) -> None:

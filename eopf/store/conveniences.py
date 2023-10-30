@@ -81,7 +81,7 @@ def convert(
     target: EOProductStore,
     source_kwargs: Optional[dict[str, Any]] = None,
     target_kwargs: Optional[dict[str, Any]] = None,
-) -> store.EOProductStore:
+) -> EOProductStore:
     """Help to convert a source store format to another by
     writing everything in the target store.
 
@@ -186,7 +186,7 @@ def convert(
     source_kwargs.setdefault("mode", OpeningMode.OPEN)
     target_kwargs.setdefault("mode", OpeningMode.CREATE)
 
-    with open_store(source, **source_kwargs), open_store(target, **target_kwargs):
+    with source.open(**source_kwargs), target.open(**target_kwargs):
         # get the module LOGGER
         LOGGER = EOLogging().get_logger("eopf.store.conveniences")
         LOGGER.debug(f"Converting {source} to {target}")
@@ -367,9 +367,4 @@ def open_store(
         store_or_product.open(mode=mode, **kwargs)
         yield store_or_product
     finally:
-        if isinstance(store_or_product, EOProduct):
-            store = store_or_product.store
-            if store is not None:
-                store.close()
-        else:
-            store_or_product.close()
+        store_or_product.close()

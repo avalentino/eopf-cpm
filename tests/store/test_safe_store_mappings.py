@@ -10,7 +10,7 @@ from eopf.product import EOProduct
 from eopf.product.eo_object import EOObject
 from eopf.store import EOProductStore
 from eopf.store.cog import EOCogStore
-from eopf.store.conveniences import convert, open_store
+from eopf.store.conveniences import convert
 from eopf.store.mapping_factory import EOMappingFactory
 from eopf.store.netcdf import EONetCDFStore
 from eopf.store.safe import EOSafeStore
@@ -407,7 +407,7 @@ def compare_values_in_stores(
         mappin_data = json.load(f)
         mappin_data = EOMappingFactory.unroll_mapping(mappin_data)
     optional_miss = 0
-    with open_store(source_product), open_store(target_product):
+    with source_product.open(), target_product.open():
         for item in mappin_data["data_mapping"]:
             # TODO: should be removed after that misc was removed from mappings
             if item["item_format"] == "misc":
@@ -950,7 +950,7 @@ def compare_values_in_cog_stores(
     with open(mapping_filename) as f:
         mappin_data = json.load(f)
     optional_miss = 0
-    with open_store(source_product), open_store(target_product):
+    with source_product.open(), target_product.open():
         # loop over each element of the mapping
         for item in mappin_data["data_mapping"]:
             # 1.Not testing top level attributes

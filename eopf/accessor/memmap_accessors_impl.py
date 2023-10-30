@@ -44,7 +44,7 @@ class MultipleFileMemMap:
         # Init logger
         self._log = EOLogging().get_logger(name="eopf.accessor.memmap_accessor")
         self._loaded: bool = False
-        self._tobesaved: bool = False
+        self._to_be_saved: bool = False
         self._n_packets: int = 0
         self._n_packets_per_file: dict[str, int] = {}
         self._buffer: Any = None
@@ -59,7 +59,7 @@ class MultipleFileMemMap:
 
     def reset(self) -> None:
         self._loaded = False
-        self._tobesaved = False
+        self._to_be_saved = False
         self._n_packets = 0
         self._n_packets_per_file = {}
         self._buffer = None
@@ -72,7 +72,7 @@ class MultipleFileMemMap:
 
     @property
     def need_save(self) -> bool:
-        return self._tobesaved
+        return self._to_be_saved
 
     def build_buffer(self, packet_len_bytes: Any) -> None:
         if self._buffer is None:

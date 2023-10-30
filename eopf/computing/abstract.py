@@ -1,8 +1,6 @@
 from abc import ABC, abstractmethod
 from typing import Any
 
-import numpy as np
-
 from eopf.product import EOProduct
 
 
@@ -27,13 +25,12 @@ class EOProcessingBase(ABC):
 
 
 class EOProcessingStep(EOProcessingBase):
-    """Converts one or several input dask arrays (of one or several variables)
-    into one dask array (of one intermediate or output variable). Usually,
-    application happens delayed, data is computed only when written or used.
+    """Converts one or several input arrays (of one or several variables)
+    into one array (of one intermediate or output variable).
 
-    Derived abstract classes come with specific implementations of apply
-    that e.g. call da.map_blocks() on the arrays with a function provided
-    in the concrete implementation of ProcessingStep. See BlockProcessingStep.
+    These algorithms should be useable outside a Dask context to allow re-use in other
+    software or integration of existings algorithms.
+
 
     Parameters
     ----------
@@ -49,23 +46,21 @@ class EOProcessingStep(EOProcessingBase):
         super().__init__(identifier)
 
     @abstractmethod
-    def apply(
-        self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any
-    ) -> np.ndarray[Any, np.dtype[Any]]:  # pragma: no cover
+    def apply(self, *inputs: Any, **kwargs: Any) -> Any:  # pragma: no cover
         """Abstract method that is applied for one block of the inputs.
 
-        It creates a new numpy array from numpy arrays.
+        It creates a new array from arrays, can be any accepted type by map_block function from Dask.
 
         Parameters
         ----------
-        *inputs: numpy.ndarray
-            input arrays with same number of chunks each
+        *inputs: any
+            input arrays (numpy, xarray) with same number of chunks each compatible with map_block functions
         **kwargs: any
             any needed kwargs
 
         Returns
         -------
-        numpy.ndarray
+        Any : same kind as the input type ( numpy array or xarray DataArray)
         """
 
 

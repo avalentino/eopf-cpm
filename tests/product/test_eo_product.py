@@ -65,6 +65,7 @@ def product() -> EOProduct:
     product: EOProduct = init_product("product_name", storage_driver=EmptyTestStore, url="")
     product._is_loaded = True
     with product.open(mode=OpeningMode.CREATE):
+        print(product.store)
         product.add_group(
             "measurements/group1",
             dims=("c1", "c2", "group2"),
@@ -129,7 +130,7 @@ def test_browse_product(product):
     with (
         patch.object(EmptyTestStore, "iter", return_value=iter(["a", "b"])) as iter_method,
         patch.object(EmptyTestStore, "__getitem__", return_value=EOGroup()),
-        product.open(mode=OpeningMode.OPEN),
+        product.open(mode=OpeningMode.OPEN, storage_driver=EmptyTestStore, url=""),
     ):
         assert sorted(["group0", "measurements", "coordinates", "a", "b"]) == sorted([i for i in product])
         assert product.get("a") is not None
@@ -333,8 +334,8 @@ def test_delitem(product):
         patch.object(EmptyTestStore, "__contains__", return_value=True) as in_method,
     ):
         del product["false_key"]
-    del_method.assert_called_once()
-    in_method.assert_called_once()
+        del_method.assert_called_once()
+        in_method.assert_called_once()
 
 
 @pytest.mark.unit
@@ -354,7 +355,7 @@ def test_create_product_on_memory():
     with pytest.raises(StoreNotDefinedError):
         product._store_key("a key")
 
-    with pytest.raises(StoreNotDefinedError):
+    with pytest.warns(UserWarning):
         product.write()
 
     assert product._store is None, "store must be None"

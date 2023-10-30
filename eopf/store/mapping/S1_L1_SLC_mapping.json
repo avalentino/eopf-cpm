@@ -30,7 +30,7 @@
                   2,
                   3
                ],
-               "_FillValue": "NaN",
+               "_FillValue":255,
                "dimensions": "sub_image",
                "dtype": "<u1"
             },
@@ -94,7 +94,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image"
@@ -209,7 +209,6 @@
                "long_name": "reference image measurement data set line to which this geolocation grid point applies",
                "short_name": "geolocation_grid_line",
                "dtype": "<u4",
-               "_FillValue": "NaN",
                "dimensions": "sub_image points"
             },
             "dimensions": [
@@ -232,7 +231,6 @@
                "long_name": "reference image measurement data set sample to which this geolocation grid point applies",
                "short_name": "geolocation_grid_pixel",
                "dtype": "<u4",
-               "_FillValue": "NaN",
                "dimensions": "sub_image points"
             },
             "dimensions": [
@@ -573,7 +571,6 @@
                "long_name": "number of range lines within each burst (constant for all bursts within the swath)",
                "short_name": "lines_per_burst",
                "dtype": "<u4",
-               "_FillValue": "NaN",
                "dimensions": "sub_image"
             },
             "dimensions": [
@@ -595,7 +592,6 @@
                "long_name": "number of range samples within each burst (constant for all bursts within the swath)",
                "short_name": "samples_per_burst",
                "dtype": "<u4",
-               "_FillValue": "NaN",
                "dimensions": "sub_image"
             },
             "dimensions": [
@@ -743,7 +739,6 @@
                "long_name": "burst identification number relative to the current mission cycle",
                "short_name": "burst_id",
                "dtype": "<u4",
-               "_FillValue": "NaN",
                "dimensions": "sub_image bursts"
             },
             "dimensions": [
@@ -766,7 +761,7 @@
                "long_name": "overall product quality index, this annotation is calculated from specific quality parameters and gives an overall quality value to the product",
                "short_name": "product_quality_index",
                "dtype": "<u1",
-               "_FillValue": "NaN",
+               "_FillValue":255,
                "dimensions": "sub_image"
             },
             "dimensions": [
@@ -920,7 +915,6 @@
                "long_name": "number of downlink gaps detected in the input data",
                "short_name": "num_downlink_input_data_gaps",
                "dtype": "<u4",
-               "_FillValue": "NaN",
                "dimensions": "sub_image"
             },
             "dimensions": [
@@ -964,8 +958,7 @@
                "long_name": "number of downlink missing lines detected in the input data, excluding data gaps (a downlink missing line is defined as any echo line physically absent from the input data file due to a downlink error)",
                "short_name": "num_downlink_input_missing_lines",
                "dtype": "<u4",
-               "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image"
             },
             "dimensions": [
                "sub_image"
@@ -1008,8 +1001,7 @@
                "long_name": "number of instrument gaps detected in the input data",
                "short_name": "num_instrument_input_data_gaps",
                "dtype": "<u4",
-               "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image"
             },
             "dimensions": [
                "sub_image"
@@ -1052,8 +1044,7 @@
                "long_name": "number of instrument missing lines detected in the input data, excluding data gaps (an instrument missing line is defined as any echo line physically absent from the input data file due to a failure by the instrument to produce the expected echo line)",
                "short_name": "num_instrument_input_missing_lines",
                "dtype": "<u4",
-               "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image"
             },
             "dimensions": [
                "sub_image"
@@ -1096,8 +1087,7 @@
                "long_name": "number of gaps detected in the input data due to the SSB error flag being set",
                "short_name": "num_ssb_error_input_data_gaps",
                "dtype": "<u4",
-               "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image"
             },
             "dimensions": [
                "sub_image"
@@ -1140,8 +1130,7 @@
                "long_name": "number of SSB error missing lines detected in the input data, excluding data gaps (an SSB error missing line is defined as any echo line in which the SSB error flag is set to true)",
                "short_name": "num_ssb_error_input_missing_lines",
                "dtype": "<u4",
-               "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image"
             },
             "dimensions": [
                "sub_image"
@@ -1193,7 +1182,7 @@
                   1
                ],
                "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image"
@@ -1223,7 +1212,7 @@
                   1
                ],
                "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image"
@@ -1255,7 +1244,7 @@
                   2
                ],
                "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image"
@@ -1619,7 +1608,7 @@
                   2
                ],
                "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image"
@@ -1791,7 +1780,7 @@
                   17
                ],
                "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image",
@@ -1909,8 +1898,7 @@
                "long_name": "number of errors detected in the sync marker field",
                "short_name": "num_err_sync_marker",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -1932,8 +1920,7 @@
                "long_name": "number of errors detected in the data take identifier field",
                "short_name": "num_err_data_take_id",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -1955,8 +1942,7 @@
                "long_name": "number of errors detected in the event control code number field",
                "short_name": "num_err_ecc_number",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -1978,8 +1964,7 @@
                "long_name": "number of errors detected in the test mode field",
                "short_name": "num_err_test_mode",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2001,8 +1986,7 @@
                "long_name": "number of errors detected in the receive channel identifier field",
                "short_name": "num_err_rx_channel_id",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2024,8 +2008,7 @@
                "long_name": "number of errors detected in the instrument configuration identifier field",
                "short_name": "num_err_instrument_config_id",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2047,8 +2030,7 @@
                "long_name": "number of errors detected in the space packet count field",
                "short_name": "num_err_packet_count",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2070,8 +2052,7 @@
                "long_name": "number of errors detected in the pulse repetition interval count field",
                "short_name": "num_err_pri_count",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2093,8 +2074,7 @@
                "long_name": "number of packets in which the setting selector bus error flag is set to true",
                "short_name": "num_err_ssb_error_flag",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2116,8 +2096,7 @@
                "long_name": "number of errors detected in the block adaptative quantisation mode field",
                "short_name": "num_err_baq_mode",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2139,8 +2118,7 @@
                "long_name": "number of errors detected in the adaptative quantisation block length field",
                "short_name": "num_err_baq_block_length",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2162,8 +2140,7 @@
                "long_name": "number of errors detected in the range decimation field",
                "short_name": "num_err_range_decimation",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2185,8 +2162,7 @@
                "long_name": "number of errors detected in the receive gain field",
                "short_name": "num_err_rx_gain",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2208,8 +2184,7 @@
                "long_name": "number of errors detected in the transmit ramp rate field",
                "short_name": "num_err_tx_ramp_rate",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2231,8 +2206,7 @@
                "long_name": "number of errors detected in the transmit pulse start frequency field",
                "short_name": "num_err_tx_pulse_start_frequency",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2254,8 +2228,7 @@
                "long_name": "number of errors detected in the rank field",
                "short_name": "num_err_rank",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2277,8 +2250,7 @@
                "long_name": "number of errors detected in the pulse repetition interval code field",
                "short_name": "num_err_pri",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2300,8 +2272,7 @@
                "long_name": "number of errors detected in the sampling window start time field",
                "short_name": "num_err_swst",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2323,8 +2294,7 @@
                "long_name": "number of errors detected in the sampling window length field",
                "short_name": "num_err_swl",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2346,8 +2316,7 @@
                "long_name": "number of errors detected in the polarisation field",
                "short_name": "num_err_polarisation",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2369,8 +2338,7 @@
                "long_name": "number of errors detected in the temperature compensation field",
                "short_name": "num_err_temp_comp",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2392,8 +2360,7 @@
                "long_name": "number of errors detected in the elevation beam address field",
                "short_name": "num_err_elevation_beam_address",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2415,8 +2382,7 @@
                "long_name": "number of errors detected in the azimuth beam address field",
                "short_name": "num_err_azimuth_beam_address",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2438,8 +2404,7 @@
                "long_name": "number of errors detected in the synthetic antenna system test mode field",
                "short_name": "num_err_sas_test_mode",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2461,8 +2426,7 @@
                "long_name": "number of errors detected in the calibration operation type field",
                "short_name": "num_err_cal_type",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2484,8 +2448,7 @@
                "long_name": "number of errors detected in the calibration beam address field",
                "short_name": "num_err_calibration_beam_address",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2507,8 +2470,7 @@
                "long_name": "number of errors detected in the calibration mode field",
                "short_name": "num_err_cal_mode",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2530,8 +2492,7 @@
                "long_name": "number of errors detected in the transmit pulse number field",
                "short_name": "num_err_tx_pulse_number",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2553,8 +2514,7 @@
                "long_name": "number of errors detected in the signal type field",
                "short_name": "num_err_signal_type",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2576,8 +2536,7 @@
                "long_name": "number of errors detected in the swap flag field",
                "short_name": "num_err_swap_flag",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2599,8 +2558,7 @@
                "long_name": "number of errors detected in the swath number field",
                "short_name": "num_err_swath_number",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2622,8 +2580,7 @@
                "long_name": "number of errors detected in the number of quads field",
                "short_name": "num_err_number_of_quads",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2645,8 +2602,7 @@
                "long_name": "total number of errors detected in instrument source packet headers",
                "short_name": "num_isp_header_errors",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2692,8 +2648,7 @@
                "long_name": "number of pulse repetition intervals between transmitted pulse and return echo",
                "short_name": "downlink_info_rank",
                "dtype": "<u2",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2715,8 +2670,7 @@
                "long_name": "event control code number of the measurement or test mode",
                "short_name": "downlink_info_ecc_number",
                "dtype": "<u2",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2738,8 +2692,7 @@
                "long_name": "receive channel identifier",
                "short_name": "downlink_info_rx_channel_id",
                "dtype": "<u2",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2761,8 +2714,7 @@
                "long_name": "instrument configuration identifier",
                "short_name": "downlink_info_instrument_config_id",
                "dtype": "<u2",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -2880,7 +2832,7 @@
                "short_name": "downlink_info_swath_number",
                "dtype": "<u1",
                "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image",
@@ -3003,7 +2955,7 @@
                "short_name": "data_format_baq_block_length",
                "dtype": "<u1",
                "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image",
@@ -3056,7 +3008,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image",
@@ -3109,7 +3061,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image",
@@ -3162,7 +3114,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image",
@@ -3257,8 +3209,7 @@
                "short_name": "range_decimation_filter_length",
                "units": "samples",
                "dtype": "<u4",
-               "dimensions": "sub_image downlink_information_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image downlink_information_dim"
             },
             "dimensions": [
                "sub_image",
@@ -3316,7 +3267,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image downlink_information_dim pointing_status_dim",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image",
@@ -3844,7 +3795,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image replica_information_dim",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image",
@@ -4218,7 +4169,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image replica_information_dim",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image",
@@ -4249,7 +4200,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image replica_information_dim",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image",
@@ -4271,8 +4222,7 @@
                "long_name": "reference replica amplitude coefficients in single precision floating point values",
                "short_name": "reference_replica_amplitude_coefficients",
                "dtype": "<f4",
-               "dimensions": "sub_image replica_information_dim amplitude_coef_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image replica_information_dim amplitude_coef_dim"
             },
             "dimensions": [
                "sub_image",
@@ -4469,7 +4419,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image"
@@ -4513,8 +4463,7 @@
                "long_name": "if product composition type is slice, this is the number of the current slice within the multi-slice segment; if product composition type is individual or assembled, the slice number is 0",
                "short_name": "image_slice_number",
                "dtype": "<u4",
-               "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image"
             },
             "dimensions": [
                "sub_image"
@@ -4544,7 +4493,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image"
@@ -4578,7 +4527,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image"
@@ -4691,8 +4640,7 @@
                "long_name": "total number of samples in the output image (image width)",
                "short_name": "image_number_of_samples",
                "dtype": "<u4",
-               "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image"
             },
             "dimensions": [
                "sub_image"
@@ -4713,8 +4661,7 @@
                "long_name": "total number of lines in the output image (image length)",
                "short_name": "image_number_of_lines",
                "dtype": "<u4",
-               "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image"
             },
             "dimensions": [
                "sub_image"
@@ -4826,8 +4773,7 @@
                "long_name": "if product composition type is slice, this is the number of the current slice within the multi-slice segment; if product composition type is individual or assembled, this is 0",
                "short_name": "image_slice_number",
                "dtype": "<u4",
-               "dimensions": "sub_image slice_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image slice_dim"
             },
             "dimensions": [
                "sub_image",
@@ -5064,7 +5010,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image"
@@ -5094,7 +5040,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image"
@@ -5214,7 +5160,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image"
@@ -5246,7 +5192,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image"
@@ -5276,7 +5222,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image"
@@ -5306,7 +5252,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image"
@@ -5338,7 +5284,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image"
@@ -5501,7 +5447,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image"
@@ -5530,7 +5476,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image"
@@ -5560,7 +5506,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image"
@@ -5622,7 +5568,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image swaths",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image",
@@ -5678,7 +5624,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image swaths",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image",
@@ -5795,8 +5741,7 @@
                "long_name": "number of looks",
                "short_name": "range_processing_number_of_looks",
                "dtype": "<u4",
-               "dimensions": "sub_image swaths",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image swaths"
             },
             "dimensions": [
                "sub_image",
@@ -5853,7 +5798,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image swaths",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image",
@@ -5970,8 +5915,7 @@
                "long_name": "number of looks",
                "short_name": "azimuth_processing_number_of_looks",
                "dtype": "<u4",
-               "dimensions": "sub_image swaths",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image swaths"
             },
             "dimensions": [
                "sub_image",
@@ -6082,7 +6026,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image input_dim",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image",
@@ -6104,8 +6048,7 @@
                "long_name": "number of input range samples for the image or slice",
                "short_name": "input_dimensions_number_of_input_samples",
                "dtype": "<u4",
-               "dimensions": "sub_image input_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image input_dim"
             },
             "dimensions": [
                "sub_image",
@@ -6127,8 +6070,7 @@
                "long_name": "number of input range lines for the image or slice",
                "short_name": "input_dimensions_number_of_input_lines",
                "dtype": "<u4",
-               "dimensions": "sub_image input_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image input_dim"
             },
             "dimensions": [
                "sub_image",
@@ -6163,7 +6105,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image"
@@ -6427,8 +6369,7 @@
                "long_name": "number of sub-blocks in the current burst",
                "short_name": "rfi_burst_report_num_sub_blocks",
                "dtype": "<u2",
-               "dimensions": "sub_image rfi_burst_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image rfi_burst_dim"
             },
             "dimensions": [
                "sub_image",
@@ -6451,8 +6392,7 @@
                "long_name": "number of lines in each sub-block",
                "short_name": "rfi_burst_report_sub_block_size",
                "dtype": "<u2",
-               "dimensions": "sub_image rfi_burst_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image rfi_burst_dim"
             },
             "dimensions": [
                "sub_image",
@@ -6616,8 +6556,7 @@
                "long_name": "image line at which the calibration vector applies",
                "short_name": "calibration_vector_line",
                "dtype": "<u4",
-               "dimensions": "sub_image cal_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image cal_dim"
             },
             "dimensions": [
                "sub_image",
@@ -6639,8 +6578,7 @@
                "long_name": "image pixel at which the calibration vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled)",
                "short_name": "calibration_vector_pixel",
                "dtype": "<u4",
-               "dimensions": "sub_image cal_dim calibration_vector_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image cal_dim calibration_vector_dim"
             },
             "dimensions": [
                "sub_image",
@@ -6783,8 +6721,7 @@
                "long_name": "image line at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every line in an image pixel, however in general the vector is subsampled",
                "short_name": "noise_range_vector_line",
                "dtype": "<u4",
-               "dimensions": "sub_image noise_range_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image noise_range_dim"
             },
             "dimensions": [
                "sub_image",
@@ -6806,8 +6743,7 @@
                "long_name": "image pixel at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled",
                "short_name": "noise_range_vector_pixel",
                "dtype": "<u4",
-               "dimensions": "sub_image noise_range_dim noise_range_vector_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image noise_range_dim noise_range_vector_dim"
             },
             "dimensions": [
                "sub_image",
@@ -6896,7 +6832,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image noise_azimuth_dim",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image",
@@ -6919,8 +6855,7 @@
                "long_name": "first line at which the noise vector applies",
                "short_name": "noise_azimuth_vector_first_azimuth_line",
                "dtype": "<u4",
-               "dimensions": "sub_image noise_azimuth_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image noise_azimuth_dim"
             },
             "dimensions": [
                "sub_image",
@@ -6943,8 +6878,7 @@
                "long_name": "last line at which the noise vector applies",
                "short_name": "noise_azimuth_vector_last_azimuth_line",
                "dtype": "<u4",
-               "dimensions": "sub_image noise_azimuth_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image noise_azimuth_dim"
             },
             "dimensions": [
                "sub_image",
@@ -6967,8 +6901,7 @@
                "long_name": "first sample at which the noise vector applies",
                "short_name": "noise_azimuth_vector_first_range_sample",
                "dtype": "<u4",
-               "dimensions": "sub_image noise_azimuth_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image noise_azimuth_dim"
             },
             "dimensions": [
                "sub_image",
@@ -6991,8 +6924,7 @@
                "long_name": "last sample at which the noise vector applies",
                "short_name": "noise_azimuth_vector_last_range_sample",
                "dtype": "<u4",
-               "dimensions": "sub_image noise_azimuth_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image noise_azimuth_dim"
             },
             "dimensions": [
                "sub_image",
@@ -7015,8 +6947,7 @@
                "long_name": "image line at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every line in an image pixel, however in general the vector is subsampled)",
                "short_name": "noise_azimuth_vector_line",
                "dtype": "<u4",
-               "dimensions": "sub_image noise_azimuth_dim noise_azimuth_vector_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image noise_azimuth_dim noise_azimuth_vector_dim"
             },
             "dimensions": [
                "sub_image",
@@ -7123,7 +7054,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image orbit_dim",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image",
@@ -7348,7 +7279,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image attitude_dim",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image",
@@ -7960,7 +7891,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image antenna_pattern_dim",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image",
@@ -8194,7 +8125,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "sub_image noise_dim",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "sub_image",
@@ -8263,8 +8194,7 @@
                "long_name": "number of noise lines used to calculate the noise correction factor",
                "short_name": "number_of_noise_lines",
                "dtype": "<u4",
-               "dimensions": "sub_image noise_dim",
-               "_FillValue": "NaN"
+               "dimensions": "sub_image noise_dim"
             },
             "dimensions": [
                "sub_image",
@@ -8326,7 +8256,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "polarisations",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "polarisations"
@@ -8413,7 +8343,7 @@
                ],
                "dtype": "<u1",
                "dimensions": "polarisations",
-               "_FillValue": "NaN"
+               "_FillValue":255
             },
             "dimensions": [
                "polarisations"

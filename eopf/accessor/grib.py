@@ -22,8 +22,8 @@ from eopf.product.eo_group import EOGroup
 from eopf.product.utils import downsplit_eo_path
 
 if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_object import EOObject
     from eopf.accessor.abstract import EOAccessor
+    from eopf.product.eo_object import EOObject
 
 
 @EOAccessorFactory.register_accessor("grib")

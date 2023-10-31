@@ -4450,9 +4450,9 @@
          }
       },
       {
-         "short_name": "image_slice_number",
+         "short_name": "image_slice_num",
          "source_path": "annotation/s1*.xml:imageAnnotation/imageInformation/sliceNumber",
-         "target_path": "/quality/image_information/slice_number",
+         "target_path": "/quality/image_information/slice_num",
          "item_format": "xmlmultifiles",
          "accessor_config": {
             "source_order": "xml_mapping/source_order",
@@ -8661,7 +8661,7 @@
          "pg_source_enum": {
             "name": "int32",
             "enumeration": {
-               "Extract": 0,
+               "Extracted": 0,
                "Model": 1
             },
             "default_value": -1
@@ -8776,7 +8776,7 @@
          "orbit_attitude_source_enum": {
             "name": "int32",
             "enumeration": {
-               "Ancillary": 0,
+               "Downlink": 0,
                "Auxiliary": 1
             },
             "default_value": -1

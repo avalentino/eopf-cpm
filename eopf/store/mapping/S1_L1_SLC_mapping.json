@@ -1174,8 +1174,8 @@
                "short_name": "chirp_source_used",
                "dtype": "<u1",
                "flag_meanings": [
-                  "nominal",
-                  "extracted"
+                  "Nominal",
+                  "Extracted"
                ],
                "flag_values": [
                   0,
@@ -1204,8 +1204,8 @@
                "short_name": "pg_source_used",
                "dtype": "<u1",
                "flag_meanings": [
-                  "extract",
-                  "model"
+                  "Extract",
+                  "Model"
                ],
                "flag_values": [
                   0,
@@ -1234,9 +1234,9 @@
                "short_name": "rrf_spectrum_used",
                "dtype": "<u1",
                "flag_meanings": [
-                  "unextended",
-                  "extended flat",
-                  "extended tapered"
+                  "Unextended",
+                  "Extended Flat",
+                  "Extended Tapered"
                ],
                "flag_values": [
                   0,
@@ -1598,9 +1598,9 @@
                "short_name": "dc_method",
                "dtype": "<u1",
                "flag_meanings": [
-                  "data analysis",
-                  "orbit and attitude",
-                  "pre-defined"
+                  "Data Analysis",
+                  "Orbit And Attitude",
+                  "Pre-defined"
                ],
                "flag_values": [
                   0,
@@ -2977,19 +2977,19 @@
                "long_name": "data format of echo packets",
                "short_name": "data_format_echo_format",
                "flag_meanings": [
-                  "full 8 bit",
-                  "sm",
-                  "fbaq 2 bit",
-                  "fbaq 3 bit",
-                  "fbaq 4 bit",
-                  "fbaq 5 bit",
-                  "none",
-                  "fdbaq",
-                  "baq 3 bit",
-                  "baq 4 bit",
-                  "baq 5 bit",
-                  "decimation",
-                  "bypass"
+                  "Full 8 Bit",
+                  "Sm",
+                  "FBAQ 2 Bit",
+                  "FBAQ 3 Bit",
+                  "FBAQ 4 Bit",
+                  "FBAQ 5 Bit",
+                  "None",
+                  "FDBAQ",
+                  "BAQ 3 Bit",
+                  "BAQ 4 Bit",
+                  "BAQ 5 Bit",
+                  "Decimation",
+                  "Bypass"
                ],
                "flag_values": [
                   0,
@@ -3030,19 +3030,19 @@
                "long_name": "data format of noise packets",
                "short_name": "data_format_noise_format",
                "flag_meanings": [
-                  "full 8 bit",
-                  "sm",
-                  "fbaq 2 bit",
-                  "fbaq 3 bit",
-                  "fbaq 4 bit",
-                  "fbaq 5 bit",
-                  "none",
-                  "fdbaq",
-                  "baq 3 bit",
-                  "baq 4 bit",
-                  "baq 5 bit",
-                  "decimation",
-                  "bypass"
+                  "Full 8 Bit",
+                  "Sm",
+                  "FBAQ 2 Bit",
+                  "FBAQ 3 Bit",
+                  "FBAQ 4 Bit",
+                  "FBAQ 5 Bit",
+                  "None",
+                  "FDBAQ",
+                  "BAQ 3 Bit",
+                  "BAQ 4 Bit",
+                  "BAQ 5 Bit",
+                  "Decimation",
+                  "Bypass"
                ],
                "flag_values": [
                   0,
@@ -3083,19 +3083,19 @@
                "long_name": "data format of calibration packets",
                "short_name": "data_format_calibration_format",
                "flag_meanings": [
-                  "full 8 bit",
-                  "sm",
-                  "fbaq 2 bit",
-                  "fbaq 3 bit",
-                  "fbaq 4 bit",
-                  "fbaq 5 bit",
-                  "none",
-                  "fdbaq",
-                  "baq 3 bit",
-                  "baq 4 bit",
-                  "baq 5 bit",
-                  "decimation",
-                  "bypass"
+                  "Full 8 Bit",
+                  "Sm",
+                  "FBAQ 2 Bit",
+                  "FBAQ 3 Bit",
+                  "FBAQ 4 Bit",
+                  "FBAQ 5 Bit",
+                  "None",
+                  "FDBAQ",
+                  "BAQ 3 Bit",
+                  "BAQ 4 Bit",
+                  "BAQ 5 Bit",
+                  "Decimation",
+                  "Bypass"
                ],
                "flag_values": [
                   0,
@@ -3256,9 +3256,9 @@
                "long_name": "attitude and orbit control system operational mode",
                "short_name": "pointing_status_aocs_op_mode",
                "flag_meanings": [
-                  "no mode",
-                  "normal pointing mode",
-                  "orbit control mode"
+                  "No Mode",
+                  "Normal Pointing Mode",
+                  "Orbit Control Mode"
                ],
                "flag_values": [
                   0,
@@ -4160,8 +4160,8 @@
                "long_name": "chirp source used for range compression",
                "short_name": "reference_replica_chirp_source",
                "flag_meanings": [
-                  "nominal",
-                  "extracted"
+                  "Nominal",
+                  "Extracted"
                ],
                "flag_values": [
                   0,
@@ -4191,8 +4191,8 @@
                "long_name": "power gain source used during process",
                "short_name": "reference_replica_pg_source",
                "flag_meanings": [
-                  "extract",
-                  "model"
+                  "Extract",
+                  "Model"
                ],
                "flag_values": [
                   0,
@@ -4408,9 +4408,9 @@
                "long_name": "product composition indicator, where the valid values are: individual, for full non-sliced product; slice, for single slice of a larger product; assembled, for product combining multiple slices",
                "short_name": "image_product_composition",
                "flag_meanings": [
-                  "individual",
-                  "slice",
-                  "assembled"
+                  "Individual",
+                  "Slice",
+                  "Assembled"
                ],
                "flag_values": [
                   0,
@@ -4484,8 +4484,8 @@
                "long_name": "interpretation of the image pixels within the image measurement data set (detected or complex)",
                "short_name": "image_pixel_value",
                "flag_meanings": [
-                  "complex",
-                  "detected"
+                  "Complex",
+                  "Detected"
                ],
                "flag_values": [
                   0,
@@ -4514,10 +4514,10 @@
                "long_name": "data type of output pixels within the image measurement data set",
                "short_name": "image_output_pixels",
                "flag_meanings": [
-                  "32 bit float",
-                  "16 bit signed integer",
-                  "16 bit unsigned integer",
-                  "8 bit unsigned integer"
+                  "32 bit Float",
+                  "16 bit Signed Integer",
+                  "16 bit Unsigned Integer",
+                  "8 bit Unsigned Integer"
                ],
                "flag_values": [
                   0,
@@ -4999,9 +4999,9 @@
                "long_name": "doppler centroid estimation method used during process (both the DC calculated from orbit geometry and the DC estimated from the raw data are annotated within the doppler data set; however, this parameter describes the actual DC method used during image process)",
                "short_name": "processing_info_dc_method",
                "flag_meanings": [
-                  "data analysis",
-                  "orbit and attitude",
-                  "pre-defined"
+                  "Data Analysis",
+                  "Orbit And Attitude",
+                  "Pre-defined"
                ],
                "flag_values": [
                   0,
@@ -5031,8 +5031,8 @@
                "long_name": "type of input data used for doppler centroid estimation",
                "short_name": "processing_info_dc_input_data",
                "flag_meanings": [
-                  "raw",
-                  "range compressed"
+                  "Raw",
+                  "Range Compressed"
                ],
                "flag_values": [
                   0,
@@ -5149,9 +5149,9 @@
                "long_name": "when to perform the RFI mitigation: always, never, based_on_noise_meas",
                "short_name": "processing_info_rfi_mitigation_performed",
                "flag_meanings": [
-                  "never",
-                  "always",
-                  "based_on_noise_meas"
+                  "Never",
+                  "Always",
+                  "BasedOnNoiseMeas"
                ],
                "flag_values": [
                   0,
@@ -5181,9 +5181,9 @@
                "long_name": "in which domain the RFI mitigation should be performed: time, frequency, time&frequency",
                "short_name": "processing_info_rfi_mitigation_domain",
                "flag_meanings": [
-                  "time",
-                  "frequency",
-                  "time&frequency"
+                  "Time",
+                  "Frequency",
+                  "TimeAndFrequency"
                ],
                "flag_values": [
                   0,
@@ -5213,8 +5213,8 @@
                "long_name": "source of the reference replica: nominal or extracted",
                "short_name": "processing_info_chirp_source",
                "flag_meanings": [
-                  "nominal",
-                  "extracted"
+                  "Nominal",
+                  "Extracted"
                ],
                "flag_values": [
                   0,
@@ -5243,8 +5243,8 @@
                "long_name": "power gain source used (model or extract)",
                "short_name": "processing_info_pg_source",
                "flag_meanings": [
-                  "extract",
-                  "model"
+                  "Extract",
+                  "Model"
                ],
                "flag_values": [
                   0,
@@ -5273,9 +5273,9 @@
                "long_name": "spectrum of range replica function used",
                "short_name": "processing_info_rrf_spectrum",
                "flag_meanings": [
-                  "unextended",
-                  "extended flat",
-                  "extended tapered"
+                  "Unextended",
+                  "Extended Flat",
+                  "Extended Tapered"
                ],
                "flag_values": [
                   0,
@@ -5438,8 +5438,8 @@
                "long_name": "name of the TOPS filter convention used (this field describes how the TOPS ramping/deramping filters are defined; if set to only_echo_lines then the filter is defined using only the echo lines in a burst; otherwise, if set to all_lines then the filter is defined using all the lines in a burst)",
                "short_name": "processing_info_tops_filter_convention",
                "flag_meanings": [
-                  "all lines",
-                  "only echo lines"
+                  "All Lines",
+                  "Only Echo Lines"
                ],
                "flag_values": [
                   0,
@@ -5467,8 +5467,8 @@
             "attributes": {
                "long_name": "source of the orbit data used, set to ancillary if the orbit information is extracted from the sub-commutated ancillary data in the source packet headers, set to auxiliary if the orbit information is extracted from an input auxiliary file",
                "flag_meanings": [
-                  "ancillary",
-                  "auxiliary"
+                  "Ancillary",
+                  "Auxiliary"
                ],
                "flag_values": [
                   0,
@@ -5497,8 +5497,8 @@
                "long_name": "source of the attitude data used, set to ancillary if the attitude information is extracted from the sub-commutated ancillary data in the source packet headers, set to auxiliary if the attitude information is extracted from an input auxiliary file",
                "short_name": "processing_info_attitude_source",
                "flag_meanings": [
-                  "ancillary",
-                  "auxiliary"
+                  "Ancillary",
+                  "Auxiliary"
                ],
                "flag_values": [
                   0,
@@ -5613,9 +5613,9 @@
                "long_name": "name of the used weighting window type",
                "short_name": "range_processing_window_type",
                "flag_meanings": [
-                  "kaiser",
-                  "hamming",
-                  "none"
+                  "Kaiser",
+                  "Hamming",
+                  "None"
                ],
                "flag_values": [
                   0,
@@ -5787,9 +5787,9 @@
                "long_name": "name of the used weighting window type",
                "short_name": "azimuth_processing_window_type",
                "flag_meanings": [
-                  "kaiser",
-                  "hamming",
-                  "none"
+                  "Kaiser",
+                  "Hamming",
+                  "None"
                ],
                "flag_values": [
                   0,
@@ -6092,10 +6092,10 @@
                "long_name": "type of rfi mitigation applied to the data set",
                "short_name": "rfi_mitigation_applied",
                "flag_meanings": [
-                  "none",
-                  "time",
-                  "frequency",
-                  "time&frequency"
+                  "None",
+                  "Time",
+                  "Frequency",
+                  "TimeAndFrequency"
                ],
                "flag_values": [
                   0,
@@ -7019,21 +7019,21 @@
                "long_name": "reference frame of the orbit state data",
                "short_name": "orbit_frame",
                "flag_meanings": [
-                  "undefined",
-                  "galactic",
+                  "Undefined",
+                  "Galactic",
                   "BM1950",
                   "BM2000",
                   "HM2000",
                   "GM2000",
-                  "mean of date",
-                  "true of date",
-                  "pseudo true of date",
-                  "earth fixed",
-                  "topocentric",
-                  "satellite orbital",
-                  "satellite nominal",
-                  "satellite attitude",
-                  "instrument attitude"
+                  "Mean Of Date",
+                  "True Of Date",
+                  "Pseudo True Of Date",
+                  "Earth Fixed",
+                  "Topocentric",
+                  "Satellite Orbital",
+                  "Satellite Nominal",
+                  "Satellite Attitude",
+                  "Instrument Attitude"
                ],
                "flag_values": [
                   0,
@@ -7244,21 +7244,21 @@
                "long_name": "reference frame of the orbit state data",
                "short_name": "attitude_frame",
                "flag_meanings": [
-                  "undefined",
-                  "galactic",
+                  "Undefined",
+                  "Galactic",
                   "BM1950",
                   "BM2000",
                   "HM2000",
                   "GM2000",
-                  "mean of date",
-                  "true of date",
-                  "pseudo true of date",
-                  "earth fixed",
-                  "topocentric",
-                  "satellite orbital",
-                  "satellite nominal",
-                  "satellite attitude",
-                  "instrument attitude"
+                  "Mean Of Date",
+                  "True Of Date",
+                  "Pseudo True Of Date",
+                  "Earth Fixed",
+                  "Topocentric",
+                  "Satellite Orbital",
+                  "Satellite Nominal",
+                  "Satellite Attitude",
+                  "Instrument Attitude"
                ],
                "flag_values": [
                   0,
@@ -8653,171 +8653,171 @@
          "chirp_source_enum": {
             "name": "int32",
             "enumeration": {
-               "nominal": 0,
-               "extracted": 1
+               "Nominal": 0,
+               "Extracted": 1
             },
             "default_value": -1
          },
          "pg_source_enum": {
             "name": "int32",
             "enumeration": {
-               "extract": 0,
-               "model": 1
+               "Extract": 0,
+               "Model": 1
             },
             "default_value": -1
          },
          "rrf_spectrum_enum": {
             "name": "int32",
             "enumeration": {
-               "unextended": 0,
-               "extended flat": 1,
-               "extended tapered": 2
+               "Unextended": 0,
+               "Extended Flat": 1,
+               "Extended Tapered": 2
             },
             "default_value": -1
          },
          "dc_method_enum": {
             "name": "int32",
             "enumeration": {
-               "data analysis": 0,
-               "orbit and attitude": 1,
-               "pre-defined": 2
+               "Data Analysis": 0,
+               "Orbit And Attitude": 1,
+               "Pre-defined": 2
             },
             "default_value": -1
          },
          "data_format_enum": {
             "name": "int32",
             "enumeration": {
-               "full 8 bit": 0,
-               "sm": 1,
-               "fbaq 2 bit": 2,
-               "fbaq 3 bit": 3,
-               "fbaq 4 bit": 4,
-               "fbaq 5 bit": 5,
-               "none": 6,
-               "fdbaq": 7,
-               "baq 3 bit": 8,
-               "baq 4 bit": 9,
-               "baq 5 bit": 10,
-               "decimation": 11,
-               "bypass": 12
+               "Full 8 Bit": 0,
+               "Sm": 1,
+               "FBAQ 2 Bit": 2,
+               "FBAQ 3 Bit": 3,
+               "FBAQ 4 Bit": 4,
+               "FBAQ 5 Bit": 5,
+               "None": 6,
+               "FDBAQ": 7,
+               "BAQ 3 Bit": 8,
+               "BAQ 4 Bit": 9,
+               "BAQ 5 Bit": 10,
+               "Decimation": 11,
+               "Bypass": 12
             },
             "default_value": -1
          },
          "aocs_op_mode_enum": {
             "name": "int32",
             "enumeration": {
-               "no mode": 0,
-               "normal pointing mode": 1,
-               "orbit control mode": 2
+               "No Mode": 0,
+               "Normal Pointing Mode": 1,
+               "Orbit Control Mode": 2
             },
             "default_value": -1
          },
          "product_composition_enum": {
             "name": "int32",
             "enumeration": {
-               "individual": 0,
-               "slice": 1,
-               "assembled": 2
+               "Individual": 0,
+               "Slice": 1,
+               "Assembled": 2
             },
             "default_value": -1
          },
          "pixel_value_enum": {
             "name": "int32",
             "enumeration": {
-               "complex": 0,
-               "detected": 1
+               "Complex": 0,
+               "Detected": 1
             },
             "default_value": -1
          },
          "output_pixels_enum": {
             "name": "int32",
             "enumeration": {
-               "32 bit float": 0,
-               "16 bit signed integer": 1,
-               "16 bit unsigned integer": 2,
-               "8 bit unsigned integer": 3
+               "32 bit Float": 0,
+               "16 bit Signed Integer": 1,
+               "16 bit Unsigned Integer": 2,
+               "8 bit Unsigned Integer": 3
             },
             "default_value": -1
          },
          "dc_input_data_enum": {
             "name": "int32",
             "enumeration": {
-               "raw": 0,
-               "range compressed": 1
+               "Raw": 0,
+               "Range Compressed": 1
             },
             "default_value": -1
          },
          "rfi_mitigation_performed_enum": {
             "name": "int32",
             "enumeration": {
-               "never": 0,
-               "always": 1,
-               "based_on_noise_meas": 2
+               "Never": 0,
+               "Always": 1,
+               "BasedOnNoiseMeas": 2
             },
             "default_value": -1
          },
          "rfi_mitigation_domain_enum": {
             "name": "int32",
             "enumeration": {
-               "time": 0,
-               "frequency": 1,
-               "time&frequency": 2
+               "Time": 0,
+               "Frequency": 1,
+               "TimeAndFrequency": 2
             },
             "default_value": -1
          },
          "tops_filter_convention_enum": {
             "name": "int32",
             "enumeration": {
-               "all lines": 0,
-               "only echo lines": 1
+               "All Lines": 0,
+               "Only Echo Lines": 1
             },
             "default_value": -1
          },
          "orbit_attitude_source_enum": {
             "name": "int32",
             "enumeration": {
-               "ancillary": 0,
-               "auxiliary": 1
+               "Ancillary": 0,
+               "Auxiliary": 1
             },
             "default_value": -1
          },
          "window_type_enum": {
             "name": "int32",
             "enumeration": {
-               "kaiser": 0,
-               "hamming": 1,
-               "none": 2
+               "Kaiser": 0,
+               "Hamming": 1,
+               "None": 2
             },
             "default_value": -1
          },
          "rfi_mitigation_applied_enum": {
             "name": "int32",
             "enumeration": {
-               "none": 0,
-               "time": 1,
-               "frequency": 2,
-               "time&frequency": 3
+               "None": 0,
+               "Time": 1,
+               "Frequency": 2,
+               "TimeAndFrequency": 3
             },
             "default_value": -1
          },
          "reference_frame_enum": {
             "name": "int32",
             "enumeration": {
-               "undefined": 0,
-               "galactic": 1,
+               "Undefined": 0,
+               "Galactic": 1,
                "BM1950": 2,
                "BM2000": 2,
                "HM2000": 3,
                "GM2000": 4,
-               "mean of date": 5,
-               "true of date": 6,
-               "pseudo true of date": 7,
-               "earth fixed": 8,
-               "topocentric": 9,
-               "satellite orbital": 10,
-               "satellite nominal": 11,
-               "satellite attitude": 12,
-               "instrument attitude": 13
+               "Mean Of Date": 5,
+               "True Of Date": 6,
+               "Pseudo True Of Date": 7,
+               "Earth Fixed": 8,
+               "Topocentric": 9,
+               "Satellite Orbital": 10,
+               "Satellite Nominal": 11,
+               "Satellite Attitude": 12,
+               "Instrument Attitude": 13
             },
             "default_value": -1
          }

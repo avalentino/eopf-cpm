@@ -6094,7 +6094,7 @@
                    "None",
                    "Time",
                    "Frequency",
-                   "TimeFrequency"
+                   "TimeAndFrequency"
                 ],
                 "flag_values":[
                    0,
@@ -8631,7 +8631,7 @@
                 "None":0,
                 "Time":1,
                 "Frequency":2,
-                "TimeFrequency":3
+                "TimeAndFrequency":3
              },
              "default_value":-1
           },

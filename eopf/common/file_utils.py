@@ -23,6 +23,7 @@ def exists(url: Any, **storage_options: Dict[str, Any]) -> bool:
     # If the url is not an str or a Path it is most likely a memory mapper like zapp.memory
     if not isinstance(url, str) or isinstance(url, Path):
         return True
+    breakpoint()
     if url.startswith("s3:") or url.startswith("zip::s3:"):
         try:
             url_stripped = url.replace("zip::", "")
@@ -31,5 +32,9 @@ def exists(url: Any, **storage_options: Dict[str, Any]) -> bool:
         except FileNotFoundError:
             return False
     else:
-        local_filesystem = fsspec.filesystem("file")
-        return local_filesystem.exists(url)
+        try:
+            url_stripped = url.replace("zip::", "")
+            local_filesystem = fsspec.filesystem("file")
+            return local_filesystem.exists(url_stripped)
+        except FileNotFoundError:
+            return False

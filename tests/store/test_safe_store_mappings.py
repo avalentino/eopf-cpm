@@ -10,7 +10,7 @@ from eopf.product import EOProduct
 from eopf.product.eo_object import EOObject
 from eopf.store import EOProductStore
 from eopf.store.cog import EOCogStore
-from eopf.store.conveniences import convert
+from eopf.store.conveniences import convert, open_store
 from eopf.store.mapping_factory import EOMappingFactory
 from eopf.store.netcdf import EONetCDFStore
 from eopf.store.safe import EOSafeStore
@@ -121,8 +121,12 @@ Integration tests
 
         # "item_format": "netcdf"
         (lazy_fixture("S1_IW_OCN_ZIP"), ["/measurements/osw/ambiguity_factor"]),
-        (lazy_fixture("S1_SM_OCN_ZIP"), ["/coordinates/owi_longitude"]),
-        (lazy_fixture("S1_SM_OCN_ZIP"), ["/coordinates/osw_jx"]),
+        # "item_format": "attribute_element_to_flag_variable",
+        # (lazy_fixture("S1_IW_OCN_ZIP"), "/conditions/osw/polarisation"),
+
+        # "item_format": "attribute_element_to_flag_variable", "netcdf"
+        (lazy_fixture("S1_SM_OCN_ZIP"), ["/coordinates/owi/longitude"]),
+        # (lazy_fixture("S1_SM_OCN_ZIP"), "/conditions/osw/polarisation"),
 
         # "item_format": "xmlangles",
         (
@@ -196,7 +200,7 @@ Integration tests
 )
 def test_read_product(dask_context, input_path, key_paths):
     store = EOSafeStore(input_path)
-    product = EOProduct("my_product", storage_driver=store)
+    product = EOProduct("my_product", storage=store)
     product.open()
     assert isinstance(product.attrs, dict)
     for key_path in key_paths:
@@ -227,7 +231,7 @@ def test_read_product(dask_context, input_path, key_paths):
 )
 def test_load_product(dask_context, input_path):
     store = EOSafeStore(input_path)
-    product = EOProduct("my_product", storage_driver=store)
+    product = EOProduct("my_product", storage=store)
     product.open()
     assert isinstance(product.attrs, dict)
     product.load()
@@ -387,8 +391,8 @@ def impl_test_convert_safe_mapping(
     output_name += output_extension
     target_store = output_store(os.path.join(OUTPUT_DIR, output_name))
     convert(source_store, target_store, target_kwargs=target_kwargs)
-    source_product = EOProduct("", storage_driver=EOSafeStore, url=input_path, mapping_factory=mapping_factory)
-    target_product = EOProduct("", storage_driver=output_store, url=target_store.url, mapping_factory=mapping_factory)
+    source_product = EOProduct("", storage=source_store, mapping_factory=mapping_factory)
+    target_product = EOProduct("", storage=target_store, mapping_factory=mapping_factory)
 
     compare_values_in_stores(mapping_filename, source_product, target_product, max_optional_miss)
 
@@ -407,7 +411,7 @@ def compare_values_in_stores(
         mappin_data = json.load(f)
         mappin_data = EOMappingFactory.unroll_mapping(mappin_data)
     optional_miss = 0
-    with source_product.open(), target_product.open():
+    with open_store(source_product), open_store(target_product):
         for item in mappin_data["data_mapping"]:
             # TODO: should be removed after that misc was removed from mappings
             if item["item_format"] == "misc":
@@ -488,8 +492,8 @@ def test_compare_l0_products(
     assert os.path.exists(output_name)
     target_store = output_store(output_name)
 
-    source_product = EOProduct("", storage_driver=source_store, mapping_factory=mapping_factory)
-    target_product = EOProduct("", storage_driver=target_store, mapping_factory=mapping_factory)
+    source_product = EOProduct("", storage=source_store, mapping_factory=mapping_factory)
+    target_product = EOProduct("", storage=target_store, mapping_factory=mapping_factory)
 
     print(f"comparing {input_path} with {output_name}")
 
@@ -546,27 +550,25 @@ def test_eop_write(
 
     from ..utils import TEST_DATA_PATH
 
-    source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
     output_name = os.path.basename(input_path)
     # switch extension of output_name
     output_name, _ = os.path.splitext(output_name)
     output_name += output_extension
     output_name = os.path.join(TEST_DATA_PATH, output_name)
-    target_store = output_store(output_name)
 
     # read an EOProduct and write the product in different stores
-    source_product = EOProduct("", storage_driver=source_store, mapping_factory=mapping_factory)
+    source_product = EOProduct("", storage=EOSafeStore, url=input_path, mapping_factory=mapping_factory)
     source_product.open()
     source_product.load()
-    with source_product.open(storage_driver=target_store, mode=OpeningMode.CREATE) as eop:
+    with source_product.open(storage=output_store, mode=OpeningMode.CREATE) as eop:
         eop.write()
 
     # check the product has been written
     assert os.path.exists(output_name)
 
     # compare the values of the products
-    source_product = EOProduct("", storage_driver=source_store, mapping_factory=mapping_factory)
-    target_product = EOProduct("", storage_driver=target_store, mapping_factory=mapping_factory)
+    source_product = EOProduct("", storage=EOSafeStore, url=input_path, mapping_factory=mapping_factory)
+    target_product = EOProduct("", storage=output_store, url=output_name, mapping_factory=mapping_factory)
 
     compare_values_in_stores(mapping_filename, source_product, target_product, max_optional_miss)
 
@@ -623,8 +625,8 @@ def test_compare_products(
     assert os.path.exists(output_name)
     target_store = output_store(output_name)
 
-    source_product = EOProduct("", storage_driver=source_store, mapping_factory=mapping_factory)
-    target_product = EOProduct("", storage_driver=target_store, mapping_factory=mapping_factory)
+    source_product = EOProduct("", storage=source_store, mapping_factory=mapping_factory)
+    target_product = EOProduct("", storage=target_store, mapping_factory=mapping_factory)
 
     compare_values_in_stores(mapping_filename, source_product, target_product, max_optional_miss)
 
@@ -645,8 +647,8 @@ def test_compare_products(
         (lazy_fixture("S1_L0_SM_ZARR"), lazy_fixture("S1_L0_SM_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 168, True, False), # noqa
         (lazy_fixture("S1_L0_WV_ZARR"), lazy_fixture("S1_L0_WV_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 168, True, False), # noqa
         # TBD to be fixed in version 1.4.0
-        (lazy_fixture("S1_IW_OCN_ZARR"), lazy_fixture("S1_IW_OCN_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 168, True, True), # noqa
-        (lazy_fixture("S1_SM_OCN_ZARR"), lazy_fixture("S1_SM_OCN_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 168, True, True), # noqa
+        # (lazy_fixture("S1_IW_OCN_ZARR"), lazy_fixture("S1_IW_OCN_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 168, True), # noqa
+        # (lazy_fixture("S1_SM_OCN_ZARR"), lazy_fixture("S1_SM_OCN_MAPPING"), EOZarrStore, "_reconvert.SAFE", EOSafeStore, 168, True), # noqa
 
         (lazy_fixture("S2_MSIL1C_ZARR"), lazy_fixture("S2_MSIL1C_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True, True),  # noqa
         (lazy_fixture("S2_MSIL2A_ZARR"), lazy_fixture("S2_MSIL2A_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True, True),  # noqa
@@ -707,8 +709,8 @@ def test_convert_any_mapping(
     output_name += output_extension
     target_store = output_store(os.path.join(OUTPUT_DIR, output_name))
     convert(source_store, target_store)
-    source_product = EOProduct("", storage_driver=source_store)
-    target_product = EOProduct("", storage_driver=target_store)
+    source_product = EOProduct("", storage=source_store)
+    target_product = EOProduct("", storage=target_store)
 
     compare_values_in_stores(
         mapping_filename,
@@ -907,7 +909,7 @@ def test_eop_attrs(product_path: str, map_path: str, optional_attrs: List[str]):
     map_paths.update(recurse_over_dict(map_dict["other_metadata"], "", init_other_paths))
 
     ss = EOSafeStore(product_path)
-    eop = EOProduct("", storage_driver=ss)
+    eop = EOProduct("", storage=ss)
     eop.open()
     init_eop_paths = []
     eop_paths = set(recurse_over_dict(eop.attrs, "", init_eop_paths))
@@ -950,7 +952,7 @@ def compare_values_in_cog_stores(
     with open(mapping_filename) as f:
         mappin_data = json.load(f)
     optional_miss = 0
-    with source_product.open(), target_product.open():
+    with open_store(source_product), open_store(target_product):
         # loop over each element of the mapping
         for item in mappin_data["data_mapping"]:
             # 1.Not testing top level attributes

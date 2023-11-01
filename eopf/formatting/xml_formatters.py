@@ -136,7 +136,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
         Any:
             Returns the input
         """
-        xml_node, self.namespaces, product_name, safe_namespace, url = packed_data
+        xml_node, self.namespaces, product_name, url = packed_data
 
         # S1 namespaces differs from S2 and S4
         s1_rex = r"S1[ABCD]_.{2}_.{4}_(\d).{3}_.*"

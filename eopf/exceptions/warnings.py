@@ -32,3 +32,7 @@ class FormatterAlreadyRegistered(Warning):
 
 class LoggingDictConfigurationIsNotValid(Warning):
     """When a provided dict configuration is not valid"""
+
+
+class EOPFDeprecated(Warning):
+    """When a previous functionality is no longer used"""

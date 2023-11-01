@@ -26,7 +26,7 @@ from eopf.product.utils import is_absolute_eo_path, product_relative_path
 from eopf.store.mapping_factory import EOMappingFactory
 
 from ..common.constants import OpeningMode
-from ..exceptions.warnings import NoMappingFile
+from ..exceptions.warnings import EOPFDeprecated, NoMappingFile
 from ..store import EOProductStore, StorageStatus
 from .eo_group import EOGroup
 from .eo_variable import EOVariable
@@ -78,6 +78,11 @@ class EOProduct(EOGroup):
         self._name: str = name
         self._store: Optional[EOProductStore] = None
         self._url: Optional[str] = None
+        if "storage" in kwargs:
+            warnings.warn(
+                "The EOProduct uses storage_driver instead of storage starting from version 1.4.0",
+                EOPFDeprecated,
+            )
         if storage_driver is not None:
             if url is not None:
                 self._url = url

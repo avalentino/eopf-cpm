@@ -49,17 +49,18 @@ class EOCogStore(EOProductStore):
     # Wrapper class
     ATTRIBUTES_FILE_NAME = "attrs.json"
 
-    def __init__(self, url: str) -> None:
-        super().__init__(url)
+    def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
+        super().__init__(url, *args, **kwargs)
         self._sub_store: Optional[Union["EOCogStoreLOCAL", "EOCogStoreCloud"]] = None
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":
         # Use wrapper-class if target path is an S3, otherwise, use normal CogStore
         if self.url.startswith("s3:") or self.url.startswith("zip::s3:"):
             self._sub_store = self._open_cloud(mode, **kwargs)
         else:
             self._sub_store = self._open_local(mode, **kwargs)
         super().open(mode)
+        return self
 
     def _open_local(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOCogStoreLOCAL":
         sub_store = EOCogStoreLOCAL(self.url)
@@ -168,7 +169,7 @@ class EOCogStoreCloud(EOProductStore):
         self._is_zip = False
         self._mapper: Optional[fsspec.mapping.FSMap] = None
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> EOProductStore:
         # Use wrapper-class if target path is an S3, otherwise, use normal CogStore
         self._storage_options = kwargs.pop("storage_options", dict())
         # To be fixed, bypass to eop.load() error when endpoint does not contain https
@@ -209,6 +210,7 @@ class EOCogStoreCloud(EOProductStore):
         # Get mapper
         self._mapper = self._fsspec_handle.fs.get_mapper(self._fsspec_handle.path)
         super().open(mode)
+        return self
 
     def is_group(self, path: str) -> bool:
         if self.status == StorageStatus.CLOSE:
@@ -579,7 +581,7 @@ class EOCogStoreLOCAL(EOProductStore):
                 yield item.removesuffix(item_path.suffix)
 
     # docstr-coverage: inherited
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":
         super().open(mode=mode)
 
         if self._mode == OpeningMode.CREATE:
@@ -597,6 +599,8 @@ class EOCogStoreLOCAL(EOProductStore):
         # Create output folder hierarchy if it doesn't exist (Only on write mode)
         if mode == OpeningMode.CREATE and not os.path.isdir(self.url):
             os.makedirs(self.url, exist_ok=True)
+
+        return self
 
     # docstr-coverage: inherited
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:

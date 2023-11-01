@@ -2,7 +2,8 @@ import enum
 import warnings
 from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Iterator, Optional
+from types import TracebackType
+from typing import TYPE_CHECKING, Any, Iterator, Optional, Type
 
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import StoreNotOpenError
@@ -50,14 +51,31 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         type: str = "",
         strict: bool = False,
     ) -> "EOProduct":
-        return EOProduct(name=name, storage=cls(url=url), type=type, strict=strict, attrs=attrs)
+        return EOProduct(name=name, storage_driver=cls, url=url, type=type, strict=strict, attrs=attrs)
 
-    def __init__(self, url: str) -> None:
+    def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
         self.url = url
         self._status = StorageStatus.CLOSE
-        self._mode: OpeningMode = OpeningMode.OPEN
+        self._mode: Optional[OpeningMode] = None
 
     def __del__(self) -> None:
+        if self._status != StorageStatus.CLOSE:
+            try:
+                self.close()
+            except StoreNotOpenError:
+                # Caused by deletion caused by exceptions in the init issues.
+                self._status = StorageStatus.CLOSE
+                pass
+
+    def __enter__(self) -> "EOProductStore":
+        return self
+
+    def __exit__(
+        self,
+        exc_type: Optional[Type[BaseException]],
+        exc_value: Optional[BaseException],
+        traceback: Optional[TracebackType],
+    ) -> None:
         if self._status != StorageStatus.CLOSE:
             try:
                 self.close()
@@ -72,8 +90,42 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
     def __iter__(self) -> Iterator[str]:
         return self.iter("")
 
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":
+        """Open the store in the given mode
+
+        Parameters
+        ----------
+        mode: str, optional
+            mode to open the store
+        **kwargs: Any
+            extra kwargs of open on library used
+        """
+        if self._status == StorageStatus.OPEN:
+            warnings.warn(AlreadyOpen())
+        self._status = StorageStatus.OPEN
+        self._mode = mode
+        return self
+
     def is_open(self) -> bool:
         return self._status == StorageStatus.OPEN
+
+    def write(self) -> None:
+        """
+        Write non synchronized subgroups, variables to the store
+
+        the store must be opened to work
+
+        Parameters
+        ----------
+
+        Raises
+        ------
+        StoreNotOpenError
+            Trying to write in a closed store
+
+        See Also
+        --------
+        """
 
     def close(self) -> None:
         """Close the store"""
@@ -85,6 +137,16 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
     def is_erasable(self) -> bool:
         """bool: this store can be erase or not"""
         return True
+
+    @property
+    def mode(self) -> Optional[OpeningMode]:
+        """
+        Get the opening mode
+        Returns
+        -------
+        The opening mode set by the open call
+        """
+        return self._mode
 
     @abstractmethod
     def is_group(self, path: str) -> bool:
@@ -161,21 +223,6 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
             If the store is closed
         """
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
-        """Open the store in the given mode
-
-        Parameters
-        ----------
-        mode: str, optional
-            mode to open the store
-        **kwargs: Any
-            extra kwargs of open on library used
-        """
-        if self._status == StorageStatus.OPEN:
-            warnings.warn(AlreadyOpen())
-        self._status = StorageStatus.OPEN
-        self._mode = mode
-
     @property
     def status(self) -> StorageStatus:
         """StorageStatus: give the current status (open or close) of this store"""
@@ -228,10 +275,11 @@ class EOReadOnlyStore(EOProductStore, ABC):
         """bool: this store can be write or not"""
         return False
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":
         if mode != "r":
             raise NotImplementedError
         super().open(mode, **kwargs)
+        return self
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
         raise NotImplementedError()

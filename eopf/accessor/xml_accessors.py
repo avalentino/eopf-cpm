@@ -53,7 +53,7 @@ class XMLAnglesAccessor(EOAccessor):
         self._namespaces: dict[str, str] = {}
         self._root = None
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
         if mode != OpeningMode.OPEN:
             raise NotImplementedError()
         super().open()
@@ -64,6 +64,7 @@ class XMLAnglesAccessor(EOAccessor):
             self._namespaces = kwargs["namespace"]
         except KeyError as e:
             raise TypeError(f"Missing configuration parameter: {e}")
+        return self
 
     def __getitem__(self, key: str) -> "EOObject":
         """
@@ -199,7 +200,7 @@ class XMLTPAccessor(EOAccessor):
         self._xmltp_step: Any = {}
         self._root = None
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
         # Assure that given url is path to legacy product or path to MTD_TL.xml file
 
         if mode == OpeningMode.OPEN:
@@ -214,6 +215,7 @@ class XMLTPAccessor(EOAccessor):
         else:
             # do nothing
             pass
+        return self
 
     def _get_shape(self, xpath: str) -> list[int]:
         """
@@ -328,7 +330,7 @@ class XMLManifestAccessor(EOAccessor):
         self._pattern_writer: Optional[PatternWriter] = None
         self.LOGGER = EOLogging().get_logger(name="eopf.accessor.xml_accessor")
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
         """Open the store, the xml file and set the necessary configuration parameters
 
         Parameters
@@ -350,7 +352,7 @@ class XMLManifestAccessor(EOAccessor):
                 pattern_infos["template_name"],
             )
             super().open(mode=mode)
-            return
+            return self
         if mode != OpeningMode.OPEN:
             raise NotImplementedError()
         # get configuration parameters
@@ -363,6 +365,7 @@ class XMLManifestAccessor(EOAccessor):
         # open the manifest xml
         super().open(mode=mode)
         self._xml_fobj = open(self.url, mode="r")
+        return self
 
     def close(self) -> None:
         super().close()
@@ -415,10 +418,6 @@ class XMLManifestAccessor(EOAccessor):
         internal_dict: dict
             dictionary containing converted values (using get_xpath_results or conversion functions)
         """
-        # Recover and remove safe namespace for processing history (if mentioned)
-        self._safe_ns = attributes_dict.get("safe_namespace", None)
-        if self._safe_ns:
-            attributes_dict.pop("safe_namespace")
         # This function is used to parse an convert each value from attributes dictionary
         internal_dict = dict()
         for key, value in attributes_dict.items():
@@ -673,7 +672,6 @@ class XMLManifestAccessor(EOAccessor):
                         self._get_single_xml_raw_data(xpath),
                         self._namespaces,
                         self._product_name,
-                        self._safe_ns,
                         self.url,
                     ),
                 )
@@ -685,7 +683,6 @@ class XMLManifestAccessor(EOAccessor):
                 except Exception as e:
                     self.LOGGER.debug(f"Invalid xpath {xpath} : {e}")
                     data = None
-                    # breakpoint()
                 if data is None:
                     # If xpath cannot be read, check for nested wrapper
                     _, wf, wxpth = EOFormatterFactory().get_formatter(xpath)
@@ -1059,7 +1056,7 @@ class XMLMultipleFilesAccessor(EOAccessor):
         self._target_type: Dict[str, Any] = {}
         self._is_array = False
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
         """Open the store in the given mode
 
         Parameters
@@ -1082,6 +1079,7 @@ class XMLMultipleFilesAccessor(EOAccessor):
 
         self._sort_source_urls()
         self._root = [xml_utils.parse_xml(url) for url in self.urls]
+        return self
 
     def _sort_source_urls(self) -> None:
         """

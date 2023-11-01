@@ -102,6 +102,8 @@ class EOSafeStore(EOProductStore):
         mapping_factory: Optional[EOMappingFactory] = None,
         parameters_transformations: Optional[list[tuple[str, Callable[["EOObject", Any], "EOObject"]]]] = None,
         reverse_parameters_transformations: Optional[list[tuple[str, Callable[["EOObject", Any], "EOObject"]]]] = None,
+        *args: Any,
+        **kwargs: Any,
     ) -> None:
         self.LOGGER = EOLogging().get_logger("eopf.store.safe")
         if accessor_factory is None:
@@ -119,7 +121,7 @@ class EOSafeStore(EOProductStore):
         else:
             self._reverse_parameters_transformations = reverse_parameters_transformations
         # FIXME Need to think of a way to manage urlak ospath on windows. Especially with the path in the json.
-        super().__init__(url)
+        super().__init__(url, *args, **kwargs)
         self._mapping_manager = SafeMappingManager(
             url,
             self._accessor_factory,
@@ -199,6 +201,40 @@ class EOSafeStore(EOProductStore):
                     accessor._reconversion_attrs = self._reconversion_attrs
                 accessor[config_accessor_path] = value  # I hope we don't need to reverse apply_properties.
 
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        storage_options: Optional[dict[str, Any]] = None,
+        chunk_sizes: Optional[dict[str, int]] = None,
+        **kwargs: Any,
+    ) -> "EOProductStore":
+        if storage_options is None:
+            storage_options = {}
+        # Must not read the product mapping between  super.open and accessor.open
+        # Otherwise Hierachy accessor are opened twice.
+        super().open(mode)
+        if "s3" in self.url and "s3" not in storage_options:
+            if all(key in storage_options.keys() for key in ["key", "secret", "client_kwargs"]):
+                key = storage_options["key"]
+                secret = storage_options["secret"]
+                client = storage_options["client_kwargs"]
+                storage_options.clear()
+                storage_options = dict(s3={"key": key, "secret": secret, "client_kwargs": client})
+        self._mapping_manager.open_all(mode, fsspec_kwargs=storage_options, **kwargs)
+        self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
+        self._custom_chunk_size = chunk_sizes
+        self._open_kwargs = kwargs
+        self._scale_and_mask = kwargs.get("mask_and_scale", True)
+        self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
+        if mode == OpeningMode.CREATE:
+            if fsspec.utils.infer_compression(self.url):
+                raise NotImplementedError()
+            try:
+                self._fs_map_access.fs.mkdir(self._fs_map_access.root)
+            except FileExistsError:
+                ...
+        return self
+
     # docstr-coverage: inherited
     def close(self) -> None:
         super().close()
@@ -251,38 +287,6 @@ class EOSafeStore(EOProductStore):
         return self._mapping_manager.product_type
 
     # docstr-coverage: inherited
-    def open(
-        self,
-        mode: OpeningMode = OpeningMode.OPEN,
-        storage_options: Optional[dict[str, Any]] = None,
-        chunk_sizes: Optional[dict[str, int]] = None,
-        **kwargs: Any,
-    ) -> None:
-        if storage_options is None:
-            storage_options = {}
-        # Must not read the product mapping between  super.open and accessor.open
-        # Otherwise Hierachy accessor are opened twice.
-        super().open(mode)
-        if "s3" in self.url and "s3" not in storage_options:
-            if all(key in storage_options.keys() for key in ["key", "secret", "client_kwargs"]):
-                key = storage_options["key"]
-                secret = storage_options["secret"]
-                client = storage_options["client_kwargs"]
-                storage_options.clear()
-                storage_options = dict(s3={"key": key, "secret": secret, "client_kwargs": client})
-        self._mapping_manager.open_all(mode, fsspec_kwargs=storage_options, **kwargs)
-        self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
-        self._custom_chunk_size = chunk_sizes
-        self._open_kwargs = kwargs
-        self._scale_and_mask = kwargs.get("mask_and_scale", True)
-        self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
-        if mode == OpeningMode.CREATE:
-            if fsspec.utils.infer_compression(self.url):
-                raise NotImplementedError()
-            try:
-                self._fs_map_access.fs.mkdir(self._fs_map_access.root)
-            except FileExistsError:
-                ...
 
     # docstr-coverage: inherited
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:

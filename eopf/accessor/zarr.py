@@ -66,8 +66,6 @@ class EOZarrAccessor(EOAccessor):
     zarr.storage
     """
 
-    _root: Optional[Group] = None
-    _fs: Optional[FSStore] = None
     sep = "/"
     default_alg = "zstd"
     default_comp = 3
@@ -77,6 +75,8 @@ class EOZarrAccessor(EOAccessor):
     # docstr-coverage: inherited
     def __init__(self, url: str) -> None:
         super().__init__(url)
+        self._root: Optional[Group] = None
+        self._fs: Optional[FSStore] = None
         self._delayed_writing: bool = True
         self._delayed_list: list[Delayed] = []
         self._zarr_kwargs: dict[str, Any] = dict()
@@ -94,7 +94,7 @@ class EOZarrAccessor(EOAccessor):
         dask_kwargs: Optional[dict[str, Any]] = None,
         mask_and_scale: bool = True,
         **kwargs: Any,
-    ) -> None:
+    ) -> "EOAccessor":
         """Open the file in the given mode
 
         library specifics parameters :
@@ -157,10 +157,11 @@ class EOZarrAccessor(EOAccessor):
             if "zip::s3" in self.url and "s3" not in zarr_kwargs["storage_options"]:
                 self._zarr_kwargs["storage_options"] = dict(s3=zarr_kwargs["storage_options"])
                 self._dask_kwargs["storage_options"] = dict(self._zarr_kwargs["storage_options"])
-            self._root: Group = zarr.open_consolidated(store=self.url, mode=mode.value, **self._zarr_kwargs)
+            self._root = zarr.open_consolidated(store=self.url, mode=mode.value, **self._zarr_kwargs)
         else:
-            self._root: Group = zarr.open(store=self.url, mode=mode.value, **self._zarr_kwargs)
+            self._root = zarr.open(store=self.url, mode=mode.value, **self._zarr_kwargs)
         self._fs = self._root.store
+        return self
 
     def _compute(self) -> None:
         if len(self._delayed_list) > 0:
@@ -201,6 +202,21 @@ class EOZarrAccessor(EOAccessor):
         if self._root is None:
             raise AccessorNotOpenError("Store must be open before access to it")
         self._waiting_attrs[group_path] = attrs
+
+    def write(self) -> None:
+        """
+        Finalize the writing for asynchrunous vars/groups ( delayed)
+        Returns
+        -------
+
+        """
+        if not isinstance(self._root, Group):
+            raise AccessorNotOpenError("Store must be open before writing it")
+        self._compute()
+
+        # only if we write
+        if self._mode in [OpeningMode.CREATE, OpeningMode.UPDATE]:
+            zarr.consolidate_metadata(self._root.store)
 
     # docstr-coverage: inherited
     def iter(self, path: str) -> Iterator[str]:

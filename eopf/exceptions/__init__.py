@@ -3,7 +3,7 @@ from .errors import (
     AccessorNotDefinedError,
     AccessorNotOpenError,
     DaskProfilerError,
-    EOContainerExistError,
+    EOGroupExistError,
     EOObjectMultipleParentError,
     EOQCConfigFactoryAlreadyDefaultConfiguration,
     EOQCConfigFactoryNoDefaultConfiguration,
@@ -30,7 +30,7 @@ from .errors import (
 )
 
 __all__ = [
-    "EOContainerExistError",
+    "EOGroupExistError",
     "EOObjectMultipleParentError",
     "InvalidProductError",
     "MissingConfigurationParameter",

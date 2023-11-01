@@ -41,24 +41,24 @@ def _retrieve_product(storage: str, **store_params: Any) -> Optional[EOProduct]:
     -------
     None or EOProduct
     """
-    store = EOZarrStore(storage)
+    store_driver = EOZarrStore
 
     _, name = fsspec.core.split_protocol(storage)
     try:
-        return EOProduct(name, store).open(mode=OpeningMode.OPEN, **store_params)
+        return EOProduct(name, storage_driver=store_driver, url=storage).open(mode=OpeningMode.OPEN, **store_params)
     except Exception as e:
         logger.debug(f"The breakpoint is not found due to: {e}")
         return None
 
 
-def _write_product(product: EOProduct, storage: str, **store_params: Any) -> EOProduct:
+def _write_product(product: EOProduct, path: str, **store_params: Any) -> EOProduct:
     """Write a product in zarr.
 
     Parameters
     ----------
     product: EOProduct
         product to write
-    storage: str
+    path: str
         uri to the zarr object
     store_params: Any
         parameters to access to the zarr
@@ -67,10 +67,10 @@ def _write_product(product: EOProduct, storage: str, **store_params: Any) -> EOP
     -------
     EOProduct
     """
-    store = EOZarrStore(storage)
-    with product.open(mode=OpeningMode.CREATE, storage=store, **store_params):
+    store_driver = EOZarrStore
+    with product.open(mode=OpeningMode.CREATE, url=path, storage_driver=store_driver, **store_params):
         product.write()
-    return EOProduct(product.name, store).open(mode=OpeningMode.OPEN, **store_params)
+    return EOProduct(product.name, url=path, storage_driver=store_driver).open(mode=OpeningMode.OPEN, **store_params)
 
 
 def eopf_breakpoint(

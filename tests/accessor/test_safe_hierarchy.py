@@ -2,7 +2,7 @@ import pytest
 
 from eopf.accessor.safe_accessor import SafeHierarchy
 from eopf.exceptions.errors import AccessorInvalidRequestError
-from eopf.product.eo_group import EOGroup
+from eopf.product import EOGroup
 
 
 @pytest.mark.unit

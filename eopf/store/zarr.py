@@ -63,8 +63,8 @@ class EOZarrStore(EOProductStore):
     """
 
     # docstr-coverage: inherited
-    def __init__(self, url: str) -> None:
-        super().__init__(url)
+    def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
+        super().__init__(url, *args, **kwargs)
         self._sub_accessor: Optional[EOZarrAccessor] = None
         # docstr-coverage: inherited
 
@@ -77,7 +77,7 @@ class EOZarrStore(EOProductStore):
         dask_kwargs: Optional[dict[str, Any]] = None,
         mask_and_scale: bool = True,
         **kwargs: Any,
-    ) -> None:
+    ) -> "EOProductStore":
         """Open the store in the given mode
 
         library specifics parameters :
@@ -103,6 +103,7 @@ class EOZarrStore(EOProductStore):
         self._sub_accessor = EOZarrAccessor(self.url)
         self._sub_accessor.open(mode, consolidated, delayed_writing, zarr_kwargs, dask_kwargs, mask_and_scale, **kwargs)
         super().open()
+        return self
 
     # docstr-coverage: inherited
     def close(self) -> None:
@@ -122,6 +123,9 @@ class EOZarrStore(EOProductStore):
     # docstr-coverage: inherited
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
         self.sub_accessor.write_attrs(group_path, attrs)
+
+    def write(self) -> None:
+        self.sub_accessor.write()
 
     # docstr-coverage: inherited
     def iter(self, path: str) -> Iterator[str]:

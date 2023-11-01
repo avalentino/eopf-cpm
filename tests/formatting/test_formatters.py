@@ -217,7 +217,6 @@ def test_xml_to_history_formatters(EMBEDED_TEST_DATA_FOLDER, string: str, result
                     xml_utils.get_namespaces(os.path.join(EMBEDED_TEST_DATA_FOLDER, "S3_OL_1_xfdumanifest.xml")),
                     "S3A_OL_0_EFR____20200101T100749_20200101T"
                     "100947_20200101T115148_0118_053_179______LN1_O_NR_002.SEN3",
-                    "sentinel-safe",
                     "S3A_OL_0_EFR____20200101T100749_202"
                     "00101T100947_20200101T115148_0118_053_179______LN1_O_NR_002.SEN3",
                 ),
@@ -231,7 +230,6 @@ def test_xml_to_history_formatters(EMBEDED_TEST_DATA_FOLDER, string: str, result
                         xml_utils.get_namespaces(os.path.join(EMBEDED_TEST_DATA_FOLDER, "S3_OL_1_xfdumanifest.xml")),
                         "S3A_OL_0_EFR____20200101T100749_20200"
                         "101T100947_20200101T115148_0118_053_179______LN1_O_NR_002.SEN3",
-                        "sentinel-safe",
                         "S3A_OL_0_EFR____20200101T100749_20200101"
                         "T100947_20200101T115148_0118_053_179______LN1_O_NR_002.SEN3",
                     ),

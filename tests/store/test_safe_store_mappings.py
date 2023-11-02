@@ -199,8 +199,7 @@ Integration tests
     ],
 )
 def test_read_product(dask_context, input_path, key_paths):
-    store = EOSafeStore(input_path)
-    product = EOProduct("my_product", storage=store)
+    product = EOProduct("my_product", storage_driver=EOSafeStore, url=input_path)
     product.open()
     assert isinstance(product.attrs, dict)
     for key_path in key_paths:
@@ -215,6 +214,14 @@ def test_read_product(dask_context, input_path, key_paths):
 @pytest.mark.parametrize(
     "input_path",
     [
+        lazy_fixture("S1_L0_IW"),
+        lazy_fixture("S1_L0_EW"),
+        lazy_fixture("S1_L0_SM"),
+        lazy_fixture("S1_L0_WV"),
+        lazy_fixture("S1_L1_GRD_ZIP"),
+        lazy_fixture("S1_L1_SLC_ZIP"),
+        lazy_fixture("S1_L2_OCN_IW_ZIP"),
+        lazy_fixture("S1_L2_OCN_SM_ZIP"),
         lazy_fixture("S3_SR_1_SRA_ZIP"),
         lazy_fixture("S3_SR_2_LAN_HY_ZIP"),
         lazy_fixture("S3_OL_1_ZIP"),
@@ -230,8 +237,7 @@ def test_read_product(dask_context, input_path, key_paths):
     ],
 )
 def test_load_product(dask_context, input_path):
-    store = EOSafeStore(input_path)
-    product = EOProduct("my_product", storage=store)
+    product = EOProduct("my_product", storage_driver=EOSafeStore, url=input_path)
     product.open()
     assert isinstance(product.attrs, dict)
     product.load()
@@ -391,8 +397,13 @@ def impl_test_convert_safe_mapping(
     output_name += output_extension
     target_store = output_store(os.path.join(OUTPUT_DIR, output_name))
     convert(source_store, target_store, target_kwargs=target_kwargs)
-    source_product = EOProduct("", storage=source_store, mapping_factory=mapping_factory)
-    target_product = EOProduct("", storage=target_store, mapping_factory=mapping_factory)
+    source_product = EOProduct("", storage_driver=EOSafeStore, url=input_path, mapping_factory=mapping_factory)
+    target_product = EOProduct(
+        "",
+        storage_driver=output_store,
+        url=os.path.join(OUTPUT_DIR, output_name),
+        mapping_factory=mapping_factory,
+    )
 
     compare_values_in_stores(mapping_filename, source_product, target_product, max_optional_miss)
 
@@ -482,7 +493,6 @@ def test_compare_l0_products(
     """
     from ..utils import TEST_DATA_PATH
 
-    source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
     output_name = os.path.basename(input_path)
     # switch extension of output_name
     if not output_name.startswith("S2"):
@@ -490,10 +500,9 @@ def test_compare_l0_products(
     output_name += output_extension
     output_name = os.path.join(TEST_DATA_PATH, output_name)
     assert os.path.exists(output_name)
-    target_store = output_store(output_name)
 
-    source_product = EOProduct("", storage=source_store, mapping_factory=mapping_factory)
-    target_product = EOProduct("", storage=target_store, mapping_factory=mapping_factory)
+    source_product = EOProduct("", storage_driver=EOSafeStore, url=input_path, mapping_factory=mapping_factory)
+    target_product = EOProduct("", storage_driver=output_store, url=output_name, mapping_factory=mapping_factory)
 
     print(f"comparing {input_path} with {output_name}")
 
@@ -557,7 +566,7 @@ def test_eop_write(
     output_name = os.path.join(TEST_DATA_PATH, output_name)
 
     # read an EOProduct and write the product in different stores
-    source_product = EOProduct("", storage=EOSafeStore, url=input_path, mapping_factory=mapping_factory)
+    source_product = EOProduct("", storage_driver=EOSafeStore, url=input_path, mapping_factory=mapping_factory)
     source_product.open()
     source_product.load()
     with source_product.open(storage=output_store, mode=OpeningMode.CREATE) as eop:
@@ -567,8 +576,8 @@ def test_eop_write(
     assert os.path.exists(output_name)
 
     # compare the values of the products
-    source_product = EOProduct("", storage=EOSafeStore, url=input_path, mapping_factory=mapping_factory)
-    target_product = EOProduct("", storage=output_store, url=output_name, mapping_factory=mapping_factory)
+    source_product = EOProduct("", storage_driver=EOSafeStore, url=input_path, mapping_factory=mapping_factory)
+    target_product = EOProduct("", storage_driver=output_store, url=output_name, mapping_factory=mapping_factory)
 
     compare_values_in_stores(mapping_filename, source_product, target_product, max_optional_miss)
 
@@ -616,17 +625,15 @@ def test_compare_products(
 
     from ..utils import TEST_DATA_PATH
 
-    source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
     output_name = os.path.basename(input_path)
     # switch extension of output_name
     output_name, _ = os.path.splitext(output_name)
     output_name += output_extension
     output_name = os.path.join(TEST_DATA_PATH, output_name)
     assert os.path.exists(output_name)
-    target_store = output_store(output_name)
 
-    source_product = EOProduct("", storage=source_store, mapping_factory=mapping_factory)
-    target_product = EOProduct("", storage=target_store, mapping_factory=mapping_factory)
+    source_product = EOProduct("", storage_driver=EOSafeStore, url=input_path, mapping_factory=mapping_factory)
+    target_product = EOProduct("", storage_driver=output_store, url=output_name, mapping_factory=mapping_factory)
 
     compare_values_in_stores(mapping_filename, source_product, target_product, max_optional_miss)
 

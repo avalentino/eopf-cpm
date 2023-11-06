@@ -117,16 +117,12 @@ Integration tests
 
         # "item_format": "xmlmultisource",
         (lazy_fixture("S1_L1_GRD_ZIP"), ["/coordinates/images/polarisation"]),
-        # (lazy_fixture("S1_L1_GRD_ZIP"), "/coordinates/images/polarisation"),
 
         # "item_format": "netcdf"
         (lazy_fixture("S1_IW_OCN_ZIP"), ["/measurements/osw/ambiguity_factor"]),
-        # "item_format": "attribute_element_to_flag_variable",
-        # (lazy_fixture("S1_IW_OCN_ZIP"), "/conditions/osw/polarisation"),
 
         # "item_format": "attribute_element_to_flag_variable", "netcdf"
-        (lazy_fixture("S1_SM_OCN_ZIP"), ["/coordinates/owi/longitude"]),
-        # (lazy_fixture("S1_SM_OCN_ZIP"), "/conditions/osw/polarisation"),
+        (lazy_fixture("S1_SM_OCN_ZIP"), ["/coordinates/owi_longitude"]),
 
         # "item_format": "xmlangles",
         (
@@ -519,6 +515,12 @@ def test_compare_l0_products(
     [
         # fmt: off
 
+        (lazy_fixture("S1_L1_SLC_ZIP"), lazy_fixture("S1_L1_SLC_MAPPING"), ".zarr", EOZarrStore, 168),
+        (lazy_fixture("S1_L1_GRD_ZIP"), lazy_fixture("S1_L1_GRD_MAPPING"), ".zarr", EOZarrStore, 168),
+        (lazy_fixture("S1_IW_OCN_ZIP"), lazy_fixture("S1_IW_OCN_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S1_IW_OCN_ZIP"), lazy_fixture("S1_IW_OCN_MAPPING"), ".nc", EONetCDFStore, 0),
+        (lazy_fixture("S1_SM_OCN_ZIP"), lazy_fixture("S1_SM_OCN_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S1_SM_OCN_ZIP"), lazy_fixture("S1_SM_OCN_MAPPING"), ".nc", EONetCDFStore, 0),
         (lazy_fixture("S2_MSIL1C_ZIP"), lazy_fixture("S2_MSIL1C_MAPPING"), ".zarr", EOZarrStore, 156),
         (lazy_fixture("S2_MSIL1C_ZIP"), lazy_fixture("S2_MSIL1C_MAPPING"), ".nc", EONetCDFStore, 156),
         (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), ".zarr", EOZarrStore, 0),
@@ -533,8 +535,8 @@ def test_compare_l0_products(
         (lazy_fixture("S3_OL_2_ZIP"), lazy_fixture("S3_OL_2_MAPPING"), ".nc", EONetCDFStore, 0),
         (lazy_fixture("S3_SL_2_LST_ZIP"), lazy_fixture("S3_SL_2_LST_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_SL_2_LST_ZIP"), lazy_fixture("S3_SL_2_LST_MAPPING"), ".nc", EONetCDFStore, 0),
-        # (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".zarr", EOZarrStore, 0),
-        # (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".zarr", EOZarrStore, 0),
+        (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S3_SR_2_LAN_HY_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_SY_2_SYN_ZIP"), lazy_fixture("S3_SY_2_SYN_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_SY_2_SYN_ZIP"), lazy_fixture("S3_SY_2_SYN_MAPPING"), ".nc", EONetCDFStore, 0),
         # fmt: on
@@ -569,7 +571,8 @@ def test_eop_write(
     source_product = EOProduct("", storage_driver=EOSafeStore, url=input_path, mapping_factory=mapping_factory)
     source_product.open()
     source_product.load()
-    with source_product.open(storage=output_store, mode=OpeningMode.CREATE) as eop:
+    source_product.compute()
+    with source_product.open(storage_driver=output_store, url=output_name, mode=OpeningMode.CREATE) as eop:
         eop.write()
 
     # check the product has been written
@@ -716,8 +719,8 @@ def test_convert_any_mapping(
     output_name += output_extension
     target_store = output_store(os.path.join(OUTPUT_DIR, output_name))
     convert(source_store, target_store)
-    source_product = EOProduct("", storage=source_store)
-    target_product = EOProduct("", storage=target_store)
+    source_product = EOProduct("", storage_driver=input_store, url=input_path)
+    target_product = EOProduct("", storage_driver=output_store, url=os.path.join(OUTPUT_DIR, output_name))
 
     compare_values_in_stores(
         mapping_filename,
@@ -915,8 +918,7 @@ def test_eop_attrs(product_path: str, map_path: str, optional_attrs: List[str]):
     init_other_paths = []
     map_paths.update(recurse_over_dict(map_dict["other_metadata"], "", init_other_paths))
 
-    ss = EOSafeStore(product_path)
-    eop = EOProduct("", storage=ss)
+    eop = EOProduct("", storage_driver=EOSafeStore, url=product_path)
     eop.open()
     init_eop_paths = []
     eop_paths = set(recurse_over_dict(eop.attrs, "", init_eop_paths))

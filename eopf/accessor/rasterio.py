@@ -14,6 +14,7 @@ import xarray
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.common import xml_utils
+from eopf.common.constants import OpeningMode
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import AccessorInvalidRequestError, MissingArgumentError
 from eopf.logging import EOLogging
@@ -48,10 +49,9 @@ class EORasterIOAccessor(EOAccessor):
     def __init__(self, url: str) -> None:
         super().__init__(url)
         self._ref: Optional[xarray.Dataset | xarray.DataArray | list[xarray.Dataset] | bool] = None
-        self._mode: str = ""
 
     def __getitem__(self, key: str) -> Any:
-        from eopf.product.eo_group import EOGroup
+        from eopf.product import EOGroup
         from eopf.product.eo_variable import EOVariable
 
         if self._ref is None:
@@ -77,7 +77,7 @@ class EORasterIOAccessor(EOAccessor):
             raise AccessorNotOpenError("Store must be open before access to it")
         return 2
 
-    def __setitem__(self, key: str, value: "EOObject") -> None:  # pragma: no cover
+    def __setitem__(self, key: str, value: "EOObject") -> None:
         from eopf.product.eo_variable import EOVariable
 
         if self._mode == "r":
@@ -104,7 +104,6 @@ class EORasterIOAccessor(EOAccessor):
         if self._ref is None:
             raise AccessorNotOpenError("Store must be open before access to it")
         super().close()
-        self._mode = ""
         self._ref = None
 
     # docstr-coverage: inherited
@@ -145,15 +144,15 @@ class EORasterIOAccessor(EOAccessor):
         return iter([])
 
     # docstr-coverage: inherited
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
         super().open(mode=mode)
         if "chunks" not in kwargs:
             kwargs["chunks"] = True
-        if mode == "r":
+        if mode == OpeningMode.OPEN:
             self._ref = rioxarray.open_rasterio(self.url, **kwargs)
         else:
             self._ref = True
-        self._mode = mode
+        return self
 
     # docstr-coverage: inherited
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:  # pragma: no cover
@@ -208,18 +207,19 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         path or url to access
     """
 
-    def __init__(self, url: str):
+    def __init__(self, url: str, **kwargs: Any):
         self.LOGGER: logging.Logger = EOLogging().get_logger("eopf.accessor.rasterio")
         super().__init__(url)
         self.urls: List[str] = [p for p in glob.iglob(url)]
+        if not self.urls:
+            raise FileNotFoundError(f"No file found in : {url} {self.urls}")
         self._source_order: List[str] = []
         self._stores: List[EORasterIOAccessor] = []
 
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
-        if mode != "r":
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+        if mode != OpeningMode.OPEN:
             raise NotImplementedError()
 
-        super().open()
         try:
             self._source_order = kwargs["source_order"]
         except KeyError as e:
@@ -227,12 +227,15 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
 
         if not self.urls:
             raise FileNotFoundError(self.urls)
+
         self._sort_source_urls()
         self._stores = [EORasterIOAccessor(url) for url in self.urls]
         for store in self._stores:
             self.LOGGER.debug(f"Opening : {store.url}")
             # FIXME: rioxarray fails to open the raster in case of complex data if chunks != None
             store.open(mode)
+        super().open()
+        return self
 
     def _get_ndarray_from_stores(self) -> np.typing.NDArray[Any]:
         ndarray_list = [store["value"] for store in self._stores]
@@ -288,7 +291,7 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         """
         sorted_urls = []
         for src_id in self._source_order:
-            sorted_urls += [matching_url for matching_url in self.urls if src_id in matching_url]
+            sorted_urls += sorted([matching_url for matching_url in self.urls if src_id in matching_url])
         self.urls = sorted_urls
 
     def __iter__(self) -> Iterator[str]:
@@ -339,18 +342,19 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         path or url to access
     """
 
-    def __init__(self, url: str) -> None:
+    def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__(url)
-        self._dimension_to_fold: Optional[Any] = None
         self._folded_dimension_size_xpath: Optional[str] = None
+        self._dimension_to_fold = None
 
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
         super().open(**kwargs)
         try:
             self._dimension_to_fold = kwargs["dimension_to_fold"]
             self._folded_dimension_size_xpath = kwargs["folded_dimension_size"]
         except KeyError as e:
             raise MissingArgumentError(f"Missing configuration parameter: {e}")
+        return self
 
     def _parse_xml_xpath(self, xml_xpath: str) -> str:
         """
@@ -397,10 +401,12 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
 
         if self._folded_dimension_size_xpath is not None:
             folded_dimension_size = int(self._parse_xml_xpath(self._folded_dimension_size_xpath))
-        ndarray = super()._get_ndarray_from_stores()
-        if self._dimension_to_fold != 1:
-            raise NotImplementedError
+            ndarray = super()._get_ndarray_from_stores()
+            if self._dimension_to_fold != 1:
+                raise NotImplementedError
+            else:
+                folded_shape = [ndarray.shape[0], -1, folded_dimension_size, ndarray.shape[2]]
+            reshaped_ndarray = dask.array.reshape(ndarray, folded_shape)
+            return EOVariable(data=reshaped_ndarray)
         else:
-            folded_shape = [ndarray.shape[0], -1, folded_dimension_size, ndarray.shape[2]]
-        reshaped_ndarray = np.reshape(ndarray, folded_shape)
-        return EOVariable(data=reshaped_ndarray)
+            raise KeyError("Missing configuration parameter: dimension_to_fold")

@@ -39,7 +39,7 @@ See https://sde.pages.eopf.copernicus.eu/sde/main/user-manual/integration-testin
 
 
 Testing
-=======
+========
 
 Test are written using `pytest`_ and provided in the ``tests`` folder.
 To run all the tests, be sure to have the needed data or filter them by marks (described below).

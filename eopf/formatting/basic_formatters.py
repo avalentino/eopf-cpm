@@ -143,7 +143,10 @@ class IsOptional(EOAbstractFormatter):
         Any:
             Returns "Not found"
         """
-        return "N/A"
+        if input is None:
+            return "null"
+        else:
+            return input
 
 
 class ToNanom(EOAbstractFormatter):

@@ -27,9 +27,9 @@ def apply_mask_and_scale(var: "EOVariable", default_scaled: bool = False, scale_
 
     if not mask_info.is_scaled:
         if mask_info.scale:  # for these 0 is also ignored
-            var_data *= mask_info.scale
+            var_data = da.multiply(var_data, mask_info.scale)
         if mask_info.offset:
-            var_data += mask_info.offset
+            var_data = da.add(var_data, mask_info.offset)
     output_var = EOVariable(data=var_data, dims=var.dims, attrs=copy.deepcopy(var.attrs))
     mask_output = EOVarScaleMaskConfig(output_var, default_scaled)
     if not mask_info.is_scaled:
@@ -51,7 +51,7 @@ def unscale_and_fill(var: "EOVariable", default_scaled: bool = True, trim_privat
     var_data = var.data.copy()  # no-op, numpy compatibility as dask in-place does a copy while numpy one don't.
     if mask_info.is_scaled:
         if mask_info.offset:  # for these 0 is also ignored
-            var_data -= mask_info.offset
+            var_data = da.subtract(var_data, mask_info.offset)
         if mask_info.scale:
             # cant set dtype in divide kwarg as dask don't support unsafe cast.
             aux = da.divide(var_data, mask_info.scale)

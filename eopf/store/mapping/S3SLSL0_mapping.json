@@ -11,10 +11,10 @@
         "target_path":"/conditions/pid",
         "item_format":"MemMap",
         "accessor_config":{
-           "primary_header_length" : 6,
-           "ancillary_header_length" : 0,
-           "packet_length_start_position" : 4,
-           "packet_length_stop_position": 6,
+           "primary_header_length_bytes" : 6,
+           "ancillary_header_length_bytes" : 0,
+           "packet_length_start_position_bytes" : 4,
+           "packet_length_stop_position_bytes": 6,
            "target_type":"l0_mapping/types/uint8"
         },
         "parameters":{
@@ -32,10 +32,10 @@
         "target_path":"/conditions/pcat",
         "item_format":"MemMap",
         "accessor_config":{
-           "primary_header_length" : 6,
-           "ancillary_header_length" : 0,
-           "packet_length_start_position" : 4,
-           "packet_length_stop_position": 6,
+           "primary_header_length_bytes" : 6,
+           "ancillary_header_length_bytes" : 0,
+           "packet_length_start_position_bytes" : 4,
+           "packet_length_stop_position_bytes": 6,
            "target_type":"l0_mapping/types/uint8"
         },
         "parameters":{
@@ -53,10 +53,10 @@
         "target_path":"/conditions/packet_sequence_count",
         "item_format":"MemMap",
         "accessor_config":{
-           "primary_header_length" : 6,
-           "ancillary_header_length" : 0,
-           "packet_length_start_position" : 4,
-           "packet_length_stop_position": 6,
+           "primary_header_length_bytes" : 6,
+           "ancillary_header_length_bytes" : 0,
+           "packet_length_start_position_bytes" : 4,
+           "packet_length_stop_position_bytes": 6,
            "target_type":"l0_mapping/types/uint16"
         },
         "parameters":{
@@ -74,10 +74,10 @@
         "target_path":"/conditions/packet_data_length",
         "item_format":"MemMap",
         "accessor_config":{
-           "primary_header_length" : 6,
-           "ancillary_header_length" : 0,
-           "packet_length_start_position" : 4,
-           "packet_length_stop_position": 6,
+           "primary_header_length_bytes" : 6,
+           "ancillary_header_length_bytes" : 0,
+           "packet_length_start_position_bytes" : 4,
+           "packet_length_stop_position_bytes": 6,
            "target_type":"l0_mapping/types/uint16"
         },
         "parameters":{
@@ -95,10 +95,10 @@
         "target_path":"/conditions/service_packet_type",
         "item_format":"MemMap",
         "accessor_config":{
-           "primary_header_length" : 6,
-           "ancillary_header_length" : 0,
-           "packet_length_start_position" : 4,
-           "packet_length_stop_position": 6,
+           "primary_header_length_bytes" : 6,
+           "ancillary_header_length_bytes" : 0,
+           "packet_length_start_position_bytes" : 4,
+           "packet_length_stop_position_bytes": 6,
            "target_type":"l0_mapping/types/uint8"
         },
         "parameters":{
@@ -116,10 +116,10 @@
         "target_path":"/conditions/service_packet_subtype",
         "item_format":"MemMap",
         "accessor_config":{
-           "primary_header_length" : 6,
-           "ancillary_header_length" : 0,
-           "packet_length_start_position" : 4,
-           "packet_length_stop_position": 6,
+           "primary_header_length_bytes" : 6,
+           "ancillary_header_length_bytes" : 0,
+           "packet_length_start_position_bytes" : 4,
+           "packet_length_stop_position_bytes": 6,
            "target_type":"l0_mapping/types/uint8"
         },
         "parameters":{
@@ -137,10 +137,10 @@
         "target_path":"/conditions/destination_id",
         "item_format":"MemMap",
         "accessor_config":{
-           "primary_header_length" : 6,
-           "ancillary_header_length" : 0,
-           "packet_length_start_position" : 4,
-           "packet_length_stop_position": 6,
+           "primary_header_length_bytes" : 6,
+           "ancillary_header_length_bytes" : 0,
+           "packet_length_start_position_bytes" : 4,
+           "packet_length_stop_position_bytes": 6,
            "target_type":"l0_mapping/types/uint8"
         },
         "parameters":{
@@ -158,10 +158,10 @@
         "target_path":"/coordinates/coarse_time",
         "item_format":"MemMap",
         "accessor_config":{
-           "primary_header_length" : 6,
-           "ancillary_header_length" : 0,
-           "packet_length_start_position" : 4,
-           "packet_length_stop_position": 6,
+           "primary_header_length_bytes" : 6,
+           "ancillary_header_length_bytes" : 0,
+           "packet_length_start_position_bytes" : 4,
+           "packet_length_stop_position_bytes": 6,
            "target_type":"l0_mapping/types/uint32"
         },
         "parameters":{
@@ -179,10 +179,10 @@
         "target_path":"/coordinates/fine_time",
         "item_format":"MemMap",
         "accessor_config":{
-           "primary_header_length" : 6,
-           "ancillary_header_length" : 0,
-           "packet_length_start_position" : 4,
-           "packet_length_stop_position": 6,
+           "primary_header_length_bytes" : 6,
+           "ancillary_header_length_bytes" : 0,
+           "packet_length_start_position_bytes" : 4,
+           "packet_length_stop_position_bytes": 6,
            "target_type":"l0_mapping/types/uint32"
         },
         "parameters":{
@@ -200,10 +200,10 @@
         "target_path":"/conditions/time_status",
         "item_format":"MemMap",
         "accessor_config":{
-           "primary_header_length" : 6,
-           "ancillary_header_length" : 0,
-           "packet_length_start_position" : 4,
-           "packet_length_stop_position": 6,
+           "primary_header_length_bytes" : 6,
+           "ancillary_header_length_bytes" : 0,
+           "packet_length_start_position_bytes" : 4,
+           "packet_length_stop_position_bytes": 6,
            "target_type":"l0_mapping/types/bool"
         },
         "parameters":{
@@ -221,10 +221,10 @@
         "target_path":"/measurements/user_data",
         "item_format":"MemMap",
         "accessor_config":{
-           "primary_header_length" : 6,
-           "ancillary_header_length" : 0,
-           "packet_length_start_position" : 4,
-           "packet_length_stop_position": 6,
+           "primary_header_length_bytes" : 6,
+           "ancillary_header_length_bytes" : 0,
+           "packet_length_start_position_bytes" : 4,
+           "packet_length_stop_position_bytes": 6,
            "target_type":"l0_mapping/types/var_bytearray"
         },
         "parameters":{
@@ -244,7 +244,7 @@
         "item_format":"FixedMemMap",
         "accessor_config":{
             "target_type":"annotation_mapping/types/bytearray",
-	        "packet_length": 240
+	        "packet_length_bytes": 30
         },
         "parameters":{
            "attributes":{
@@ -263,7 +263,7 @@
         "item_format":"FixedMemMap",
         "accessor_config":{
             "target_type":"annotation_mapping/types/uint32",
-	    "packet_length": 240
+	    "packet_length_bytes": 30
         },
         "parameters":{
            "attributes":{
@@ -281,7 +281,7 @@
         "item_format":"FixedMemMap",
         "accessor_config":{
             "target_type":"annotation_mapping/types/uint32",
-	    "packet_length": 240
+	    "packet_length_bytes": 30
         },
         "parameters":{
            "attributes":{
@@ -299,7 +299,7 @@
         "item_format":"FixedMemMap",
         "accessor_config":{
             "target_type":"annotation_mapping/types/uint32",
-	    "packet_length": 240
+	    "packet_length_bytes": 30
         },
         "parameters":{
            "attributes":{
@@ -324,12 +324,15 @@
      {
          "short_name": "other_metadata",
          "target_path": "",
-         "source_path": "ISPData.dat",
+         "source_path": "",
          "item_format": "MemMapToAttrAccessor",
          "accessor_config": {
+            "primary_header_length_bytes" : 6,
+            "ancillary_header_length_bytes" : 0,
+            "packet_length_start_position_bytes" : 4,
+            "packet_length_stop_position_bytes": 6,
             "mapping": "other_metadata",
-             "types_mapping": "annotation_mapping/types",
-	     "packet_length": 240
+            "types_mapping": "annotation_mapping/types"
          }
      },
      {
@@ -339,17 +342,6 @@
         "item_format":"xmlmetadata",
         "accessor_config":{
             "mapping":"other_metadata",
-            "namespaces":"namespaces",
-            "path_template": "manifest_template_path"
-        }
-     },
-     {
-        "short_name":"processing_history",
-        "target_path":"",
-        "source_path":"xfdumanifest.xml",
-        "item_format":"xmlmetadata",
-        "accessor_config":{
-            "mapping":"processing_history",
             "namespaces":"namespaces",
             "path_template": "manifest_template_path"
         }
@@ -488,7 +480,7 @@
      },
      "packet_version":"ISPData.dat:(0,3):scalar_uint8",
      "packet_type":"ISPData.dat:(3,4):scalar_uint8",
-     "header_flag":"ISPData.dat:(4,5):scalar_bool",
+     "header_flag":"to_bool(ISPData.dat:(4,5):scalar_bool)",
      "sequence_flag":"ISPData.dat:(16,18):scalar_uint8",
      "packet_category":"ISPData.dat:(49,56):scalar_uint8"
   },

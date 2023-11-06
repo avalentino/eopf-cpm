@@ -142,6 +142,7 @@ def test_web_trigger(client, TRIGGER_JSON_FILE):
         data = json.load(f)
     with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value=init_product("")):
         r = client.post("/run", json=data)
+        print(r.json())
         assert r.status_code == 200
         assert r.json() == {}
 
@@ -225,7 +226,6 @@ def test_extract_payload(trigger_class, payload):
         ctx,
         log_conf,
     ) = trigger_class.extract_from_payload(payload)
-    factory = EOStoreFactory()
     if isinstance(processing_unit, EOProcessorWorkFlow):
         units_classes, parameters = zip(
             *[(unit["processing_unit"], unit.get("parameters", {})) for unit in payload["workflow"]]
@@ -242,14 +242,16 @@ def test_extract_payload(trigger_class, payload):
     for product, input_product_data in zip(inputs_products, inputs_products_data):
         input_product = product["instance"]
         assert input_product.name == input_product_data.get("id")
-        assert type(input_product.store) == factory.item_formats[input_product_data.get("store_type")]
+        assert (
+            type(input_product.store)
+            == EOStoreFactory.get_product_stores_available()[input_product_data.get("store_type")]
+        )
         assert input_product.store.url == input_product_data.get("path")
         assert product["parameters"] == input_product_data.get("store_params", {})
 
     output_product_data = payload["I/O"].get("output_product")
-    output_store = io_config["output"]["instance"]
-    assert type(output_store) == factory.item_formats[output_product_data.get("store_type")]
-    assert output_store.url == output_product_data.get("path")
+    output_store_driver = io_config["output"]["instance"]
+    assert output_store_driver == EOStoreFactory.get_product_stores_available()[output_product_data.get("store_type")]
     assert io_config["output"]["parameters"] == payload["I/O"].get("output_product", {}).get("store_params", {})
 
     assert isinstance(ctx, DaskContext)

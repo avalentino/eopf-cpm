@@ -103,4 +103,3 @@ __ https://www.apache.org/licenses/LICENSE-2.0.html
    :caption: For EOPF CPM contributors
 
    Contributing Guide <contributing>
-   GitHub repository <https://github.com/CSC-DPR/eopf-cpm>

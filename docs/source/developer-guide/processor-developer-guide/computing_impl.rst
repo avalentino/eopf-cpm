@@ -45,8 +45,8 @@ Examples
 
 Examples of processors are available in those projects:
 
-* `S3 OLCI L2 Processor`_
-* `S2 Processor`_
+* `S3 OLCI L2 processor example`_
+* `S2 MSI L1 processor example`_
 
 .. _S3 OLCI L2 processor example: https://proc-examples.pages.eopf.copernicus.eu/s3-olci-l2-example/
 .. _S2 MSI L1 processor example: https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example

@@ -1,5 +1,4 @@
 import contextlib
-import os
 from abc import ABC
 from typing import Any
 
@@ -7,6 +6,7 @@ from eopf.computing.abstract import EOProcessingUnit
 from eopf.logging import EOLogging
 from eopf.product.eo_product import EOProduct
 
+from ..common.constants import OpeningMode
 from .dask_configuration.dask_context_manager import DaskContext
 from .parser.dask_context_parser import EODaskContextParser
 from .parser.general import EOProcessParser, parse_store_params
@@ -41,7 +41,7 @@ class EOTrigger(ABC):
         """
         logger = EOLogging().get_logger()
         logger.debug(f" >> {EOTrigger.run.__qualname__}")
-
+        print(payload)
         (processing_unit, io_config, dask_context, logging_config) = EOTrigger.extract_from_payload(payload)
         inputs_products = io_config["inputs"]
         mode = io_config["file_mode"]
@@ -69,10 +69,13 @@ class EOTrigger(ABC):
                 output_store = io_config["output"]
                 # setting the right name for the output product by updating the store url
                 store = output_store["instance"]
-                store.url = os.path.join(store.url, output.name)
                 store_params = parse_store_params(output_store["parameters"])
+                print(output_store)
+                print(io_config)
                 stack.enter_context(
-                    output.open(mode="w", storage=store, **store_params),
+                    output.open(
+                        mode=OpeningMode.CREATE, storage_driver=store, url=output_store["path"], **store_params
+                    ),
                 )
             if modif_mode in [ModificationMode.INPLACE, ModificationMode.NEWPRODUCT]:
                 output.write()

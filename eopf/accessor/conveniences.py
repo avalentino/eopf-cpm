@@ -2,14 +2,15 @@ import contextlib
 from typing import Any, Iterator
 
 from eopf.accessor import EOAccessor
+from eopf.common.constants import OpeningMode
 from eopf.logging import EOLogging
 
 
 @contextlib.contextmanager
-def open_accessor(accessor: EOAccessor, mode: str = "r", **kwargs: Any) -> Iterator[EOAccessor]:
-    """Open an EOProductStore in the given mode.
+def open_accessor(accessor: EOAccessor, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> Iterator[EOAccessor]:
+    """Open an EOAccessor in the given mode.
 
-    help you to open EOProductStore from EOProduct or directly to use
+    help you to open EOAccessor
     it as a standard python open function.
 
     Parameters

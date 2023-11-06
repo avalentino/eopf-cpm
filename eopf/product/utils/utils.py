@@ -1,20 +1,17 @@
 import datetime
-import re
 from numbers import Number
-from typing import TYPE_CHECKING, Any, Callable, Mapping, Optional, Sequence
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple, Union
 
 import dask.array as da
-import fsspec
 import numpy as np
 import xarray
 
 from eopf.common import date_utils
+from eopf.product.eo_object import EOObject
+from eopf.product.eo_variable import EOVariable
 
-if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_variable import EOVariable
 
-
-def conv(obj: Any) -> Any:
+def convert_to_native(obj: Any) -> Any:
     """Convert an object to native python data types if possible,
     otherwise return the the obj as it is
 
@@ -29,18 +26,24 @@ def conv(obj: Any) -> Any:
         either the obj converted to native Python data type,
         or the obj as received
     """
-
     # check dict
     if isinstance(obj, dict):
-        return {k: conv(v) for k, v in obj.items()}
+        res = {}
+        for k, v in obj.items():
+            res[k] = convert_to_native(v)
+        return res
 
     # check if list or tuple or set
     if isinstance(obj, (list, tuple, set)):
-        return type(obj)(map(conv, obj))
+        return type(obj)(map(convert_to_native, obj))
 
     # check numpy
     if isinstance(obj, np.ndarray):
-        return [conv(i) for i in obj.tolist()]
+        return [convert_to_native(i) for i in obj.tolist()]
+
+    # check numpy bool_
+    if isinstance(obj, np.bool_):
+        return bool(obj)
 
     # check np int
     if isinstance(obj, (*get_managed_numpy_dtype("int"), int)) and not isinstance(obj, bool):
@@ -167,36 +170,12 @@ def encode_attr(attr: Any) -> Any:
     """
     from json import dumps
 
-    attr = conv(attr)
+    attr = convert_to_native(attr)
     if isinstance(attr, str) or isinstance(attr, Number):
         return attr
     if isinstance(attr, xarray.DataArray):
         return attr.to_numpy()
     return dumps(attr)
-
-
-def fs_match_path(pattern: str, filesystem: fsspec.FSMap) -> str:
-    """Find and return the first occurrence of a path matching
-    a given pattern.
-
-    If there is no match, pattern is return as it is.
-
-    Parameters
-    ----------
-    pattern: str
-        regex pattern to match
-    filesystem    filesystem representation
-
-    Returns
-    -------
-    str
-        matching path if find, else `pattern`
-    """
-    filepath_regex = re.compile(pattern)
-    for file_path in filesystem:
-        if filepath_regex.fullmatch(file_path):
-            return file_path
-    return pattern
 
 
 def get_managed_numpy_dtype(type_: Optional[str] = None) -> tuple[type, ...]:
@@ -211,28 +190,6 @@ def get_managed_numpy_dtype(type_: Optional[str] = None) -> tuple[type, ...]:
     else:
         types = [dtype for type_group in managed_type.values() for dtype in type_group]
     return tuple(getattr(np, attr) for attr in types if hasattr(np, attr))
-
-
-def nested_apply(nested_dict: Any, func: Callable[[Any], Any]) -> Any:
-    """Apply a function to each element of nested_dict and return resulting dictionary."""
-    if isinstance(nested_dict, Mapping):
-        return {k: nested_apply(v, func) for k, v in nested_dict.items()}
-    else:
-        return func(nested_dict)
-
-
-def regex_path_append(path1: Optional[str], path2: Optional[str]) -> Optional[str]:
-    """Append two (valid) regex path.
-    Can use os/eo path append as regex path syntax is different.
-    """
-    if path1 is not None:
-        path1 = path1.removesuffix("/")
-    if path2 is None:
-        return path1
-    path2 = path2.removeprefix("/")
-    if path1 is None:
-        return path2
-    return f"{path1}/{path2}"
 
 
 def xarray_to_data_map_block(
@@ -311,37 +268,147 @@ def bbox_block(
     return np.array([i_min, j_min, i_max, j_max]).reshape((4, 1, 1))
 
 
-def dtype_convert(value: "EOVariable") -> "EOVariable":
-    """
-    NetCDF4 does not support many data types, this conversions have to be carried to supported data types
+def transformation_astype(eo_obj: EOObject, parameter: str) -> EOObject:
+    """Apply a specific dtype to a scaled variable
 
     Parameters
     ----------
-    value: EOVariable
+    eo_obj: EOObject
 
-    Returns
-    ---------
-    EOVariable
+    parameter: str
+        A string representation of numpy dtype
     """
     from eopf.product import EOVariable
 
-    # convert bool to uint8
-    if value.dtype == np.dtype("bool"):
-        return value.astype(np.uint8)
-    # convert datetime to unix time float 32
-    elif value.dtype == np.dtype("datetime64[us]"):
-        return value.astype("datetime64[s]").astype(np.uint32)
-    # convert complex numbers to real and imaginary parts
-    elif value.dtype == np.dtype("complex64"):
-        data_computed = value.data.compute()
-        data = np.array([np.real(data_computed.data), np.imag(data_computed.data)])
-        if hasattr(data_computed, "mask"):
-            mask = np.resize(data_computed.mask, data.shape)
-        else:
-            mask = None
-        attrs = value.attrs
-        attrs["_ARRAY_DIMENSIONS"] += ("real_imag",)
-        val = EOVariable(data=np.ma.masked_array(data=data, mask=mask), attrs=attrs)
-        return val
+    try:
+        scale_dtype = np.dtype(parameter)
+    except KeyError:
+        KeyError("Unknown dtype")
+
+    if isinstance(eo_obj, EOVariable):
+        eov = EOVariable(
+            name=eo_obj.name,
+            data=eo_obj.data.astype(scale_dtype),
+            attrs=eo_obj.attrs,
+            dims=eo_obj.dims,
+            parent=eo_obj.parent,
+        )
+        return eov
     else:
-        return value
+        return eo_obj
+
+
+def transformation_expand_dims(eo_obj: EOObject, parameter: Dict[str, Any]) -> EOObject:
+    """Expand dims of EOVariables data
+
+    Parameters
+    ----------
+    eo_obj: EOObject
+
+    parameter: Union[int, Tuple[int]]
+        A list or tuple of data dimensions
+    """
+    if not isinstance(eo_obj, EOVariable):
+        raise TypeError("Only eovariable accepted")
+    if "axis" not in parameter or "dimensions" not in parameter:
+        raise KeyError("Missing parameters")
+    eov = EOVariable(
+        name=eo_obj.name,
+        data=da.expand_dims(eo_obj.data, axis=tuple(parameter["axis"])),
+        attrs=eo_obj.attrs,
+        dims=parameter["dimensions"],
+        parent=eo_obj.parent,
+    )
+    return eov
+
+
+def transformation_squeeze(eo_obj: EOObject, parameter: Dict[str, Any]) -> EOObject:
+    """Squeeze EOVariables data such that dims of value 1 are removed
+
+    Parameters
+    ----------
+    eo_obj: EOVariable
+
+    parameter: Union[int, Tuple[int]]
+        A list or tuple of data dimensions
+    """
+    if not isinstance(eo_obj, EOVariable):
+        raise TypeError("Only eovariable accepted")
+    if "axis" not in parameter or "dimensions" not in parameter:
+        raise KeyError("Missing parameters")
+    eov = EOVariable(
+        name=eo_obj.name,
+        data=da.squeeze(eo_obj.data, axis=tuple(parameter["axis"])),
+        attrs=eo_obj.attrs,
+        dims=parameter["dimensions"],
+        parent=eo_obj.parent,
+    )
+    return eov
+
+
+def transformation_transpose(eo_obj: EOObject, parameter: Union[List[int], Tuple[int]]) -> EOObject:
+    """Transpose EOVariables data such that raster dims are the last one in the list of dims
+
+    Parameters
+    ----------
+    eo_obj: EOObject
+
+    parameter: Union[List[int], Tuple[int]]
+        A list or tuple of data dimensions
+    """
+    if not isinstance(eo_obj, EOVariable):
+        raise TypeError("Only eovariable accepted")
+    eov = EOVariable(
+        name=eo_obj.name,
+        data=da.transpose(eo_obj.data, axes=parameter),
+        dims=eo_obj.dims,
+        attrs=eo_obj.attrs,
+        parent=eo_obj.parent,
+    )
+    return eov
+
+
+def transformation_dimensions(eo_obj: EOObject, parameter: Any) -> EOObject:
+    """Replace the object dimension with the list of dimensions parameter"""
+    eo_obj.assign_dims(parameter)
+    return eo_obj
+
+
+def transformation_attributes(eo_obj: EOObject, parameter: Any) -> EOObject:
+    """Update the object attributes with the dictionary of attribute parameter"""
+    eo_obj.attrs.update(parameter)
+    return eo_obj
+
+
+def transformation_sub_array(eo_obj: EOObject, parameter: Any) -> EOObject:
+    """Index the array according to the parameter. If the parameter is a single index, the dimension is removed."""
+    if not isinstance(eo_obj, EOVariable):
+        raise TypeError("Only eovariable accepted")
+    return eo_obj.isel(parameter)
+
+
+def _block_pack_bit(array: np.ndarray[Any, Any], *args: Any, **kwargs: Any) -> np.ndarray[Any, Any]:
+    result = np.packbits(array, *args, **kwargs)
+    return result.squeeze(axis=kwargs["axis"])
+
+
+def transformation_pack_bits(eo_obj: EOObject, parameter: Any) -> EOObject:
+    """Pack bit the parmater dimension of eo_obj."""
+
+    if not isinstance(eo_obj, EOVariable):
+        raise TypeError("Only eovariable accepted")
+    attrs = eo_obj.attrs
+    dims = list(eo_obj.dims)
+    if isinstance(parameter, str):
+        dim_key = parameter
+        dim_index = dims.index(parameter)
+    else:
+        dim_key = dims[parameter]
+        dim_index = parameter
+
+    kwargs = {"axis": dim_index, "drop_axis": dim_index, "bitorder": "little"}
+    # drop_axis is used by dask to estimate the new shape.
+    # axis and bitorder are packbits parameters.
+    data = xarray_to_data_map_block(_block_pack_bit, eo_obj._data, **kwargs)
+    dims.remove(dim_key)
+    return EOVariable(data=data, dims=tuple(dims), attrs=attrs)

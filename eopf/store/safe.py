@@ -3,7 +3,6 @@ import os
 import pathlib
 import re
 import tempfile
-from functools import reduce
 from typing import (
     Any,
     Callable,
@@ -20,7 +19,6 @@ from typing import (
 )
 
 import fsspec
-import numpy as np
 
 # Warning : do not remove this is the factory registry mecanism
 from eopf.accessor import EOAccessorFactory
@@ -33,160 +31,35 @@ from eopf.exceptions.errors import (
     EOStoreInvalidRequestError,
     MappingAccessorNotFoundError,
     MappingConfigurationError,
-    MissingArgumentError,
 )
 from eopf.logging import EOLogging
 from eopf.product import EOGroup, EOVariable
 from eopf.product.eo_object import EOObject
 from eopf.product.utils import (
-    fs_match_path,
     join_eo_path_optional,
     mask_scaled,
-    nested_apply,
     partition_eo_path,
-    regex_path_append,
+    transformation_astype,
+    transformation_attributes,
+    transformation_dimensions,
+    transformation_expand_dims,
+    transformation_pack_bits,
+    transformation_squeeze,
+    transformation_sub_array,
+    transformation_transpose,
     upsplit_eo_path,
-    xarray_to_data_map_block,
 )
 from eopf.store.abstract import EOProductStore, StorageStatus
+from eopf.store.store_factory import EOStoreFactory
 
+from ..common.constants import OpeningMode
+from ..common.fsspec_utils import fs_match_path
+from ..common.functions_utils import nested_apply
+from ..common.path_utils import regex_path_append
 from .mapping_factory import EOMappingFactory
 
 
-def transformation_expand_dims(eo_obj: EOObject, parameter: Dict[str, Any]) -> EOObject:
-    """Expand dims of EOVariables data
-
-    Parameters
-    ----------
-    eo_obj: EOObject
-
-    parameter: Union[int, Tuple[int]]
-        A list or tuple of data dimensions
-    """
-    import dask.array as da
-
-    from eopf.product import EOVariable
-
-    if isinstance(eo_obj, EOVariable):
-        if "axis" not in parameter or "dimensions" not in parameter:
-            raise MissingArgumentError("Missing parameters")
-        eov = EOVariable(
-            name=eo_obj.name,
-            data=da.expand_dims(eo_obj.data, axis=tuple(parameter["axis"])),
-            attrs=eo_obj.attrs,
-            dims=parameter["dimensions"],
-            parent=eo_obj.parent,
-        )
-        return eov
-    else:
-        return eo_obj
-
-
-def transformation_squeeze(eo_obj: EOObject, parameter: Dict[str, Any]) -> EOObject:
-    """Squeeze EOVariables data such that dims of value 1 are removed
-
-    Parameters
-    ----------
-    eo_obj: EOObject
-
-    parameter: Union[int, Tuple[int]]
-        A list or tuple of data dimensions
-    """
-    import dask.array as da
-
-    from eopf.product import EOVariable
-
-    if isinstance(eo_obj, EOVariable):
-        if "axis" not in parameter or "dimensions" not in parameter:
-            raise MissingArgumentError("Missing parameters")
-        eov = EOVariable(
-            name=eo_obj.name,
-            data=da.squeeze(eo_obj.data, axis=tuple(parameter["axis"])),
-            attrs=eo_obj.attrs,
-            dims=parameter["dimensions"],
-            parent=eo_obj.parent,
-        )
-        return eov
-    else:
-        return eo_obj
-
-
-def transformation_transpose(eo_obj: EOObject, parameter: Union[List[int], Tuple[int]]) -> EOObject:
-    """Transpose EOVariables data such that raster dims are the last one in the list of dims
-
-    Parameters
-    ----------
-    eo_obj: EOObject
-
-    parameter: Union[List[int], Tuple[int]]
-        A list or tuple of data dimensions
-    """
-    import dask.array as da
-
-    from eopf.product import EOVariable
-
-    if isinstance(eo_obj, EOVariable):
-        eov = EOVariable(
-            name=eo_obj.name,
-            data=da.transpose(eo_obj.data, axes=parameter),
-            dims=eo_obj.dims,
-            attrs=eo_obj.attrs,
-            parent=eo_obj.parent,
-        )
-        return eov
-    else:
-        return eo_obj
-
-
-def transformation_dimensions(eo_obj: EOObject, parameter: Any) -> EOObject:
-    """Replace the object dimension with the list of dimensions parameter"""
-    eo_obj.assign_dims(parameter)
-    return eo_obj
-
-
-def transformation_attributes(eo_obj: EOObject, parameter: Any) -> EOObject:
-    """Update the object attributes with the dictionary of attribute parameter"""
-    eo_obj.attrs.update(parameter)
-    return eo_obj
-
-
-def transformation_sub_array(eo_obj: EOObject, parameter: Any) -> EOObject:
-    """Index the array according to the parameter. If the parameter is a single index, the dimension is removed."""
-    from eopf.product import EOVariable
-
-    if not isinstance(eo_obj, EOVariable):
-        raise EOStoreInvalidRequestError(f"Only EOVariable can be use while given {type(eo_obj)}")
-    return eo_obj.isel(parameter)
-
-
-def block_pack_bit(array: np.ndarray[Any, Any], *args: Any, **kwargs: Any) -> np.ndarray[Any, Any]:
-    result = np.packbits(array, *args, **kwargs)
-    return result.squeeze(axis=kwargs["axis"])
-
-
-def transformation_pack_bits(eo_obj: EOObject, parameter: Any) -> EOObject:
-    """Pack bit the parmater dimension of eo_obj."""
-    from eopf.product import EOVariable
-
-    if not isinstance(eo_obj, EOVariable):
-        raise EOStoreInvalidRequestError(f"Only EOVariable can be use while given {type(eo_obj)}")
-    attrs = eo_obj.attrs
-    dims = list(eo_obj.dims)
-    if isinstance(parameter, str):
-        dim_key = parameter
-        dim_index = dims.index(parameter)
-    else:
-        dim_key = dims[parameter]
-        dim_index = parameter
-
-    kwargs = {"axis": dim_index, "drop_axis": dim_index, "bitorder": "little"}
-    # drop_axis is used by dask to estimate the new shape.
-    # axis and bitorder are packbits parameters.
-    data = xarray_to_data_map_block(block_pack_bit, eo_obj._data, **kwargs)
-    dims.remove(dim_key)
-    return EOVariable(data=data, dims=tuple(dims), attrs=attrs)
-
-
+@EOStoreFactory.register_store("safe")
 class EOSafeStore(EOProductStore):
     """Store representation to access to a Safe file on the given URL
 
@@ -206,12 +79,13 @@ class EOSafeStore(EOProductStore):
     """
 
     sep = "/"
-    DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST: list[tuple[str, Callable[["EOObject", Any], "EOObject"]]] = [
+    DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST: list[tuple[str, Callable[[EOObject, Any], EOObject]]] = [
         ("attributes", transformation_attributes),
         ("sub_array", transformation_sub_array),
         ("pack_bits", transformation_pack_bits),
         ("transpose", transformation_transpose),
         ("squeeze", transformation_squeeze),
+        ("astype", transformation_astype),
         ("dimensions", transformation_dimensions),  # dimensions should be after dimension dependant tranfo
     ]
     DEFAULT_REVERSE_PARAMETERS_TRANSFORMATIONS_LIST: list[tuple[str, Callable[["EOObject", Any], "EOObject"]]] = [
@@ -228,6 +102,8 @@ class EOSafeStore(EOProductStore):
         mapping_factory: Optional[EOMappingFactory] = None,
         parameters_transformations: Optional[list[tuple[str, Callable[["EOObject", Any], "EOObject"]]]] = None,
         reverse_parameters_transformations: Optional[list[tuple[str, Callable[["EOObject", Any], "EOObject"]]]] = None,
+        *args: Any,
+        **kwargs: Any,
     ) -> None:
         self.LOGGER = EOLogging().get_logger("eopf.store.safe")
         if accessor_factory is None:
@@ -245,7 +121,7 @@ class EOSafeStore(EOProductStore):
         else:
             self._reverse_parameters_transformations = reverse_parameters_transformations
         # FIXME Need to think of a way to manage urlak ospath on windows. Especially with the path in the json.
-        super().__init__(url)
+        super().__init__(url, *args, **kwargs)
         self._mapping_manager = SafeMappingManager(
             url,
             self._accessor_factory,
@@ -325,6 +201,40 @@ class EOSafeStore(EOProductStore):
                     accessor._reconversion_attrs = self._reconversion_attrs
                 accessor[config_accessor_path] = value  # I hope we don't need to reverse apply_properties.
 
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        storage_options: Optional[dict[str, Any]] = None,
+        chunk_sizes: Optional[dict[str, int]] = None,
+        **kwargs: Any,
+    ) -> "EOProductStore":
+        if storage_options is None:
+            storage_options = {}
+        # Must not read the product mapping between  super.open and accessor.open
+        # Otherwise Hierachy accessor are opened twice.
+        super().open(mode)
+        if "s3" in self.url and "s3" not in storage_options:
+            if all(key in storage_options.keys() for key in ["key", "secret", "client_kwargs"]):
+                key = storage_options["key"]
+                secret = storage_options["secret"]
+                client = storage_options["client_kwargs"]
+                storage_options.clear()
+                storage_options = dict(s3={"key": key, "secret": secret, "client_kwargs": client})
+        self._mapping_manager.open_all(mode, fsspec_kwargs=storage_options, **kwargs)
+        self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
+        self._custom_chunk_size = chunk_sizes
+        self._open_kwargs = kwargs
+        self._scale_and_mask = kwargs.get("mask_and_scale", True)
+        self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
+        if mode == OpeningMode.CREATE:
+            if fsspec.utils.infer_compression(self.url):
+                raise NotImplementedError()
+            try:
+                self._fs_map_access.fs.mkdir(self._fs_map_access.root)
+            except FileExistsError:
+                ...
+        return self
+
     # docstr-coverage: inherited
     def close(self) -> None:
         super().close()
@@ -377,39 +287,6 @@ class EOSafeStore(EOProductStore):
         return self._mapping_manager.product_type
 
     # docstr-coverage: inherited
-    def open(
-        self,
-        mode: str = "r",
-        storage_options: Optional[dict[str, Any]] = None,
-        chunk_sizes: Optional[dict[str, int]] = None,
-        **kwargs: Any,
-    ) -> None:
-        if storage_options is None:
-            storage_options = {}
-        # Must not read the product mapping between  super.open and accessor.open
-        # Otherwise Hierachy accessor are opened twice.
-        super().open()
-        if "s3" in self.url and "s3" not in storage_options:
-            if all(key in storage_options.keys() for key in ["key", "secret", "client_kwargs"]):
-                key = storage_options["key"]
-                secret = storage_options["secret"]
-                client = storage_options["client_kwargs"]
-                storage_options.clear()
-                storage_options = dict(s3={"key": key, "secret": secret, "client_kwargs": client})
-        self._mapping_manager.open_all(mode, fsspec_kwargs=storage_options, **kwargs)
-        self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
-        self._custom_chunk_size = chunk_sizes
-        self._open_kwargs = kwargs
-        self.mode = mode
-        self._scale_and_mask = kwargs.get("mask_and_scale", True)
-        self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
-        if mode == "w":
-            if fsspec.utils.infer_compression(self.url):
-                raise NotImplementedError()
-            try:
-                self._fs_map_access.fs.mkdir(self._fs_map_access.root)
-            except FileExistsError:
-                ...
 
     # docstr-coverage: inherited
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
@@ -665,7 +542,8 @@ class SafeMappingManager:
         # _config_mapping contain the mapping config by target_path read from the json mapping.
         # It's a dictionary of list as we can have multiple mapping for the same target_path.
         self._config_mapping: dict[str, list[dict[str, Any]]] = dict()  # map source path to config read from Json
-        self._mode = "CLOSED"
+        self._mode = OpeningMode.OPEN
+        self._status = StorageStatus.CLOSE
         self._open_kwargs: dict[str, Any] = dict()
 
         self._is_compressed = False
@@ -683,10 +561,10 @@ class SafeMappingManager:
 
     def close_all(self) -> None:
         """Close all managed accessor and switch default mode to closed."""
-        self._mode = "CLOSED"
         for accessor, _ in self:
             if accessor.status == AccessorStatus.OPEN:
                 accessor.close()
+        self._status = StorageStatus.CLOSE
         self._is_compressed = False
 
     def __del__(self) -> None:
@@ -748,7 +626,7 @@ class SafeMappingManager:
                 results.append((accessor, _parse_local_path(accessor_local_path), conf))
         return results
 
-    def open_all(self, mode: str = "r", fsspec_kwargs: dict[str, Any] = {}, **kwargs: Any) -> None:
+    def open_all(self, mode: OpeningMode = OpeningMode.OPEN, fsspec_kwargs: dict[str, Any] = {}, **kwargs: Any) -> None:
         """Open all managed accessor and switch default mode to opened.
         On first opening read the json config file.
         """
@@ -763,6 +641,7 @@ class SafeMappingManager:
             # FIXME when opeing fail, otherwise we can't reopen it later with another mode.
             if accessor.status != AccessorStatus.OPEN:
                 accessor.open(mode, **_accessor_config, **kwargs)
+        self._status = StorageStatus.OPEN
 
     @property
     def product_type(self) -> str:
@@ -880,10 +759,10 @@ class SafeMappingManager:
                 if self._is_compressed:
                     accessor_file = self._uncompress_file(file_path)
                 else:
-                    if self._mode[0] in ["w", "W", "a", "A"]:
+                    if self._mode in [OpeningMode.UPDATE, OpeningMode.CREATE]:
                         file_path = self._manage_regex_path(file_path)
                     accessor_file = self._fs_map_access.fs.sep.join([self._fs_map_access.root, file_path])
-                if self._mode[0] not in ["r", "R", "c", "C"]:
+                if self._mode in [OpeningMode.UPDATE, OpeningMode.CREATE]:
                     # We are writing
                     parent_path, _ = upsplit_eo_path(file_path)
                     accessor_parent = self._fs_map_access.fs.sep.join([self._fs_map_access.root, parent_path])
@@ -943,9 +822,9 @@ class SafeMappingManager:
                         return True
                 return False
 
-            safe_hierachy._add_child(name, optional_check_exist)
+            safe_hierachy.add_child(name, optional_check_exist)
         else:
-            safe_hierachy._add_child(name)
+            safe_hierachy.add_child(name)
 
     def _contain_hierarchy_mapping(self, target_path: str) -> bool:
         """Check if a hierarchy mapping is defined for target_path."""
@@ -972,15 +851,17 @@ class SafeMappingManager:
         try:
             # This parts is used to resolve the path : for example "target_type":"l0_mapping/types/var_bytearray"
             # to resolve "l0_mapping/types/var_bytearray" in the json file
-            accessor_config = {
-                config_key: reduce(
-                    dict.get,  # type: ignore[arg-type]
-                    partition_eo_path(str(config_path)),
-                    json_complete_file,
-                )
-                for config_key, config_path in config_declarations.items()
-                if isinstance(config_path, (str, bytes, os.PathLike))
-            }
+            accessor_config = {}
+            for config_key, config_path in config_declarations.items():
+                if isinstance(config_path, (str, bytes, os.PathLike)):
+                    tmp_dict: Dict[str, Any] = json_complete_file
+                    for element in iter(partition_eo_path(str(config_path))):
+                        if dict.get(tmp_dict, element) is None:
+                            raise EOSafeStoreInvalidPathError(
+                                f" {element} from {config_path!r} not found in the mapping",
+                            )
+                        tmp_dict = dict.get(tmp_dict, element)  # type: ignore
+                    accessor_config[config_key] = tmp_dict
         except TypeError as e:
             raise TypeError("error in " + str(e)) from e
 

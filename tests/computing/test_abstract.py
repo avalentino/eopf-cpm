@@ -22,6 +22,8 @@ def FOLDER_WITH_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
 
 
 class TestAbstractProcessStep(EOProcessingStep):
+    __test__ = False
+
     def apply(
         self, *inputs: np.ndarray[Any, np.dtype[Any]], dtype: DTypeLike = float, **kwargs: Any
     ) -> np.ndarray[Any, np.dtype[Any]]:
@@ -29,21 +31,29 @@ class TestAbstractProcessStep(EOProcessingStep):
 
 
 class TestAbstractProcessingUnit(EOProcessingUnit):
+    __test__ = False
+
     def run(self, product: EOProduct, **kwargs: Any) -> EOProduct:
         ...
 
 
 class TestAbstractProcessor(EOProcessingUnit):
+    __test__ = False
+
     def run(self, product: EOProduct, **kwargs: Any) -> EOProduct:
         ...
 
 
 class TestAbstractBlockProcessingStep(EOProcessingStep):
+    __test__ = False
+
     def apply(self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any) -> np.ndarray[Any, np.dtype[Any]]:
         ...
 
 
 class TestAbstractOverlapProcessingStep(EOProcessingStep):
+    __test__ = False
+
     def apply(self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any) -> np.ndarray[Any, np.dtype[Any]]:
         ...
 

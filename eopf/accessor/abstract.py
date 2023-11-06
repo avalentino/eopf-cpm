@@ -2,8 +2,10 @@ import enum
 import warnings
 from abc import abstractmethod
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Iterator
+from types import TracebackType
+from typing import TYPE_CHECKING, Any, Iterator, Optional, Type
 
+from eopf.common.constants import OpeningMode
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.warnings import AlreadyOpen
 
@@ -36,11 +38,11 @@ class EOAccessor(MutableMapping[str, Any]):
     def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
         self.url = url
         self._status = AccessorStatus.CLOSE
-        self._mode: str = ""
+        self._mode: OpeningMode = OpeningMode.OPEN
         self._config: dict[str, Any] = dict()
 
     def __del__(self) -> None:
-        if self._status != AccessorStatus.CLOSE:
+        if hasattr(self, "_status") and self._status != AccessorStatus.CLOSE:
             try:
                 self.close()
             except AccessorNotOpenError:
@@ -53,6 +55,23 @@ class EOAccessor(MutableMapping[str, Any]):
 
     def __iter__(self) -> Iterator[str]:
         return self.iter("")
+
+    def __enter__(self) -> "EOAccessor":
+        return self
+
+    def __exit__(
+        self,
+        exc_type: Optional[Type[BaseException]],
+        exc_value: Optional[BaseException],
+        traceback: Optional[TracebackType],
+    ) -> None:
+        if self._status != AccessorStatus.CLOSE:
+            try:
+                self.close()
+            except AccessorNotOpenError:
+                # Caused by deletion caused by exceptions in the init issues.
+                self._status = AccessorStatus.CLOSE
+                pass
 
     @abstractmethod
     def iter(self, path: str) -> Iterator[str]:
@@ -74,12 +93,12 @@ class EOAccessor(MutableMapping[str, Any]):
             If the store is closed
         """
 
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
         """Open the store in the given mode
 
         Parameters
         ----------
-        mode: str, optional
+        mode: OpeningMode, optional
             mode to open the store
         **kwargs: Any
             extra kwargs of open on library used
@@ -88,12 +107,31 @@ class EOAccessor(MutableMapping[str, Any]):
             warnings.warn(AlreadyOpen())
         self._status = AccessorStatus.OPEN
         self._mode = mode
+        return self
 
     def close(self) -> None:
         """Close the store"""
         if self._status == AccessorStatus.CLOSE:
-            raise AccessorNotOpenError("Store must be open before close it")
+            raise AccessorNotOpenError("Accessor must be open before close it")
         self._status = AccessorStatus.CLOSE
+
+    def write(self) -> None:
+        """
+        Write non synchronized subgroups, variables to the accessor
+
+        the accessor must be opened to work
+
+        Parameters
+        ----------
+
+        Raises
+        ------
+        AccessorNotOpenError
+            Trying to write in a closed store
+
+        See Also
+        --------
+        """
 
     @property
     def status(self) -> AccessorStatus:
@@ -210,10 +248,11 @@ class EOReadOnlyAccessor(EOAccessor):
         """bool: this store can be erase or not"""
         return False
 
-    def open(self, mode: str = "r", **kwargs: Any) -> None:
-        if "r" not in mode:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+        if mode not in [OpeningMode.OPEN, OpeningMode.UPDATE]:
             raise NotImplementedError
         super().open(mode, **kwargs)
+        return self
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
         raise NotImplementedError()

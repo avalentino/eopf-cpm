@@ -720,7 +720,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -747,7 +748,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -775,7 +777,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -803,7 +806,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -831,7 +835,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -858,7 +863,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -885,7 +891,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -913,7 +920,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -941,7 +949,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -969,7 +978,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -996,7 +1006,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1023,7 +1034,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1051,7 +1063,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1079,7 +1092,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1107,7 +1121,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -1134,7 +1149,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1161,7 +1177,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1189,7 +1206,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1217,7 +1235,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1245,7 +1264,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -1272,7 +1292,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1299,7 +1320,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1327,7 +1349,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1355,7 +1378,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1383,7 +1407,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -1410,7 +1435,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1437,7 +1463,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1465,7 +1492,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1493,7 +1521,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1521,7 +1550,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -1548,7 +1578,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1575,7 +1606,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1603,7 +1635,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1631,7 +1664,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1659,7 +1693,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -1686,7 +1721,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1713,7 +1749,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1741,7 +1778,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1769,7 +1807,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1797,7 +1836,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -1988,7 +2028,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2015,7 +2056,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2043,7 +2085,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -2067,11 +2110,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2095,11 +2139,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2126,7 +2171,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2153,7 +2199,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2181,7 +2228,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -2205,11 +2253,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2233,11 +2282,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2264,7 +2314,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2291,7 +2342,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2319,7 +2371,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -2343,11 +2396,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2371,11 +2425,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2402,7 +2457,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2429,7 +2485,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2457,7 +2514,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -2481,11 +2539,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2509,11 +2568,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2540,7 +2600,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2567,7 +2628,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2595,7 +2657,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -2619,11 +2682,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2647,11 +2711,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2678,7 +2743,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2705,7 +2771,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2733,7 +2800,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -2757,11 +2825,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2785,11 +2854,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2816,7 +2886,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2843,7 +2914,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2871,7 +2943,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -2895,11 +2968,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2923,11 +2997,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2954,7 +3029,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2981,7 +3057,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -3009,7 +3086,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -3033,11 +3111,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -3061,11 +3140,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -3090,7 +3170,8 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S1 (A stripe grid, nadir view)",
                 "scale_factor": 0.01785,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3115,7 +3196,8 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S2 (A stripe grid, nadir view)",
                 "scale_factor": 0.0145,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3140,7 +3222,8 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S3 (A stripe grid, nadir view)",
                 "scale_factor": 0.009,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3165,7 +3248,8 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S4 (A stripe grid, nadir view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3190,7 +3274,8 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S5 (A stripe grid, nadir view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3215,7 +3300,8 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S6 (A stripe grid, nadir view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3240,7 +3326,8 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S4 (B stripe grid, nadir view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3265,7 +3352,8 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S5 (B stripe grid, nadir view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3290,7 +3378,8 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S6 (B stripe grid, nadir view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3316,7 +3405,8 @@
                 "long_name": "gridded pixel brightness temperature for channel F2 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -3342,7 +3432,8 @@
                 "long_name": "gridded pixel brightness temperature for channel S7 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -3368,7 +3459,8 @@
                 "long_name": "gridded pixel brightness temperature for channel S8 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -3394,7 +3486,8 @@
                 "long_name": "gridded pixel brightness temperature for channel S9 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -3420,7 +3513,8 @@
                 "long_name": "gridded pixel brightness temperature for channel F1(1km F1 grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -3445,7 +3539,8 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S1 (A stripe grid, oblique view)",
                 "scale_factor": 0.01785,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3470,7 +3565,8 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S2 (A stripe grid, oblique view)",
                 "scale_factor": 0.0145,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3495,7 +3591,8 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S3 (A stripe grid, oblique view)",
                 "scale_factor": 0.009,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3520,7 +3617,8 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S4 (A stripe grid, oblique view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3545,7 +3643,8 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S5 (A stripe grid, oblique view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3570,7 +3669,8 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S6 (A stripe grid, oblique view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3595,7 +3695,8 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S4 (B stripe grid, oblique view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3620,7 +3721,8 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S5 (B stripe grid, oblique view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3645,7 +3747,8 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S6 (B stripe grid, oblique view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3671,7 +3774,8 @@
                 "long_name": "gridded pixel brightness temperature for channel F2 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -3697,7 +3801,8 @@
                 "long_name": "gridded pixel brightness temperature for channel S7 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -3723,7 +3828,8 @@
                 "long_name": "gridded pixel brightness temperature for channel S8 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -3749,7 +3855,8 @@
                 "long_name": "gridded pixel brightness temperature for channel S9 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -3775,7 +3882,8 @@
                 "long_name": "gridded pixel brightness temperature for channel F1 (1km F1 grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -3800,7 +3908,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S1 (A stripe grid, nadir view)",
                 "scale_factor": 0.01785,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3825,7 +3934,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S2 (A stripe grid, nadir view)",
                 "scale_factor": 0.0145,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3850,7 +3960,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S3 (A stripe grid, nadir view)",
                 "scale_factor": 0.009,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3875,7 +3986,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S4 (A stripe grid, nadir view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3900,7 +4012,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S4 (B stripe grid, nadir view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3925,7 +4038,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S5 (A stripe grid, nadir view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3950,7 +4064,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S5 (B stripe grid, nadir view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3975,7 +4090,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S6 (A stripe grid, nadir view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4000,7 +4116,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S6 (B stripe grid, nadir view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4025,7 +4142,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S1 (A stripe grid, oblique view)",
                 "scale_factor": 0.01785,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4050,7 +4168,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S2 (A stripe grid, oblique view)",
                 "scale_factor": 0.0145,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4075,7 +4194,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S3 (A stripe grid, oblique view)",
                 "scale_factor": 0.009,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4100,7 +4220,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S4 (A stripe grid, oblique view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4125,7 +4246,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S4 (B stripe grid, oblique view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4150,7 +4272,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S5 (A stripe grid, oblique view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4175,7 +4298,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S5 (B stripe grid, oblique view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4200,7 +4324,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S6 (A stripe grid, oblique view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4225,7 +4350,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S6 (B stripe grid, oblique view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4251,7 +4377,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel F1 (1km F1 grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4277,7 +4404,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel F2 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4303,7 +4431,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel S7 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4329,7 +4458,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel S8 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4355,7 +4485,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel S9 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4381,7 +4512,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel F1 (1km F1 grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4407,7 +4539,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel F2 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4433,7 +4566,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel S7 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4459,7 +4593,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel S8 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4485,7 +4620,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel S8 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4931,7 +5067,8 @@
                 "long_name": "probability of cloud in pixel (dual view)",
                 "scale_factor": 0.005,
                 "valid_max": 19900,
-                "valid_min": -20100
+                "valid_min": -20100,
+                "dtype": "<f8"
             }
         },
         {
@@ -4957,7 +5094,8 @@
                 "long_name": "probability of cloud in pixel (single view)",
                 "scale_factor": 0.005,
                 "valid_max": 19900,
-                "valid_min": -20100
+                "valid_min": -20100,
+                "dtype": "<f8"
             }
         },
         {
@@ -5543,7 +5681,8 @@
                 "long_name": "probability of cloud in pixel (dual view)",
                 "scale_factor": 0.005,
                 "valid_max": 19900,
-                "valid_min": -20100
+                "valid_min": -20100,
+                "dtype": "<f8"
             }
         },
         {
@@ -5569,7 +5708,8 @@
                 "long_name": "probability of cloud in pixel (single view)",
                 "scale_factor": 0.005,
                 "valid_max": 19900,
-                "valid_min": -20100
+                "valid_min": -20100,
+                "dtype": "<f8"
             }
         },
         {
@@ -9897,7 +10037,6 @@
                 "units": "mW m^-2 sr^-1 nm^-1"
             }
         },
-
         {
             "short_name": "s1_radiometric_uncertainty_an",
             "target_path": "/conditions/instrument_an/s1_radiometric_uncertainty_an",
@@ -23984,17 +24123,6 @@
             "item_format": "xmlmetadata",
             "accessor_config": {
                 "mapping": "other_metadata",
-                "namespaces": "namespaces",
-                "path_template": "manifest_template_path"
-            }
-        },
-        {
-            "short_name": "processing_history",
-            "target_path": "",
-            "source_path": "xfdumanifest.xml",
-            "item_format": "xmlmetadata",
-            "accessor_config": {
-                "mapping": "processing_history",
                 "namespaces": "namespaces",
                 "path_template": "manifest_template_path"
             }

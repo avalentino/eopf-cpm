@@ -540,7 +540,12 @@ class EONetCDFAccessorNCpy(EOAccessor):
         if self._root is None:
             raise AccessorNotOpenError("Store must be open before access to it")
         if isinstance(value, EOGroup):
-            self._root.createGroup(key)
+            if key == "":
+                # currently there is no distinction between the EOG and EOP as type
+                # hwoever an empty key signal a product
+                pass
+            else:
+                self._root.createGroup(key)
             self.write_attrs(key, value.attrs)
         elif isinstance(value, EOVariable):
             # Convert to supported data type
@@ -576,6 +581,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
             variable.set_auto_maskandscale(False)
             self.write_attrs(key, value_conv.attrs, value_conv.data.dtype)
             variable[:] = data
+
         else:
             raise AccessorInvalidRequestError("Only EOGroup and EOVariable can be set")
 

@@ -73,7 +73,9 @@ class EOTrigger(ABC):
                 print(output_store)
                 print(io_config)
                 stack.enter_context(
-                    output.open(mode=OpeningMode.CREATE, storage_driver=store, url=output_store["path"], **store_params)
+                    output.open(
+                        mode=OpeningMode.CREATE, storage_driver=store, url=output_store["path"], **store_params
+                    ),
                 )
             if modif_mode in [ModificationMode.INPLACE, ModificationMode.NEWPRODUCT]:
                 output.write()

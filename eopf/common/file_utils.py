@@ -31,5 +31,9 @@ def exists(url: Any, **storage_options: Dict[str, Any]) -> bool:
         except FileNotFoundError:
             return False
     else:
-        local_filesystem = fsspec.filesystem("file")
-        return local_filesystem.exists(url)
+        try:
+            url_stripped = url.replace("zip::", "")
+            local_filesystem = fsspec.filesystem("file")
+            return local_filesystem.exists(url_stripped)
+        except FileNotFoundError:
+            return False

@@ -72,7 +72,10 @@ def convert_file(
     # create target store based on extension
     target_store_driver: Type[EOProductStore] = EOStoreFactory.get_product_store_by_file(output_filename)
     return convert(
-        source_store_driver(source_filename), target_store_driver(output_filename), source_kwargs, target_kwargs
+        source_store_driver(source_filename),
+        target_store_driver(output_filename),
+        source_kwargs,
+        target_kwargs,
     )
 
 

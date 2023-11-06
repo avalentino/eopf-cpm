@@ -92,7 +92,7 @@ def EMBEDED_TEST_DATA_FOLDER():
 @pytest.fixture
 def S1_L1_GRD_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 LEVEL 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S1_L1_GRD_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S1_L1_GRH_mapping.json")
 
 
 @pytest.fixture

@@ -13,7 +13,12 @@ from eopf.accessor.abstract import EOAccessor
 from eopf.common import file_utils
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import AccessorNotOpenError
-from eopf.product.utils import apply_mask_and_scale, convert_to_native, unscale_and_fill
+from eopf.product.utils import (
+    EOVarScaleMaskConfig,
+    apply_mask_and_scale,
+    convert_to_native,
+    unscale_and_fill,
+)
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -161,12 +166,19 @@ class EOZarrAccessor(EOAccessor):
         else:
             self._root = zarr.open(store=self.url, mode=mode.value, **self._zarr_kwargs)
         self._fs = self._root.store
+
         return self
 
     def _compute(self) -> None:
         if len(self._delayed_list) > 0:
             dask.compute(self._delayed_list)
+        if self._root is None and len(self._waiting_attrs) > 0:
+            raise AccessorNotOpenError("Store must be open before access to it")
         for group_path, attrs in self._waiting_attrs.items():
+            if EOVarScaleMaskConfig.FILL_ATTR in attrs:
+                self._root[group_path].fill_value = convert_to_native(  # type: ignore[index]
+                    attrs[EOVarScaleMaskConfig.FILL_ATTR]
+                )
             self._root[group_path].attrs.update(convert_to_native(attrs))  # type: ignore[index]
         self._delayed_list = []
         self._waiting_attrs = {}
@@ -237,6 +249,8 @@ class EOZarrAccessor(EOAccessor):
         # - read in parallel
         var_data = da.from_zarr(self.url, component=key, storage_options=self._dask_kwargs["storage_options"])
         raw_variable = EOVariable(data=var_data, attrs=obj.attrs)
+        if hasattr(obj, "fill_value"):
+            raw_variable.attrs[EOVarScaleMaskConfig.FILL_ATTR] = obj.fill_value
         return apply_mask_and_scale(raw_variable, scale_and_mask=self._scale_and_mask)
 
     def __setitem__(self, key: str, value: "EOObject") -> None:

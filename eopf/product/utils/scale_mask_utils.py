@@ -23,19 +23,18 @@ def apply_mask_and_scale(var: "EOVariable", default_scaled: bool = False, scale_
         mask_info.is_scaled = mask_info.is_scaled
         return var
 
-    var_data = _mask(var.data, mask_info)
-
+    var_data = mask_array(var.data, mask_info)
+    new_attrs = copy.deepcopy(var.attrs)
     if not mask_info.is_scaled:
-        if mask_info.scale:  # for these 0 is also ignored
-            var_data = da.multiply(var_data, mask_info.scale)
-        if mask_info.offset:
-            var_data = da.add(var_data, mask_info.offset)
-    output_var = EOVariable(data=var_data, dims=var.dims, attrs=copy.deepcopy(var.attrs))
+        var_data = scale_array(var_data, mask_info)
+    if mask_info.target_type:
+        var_data = var_data.astype(mask_info.target_type)
+    output_var = EOVariable(data=var_data, dims=var.dims, attrs=new_attrs)
     mask_output = EOVarScaleMaskConfig(output_var, default_scaled)
     if not mask_info.is_scaled:
-        mask_output.dtype = var.dtype
+        mask_output.target_dtype = var.data.dtype
         mask_output.is_scaled = True
-    mask_output.set_io_attrs_private()
+    mask_output.apply_io_attrs_private_to_eovar()
     return output_var
 
 
@@ -54,9 +53,7 @@ def unscale_and_fill(var: "EOVariable", default_scaled: bool = True, trim_privat
             var_data = da.subtract(var_data, mask_info.offset)
         if mask_info.scale:
             # cant set dtype in divide kwarg as dask don't support unsafe cast.
-            aux = da.divide(var_data, mask_info.scale)
-            var_data = aux.astype(mask_info.dtype)
-
+            var_data = da.divide(var_data, mask_info.scale)
     attrs = copy.deepcopy(var.attrs)
     is_masked = var.is_masked  # should we always act as if it was masked instead?
     if is_masked:
@@ -66,16 +63,21 @@ def unscale_and_fill(var: "EOVariable", default_scaled: bool = True, trim_privat
         mask_info.fill_config_generation()
         var_data = da.ma.filled(var_data, fill_value=mask_info.fill_value)
         attrs = var.attrs
+    if mask_info.target_type:
+        var_data = var_data.astype(mask_info.target_type)
     output_var = EOVariable(data=var_data, dims=var.dims, attrs=attrs)
     mask_output = EOVarScaleMaskConfig(output_var)
     mask_output.is_scaled = False
-    mask_output.set_io_attrs_public()
+    mask_output.apply_io_attrs_public_to_eovar()
     if trim_private:
-        mask_output.pop_privates_attrs()
+        mask_output.remove_privates_attrs_to_eovar()
     return output_var
 
 
-def _mask(var_data: da.Array, mask_info: "EOVarScaleMaskConfig") -> da.Array:
+def mask_array(var_data: da.Array, mask_info: "EOVarScaleMaskConfig") -> da.Array:
+    """if valid_min or valid max is given but no fill values send exception"""
+    if (mask_info.valid_min is not None or mask_info.valid_max is not None) and mask_info.fill_value is None:
+        raise Exception("Can't have a valid_min/valid_max without a fill value")
     """Estimate mask and apply it to var_data."""
     mask = False  # true for indexes out of bounds
     if mask_info.valid_min is not None:  # For these one we consider 0 as a valid valid_min/max
@@ -83,19 +85,29 @@ def _mask(var_data: da.Array, mask_info: "EOVarScaleMaskConfig") -> da.Array:
     if mask_info.valid_max is not None:
         mask = da.logical_or(mask, var_data > mask_info.valid_max)
     # Special cases for fill_value that are incompatible with the valid_min/max exclusion.
-    try:
-        is_nan_fill_value = np.isnan(mask_info.fill_value)
-    except TypeError:
-        is_nan_fill_value = False  # isnan not suported on this dtype -> dtype don't conta.
-    if is_nan_fill_value:
-        mask = da.logical_or(mask, da.isnan(var_data))  # The == would return false with NaN
-    if np.issubdtype(type, np.character):
-        mask = da.logical_or(mask, var_data == mask_info.fill_value)
+    if mask_info.fill_value is not None:
+        try:
+            is_nan_fill_value = np.isnan(mask_info.fill_value)
+        except TypeError:
+            is_nan_fill_value = False  # isnan not suported on this dtype -> dtype don't conta.
+        if is_nan_fill_value:
+            mask = da.logical_or(mask, da.isnan(var_data))  # The == would return false with NaN
+        # TODO: investigate why was if np.issubdtype(type, np.character) ?:
+        else:
+            mask = da.logical_or(mask, var_data == mask_info.fill_value)
 
     if mask is not False:
-        var_data = da.ma.masked_array(var_data, mask, fill_value=mask_info.fill_value)
+        var_data = da.ma.masked_array(var_data, mask, fill_value=mask_info.fill_value, dtype=var_data.dtype)
     else:
         var_data = da.asarray(var_data, dtype=var_data.dtype)  # force data array kind to dask array
+    return var_data
+
+
+def scale_array(var_data: da.Array, mask_info: "EOVarScaleMaskConfig") -> da.Array:
+    if mask_info.scale:  # for these 0 is also ignored
+        var_data = da.multiply(var_data, mask_info.scale)
+    if mask_info.offset:
+        var_data = da.add(var_data, mask_info.offset)
     return var_data
 
 
@@ -129,6 +141,17 @@ class EOVarScaleMaskConfig:
             return self._eovar.attrs[self.HIDDEN_IO_ATTRS][key]
 
     def __setitem__(self, key: str, item: Any) -> None:
+        """
+        This function alter the eovar attrs
+        Parameters
+        ----------
+        key
+        item
+
+        Returns
+        -------
+
+        """
         if key in [self.IS_MASKED_SCALED_ATTR, self.TARGET_TYPE_ATTR]:
             if self.HIDDEN_IO_ATTRS not in self._eovar.attrs:
                 self._eovar.attrs[self.HIDDEN_IO_ATTRS] = dict()
@@ -136,8 +159,43 @@ class EOVarScaleMaskConfig:
         else:
             self._eovar.attrs[key] = item
 
+    def remove_privates_attrs_to_eovar(self) -> dict[str, Any]:
+        """
+        This function alter the eovar attrs
+        Returns
+        -------
+
+        """
+        if self.HIDDEN_IO_ATTRS not in self._eovar.attrs:
+            return dict()
+        return self._eovar.attrs.pop(self.HIDDEN_IO_ATTRS)
+
+    def apply_io_attrs_private_to_eovar(self) -> None:
+        """
+        This function alter the eovar attrs
+        Returns
+        -------
+
+        """
+        if self.HIDDEN_IO_ATTRS not in self._eovar.attrs:
+            self._eovar.attrs[self.HIDDEN_IO_ATTRS] = dict()
+        for attr in self.HIDING_ATTRS:
+            if attr in self._eovar.attrs:
+                self._eovar.attrs[self.HIDDEN_IO_ATTRS][attr] = self._eovar.attrs.pop(attr)
+
+    def apply_io_attrs_public_to_eovar(self) -> None:
+        """
+        This function alter the eovar attrs
+        Returns
+        -------
+
+        """
+        for attr in self.HIDING_ATTRS:
+            if attr in self._eovar.attrs[self.HIDDEN_IO_ATTRS]:
+                self._eovar.attrs[attr] = self._eovar.attrs[self.HIDDEN_IO_ATTRS].pop(attr)
+
     @property
-    def dtype(self) -> Any:
+    def target_dtype(self) -> Any:
         try:
             return np.dtype(self[self.TARGET_TYPE_ATTR])
         except KeyError:
@@ -146,8 +204,8 @@ class EOVarScaleMaskConfig:
             else:
                 return np.intc
 
-    @dtype.setter
-    def dtype(self, value: Any) -> Any:
+    @target_dtype.setter
+    def target_dtype(self, value: Any) -> Any:
         self[self.TARGET_TYPE_ATTR] = value
 
     @property
@@ -155,9 +213,9 @@ class EOVarScaleMaskConfig:
         if self.FILL_ATTR not in self:
             return None
         fill_value = self[self.FILL_ATTR]
-        if np.issubdtype(self.dtype, np.number) and isinstance(fill_value, str):
-            # isinstance(dtype, np.number) fail on some dtype (float64)
-            fill_value = self._to_number(fill_value)
+        if np.issubdtype(self.target_dtype, np.number) and isinstance(fill_value, str):
+            # isinstance(target_dtype, np.number) fail on some dtype (float64)
+            fill_value = self._to_int_else_float_number(fill_value)
         return fill_value
 
     @fill_value.setter
@@ -178,26 +236,26 @@ class EOVarScaleMaskConfig:
         # the smallest : signed integer
         # the biggest : unsigned integer and float
         # '\x00' : string
-        type = self.dtype
+        target_type = self.target_dtype
         # isinstance(self._eovar.dtype, np.number) fail on some dtype (ex : float64)
-        if np.issubdtype(type, np.character):  # abstract type parent of both str_ and unicode
+        if np.issubdtype(target_type, np.character):  # abstract type parent of both str_ and unicode
             if self.fill_value is None:
                 self.fill_value = "\x00"
 
-        if np.issubdtype(type, np.signedinteger):  # abstract type parent of signed integer of any size
+        if np.issubdtype(target_type, np.signedinteger):  # abstract type parent of signed integer of any size
             if self.fill_value is None:
-                self.fill_value = np.iinfo(type).min
+                self.fill_value = np.iinfo(target_type).min
             if self.valid_min is None:
                 self.valid_min = self.fill_value + 1
 
-        if np.issubdtype(type, np.unsignedinteger):  # abstract type parent of unsigned integer of any size
+        if np.issubdtype(target_type, np.unsignedinteger):  # abstract type parent of unsigned integer of any size
             if self.fill_value is None:
-                self.fill_value = np.iinfo(type).max
+                self.fill_value = np.iinfo(target_type).max
             if self.valid_max is None:
                 self.valid_max = self.fill_value - 1
 
-        if np.issubdtype(type, np.inexact):  # abstract type parent of unsigned integer of all floats and complex
-            type_info = np.finfo(type)
+        if np.issubdtype(target_type, np.inexact):  # abstract type parent of unsigned integer of all floats and complex
+            type_info = np.finfo(target_type)
             if self.fill_value is None:
                 self.fill_value = type_info.max
             if self.valid_max is None:
@@ -225,11 +283,6 @@ class EOVarScaleMaskConfig:
     def offset(self, value: Any) -> None:
         self[self.OFFSET_ATTR] = value
 
-    def pop_privates_attrs(self) -> dict[str, Any]:
-        if self.HIDDEN_IO_ATTRS not in self._eovar.attrs:
-            return dict()
-        return self._eovar.attrs.pop(self.HIDDEN_IO_ATTRS)
-
     @staticmethod
     def restricted_attributes() -> tuple[str, ...]:
         return (
@@ -254,31 +307,21 @@ class EOVarScaleMaskConfig:
     def scale(self, value: Any) -> None:
         self[self.SCALE_ATTR] = value
 
-    def set_io_attrs_private(self) -> None:
-        if self.HIDDEN_IO_ATTRS not in self._eovar.attrs:
-            self._eovar.attrs[self.HIDDEN_IO_ATTRS] = dict()
-        for attr in self.HIDING_ATTRS:
-            if attr in self._eovar.attrs:
-                self._eovar.attrs[self.HIDDEN_IO_ATTRS][attr] = self._eovar.attrs.pop(attr)
-
-    def set_io_attrs_public(self) -> None:
-        for attr in self.HIDING_ATTRS:
-            if attr in self._eovar.attrs[self.HIDDEN_IO_ATTRS]:
-                self._eovar.attrs[attr] = self._eovar.attrs[self.HIDDEN_IO_ATTRS].pop(attr)
-
     @property
     def target_type(self) -> Any:
-        if self.SCALE_ATTR in self:
+        if self.TARGET_TYPE_ATTR in self:
             return self[self.TARGET_TYPE_ATTR]
+        else:
+            return None
 
     @property
     def valid_min(self) -> Optional[Union[int, float]]:
-        min: Union[None, int, float, str]
+        min_out: Union[None, int, float, str]
         if self._prefer_minmax(self.MIN_ATTR):
-            min = self[self.MIN_ATTR]
+            min_out = self[self.MIN_ATTR]
         else:
-            min = self._get_valid_range(0)
-        return self._scale_attr(self._to_number(min))
+            min_out = self._get_valid_range(0)
+        return self._scale_attr(self._to_int_else_float_number(min_out))
 
     @valid_min.setter
     def valid_min(self, value: Any) -> None:
@@ -291,12 +334,12 @@ class EOVarScaleMaskConfig:
 
     @property
     def valid_max(self) -> Optional[Union[int, float]]:
-        max: Union[None, int, float, str]
+        max_out: Union[None, int, float, str]
         if self._prefer_minmax(self.MAX_ATTR):
-            max = self[self.MAX_ATTR]
+            max_out = self[self.MAX_ATTR]
         else:
-            max = self._get_valid_range(1)
-        return self._scale_attr(self._to_number(max))
+            max_out = self._get_valid_range(1)
+        return self._scale_attr(self._to_int_else_float_number(max_out))
 
     @valid_max.setter
     def valid_max(self, value: Any) -> None:
@@ -343,7 +386,7 @@ class EOVarScaleMaskConfig:
             self[self.RANGE_ATTR] = valid_range
 
     @staticmethod
-    def _to_number(string: Union[int, float, str, None]) -> Union[int, float, None]:
+    def _to_int_else_float_number(string: Union[int, float, str, None]) -> Union[int, float, None]:
         if string in [None, "-", "", " "]:
             return None
         try:

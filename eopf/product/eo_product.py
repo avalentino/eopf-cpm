@@ -71,6 +71,19 @@ class EOProduct(EOGroup):
         mapping_factory: Optional[EOMappingFactory] = None,
         **kwargs: Any,
     ) -> None:
+        """
+
+        Parameters
+        ----------
+        name
+        storage_driver
+        url
+        attrs
+        type
+        strict
+        mapping_factory
+        kwargs
+        """
         if mapping_factory is None:
             mapping_factory = EOMappingFactory(default_mappings=True)
         self._mapping_factory = mapping_factory

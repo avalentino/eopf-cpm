@@ -190,7 +190,7 @@ class EOLogging(object):
             if not cfg_file_path.is_file():
                 raise FileNotFoundError(f"File {cfg_file_path} can not be found")
             if cfg_file_path.suffix not in [".json", ".yaml"]:
-                raise LoggingConfigurationFileTypeNotSupported("Unsuported configuration file type")
+                raise LoggingConfigurationFileTypeNotSupported("Unsupported configuration file type")
             if cfg_file_path.suffix == ".json":
                 # load the json configuration
                 try:

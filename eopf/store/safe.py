@@ -150,7 +150,8 @@ class EOSafeStore(EOProductStore):
         if key in ["", "/"]:
             from eopf.product import EOProduct
 
-            eo_obj_list.append(EOGroup(attrs={EOProduct._TYPE_ATTR_STR: self.product_type}))
+            other_meta = {"other_metadata": {EOProduct._TYPE_ATTR_STR: self.product_type}}
+            eo_obj_list.append(EOGroup(attrs=other_meta))
         last_error = None
         for safe_path, accessor_path in self._mapping_manager.split_target_path(key):
             mapping_match_list = self._mapping_manager.get_accessors_from_mapping(safe_path)

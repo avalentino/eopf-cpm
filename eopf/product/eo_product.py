@@ -186,8 +186,6 @@ class EOProduct(EOGroup):
             attributes = self.store[""].attrs
             self.attrs.update(attributes)
             self.set_type(attributes.get(self._TYPE_ATTR_STR, ""))
-            # product_type should not appers in the attrs as it not CF compliant
-            self.attrs.pop(self._TYPE_ATTR_STR, "")
         if not self._strict and mode in [OpeningMode.OPEN]:
             if "coordinates" not in self:
                 warnings.warn("No coordinate group in product read. Implicitly added.")

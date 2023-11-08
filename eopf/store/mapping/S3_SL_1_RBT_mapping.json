@@ -24177,7 +24177,7 @@
             "eopf:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
             "eopf:baseline": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline)",
-            "eopf:type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productType",
+            "eopf:type": "S3SLSRBT",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
             "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection",
@@ -24510,175 +24510,177 @@
         }
     },
     "other_metadata": {
-        "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
-        "voltage_gain_applied_to_detector_signal_s1_an": "to_float(S1_quality_an.nc:S1_FEE_gain_an)",
-        "voltage_gain_applied_to_detector_signal_s2_an": "to_float(S2_quality_an.nc:S2_FEE_gain_an)",
-        "voltage_gain_applied_to_detector_signal_s3_an": "to_float(S3_quality_an.nc:S3_FEE_gain_an)",
-        "voltage_gain_applied_to_detector_signal_s1_ao": "to_float(S1_quality_ao.nc:S1_FEE_gain_ao)",
-        "voltage_gain_applied_to_detector_signal_s2_ao": "to_float(S2_quality_ao.nc:S2_FEE_gain_ao)",
-        "voltage_gain_applied_to_detector_signal_s3_ao": "to_float(S3_quality_ao.nc:S3_FEE_gain_ao)",
-        "integration_start_delay_in_microseconds_s1_an": "to_float(S1_quality_an.nc:S1_du_t_start_an)",
-        "integration_start_delay_in_microseconds_s1_ao": "to_float(S1_quality_ao.nc:S1_du_t_start_ao)",
-        "integration_start_delay_in_microseconds_s2_an": "to_float(S2_quality_an.nc:S2_du_t_start_an)",
-        "integration_start_delay_in_microseconds_s2_ao": "to_float(S2_quality_ao.nc:S2_du_t_start_ao)",
-        "integration_start_delay_in_microseconds_s3_an": "to_float(S3_quality_an.nc:S3_du_t_start_an)",
-        "integration_start_delay_in_microseconds_s3_ao": "to_float(S3_quality_ao.nc:S3_du_t_start_ao)",
-        "integration_start_delay_in_microseconds_s4_an": "to_float(S4_quality_an.nc:S4_du_t_start_an)",
-        "integration_start_delay_in_microseconds_s4_ao": "to_float(S4_quality_ao.nc:S4_du_t_start_ao)",
-        "integration_start_delay_in_microseconds_s5_an": "to_float(S5_quality_an.nc:S5_du_t_start_an)",
-        "integration_start_delay_in_microseconds_s5_ao": "to_float(S5_quality_ao.nc:S5_du_t_start_ao)",
-        "integration_start_delay_in_microseconds_s6_an": "to_float(S6_quality_an.nc:S6_du_t_start_an)",
-        "integration_start_delay_in_microseconds_s6_ao": "to_float(S6_quality_ao.nc:S6_du_t_start_ao)",
-        "integration_start_delay_in_microseconds_s4_bn": "to_float(S4_quality_bn.nc:S4_du_t_start_bn)",
-        "integration_start_delay_in_microseconds_s4_bo": "to_float(S4_quality_bo.nc:S4_du_t_start_bo)",
-        "integration_start_delay_in_microseconds_s5_bn": "to_float(S5_quality_bn.nc:S5_du_t_start_bn)",
-        "integration_start_delay_in_microseconds_s5_bo": "to_float(S5_quality_bo.nc:S5_du_t_start_bo)",
-        "integration_start_delay_in_microseconds_s6_bn": "to_float(S6_quality_bn.nc:S6_du_t_start_bn)",
-        "integration_start_delay_in_microseconds_s6_bo": "to_float(S6_quality_bo.nc:S6_du_t_start_bo)",
-        "integration_start_delay_in_microseconds_s7_in": "to_float(S7_quality_in.nc:S7_du_t_start_in)",
-        "integration_start_delay_in_microseconds_s7_io": "to_float(S7_quality_io.nc:S7_du_t_start_io)",
-        "integration_start_delay_in_microseconds_s8_in": "to_float(S8_quality_in.nc:S8_du_t_start_in)",
-        "integration_start_delay_in_microseconds_s8_io": "to_float(S8_quality_io.nc:S8_du_t_start_io)",
-        "integration_start_delay_in_microseconds_s9_in": "to_float(S9_quality_in.nc:S9_du_t_start_in)",
-        "integration_start_delay_in_microseconds_s9_io": "to_float(S9_quality_io.nc:S9_du_t_start_io)",
-        "integration_start_delay_in_microseconds_f2_in": "to_float(F2_quality_in.nc:F2_du_t_start_in)",
-        "integration_start_delay_in_microseconds_f2_io": "to_float(F2_quality_io.nc:F2_du_t_start_io)",
-        "integration_start_delay_in_microseconds_f1_fn": "to_float(F1_quality_fn.nc:F1_du_t_start_fn)",
-        "integration_start_delay_in_microseconds_f1_fo": "to_float(F1_quality_fo.nc:F1_du_t_start_fo)",
-        "adjustable_integration_time_in_microseconds_s4_an": "to_float(S4_quality_an.nc:S4_du_int_Time_an)",
-        "adjustable_integration_time_in_microseconds_s4_ao": "to_float(S4_quality_ao.nc:S4_du_int_Time_ao)",
-        "adjustable_integration_time_in_microseconds_s4_bo": "to_float(S4_quality_bo.nc:S4_du_int_Time_bo)",
-        "adjustable_integration_time_in_microseconds_s5_an": "to_float(S5_quality_an.nc:S5_du_int_Time_an)",
-        "adjustable_integration_time_in_microseconds_s5_ao": "to_float(S5_quality_ao.nc:S5_du_int_Time_ao)",
-        "adjustable_integration_time_in_microseconds_s6_an": "to_float(S6_quality_an.nc:S6_du_int_Time_an)",
-        "adjustable_integration_time_in_microseconds_s6_ao": "to_float(S6_quality_ao.nc:S6_du_int_Time_ao)",
-        "adjustable_integration_time_in_microseconds_s4_bn": "to_float(S4_quality_bn.nc:S4_du_int_Time_bn)",
-        "adjustable_integration_time_in_microseconds_s5_bn": "to_float(S5_quality_bn.nc:S5_du_int_Time_bn)",
-        "adjustable_integration_time_in_microseconds_s5_bo": "to_float(S5_quality_bo.nc:S5_du_int_Time_bo)",
-        "adjustable_integration_time_in_microseconds_s6_bn": "to_float(S6_quality_bn.nc:S6_du_int_Time_bn)",
-        "adjustable_integration_time_in_microseconds_s6_bo": "to_float(S6_quality_bo.nc:S6_du_int_Time_bo)",
-        "adjustable_integration_time_in_microseconds_s7_in": "to_float(S7_quality_in.nc:S7_du_int_Time_in)",
-        "adjustable_integration_time_in_microseconds_s7_io": "to_float(S7_quality_io.nc:S7_du_int_Time_io)",
-        "adjustable_integration_time_in_microseconds_s8_in": "to_float(S8_quality_in.nc:S8_du_int_Time_in)",
-        "adjustable_integration_time_in_microseconds_s8_io": "to_float(S8_quality_io.nc:S8_du_int_Time_io)",
-        "adjustable_integration_time_in_microseconds_s9_in": "to_float(S9_quality_in.nc:S9_du_int_Time_in)",
-        "adjustable_integration_time_in_microseconds_s9_io": "to_float(S9_quality_io.nc:S9_du_int_Time_io)",
-        "adjustable_integration_time_in_microseconds_f2_in": "to_float(F2_quality_in.nc:F2_du_int_Time_in)",
-        "adjustable_integration_time_in_microseconds_f2_io": "to_float(F2_quality_io.nc:F2_du_int_Time_io)",
-        "adjustable_integration_time_in_microseconds_f1_fn": "to_float(F1_quality_fn.nc:F1_du_int_Time_fn)",
-        "adjustable_integration_time_in_microseconds_f1_fo": "to_float(F1_quality_fo.nc:F1_du_int_Time_fo)",
-        "L0_offset_between_scan_index_and_ISP_scan_count_an": "to_int(indices_an.nc:l0_scan_offset_an)",
-        "L0_offset_between_scan_index_and_ISP_scan_count_bn": "to_int(indices_bn.nc:l0_scan_offset_bn)",
-        "L0_offset_between_scan_index_and_ISP_scan_count_in": "to_int(indices_in.nc:l0_scan_offset_in)",
-        "L0_offset_between_scan_index_and_ISP_scan_count_fn": "to_int(indices_fn.nc:l0_scan_offset_fn)",
-        "L0_offset_between_scan_index_and_ISP_scan_count_ao": "to_int(indices_ao.nc:l0_scan_offset_ao)",
-        "L0_offset_between_scan_index_and_ISP_scan_count_bo": "to_int(indices_bo.nc:l0_scan_offset_bo)",
-        "L0_offset_between_scan_index_and_ISP_scan_count_io": "to_int(indices_io.nc:l0_scan_offset_io)",
-        "L0_offset_between_scan_index_and_ISP_scan_count_fo": "to_int(indices_fo.nc:l0_scan_offset_fo)",
-        "calibration_time": "to_unix_time(viscal.nc:calibration_time)",
-        "monitor_diode_noise_counts": "to_int(viscal.nc:monitor_SD)",
-        "monitor_diode_average_counts": "to_int(viscal.nc:monitor_mean)",
-        "a_nadir_first_pixel_acquisition_time": "time_an.nc:NADIR_FIRST_PIXEL_a",
-        "b_nadir_first_pixel_acquisition_time": "time_bn.nc:NADIR_FIRST_PIXEL_b",
-        "i_nadir_first_pixel_acquisition_time": "time_in.nc:NADIR_FIRST_PIXEL_i",
-        "a_oblique_first_pixel_acquisition_time": "time_an.nc:OBLIQUE_FIRST_PIXEL_a",
-        "b_oblique_first_pixel_acquisition_time": "time_bn.nc:OBLIQUE_FIRST_PIXEL_b",
-        "i_oblique_first_pixel_acquisition_time": "time_in.nc:OBLIQUE_FIRST_PIXEL_i",
-        "pixel_time_sampling_interval_along_scan_a_in_microseconds": "time_an.nc:PIXSYNC_a",
-        "pixel_time_sampling_interval_along_scan_b_in_microseconds": "time_bn.nc:PIXSYNC_b",
-        "pixel_time_sampling_interval_along_scan_i_in_microseconds": "time_in.nc:PIXSYNC_i",
-        "an_scan_period_in_microseconds": "time_an.nc:SCANSYNC",
-        "bn_scan_period_in_microseconds": "time_bn.nc:SCANSYNC",
-        "in_scan_period_in_microseconds": "time_in.nc:SCANSYNC",
-        "data_information": {
-            "measurement_accuracy": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:measurementAccuracy",
-            "accuracy_reference": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:accuracyReference"
-        },
-        "band_description": {
-            "s1": {
-                "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S1_Detector']/slstr:min)",
-                "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S1_Detector']/slstr:max)"
+        "other_metadata": {
+            "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
+            "voltage_gain_applied_to_detector_signal_s1_an": "to_float(S1_quality_an.nc:S1_FEE_gain_an)",
+            "voltage_gain_applied_to_detector_signal_s2_an": "to_float(S2_quality_an.nc:S2_FEE_gain_an)",
+            "voltage_gain_applied_to_detector_signal_s3_an": "to_float(S3_quality_an.nc:S3_FEE_gain_an)",
+            "voltage_gain_applied_to_detector_signal_s1_ao": "to_float(S1_quality_ao.nc:S1_FEE_gain_ao)",
+            "voltage_gain_applied_to_detector_signal_s2_ao": "to_float(S2_quality_ao.nc:S2_FEE_gain_ao)",
+            "voltage_gain_applied_to_detector_signal_s3_ao": "to_float(S3_quality_ao.nc:S3_FEE_gain_ao)",
+            "integration_start_delay_in_microseconds_s1_an": "to_float(S1_quality_an.nc:S1_du_t_start_an)",
+            "integration_start_delay_in_microseconds_s1_ao": "to_float(S1_quality_ao.nc:S1_du_t_start_ao)",
+            "integration_start_delay_in_microseconds_s2_an": "to_float(S2_quality_an.nc:S2_du_t_start_an)",
+            "integration_start_delay_in_microseconds_s2_ao": "to_float(S2_quality_ao.nc:S2_du_t_start_ao)",
+            "integration_start_delay_in_microseconds_s3_an": "to_float(S3_quality_an.nc:S3_du_t_start_an)",
+            "integration_start_delay_in_microseconds_s3_ao": "to_float(S3_quality_ao.nc:S3_du_t_start_ao)",
+            "integration_start_delay_in_microseconds_s4_an": "to_float(S4_quality_an.nc:S4_du_t_start_an)",
+            "integration_start_delay_in_microseconds_s4_ao": "to_float(S4_quality_ao.nc:S4_du_t_start_ao)",
+            "integration_start_delay_in_microseconds_s5_an": "to_float(S5_quality_an.nc:S5_du_t_start_an)",
+            "integration_start_delay_in_microseconds_s5_ao": "to_float(S5_quality_ao.nc:S5_du_t_start_ao)",
+            "integration_start_delay_in_microseconds_s6_an": "to_float(S6_quality_an.nc:S6_du_t_start_an)",
+            "integration_start_delay_in_microseconds_s6_ao": "to_float(S6_quality_ao.nc:S6_du_t_start_ao)",
+            "integration_start_delay_in_microseconds_s4_bn": "to_float(S4_quality_bn.nc:S4_du_t_start_bn)",
+            "integration_start_delay_in_microseconds_s4_bo": "to_float(S4_quality_bo.nc:S4_du_t_start_bo)",
+            "integration_start_delay_in_microseconds_s5_bn": "to_float(S5_quality_bn.nc:S5_du_t_start_bn)",
+            "integration_start_delay_in_microseconds_s5_bo": "to_float(S5_quality_bo.nc:S5_du_t_start_bo)",
+            "integration_start_delay_in_microseconds_s6_bn": "to_float(S6_quality_bn.nc:S6_du_t_start_bn)",
+            "integration_start_delay_in_microseconds_s6_bo": "to_float(S6_quality_bo.nc:S6_du_t_start_bo)",
+            "integration_start_delay_in_microseconds_s7_in": "to_float(S7_quality_in.nc:S7_du_t_start_in)",
+            "integration_start_delay_in_microseconds_s7_io": "to_float(S7_quality_io.nc:S7_du_t_start_io)",
+            "integration_start_delay_in_microseconds_s8_in": "to_float(S8_quality_in.nc:S8_du_t_start_in)",
+            "integration_start_delay_in_microseconds_s8_io": "to_float(S8_quality_io.nc:S8_du_t_start_io)",
+            "integration_start_delay_in_microseconds_s9_in": "to_float(S9_quality_in.nc:S9_du_t_start_in)",
+            "integration_start_delay_in_microseconds_s9_io": "to_float(S9_quality_io.nc:S9_du_t_start_io)",
+            "integration_start_delay_in_microseconds_f2_in": "to_float(F2_quality_in.nc:F2_du_t_start_in)",
+            "integration_start_delay_in_microseconds_f2_io": "to_float(F2_quality_io.nc:F2_du_t_start_io)",
+            "integration_start_delay_in_microseconds_f1_fn": "to_float(F1_quality_fn.nc:F1_du_t_start_fn)",
+            "integration_start_delay_in_microseconds_f1_fo": "to_float(F1_quality_fo.nc:F1_du_t_start_fo)",
+            "adjustable_integration_time_in_microseconds_s4_an": "to_float(S4_quality_an.nc:S4_du_int_Time_an)",
+            "adjustable_integration_time_in_microseconds_s4_ao": "to_float(S4_quality_ao.nc:S4_du_int_Time_ao)",
+            "adjustable_integration_time_in_microseconds_s4_bo": "to_float(S4_quality_bo.nc:S4_du_int_Time_bo)",
+            "adjustable_integration_time_in_microseconds_s5_an": "to_float(S5_quality_an.nc:S5_du_int_Time_an)",
+            "adjustable_integration_time_in_microseconds_s5_ao": "to_float(S5_quality_ao.nc:S5_du_int_Time_ao)",
+            "adjustable_integration_time_in_microseconds_s6_an": "to_float(S6_quality_an.nc:S6_du_int_Time_an)",
+            "adjustable_integration_time_in_microseconds_s6_ao": "to_float(S6_quality_ao.nc:S6_du_int_Time_ao)",
+            "adjustable_integration_time_in_microseconds_s4_bn": "to_float(S4_quality_bn.nc:S4_du_int_Time_bn)",
+            "adjustable_integration_time_in_microseconds_s5_bn": "to_float(S5_quality_bn.nc:S5_du_int_Time_bn)",
+            "adjustable_integration_time_in_microseconds_s5_bo": "to_float(S5_quality_bo.nc:S5_du_int_Time_bo)",
+            "adjustable_integration_time_in_microseconds_s6_bn": "to_float(S6_quality_bn.nc:S6_du_int_Time_bn)",
+            "adjustable_integration_time_in_microseconds_s6_bo": "to_float(S6_quality_bo.nc:S6_du_int_Time_bo)",
+            "adjustable_integration_time_in_microseconds_s7_in": "to_float(S7_quality_in.nc:S7_du_int_Time_in)",
+            "adjustable_integration_time_in_microseconds_s7_io": "to_float(S7_quality_io.nc:S7_du_int_Time_io)",
+            "adjustable_integration_time_in_microseconds_s8_in": "to_float(S8_quality_in.nc:S8_du_int_Time_in)",
+            "adjustable_integration_time_in_microseconds_s8_io": "to_float(S8_quality_io.nc:S8_du_int_Time_io)",
+            "adjustable_integration_time_in_microseconds_s9_in": "to_float(S9_quality_in.nc:S9_du_int_Time_in)",
+            "adjustable_integration_time_in_microseconds_s9_io": "to_float(S9_quality_io.nc:S9_du_int_Time_io)",
+            "adjustable_integration_time_in_microseconds_f2_in": "to_float(F2_quality_in.nc:F2_du_int_Time_in)",
+            "adjustable_integration_time_in_microseconds_f2_io": "to_float(F2_quality_io.nc:F2_du_int_Time_io)",
+            "adjustable_integration_time_in_microseconds_f1_fn": "to_float(F1_quality_fn.nc:F1_du_int_Time_fn)",
+            "adjustable_integration_time_in_microseconds_f1_fo": "to_float(F1_quality_fo.nc:F1_du_int_Time_fo)",
+            "L0_offset_between_scan_index_and_ISP_scan_count_an": "to_int(indices_an.nc:l0_scan_offset_an)",
+            "L0_offset_between_scan_index_and_ISP_scan_count_bn": "to_int(indices_bn.nc:l0_scan_offset_bn)",
+            "L0_offset_between_scan_index_and_ISP_scan_count_in": "to_int(indices_in.nc:l0_scan_offset_in)",
+            "L0_offset_between_scan_index_and_ISP_scan_count_fn": "to_int(indices_fn.nc:l0_scan_offset_fn)",
+            "L0_offset_between_scan_index_and_ISP_scan_count_ao": "to_int(indices_ao.nc:l0_scan_offset_ao)",
+            "L0_offset_between_scan_index_and_ISP_scan_count_bo": "to_int(indices_bo.nc:l0_scan_offset_bo)",
+            "L0_offset_between_scan_index_and_ISP_scan_count_io": "to_int(indices_io.nc:l0_scan_offset_io)",
+            "L0_offset_between_scan_index_and_ISP_scan_count_fo": "to_int(indices_fo.nc:l0_scan_offset_fo)",
+            "calibration_time": "to_unix_time(viscal.nc:calibration_time)",
+            "monitor_diode_noise_counts": "to_int(viscal.nc:monitor_SD)",
+            "monitor_diode_average_counts": "to_int(viscal.nc:monitor_mean)",
+            "a_nadir_first_pixel_acquisition_time": "time_an.nc:NADIR_FIRST_PIXEL_a",
+            "b_nadir_first_pixel_acquisition_time": "time_bn.nc:NADIR_FIRST_PIXEL_b",
+            "i_nadir_first_pixel_acquisition_time": "time_in.nc:NADIR_FIRST_PIXEL_i",
+            "a_oblique_first_pixel_acquisition_time": "time_an.nc:OBLIQUE_FIRST_PIXEL_a",
+            "b_oblique_first_pixel_acquisition_time": "time_bn.nc:OBLIQUE_FIRST_PIXEL_b",
+            "i_oblique_first_pixel_acquisition_time": "time_in.nc:OBLIQUE_FIRST_PIXEL_i",
+            "pixel_time_sampling_interval_along_scan_a_in_microseconds": "time_an.nc:PIXSYNC_a",
+            "pixel_time_sampling_interval_along_scan_b_in_microseconds": "time_bn.nc:PIXSYNC_b",
+            "pixel_time_sampling_interval_along_scan_i_in_microseconds": "time_in.nc:PIXSYNC_i",
+            "an_scan_period_in_microseconds": "time_an.nc:SCANSYNC",
+            "bn_scan_period_in_microseconds": "time_bn.nc:SCANSYNC",
+            "in_scan_period_in_microseconds": "time_in.nc:SCANSYNC",
+            "data_information": {
+                "measurement_accuracy": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:measurementAccuracy",
+                "accuracy_reference": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:accuracyReference"
             },
-            "s2": {
-                "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S2_Detector']/slstr:min)",
-                "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S2_Detector']/slstr:max)"
-            },
-            "s3": {
-                "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S3_Detector']/slstr:min)",
-                "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S3_Detector']/slstr:max)"
-            },
-            "s4": {
-                "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S4_Detector']/slstr:min)",
-                "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S4_Detector']/slstr:max)"
-            },
-            "s5": {
-                "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S5_Detector']/slstr:min)",
-                "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S5_Detector']/slstr:max)"
-            },
-            "s6": {
-                "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S6_Detector']/slstr:min)",
-                "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S6_Detector']/slstr:max)"
-            },
-            "s7": {
-                "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S7_Detector']/slstr:min)",
-                "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S7_Detector']/slstr:max)"
-            },
-            "s8": {
-                "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S8_Detector']/slstr:min)",
-                "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S8_Detector']/slstr:max)"
-            },
-            "s9": {
-                "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S9_Detector']/slstr:min)",
-                "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S9_Detector']/slstr:max)"
-            }
-        },
-        "orbit_reference": {
-            "absolute_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:passNumber)",
-            "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
-            "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
-            "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)",
-            "ephemeris": {
-                "start": {
-                    "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='TAI']",
-                    "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UTC']",
-                    "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UT1']",
-                    "position": {
-                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:x)",
-                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:y)",
-                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:z)"
-                    },
-                    "velocity": {
-                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:x)",
-                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:y)",
-                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:z)"
-                    }
+            "band_description": {
+                "s1": {
+                    "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S1_Detector']/slstr:min)",
+                    "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S1_Detector']/slstr:max)"
                 },
-                "stop": {
-                    "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='TAI']",
-                    "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UTC']",
-                    "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UT1']",
-                    "position": {
-                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:x)",
-                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:y)",
-                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:z)"
+                "s2": {
+                    "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S2_Detector']/slstr:min)",
+                    "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S2_Detector']/slstr:max)"
+                },
+                "s3": {
+                    "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S3_Detector']/slstr:min)",
+                    "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S3_Detector']/slstr:max)"
+                },
+                "s4": {
+                    "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S4_Detector']/slstr:min)",
+                    "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S4_Detector']/slstr:max)"
+                },
+                "s5": {
+                    "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S5_Detector']/slstr:min)",
+                    "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S5_Detector']/slstr:max)"
+                },
+                "s6": {
+                    "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S6_Detector']/slstr:min)",
+                    "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S6_Detector']/slstr:max)"
+                },
+                "s7": {
+                    "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S7_Detector']/slstr:min)",
+                    "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S7_Detector']/slstr:max)"
+                },
+                "s8": {
+                    "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S8_Detector']/slstr:min)",
+                    "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S8_Detector']/slstr:max)"
+                },
+                "s9": {
+                    "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S9_Detector']/slstr:min)",
+                    "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S9_Detector']/slstr:max)"
+                }
+            },
+            "orbit_reference": {
+                "absolute_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:passNumber)",
+                "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
+                "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
+                "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)",
+                "ephemeris": {
+                    "start": {
+                        "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='TAI']",
+                        "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UTC']",
+                        "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UT1']",
+                        "position": {
+                            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:x)",
+                            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:y)",
+                            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:z)"
+                        },
+                        "velocity": {
+                            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:x)",
+                            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:y)",
+                            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:z)"
+                        }
                     },
-                    "velocity": {
-                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:x)",
-                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:y)",
-                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:z)"
+                    "stop": {
+                        "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='TAI']",
+                        "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UTC']",
+                        "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UT1']",
+                        "position": {
+                            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:x)",
+                            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:y)",
+                            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:z)"
+                        },
+                        "velocity": {
+                            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:x)",
+                            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:y)",
+                            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:z)"
+                        }
                     }
                 }
+            },
+            "product_unit": {
+                "type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:type",
+                "duration": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:duration)",
+                "alongtrack_coordinate": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:alongtrackCoordinate)"
+            },
+            "meteo": {
+                "source": "Text(ECMWF)",
+                "type": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:ecmwfType",
+                "missing_time": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:ecmwfType/@timeRelevance)"
             }
-        },
-        "product_unit": {
-            "type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:type",
-            "duration": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:duration)",
-            "alongtrack_coordinate": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:alongtrackCoordinate)"
-        },
-        "meteo": {
-            "source": "Text(ECMWF)",
-            "type": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:ecmwfType",
-            "missing_time": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:ecmwfType/@timeRelevance)"
         }
     },
     "manifest_template_path": {

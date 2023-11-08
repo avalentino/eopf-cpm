@@ -408,7 +408,7 @@
               ]
            }
         ],
-        "eopf:type":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productType",
+        "eopf:type":"S3SLSL0_",
         "eopf:timeline":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
         "eopf:instrument_mode":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
         "sat:absolute_orbit":"to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
@@ -428,6 +428,7 @@
      ]
   },
   "other_metadata":{
+     "other_metadata":{
      "history":"to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
      "packet_count":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/s3-level0:packetCount",
      "dump_granule_number":"to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:dumpInformation/sentinel3:granuleNumber)",
@@ -483,6 +484,7 @@
      "header_flag":"to_bool(ISPData.dat:(4,5):scalar_bool)",
      "sequence_flag":"ISPData.dat:(16,18):scalar_uint8",
      "packet_category":"ISPData.dat:(49,56):scalar_uint8"
+     }
   },
 
   "manifest_template_path": {

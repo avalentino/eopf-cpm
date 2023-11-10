@@ -264,68 +264,68 @@
         <Spectral_Band_Info>
           <Spectral_Band_Information bandId="0">
             <PHYSICAL_GAINS geometry="FULL_RESOLUTION" metadataLevel="Standard">Not Available</PHYSICAL_GAINS>
-            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT['band_description']['01']['onboard_compression_rate'] }}</COMPRESSION_RATE>
-            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT['band_description']['01']['onboard_integration_time'] }}</INTEGRATION_TIME>
+            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT["other_metadata"]['band_description']['01']['onboard_compression_rate'] }}</COMPRESSION_RATE>
+            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT["other_metadata"]['band_description']['01']['onboard_integration_time'] }}</INTEGRATION_TIME>
           </Spectral_Band_Information>
           <Spectral_Band_Information bandId="1">
             <PHYSICAL_GAINS geometry="FULL_RESOLUTION" metadataLevel="Standard">Not Available</PHYSICAL_GAINS>
-            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT['band_description']['02']['onboard_compression_rate'] }}</COMPRESSION_RATE>
-            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT['band_description']['02']['onboard_integration_time'] }}</INTEGRATION_TIME>
+            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT["other_metadata"]['band_description']['02']['onboard_compression_rate'] }}</COMPRESSION_RATE>
+            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT["other_metadata"]['band_description']['02']['onboard_integration_time'] }}</INTEGRATION_TIME>
           </Spectral_Band_Information>
           <Spectral_Band_Information bandId="2">
             <PHYSICAL_GAINS geometry="FULL_RESOLUTION" metadataLevel="Standard">Not Available</PHYSICAL_GAINS>
-            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT['band_description']['03']['onboard_compression_rate'] }}</COMPRESSION_RATE>
-            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT['band_description']['03']['onboard_integration_time'] }}</INTEGRATION_TIME>
+            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT["other_metadata"]['band_description']['03']['onboard_compression_rate'] }}</COMPRESSION_RATE>
+            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT["other_metadata"]['band_description']['03']['onboard_integration_time'] }}</INTEGRATION_TIME>
           </Spectral_Band_Information>
           <Spectral_Band_Information bandId="3">
             <PHYSICAL_GAINS geometry="FULL_RESOLUTION" metadataLevel="Standard">Not Available</PHYSICAL_GAINS>
-            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT['band_description']['04']['onboard_compression_rate'] }}</COMPRESSION_RATE>
-            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT['band_description']['04']['onboard_integration_time'] }}</INTEGRATION_TIME>
+            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT["other_metadata"]['band_description']['04']['onboard_compression_rate'] }}</COMPRESSION_RATE>
+            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT["other_metadata"]['band_description']['04']['onboard_integration_time'] }}</INTEGRATION_TIME>
           </Spectral_Band_Information>
           <Spectral_Band_Information bandId="4">
             <PHYSICAL_GAINS geometry="FULL_RESOLUTION" metadataLevel="Standard">Not Available</PHYSICAL_GAINS>
-            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT['band_description']['05']['onboard_compression_rate'] }}</COMPRESSION_RATE>
-            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT['band_description']['05']['onboard_integration_time'] }}</INTEGRATION_TIME>
+            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT["other_metadata"]['band_description']['05']['onboard_compression_rate'] }}</COMPRESSION_RATE>
+            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT["other_metadata"]['band_description']['05']['onboard_integration_time'] }}</INTEGRATION_TIME>
           </Spectral_Band_Information>
           <Spectral_Band_Information bandId="5">
             <PHYSICAL_GAINS geometry="FULL_RESOLUTION" metadataLevel="Standard">Not Available</PHYSICAL_GAINS>
-            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT['band_description']['06']['onboard_compression_rate'] }}</COMPRESSION_RATE>
-            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT['band_description']['06']['onboard_integration_time'] }}</INTEGRATION_TIME>
+            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT["other_metadata"]['band_description']['06']['onboard_compression_rate'] }}</COMPRESSION_RATE>
+            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT["other_metadata"]['band_description']['06']['onboard_integration_time'] }}</INTEGRATION_TIME>
           </Spectral_Band_Information>
           <Spectral_Band_Information bandId="6">
             <PHYSICAL_GAINS geometry="FULL_RESOLUTION" metadataLevel="Standard">Not Available</PHYSICAL_GAINS>
-            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT['band_description']['07']['onboard_compression_rate'] }}</COMPRESSION_RATE>
-            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT['band_description']['07']['onboard_integration_time'] }}</INTEGRATION_TIME>
+            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT["other_metadata"]['band_description']['07']['onboard_compression_rate'] }}</COMPRESSION_RATE>
+            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT["other_metadata"]['band_description']['07']['onboard_integration_time'] }}</INTEGRATION_TIME>
           </Spectral_Band_Information>
           <Spectral_Band_Information bandId="7">
             <PHYSICAL_GAINS geometry="FULL_RESOLUTION" metadataLevel="Standard">Not Available</PHYSICAL_GAINS>
-            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT['band_description']['08']['onboard_compression_rate'] }}</COMPRESSION_RATE>
-            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT['band_description']['08']['onboard_integration_time'] }}</INTEGRATION_TIME>
+            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT["other_metadata"]['band_description']['08']['onboard_compression_rate'] }}</COMPRESSION_RATE>
+            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT["other_metadata"]['band_description']['08']['onboard_integration_time'] }}</INTEGRATION_TIME>
           </Spectral_Band_Information>
           <Spectral_Band_Information bandId="8">
             <PHYSICAL_GAINS geometry="FULL_RESOLUTION" metadataLevel="Standard">Not Available</PHYSICAL_GAINS>
-            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT['band_description']['8A']['onboard_compression_rate'] }}</COMPRESSION_RATE>
-            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT['band_description']['8A']['onboard_integration_time'] }}</INTEGRATION_TIME>
+            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT["other_metadata"]['band_description']['8A']['onboard_compression_rate'] }}</COMPRESSION_RATE>
+            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT["other_metadata"]['band_description']['8A']['onboard_integration_time'] }}</INTEGRATION_TIME>
           </Spectral_Band_Information>
           <Spectral_Band_Information bandId="9">
             <PHYSICAL_GAINS geometry="FULL_RESOLUTION" metadataLevel="Standard">Not Available</PHYSICAL_GAINS>
-            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT['band_description']['09']['onboard_compression_rate'] }}</COMPRESSION_RATE>
-            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT['band_description']['09']['onboard_integration_time'] }}</INTEGRATION_TIME>
+            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT["other_metadata"]['band_description']['09']['onboard_compression_rate'] }}</COMPRESSION_RATE>
+            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT["other_metadata"]['band_description']['09']['onboard_integration_time'] }}</INTEGRATION_TIME>
           </Spectral_Band_Information>
           <Spectral_Band_Information bandId="10">
             <PHYSICAL_GAINS geometry="FULL_RESOLUTION" metadataLevel="Standard">Not Available</PHYSICAL_GAINS>
-            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT['band_description']['10']['onboard_compression_rate'] }}</COMPRESSION_RATE>
-            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT['band_description']['10']['onboard_integration_time'] }}</INTEGRATION_TIME>
+            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT["other_metadata"]['band_description']['10']['onboard_compression_rate'] }}</COMPRESSION_RATE>
+            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT["other_metadata"]['band_description']['10']['onboard_integration_time'] }}</INTEGRATION_TIME>
           </Spectral_Band_Information>
           <Spectral_Band_Information bandId="11">
             <PHYSICAL_GAINS geometry="FULL_RESOLUTION" metadataLevel="Standard">Not Available</PHYSICAL_GAINS>
-            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT['band_description']['11']['onboard_compression_rate'] }}</COMPRESSION_RATE>
-            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT['band_description']['11']['onboard_integration_time'] }}</INTEGRATION_TIME>
+            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT["other_metadata"]['band_description']['11']['onboard_compression_rate'] }}</COMPRESSION_RATE>
+            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT["other_metadata"]['band_description']['11']['onboard_integration_time'] }}</INTEGRATION_TIME>
           </Spectral_Band_Information>
           <Spectral_Band_Information bandId="12">
             <PHYSICAL_GAINS geometry="FULL_RESOLUTION" metadataLevel="Standard">Not Available</PHYSICAL_GAINS>
-            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT['band_description']['12']['onboard_compression_rate'] }}</COMPRESSION_RATE>
-            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT['band_description']['12']['onboard_integration_time'] }}</INTEGRATION_TIME>
+            <COMPRESSION_RATE metadataLevel="Expertise">{{ PRODUCT["other_metadata"]['band_description']['12']['onboard_compression_rate'] }}</COMPRESSION_RATE>
+            <INTEGRATION_TIME metadataLevel="Expertise" unit="ms">{{ PRODUCT["other_metadata"]['band_description']['12']['onboard_integration_time'] }}</INTEGRATION_TIME>
           </Spectral_Band_Information>
         </Spectral_Band_Info>
       </Acquisition_Configuration>
@@ -1637,14 +1637,14 @@
           <MSI_State>
             <Rotation>
               <X>
-                <DEGREE>{{ PRODUCT['geometric_refinement']['spacecraft_rotation']['X']['degree'] }}</DEGREE>
-                <COEFFICIENTS>{{ PRODUCT['geometric_refinement']['spacecraft_rotation']['X']['coefficients'] }}</COEFFICIENTS>
+                <DEGREE>{{ PRODUCT["other_metadata"]['geometric_refinement']['spacecraft_rotation']['X']['degree'] }}</DEGREE>
+                <COEFFICIENTS>{{ PRODUCT["other_metadata"]['geometric_refinement']['spacecraft_rotation']['X']['coefficients'] }}</COEFFICIENTS>
               </X>
-              <Y>Not Available<DEGREE>{{ PRODUCT['geometric_refinement']['spacecraft_rotation']['Y']['degree'] }}</DEGREE>
-                <COEFFICIENTS>{{ PRODUCT['geometric_refinement']['spacecraft_rotation']['Y']['coefficients'] }}</COEFFICIENTS>
+              <Y>Not Available<DEGREE>{{ PRODUCT["other_metadata"]['geometric_refinement']['spacecraft_rotation']['Y']['degree'] }}</DEGREE>
+                <COEFFICIENTS>{{ PRODUCT["other_metadata"]['geometric_refinement']['spacecraft_rotation']['Y']['coefficients'] }}</COEFFICIENTS>
               </Y>
-              <Z>Not Available<DEGREE>{{ PRODUCT['geometric_refinement']['spacecraft_rotation']['Z']['degree'] }}</DEGREE>
-                <COEFFICIENTS>{{ PRODUCT['geometric_refinement']['spacecraft_rotation']['Z']['coefficients'] }}</COEFFICIENTS>
+              <Z>Not Available<DEGREE>{{ PRODUCT["other_metadata"]['geometric_refinement']['spacecraft_rotation']['Z']['degree'] }}</DEGREE>
+                <COEFFICIENTS>{{ PRODUCT["other_metadata"]['geometric_refinement']['spacecraft_rotation']['Z']['coefficients'] }}</COEFFICIENTS>
               </Z>
             </Rotation>
             <Homothety>Not Available<Z>Not Available<DEGREE>Not Available</DEGREE>
@@ -338814,10 +338814,10 @@
             <Local_Residual_List>Not Available<Local_Residual>Not Available<ZONE_NUMBER>Not Available</ZONE_NUMBER>
                 <X_CENTER_POSITION unit="m">Not Available</X_CENTER_POSITION>
                 <Y_CENTER_POSITION unit="m">Not Available</Y_CENTER_POSITION>
-                <X_MEAN unit="m">{{ PRODUCT['geometric_refinement']['mean_value_of_residual_displacements_at_all_tie_points_after_refinement_m']['x_mean'] }}</X_MEAN>
-                <Y_MEAN unit="m">{{ PRODUCT['geometric_refinement']['mean_value_of_residual_displacements_at_all_tie_points_after_refinement_m']['y_mean'] }}</Y_MEAN>
-                <X_STDV unit="m">{{ PRODUCT['geometric_refinement']['standard_deviation_of_residual_displacements_at_all_tie_points_after_refinement_m']['x_stdv'] }}</X_STDV>
-                <Y_STDV unit="m">{{ PRODUCT['geometric_refinement']['standard_deviation_of_residual_displacements_at_all_tie_points_after_refinement_m']['y_stdv'] }}</Y_STDV>
+                <X_MEAN unit="m">{{ PRODUCT["other_metadata"]['geometric_refinement']['mean_value_of_residual_displacements_at_all_tie_points_after_refinement_m']['x_mean'] }}</X_MEAN>
+                <Y_MEAN unit="m">{{ PRODUCT["other_metadata"]['geometric_refinement']['mean_value_of_residual_displacements_at_all_tie_points_after_refinement_m']['y_mean'] }}</Y_MEAN>
+                <X_STDV unit="m">{{ PRODUCT["other_metadata"]['geometric_refinement']['standard_deviation_of_residual_displacements_at_all_tie_points_after_refinement_m']['x_stdv'] }}</X_STDV>
+                <Y_STDV unit="m">{{ PRODUCT["other_metadata"]['geometric_refinement']['standard_deviation_of_residual_displacements_at_all_tie_points_after_refinement_m']['y_stdv'] }}</Y_STDV>
               </Local_Residual>
             </Local_Residual_List>
           </Correlation_Quality>

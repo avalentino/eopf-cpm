@@ -145,8 +145,8 @@ def assert_eoobject_equal(
 
         # in the case of zarr to safe conversions we do not test the history since this depends on the templates
         if not check_history:
-            attrs1.pop("history")
-            attrs2.pop("history")
+            attrs1["other_metadata"].pop("history")
+            attrs2["other_metadata"].pop("history")
 
         if isinstance(obj1, EOProduct) and compare_eop_attrs:
             np.testing.assert_equal(attrs1, attrs2, verbose=True)

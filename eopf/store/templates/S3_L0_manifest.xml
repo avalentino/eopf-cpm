@@ -126,19 +126,19 @@
             <ns2:baselineCollection>{{ PRODUCT['collection'] }}</ns2:baselineCollection>
             <ns2:creationTime>{{ PRODUCT['properties']['created'][:-1].replace('-','').replace(':','') }}</ns2:creationTime>
             <ns2:productSize>Not Available</ns2:productSize>
-            <ns2:dumpInformation>Not Available<ns2:granuleNumber>{{ PRODUCT['dump_granule_number'] }}</ns2:granuleNumber>
-              <ns2:granulePosition>{{ PRODUCT['dump_granule_position'] }}</ns2:granulePosition>
-              <ns2:dumpStart>{{ PRODUCT['dump_start'] }}</ns2:dumpStart>
-              <ns2:receivingGroundStation>{{ PRODUCT['receiving_ground_station'] }}</ns2:receivingGroundStation>
-              <ns2:receivingStartTime>{{ PRODUCT['receiving_start_time'] }}</ns2:receivingStartTime>
-              <ns2:receivingStopTime>{{ PRODUCT['receiving_stop_time'] }}</ns2:receivingStopTime>
+            <ns2:dumpInformation>Not Available<ns2:granuleNumber>{{ PRODUCT["other_metadata"]['dump_granule_number'] }}</ns2:granuleNumber>
+              <ns2:granulePosition>{{ PRODUCT["other_metadata"]['dump_granule_position'] }}</ns2:granulePosition>
+              <ns2:dumpStart>{{ PRODUCT["other_metadata"]['dump_start'] }}</ns2:dumpStart>
+              <ns2:receivingGroundStation>{{ PRODUCT["other_metadata"]['receiving_ground_station'] }}</ns2:receivingGroundStation>
+              <ns2:receivingStartTime>{{ PRODUCT["other_metadata"]['receiving_start_time'] }}</ns2:receivingStartTime>
+              <ns2:receivingStopTime>{{ PRODUCT["other_metadata"]['receiving_stop_time'] }}</ns2:receivingStopTime>
             </ns2:dumpInformation>
             <ns2:dispositionMode>Not Available</ns2:dispositionMode>
             <ns2:productUnit>
               <ns2:type>{{ PRODUCT['other_metadata']['product_unit']['type'] }}</ns2:type>
               <ns2:duration>{{ PRODUCT['other_metadata']['product_unit']['duration'] }}</ns2:duration>
             </ns2:productUnit>
-            <ns3:packetCount>{{ PRODUCT['packet_count'] }}</ns3:packetCount>
+            <ns3:packetCount>{{ PRODUCT["other_metadata"]['packet_count'] }}</ns3:packetCount>
           </ns2:generalProductInformation>
         </xmlData>
       </metadataWrap>

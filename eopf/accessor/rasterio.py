@@ -92,7 +92,8 @@ class EORasterIOAccessor(EOAccessor):
             from eopf.product.utils import unscale_and_fill
 
             # unscale values if they were scaled
-            value = unscale_and_fill(value, default_scaled=False, trim_private=True)
+            if self._scale_and_mask:
+                value = unscale_and_fill(value, default_scaled=False, trim_private=True)
 
             da = xarray.DataArray(value)
             da.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0])

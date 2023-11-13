@@ -502,7 +502,6 @@ class EONetCDFAccessorNCpy(EOAccessor):
         self.compression: bool = True
         self.complevel: int = 4
         self.shuffle: bool = True
-        self._scale_and_mask = True
 
     @formatable_method()
     def __getitem__(self, key: str) -> "EOObject":
@@ -556,7 +555,8 @@ class EONetCDFAccessorNCpy(EOAccessor):
             # Manually apply scaling and filling for cross compatibility
             # as while very close there are some subtle difference
             # to default behaviours when writing.
-            value_conv = unscale_and_fill(value_conv, trim_private=True)
+            if self._scale_and_mask:
+                value_conv = unscale_and_fill(value_conv, trim_private=True)
             data = value_conv.data
             dtype = value_conv.dtype
             if np.issubdtype(value_conv.dtype, np.character):

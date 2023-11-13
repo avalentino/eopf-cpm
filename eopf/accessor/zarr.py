@@ -87,7 +87,6 @@ class EOZarrAccessor(EOAccessor):
         self._zarr_kwargs: dict[str, Any] = dict()
         self._dask_kwargs: dict[str, Any] = dict()
         self._waiting_attrs: dict[str, Any] = dict()
-        self._scale_and_mask = True
         # docstr-coverage: inherited
 
     def open(
@@ -263,7 +262,8 @@ class EOZarrAccessor(EOAccessor):
             self.write_attrs(key, value.attrs)
         elif isinstance(value, EOVariable):
             # apply scale and offset, convert masked into filled array
-            value = unscale_and_fill(value, trim_private=True)
+            if self._scale_and_mask:
+                value = unscale_and_fill(value, trim_private=True)
 
             dask_array = da.asarray(value.data, dtype=value.dtype)  # .data is generally already a dask array.
             if dask_array.size > 0:

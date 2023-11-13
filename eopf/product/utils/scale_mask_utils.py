@@ -15,7 +15,19 @@ def mask_scaled(var: "EOVariable", scale_and_mask: bool = True) -> "EOVariable":
 
 
 def apply_mask_and_scale(var: "EOVariable", default_scaled: bool = False, scale_and_mask: bool = True) -> "EOVariable":
-    """Mask invalid data then apply scale and offset."""
+    """
+
+    Parameters
+    ----------
+    var : var to scale
+    default_scaled : if the var doesn't have the scaled_and_masked attributes, take this
+    scale_and_mask : Effectively scale and mask the eovar
+
+    Returns
+    -------
+    var modified
+    """
+
     from eopf.product import EOVariable
 
     mask_info = EOVarScaleMaskConfig(var, default_scaled)
@@ -118,10 +130,10 @@ class EOVarScaleMaskConfig:
     OFFSET_ATTR = "add_offset"
     RANGE_ATTR = "valid_range"
     SCALE_ATTR = "scale_factor"
-    IS_MASKED_SCALED_ATTR = "masked_and_scaled"
     TARGET_TYPE_ATTR = "target_dtype"
+    IS_MASKED_SCALED_ATTR = "masked_and_scaled"
     HIDDEN_IO_ATTRS = "_io_config"
-    HIDING_ATTRS = [FILL_ATTR, MIN_ATTR, MAX_ATTR, OFFSET_ATTR, RANGE_ATTR, SCALE_ATTR]
+    HIDING_ATTRS = [FILL_ATTR, MIN_ATTR, MAX_ATTR, OFFSET_ATTR, RANGE_ATTR, SCALE_ATTR, TARGET_TYPE_ATTR]
 
     def __init__(self, eovar: "EOVariable", default_scaled: bool = True) -> None:
         self._eovar = eovar
@@ -216,7 +228,7 @@ class EOVarScaleMaskConfig:
         if np.issubdtype(self.target_dtype, np.number) and isinstance(fill_value, str):
             # isinstance(target_dtype, np.number) fail on some dtype (float64)
             fill_value = self._to_int_else_float_number(fill_value)
-        return fill_value
+        return self._scale_attr(fill_value)
 
     @fill_value.setter
     def fill_value(self, value: Any) -> None:

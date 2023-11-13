@@ -40,6 +40,7 @@ class EOAccessor(MutableMapping[str, Any]):
         self._status = AccessorStatus.CLOSE
         self._mode: OpeningMode = OpeningMode.OPEN
         self._config: dict[str, Any] = dict()
+        self._scale_and_mask = True
 
     def __del__(self) -> None:
         if hasattr(self, "_status") and self._status != AccessorStatus.CLOSE:
@@ -202,6 +203,15 @@ class EOAccessor(MutableMapping[str, Any]):
     def is_listable(self) -> bool:
         """bool: this store can be list or not"""
         return True
+
+    @property
+    def scale_and_mask(self) -> bool:
+        """Apply the mask and scale or not"""
+        return self._scale_and_mask
+
+    @scale_and_mask.setter
+    def scale_and_mask(self, newval: bool) -> None:
+        self._scale_and_mask = newval
 
     @abstractmethod
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:

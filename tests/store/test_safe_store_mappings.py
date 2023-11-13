@@ -478,7 +478,7 @@ def test_compare_l0_products(
     """
     from ..utils import TEST_DATA_PATH
 
-    source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
+    source_store = EOSafeStore
     output_name = os.path.basename(input_path)
     # switch extension of output_name
     if not output_name.startswith("S2"):
@@ -486,10 +486,10 @@ def test_compare_l0_products(
     output_name += output_extension
     output_name = os.path.join(TEST_DATA_PATH, output_name)
     assert os.path.exists(output_name)
-    target_store = output_store(output_name)
+    target_store = output_store
 
-    source_product = EOProduct("", storage_driver=source_store, mapping_factory=mapping_factory)
-    target_product = EOProduct("", storage_driver=target_store, mapping_factory=mapping_factory)
+    source_product = EOProduct("", storage_driver=source_store, url=input_path, mapping_factory=mapping_factory)
+    target_product = EOProduct("", storage_driver=target_store, url=output_name, mapping_factory=mapping_factory)
 
     print(f"comparing {input_path} with {output_name}")
 
@@ -546,19 +546,19 @@ def test_eop_write(
 
     from ..utils import TEST_DATA_PATH
 
-    source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
+    source_store = EOSafeStore
     output_name = os.path.basename(input_path)
     # switch extension of output_name
     output_name, _ = os.path.splitext(output_name)
     output_name += output_extension
     output_name = os.path.join(TEST_DATA_PATH, output_name)
-    target_store = output_store(output_name)
+    target_store = output_store
 
     # read an EOProduct and write the product in different stores
-    source_product = EOProduct("", storage_driver=source_store, mapping_factory=mapping_factory)
+    source_product = EOProduct("", storage_driver=source_store, url=input_path, mapping_factory=mapping_factory)
     source_product.open()
     source_product.load()
-    with source_product.open(storage_driver=target_store, mode=OpeningMode.CREATE) as eop:
+    with source_product.open(storage_driver=target_store, url=output_name, mode=OpeningMode.CREATE) as eop:
         eop.write()
 
     # check the product has been written
@@ -614,17 +614,17 @@ def test_compare_products(
 
     from ..utils import TEST_DATA_PATH
 
-    source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
+    source_store = EOSafeStore
     output_name = os.path.basename(input_path)
     # switch extension of output_name
     output_name, _ = os.path.splitext(output_name)
     output_name += output_extension
     output_name = os.path.join(TEST_DATA_PATH, output_name)
     assert os.path.exists(output_name)
-    target_store = output_store(output_name)
+    target_store = output_store
 
-    source_product = EOProduct("", storage_driver=source_store, mapping_factory=mapping_factory)
-    target_product = EOProduct("", storage_driver=target_store, mapping_factory=mapping_factory)
+    source_product = EOProduct("", storage_driver=source_store, url=input_path, mapping_factory=mapping_factory)
+    target_product = EOProduct("", storage_driver=target_store, url=output_name, mapping_factory=mapping_factory)
 
     compare_values_in_stores(mapping_filename, source_product, target_product, max_optional_miss)
 
@@ -699,16 +699,16 @@ def test_convert_any_mapping(
     converted counterparts to ensure data consistency on coversion. The test requires only
     the EOZarr product as input, as the conversion will be run inside the test.
     """
-    source_store = input_store(input_path)
+    source_store = input_store
     output_name = os.path.basename(input_path)
 
     # switch extension of output_name
     output_name, _ = os.path.splitext(output_name)
     output_name += output_extension
-    target_store = output_store(os.path.join(OUTPUT_DIR, output_name))
-    convert(source_store, target_store)
-    source_product = EOProduct("", storage_driver=source_store)
-    target_product = EOProduct("", storage_driver=target_store)
+    target_store = output_store
+    convert(source_store(input_path), target_store(os.path.join(OUTPUT_DIR, output_name)))
+    source_product = EOProduct("", storage_driver=source_store, url=input_path)
+    target_product = EOProduct("", storage_driver=target_store, url=os.path.join(OUTPUT_DIR, output_name))
 
     compare_values_in_stores(
         mapping_filename,

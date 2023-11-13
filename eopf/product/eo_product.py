@@ -91,6 +91,13 @@ class EOProduct(EOGroup):
         self._name: str = name
         self._store: Optional[EOProductStore] = None
         self._url: Optional[str] = None
+        self._mode: Optional[OpeningMode] = None
+        self.__type = ""
+        self._strict = strict
+        self.__short_names: dict[str, str] = dict()
+        self.set_type(type)
+        self._is_loaded = False
+        self._status = StorageStatus.CLOSE
         if storage_driver is not None:
             if url is not None:
                 self._url = url
@@ -100,14 +107,6 @@ class EOProduct(EOGroup):
         elif url is not None:
             self._url = url
             self.__set_store(storage=url)
-        self._mode: Optional[OpeningMode] = None
-
-        self.__type = ""
-        self._strict = strict
-        self.__short_names: dict[str, str] = dict()
-        self.set_type(type)
-        self._is_loaded = False
-        self._status = StorageStatus.CLOSE
 
     def __del__(self) -> None:
         self.close()
@@ -403,7 +402,6 @@ class EOProduct(EOGroup):
 
     @property
     def short_names(self) -> dict[str, str]:
-        self.product_type  # check type consistency
         return self.__short_names
 
     # docstr-coverage: inherited

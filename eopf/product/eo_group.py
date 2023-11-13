@@ -232,11 +232,6 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             var_found += self[path]._find_by_dim(dims, shape)
         return var_found
 
-    def __getattr__(self, attr: str) -> "EOObject":
-        if attr in self:
-            return self[attr]
-        raise AttributeError(attr)
-
     def __contains__(self, key: Any) -> bool:
         from eopf.store.abstract import StorageStatus
 

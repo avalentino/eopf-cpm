@@ -184,7 +184,10 @@ class EOProduct(EOGroup):
         if mode in [OpeningMode.OPEN, OpeningMode.UPDATE]:
             attributes = self.store[""].attrs
             self.attrs.update(attributes)
-            self.set_type(attributes["properties"].get("eopf:type", ""))
+            if "properties" in attributes.keys() and "eopf:type" in attributes["properties"].keys():
+                self.set_type(attributes["properties"]["eopf:type"])
+            else:
+                self.set_type("")
         if not self._strict and mode in [OpeningMode.OPEN]:
             if "coordinates" not in self:
                 warnings.warn("No coordinate group in product read. Implicitly added.")

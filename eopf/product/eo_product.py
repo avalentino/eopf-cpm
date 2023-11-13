@@ -94,7 +94,6 @@ class EOProduct(EOGroup):
             self.__set_store(storage=url)
         self._mode: Optional[OpeningMode] = None
 
-        self.__type = ""
         self._strict = strict
         self.__short_names: dict[str, str] = dict()
         self.set_type(type)
@@ -185,7 +184,7 @@ class EOProduct(EOGroup):
         if mode in [OpeningMode.OPEN, OpeningMode.UPDATE]:
             attributes = self.store[""].attrs
             self.attrs.update(attributes)
-            self.set_type(attributes.get(self._TYPE_ATTR_STR, ""))
+            self.set_type(attributes["properties"].get("eopf:type", ""))
         if not self._strict and mode in [OpeningMode.OPEN]:
             if "coordinates" not in self:
                 warnings.warn("No coordinate group in product read. Implicitly added.")
@@ -378,7 +377,7 @@ class EOProduct(EOGroup):
         return []
 
     def set_type(self, type: str, short_names: Optional[dict[str, str]] = None) -> None:
-        self.__type = type
+        self.product_type: str = type
         if short_names is None:
             short_names = dict()
             if type not in ["", " ", "\x00"]:
@@ -431,10 +430,6 @@ class EOProduct(EOGroup):
         # Iterate and print EOProduct structure otherwise (CLI)
         self._create_structure(self, level=0)
         return
-
-    @property
-    def product_type(self) -> str:
-        return self.__type
 
     def validate(self) -> None:
         """check if the product is a valid eopf product, raise an error if is not a valid one

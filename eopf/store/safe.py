@@ -148,9 +148,8 @@ class EOSafeStore(EOProductStore):
             raise StoreNotOpenError("Store must be open before access to it")
         eo_obj_list: list[EOObject] = list()
         if key in ["", "/"]:
-            from eopf.product import EOProduct
-
-            other_meta = {"other_metadata": {EOProduct._TYPE_ATTR_STR: self.product_type}}
+            # this should be removed
+            other_meta = {"other_metadata": {"product_type": self.product_type}}
             eo_obj_list.append(EOGroup(attrs=other_meta))
         last_error = None
         for safe_path, accessor_path in self._mapping_manager.split_target_path(key):

@@ -45,7 +45,7 @@
          <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="General Product Information">Not Available<xmlData>Not Available<ns3:standAloneProductInformation>Not Available<ns3:productClass>{{ PRODUCT['id'] }}</ns3:productClass>
                      <ns3:productClassDescription>{{ PRODUCT['id'] }}</ns3:productClassDescription>
                      <ns3:productConsolidation>{{ PRODUCT['consolidation'] }}</ns3:productConsolidation>
-                     <ns3:calISPPresent>{{ PRODUCT['cal_isp_present'] }}</ns3:calISPPresent>
+                     <ns3:calISPPresent>{{ PRODUCT["other_metadata"]['cal_isp_present'] }}</ns3:calISPPresent>
                      <ns3:noiseISPPresent>{{ PRODUCT['noise_isp_present'] }}</ns3:noiseISPPresent>
                      <ns3:instrumentConfigurationID>{{ PRODUCT['instrument_configuration_id'] }}</ns3:instrumentConfigurationID>
                      <ns3:missionDataTakeID>{{ PRODUCT['properties']['eopf:data_take_id'] }}</ns3:missionDataTakeID>

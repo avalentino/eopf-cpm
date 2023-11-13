@@ -1,7 +1,7 @@
 {
     "recognition":{
        "filename_pattern":"S1._.{2,}_GRDH_1.*SAFE",
-       "product_type":"S1_GRH",
+       "product_type":"S1S__GRH",
        "version":"003.51"
     },
     "data_mapping":[
@@ -8689,7 +8689,7 @@
           "eopf:instrument_mode":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
           "eopf:instrument_swath":"metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:swath",
           "eopf:data_take_id":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:missionDataTakeID",
-          "eopf:type":"Text(S1S??GRH)",
+          "eopf:type":"Text(S1S__GRH)",
           "eopf:timeline":"metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory",
           "processing:facility":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility",
           "processing:sofware":"metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/safe:software",

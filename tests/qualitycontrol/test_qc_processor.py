@@ -206,13 +206,13 @@ def test_EOQCProcessor_productType(eoqcProcessor):
 @pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "store_type",
-    [(lazy_fixture("S3_OL_1_ZIP"))],
+    "store_type, sample_product_type",
+    [((lazy_fixture("S3_OL_1_ZIP")), "S3OLCEFR")],
 )
-def test_create_quality_group(store_type, sample_config_path):
+def test_create_quality_group(store_type, sample_config_path, sample_product_type):
     eoqcProcessor = EOQCProcessor(config_path=sample_config_path)
     store = EOSafeStore
-    product = EOProduct("my_product", storage_driver=store, url=store_type)
+    product = EOProduct("my_product", storage_driver=store, url=store_type, type=sample_product_type)
     empty_product = EOProduct("empty_product")
     with product.open():
         eoqcProcessor.run(eoproduct=product, update_attrs=True, write_report=False)

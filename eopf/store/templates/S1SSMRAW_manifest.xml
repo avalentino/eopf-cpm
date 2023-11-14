@@ -44,15 +44,15 @@
          </metadataObject>
          <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="General Product Information">Not Available<xmlData>Not Available<ns3:standAloneProductInformation>Not Available<ns3:productClass>{{ PRODUCT['id'] }}</ns3:productClass>
                      <ns3:productClassDescription>{{ PRODUCT['id'] }}</ns3:productClassDescription>
-                     <ns3:productConsolidation>{{ PRODUCT['consolidation'] }}</ns3:productConsolidation>
+                     <ns3:productConsolidation>{{ PRODUCT["other_metadata"]['consolidation'] }}</ns3:productConsolidation>
                      <ns3:calISPPresent>{{ PRODUCT["other_metadata"]['cal_isp_present'] }}</ns3:calISPPresent>
-                     <ns3:noiseISPPresent>{{ PRODUCT['noise_isp_present'] }}</ns3:noiseISPPresent>
+                     <ns3:noiseISPPresent>{{ PRODUCT["other_metadata"]['noise_isp_present'] }}</ns3:noiseISPPresent>
                      <ns3:instrumentConfigurationID>{{ PRODUCT['instrument_configuration_id'] }}</ns3:instrumentConfigurationID>
                      <ns3:missionDataTakeID>{{ PRODUCT['properties']['eopf:data_take_id'] }}</ns3:missionDataTakeID>
                      <ns3:circulationFlag>{{ PRODUCT["other_metadata"]['circulation_flag'] }}</ns3:circulationFlag>
-                     <ns3:sliceProductFlag>{{ PRODUCT['slice_product_flag'] }}</ns3:sliceProductFlag>
-                     <ns3:sliceNumber>{{ PRODUCT['slice_number'] }}</ns3:sliceNumber>
-                     <ns3:theoreticalSliceLength>{{ PRODUCT['theoretical_length_of_slice_in_seconds'] }}</ns3:theoreticalSliceLength>
+                     <ns3:sliceProductFlag>{{ PRODUCT["other_metadata"]['slice_product_flag'] }}</ns3:sliceProductFlag>
+                     <ns3:sliceNumber>{{ PRODUCT["other_metadata"]['slice_number'] }}</ns3:sliceNumber>
+                     <ns3:theoreticalSliceLength>{{ PRODUCT["other_metadata"]['theoretical_length_of_slice_in_seconds'] }}</ns3:theoreticalSliceLength>
                      <ns3:sliceOverlap>{{ PRODUCT["other_metadata"]['slice_overlap_in_seconds'] }}</ns3:sliceOverlap>
                      <ns3:echoCompressionType>{{ PRODUCT["other_metadata"]['echo_compression_type'] }}</ns3:echoCompressionType>
                      <ns3:noiseCompressionType>{{ PRODUCT["other_metadata"]['noise_compression_type'] }}</ns3:noiseCompressionType>

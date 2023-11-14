@@ -113,7 +113,7 @@ def test_scale_unscale(base, expected_scaled, expected_unscaled):
                 data=np.array([[1.5, 2], [2.5, 3]]),
                 attrs={
                     "_io_config": {
-                        "target_dtype": dtype("int64"),
+                        "target_dtype": "int64",
                         "masked_and_scaled": True,
                         "valid_min": -1,
                         "_FillValue": 66,
@@ -133,7 +133,7 @@ def test_scale_unscale(base, expected_scaled, expected_unscaled):
                 data=np.array([[66, 66], [2.5, 3]]),
                 attrs={
                     "_io_config": {
-                        "target_dtype": dtype("int64"),
+                        "target_dtype": "int64",
                         "masked_and_scaled": True,
                         "valid_min": 3,
                         "_FillValue": np.nan,
@@ -148,7 +148,7 @@ def test_scale_unscale(base, expected_scaled, expected_unscaled):
             {"scale_factor": 0.5, "_io_config": {"masked_and_scaled": False}},
             EOVariable(
                 data=np.array([[0.5, 1], [1.5, 2]]),
-                attrs={"_io_config": {"target_dtype": dtype("int64"), "masked_and_scaled": True, "scale_factor": 0.5}},
+                attrs={"_io_config": {"target_dtype": "int64", "masked_and_scaled": True, "scale_factor": 0.5}},
             ),
         ),
     ],

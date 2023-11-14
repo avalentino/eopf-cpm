@@ -39,12 +39,12 @@ def apply_mask_and_scale(var: "EOVariable", default_scaled: bool = False, scale_
     new_attrs = copy.deepcopy(var.attrs)
     if not mask_info.is_scaled:
         var_data = scale_array(var_data, mask_info)
-    if mask_info.target_type:
-        var_data = var_data.astype(mask_info.target_type)
+    if mask_info.target_dtype:
+        var_data = var_data.astype(np.dtype(mask_info.target_dtype))
     output_var = EOVariable(data=var_data, dims=var.dims, attrs=new_attrs)
     mask_output = EOVarScaleMaskConfig(output_var, default_scaled)
     if not mask_info.is_scaled:
-        mask_output.target_dtype = var.data.dtype
+        mask_output.target_dtype = var.data.dtype.name
         mask_output.is_scaled = True
     mask_output.apply_io_attrs_private_to_eovar()
     return output_var
@@ -75,11 +75,12 @@ def unscale_and_fill(var: "EOVariable", default_scaled: bool = True, trim_privat
         mask_info.fill_config_generation()
         var_data = da.ma.filled(var_data, fill_value=mask_info.fill_value)
         attrs = var.attrs
-    if mask_info.target_type:
-        var_data = var_data.astype(mask_info.target_type)
+    if mask_info.target_dtype:
+        var_data = var_data.astype(np.dtype(mask_info.target_dtype))
     output_var = EOVariable(data=var_data, dims=var.dims, attrs=attrs)
     mask_output = EOVarScaleMaskConfig(output_var)
     mask_output.is_scaled = False
+    mask_output.target_dtype = var.data.dtype.name
     mask_output.apply_io_attrs_public_to_eovar()
     if trim_private:
         mask_output.remove_privates_attrs_to_eovar()
@@ -318,13 +319,6 @@ class EOVarScaleMaskConfig:
     @scale.setter
     def scale(self, value: Any) -> None:
         self[self.SCALE_ATTR] = value
-
-    @property
-    def target_type(self) -> Any:
-        if self.TARGET_TYPE_ATTR in self:
-            return self[self.TARGET_TYPE_ATTR]
-        else:
-            return None
 
     @property
     def valid_min(self) -> Optional[Union[int, float]]:

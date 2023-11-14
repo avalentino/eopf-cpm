@@ -4,6 +4,7 @@ from functools import wraps
 from typing import Any, Callable, Iterator, MutableMapping, Optional, Type, Union
 
 from dask.distributed import Client, LocalCluster
+from eopf.product.eo_variable import EOVariable
 
 import eopf.product as product
 import eopf.store as store
@@ -126,7 +127,8 @@ def convert(
             # pass to the store so that it can pass it to the accessor
             import numpy as np
 
-            target._reconversion_attrs = np.asarray(source["conditions/packet_data_length"].data)
+            if isinstance(source["conditions/packet_data_length"], EOVariable):
+                target._reconversion_attrs = np.asarray(source["conditions/packet_data_length"].data)
 
     def _pass_cog_attrs() -> None:
         if source.product_type in ["S1_L1_GRD", "S1_L1_SLC"]:  # type: ignore

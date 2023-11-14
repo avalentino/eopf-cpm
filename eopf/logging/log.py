@@ -39,7 +39,7 @@ class EOLogging(object):
             self._cfgs: dict[str, Path] = {}
             """dictionary of logger configurations"""
             EOLogging._initialized = True
-            self.register_default_conf = True
+            self.register_default_conf = False
             self.default_conf_loaded = False
 
     def __new__(cls) -> "EOLogging":

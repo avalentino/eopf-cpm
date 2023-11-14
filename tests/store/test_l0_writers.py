@@ -14,14 +14,14 @@ from eopf.store.l0_writers import L0Writers
 def test_s3_l0_writers(OUTPUT_DIR):
     def create_fake_data(key: str):
         if key == "/conditions/hh/packet_data_length_hh":
-            return numpy.full(1, fill_value=30 - 6 - 1, dtype=uint32)
+            return EOVariable(data=numpy.full(1, fill_value=30 - 6 - 1, dtype=uint32))
         if key == "/conditions/packet_data_length":
-            return numpy.full(1, fill_value=30, dtype=uint32)
+            return EOVariable(data=numpy.full(1, fill_value=30, dtype=uint32))
         if key == "/measurements/user_data":
-            return numpy.full((1, int((296 - 144) / 8)), fill_value=1, dtype=uint8)
+            return EOVariable(data=numpy.full((1, int((296 - 144) / 8)), fill_value=1, dtype=uint8))
         if key == "/conditions/fep":
-            return numpy.full((1, int(144 / 8)), fill_value=1, dtype=uint8)
-        return numpy.full(1, fill_value=1, dtype=uint8)
+            return EOVariable(data=numpy.full((1, int(144 / 8)), fill_value=1, dtype=uint8))
+        return EOVariable(data=numpy.full(1, fill_value=1, dtype=uint8))
 
     with (
         mock.patch.object(EOProduct, "__getitem__", side_effect=create_fake_data),

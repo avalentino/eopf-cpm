@@ -4,6 +4,7 @@ from typing import Any, Optional
 from dask.distributed import Client
 from importlib_metadata import PackageNotFoundError
 
+from eopf.exceptions import TriggeringConfigurationError
 from eopf.logging.log import EOLogging
 from eopf.triggering.dask_configuration.dask_cluster_type import (
     ClusterType,
@@ -154,7 +155,7 @@ class DaskContext:
             except ModuleNotFoundError:
                 raise ModuleNotFoundError(f"Module {module_name} not found, corresponding package should be installed")
         else:
-            raise Exception("Invalid dask context configuration")
+            raise TriggeringConfigurationError("Invalid dask context configuration")
         self._logger.info(f"DASK Cluster : {str(self._cluster)}")
 
     def __enter__(self) -> "DaskContext":

@@ -26,8 +26,10 @@
                 "scale_factor": 0.0001,
                 "add_offset": 700000.0,
                 "units": "m",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "orb_alt_rate_plrm",
@@ -39,8 +41,10 @@
                 "scale_factor": 0.01,
                 "add_offset": 0.0,
                 "units": "m/s",
-                "_FillValue": 32767
-            }
+                "_FillValue": 32767,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "pitch_sat_pointing_plrm",
@@ -53,8 +57,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
-            }
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "pitch_sral_mispointing_plrm",
@@ -67,8 +73,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
-            }
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "roll_sat_pointing_plrm",
@@ -81,8 +89,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
-            }
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "roll_sral_mispointing_plrm",
@@ -95,8 +105,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
-            }
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "yaw_sat_pointing_plrm",
@@ -109,8 +121,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
-            }
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "yaw_sral_mispointing_plrm",
@@ -123,8 +137,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
-            }
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "alt_sar_ku",
@@ -136,8 +152,10 @@
                 "scale_factor": 0.0001,
                 "add_offset": 700000.0,
                 "units": "m",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "x_pos_sar_ku",
@@ -182,8 +200,10 @@
                 "scale_factor": 0.01,
                 "add_offset": 0.0,
                 "units": "m/s",
-                "_FillValue": 32767
-            }
+                "_FillValue": 32767,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "pitch_sat_pointing_sar_ku",
@@ -196,8 +216,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
-            }
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "pitch_sral_mispointing_sar_ku",
@@ -210,8 +232,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
-            }
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "roll_sat_pointing_sar_ku",
@@ -224,8 +248,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
-            }
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "roll_sral_mispointing_sar_ku",
@@ -238,8 +264,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
-            }
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "x_vel_sar_ku",
@@ -274,8 +302,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
-            }
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "yaw_sral_mispointing_sar_ku",
@@ -288,8 +318,10 @@
                 "add_offset": 0.0,
                 "units": "degrees",
                 "_FillValue": 2147483647,
-                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame"
-            }
+                "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "z_vel_sar_ku",
@@ -334,8 +366,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "degrees_north ",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "lon_plrm",
@@ -347,8 +381,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "degrees_east ",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "lat_sar_ku",
@@ -360,8 +396,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "degrees_north ",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "lon_sar_ku",
@@ -373,8 +411,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "degrees_east ",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "meas_x_pos_sar_ku",
@@ -484,8 +524,10 @@
                 "add_offset": 0.0,
                 "units": "dB ",
                 "comment": "AGC corrected for instrumental errors",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "cog_cor_plrm",
@@ -498,8 +540,10 @@
                 "add_offset": 0.0,
                 "units": "m",
                 "comment": "distance in the z-component between the centre of mass of the satellite and the altimeter antenna reference point",
-                "_FillValue": 32767
-            }
+                "_FillValue": 32767,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "i2q2_meas_c_plrm",
@@ -512,8 +556,10 @@
                 "scale_factor": 0.001,
                 "add_offset": 0.0,
                 "units": "count",
-                "_FillValue": 4294967295
-            }
+                "_FillValue": 4294967295,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "i2q2_meas_ku_plrm",
@@ -526,8 +572,10 @@
                 "scale_factor": 0.001,
                 "add_offset": 0.0,
                 "units": "count",
-                "_FillValue": 4294967295
-            }
+                "_FillValue": 4294967295,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "int_path_cor_ku_plrm",
@@ -540,8 +588,10 @@
                 "add_offset": 0.0,
                 "units": "m",
                 "comment": "value the closest in time from the burst time tag",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "range_ku_plrm",
@@ -554,8 +604,10 @@
                 "add_offset": 700000.0,
                 "units": "m",
                 "comment": "distance between the altimeter reference point and the surface height associated to a range gate used as reference inside the tracking window (reference tracking point), corrected for USO frequency drift and internal path correction",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "scale_factor_c_plrm",
@@ -568,8 +620,10 @@
                 "add_offset": 0.0,
                 "units": "dB",
                 "comment": "scaling factor corrected for AGC instrumental errors and internal calibration",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "scale_factor_ku_plrm",
@@ -582,8 +636,10 @@
                 "add_offset": 0.0,
                 "units": "dB",
                 "comment": "scaling factor corrected for AGC instrumental errors and internal calibration",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "sig0_cal_c_plrm",
@@ -595,8 +651,10 @@
                 "scale_factor": 0.01,
                 "add_offset": 0.0,
                 "units": "dB",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "sig0_cal_ku_plrm",
@@ -608,8 +666,10 @@
                 "scale_factor": 0.01,
                 "add_offset": 0.0,
                 "units": "dB",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "snr_c_plrm",
@@ -621,8 +681,10 @@
                 "scale_factor": 0.01,
                 "add_offset": 0.0,
                 "units": "dB",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "snr_ku_plrm",
@@ -634,8 +696,10 @@
                 "scale_factor": 0.01,
                 "add_offset": 0.0,
                 "units": "dB",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "uso_cor_plrm",
@@ -648,8 +712,10 @@
                 "add_offset": 0.0,
                 "units": "m",
                 "_FillValue": 2147483647,
-                "comment": "value the closest in time from the burst time tag"
-            }
+                "comment": "value the closest in time from the burst time tag",
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "agc_ku_plrm",
@@ -662,10 +728,11 @@
                 "add_offset": 0.0,
                 "units": "dB ",
                 "comment": "AGC corrected for instrumental errors",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
-
         {
             "short_name": "agc_ku_sar_ku",
             "target_path": "/measurements/sar_ku/agc",
@@ -677,8 +744,10 @@
                 "add_offset": 0.0,
                 "units": "dB ",
                 "comment": "AGC corrected for instrumental errors",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "agccode_ku_sar_ku",
@@ -702,8 +771,10 @@
                 "add_offset": 0.0,
                 "units": "m",
                 "comment": "distance in the z-component between the centre of mass of the satellite and the altimeter antenna reference point",
-                "_FillValue": 32767
-            }
+                "_FillValue": 32767,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "i2q2_meas_sar_ku",
@@ -716,8 +787,10 @@
                 "scale_factor": 0.001,
                 "add_offset": 0.0,
                 "units": "count",
-                "_FillValue": 4294967295
-            }
+                "_FillValue": 4294967295,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "i_echoes_sar_ku",
@@ -742,8 +815,10 @@
                 "add_offset": 0.0,
                 "units": "m",
                 "comment": "value the closest in time from the burst time tag",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "nb_stack_sar_ku",
@@ -779,8 +854,10 @@
                 "add_offset": 700000.0,
                 "units": "m",
                 "comment": "distance between the altimeter reference point and the surface height associated to a range gate used as reference inside the tracking window (reference tracking point), corrected for USO frequency drift and internal path correction",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "scale_factor_sar_ku",
@@ -793,8 +870,10 @@
                 "add_offset": 0.0,
                 "units": "dB",
                 "comment": "scaling factor corrected for AGC instrumental errors and internal calibration",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "sig0_cal_sar_ku",
@@ -806,8 +885,10 @@
                 "scale_factor": 0.01,
                 "add_offset": 0.0,
                 "units": "dB",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "snr_sar_ku",
@@ -819,8 +900,10 @@
                 "scale_factor": 0.01,
                 "add_offset": 0.0,
                 "units": "dB",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "uso_cor_sar_ku",
@@ -833,8 +916,10 @@
                 "add_offset": 0.0,
                 "units": "m",
                 "_FillValue": 2147483647,
-                "comment": "value the closest in time from the burst time tag"
-            }
+                "comment": "value the closest in time from the burst time tag",
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "beam_ang_stack_sar_ku",
@@ -846,8 +931,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "rad",
-                "_FillValue": 32767
-            }
+                "_FillValue": 32767,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "iq_scale_factor_sar_ku",
@@ -869,8 +956,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "count",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "max_loc_stack_sar_ku",
@@ -883,8 +972,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 1.57,
                 "units": "rad",
-                "_FillValue": 32767
-            }
+                "_FillValue": 32767,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "max_stack_sar_ku",
@@ -919,8 +1010,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "count",
-                "_FillValue": 2147483647
-            }
+                "_FillValue": 2147483647,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "start_beam_ang_stack_sar_ku",
@@ -932,8 +1025,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "rad",
-                "_FillValue": 32767
-            }
+                "_FillValue": 32767,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "start_look_angle_stack_sar_ku",
@@ -945,8 +1040,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "rad",
-                "_FillValue": 32767
-            }
+                "_FillValue": 32767,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "stdev_stack_sar_ku",
@@ -958,8 +1055,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "rad",
-                "_FillValue": 4294967295
-            }
+                "_FillValue": 4294967295,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "stop_beam_ang_stack_sar_ku",
@@ -971,8 +1070,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "rad",
-                "_FillValue": 32767
-            }
+                "_FillValue": 32767,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "stop_look_angle_stack_sar_ku",
@@ -984,8 +1085,10 @@
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "units": "rad",
-                "_FillValue": 32767
-            }
+                "_FillValue": 32767,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "beam_form_sar_ku",
@@ -997,8 +1100,10 @@
                 "scale_factor": 0.01,
                 "add_offset": 0.0,
                 "units": "percent",
-                "_FillValue": 65535
-            }
+                "_FillValue": 65535,
+                "dtype": "<f8"
+            },
+            "parameters": {}
         },
         {
             "short_name": "records_count_plrm",
@@ -1105,119 +1210,116 @@
             }
         }
     ],
-
     "stac_discovery": {
         "type": "Text(Feature)",
         "stac_version": "Text(1.0.0)",
         "stac_extensions": [
-          "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)"
+            "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)"
         ],
         "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
         "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList)",
         "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList)",
         "properties": {
-          "datetime": "Text(null)",
-          "start_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:startTime",
-          "end_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:stopTime",
-          "created": "to_ISO8601(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:creationTime)",
-          "platform": "concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:number)",
-          "instrument": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:familyName/@abbreviation",
-
-          "eopf:product": {
-            "name": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
-            "type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productType",
-            "timeliness": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
-            "collection": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:baselineCollection",
-            "processing_baseline": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline)",
-            "instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
-            "absolute_orbit_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
-            "relative_orbit_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
-            "ground_track_direction": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection"
-          }
+            "datetime": "Text(null)",
+            "start_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:startTime",
+            "end_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:stopTime",
+            "created": "to_ISO8601(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:creationTime)",
+            "platform": "concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:number)",
+            "instrument": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:familyName/@abbreviation",
+            "eopf:product": {
+                "name": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
+                "type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productType",
+                "timeliness": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
+                "collection": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:baselineCollection",
+                "processing_baseline": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline)",
+                "instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
+                "absolute_orbit_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
+                "relative_orbit_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
+                "ground_track_direction": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection"
+            }
         },
         "links": [
-          {
-            "rel": "Text(self)",
-            "href": "Text(./.zattrs.json)",
-            "type": "Text(application/json)"
-          }
+            {
+                "rel": "Text(self)",
+                "href": "Text(./.zattrs.json)",
+                "type": "Text(application/json)"
+            }
         ],
         "assets": []
-      },
-      "other_metadata": {
-        "data_information":
-        {
-          "ellipsoid_semi_major_axis": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sralProductInformation/sral:ellipsoidSemiMajorAxis",
-          "ellipsoid_flattening_coef": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sralProductInformation/sral:ellipsoidFlattening",
-          "lrm_mode_percentage": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sralProductInformation/sral:lrmModePercentage",
-          "sar_mode_percentage": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sralProductInformation/sral:sarModePercentage",
-          "land_percentage": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sralProductInformation/sral:landPercentage",
-          "closed_sea_percentage": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sralProductInformation/sral:closedSeaPercentage",
-          "continental_ice_percentage": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sralProductInformation/sral:continentalIcePercentage",
-          "open_ocean_percentage": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sralProductInformation/sral:openOceanPercentage",
-          "land_water_mask_flag": "is_optional(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sralProductInformation/sral:landWaterMaskFlag)"
+    },
+    "other_metadata": {
+        "other_metadata": {
+        "data_information": {
+            "ellipsoid_semi_major_axis": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sralProductInformation/sral:ellipsoidSemiMajorAxis",
+            "ellipsoid_flattening_coef": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sralProductInformation/sral:ellipsoidFlattening",
+            "lrm_mode_percentage": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sralProductInformation/sral:lrmModePercentage",
+            "sar_mode_percentage": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sralProductInformation/sral:sarModePercentage",
+            "land_percentage": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sralProductInformation/sral:landPercentage",
+            "closed_sea_percentage": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sralProductInformation/sral:closedSeaPercentage",
+            "continental_ice_percentage": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sralProductInformation/sral:continentalIcePercentage",
+            "open_ocean_percentage": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sralProductInformation/sral:openOceanPercentage",
+            "land_water_mask_flag": "is_optional(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sralProductInformation/sral:landWaterMaskFlag)"
         },
         "orbit_reference": {
-          "absolute_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:passNumber)",
-          "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
-          "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
-          "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)",
-          "type": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber/@type",
-          "ephemeris": {
-            "start": {
-              "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='TAI']",
-              "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UTC']",
-              "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UT1']",
-              "position": {
-                "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:x)",
-                "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:y)",
-                "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:z)"
-              },
-              "velocity": {
-                "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:x)",
-                "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:y)",
-                "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:z)"
-              }
-            },
-            "stop": {
-              "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='TAI']",
-              "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UTC']",
-              "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UT1']",
-              "position": {
-                "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:x)",
-                "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:y)",
-                "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:z)"
-              },
-              "velocity": {
-                "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:x)",
-                "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:y)",
-                "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:z)"
-              }
+            "absolute_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:passNumber)",
+            "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
+            "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
+            "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)",
+            "type": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber/@type",
+            "ephemeris": {
+                "start": {
+                    "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='TAI']",
+                    "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UTC']",
+                    "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UT1']",
+                    "position": {
+                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:x)",
+                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:y)",
+                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:z)"
+                    },
+                    "velocity": {
+                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:x)",
+                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:y)",
+                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:z)"
+                    }
+                },
+                "stop": {
+                    "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='TAI']",
+                    "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UTC']",
+                    "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UT1']",
+                    "position": {
+                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:x)",
+                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:y)",
+                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:z)"
+                    },
+                    "velocity": {
+                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:x)",
+                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:y)",
+                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:z)"
+                    }
+                }
             }
-          }
         },
         "product_unit": {
-          "type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:type",
-          "duration": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:duration)"
+            "type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:type",
+            "duration": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:duration)"
         },
         "meteo": {
-          "source": "Text(ECMWF)"
+            "source": "Text(ECMWF)"
         },
         "platform": {
-          "nssdc_identifier": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier"
+            "nssdc_identifier": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier"
         }
-      },
-
-      "processing_history":
-      {
+        }
+    },
+    "processing_history": {
         "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
         "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)"
-      },
-     "manifest_template_path": {
+    },
+    "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
         "template_name": "S3_SR_1_SRA_BS_manifest.xml"
-      },
-      "namespaces": {
+    },
+    "namespaces": {
         "xfdu": "urn:ccsds:schema:xfdu:1",
         "gml": "http://www.opengis.net/gml",
         "safe": "http://www.esa.int/safe/sentinel/1.1",
@@ -1225,6 +1327,6 @@
         "sentinel3": "http://www.esa.int/safe/sentinel/sentinel-3/1.0",
         "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/User_Product_Level-1C.xsd",
         "xsi": "http://www.w3.org/2001/XMLSchema-instance",
-        "sral":"http://www.esa.int/safe/sentinel/sentinel-3/sral/1.0"
+        "sral": "http://www.esa.int/safe/sentinel/sentinel-3/sral/1.0"
     }
 }

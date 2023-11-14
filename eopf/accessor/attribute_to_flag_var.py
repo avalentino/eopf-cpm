@@ -7,9 +7,9 @@ import xarray
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
+from eopf.common.constants import OpeningMode
 from eopf.exceptions import AccessorNotOpenError
-from eopf.formatting import formatable_method
-from eopf.formatting.formatters_factory import unformatable_method
+from eopf.formatting.decorators import formatable_method, unformatable_method
 from eopf.product.eo_object import EOObject
 from eopf.product.eo_variable import EOVariable
 from eopf.store import EOProductStore, StorageStatus
@@ -36,6 +36,12 @@ class FromAttributesToVariableAccessor(EOAccessor):
     store: Optional[EOProductStore] = None
 
     # docstr-coverage: inherited
+    def __init__(self, url: str, *args: Any, **kwargs: Any):
+        super().__init__(url, args, kwargs)
+        self.index: Optional[Any] = None
+
+        self.attr_name: Optional[str] = None
+
     @property
     def status(self) -> AccessorStatus:
 
@@ -46,8 +52,13 @@ class FromAttributesToVariableAccessor(EOAccessor):
         )
 
     def open(
-        self, mode: str = "r", store_cls: str = "", attr_name: str = "", index: Optional[Any] = None, **kwargs: Any
-    ) -> None:
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        store_cls: str = "",
+        attr_name: str = "",
+        index: Optional[Any] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         """Open the store in the given mode
 
         Parameters
@@ -68,6 +79,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
         self.attr_name = attr_name
         self.index = index
         self.store.open(mode, **kwargs)  # type: ignore[union-attr]
+        return self
 
     # docstr-coverage: inherited
     def close(self) -> None:
@@ -83,7 +95,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
 
     @unformatable_method()
     def __setitem__(self, key: str, value: EOObject) -> None:
-        from eopf.product.eo_group import EOGroup
+        from eopf.product import EOGroup
 
         if self.store is None:
             raise AccessorNotOpenError()
@@ -113,8 +125,8 @@ class FromAttributesToVariableAccessor(EOAccessor):
                 # temporary fix for S1 L2 OCN
                 tmp.append(data)
             base_ = tmp
-
-        self.store.write_attrs(key, {self.attr_name: base_})
+        if self.attr_name is not None:
+            self.store.write_attrs(key, {self.attr_name: base_})
 
     def __iter__(self) -> Iterator[str]:
         if self.store is None:
@@ -167,7 +179,8 @@ class FromAttributesToVariableAccessor(EOAccessor):
         if self.store is None:
             raise AccessorNotOpenError()
         item = self.store[key]
-        data = item.attrs[self.attr_name]
+        if self.attr_name is not None:
+            data = item.attrs[self.attr_name]
         if self.index is not None:
             data = data[self.index]
         if isinstance(data, (numbers.Number, str)):
@@ -199,16 +212,24 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
         list of value corresponding to flag meaning
     """
 
+    def __init__(self, url: str, *args: Any, **kwargs: Any):
+        super().__init__(url, args, kwargs)
+        self.flag_values: Optional[list[int]] = None
+        self.flag_meanings: Optional[list[str]] = None
+        self.index: Optional[Any] = None
+        self.store: Optional[EOProductStore] = None
+        self.attr_name: Optional[str] = None
+
     def open(
         self,
-        mode: str = "r",
+        mode: OpeningMode = OpeningMode.OPEN,
         store_cls: str = "",
         attr_name: str = "",
         index: Optional[Any] = None,
         flag_meanings: str = "",
-        flag_values: list[int] = [],
+        flag_values: Optional[list[int]] = None,
         **kwargs: Any,
-    ) -> None:
+    ) -> "EOAccessor":
         """Open the store in the given mode
 
         Parameters
@@ -234,7 +255,11 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
         self.index = index
         self.store.open(mode, **kwargs)  # type: ignore[union-attr]
         self.flag_meanings = flag_meanings.split(" ")
-        self.flag_values = flag_values
+        if flag_values is None:
+            self.flag_values = []
+        else:
+            self.flag_values = flag_values
+        return self
 
     # docstr-coverage: inherited
     @formatable_method()
@@ -254,10 +279,13 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
         -------
         mapped list
         """
-        if all(isinstance(index, str) for index in data):
-            # Nominal case, reading global attributes from nc as strings and apply values
-            return [self.flag_values[self.flag_meanings.index(str(d))] for d in data]
+        if self.flag_values is not None and self.flag_meanings is not None:
+            if all(isinstance(index, str) for index in data):
+                # Nominal case, reading global attributes from nc as strings and apply values
+                return [self.flag_values[self.flag_meanings.index(str(d))] for d in data]
+            else:
+                # Reconversion case, global attributes are already stored as integers, apply them to flag meanings
+                # Note: flag mappings start from 1
+                return [self.flag_meanings[index - 1] for index in data]
         else:
-            # Reconversion case, global attributes are already stored as integers, apply them to flag meanings
-            # Note: flag mappings start from 1
-            return [self.flag_meanings[index - 1] for index in data]
+            return []

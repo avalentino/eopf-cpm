@@ -1,4 +1,3 @@
-
 HOW TO USE AN EOPRODUCT
 =======================
 
@@ -28,9 +27,9 @@ HOW TO USE AN EOPRODUCT
 
 Open an external product
 ------------------------
-An external product is a product not in EOProduct format. For example it is a S2 MSI L1C Safe product.
+An external product is a product not in EOProduct format. For example it is a S2 MSI L1C SAFE product.
 
-For now the store has to be manually selected and only :py:class:`~eopf.store.safe.EOSafeStore` is available for external SAFE products
+For now, the store has to be manually selected and only :py:class:`~eopf.store.safe.EOSafeStore` is available for external SAFE products.
 
 | **External product opening**
 
@@ -41,8 +40,15 @@ For now the store has to be manually selected and only :py:class:`~eopf.store.sa
     from eopf.product import EOProduct
     # Open a product
     input_product = "<somewhere>/S2A_MSIL1C_20220314T092031_N0400_R093_T35VPH_20220314T093837.SAFE"
-    eoproduct_l1c = EOProduct("S2A_MSIL1C_20220314T092031_N0400_R093_T35VPH_20220314T093837", storage=EOSafeStore(input_product))
+    eoproduct_l1c = EOProduct("S2A_MSIL1C_20220314T092031_N0400_R093_T35VPH_20220314T093837", storage_driver=EOSafeStore, url=input_product)
     eoproduct_l1c
+
+
+Open an EOProduct
+------------------
+The use of the "open" function from EOProduct instead of the one from the store enables EOProduct functionalities.
+Indeed, EOProduct:open calls store open and then set up the attributes and the product type needed for the retrieval with the short_name.
+
 
 
 Create an EOProduct from scratch
@@ -59,7 +65,7 @@ Let's create an example of an OLCI L1 product with the same top level structure 
     from eopf.product import EOProduct
     # Create an EOProduct
     # give a name to the EOProduct to be created , the only mondatory field.
-    name = "S3OL1EFR_20221005T144345_0119_073_247_LN1_O_NR.zarr"
+    name = "S3OL1EFR_20221005T144345_0119_073_247_LN1_O_NR"
     olci_l1 = EOProduct(name = name)
     olci_l1
 
@@ -111,6 +117,7 @@ Let's create an example of an OLCI L1 product with the same top level structure 
     oa01_radiance = olci_l1.add_variable("measurements/image/oa01_radiance", data = data, attrs = attrs,dims=dims)
     oa01_radiance
 
+
 | **EOVariable chunking**
 
 Dask uses chunks of data to split the workload among workers. The chunksize is then use to define the size of the chunks
@@ -149,7 +156,7 @@ The group coordinates is so called because all its variables can be associated t
     # check it by exploring the olci_l1 product tree
     olci_l1
 
-|
+
 
 .. jupyter-execute::
 
@@ -207,19 +214,25 @@ You can write an EOProduct in Zarr, NetCDF, CoG or in the SAFE original format. 
 
 | **EOProduct writing**
 
+Depending on the store the '_FillValue','add_offset','scale_factor','valid_max' and 'valid_min' will be applied
+using the :py:function:`~eopf.product.utils.apply_mask_and_scale`. Zarr store and NetCdf stores does it,
+SafeStorr is depending on the mapping
+(see https://cfconventions.org/Data/cf-conventions/cf-conventions-1.10/cf-conventions.html)
+
 .. jupyter-execute::
 
     # The first thing to do is importing the desired Store
     from eopf.store.zarr import EOZarrStore
-    from eopf.store.conveniences import convert
-    # utility fonction to open a store
-    from eopf.store.conveniences import open_store
     # write an EOProduct in zarr format
-    # Use the convertion for now
     try:
-        convert(olci_l1, EOZarrStore(name))
+        # Associate a store to the eoproduct
+        with olci_l1.open(storage_driver=EOZarrStore, url="test.zarr", mode=eopf.common.constants.OpeningMode.CREATE):
+            # Actually write the product to the store
+            olci_l1.write()
+            # the product will be automatically closed as it is a context manager
+            # but you can manually do olci_l1.close()
     except Exception as e:
-        print(f"Can't convert {e}")
+        print(f"Can't write {e}")
 
 
 .. _Common data model: https://docs.unidata.ucar.edu/netcdf-c/current/netcdf_data_model.html

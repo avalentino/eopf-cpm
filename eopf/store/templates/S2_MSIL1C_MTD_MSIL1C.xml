@@ -86,173 +86,173 @@
         <Spectral_Information bandId="0" physicalBand="B1">
           <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 02, 03, 04, 08'] }}</RESOLUTION>
           <Wavelength>
-            <MIN unit="nm">{{ PRODUCT['band_description']['01']['wavelength_min'] }}</MIN>
-            <MAX unit="nm">{{ PRODUCT['band_description']['01']['wavelength_max'] }}</MAX>
-            <CENTRAL unit="nm">{{ PRODUCT['band_description']['01']['central_wavelength'] }}</CENTRAL>
+            <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['01']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['01']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT["other_metadata"]['band_description']['01']['central_wavelength'] }}</CENTRAL>
           </Wavelength>
           <Spectral_Response>
-            <STEP unit="nm">{{ PRODUCT['band_description']['01']['spectral_response_step'] }}</STEP>
-            <VALUES>{{ PRODUCT['band_description']['01']['spectral_response_values'] }}</VALUES>
+            <STEP unit="nm">{{ PRODUCT["other_metadata"]['band_description']['01']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT["other_metadata"]['band_description']['01']['spectral_response_values'] }}</VALUES>
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="1" physicalBand="B2">
           <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 02, 03, 04, 08'] }}</RESOLUTION>
           <Wavelength>
-            <MIN unit="nm">{{ PRODUCT['band_description']['02']['wavelength_min'] }}</MIN>
-            <MAX unit="nm">{{ PRODUCT['band_description']['02']['wavelength_max'] }}</MAX>
-            <CENTRAL unit="nm">{{ PRODUCT['band_description']['02']['central_wavelength'] }}</CENTRAL>
+            <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['02']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['02']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT["other_metadata"]['band_description']['02']['central_wavelength'] }}</CENTRAL>
           </Wavelength>
           <Spectral_Response>
-            <STEP unit="nm">{{ PRODUCT['band_description']['02']['spectral_response_step'] }}</STEP>
-            <VALUES>{{ PRODUCT['band_description']['02']['spectral_response_values'] }}</VALUES>
+            <STEP unit="nm">{{ PRODUCT["other_metadata"]['band_description']['02']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT["other_metadata"]['band_description']['02']['spectral_response_values'] }}</VALUES>
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="2" physicalBand="B3">
           <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 02, 03, 04, 08'] }}</RESOLUTION>
           <Wavelength>
-            <MIN unit="nm">{{ PRODUCT['band_description']['03']['wavelength_min'] }}</MIN>
-            <MAX unit="nm">{{ PRODUCT['band_description']['03']['wavelength_max'] }}</MAX>
-            <CENTRAL unit="nm">{{ PRODUCT['band_description']['03']['central_wavelength'] }}</CENTRAL>
+            <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['03']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['03']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT["other_metadata"]['band_description']['03']['central_wavelength'] }}</CENTRAL>
           </Wavelength>
           <Spectral_Response>
-            <STEP unit="nm">{{ PRODUCT['band_description']['03']['spectral_response_step'] }}</STEP>
-            <VALUES>{{ PRODUCT['band_description']['03']['spectral_response_values'] }}</VALUES>
+            <STEP unit="nm">{{ PRODUCT["other_metadata"]['band_description']['03']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT["other_metadata"]['band_description']['03']['spectral_response_values'] }}</VALUES>
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="3" physicalBand="B4">
           <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 02, 03, 04, 08'] }}</RESOLUTION>
           <Wavelength>
-            <MIN unit="nm">{{ PRODUCT['band_description']['04']['wavelength_min'] }}</MIN>
-            <MAX unit="nm">{{ PRODUCT['band_description']['04']['wavelength_max'] }}</MAX>
-            <CENTRAL unit="nm">{{ PRODUCT['band_description']['04']['central_wavelength'] }}</CENTRAL>
+            <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['04']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['04']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT["other_metadata"]['band_description']['04']['central_wavelength'] }}</CENTRAL>
           </Wavelength>
           <Spectral_Response>
-            <STEP unit="nm">{{ PRODUCT['band_description']['04']['spectral_response_step'] }}</STEP>
-            <VALUES>{{ PRODUCT['band_description']['04']['spectral_response_values'] }}</VALUES>
+            <STEP unit="nm">{{ PRODUCT["other_metadata"]['band_description']['04']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT["other_metadata"]['band_description']['04']['spectral_response_values'] }}</VALUES>
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="4" physicalBand="B5">
           <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 05, 06, 07, 08A, 11, 12'] }}</RESOLUTION>
           <Wavelength>
-            <MIN unit="nm">{{ PRODUCT['band_description']['05']['wavelength_min'] }}</MIN>
-            <MAX unit="nm">{{ PRODUCT['band_description']['05']['wavelength_max'] }}</MAX>
-            <CENTRAL unit="nm">{{ PRODUCT['band_description']['05']['central_wavelength'] }}</CENTRAL>
+            <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['05']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['05']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT["other_metadata"]['band_description']['05']['central_wavelength'] }}</CENTRAL>
           </Wavelength>
           <Spectral_Response>
-            <STEP unit="nm">{{ PRODUCT['band_description']['05']['spectral_response_step'] }}</STEP>
-            <VALUES>{{ PRODUCT['band_description']['05']['spectral_response_values'] }}</VALUES>
+            <STEP unit="nm">{{ PRODUCT["other_metadata"]['band_description']['05']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT["other_metadata"]['band_description']['05']['spectral_response_values'] }}</VALUES>
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="5" physicalBand="B6">
           <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 05, 06, 07, 08A, 11, 12'] }}</RESOLUTION>
           <Wavelength>
-            <MIN unit="nm">{{ PRODUCT['band_description']['06']['wavelength_min'] }}</MIN>
-            <MAX unit="nm">{{ PRODUCT['band_description']['06']['wavelength_max'] }}</MAX>
-            <CENTRAL unit="nm">{{ PRODUCT['band_description']['06']['central_wavelength'] }}</CENTRAL>
+            <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['06']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['06']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT["other_metadata"]['band_description']['06']['central_wavelength'] }}</CENTRAL>
           </Wavelength>
           <Spectral_Response>
-            <STEP unit="nm">{{ PRODUCT['band_description']['06']['spectral_response_step'] }}</STEP>
-            <VALUES>{{ PRODUCT['band_description']['06']['spectral_response_values'] }}</VALUES>
+            <STEP unit="nm">{{ PRODUCT["other_metadata"]['band_description']['06']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT["other_metadata"]['band_description']['06']['spectral_response_values'] }}</VALUES>
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="6" physicalBand="B7">
           <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 05, 06, 07, 08A, 11, 12'] }}</RESOLUTION>
           <Wavelength>
-            <MIN unit="nm">{{ PRODUCT['band_description']['07']['wavelength_min'] }}</MIN>
-            <MAX unit="nm">{{ PRODUCT['band_description']['07']['wavelength_max'] }}</MAX>
-            <CENTRAL unit="nm">{{ PRODUCT['band_description']['07']['central_wavelength'] }}</CENTRAL>
+            <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['07']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['07']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT["other_metadata"]['band_description']['07']['central_wavelength'] }}</CENTRAL>
           </Wavelength>
           <Spectral_Response>
-            <STEP unit="nm">{{ PRODUCT['band_description']['07']['spectral_response_step'] }}</STEP>
-            <VALUES>{{ PRODUCT['band_description']['07']['spectral_response_values'] }}</VALUES>
+            <STEP unit="nm">{{ PRODUCT["other_metadata"]['band_description']['07']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT["other_metadata"]['band_description']['07']['spectral_response_values'] }}</VALUES>
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="7" physicalBand="B8">
           <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 02, 03, 04, 08'] }}</RESOLUTION>
           <Wavelength>
-            <MIN unit="nm">{{ PRODUCT['band_description']['08']['wavelength_min'] }}</MIN>
-            <MAX unit="nm">{{ PRODUCT['band_description']['08']['wavelength_max'] }}</MAX>
-            <CENTRAL unit="nm">{{ PRODUCT['band_description']['08']['central_wavelength'] }}</CENTRAL>
+            <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['08']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['08']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT["other_metadata"]['band_description']['08']['central_wavelength'] }}</CENTRAL>
           </Wavelength>
           <Spectral_Response>
-            <STEP unit="nm">{{ PRODUCT['band_description']['08']['spectral_response_step'] }}</STEP>
-            <VALUES>{{ PRODUCT['band_description']['08']['spectral_response_values'] }}</VALUES>
+            <STEP unit="nm">{{ PRODUCT["other_metadata"]['band_description']['08']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT["other_metadata"]['band_description']['08']['spectral_response_values'] }}</VALUES>
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="8" physicalBand="B8A">
           <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 05, 06, 07, 08A, 11, 12'] }}</RESOLUTION>
           <Wavelength>
-            <MIN unit="nm">{{ PRODUCT['band_description']['8A']['wavelength_min'] }}</MIN>
-            <MAX unit="nm">{{ PRODUCT['band_description']['8A']['wavelength_max'] }}</MAX>
-            <CENTRAL unit="nm">{{ PRODUCT['band_description']['8A']['central_wavelength'] }}</CENTRAL>
+            <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['8A']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['8A']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT["other_metadata"]['band_description']['8A']['central_wavelength'] }}</CENTRAL>
           </Wavelength>
           <Spectral_Response>
-            <STEP unit="nm">{{ PRODUCT['band_description']['8A']['spectral_response_step'] }}</STEP>
-            <VALUES>{{ PRODUCT['band_description']['8A']['spectral_response_values'] }}</VALUES>
+            <STEP unit="nm">{{ PRODUCT["other_metadata"]['band_description']['8A']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT["other_metadata"]['band_description']['8A']['spectral_response_values'] }}</VALUES>
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="9" physicalBand="B9">
           <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 01, 09, 10'] }}</RESOLUTION>
           <Wavelength>
-            <MIN unit="nm">{{ PRODUCT['band_description']['09']['wavelength_min'] }}</MIN>
-            <MAX unit="nm">{{ PRODUCT['band_description']['09']['wavelength_max'] }}</MAX>
-            <CENTRAL unit="nm">{{ PRODUCT['band_description']['09']['central_wavelength'] }}</CENTRAL>
+            <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['09']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['09']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT["other_metadata"]['band_description']['09']['central_wavelength'] }}</CENTRAL>
           </Wavelength>
           <Spectral_Response>
-            <STEP unit="nm">{{ PRODUCT['band_description']['09']['spectral_response_step'] }}</STEP>
-            <VALUES>{{ PRODUCT['band_description']['09']['spectral_response_values'] }}</VALUES>
+            <STEP unit="nm">{{ PRODUCT["other_metadata"]['band_description']['09']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT["other_metadata"]['band_description']['09']['spectral_response_values'] }}</VALUES>
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="10" physicalBand="B10">
           <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 01, 09, 10'] }}</RESOLUTION>
           <Wavelength>
-            <MIN unit="nm">{{ PRODUCT['band_description']['10']['wavelength_min'] }}</MIN>
-            <MAX unit="nm">{{ PRODUCT['band_description']['10']['wavelength_max'] }}</MAX>
-            <CENTRAL unit="nm">{{ PRODUCT['band_description']['10']['central_wavelength'] }}</CENTRAL>
+            <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['10']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['10']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT["other_metadata"]['band_description']['10']['central_wavelength'] }}</CENTRAL>
           </Wavelength>
           <Spectral_Response>
-            <STEP unit="nm">{{ PRODUCT['band_description']['10']['spectral_response_step'] }}</STEP>
-            <VALUES>{{ PRODUCT['band_description']['10']['spectral_response_values'] }}</VALUES>
+            <STEP unit="nm">{{ PRODUCT["other_metadata"]['band_description']['10']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT["other_metadata"]['band_description']['10']['spectral_response_values'] }}</VALUES>
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="11" physicalBand="B11">
           <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 05, 06, 07, 08A, 11, 12'] }}</RESOLUTION>
           <Wavelength>
-            <MIN unit="nm">{{ PRODUCT['band_description']['11']['wavelength_min'] }}</MIN>
-            <MAX unit="nm">{{ PRODUCT['band_description']['11']['wavelength_max'] }}</MAX>
-            <CENTRAL unit="nm">{{ PRODUCT['band_description']['11']['central_wavelength'] }}</CENTRAL>
+            <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['11']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['11']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT["other_metadata"]['band_description']['11']['central_wavelength'] }}</CENTRAL>
           </Wavelength>
           <Spectral_Response>
-            <STEP unit="nm">{{ PRODUCT['band_description']['11']['spectral_response_step'] }}</STEP>
-            <VALUES>{{ PRODUCT['band_description']['11']['spectral_response_values'] }}</VALUES>
+            <STEP unit="nm">{{ PRODUCT["other_metadata"]['band_description']['11']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT["other_metadata"]['band_description']['11']['spectral_response_values'] }}</VALUES>
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="12" physicalBand="B12">
           <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 05, 06, 07, 08A, 11, 12'] }}</RESOLUTION>
           <Wavelength>
-            <MIN unit="nm">{{ PRODUCT['band_description']['12']['wavelength_min'] }}</MIN>
-            <MAX unit="nm">{{ PRODUCT['band_description']['12']['wavelength_max'] }}</MAX>
-            <CENTRAL unit="nm">{{ PRODUCT['band_description']['12']['central_wavelength'] }}</CENTRAL>
+            <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['12']['wavelength_min'] }}</MIN>
+            <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['12']['wavelength_max'] }}</MAX>
+            <CENTRAL unit="nm">{{ PRODUCT["other_metadata"]['band_description']['12']['central_wavelength'] }}</CENTRAL>
           </Wavelength>
           <Spectral_Response>
-            <STEP unit="nm">{{ PRODUCT['band_description']['12']['spectral_response_step'] }}</STEP>
-            <VALUES>{{ PRODUCT['band_description']['12']['spectral_response_values'] }}</VALUES>
+            <STEP unit="nm">{{ PRODUCT["other_metadata"]['band_description']['12']['spectral_response_step'] }}</STEP>
+            <VALUES>{{ PRODUCT["other_metadata"]['band_description']['12']['spectral_response_values'] }}</VALUES>
           </Spectral_Response>
         </Spectral_Information>
       </Spectral_Information_List>
-            <PHYSICAL_GAINS bandId="0">{{ PRODUCT['band_description']['01']['physical_gain'] }}</PHYSICAL_GAINS>
-            <PHYSICAL_GAINS bandId="1">{{ PRODUCT['band_description']['02']['physical_gain'] }}</PHYSICAL_GAINS>
-            <PHYSICAL_GAINS bandId="2">{{ PRODUCT['band_description']['03']['physical_gain'] }}</PHYSICAL_GAINS>
-            <PHYSICAL_GAINS bandId="3">{{ PRODUCT['band_description']['04']['physical_gain'] }}</PHYSICAL_GAINS>
-            <PHYSICAL_GAINS bandId="4">{{ PRODUCT['band_description']['05']['physical_gain'] }}</PHYSICAL_GAINS>
-            <PHYSICAL_GAINS bandId="5">{{ PRODUCT['band_description']['06']['physical_gain'] }}</PHYSICAL_GAINS>
-            <PHYSICAL_GAINS bandId="6">{{ PRODUCT['band_description']['07']['physical_gain'] }}</PHYSICAL_GAINS>
-            <PHYSICAL_GAINS bandId="7">{{ PRODUCT['band_description']['08']['physical_gain'] }}</PHYSICAL_GAINS>
-            <PHYSICAL_GAINS bandId="8">{{ PRODUCT['band_description']['8A']['physical_gain'] }}</PHYSICAL_GAINS>
-            <PHYSICAL_GAINS bandId="9">{{ PRODUCT['band_description']['09']['physical_gain'] }}</PHYSICAL_GAINS>
-            <PHYSICAL_GAINS bandId="10">{{ PRODUCT['band_description']['10']['physical_gain'] }}</PHYSICAL_GAINS>
-            <PHYSICAL_GAINS bandId="11">{{ PRODUCT['band_description']['11']['physical_gain'] }}</PHYSICAL_GAINS>
-            <PHYSICAL_GAINS bandId="12">{{ PRODUCT['band_description']['12']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="0">{{ PRODUCT["other_metadata"]['band_description']['01']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="1">{{ PRODUCT["other_metadata"]['band_description']['02']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="2">{{ PRODUCT["other_metadata"]['band_description']['03']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="3">{{ PRODUCT["other_metadata"]['band_description']['04']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="4">{{ PRODUCT["other_metadata"]['band_description']['05']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="5">{{ PRODUCT["other_metadata"]['band_description']['06']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="6">{{ PRODUCT["other_metadata"]['band_description']['07']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="7">{{ PRODUCT["other_metadata"]['band_description']['08']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="8">{{ PRODUCT["other_metadata"]['band_description']['8A']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="9">{{ PRODUCT["other_metadata"]['band_description']['09']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="10">{{ PRODUCT["other_metadata"]['band_description']['10']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="11">{{ PRODUCT["other_metadata"]['band_description']['11']['physical_gain'] }}</PHYSICAL_GAINS>
+            <PHYSICAL_GAINS bandId="12">{{ PRODUCT["other_metadata"]['band_description']['12']['physical_gain'] }}</PHYSICAL_GAINS>
             <REFERENCE_BAND>{{ PRODUCT['spectral_band_of_reference'] }}</REFERENCE_BAND>
         </Product_Image_Characteristics>
     </ns0:General_Info>

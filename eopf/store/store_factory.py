@@ -1,33 +1,43 @@
-from typing import Any, Optional
+from typing import Any, Callable, Type
 
-import pkg_resources
-
+from eopf.exceptions.errors import EOStoreFactoryNoRegisteredStoreError
 from eopf.store import EOProductStore
 
 
 class EOStoreFactory:
-    def __init__(self, default_stores: bool = True) -> None:
-        self.item_formats: dict[str, type[EOProductStore]] = dict()
-        self.store_types: set[type[EOProductStore]] = set()
-        if default_stores:
-            for entry in pkg_resources.iter_entry_points("eopf.stores"):
-                cls_ = entry.load()
-                if entry.name == "default":
-                    self.register_store(cls_)
-                else:
-                    self.register_store(cls_, entry.name)
+    product_formats: dict[str, Type[EOProductStore]] = dict()
 
-    def register_store(self, store_class: type[EOProductStore], *args: str) -> None:
-        self.store_types.add(store_class)
-        for mapping in args:
-            self.item_formats[mapping] = store_class
+    def __new__(cls, *args: Any, **kwargs: Any) -> None:
+        raise TypeError("EOStoreFactory can not be instantiated : static class !!")
 
-    def get_store(self, file_path: str, item_format: Optional[str] = None, *args: Any, **kwargs: Any) -> EOProductStore:
-        if item_format is not None:
-            if item_format in self.item_formats:
-                return self.item_formats[item_format](file_path, *args, **kwargs)
-            raise KeyError(f"No registered store with format : {item_format}")
-        for store_type in self.store_types:
+    @classmethod
+    def register_store(cls, product_format: str) -> Callable[[Type[EOProductStore]], Type[EOProductStore]]:
+        def inner_register(wrapped: Type[EOProductStore]) -> Type[EOProductStore]:
+            cls.product_formats[product_format] = wrapped
+            return wrapped
+
+        return inner_register
+
+    @classmethod
+    def get_product_store_by_file(cls, file_path: str) -> Type[EOProductStore]:
+        for store_type in cls.product_formats.values():
             if store_type.guess_can_read(file_path):
-                return store_type(file_path, *args, **kwargs)
-        raise KeyError(f"No registered store compatible with : {file_path}")
+                return store_type
+        raise EOStoreFactoryNoRegisteredStoreError(f"No registered store compatible with : {file_path}")
+
+    @classmethod
+    def get_product_store_by_format(cls, item_format: str) -> Type[EOProductStore]:
+        if item_format in cls.product_formats.keys():
+            return cls.product_formats[item_format]
+        raise EOStoreFactoryNoRegisteredStoreError(f"No registered store with format : {item_format}")
+
+    @classmethod
+    def get_product_stores_available(cls) -> dict[str, Type[EOProductStore]]:
+        out_dict = {}
+        for mapping in cls.product_formats.keys():
+            out_dict[f"{mapping}"] = cls.product_formats[mapping]
+        return out_dict
+
+    @classmethod
+    def check_product_store_available(cls, item_format: str) -> bool:
+        return item_format in cls.product_formats.keys()

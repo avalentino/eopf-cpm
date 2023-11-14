@@ -2,6 +2,8 @@ import posixpath
 from pathlib import PurePosixPath
 from typing import Optional
 
+from eopf.exceptions.errors import EOPathError
+
 # We need to use a mix of posixpath (normpath) and pathlib (partition) in the eo_path methods.
 # As we work with strings we use posixpath (the unix path specific implementation of os.path) as much as possible.
 
@@ -86,7 +88,7 @@ def norm_eo_path(eo_path: str) -> str:
     str
     """
     if eo_path == "":
-        raise KeyError("Invalid empty eo_path")
+        raise EOPathError("Invalid empty eo_path")
     # Do not use pathlib (does not remove ..)
     eo_path = posixpath.normpath(eo_path)
     # text is a special path so it's not normalised by normpath

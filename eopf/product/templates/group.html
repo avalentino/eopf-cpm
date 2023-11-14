@@ -22,7 +22,7 @@
 {% block sections %}
     {% if obj.attrs %}
         <li class="eopf-section-item">
-            <input type="checkbox" class="eopf-section-summary-in" id="{{ obj|string }}_{{ unique_id }}_attrs" hidden>
+            <input type="checkbox" class="eopf-section-summary-in" id="{{ obj|string }}_{{ unique_id }}_attrs" hidden checked>
             <label for="{{ obj|string }}_{{ unique_id }}_attrs" class="eopf-section-summary eopf-header" >
                 {% include "static/images/icons-svg-attributes.svg" %}
                 Attributes
@@ -37,7 +37,7 @@
 
     {% if obj.coords %}
         <li class="eopf-section-item">
-            <input type="checkbox" class="eopf-section-summary-in" id="{{ obj|string }}_{{unique_id}}_coords" hidden>
+            <input type="checkbox" class="eopf-section-summary-in" id="{{ obj|string }}_{{unique_id}}_coords" hidden checked>
             <label for="{{ obj|string }}_{{unique_id}}_coords" class="eopf-section-summary eopf-header" >
                 {% include "static/images/icons-svg-coords.svg" %}
                 Coordinates

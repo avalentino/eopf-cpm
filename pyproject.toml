@@ -86,6 +86,7 @@ security = ["bandit ==1.7.5", "safety ==2.3.5"]
 notebook = [
     "jupyter ==1.0.0",
     "Jinja2 ==3.1.2",
+    "fonttools >=4.43.0", # deps-sec
     "matplotlib ==3.8.1"
 ]
 doc = [

@@ -502,7 +502,15 @@ class EOSafeStore(EOProductStore):
 
     @staticmethod
     def guess_can_read(file_path: str) -> bool:
-        return pathlib.Path(file_path).suffix in [".SEN3", ".SAFE"]
+        if pathlib.Path(file_path).suffix in [".SEN3", ".SAFE"]:
+            return True
+        # s2 l0 products do not end in SAFE or SEN3
+        s2_l0_pattern = re.compile(
+            ".*S2[A-Z]_OPER_MSI_L0__DS_[0-9A-Z]{4}_[0-9]{8}T[0-9]{6}_S[0-9]{8}T[0-9]{6}_N[0-9]{2}\.[0-9]{2}",
+        )
+        if s2_l0_pattern.match(file_path) is not None:
+            return True
+        return False
 
 
 class SafeMappingManager:

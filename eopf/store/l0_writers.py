@@ -1,13 +1,12 @@
 from pathlib import Path
 
 import numpy as np
-
-from eopf.exceptions.errors import EOProductError
-from eopf.product.eo_variable import EOVariable
 from jinja2 import Environment, FileSystemLoader
 
 from eopf import EOProduct
 from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap
+from eopf.exceptions.errors import EOProductError
+from eopf.product.eo_variable import EOVariable
 
 
 class L0Writers:

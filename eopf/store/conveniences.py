@@ -4,7 +4,6 @@ from functools import wraps
 from typing import Any, Callable, Iterator, MutableMapping, Optional, Type, Union
 
 from dask.distributed import Client, LocalCluster
-from eopf.product.eo_variable import EOVariable
 
 import eopf.product as product
 import eopf.store as store
@@ -14,6 +13,7 @@ from eopf.common.constants import OpeningMode
 from eopf.exceptions import MissingConfigurationParameter
 from eopf.exceptions.errors import EOStoreException
 from eopf.logging import EOLogging
+from eopf.product.eo_variable import EOVariable
 from eopf.store import EOProductStore
 from eopf.store.cog import EOCogStore
 from eopf.store.l0_writers import L0Writers

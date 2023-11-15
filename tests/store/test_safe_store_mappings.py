@@ -634,7 +634,6 @@ def test_compare_products(
     output_name += output_extension
     output_name = os.path.join(TEST_DATA_PATH, output_name)
     assert os.path.exists(output_name)
-
     source_product = EOProduct("", storage_driver=EOSafeStore, url=input_path, mapping_factory=mapping_factory)
     target_product = EOProduct("", storage_driver=output_store, url=output_name, mapping_factory=mapping_factory)
 
@@ -711,16 +710,16 @@ def test_convert_any_mapping(
     converted counterparts to ensure data consistency on coversion. The test requires only
     the EOZarr product as input, as the conversion will be run inside the test.
     """
-    source_store = input_store(input_path)
+    source_store = input_store
     output_name = os.path.basename(input_path)
 
     # switch extension of output_name
     output_name, _ = os.path.splitext(output_name)
     output_name += output_extension
-    target_store = output_store(os.path.join(OUTPUT_DIR, output_name))
-    convert(source_store, target_store)
-    source_product = EOProduct("", storage_driver=input_store, url=input_path)
-    target_product = EOProduct("", storage_driver=output_store, url=os.path.join(OUTPUT_DIR, output_name))
+    target_store = output_store
+    convert(source_store(input_path), target_store(os.path.join(OUTPUT_DIR, output_name)))
+    source_product = EOProduct("", storage_driver=source_store, url=input_path)
+    target_product = EOProduct("", storage_driver=target_store, url=os.path.join(OUTPUT_DIR, output_name))
 
     compare_values_in_stores(
         mapping_filename,

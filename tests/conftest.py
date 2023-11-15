@@ -815,6 +815,7 @@ def setup_log_and_conf(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED
     conf.register_requested_param("qualitycontrol_folder", os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"))
     eo_logging = EOLogging()
     eo_logging.reset()
+    eo_logging.enable_default_conf()
     eo_logging.get_logger("eopf")
 
     yield

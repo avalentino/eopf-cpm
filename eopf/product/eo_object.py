@@ -53,10 +53,6 @@ class EOObject(EOAbstract):
         # consider dirty at creation
         self._dirty = True
 
-    def __getattr__(self, attr: str) -> "EOObject":
-        # make mypy check dynamic attrs for all subtypes
-        raise AttributeError(attr)
-
     def assign_dims(self, dims: Iterable[str]) -> None:
         """Assign dimension to this object
 

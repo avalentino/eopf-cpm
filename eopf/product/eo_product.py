@@ -71,6 +71,19 @@ class EOProduct(EOGroup):
         mapping_factory: Optional[EOMappingFactory] = None,
         **kwargs: Any,
     ) -> None:
+        """
+
+        Parameters
+        ----------
+        name
+        storage_driver
+        url
+        attrs
+        type
+        strict
+        mapping_factory
+        kwargs
+        """
         if mapping_factory is None:
             mapping_factory = EOMappingFactory(default_mappings=True)
         self._mapping_factory = mapping_factory
@@ -78,6 +91,13 @@ class EOProduct(EOGroup):
         self._name: str = name
         self._store: Optional[EOProductStore] = None
         self._url: Optional[str] = None
+        self._mode: Optional[OpeningMode] = None
+        self.__type = ""
+        self._strict = strict
+        self.__short_names: dict[str, str] = dict()
+        self.set_type(type)
+        self._is_loaded = False
+        self._status = StorageStatus.CLOSE
         if "storage" in kwargs:
             warnings.warn(
                 "The EOProduct uses storage_driver instead of storage starting from version 1.4.0",
@@ -92,13 +112,6 @@ class EOProduct(EOGroup):
         elif url is not None:
             self._url = url
             self.__set_store(storage=url)
-        self._mode: Optional[OpeningMode] = None
-
-        self._strict = strict
-        self.__short_names: dict[str, str] = dict()
-        self.set_type(type)
-        self._is_loaded = False
-        self._status = StorageStatus.CLOSE
 
     def __del__(self) -> None:
         self.close()
@@ -200,9 +213,7 @@ class EOProduct(EOGroup):
         return self._status == StorageStatus.OPEN
 
     def write(self) -> None:
-        print(self._mode)
         if self._mode in [OpeningMode.UPDATE, OpeningMode.CREATE, OpeningMode.APPEND]:
-            print("write mode")
             if self.store is None:
                 raise StoreNotDefinedError("Store must be defined to write an EOProduct")
             if self.store.status == StorageStatus.CLOSE:
@@ -395,7 +406,6 @@ class EOProduct(EOGroup):
 
     @property
     def short_names(self) -> dict[str, str]:
-        self.product_type  # check type consistency
         return self.__short_names
 
     # docstr-coverage: inherited

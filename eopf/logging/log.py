@@ -39,7 +39,7 @@ class EOLogging(object):
             self._cfgs: dict[str, Path] = {}
             """dictionary of logger configurations"""
             EOLogging._initialized = True
-            self.register_default_conf = True
+            self.register_default_conf = False
             self.default_conf_loaded = False
 
     def __new__(cls) -> "EOLogging":
@@ -190,7 +190,7 @@ class EOLogging(object):
             if not cfg_file_path.is_file():
                 raise FileNotFoundError(f"File {cfg_file_path} can not be found")
             if cfg_file_path.suffix not in [".json", ".yaml"]:
-                raise LoggingConfigurationFileTypeNotSupported("Unsuported configuration file type")
+                raise LoggingConfigurationFileTypeNotSupported("Unsupported configuration file type")
             if cfg_file_path.suffix == ".json":
                 # load the json configuration
                 try:

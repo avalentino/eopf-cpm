@@ -13,6 +13,7 @@ from eopf.common.constants import OpeningMode
 from eopf.exceptions import MissingConfigurationParameter
 from eopf.exceptions.errors import EOStoreException
 from eopf.logging import EOLogging
+from eopf.product.eo_variable import EOVariable
 from eopf.store import EOProductStore
 from eopf.store.cog import EOCogStore
 from eopf.store.l0_writers import L0Writers
@@ -129,7 +130,8 @@ def convert(
             # pass to the store so that it can pass it to the accessor
             import numpy as np
 
-            target._reconversion_attrs = np.asarray(source["conditions/packet_data_length"].data)
+            if isinstance(source["conditions/packet_data_length"], EOVariable):
+                target._reconversion_attrs = np.asarray(source["conditions/packet_data_length"].data)
 
     def _pass_cog_attrs() -> None:
         if source.product_type in ["S1_L1_GRD", "S1_L1_SLC"]:  # type: ignore

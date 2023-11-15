@@ -152,6 +152,9 @@ class EOZarrStore(EOProductStore):
             raise StoreNotOpenError("Store must be open before access to it")
         return self._sub_accessor
 
+    def set_scale_and_mask(self, new_val: bool) -> None:
+        self.sub_accessor.scale_and_mask = new_val
+
     # docstr-coverage: inherited
     @staticmethod
     def guess_can_read(file_path: str) -> bool:

@@ -12,7 +12,6 @@ from eopf import EOCogStore, EOProduct
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import StoreNotOpenError
 from eopf.product import EOGroup, EOVariable
-from eopf.store.conveniences import open_store
 from tests.data_retrieval import (
     S3_CONFIG_REAL,
     S3_TEST_DATA_PATH,
@@ -42,7 +41,7 @@ def test_patch_cog_store(store_cls: type[EOCogStore], format_file: str):
         patch("xarray.DataArray.rio.to_raster") as mock_raster,
         patch("eopf.store.netcdf.EONetCDFStore.__setitem__") as mock_netcdf,
     ):
-        with open_store(cog, mode=OpeningMode.CREATE):
+        with cog.open(mode=OpeningMode.CREATE):
             cog["var1"] = EOVariable(data=xarray.DataArray(data_val, coords={"x": coord_a, "y": coord_b}))
             assert mock_raster.call_count == 1
             cog["group0"] = EOGroup(
@@ -82,27 +81,26 @@ def test_write_cog(OUTPUT_DIR):
 
     # Test setitem
 
-    # Try to set an item when open mode is reading
-    with pytest.raises(NotImplementedError), open_store(cog_store, mode=OpeningMode.OPEN):
-        cog_store["name"] = EOVariable("name", data=[])
-
     # Try to set an item when item type is not EOV, EOG, DataArray
-    with pytest.raises(NotImplementedError), open_store(cog_store, mode=OpeningMode.CREATE):
+    with pytest.raises(NotImplementedError), cog_store.open(mode=OpeningMode.CREATE):
         cog_store["name"] = "incorrect_data_type"
 
-    with open_store(cog_store, mode=OpeningMode.CREATE):
+    with cog_store.open(mode=OpeningMode.CREATE):
         cog_store["empty_group"] = EOGroup("empty_group")
         assert os.path.isdir(os.path.join(target_dir, "empty_group"))
-    with open_store(cog_store, mode=OpeningMode.OPEN):
+    # Try to set an item when open mode is reading
+    with pytest.raises(NotImplementedError), cog_store.open(mode=OpeningMode.OPEN):
+        cog_store["name"] = EOVariable("name", data=[])
+    with cog_store.open(mode=OpeningMode.OPEN):
         assert cog_store.is_group("empty_group")
     # Set EOV with data, open in write mode and use setitem to write them
-    with open_store(cog_store, mode=OpeningMode.CREATE):
+    with cog_store.open(mode=OpeningMode.CREATE):
         a_var, a_data = "a", EOVariable(data=[1, 2, 3])
         b_var, b_data = "b", EOVariable(data=[4, 5, 6])
         c_var, c_data = "c", EOVariable(data=[7, 8, 9])
         cog_store["full_group"] = EOGroup("full_group", variables={a_var: a_data, b_var: b_data, c_var: c_data})
 
-    with open_store(cog_store, mode=OpeningMode.OPEN):
+    with cog_store.open(mode=OpeningMode.OPEN):
         assert os.path.isdir(os.path.join(target_dir, "full_group"))
         assert cog_store.is_group("full_group")
         # Check if variables are written as netcdf files on disk, and stored EOVariable(s)
@@ -128,8 +126,8 @@ def test_write_cog(OUTPUT_DIR):
     ],
 )
 def test_s3_reading_cog_store(dask_client_all, store: type, path: str, storage_options: dict[str, Any]):
-    cog_store = store(path)
-    product = EOProduct("s3_test_product", storage=cog_store)
+    cog_store = store
+    product = EOProduct("s3_test_product", storage_driver=cog_store, url=path)
     with product.open(storage_options=storage_options):
         product.load()
         print(*product)
@@ -140,7 +138,7 @@ def test_s3_reading_cog_store(dask_client_all, store: type, path: str, storage_o
             product["invalid_key"]
         # Test iter
         expected_top_level_groups = ["conditions", "coordinates", "measurements", "quality"]
-        actual_top_level_groups = [str(x) for x in cog_store.iter("")]
+        actual_top_level_groups = [str(x) for x in product.store.iter("")]
         assert expected_top_level_groups == actual_top_level_groups
 
         # Test len
@@ -162,11 +160,11 @@ def test_access_cog_store(legacy_product_path):
 
     # Test getitem
     # Try to get an item when mode is set to write
-    with open_store(cog_store, mode=OpeningMode.CREATE), pytest.raises(NotImplementedError):
+    with cog_store.open(mode=OpeningMode.CREATE), pytest.raises(NotImplementedError):
         cog_store[""]  # noqa
 
     # Test if returned output of getitem is EOGroup or EOVariable
-    with open_store(cog_store, mode=OpeningMode.OPEN):
+    with cog_store.open(mode=OpeningMode.OPEN):
         assert isinstance(cog_store[""], EOGroup)
         assert isinstance(cog_store["conditions/geometry/altitude"], EOVariable)
 
@@ -187,8 +185,8 @@ def test_access_cog_store(legacy_product_path):
             [idx for idx in cog_store.iter("some_incorrect_path")]  # noqa
 
     # Test len, when store is opened in writing mode
-    with pytest.raises(NotImplementedError), open_store(cog_store, mode=OpeningMode.CREATE):
+    with pytest.raises(NotImplementedError), cog_store.open(mode=OpeningMode.CREATE):
         len(cog_store)  # noqa
 
-    with open_store(cog_store, mode=OpeningMode.OPEN):
+    with cog_store.open(mode=OpeningMode.OPEN):
         assert len(cog_store) == len(expected_top_level_groups)

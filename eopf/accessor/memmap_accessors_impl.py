@@ -7,7 +7,9 @@ import dask
 import dask.array as da
 import numpy as np
 
+from eopf.common import file_utils
 from eopf.config.conf import EOPFConfiguration, register_requested_parameter
+from eopf.exceptions.errors import AccessorInvalidRequestError
 from eopf.logging import EOLogging
 
 PACKET_CACHE_SIZE_PARAM_NAME: str = "accessors_memmap_packet_cache_size"
@@ -42,7 +44,7 @@ class MultipleFileMemMap:
         # Init logger
         self._log = EOLogging().get_logger(name="eopf.accessor.memmap_accessor")
         self._loaded: bool = False
-        self._tobesaved: bool = False
+        self._to_be_saved: bool = False
         self._n_packets: int = 0
         self._n_packets_per_file: dict[str, int] = {}
         self._buffer: Any = None
@@ -57,7 +59,7 @@ class MultipleFileMemMap:
 
     def reset(self) -> None:
         self._loaded = False
-        self._tobesaved = False
+        self._to_be_saved = False
         self._n_packets = 0
         self._n_packets_per_file = {}
         self._buffer = None
@@ -70,7 +72,7 @@ class MultipleFileMemMap:
 
     @property
     def need_save(self) -> bool:
-        return self._tobesaved
+        return self._to_be_saved
 
     def build_buffer(self, packet_len_bytes: Any) -> None:
         if self._buffer is None:
@@ -86,6 +88,8 @@ class MultipleFileMemMap:
             return
 
         for url in self.urls:
+            if not file_utils.exists(url):
+                raise FileNotFoundError(f"{url} not found")
             try:
                 with self._builtin_open(url, "rb") as f:
                     self._buffer = np.fromfile(f, np.dtype("B"))
@@ -317,6 +321,12 @@ class MultipleFileMemMap:
         if self._buffer is None:
             raise IOError("Buffer is not initialized !")
 
+        if isinstance(parameter, np.ndarray):
+            if parameter.size == 0 and length_in_bits != 0:
+                raise AccessorInvalidRequestError("Given data is 0 length while it should not")
+        elif len(parameter) == 0 and length_in_bits != 0:
+            raise AccessorInvalidRequestError("Given data is 0 length while it should not")
+
         if output_type == "var_bytearray":
             start_byte = int(offset_in_bits // 8)
             for k in range(int(self._n_packets)):
@@ -493,9 +503,10 @@ class FixedMemMap(MultipleFileMemMap):
 
         if self._size % self.fixed_packet_length_bytes != 0:
             warnings.warn(
-                f"Packet length doesn't match with the file: {self._size} / "
-                f"{self.fixed_packet_length_bytes} on {self.url}",
+                f"Packet length doesn't match with the file size : {self._size} % "
+                f"{self.fixed_packet_length_bytes} != 0 on {self.url}",
             )
+
         self._n_packets_per_file[self.url] = int(self._size / self.fixed_packet_length_bytes)
         self._n_packets = self._n_packets_per_file[self.url]
         self._packet_length_per_file_bytes[self.url] = np.full(
@@ -504,8 +515,11 @@ class FixedMemMap(MultipleFileMemMap):
             fill_value=self.fixed_packet_length_bytes,
         )
         self._packet_offset_per_file_bytes[self.url] = np.zeros(self._n_packets_per_file[self.url], dtype="uint")
-        for i in range(self._n_packets):
-            self._packet_offset_per_file_bytes[self.url][i] = i * self.fixed_packet_length_bytes
+        self._packet_offset_per_file_bytes[self.url] = range(
+            0,
+            self._n_packets * self.fixed_packet_length_bytes,
+            self.fixed_packet_length_bytes,
+        )
 
         # End for each url
         # Clear buffer

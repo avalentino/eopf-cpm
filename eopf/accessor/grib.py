@@ -17,10 +17,12 @@ from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import EOReadOnlyAccessor
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import AccessorNotOpenError
-from eopf.product import EOGroup, EOVariable
+from eopf.product import EOVariable
+from eopf.product.eo_group import EOGroup
 from eopf.product.utils import downsplit_eo_path
 
 if TYPE_CHECKING:  # pragma: no cover
+    from eopf.accessor.abstract import EOAccessor
     from eopf.product.eo_object import EOObject
 
 
@@ -37,10 +39,11 @@ class EOGribAccessor(EOReadOnlyAccessor):
         # open is the file reader class.
         self._ds: Optional[xr.Dataset] = None
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
         super().open(mode, **kwargs)
         # open is a class (constructor).
         self._ds = xr.open_dataset(self.url, engine="cfgrib", **kwargs)
+        return self
 
     def close(self) -> None:
         if self._ds is None:

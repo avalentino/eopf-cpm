@@ -9,7 +9,7 @@ import pytest
 from hypothesis import strategies as st
 
 from eopf.product import EOProduct, EOVariable
-from eopf.product.eo_container import EOContainer
+from eopf.product.eo_group import EOGroup
 from eopf.product.utils import EOVarScaleMaskConfig
 from tests.data_retrieval import TEST_DATA_PATH, TEST_ONLY_ONE_PRODUCT
 
@@ -98,7 +98,7 @@ def compute_tree_structure(tree) -> dict:
     return _compute_rec(root)
 
 
-def assert_contain(container: EOContainer, path: str, expect_type, path_offset="/") -> None:
+def assert_contain(container: EOGroup, path: str, expect_type, path_offset="/") -> None:
     obj = container[path]
     assert obj.path == path_offset + path
     assert obj.name == path.rpartition("/")[2]
@@ -145,8 +145,10 @@ def assert_eoobject_equal(
 
         # in the case of zarr to safe conversions we do not test the history since this depends on the templates
         if not check_history:
-            attrs1.pop("history")
-            attrs2.pop("history")
+            if "history" in attrs1["other_metadata"]:
+                attrs1["other_metadata"].pop("history")
+            if "history" in attrs2["other_metadata"]:
+                attrs2["other_metadata"].pop("history")
 
         if isinstance(obj1, EOProduct) and compare_eop_attrs:
             np.testing.assert_equal(attrs1, attrs2, verbose=True)

@@ -1,4 +1,5 @@
 import warnings
+from re import search
 from typing import Any, List
 
 import lxml.etree
@@ -135,14 +136,20 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
         Any:
             Returns the input
         """
-        xml_node, self.namespaces, product_name, safe_namespace, url = packed_data
-        self.safe_namespace = "sentinel-safe" if safe_namespace is None else safe_namespace
+        xml_node, self.namespaces, product_name, url = packed_data
+
+        # S1 namespaces differs from S2 and S4
+        s1_rex = r"S1[ABCD]_.{2}_.{4}_(\d).{3}_.*"
+        if search(s1_rex, url):
+            self.safe_namespace = "safe"
+        else:
+            self.safe_namespace = "sentinel-safe"
+
         accu: List[Any] = list()
 
         # determine the product level based on the url of the product
         level = ""
         if url is not None:
-            import re
 
             # Sentinels 1, 2, 3 regexes to retrieve the level
             sentinels_rex = [
@@ -152,7 +159,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
             ]
             i = 0
             while level == "" and i < len(sentinels_rex):
-                match = re.search(sentinels_rex[i], url)
+                match = search(sentinels_rex[i], url)
                 if match and match[1]:
                     if match[1][0] != "L":
                         level = "L" + match[1]

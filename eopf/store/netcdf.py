@@ -39,8 +39,8 @@ class EONetCDFStore(EOProductStore):
     """
 
     # docstr-coverage: inherited
-    def __init__(self, url: str) -> None:
-        super().__init__(url)
+    def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
+        super().__init__(url=url, *args, **kwargs)
         # Define the whole module LOGGER, sub logger of eopf.store
         self.LOGGER = EOLogging().get_logger("eopf.store.netcdf")
         self._sub_accessor: Optional[EONetCDFAccessor] = None
@@ -68,17 +68,19 @@ class EONetCDFStore(EOProductStore):
 
     # docstr-coverage: inherited
     def close(self) -> None:
-        self.sub_accessor.close()
-        self._sub_accessor = None
+        if self.status is StorageStatus.OPEN:
+            self.sub_accessor.close()
+            self._sub_accessor = None
         super().close()
 
     # docstr-coverage: inherited
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":
         self._sub_accessor = EONetCDFAccessor(self.url)
         if self._sub_accessor is None:
             raise Exception(f"Unable to create netcdf accessor on {self.url}")
         self._sub_accessor.open(mode=mode, **kwargs)
         super().open(mode)
+        return self
 
     # docstr-coverage: inherited
     @unformatable_method()

@@ -63,16 +63,16 @@ class EOProductError(Exception):
     """Parent class of product Exception"""
 
 
-class EOContainerExistError(EOProductError):
-    """Raised by `EOContainer` when you redefine an existing key"""
+class EOGroupExistError(EOProductError):
+    """Raised by `EOGroup` when you redefine an existing key"""
 
 
-class EOContainerResolutionError(EOProductError):
-    """Raised by EOContainer when an issue with resolution occurs"""
+class EOGroupResolutionError(EOProductError):
+    """Raised by EOGroup when an issue with resolution occurs"""
 
 
-class EOContainerInvalidRequestError(EOProductError):
-    """When a bad request have been done in eocontainer"""
+class EOGroupInvalidRequestError(EOProductError):
+    """When a bad request have been done in eogroup"""
 
 
 class EOVariableSubSetError(EOProductError):
@@ -164,7 +164,19 @@ class AccessorNotOpenError(AccessorError):
 
 
 class AccessorInvalidRequestError(AccessorError):
-    """Raised whan an invalid request is done on an accessor for example non existing path"""
+    """Raised when an invalid request is done on an accessor for example non existing path"""
+
+
+class AccessorRetrieveError(AccessorError):
+    """Raised when retrieving the data via the accessor is failing"""
+
+
+class AccessorInvalidMode(AccessorError):
+    """Raised when opening an accessor in an invalid mode"""
+
+
+class AccessorInvalidMappingParameters(AccessorError):
+    """Raised when parameters comming from mapping are invalid"""
 
 
 """

@@ -51,7 +51,7 @@ class EORasterIOAccessor(EOAccessor):
         self._ref: Optional[xarray.Dataset | xarray.DataArray | list[xarray.Dataset] | bool] = None
 
     def __getitem__(self, key: str) -> Any:
-        from eopf.product.eo_group import EOGroup
+        from eopf.product import EOGroup
         from eopf.product.eo_variable import EOVariable
 
         if self._ref is None:
@@ -144,7 +144,7 @@ class EORasterIOAccessor(EOAccessor):
         return iter([])
 
     # docstr-coverage: inherited
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
         super().open(mode=mode)
         if "chunks" not in kwargs:
             kwargs["chunks"] = True
@@ -152,6 +152,7 @@ class EORasterIOAccessor(EOAccessor):
             self._ref = rioxarray.open_rasterio(self.url, **kwargs)
         else:
             self._ref = True
+        return self
 
     # docstr-coverage: inherited
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:  # pragma: no cover
@@ -215,7 +216,7 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         self._source_order: List[str] = []
         self._stores: List[EORasterIOAccessor] = []
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
         if mode != OpeningMode.OPEN:
             raise NotImplementedError()
 
@@ -234,6 +235,7 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
             # FIXME: rioxarray fails to open the raster in case of complex data if chunks != None
             store.open(mode)
         super().open()
+        return self
 
     def _get_ndarray_from_stores(self) -> np.typing.NDArray[Any]:
         ndarray_list = [store["value"] for store in self._stores]
@@ -345,13 +347,14 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         self._folded_dimension_size_xpath: Optional[str] = None
         self._dimension_to_fold = None
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
         super().open(**kwargs)
         try:
             self._dimension_to_fold = kwargs["dimension_to_fold"]
             self._folded_dimension_size_xpath = kwargs["folded_dimension_size"]
         except KeyError as e:
             raise MissingArgumentError(f"Missing configuration parameter: {e}")
+        return self
 
     def _parse_xml_xpath(self, xml_xpath: str) -> str:
         """

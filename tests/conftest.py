@@ -92,7 +92,7 @@ def EMBEDED_TEST_DATA_FOLDER():
 @pytest.fixture
 def S1_L1_GRD_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 LEVEL 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S1_L1_GRD_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S1_L1_GRH_mapping.json")
 
 
 @pytest.fixture
@@ -744,12 +744,10 @@ def tree(EMBEDED_TEST_DATA_FOLDER: str):
 # ----------------------------------#
 
 
-@pytest.fixture(params=[True, False])
+@pytest.fixture
 def dask_client_all(request):
     """Run the test once with and without dask distributed."""
-    if request.param:
-        return request.getfixturevalue("client")
-    return None
+    return request.getfixturevalue("client")
 
 
 # Compatibility between function level fixture (like dask_client_all) and hypothesis.

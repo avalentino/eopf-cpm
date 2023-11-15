@@ -12,6 +12,7 @@ from netCDF4 import Dataset, Group, Variable
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
 from eopf.accessor.zarr import EOZarrAccessor
+from eopf.common import file_utils
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import (
@@ -98,16 +99,23 @@ class EONetCDFAccessor(EOAccessor):
         super().close()
 
     # docstr-coverage: inherited
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
         if mode == OpeningMode.OPEN:
+            if "storage_options" in kwargs:
+                if not file_utils.exists(self.url, **kwargs["storage_options"]):
+                    raise FileNotFoundError(f"File {self.url} not Found")
+            else:
+                if not file_utils.exists(self.url, **dict()):
+                    raise FileNotFoundError(f"File {self.url} not Found")
             sub_accessor = self._open_with_zarr(mode, **kwargs)
             if sub_accessor is not None:
-                self._sub_accessor = self._open_with_zarr(mode, **kwargs)
+                self._sub_accessor = sub_accessor
         elif mode == OpeningMode.CREATE:
             self._sub_accessor = self._open_with_netcdf4py(mode, **kwargs)
         else:
             raise AccessorError(f"Unsupported mode : {mode}")
         super().open(mode)
+        return self
 
     # docstr-coverage: inherited
     @unformatable_method()
@@ -252,9 +260,9 @@ class EONetCDFDimensionAccessor(EOAccessor):
         self._ds = None
 
     # docstr-coverage: inherited
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
         if mode != OpeningMode.OPEN:
-            return
+            return self
             # raise NotImplementedError
 
         super().open(mode)
@@ -271,6 +279,7 @@ class EONetCDFDimensionAccessor(EOAccessor):
 
         # open the netCDF dataset contained in the file
         self._ds = Dataset(self.url, mode="r")
+        return self
 
     # docstr-coverage: inherited
     @unformatable_method()
@@ -391,9 +400,9 @@ class EONetCDFDAttrAccessor(EOAccessor):
         super().close()
 
     # docstr-coverage: inherited
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
         if mode != OpeningMode.OPEN:
-            return
+            return self
             # raise NotImplementedError
 
         # the mapping kwarg identifies the dictionary of attrs to be parsed
@@ -413,6 +422,7 @@ class EONetCDFDAttrAccessor(EOAccessor):
             )
 
         super().open(mode)
+        return self
 
     # docstr-coverage: inherited
     @unformatable_method()
@@ -530,7 +540,12 @@ class EONetCDFAccessorNCpy(EOAccessor):
         if self._root is None:
             raise AccessorNotOpenError("Store must be open before access to it")
         if isinstance(value, EOGroup):
-            self._root.createGroup(key)
+            if key == "":
+                # currently there is no distinction between the EOG and EOP as type
+                # hwoever an empty key signal a product
+                pass
+            else:
+                self._root.createGroup(key)
             self.write_attrs(key, value.attrs)
         elif isinstance(value, EOVariable):
             # Convert to supported data type
@@ -566,6 +581,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
             variable.set_auto_maskandscale(False)
             self.write_attrs(key, value_conv.attrs, value_conv.data.dtype)
             variable[:] = data
+
         else:
             raise AccessorInvalidRequestError("Only EOGroup and EOVariable can be set")
 
@@ -617,7 +633,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         return itertools.chain(iter(current_node.groups), iter(current_node.variables))
 
     # docstr-coverage: inherited
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, mask_and_scale: bool = True, **kwargs: Any) -> None:
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, mask_and_scale: bool = True, **kwargs: Any) -> "EOAccessor":
         super().open()
         if self.url.startswith("s3:"):
             # Get a local url to a read only local cache of the s3 file.
@@ -643,6 +659,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
                 raise FileNotFoundError(self.url)
         self._root.set_auto_maskandscale(False)
         self._scale_and_mask = mask_and_scale
+        return self
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}, data_type: Any = int) -> None:
         """

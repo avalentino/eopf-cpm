@@ -2,7 +2,7 @@ from typing import TYPE_CHECKING, Any, Callable, Iterator, MutableMapping, Optio
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.exceptions.errors import AccessorInvalidRequestError
-from eopf.product.eo_group import EOGroup
+from eopf.product import EOGroup
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject

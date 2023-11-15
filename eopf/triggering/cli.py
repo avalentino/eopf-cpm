@@ -133,7 +133,7 @@ class EORequestCLITrigger(EOTrigger, EOPFPluginCommandCLI):
         server_info: str
             target server information, must start with scheme
         """
-        r = requests.post(url=server_info, json=json_data_file)
+        r = requests.post(url=server_info, json=json_data_file, timeout=60)
         click.echo(f"Server return status code {r.status_code} with content: {r.content}")
 
 

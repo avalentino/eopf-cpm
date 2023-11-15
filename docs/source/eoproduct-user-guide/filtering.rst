@@ -57,8 +57,8 @@ For that, you can use the :py:meth:`~eopf.product.eo_product.EOProduct.subset`.
         image = product.add_group("measurements/image")
         for i in map(lambda x: f"{x:02d}", range(20)):
             image.add_variable(i, data=np.random.sample(size=(20, 20)), dims=("rows", "columns"), attrs={"coordinates": "lat lon"})
-        product.coordinates.add_variable("lat", data=[range(20), range(20)], dims=("rows", "columns"))
-        product.coordinates.add_variable("lon", data=[range(20), range(20)], dims=("rows", "columns"))
+        product.coordinates["/"].add_variable("lat", data=[range(20), range(20)], dims=("rows", "columns"))
+        product.coordinates["/"].add_variable("lon", data=[range(20), range(20)], dims=("rows", "columns"))
 
         product.subset(region=(0, 3, 11, 5))
 

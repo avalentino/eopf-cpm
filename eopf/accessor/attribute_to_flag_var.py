@@ -58,7 +58,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
         attr_name: str = "",
         index: Optional[Any] = None,
         **kwargs: Any,
-    ) -> None:
+    ) -> "EOAccessor":
         """Open the store in the given mode
 
         Parameters
@@ -79,6 +79,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
         self.attr_name = attr_name
         self.index = index
         self.store.open(mode, **kwargs)  # type: ignore[union-attr]
+        return self
 
     # docstr-coverage: inherited
     def close(self) -> None:
@@ -94,7 +95,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
 
     @unformatable_method()
     def __setitem__(self, key: str, value: EOObject) -> None:
-        from eopf.product.eo_group import EOGroup
+        from eopf.product import EOGroup
 
         if self.store is None:
             raise AccessorNotOpenError()
@@ -228,7 +229,7 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
         flag_meanings: str = "",
         flag_values: Optional[list[int]] = None,
         **kwargs: Any,
-    ) -> None:
+    ) -> "EOAccessor":
         """Open the store in the given mode
 
         Parameters
@@ -258,6 +259,7 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
             self.flag_values = []
         else:
             self.flag_values = flag_values
+        return self
 
     # docstr-coverage: inherited
     @formatable_method()

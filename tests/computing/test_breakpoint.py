@@ -39,7 +39,7 @@ class FakeClass:
 
 @pytest.fixture
 def fake_retrieve_product(OUTPUT_DIR):
-    fake_retrieve_product = init_product("product", storage=os.path.join(OUTPUT_DIR, "fake_retrieve_computing.zarr"))
+    fake_retrieve_product = init_product("product", url=os.path.join(OUTPUT_DIR, "fake_retrieve_computing.zarr"))
     with fake_retrieve_product.open(mode=OpeningMode.CREATE):
         fake_retrieve_product.write()
         url = fake_retrieve_product.store.url
@@ -181,7 +181,8 @@ def test_write_product():
     assert all(
         ("mode", mode) in kwargs
         for mode, kwargs in zip(
-            [OpeningMode.CREATE, OpeningMode.OPEN], [c.kwargs.items() for c in open_product.call_args_list]
+            [OpeningMode.CREATE, OpeningMode.OPEN],
+            [c.kwargs.items() for c in open_product.call_args_list],
         )
     )
     assert write_product.call_count == 1

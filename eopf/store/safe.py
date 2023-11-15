@@ -3,7 +3,6 @@ import os
 import pathlib
 import re
 import tempfile
-from functools import reduce
 from typing import (
     Any,
     Callable,
@@ -103,6 +102,8 @@ class EOSafeStore(EOProductStore):
         mapping_factory: Optional[EOMappingFactory] = None,
         parameters_transformations: Optional[list[tuple[str, Callable[["EOObject", Any], "EOObject"]]]] = None,
         reverse_parameters_transformations: Optional[list[tuple[str, Callable[["EOObject", Any], "EOObject"]]]] = None,
+        *args: Any,
+        **kwargs: Any,
     ) -> None:
         self.LOGGER = EOLogging().get_logger("eopf.store.safe")
         if accessor_factory is None:
@@ -120,7 +121,7 @@ class EOSafeStore(EOProductStore):
         else:
             self._reverse_parameters_transformations = reverse_parameters_transformations
         # FIXME Need to think of a way to manage urlak ospath on windows. Especially with the path in the json.
-        super().__init__(url)
+        super().__init__(url, *args, **kwargs)
         self._mapping_manager = SafeMappingManager(
             url,
             self._accessor_factory,
@@ -146,10 +147,6 @@ class EOSafeStore(EOProductStore):
         if self.status is StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
         eo_obj_list: list[EOObject] = list()
-        if key in ["", "/"]:
-            from eopf.product import EOProduct
-
-            eo_obj_list.append(EOGroup(attrs={EOProduct._TYPE_ATTR_STR: self.product_type}))
         last_error = None
         for safe_path, accessor_path in self._mapping_manager.split_target_path(key):
             mapping_match_list = self._mapping_manager.get_accessors_from_mapping(safe_path)
@@ -199,6 +196,40 @@ class EOSafeStore(EOProductStore):
                 if (accessor._reconversion_attrs is None) and (self._reconversion_attrs is not None):
                     accessor._reconversion_attrs = self._reconversion_attrs
                 accessor[config_accessor_path] = value  # I hope we don't need to reverse apply_properties.
+
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        storage_options: Optional[dict[str, Any]] = None,
+        chunk_sizes: Optional[dict[str, int]] = None,
+        **kwargs: Any,
+    ) -> "EOProductStore":
+        if storage_options is None:
+            storage_options = {}
+        # Must not read the product mapping between  super.open and accessor.open
+        # Otherwise Hierachy accessor are opened twice.
+        super().open(mode)
+        if "s3" in self.url and "s3" not in storage_options:
+            if all(key in storage_options.keys() for key in ["key", "secret", "client_kwargs"]):
+                key = storage_options["key"]
+                secret = storage_options["secret"]
+                client = storage_options["client_kwargs"]
+                storage_options.clear()
+                storage_options = dict(s3={"key": key, "secret": secret, "client_kwargs": client})
+        self._mapping_manager.open_all(mode, fsspec_kwargs=storage_options, **kwargs)
+        self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
+        self._custom_chunk_size = chunk_sizes
+        self._open_kwargs = kwargs
+        self._scale_and_mask = kwargs.get("mask_and_scale", True)
+        self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
+        if mode == OpeningMode.CREATE:
+            if fsspec.utils.infer_compression(self.url):
+                raise NotImplementedError()
+            try:
+                self._fs_map_access.fs.mkdir(self._fs_map_access.root)
+            except FileExistsError:
+                ...
+        return self
 
     # docstr-coverage: inherited
     def close(self) -> None:
@@ -252,38 +283,6 @@ class EOSafeStore(EOProductStore):
         return self._mapping_manager.product_type
 
     # docstr-coverage: inherited
-    def open(
-        self,
-        mode: OpeningMode = OpeningMode.OPEN,
-        storage_options: Optional[dict[str, Any]] = None,
-        chunk_sizes: Optional[dict[str, int]] = None,
-        **kwargs: Any,
-    ) -> None:
-        if storage_options is None:
-            storage_options = {}
-        # Must not read the product mapping between  super.open and accessor.open
-        # Otherwise Hierachy accessor are opened twice.
-        super().open(mode)
-        if "s3" in self.url and "s3" not in storage_options:
-            if all(key in storage_options.keys() for key in ["key", "secret", "client_kwargs"]):
-                key = storage_options["key"]
-                secret = storage_options["secret"]
-                client = storage_options["client_kwargs"]
-                storage_options.clear()
-                storage_options = dict(s3={"key": key, "secret": secret, "client_kwargs": client})
-        self._mapping_manager.open_all(mode, fsspec_kwargs=storage_options, **kwargs)
-        self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
-        self._custom_chunk_size = chunk_sizes
-        self._open_kwargs = kwargs
-        self._scale_and_mask = kwargs.get("mask_and_scale", True)
-        self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
-        if mode == OpeningMode.CREATE:
-            if fsspec.utils.infer_compression(self.url):
-                raise NotImplementedError()
-            try:
-                self._fs_map_access.fs.mkdir(self._fs_map_access.root)
-            except FileExistsError:
-                ...
 
     # docstr-coverage: inherited
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
@@ -499,7 +498,15 @@ class EOSafeStore(EOProductStore):
 
     @staticmethod
     def guess_can_read(file_path: str) -> bool:
-        return pathlib.Path(file_path).suffix in [".SEN3", ".SAFE"]
+        if pathlib.Path(file_path).suffix in [".SEN3", ".SAFE"]:
+            return True
+        # s2 l0 products do not end in SAFE or SEN3
+        s2_l0_pattern = re.compile(
+            ".*S2[A-Z]_OPER_MSI_L0__DS_[0-9A-Z]{4}_[0-9]{8}T[0-9]{6}_S[0-9]{8}T[0-9]{6}_N[0-9]{2}\.[0-9]{2}",
+        )
+        if s2_l0_pattern.match(file_path) is not None:
+            return True
+        return False
 
 
 class SafeMappingManager:
@@ -848,15 +855,17 @@ class SafeMappingManager:
         try:
             # This parts is used to resolve the path : for example "target_type":"l0_mapping/types/var_bytearray"
             # to resolve "l0_mapping/types/var_bytearray" in the json file
-            accessor_config = {
-                config_key: reduce(
-                    dict.get,  # type: ignore[arg-type]
-                    partition_eo_path(str(config_path)),
-                    json_complete_file,
-                )
-                for config_key, config_path in config_declarations.items()
-                if isinstance(config_path, (str, bytes, os.PathLike))
-            }
+            accessor_config = {}
+            for config_key, config_path in config_declarations.items():
+                if isinstance(config_path, (str, bytes, os.PathLike)):
+                    tmp_dict: Dict[str, Any] = json_complete_file
+                    for element in iter(partition_eo_path(str(config_path))):
+                        if dict.get(tmp_dict, element) is None:
+                            raise EOSafeStoreInvalidPathError(
+                                f" {element} from {config_path!r} not found in the mapping",
+                            )
+                        tmp_dict = dict.get(tmp_dict, element)  # type: ignore
+                    accessor_config[config_key] = tmp_dict
         except TypeError as e:
             raise TypeError("error in " + str(e)) from e
 

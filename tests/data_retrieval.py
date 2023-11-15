@@ -59,5 +59,6 @@ def load_data():
         print("No Data folder configuration for S3 storage.")
 
 
-# used at import time to prevent @glob_fixture to be loaded before the data is loaded
-load_data()
+if __name__ == "__main__":
+    # used at import time to prevent @glob_fixture to be loaded before the data is loaded
+    load_data()

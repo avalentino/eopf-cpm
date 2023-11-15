@@ -6,6 +6,10 @@ class AlreadyOpen(Warning):
     """When a store is already open"""
 
 
+class StoreNotOpen(Warning):
+    """When a store is not open"""
+
+
 class NoLoggingConfigurationFile(Warning):
     """When the preset/given logging configuration file does not contain any .conf or yaml file"""
 
@@ -28,3 +32,7 @@ class FormatterAlreadyRegistered(Warning):
 
 class LoggingDictConfigurationIsNotValid(Warning):
     """When a provided dict configuration is not valid"""
+
+
+class EOPFDeprecated(Warning):
+    """When a previous functionality is no longer used"""

@@ -19,9 +19,9 @@ classifiers = [
 ]
 requires-python = ">=3.11"
 dependencies = [
-    "cryptography == 41.0.2", # deps-sec
-    "aiohttp == 3.8.5", # deps-sec
-    "certifi == 2023.07.22", # deps-sec
+    "cryptography >= 41.0.2", # deps-sec
+    "aiohttp >= 3.8.5", # deps-sec
+    "certifi >= 2023.07.22", # deps-sec
     "future ==0.18.3",
     "setuptools ==68.0.0",
     "dask ==2023.7.1",
@@ -44,6 +44,7 @@ dependencies = [
     "bokeh ==3.2.1",
     "click ==8.1.6",
     "starlette[full] ==0.27.0",
+    "pydantic >=1.10.13",
     "fastapi ==0.100.0",
     "uvicorn[standard] ==0.23.1",
     "requests ==2.31.0",
@@ -99,6 +100,7 @@ doc = [
     "linkify-it-py == 2.0.2",
     "numpydoc == 1.5.0",
     "jupytext == 1.14.7",
+    "urllib3 >= 1.26.17", # deps-sec
     "breathe == 4.35.0",
     "sphinxcontrib-apidoc == 0.3.0",
     "sphinxcontrib-spelling == 8.0.0",

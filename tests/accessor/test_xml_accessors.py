@@ -274,12 +274,12 @@ def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
                 "velocity": {"x": 529.833647, "y": 1553.517139, "z": 7366.523391},
             },
         }
-        assert conditions_metadata["orbit_reference"]["ephemeris"] == expected_ephemeris
+        assert conditions_metadata["other_metadata"]["orbit_reference"]["ephemeris"] == expected_ephemeris
         assert conditions_metadata
         from datetime import datetime
 
         assert datetime.strptime(
-            conditions_metadata["orbit_reference"]["ephemeris"]["start"]["TAI"],
+            conditions_metadata["other_metadata"]["orbit_reference"]["ephemeris"]["start"]["TAI"],
             "%Y-%m-%dT%H:%M:%S.%f",
         )
     with pytest.raises(NotImplementedError):

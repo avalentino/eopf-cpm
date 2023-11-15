@@ -72,12 +72,12 @@ class L0Writers:
 
         ispdat.build_buffer(np.asarray(packet_data_length.data))
 
-        ispdat.write_key(0, 3, np.asarray([source.attrs["packet_version"]]), "s_uint8")
-        ispdat.write_key(3, 1, np.asarray([source.attrs["packet_type"]]), "s_uint8")
-        ispdat.write_key(4, 1, np.asarray([source.attrs["header_flag"]]), "s_bool")
+        ispdat.write_key(0, 3, np.asarray([source.attrs["other_metadata"]["packet_version"]]), "s_uint8")
+        ispdat.write_key(3, 1, np.asarray([source.attrs["other_metadata"]["packet_type"]]), "s_uint8")
+        ispdat.write_key(4, 1, np.asarray([source.attrs["other_metadata"]["header_flag"]]), "s_bool")
         ispdat.write_key(5, 7, np.asarray(pid.data), "uint8")
         ispdat.write_key(12, 4, np.asarray(pcat.data), "uint8")
-        ispdat.write_key(16, 2, np.asarray([source.attrs["sequence_flag"]]), "s_uint8")
+        ispdat.write_key(16, 2, np.asarray([source.attrs["other_metadata"]["sequence_flag"]]), "s_uint8")
         ispdat.write_key(
             18,
             14,
@@ -85,7 +85,7 @@ class L0Writers:
             "uint16",
         )
         ispdat.write_key(32, 16, np.asarray(packet_data_length.data), "uint8")
-        ispdat.write_key(49, 7, np.asarray([source.attrs["packet_category"]]), "s_uint8")
+        ispdat.write_key(49, 7, np.asarray([source.attrs["other_metadata"]["packet_category"]]), "s_uint8")
         ispdat.write_key(56, 8, np.asarray(service_packet_type.data), "uint8")
         ispdat.write_key(
             64,
@@ -169,13 +169,7 @@ class L0Writers:
         for pola in ["hh", "hv", "vv", "vh"]:
             if L0Writers.exists(source, f"/conditions/{pola}/packet_sequence_count_{pola}"):
                 file_name = file_name_pattern.replace("{polarisation}", pola) + ".dat"
-                ispdat = MemMap(
-                    str(out_dir.joinpath(file_name)),
-                    primary_header_length_bytes=6,
-                    ancillary_header_length_bytes=0,
-                    packet_length_start_position_bytes=4,
-                    packet_length_stop_position_bytes=6,
-                )
+
                 packet_data_length = source[f"/conditions/{pola}/packet_data_length_{pola}"]
                 if not isinstance(packet_data_length, EOVariable):
                     raise EOProductError("missing variable for l0 writer")
@@ -312,19 +306,31 @@ class L0Writers:
                 if not isinstance(var_size_flag, EOVariable):
                     raise EOProductError("missing variable for l0 writer")
 
-                # effectively write data
+                ispdat = MemMap(
+                    str(out_dir.joinpath(file_name)),
+                    primary_header_length_bytes=6,
+                    ancillary_header_length_bytes=0,
+                    packet_length_start_position_bytes=4,
+                    packet_length_stop_position_bytes=6,
+                )
                 ispdat.build_buffer(np.asarray(packet_data_length.data))
-                ispdat.write_key(0, 3, np.asarray([source.attrs["packet_version"]]), "s_uint8")
-                ispdat.write_key(3, 1, np.asarray([source.attrs["packet_type"]]), "s_bool")
+
+                ispdat.write_key(0, 3, np.asarray([source.attrs["other_metadata"]["packet_version"]]), "s_uint8")
+                ispdat.write_key(3, 1, np.asarray([source.attrs["other_metadata"]["packet_type"]]), "s_bool")
                 ispdat.write_key(
                     4,
                     1,
-                    np.asarray([source.attrs["header_flag"]]),
+                    np.asarray([source.attrs["other_metadata"]["header_flag"]]),
                     "s_bool",
                 )
-                ispdat.write_key(5, 7, np.asarray([source.attrs["application_process_identifer"]]), "s_uint8")
-                ispdat.write_key(12, 4, np.asarray([source.attrs["packet_category"]]), "s_uint8")
-                ispdat.write_key(16, 2, np.asarray([source.attrs["sequence_flag"]]), "s_uint8")
+                ispdat.write_key(
+                    5,
+                    7,
+                    np.asarray([source.attrs["other_metadata"]["application_process_identifer"]]),
+                    "s_uint8",
+                )
+                ispdat.write_key(12, 4, np.asarray([source.attrs["other_metadata"]["packet_category"]]), "s_uint8")
+                ispdat.write_key(16, 2, np.asarray([source.attrs["other_metadata"]["sequence_flag"]]), "s_uint8")
                 ispdat.write_key(
                     18,
                     14,
@@ -339,15 +345,25 @@ class L0Writers:
                 )
                 ispdat.write_key(48, 32, np.asarray(coarse_time.data), "uint32")
                 ispdat.write_key(80, 16, np.asarray(fine_time.data), "uint16")
-                ispdat.write_key(96, 32, np.asarray([source.attrs["synchronisation_marker"]]), "s_uint32")
+                ispdat.write_key(
+                    96,
+                    32,
+                    np.asarray([source.attrs["other_metadata"]["synchronisation_marker"]]),
+                    "s_uint32",
+                )
                 ispdat.write_key(128, 32, np.asarray([source.attrs["properties"]["eopf:data_take_id"]]), "s_uint32")
-                ispdat.write_key(160, 8, np.asarray([source.attrs["event_control_code"]]), "s_uint8")
-                ispdat.write_key(169, 3, np.asarray([source.attrs["test_mode"]]), "s_uint8")
-                ispdat.write_key(172, 4, np.asarray([source.attrs[f"{pola}_receive_channel_id"]]), "s_uint8")
+                ispdat.write_key(160, 8, np.asarray([source.attrs["other_metadata"]["event_control_code"]]), "s_uint8")
+                ispdat.write_key(169, 3, np.asarray([source.attrs["other_metadata"]["test_mode"]]), "s_uint8")
+                ispdat.write_key(
+                    172,
+                    4,
+                    np.asarray([source.attrs["other_metadata"][f"{pola}_receive_channel_id"]]),
+                    "s_uint8",
+                )
                 ispdat.write_key(
                     176,
                     32,
-                    np.asarray([source.attrs["instrument_configuration_id"]]),
+                    np.asarray([source.attrs["other_metadata"]["instrument_configuration_id"]]),
                     "s_uint32",
                 )
                 ispdat.write_key(
@@ -432,12 +448,6 @@ class L0Writers:
                     32,
                     np.asarray(sensing_time_millisec.data),
                     "uint32",
-                )
-                ispann.write_key(
-                    48,
-                    16,
-                    np.asarray(sensing_time_microsec.data),
-                    "uint16",
                 )
                 ispann.write_key(
                     48,

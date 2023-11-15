@@ -126,19 +126,19 @@
             <ns2:baselineCollection>{{ PRODUCT['collection'] }}</ns2:baselineCollection>
             <ns2:creationTime>{{ PRODUCT['properties']['created'][:-1].replace('-','').replace(':','') }}</ns2:creationTime>
             <ns2:productSize>Not Available</ns2:productSize>
-            <ns2:dumpInformation>Not Available<ns2:granuleNumber>{{ PRODUCT['dump_granule_number'] }}</ns2:granuleNumber>
-              <ns2:granulePosition>{{ PRODUCT['dump_granule_position'] }}</ns2:granulePosition>
-              <ns2:dumpStart>{{ PRODUCT['dump_start'] }}</ns2:dumpStart>
-              <ns2:receivingGroundStation>{{ PRODUCT['receiving_ground_station'] }}</ns2:receivingGroundStation>
-              <ns2:receivingStartTime>{{ PRODUCT['receiving_start_time'] }}</ns2:receivingStartTime>
-              <ns2:receivingStopTime>{{ PRODUCT['receiving_stop_time'] }}</ns2:receivingStopTime>
+            <ns2:dumpInformation>Not Available<ns2:granuleNumber>{{ PRODUCT["other_metadata"]['dump_granule_number'] }}</ns2:granuleNumber>
+              <ns2:granulePosition>{{ PRODUCT["other_metadata"]['dump_granule_position'] }}</ns2:granulePosition>
+              <ns2:dumpStart>{{ PRODUCT["other_metadata"]['dump_start'] }}</ns2:dumpStart>
+              <ns2:receivingGroundStation>{{ PRODUCT["other_metadata"]['receiving_ground_station'] }}</ns2:receivingGroundStation>
+              <ns2:receivingStartTime>{{ PRODUCT["other_metadata"]['receiving_start_time'] }}</ns2:receivingStartTime>
+              <ns2:receivingStopTime>{{ PRODUCT["other_metadata"]['receiving_stop_time'] }}</ns2:receivingStopTime>
             </ns2:dumpInformation>
             <ns2:dispositionMode>Not Available</ns2:dispositionMode>
             <ns2:productUnit>
-              <ns2:type>{{ PRODUCT['product_unit']['type'] }}</ns2:type>
-              <ns2:duration>{{ PRODUCT['product_unit']['duration'] }}</ns2:duration>
+              <ns2:type>{{ PRODUCT['other_metadata']['product_unit']['type'] }}</ns2:type>
+              <ns2:duration>{{ PRODUCT['other_metadata']['product_unit']['duration'] }}</ns2:duration>
             </ns2:productUnit>
-            <ns3:packetCount>{{ PRODUCT['packet_count'] }}</ns3:packetCount>
+            <ns3:packetCount>{{ PRODUCT["other_metadata"]['packet_count'] }}</ns3:packetCount>
           </ns2:generalProductInformation>
         </xmlData>
       </metadataWrap>
@@ -149,39 +149,39 @@
           <ns1:orbitReference>
             <ns1:orbitNumber groundTrackDirection="{{ PRODUCT['properties']['sat:orbit_state'] }}" type="start">{{ PRODUCT['properties']['sat:absolute_orbit'] }}</ns1:orbitNumber>
             <ns1:relativeOrbitNumber groundTrackDirection="descending" type="start">{{ PRODUCT['properties']['sat:relative_orbit'] }}</ns1:relativeOrbitNumber>
-            <ns1:passNumber groundTrackDirection="descending" type="start">{{ PRODUCT['orbit_reference']['absolute_pass_number'] }}</ns1:passNumber>
-            <ns1:relativePassNumber groundTrackDirection="descending" type="start">{{ PRODUCT['orbit_reference']['relative_pass_number'] }}</ns1:relativePassNumber>
-            <ns1:cycleNumber>{{ PRODUCT["orbit_reference"]["cycle_number"] }}</ns1:cycleNumber>
-            <ns1:phaseIdentifier>{{ PRODUCT['orbit_reference']['phase_identifier'] }}</ns1:phaseIdentifier>
+            <ns1:passNumber groundTrackDirection="descending" type="start">{{ PRODUCT['other_metadata']['orbit_reference']['absolute_pass_number'] }}</ns1:passNumber>
+            <ns1:relativePassNumber groundTrackDirection="descending" type="start">{{ PRODUCT['other_metadata']['orbit_reference']['relative_pass_number'] }}</ns1:relativePassNumber>
+            <ns1:cycleNumber>{{ PRODUCT['other_metadata']["orbit_reference"]["cycle_number"] }}</ns1:cycleNumber>
+            <ns1:phaseIdentifier>{{ PRODUCT['other_metadata']['orbit_reference']['phase_identifier'] }}</ns1:phaseIdentifier>
             <ns1:elementSet>
               <ns1:ephemeris>
-                <ns1:epoch type="UTC">{{ PRODUCT['orbit_reference']['ephemeris']['start']['UTC'] }}</ns1:epoch>
-                <ns1:epoch type="UT1">{{ PRODUCT['orbit_reference']['ephemeris']['start']['UT1'] }}</ns1:epoch>
-                <ns1:epoch type="TAI">{{ PRODUCT['orbit_reference']['ephemeris']['start']['TAI'] }}</ns1:epoch>
+                <ns1:epoch type="UTC">{{ PRODUCT['other_metadata']['orbit_reference']['ephemeris']['start']['UTC'] }}</ns1:epoch>
+                <ns1:epoch type="UT1">{{ PRODUCT['other_metadata']['orbit_reference']['ephemeris']['start']['UT1'] }}</ns1:epoch>
+                <ns1:epoch type="TAI">{{ PRODUCT['other_metadata']['orbit_reference']['ephemeris']['start']['TAI'] }}</ns1:epoch>
                 <ns1:position>
-                  <ns1:x>{{ PRODUCT['orbit_reference']['ephemeris']['start']['position']['x'] }}</ns1:x>
-                  <ns1:y>{{ PRODUCT['orbit_reference']['ephemeris']['start']['position']['y'] }}</ns1:y>
-                  <ns1:z>{{ PRODUCT['orbit_reference']['ephemeris']['start']['position']['z'] }}</ns1:z>
+                  <ns1:x>{{ PRODUCT['other_metadata']['orbit_reference']['ephemeris']['start']['position']['x'] }}</ns1:x>
+                  <ns1:y>{{ PRODUCT['other_metadata']['orbit_reference']['ephemeris']['start']['position']['y'] }}</ns1:y>
+                  <ns1:z>{{ PRODUCT['other_metadata']['orbit_reference']['ephemeris']['start']['position']['z'] }}</ns1:z>
                 </ns1:position>
                 <ns1:velocity>
-                  <ns1:x>{{ PRODUCT['orbit_reference']['ephemeris']['start']['velocity']['x'] }}</ns1:x>
-                  <ns1:y>{{ PRODUCT['orbit_reference']['ephemeris']['start']['velocity']['y'] }}</ns1:y>
-                  <ns1:z>{{ PRODUCT['orbit_reference']['ephemeris']['start']['velocity']['z'] }}</ns1:z>
+                  <ns1:x>{{ PRODUCT['other_metadata']['orbit_reference']['ephemeris']['start']['velocity']['x'] }}</ns1:x>
+                  <ns1:y>{{ PRODUCT['other_metadata']['orbit_reference']['ephemeris']['start']['velocity']['y'] }}</ns1:y>
+                  <ns1:z>{{ PRODUCT['other_metadata']['orbit_reference']['ephemeris']['start']['velocity']['z'] }}</ns1:z>
                 </ns1:velocity>
               </ns1:ephemeris>
               <ns1:ephemeris>
-                <ns1:epoch type="UTC">{{ PRODUCT['orbit_reference']['ephemeris']['stop']['UTC'] }}</ns1:epoch>
-                <ns1:epoch type="UT1">{{ PRODUCT['orbit_reference']['ephemeris']['stop']['UT1'] }}</ns1:epoch>
-                <ns1:epoch type="TAI">{{ PRODUCT['orbit_reference']['ephemeris']['stop']['TAI'] }}</ns1:epoch>
+                <ns1:epoch type="UTC">{{ PRODUCT['other_metadata']['orbit_reference']['ephemeris']['stop']['UTC'] }}</ns1:epoch>
+                <ns1:epoch type="UT1">{{ PRODUCT['other_metadata']['orbit_reference']['ephemeris']['stop']['UT1'] }}</ns1:epoch>
+                <ns1:epoch type="TAI">{{ PRODUCT['other_metadata']['orbit_reference']['ephemeris']['stop']['TAI'] }}</ns1:epoch>
                 <ns1:position>
-                  <ns1:x>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['position']['x'] }}</ns1:x>
-                  <ns1:y>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['position']['y'] }}</ns1:y>
-                  <ns1:z>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['position']['z'] }}</ns1:z>
+                  <ns1:x>{{ PRODUCT['other_metadata']['orbit_reference']['ephemeris']['stop']['position']['x'] }}</ns1:x>
+                  <ns1:y>{{ PRODUCT['other_metadata']['orbit_reference']['ephemeris']['stop']['position']['y'] }}</ns1:y>
+                  <ns1:z>{{ PRODUCT['other_metadata']['orbit_reference']['ephemeris']['stop']['position']['z'] }}</ns1:z>
                 </ns1:position>
                 <ns1:velocity>
-                  <ns1:x>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['velocity']['x'] }}</ns1:x>
-                  <ns1:y>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['velocity']['y'] }}</ns1:y>
-                  <ns1:z>{{ PRODUCT['orbit_reference']['ephemeris']['stop']['velocity']['z'] }}</ns1:z>
+                  <ns1:x>{{ PRODUCT['other_metadata']['orbit_reference']['ephemeris']['stop']['velocity']['x'] }}</ns1:x>
+                  <ns1:y>{{ PRODUCT['other_metadata']['orbit_reference']['ephemeris']['stop']['velocity']['y'] }}</ns1:y>
+                  <ns1:z>{{ PRODUCT['other_metadata']['orbit_reference']['ephemeris']['stop']['velocity']['z'] }}</ns1:z>
                 </ns1:velocity>
               </ns1:ephemeris>
             </ns1:elementSet>

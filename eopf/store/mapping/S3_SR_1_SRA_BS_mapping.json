@@ -1248,6 +1248,7 @@
         "assets": []
     },
     "other_metadata": {
+        "other_metadata": {
         "data_information": {
             "ellipsoid_semi_major_axis": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sralProductInformation/sral:ellipsoidSemiMajorAxis",
             "ellipsoid_flattening_coef": "metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sralProductInformation/sral:ellipsoidFlattening",
@@ -1307,6 +1308,7 @@
         },
         "platform": {
             "nssdc_identifier": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier"
+        }
         }
     },
     "processing_history": {

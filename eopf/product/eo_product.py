@@ -26,7 +26,7 @@ from eopf.product.utils import is_absolute_eo_path, product_relative_path
 from eopf.store.mapping_factory import EOMappingFactory
 
 from ..common.constants import OpeningMode
-from ..exceptions.warnings import NoMappingFile
+from ..exceptions.warnings import EOPFDeprecated, NoMappingFile
 from ..store import EOProductStore, StorageStatus
 from .eo_group import EOGroup
 from .eo_variable import EOVariable
@@ -98,6 +98,11 @@ class EOProduct(EOGroup):
         self.set_type(type)
         self._is_loaded = False
         self._status = StorageStatus.CLOSE
+        if "storage" in kwargs:
+            warnings.warn(
+                "The EOProduct uses storage_driver instead of storage starting from version 1.4.0",
+                EOPFDeprecated,
+            )
         if storage_driver is not None:
             if url is not None:
                 self._url = url
@@ -192,9 +197,10 @@ class EOProduct(EOGroup):
         if mode in [OpeningMode.OPEN, OpeningMode.UPDATE]:
             attributes = self.store[""].attrs
             self.attrs.update(attributes)
-            self.set_type(attributes.get(self._TYPE_ATTR_STR, ""))
-            # product_type should not appers in the attrs as it not CF compliant
-            self.attrs.pop(self._TYPE_ATTR_STR, "")
+            if "properties" in attributes.keys() and "eopf:type" in attributes["properties"].keys():
+                self.set_type(attributes["properties"]["eopf:type"])
+            else:
+                self.set_type("")
         if not self._strict and mode in [OpeningMode.OPEN]:
             if "coordinates" not in self:
                 warnings.warn("No coordinate group in product read. Implicitly added.")
@@ -385,7 +391,7 @@ class EOProduct(EOGroup):
         return []
 
     def set_type(self, type: str, short_names: Optional[dict[str, str]] = None) -> None:
-        self.__type = type
+        self.product_type: str = type
         if short_names is None:
             short_names = dict()
             if type not in ["", " ", "\x00"]:
@@ -437,10 +443,6 @@ class EOProduct(EOGroup):
         # Iterate and print EOProduct structure otherwise (CLI)
         self._create_structure(self, level=0)
         return
-
-    @property
-    def product_type(self) -> str:
-        return self.__type
 
     def validate(self) -> None:
         """check if the product is a valid eopf product, raise an error if is not a valid one

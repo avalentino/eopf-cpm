@@ -838,6 +838,7 @@ class PatternWriter:
         -------
             PatternWriter of url according to templates_path/template_name
         """
+
         # Only one when multiple accessor try to write in the same file.
         new_obj: PatternWriter
         if url not in cls._singleton_by_url:

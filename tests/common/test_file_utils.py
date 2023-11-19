@@ -11,8 +11,8 @@ from tests.data_retrieval import (
 
 
 @pytest.mark.unit
-def test_load_json_file(EMBEDED_TEST_DATA_FOLDER):
-    file_utils.load_json_file(os.path.join(EMBEDED_TEST_DATA_FOLDER, "trigger.json"))
+def test_load_json_file(EMBEDED_TEST_DATA_FOLDER, TRIGGER_JSON_FILE):
+    file_utils.load_json_file(TRIGGER_JSON_FILE)
     with pytest.raises(FileNotFoundError):
         file_utils.load_json_file(os.path.join(EMBEDED_TEST_DATA_FOLDER, "trigger_not.json"))
     with pytest.raises(Exception):
@@ -20,8 +20,8 @@ def test_load_json_file(EMBEDED_TEST_DATA_FOLDER):
 
 
 @pytest.mark.unit
-def test_file_exists(EMBEDED_TEST_DATA_FOLDER):
-    assert file_utils.exists(os.path.join(EMBEDED_TEST_DATA_FOLDER, "trigger.json"))
+def test_file_exists(EMBEDED_TEST_DATA_FOLDER, TRIGGER_JSON_FILE):
+    assert file_utils.exists(TRIGGER_JSON_FILE)
     assert not file_utils.exists(os.path.join(EMBEDED_TEST_DATA_FOLDER, "trigger_not.json"))
 
 
@@ -41,6 +41,6 @@ def test_file_exists_s3():
 
 
 @pytest.mark.unit
-def test_file_exists_local(EMBEDED_TEST_DATA_FOLDER):
-    assert file_utils.exists(os.path.join(EMBEDED_TEST_DATA_FOLDER, "trigger.json"))
+def test_file_exists_local(EMBEDED_TEST_DATA_FOLDER, TRIGGER_JSON_FILE):
+    assert file_utils.exists(TRIGGER_JSON_FILE)
     assert not file_utils.exists(os.path.join(EMBEDED_TEST_DATA_FOLDER, "trigger_false.json"))

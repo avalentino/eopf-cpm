@@ -234,13 +234,13 @@ def S3_SR_2_LAN_HY_MAPPING(MAPPING_FOLDER: str):
 # ----------------------------------#
 
 
-@glob_fixture("test*test")
+@glob_fixture("test*.SAFE")
 def TEST_PRODUCT(request):
     """Path to a S3 SY 2 SYN product"""
     return request.param
 
 
-@glob_fixture("test*zip", protocols=["zip"])
+@glob_fixture("test*.SAFE.zip", protocols=["zip"])
 def TEST_PRODUCT_ZIP(request):
     """Path to a S3 SY 2 SYN product"""
     return request.param
@@ -778,7 +778,7 @@ settings.load_profile("function_fixture_fast")
 @pytest.fixture
 def TRIGGER_JSON_FILE(dask_client_all, EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR, S3_OL_1):
     trigger_filename = "trigger.json"
-    filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, trigger_filename)
+    filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
     with open(filepath) as f:
         data = json.load(f)
     data["I/O"]["inputs_products"][0]["path"] = S3_OL_1

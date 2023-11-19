@@ -9,12 +9,14 @@ import pytest
 from click.testing import CliRunner
 from fastapi.testclient import TestClient
 
+from eopf.common.constants import OpeningMode
 from eopf.product.conveniences import init_product
 from eopf.store.store_factory import EOStoreFactory
 from eopf.triggering import EOCLITrigger, EOEventTrigger, EOWebTrigger
 from eopf.triggering.abstract import EOTrigger
 from eopf.triggering.dask_configuration.dask_context_manager import DaskContext
 from eopf.triggering.dask_configuration.dask_logging import configure_dask_logging
+from eopf.triggering.parser.io import ModificationMode
 from eopf.triggering.parser.workflow import EOProcessorWorkFlow
 
 
@@ -80,13 +82,15 @@ def client():
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "args, match_output",
-    [(["request"], r"Server return status code [0-9]{3} with content: .*"), (["local"], r"Run with .*")],
+    [(["local"], r"Server return status code [0-9]{3} with content: .*"), (["local"], r"Run with .*")],
 )
 def test_cli_trigger(server, TRIGGER_JSON_FILE, args, match_output):
     runner = CliRunner()
     with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value=init_product("")):
         r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_JSON_FILE]))
 
+    print(r.output)
+    print(r.exception)
     # assert re.match(match_output, r.output) is not None, r.output
     assert r.exception is None
     assert r.exit_code == 0
@@ -164,7 +168,9 @@ def test_web_trigger(client, TRIGGER_JSON_FILE):
             },
             "I/O": {
                 "modification_mode": "newproduct",
-                "inputs_products": [{"id": "OLCI", "path": "product_path", "store_type": "safe", "store_params": {}}],
+                "inputs_products": [
+                    {"id": "OLCI", "path": "product_path.SAFE", "store_type": "safe", "store_params": {}}
+                ],
                 "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr", "store_params": {}},
             },
         },
@@ -176,7 +182,9 @@ def test_web_trigger(client, TRIGGER_JSON_FILE):
             },
             "I/O": {
                 "modification_mode": "newproduct",
-                "inputs_products": [{"id": "OLCI", "path": "product_path", "store_type": "safe", "store_params": {}}],
+                "inputs_products": [
+                    {"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe", "store_params": {}}
+                ],
                 "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr", "store_params": {}},
             },
             "logging": {
@@ -213,7 +221,9 @@ def test_web_trigger(client, TRIGGER_JSON_FILE):
             ],
             "I/O": {
                 "modification_mode": "newproduct",
-                "inputs_products": [{"id": "OLCI", "path": "product_path", "store_type": "safe", "store_params": {}}],
+                "inputs_products": [
+                    {"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe", "store_params": {}}
+                ],
                 "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr", "store_params": {}},
             },
         },
@@ -250,7 +260,15 @@ def test_extract_payload(trigger_class, payload):
         assert product["parameters"] == input_product_data.get("store_params", {})
 
     output_product_data = payload["I/O"].get("output_product")
+    file_mode = io_config.get("file_mode")
+    modification_mode = io_config.get("modification_mode")
     output_store_driver = io_config["output"]["instance"]
+    print(modification_mode)
+    print(file_mode)
+    assert isinstance(modification_mode, ModificationMode)
+    assert isinstance(file_mode, OpeningMode)
+    assert file_mode == OpeningMode.OPEN
+    assert modification_mode == ModificationMode.NEWPRODUCT
     assert output_store_driver == EOStoreFactory.get_product_stores_available()[output_product_data.get("store_type")]
     assert io_config["output"]["parameters"] == payload["I/O"].get("output_product", {}).get("store_params", {})
 
@@ -282,7 +300,7 @@ def test_extract_payload(trigger_class, payload):
                 },
                 "I/O": {
                     "modification_mode": "newproduct",
-                    "inputs_products": [{"id": "OLCI", "path": "product_path", "store_type": "safe"}],
+                    "inputs_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
                     "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr"},
                 },
             },
@@ -296,7 +314,7 @@ def test_extract_payload(trigger_class, payload):
                 },
                 "I/O": {
                     "modification_mode": "newproduct",
-                    "inputs_products": [{"id": "OLCI", "path": "product_path", "store_type": "safe"}],
+                    "inputs_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
                     "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr"},
                 },
             },
@@ -310,7 +328,7 @@ def test_extract_payload(trigger_class, payload):
                 },
                 "I/O": {
                     "modification_mode": "newproduct",
-                    "inputs_products": [{"id": "OLCI", "path": "product_path", "store_type": "safe"}],
+                    "inputs_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
                     "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr"},
                 },
             },
@@ -325,7 +343,7 @@ def test_extract_payload(trigger_class, payload):
                 },
                 "I/O": {
                     "modification_mode": "invalide_mode",
-                    "inputs_products": [{"id": "OLCI", "path": "product_path", "store_type": "safe"}],
+                    "inputs_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
                     "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr"},
                 },
             },

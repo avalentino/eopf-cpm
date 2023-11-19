@@ -47,8 +47,8 @@ def convert_file(
     target_filename: str = "",
     base_dir: str = "",
     output_extension: str = "zarr",
-    source_kwargs: Optional[dict[str, str]] = None,
-    target_kwargs: Optional[dict[str, str]] = None,
+    source_kwargs: Optional[dict[str, Any]] = None,
+    target_kwargs: Optional[dict[str, Any]] = None,
 ) -> EOProductStore:
     if target_kwargs is None:
         target_kwargs = {}
@@ -71,7 +71,7 @@ def convert_file(
     else:
         output_filename = target_filename
     # create target store based on extension
-    target_store_driver: Type[EOProductStore] = EOStoreFactory.get_product_store_by_file(output_filename)
+    target_store_driver: Type[EOProductStore] = EOStoreFactory.get_product_store_by_filename(output_filename)
     return convert(
         source_store_driver(source_filename),
         target_store_driver(output_filename),

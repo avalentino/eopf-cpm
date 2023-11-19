@@ -59,6 +59,10 @@ class EmptyTestStore(EOProductStore):
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = ...):
         return super().write_attrs(group_path, attrs)
 
+    @staticmethod
+    def is_valid_url(file_path: str) -> bool:
+        return True
+
 
 @pytest.fixture
 def product() -> EOProduct:
@@ -103,6 +107,12 @@ def product() -> EOProduct:
             "eopf:timeline": "NR",
         }
     return product
+
+
+@pytest.mark.unit
+def test_empty_product():
+    eoproduct = EOProduct("test")
+    del eoproduct
 
 
 @pytest.mark.unit

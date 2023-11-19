@@ -109,6 +109,14 @@ class EOStoreInvalidRequestError(EOStoreException):
     """When a bad request have been done in an eo store"""
 
 
+class EOStoreInvalidPathError(EOStoreException):
+    """When a bad path have been set in an eo store"""
+
+
+class EOStoreProductAlreadyExistsError(EOStoreException):
+    """When a bad path have been set in an eo store"""
+
+
 class MappingAccessorNotFoundError(EOStoreException):
     """Raised when the corresponding accessor is not found"""
 
@@ -165,6 +173,10 @@ class AccessorNotOpenError(AccessorError):
 
 class AccessorInvalidRequestError(AccessorError):
     """Raised when an invalid request is done on an accessor for example non existing path"""
+
+
+class AccessorInvalidPathError(EOStoreException):
+    """When a bad path have been set in an eo accessor"""
 
 
 class AccessorRetrieveError(AccessorError):

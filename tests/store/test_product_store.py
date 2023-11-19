@@ -1,6 +1,7 @@
 import os
 import os.path
 import shutil
+from time import sleep
 from typing import Any, Type
 from unittest.mock import patch
 
@@ -45,7 +46,7 @@ _FILES = {
     "zarr": "test_zarr_files_.zarr",
     "zarr0": "test_zarr_read_files_.zarr",
     "zarr1": "test_zarr_write_files_.zarr",
-    "cog": "test_cog.cog",
+    "cog": "test_cog.cogs",
     "notfound": "test_not_here",
 }
 
@@ -124,7 +125,7 @@ def zarr_file(OUTPUT_DIR: str):
 
 
 @pytest.mark.unit
-def test_load_product_from_zarr(dask_client_all, zarr_file: str):
+def test_load_product_from_zarr(dask_context, zarr_file: str):
     product = EOProduct("a_product", url=zarr_file)
     print(f"store: {zarr_file}")
     with product.open(mode=OpeningMode.OPEN):
@@ -225,7 +226,7 @@ def test_check_capabilities(store, file, readable, writable, listable, erasable)
         (EONetCDFStore, _FILES["netcdf"], Netcdfdecoder),
     ],
 )
-def test_write_stores(dask_client_all, store: Type[EOProductStore], file, decoder_type: Any):
+def test_write_stores(dask_context, store: Type[EOProductStore], file, decoder_type: Any):
     store_instance = store(file)
     with store_instance.open(mode=OpeningMode.CREATE):
         store_instance["a_group"] = EOGroup()
@@ -233,7 +234,7 @@ def test_write_stores(dask_client_all, store: Type[EOProductStore], file, decode
         store_instance["a_group/a_variable"] = EOVariable(data=[])
         store_instance["coordinates/a_coord"] = EOVariable(data=[1, 2, 3], dims=["a"])
 
-    decoder = decoder_type(store_instance.url, mode=OpeningMode.OPEN.value)
+    decoder = decoder_type(store_instance.url, mode=OpeningMode.OPEN.value.file_opening_mode)
     assert dict(decoder["a_group"].attrs) == {"description": "value"}
 
     assert decoder["a_group"] is not None
@@ -249,7 +250,7 @@ def test_write_stores(dask_client_all, store: Type[EOProductStore], file, decode
         (EOCogStore, _FILES["cog"]),
     ],
 )
-def test_read_stores(dask_client_all, store: Type[EOProductStore], file):
+def test_read_stores(dask_context, store: Type[EOProductStore], file):
     store_instance = store(file)
     with store_instance.open(mode=OpeningMode.CREATE):
         store_instance["a_group"] = EOGroup()
@@ -270,12 +271,12 @@ def test_read_stores(dask_client_all, store: Type[EOProductStore], file):
 @pytest.mark.parametrize(
     "store, file",
     [
-        (EOZarrStore, _FILES["notfound"]),
-        (EONetCDFStore, _FILES["notfound"]),
-        (EOCogStore, _FILES["notfound"]),
+        (EOZarrStore, _FILES["notfound"] + ".zarr"),
+        (EONetCDFStore, _FILES["notfound"] + ".nc"),
+        (EOCogStore, _FILES["notfound"] + ".cogs"),
         (
             EOZarrStore,
-            "zip::olci_zarr_test_nothere.zip",
+            "zip::olci_zarr_test_nothere.zarr.zip",
         ),
         (
             EOZarrStore,
@@ -287,24 +288,24 @@ def test_read_stores(dask_client_all, store: Type[EOProductStore], file):
         ),
         (
             EONetCDFStore,
-            "zip::olci_netcdf_test_nothere.zip",
+            "zip::olci_netcdf_test_nothere.nc.zip",
         ),
         (
             EOSafeStore,
             "zip::" + "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T1411"
-            "02_0179_053_179_2520_LN1_O_NT_002_nothere.zip",
+            "02_0179_053_179_2520_LN1_O_NT_002_nothere.SAFE.zip",
         ),
         (
             EOCogStore,
-            "OLCI_COG_nothere",
+            "OLCI_COG_nothere.cogs",
         ),
         (
             EOCogStore,
-            "zip::OLCI_COG_nothere.zip",
+            "zip::OLCI_COG_nothere.cogs.zip",
         ),
     ],
 )
-def test_read_stores_notfound_products(dask_client_all, store: Type[EOProductStore], file):
+def test_read_stores_notfound_products(dask_context, store: Type[EOProductStore], file):
     store_instance = store(file)
     with pytest.raises(FileNotFoundError):
         with store_instance.open(mode=OpeningMode.OPEN):
@@ -319,16 +320,16 @@ def test_abstract_store_cant_be_instantiate():
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "store_cls",
+    "store_cls, filename",
     [
-        EOZarrStore,
-        EONetCDFStore,
-        EOSafeStore,
-        EOCogStore,
+        (EOZarrStore, "a_product.zarr"),
+        (EONetCDFStore, "a_product.nc"),
+        (EOSafeStore, "a_product.SAFE"),
+        (EOCogStore, "a_product.cogs"),
     ],
 )
-def test_store_must_be_open_read_method(store_cls):
-    store = store_cls("a_product")
+def test_store_must_be_open_read_method(store_cls, filename):
+    store = store_cls(filename)
     with pytest.raises(StoreNotOpenError):
         store["a_group"]
 
@@ -351,16 +352,16 @@ def test_store_must_be_open_read_method(store_cls):
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "store_cls",
+    "store_cls, filename",
     [
-        EOZarrStore,
-        EONetCDFStore,
-        EOSafeStore,
-        EOCogStore,
+        (EOZarrStore, "a_product.zarr"),
+        (EONetCDFStore, "a_product.nc"),
+        (EOSafeStore, "a_product.SAFE"),
+        (EOCogStore, "a_product.cogs"),
     ],
 )
-def test_store_must_be_open_write_method(store_cls):
-    store = store_cls("a_product")
+def test_store_must_be_open_write_method(store_cls, filename):
+    store = store_cls(filename)
     with pytest.raises(StoreNotOpenError):
         store["a_group"] = EOGroup(variables={})
 
@@ -376,7 +377,7 @@ def test_store_must_be_open_write_method(store_cls):
         (EONetCDFStore, _FILES["netcdf"]),
     ],
 )
-def test_store_structure(dask_client_all, store: Type[EOProductStore], file):
+def test_store_structure(dask_context, store: Type[EOProductStore], file):
     store_instance = store(file)
     with store_instance.open(mode=OpeningMode.CREATE):
         store_instance["a_group"] = EOGroup()
@@ -414,31 +415,40 @@ def test_open_close_already(store, file, exceptions):
 @pytest.mark.parametrize(
     "store, ok_formats",
     [
-        (EOZarrStore, ("", ".zarr")),
-        (EONetCDFStore, (".nc",)),
-        (EOSafeStore, (".SAFE", ".SEN3")),
-        (EOCogStore, (".cogs",)),
+        (EOZarrStore, (".zarr", ".zarr.zip")),
+        (EONetCDFStore, (".nc", ".nc.zip")),
+        (EOSafeStore, (".SAFE", ".SEN3", ".SAFE.zip", ".SEN3.zip")),
+        (EOCogStore, (".cogs", ".cogs.zip")),
     ],
 )
-def test_guess_read_format(store, ok_formats):
+def test_accepted_filenames(store, ok_formats):
     all_guessed_formats = (
         "",
         ".cog",
         ".cogs",
+        ".cogs.zip",
         ".false",
         ".grib",
         ".jp2",
         ".json",
         ".nc",
+        ".nc.zip",
         ".SAFE",
+        ".SAFE.zip",
         ".SEN3",
+        ".SEN3.zip",
         ".tiff",
         ".zarr",
+        ".zarr.zip",
     )
     for format in ok_formats:
         assert format in all_guessed_formats
     for format in all_guessed_formats:
-        assert store.guess_can_read(f"file{format}") == (format in ok_formats)
+        print(f"file{format}")
+        guess = store.is_valid_url(f"file{format}")
+        print(f"guess: {guess}")
+        print((format in ok_formats))
+        assert store.is_valid_url(f"file{format}") == (format in ok_formats)
 
 
 _FORMAT = {
@@ -451,15 +461,15 @@ _FORMAT = {
 @given(
     st.sampled_from(couple_combinaison_from(elements=[EOZarrStore, EONetCDFStore])),
 )
-def test_convert(dask_client_all, read_write_stores):
+def test_convert(dask_context, read_write_stores):
     cls_read_store, cls_write_store = read_write_stores
     read_store = cls_read_store(_FILES[f"{_FORMAT[cls_read_store]}0"])
     write_store = cls_write_store(_FILES[f"{_FORMAT[cls_write_store]}1"])
 
     product = init_product("a_product", storage_driver=cls_read_store, url=_FILES[f"{_FORMAT[cls_read_store]}0"])
-    with product.open(mode=OpeningMode.CREATE):
+    with product.open(mode=OpeningMode.CREATE_OVERWRITE):
         product.write()
-    converted_store = convert(read_store, write_store)
+    converted_store = convert(read_store, write_store, target_kwargs={"mode": OpeningMode.CREATE_OVERWRITE})
     new_product = EOProduct("new_one", storage_driver=cls_write_store, url=converted_store.url)
     with new_product.open(mode=OpeningMode.OPEN):
         new_product["measurements"]
@@ -470,18 +480,27 @@ def test_convert(dask_client_all, read_write_stores):
 @given(
     st.sampled_from(couple_combinaison_from(elements=[EOZarrStore, EONetCDFStore])),
 )
-def test_convert_file(dask_client_all, read_write_stores):
+def test_convert_file(dask_context, read_write_stores):
     cls_read_store, cls_write_store = read_write_stores
     # write_store = cls_write_store(_FILES[f"{_FORMAT[cls_write_store]}1"])
 
     product = init_product("a_product", storage_driver=cls_read_store, url=_FILES[f"{_FORMAT[cls_read_store]}0"])
-    with product.open(mode=OpeningMode.CREATE):
+    with product.open(mode=OpeningMode.CREATE_OVERWRITE):
         product.write()
-    converted_store = convert_file(_FILES[f"{_FORMAT[cls_read_store]}0"], _FILES[f"{_FORMAT[cls_write_store]}1"])
+    print(product._url)
+    if isinstance(cls_read_store, EONetCDFStore):
+        sleep(60)
+    converted_store = convert_file(
+        _FILES[f"{_FORMAT[cls_read_store]}0"],
+        _FILES[f"{_FORMAT[cls_write_store]}1"],
+        target_kwargs={"mode": OpeningMode.CREATE_OVERWRITE},
+    )
     new_product = EOProduct("new_one", storage_driver=cls_write_store, url=converted_store.url)
     with new_product.open(mode=OpeningMode.OPEN):
         new_product["measurements"]
         new_product["coordinates"]
+        new_product.measurements
+        new_product.coordinates
 
 
 @pytest.mark.unit
@@ -539,7 +558,7 @@ def test_zarr_open_on_different_fs(
         (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG", S3_CONFIG_REAL),
     ],
 )
-def test_read_real_s3(dask_client_all, store: Type[EOProductStore], path: str, open_kwargs: dict[str, Any]):
+def test_read_real_s3(dask_context, store: Type[EOProductStore], path: str, open_kwargs: dict[str, Any]):
     print(f"Opening : {path}")
     product = EOProduct("s3_test_product", storage_driver=store, url=path)
     with product.open(storage_options=open_kwargs):
@@ -611,7 +630,7 @@ def test_read_real_s3_not_found(store: Type[EOProductStore], path: str, open_kwa
         ),
     ],
 )
-def test_write_real_s3(dask_client_all, w_store: type, w_path: str, w_kwargs: dict[str, Any]):
+def test_write_real_s3(dask_context, w_store: type, w_path: str, w_kwargs: dict[str, Any]):
     in_store = EOZarrStore(f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip")
     out_store = w_store(w_path)
     convert(

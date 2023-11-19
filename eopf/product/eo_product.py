@@ -213,7 +213,7 @@ class EOProduct(EOGroup):
         return self._status == StorageStatus.OPEN
 
     def write(self) -> None:
-        if self._mode in [OpeningMode.UPDATE, OpeningMode.CREATE, OpeningMode.APPEND]:
+        if self._mode in [OpeningMode.UPDATE, OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.APPEND]:
             if self.store is None:
                 raise StoreNotDefinedError("Store must be defined to write an EOProduct")
             if self.store.status == StorageStatus.CLOSE:

@@ -176,7 +176,7 @@ def test_write_product():
         mock.patch("eopf.product.eo_product.EOProduct.open") as open_product,
         mock.patch("eopf.product.eo_product.EOProduct.write", return_value=None) as write_product,
     ):
-        _write_product(EOProduct(""), "")
+        _write_product(EOProduct(""), "product.zarr")
     assert open_product.call_count == 2
     assert all(
         ("mode", mode) in kwargs

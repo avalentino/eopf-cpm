@@ -341,7 +341,7 @@ class XMLManifestAccessor(EOAccessor):
             extra kwargs through which configuration parameters are passed
         """
         self.LOGGER.debug(f"Opening file {self.url}")
-        if mode in [OpeningMode.CREATE, OpeningMode.UPDATE, OpeningMode.APPEND]:
+        if mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE, OpeningMode.APPEND]:
             try:
                 pattern_infos = kwargs["path_template"]
             except KeyError as e:

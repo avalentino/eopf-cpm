@@ -28,7 +28,7 @@
         "modification_mode": "newproduct",
         "inputs_products": [{
             "id": "OLCI",
-            "path": "",
+            "path": "input.SAFE",
             "store_type": "safe",
             "store_params": {}
         }],

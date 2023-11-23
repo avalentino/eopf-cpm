@@ -2195,7 +2195,7 @@
                 "_FillValue": -9223372036854775808,
                 "long_name": "time at which the sub-satellite point crosses the image row",
                 "standard_name": "time",
-                "units": "microseconds since 2000-01-01T00:00:00Z"
+                "units": "microseconds since 2000-01-01T00:00:00Z",
                 "dtype": "<i8",
                 "short_name": "time_stamp_i",
                 "dimensions": "rows_in"
@@ -9951,7 +9951,7 @@
             "attributes": {
                 "_FillValue": "NaN",
                 "long_name": "fractional cloud cover from ECMWF parameter 164 at synoptic time",
-                "standard_name": "cloud_area_fraction"
+                "standard_name": "cloud_area_fraction",
                 "short_name": "cloud_fraction_tp",
                 "dimensions": "rows_tp columns_tp",
                 "coordinates": "latitude_tp longitude_tp",
@@ -10277,7 +10277,7 @@
                 "short_name": "snow_albedo_tp",
                 "dimensions": "rows_tp columns_tp",
                 "coordinates": "latitude_tp longitude_tp",
-                "dtype": "<f4",
+                "dtype": "<f4"
             }
         },
         {
@@ -25540,7 +25540,7 @@
                 "long_name": "555nm solar irradiances",
                 "short_name": "s1_solar_irradiances",
                 "dimensions": "visible_detectors views",
-                "dtype": "<f4"
+                "dtype": "<f4",
                 "units": "mW m-2 nm-1"
             }
         },
@@ -25660,7 +25660,7 @@
                 "long_name": "659nm solar irradiance",
                 "short_name": "s2_solar_irradiances",
                 "dimensions": "visible_detectors views",
-                "dtype": "<f4"
+                "dtype": "<f4",
                 "units": "mW m-2 nm-1"
             }
         },
@@ -25780,7 +25780,7 @@
                 "long_name": "865nm solar irradiance",
                 "short_name": "s3_solar_irradiances",
                 "dimensions": "visible_detectors views",
-                "dtype": "<f4"
+                "dtype": "<f4",
                 "units": "mW m-2 nm-1"
             }
         },
@@ -25900,7 +25900,7 @@
                 "long_name": "1375nm solar irradiance",
                 "short_name": "s4_solar_irradiances",
                 "dimensions": "swir_detectors views",
-                "dtype": "<f4"
+                "dtype": "<f4",
                 "units": "mW m-2 nm-1"
             }
         },
@@ -26020,7 +26020,7 @@
                 "long_name": "1610nm solar irradiance",
                 "short_name": "s5_solar_irradiances",
                 "dimensions": "swir_detectors views",
-                "dtype": "<f4"
+                "dtype": "<f4",
                 "units": "mW m-2 nm-1"
             }
         },
@@ -26140,7 +26140,7 @@
                 "long_name": "2250nm solar irradiance",
                 "short_name": "s6_solar_irradiances",
                 "dimensions": "swir_detectors views integrators",
-                "dtype": "<f4"
+                "dtype": "<f4",
                 "units": "mW m-2 nm-1"
             }
         },
@@ -27308,7 +27308,7 @@
                         "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:z)"
                     }
                 }
-            }
+            },
             "product_unit": {
                 "type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:type",
                 "duration": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:duration)",

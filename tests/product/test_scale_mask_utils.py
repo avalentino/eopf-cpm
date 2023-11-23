@@ -69,7 +69,7 @@ from tests.utils import assert_eoobject_equal, assert_eovariable_equal
                         "_FillValue": 32,
                         "masked_and_scaled": False,
                         "target_dtype": dtype("float64"),
-                    }
+                    },
                 },
             ),
             EOVariable(

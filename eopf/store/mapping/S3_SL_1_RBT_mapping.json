@@ -10138,7 +10138,7 @@
                 "short_name": "sea_ice_fraction_tp",
                 "dimensions": "rows_tp columns_tp",
                 "coordinates": "latitude_tp longitude_tp",
-                "dtype": "<f4",
+                "dtype": "<f4"
             }
         },
         {

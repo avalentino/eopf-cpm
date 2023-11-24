@@ -234,7 +234,7 @@ def S3_SR_2_LAN_HY_MAPPING(MAPPING_FOLDER: str):
 # ----------------------------------#
 
 
-@glob_fixture("test*test")
+@glob_fixture("test_product.SAFE")
 def TEST_PRODUCT(request):
     """Path to a S3 SY 2 SYN product"""
     return request.param

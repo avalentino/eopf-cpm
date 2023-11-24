@@ -35,7 +35,7 @@ def safe_mapping(EMBEDED_TEST_DATA_FOLDER):
     [
         (
             lazy_fixture("TEST_PRODUCT"),
-            lazy_fixture("safe_mapping"),
+            lazy_fixture("TEST_MAPPING"),
             ".zarr",
             EOZarrStore,
             1,

@@ -41,7 +41,7 @@ def safe_mapping(EMBEDED_TEST_DATA_FOLDER):
             1,
             {"delayed_writing": False},
         ),
-        (lazy_fixture("TEST_PRODUCT_ZIP"), lazy_fixture("safe_mapping"), ".zarr", EOZarrStore, 1, {}),
+        (lazy_fixture("TEST_PRODUCT_ZIP"), lazy_fixture("TEST_MAPPING"), ".zarr", EOZarrStore, 1, {}),
     ],
 )
 def test_convert_test_mapping(

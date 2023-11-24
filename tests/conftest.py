@@ -229,27 +229,27 @@ def S3_SR_2_LAN_HY_MAPPING(MAPPING_FOLDER: str):
     return os.path.join(MAPPING_FOLDER, "S3_SRA_HY_L2H_mapping.json")
 
 
+@pytest.fixture
+def TEST_MAPPING(MAPPING_FOLDER: str):
+    """Path to the S3 OL LEVEL 1 mapping"""
+    return os.path.join(MAPPING_FOLDER, "S3_OL_1_mapping.json")
+
+
 # ----------------------------------#
 # ------------ PRODUCT -------------#
 # ----------------------------------#
 
 
-@glob_fixture("S3A_OL_1*SAFE")
+@glob_fixture("S3A_OL_1*.SEN3")
 def TEST_PRODUCT(request):
     """Path to a legacy S3 OL 1 product"""
     return request.param
 
 
-@glob_fixture("S3A_OL_1*zip", protocols=["zip"])
+@glob_fixture("S3A_OL_1*.zip", protocols=["zip"])
 def TEST_PRODUCT_ZIP(request):
     """Path to a legacy zipped S3 OL 1 product"""
     return request.param
-
-
-@pytest.fixture
-def TEST_MAPPING(MAPPING_FOLDER: str):
-    """Path to the S3 OL LEVEL 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S3_OL_1_mapping.json")
 
 
 # ############# Level 0 - S1, S2, S3 ##############

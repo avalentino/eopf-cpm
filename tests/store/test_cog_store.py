@@ -41,7 +41,7 @@ def test_patch_cog_store(store_cls: type[EOCogStore], format_file: str):
         patch("xarray.DataArray.rio.to_raster") as mock_raster,
         patch("eopf.store.netcdf.EONetCDFStore.__setitem__") as mock_netcdf,
     ):
-        with cog.open(mode=OpeningMode.CREATE):
+        with cog.open(mode=OpeningMode.CREATE_OVERWRITE):
             cog["var1"] = EOVariable(data=xarray.DataArray(data_val, coords={"x": coord_a, "y": coord_b}))
             assert mock_raster.call_count == 1
             cog["group0"] = EOGroup(
@@ -122,10 +122,10 @@ def test_write_cog(OUTPUT_DIR):
 @pytest.mark.parametrize(
     "store, path, storage_options",
     [
-        (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG", S3_CONFIG_REAL),
+        (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG.cogs", S3_CONFIG_REAL),
     ],
 )
-def test_s3_reading_cog_store(dask_client_all, store: type, path: str, storage_options: dict[str, Any]):
+def test_s3_reading_cog_store(dask_context, store: type, path: str, storage_options: dict[str, Any]):
     cog_store = store
     product = EOProduct("s3_test_product", storage_driver=cog_store, url=path)
     with product.open(storage_options=storage_options):

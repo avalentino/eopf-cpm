@@ -385,7 +385,7 @@ def test_write_product(product):
     ):
         product.write()
 
-    assert mock_method.call_count == 22
+    assert mock_method.call_count == 21
     assert product._store is not None, "store must be set"
 
     product._store = None

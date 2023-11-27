@@ -33,6 +33,7 @@ def test_empty_product(EMBEDED_TEST_DATA_FOLDER):
 
     test = Test()
     from dask.distributed import Client
+
     client = Client()
     print(client.dashboard_link)
     urls = [filepath] * 5

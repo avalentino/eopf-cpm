@@ -51,11 +51,6 @@ _FILES = {
 }
 
 
-@pytest.fixture
-def FOLDER_WITH_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
-    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "config")
-
-
 # needed because Netcdf4 have no convenience way to test without create a file ...
 @pytest.fixture(autouse=True)
 def setup_and_cleanup_files(FOLDER_WITH_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
@@ -555,7 +550,7 @@ def test_zarr_open_on_different_fs(
             + "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip",
             dict(s3=S3_CONFIG_REAL),
         ),
-        (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG", S3_CONFIG_REAL),
+        (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG.cogs", S3_CONFIG_REAL),
     ],
 )
 def test_read_real_s3(dask_context, store: Type[EOProductStore], path: str, open_kwargs: dict[str, Any]):
@@ -573,7 +568,7 @@ def test_read_real_s3(dask_context, store: Type[EOProductStore], path: str, open
     [
         (
             EOZarrStore,
-            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test_nothere.zip",
+            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test_nothere.zarr.zip",
             dict(S3_CONFIG_REAL),
         ),
         (
@@ -588,7 +583,7 @@ def test_read_real_s3(dask_context, store: Type[EOProductStore], path: str, open
         ),
         (
             EONetCDFStore,
-            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_netcdf_test_nothere.zip",
+            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_netcdf_test_nothere.nc.zip",
             dict(S3_CONFIG_REAL),
         ),
         (
@@ -600,12 +595,12 @@ def test_read_real_s3(dask_context, store: Type[EOProductStore], path: str, open
         ),
         (
             EOCogStore,
-            f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG_nothere",
+            f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG_nothere.cogs",
             dict(S3_CONFIG_REAL),
         ),
         (
             EOCogStore,
-            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG_nothere.zip",
+            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG_nothere.cogs.zip",
             dict(S3_CONFIG_REAL),
         ),
     ],

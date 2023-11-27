@@ -39,6 +39,9 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         url to the target store
     """
 
+    URL_VALIDITY_DESCRIPTION = ""
+    PRODUCT_VALIDITY_DESCRIPTION = ""
+
     sep: str = "/"
     # attrs used for conveting form zarr to safe
     _reconversion_attrs: Any = None
@@ -60,7 +63,8 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         self._mode: Optional[OpeningMode] = None
         if not self.is_valid_url(url):
             raise EOStoreInvalidPathError(
-                f"{url} is no a valid filename for store {self.__class__.__name__}" f", check filename and extension"
+                f"{url} is no a valid filename for store {self.__class__.__name__}"
+                f", check filename and extension, requested : {self.URL_VALIDITY_DESCRIPTION}"
             )
 
     def __del__(self) -> None:

@@ -1,6 +1,6 @@
 import warnings
 from types import MappingProxyType
-from typing import TYPE_CHECKING, Iterable, Optional, Union, Tuple, Any
+from typing import TYPE_CHECKING, Any, Iterable, Optional, Tuple, Union
 
 from xarray.backends import zarr
 

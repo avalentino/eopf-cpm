@@ -79,6 +79,9 @@ class EOSafeStore(EOProductStore):
     zarr.storage
     """
 
+    URL_VALIDITY_DESCRIPTION = "Filename with .SAFE extension, .SEN3 extension, S2 L0 DS Pattern or S3 pattern"
+    PRODUCT_VALIDITY_DESCRIPTION = "Folder with .SAFE extension, .SEN3 extension, S2 L0 DS Pattern or S3 pattern"
+
     sep = "/"
     DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST: list[tuple[str, Callable[[EOObject, Any], EOObject]]] = [
         ("attributes", transformation_attributes),

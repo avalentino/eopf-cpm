@@ -219,9 +219,12 @@ class EOProduct(EOGroup):
             if self.store.status == StorageStatus.CLOSE:
                 raise StoreNotOpenError("Store must be open to write the EOProduct")
             self.store.write_attrs("", attrs=self.attrs)
-            super().write()
+            # then go for sub groups and sub variables
+            for name in self:
+                self[name].write()
             # Do some finalization on store level in case of asynchrnuous stuff ( delayed)
             self.store.write()
+            self._dirty = False
         else:
             warnings.warn("Can't write a product not in compatible mode")
 

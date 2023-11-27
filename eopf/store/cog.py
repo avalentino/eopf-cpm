@@ -46,6 +46,9 @@ warnings.filterwarnings("ignore", category=rasterio.errors.NotGeoreferencedWarni
 @EOStoreFactory.register_store("cogs")
 class EOCogStore(EOProductStore):
 
+    URL_VALIDITY_DESCRIPTION = "filename with .cogs or .cogs.zip extension"
+    PRODUCT_VALIDITY_DESCRIPTION = "Folder with .cogs extension of file with .cogs.zip extension"
+
     # Wrapper class
     ATTRIBUTES_FILE_NAME = "attrs.json"
 
@@ -61,6 +64,12 @@ class EOCogStore(EOProductStore):
             self._sub_store = self._open_local(mode, **kwargs)
         super().open(mode)
         return self
+
+    def close(self) -> None:
+        """Close the store"""
+        if self._status != StorageStatus.CLOSE and self._sub_store is not None:
+            self._sub_store.close()
+        super().close()
 
     def _open_local(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOCogStoreLOCAL":
         sub_store = EOCogStoreLOCAL(self.url)
@@ -176,6 +185,9 @@ class EOCogStore(EOProductStore):
 
 class EOCogStoreCloud(EOProductStore):
 
+    URL_VALIDITY_DESCRIPTION = "filename with .cogs or .cogs.zip extension"
+    PRODUCT_VALIDITY_DESCRIPTION = "Folder with .cogs extension of file with .cogs.zip extension"
+
     # Wrapper class
     ATTRIBUTES_FILE_NAME = "attrs.json"
 
@@ -222,15 +234,35 @@ class EOCogStoreCloud(EOProductStore):
         if self.url.startswith("zip"):
             # for ZIP, opened with a dict(s3=credentials)
             self._url_stripped = self.url.replace("zip::", "")
-            self._fsspec_handle = fsspec.open(self.url, mode.value, s3=self._storage_options, use_ssl=False)
+            self._fsspec_handle = fsspec.open(
+                self.url, mode.value.file_opening_mode, s3=self._storage_options, use_ssl=False
+            )
             self._is_zip = True
         else:
             # For standard storage, opened with a hasable dict.
-            self._fsspec_handle = fsspec.open(self.url, mode.value, **self._storage_options, use_ssl=False)
+            self._fsspec_handle = fsspec.open(
+                self.url, mode.value.file_opening_mode, **self._storage_options, use_ssl=False
+            )
         # Get mapper
         self._mapper = self._fsspec_handle.fs.get_mapper(self._fsspec_handle.path)
         super().open(mode)
         return self
+
+    def close(self) -> None:
+        if self.status == StorageStatus.OPEN:
+            if self._fsspec_handle is not None and self._mapper is not None:
+                self._mapper.clear()
+                self._mapper.fs = None
+                self._mapper = None
+                self._fsspec_handle.close()
+                del self._fsspec_handle
+                self._fsspec_handle = None
+            self._mapper = None
+            self._fsspec_handle = None
+            self._raster_env = None
+            self._session = None
+
+        super().close()
 
     def is_group(self, path: str) -> bool:
         if self.status == StorageStatus.CLOSE:
@@ -448,6 +480,9 @@ class EOCogStoreLOCAL(EOProductStore):
     url: str
         path or url to access
     """
+
+    URL_VALIDITY_DESCRIPTION = "filename with .cogs or .cogs.zip extension"
+    PRODUCT_VALIDITY_DESCRIPTION = "Folder with .cogs extension of file with .cogs.zip extension"
 
     sep = "/"
     attributes_file_name = "attrs.json"

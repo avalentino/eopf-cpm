@@ -21,10 +21,10 @@ from eopf.triggering.parser.workflow import EOProcessorWorkFlow
 
 
 @pytest.fixture
-def fake_kafka_consumer(TRIGGER_JSON_FILE):
+def fake_kafka_consumer(TRIGGER_JSON_FILE_FILLED):
     """This mock Kafka consumer returns a record with the json file as payload."""
 
-    with open(TRIGGER_JSON_FILE) as f:
+    with open(TRIGGER_JSON_FILE_FILLED) as f:
         data = json.load(f)
 
     class FakeKafkaConsumer:
@@ -84,10 +84,10 @@ def client():
     "args, match_output",
     [(["local"], r"Server return status code [0-9]{3} with content: .*"), (["local"], r"Run with .*")],
 )
-def test_cli_trigger(server, TRIGGER_JSON_FILE, args, match_output):
+def test_cli_trigger(server, TRIGGER_JSON_FILE_FILLED, args, match_output):
     runner = CliRunner()
     with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value=init_product("")):
-        r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_JSON_FILE]))
+        r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_JSON_FILE_FILLED]))
 
     print(r.output)
     print(r.exception)
@@ -97,7 +97,7 @@ def test_cli_trigger(server, TRIGGER_JSON_FILE, args, match_output):
 
 
 @pytest.mark.unit
-def test_kafka_send(TRIGGER_JSON_FILE):
+def test_kafka_send(TRIGGER_JSON_FILE_FILLED):
     """This test mocks Kafka to test the Kafka trigger sending a message.
 
     This way the code can be tested without actually needing a running Kafka instance.
@@ -110,7 +110,7 @@ def test_kafka_send(TRIGGER_JSON_FILE):
         mock.patch("aiokafka.AIOKafkaProducer.stop") as stop,
         mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value=init_product("")),
     ):
-        runner.invoke(EOCLITrigger(), args=f"kafka {TRIGGER_JSON_FILE}")
+        runner.invoke(EOCLITrigger(), args=f"kafka {TRIGGER_JSON_FILE_FILLED}")
     assert start.call_count == 1
     assert send.call_count == 1
     assert stop.call_count == 1
@@ -141,8 +141,8 @@ def test_kafka_consume(fake_kafka_consumer):
 
 
 @pytest.mark.unit
-def test_web_trigger(client, TRIGGER_JSON_FILE):
-    with open(TRIGGER_JSON_FILE) as f:
+def test_web_trigger(client, TRIGGER_JSON_FILE_FILLED):
+    with open(TRIGGER_JSON_FILE_FILLED) as f:
         data = json.load(f)
     with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value=init_product("")):
         r = client.post("/run", json=data)

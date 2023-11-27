@@ -2842,7 +2842,6 @@
                 ]
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "ancillary_variables": "lambda0",
                 "long_name": "relative spectral covariance matrix"
             }

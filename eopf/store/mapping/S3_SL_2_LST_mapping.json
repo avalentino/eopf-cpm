@@ -1927,7 +1927,7 @@
             "attributes": {
                 "_FillValue": "NaN",
                 "long_name": "fractional cloud cover from ECMWF parameter 164 at synoptic time",
-                "standard_name": "cloud_area_fraction"
+                "standard_name": "cloud_area_fraction",
                 "short_name": "cloud_fraction_tp",
                 "dimensions": "rows_tp columns_tp",
                 "coordinates": "latitude_tp longitude_tp",
@@ -3115,7 +3115,7 @@
                 "_FillValue": -9223372036854775808,
                 "long_name": "time at which the sub-satellite point crosses the image row",
                 "standard_name": "time",
-                "units": "microseconds since 2000-01-01T00:00:00Z"
+                "units": "microseconds since 2000-01-01T00:00:00Z",
                 "dtype": "<i8",
                 "short_name": "time_stamp_i",
                 "dimensions": "rows_in"

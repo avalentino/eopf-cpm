@@ -176,7 +176,7 @@ class EOZarrAccessor(EOAccessor):
         for group_path, attrs in self._waiting_attrs.items():
             if EOVarScaleMaskConfig.FILL_ATTR in attrs:
                 self._root[group_path].fill_value = convert_to_native(  # type: ignore[index]
-                    attrs[EOVarScaleMaskConfig.FILL_ATTR]
+                    attrs[EOVarScaleMaskConfig.FILL_ATTR],
                 )
             self._root[group_path].attrs.update(convert_to_native(attrs))  # type: ignore[index]
         self._delayed_list = []

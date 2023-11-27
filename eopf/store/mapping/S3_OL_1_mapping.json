@@ -19,7 +19,9 @@
                 ]
             },
             "attributes": {
-                "long_name": "rows of images"
+                "long_name": "rows of images",
+                "short_name": "rows",
+                "dimensions": "rows"
             }
         },
         {
@@ -33,7 +35,9 @@
                 ]
             },
             "attributes": {
-                "long_name": "columns of images"
+                "long_name": "columns of images",
+                "short_name": "columns",
+                "dimensions": "columns"
             }
         },
         {
@@ -47,7 +51,9 @@
                 ]
             },
             "attributes": {
-                "long_name": "rows of tie point grid"
+                "long_name": "rows of tie point grid",
+                "short_name": "tp_rows",
+                "dimensions": "tp_rows"
             }
         },
         {
@@ -61,7 +67,9 @@
                 ]
             },
             "attributes": {
-                "long_name": "columns of tie point grid"
+                "long_name": "columns of tie point grid",
+                "short_name": "tp_columns",
+                "dimensions": "tp_columns"
             }
         },
         {
@@ -75,7 +83,9 @@
                 ]
             },
             "attributes": {
-                "long_name": "spectral bands"
+                "long_name": "spectral bands",
+                "short_name": "bands",
+                "dimensions": "bands"
             }
         },
         {
@@ -89,7 +99,9 @@
                 ]
             },
             "attributes": {
-                "long_name": "instrument detectors"
+                "long_name": "instrument detectors",
+                "short_name": "detectors",
+                "dimensions": "detectors"
             }
         },
         {
@@ -106,12 +118,14 @@
             "attributes": {
                 "_FillValue": -2147483648,
                 "long_name": "DEM corrected latitude",
+                "short_name": "latitude",
+                "dimensions": "rows columns",
                 "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
                 "valid_min": -90000000,
-                "dtype": "<f8"
+                "dtype": "<i8"
             }
         },
         {
@@ -128,12 +142,14 @@
             "attributes": {
                 "_FillValue": -2147483648,
                 "long_name": "DEM corrected longitude",
+                "short_name": "longitude",
+                "dimensions": "rows columns",
                 "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
                 "valid_min": -180000000,
-                "dtype": "<f8"
+                "dtype": "<i8"
             }
         },
         {
@@ -148,9 +164,12 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -1,
+                "_FillValue": 9999,
                 "coordinates": "latitude longitude",
-                "long_name": "detector index",
+                "long_name": "detector index for each pixel",
+                "short_name": "detector_index",
+                "dimensions": "rows columns",
+                "dtype": "<u2",
                 "valid_max": 3699,
                 "valid_min": 0
             }
@@ -166,24 +185,30 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -1,
-                "long_name": "Elapsed time since 01 Jan 2000 0h",
+                "_FillValue": 9999,
+                "long_name": "elapsed time since 01 Jan 2000 00:00:00 as time stamp for each row",
                 "standard_name": "time",
-                "units": "microseconds since 2000-01-01 00:00:00"
+                "units": "microseconds",
+                "short_name": "row_time",
+                "dimensions": "rows",
+                "dtype": "<u4"
             }
         },
         {
-            "short_name": "wind_vector",
-            "target_path": "/coordinates/tiepoint_grid/wind_vector",
+            "short_name": "wind_vector_dim",
+            "target_path": "/coordinates/tiepoint_grid/wind_vector_dim",
             "source_path": "tie_meteo.nc:wind_vectors",
             "item_format": "netcdf-dimension",
             "parameters": {
                 "dimensions": [
-                    "wind_vector"
+                    "wind_vector_dim"
                 ]
             },
             "attributes": {
-                "long_name": "coordinates of wind vector"
+                "long_name": "dimensions of horizontal wind vector",
+                "short_name": "wind_vector_dim",
+                "dimensions": "wind_vector_dim",
+                "dtype": "<u1"
             }
         },
         {
@@ -206,12 +231,14 @@
             "attributes": {
                 "_FillValue": -2147483648,
                 "long_name": "latitude of tie points",
+                "short_name": "tp_latitude",
+                "dimensions": "tp_rows tp_columns"
                 "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
                 "valid_min": -90000000,
-                "dtype": "<f8"
+                "dtype": "<i8"
             }
         },
         {
@@ -225,7 +252,10 @@
                 ]
             },
             "attributes": {
-                "long_name": "coordinates of the vertical temperature profile "
+                "long_name": "coordinates of the vertical temperature profile",
+                "short_name": "pressure_level",
+                "dimensions": "pressure_level",
+                "dtype": "<u1"
             }
         },
         {
@@ -239,7 +269,10 @@
                 ]
             },
             "attributes": {
-                "long_name": "maximum removed pixels per line"
+                "long_name": "maximum removed pixels per line",
+                "short_name": "removed_pixels",
+                "dimensions": "removed_pixels",
+                "dtype": "<u1"
             }
         },
         {
@@ -262,12 +295,14 @@
             "attributes": {
                 "_FillValue": -2147483648,
                 "long_name": "longitude of tie points",
+                "short_name": "tp_longitude",
+                "dimensions": "tp_rows tp_columns",
                 "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
                 "valid_min": -180000000,
-                "dtype": "<f8"
+                "dtype": "<i8"
             }
         },
         {
@@ -285,12 +320,14 @@
             "attributes": {
                 "_FillValue": -2147483648,
                 "long_name": "DEM corrected latitude for removed pixels",
+                "short_name": "orphan_latitude",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
                 "valid_min": -90000000,
-                "dtype": "<f8"
+                "dtype": "<i8"
             }
         },
         {
@@ -308,12 +345,14 @@
             "attributes": {
                 "_FillValue": -2147483648,
                 "long_name": "DEM corrected longitude for removed pixels",
+                "short_name": "orphan_longitude",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
                 "valid_min": -180000000,
-                "dtype": "<f8"
+                "dtype": "<i8"
             }
         },
         {
@@ -332,6 +371,9 @@
                 "_FillValue": -1,
                 "coordinates": "latitude longitude",
                 "long_name": "detector index for removed pixels",
+                "short_name": "orphan_detector_index",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<u2",
                 "valid_max": 3699,
                 "valid_min": 0
             }
@@ -350,14 +392,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa01_radiance_unc",
                 "coordinates": "latitude longitude",
                 "long_name": "TOA radiance for OLCI acquisition band 01",
+                "short_name": "oa01_radiance",
+                "dimensions": "rows columns",
                 "scale_factor": 0.01394646,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -374,14 +417,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa02_radiance_unc",
                 "coordinates": "latitude longitude",
                 "long_name": "TOA radiance for OLCI acquisition band 02",
+                "short_name": "oa02_radiance",
+                "dimensions": "rows columns",
                 "scale_factor": 0.01338726,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -398,14 +442,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa03_radiance_unc",
                 "coordinates": "latitude longitude",
                 "long_name": "TOA radiance for OLCI acquisition band 03",
+                "short_name": "oa03_radiance",
+                "dimensions": "rows columns",
                 "scale_factor": 0.01214812,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -422,14 +467,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa04_radiance_unc",
                 "coordinates": "latitude longitude",
                 "long_name": "TOA radiance for OLCI acquisition band 04",
+                "short_name": "oa04_radiance",
+                "dimensions": "rows columns",
                 "scale_factor": 0.01151982,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -446,14 +492,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa05_radiance_unc",
                 "coordinates": "latitude longitude",
                 "long_name": "TOA radiance for OLCI acquisition band 05",
+                "short_name": "oa05_radiance",
+                "dimensions": "rows columns",
                 "scale_factor": 0.01009526,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -470,14 +517,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa06_radiance_unc",
                 "coordinates": "latitude longitude",
                 "long_name": "TOA radiance for OLCI acquisition band 06",
+                "short_name": "oa06_radiance",
+                "dimensions": "rows columns",
                 "scale_factor": 0.0123538,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -494,14 +542,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa07_radiance_unc",
                 "coordinates": "latitude longitude",
                 "long_name": "TOA radiance for OLCI acquisition band 07",
+                "short_name": "oa07_radiance",
+                "dimensions": "rows columns",
                 "scale_factor": 0.00879161,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -518,14 +567,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa08_radiance_unc",
                 "coordinates": "latitude longitude",
                 "long_name": "TOA radiance for OLCI acquisition band 08",
+                "short_name": "oa08_radiance",
+                "dimensions": "rows columns",
                 "scale_factor": 0.00876539,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -542,14 +592,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa09_radiance_unc",
                 "coordinates": "latitude longitude",
                 "long_name": "TOA radiance for OLCI acquisition band 09",
+                "short_name": "oa09_radiance",
+                "dimensions": "rows columns",
                 "scale_factor": 0.0095103,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -566,14 +617,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa10_radiance_unc",
                 "coordinates": "latitude longitude",
                 "long_name": "TOA radiance for OLCI acquisition band 10",
+                "short_name": "oa10_radiance",
+                "dimensions": "rows columns",
                 "scale_factor": 0.00773378,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -590,14 +642,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa11_radiance_unc",
                 "coordinates": "latitude longitude",
                 "long_name": "TOA radiance for OLCI acquisition band 11",
+                "short_name": "oa11_radiance",
+                "dimensions": "rows columns",
                 "scale_factor": 0.00675523,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -614,14 +667,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa12_radiance_unc",
                 "coordinates": "latitude longitude",
                 "long_name": "TOA radiance for OLCI acquisition band 12",
+                "short_name": "oa12_radiance",
+                "dimensions": "rows columns",
                 "scale_factor": 0.0071996,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -638,14 +692,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa13_radiance_unc",
                 "coordinates": "latitude longitude",
                 "long_name": "TOA radiance for OLCI acquisition band 13",
+                "short_name": "oa13_radiance",
+                "dimensions": "rows columns",
                 "scale_factor": 0.00749684,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -662,14 +717,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa14_radiance_unc",
                 "coordinates": "latitude longitude",
                 "long_name": "TOA radiance for OLCI acquisition band 14",
+                "short_name": "oa14_radiance",
+                "dimensions": "rows columns",
                 "scale_factor": 0.0086512,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -686,14 +742,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa15_radiance_unc",
                 "coordinates": "latitude longitude",
                 "long_name": "TOA radiance for OLCI acquisition band 15",
+                "short_name": "oa15_radiance",
+                "dimensions": "rows columns",
                 "scale_factor": 0.00526779,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -710,14 +767,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa16_radiance_unc",
                 "coordinates": "latitude longitude",
                 "long_name": "TOA radiance for OLCI acquisition band 16",
+                "short_name": "oa16_radiance",
+                "dimensions": "rows columns",
                 "scale_factor": 0.00530267,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -734,14 +792,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa17_radiance_unc",
                 "coordinates": "latitude longitude",
                 "long_name": "TOA radiance for OLCI acquisition band 17",
+                "short_name": "oa17_radiance",
+                "dimensions": "rows columns",
                 "scale_factor": 0.00493004,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -758,14 +817,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa18_radiance_unc",
                 "coordinates": "latitude longitude",
                 "long_name": "TOA radiance for OLCI acquisition band 18",
+                "short_name": "oa18_radiance",
+                "dimensions": "rows columns",
                 "scale_factor": 0.00549962,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -782,14 +842,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa19_radiance_unc",
                 "coordinates": "latitude longitude",
                 "long_name": "TOA radiance for OLCI acquisition band 19",
+                "short_name": "oa19_radiance",
+                "dimensions": "rows columns",
                 "scale_factor": 0.00502847,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -806,14 +867,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa20_radiance_unc",
                 "coordinates": "latitude longitude",
                 "long_name": "TOA radiance for OLCI acquisition band 20",
+                "short_name": "oa20_radiance",
+                "dimensions": "rows columns",
                 "scale_factor": 0.00326378,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -830,14 +892,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa21_radiance_unc",
                 "coordinates": "latitude longitude",
                 "long_name": "TOA radiance for OLCI acquisition band 21",
+                "short_name": "oa21_radiance",
+                "dimensions": "rows columns",
                 "scale_factor": 0.00324118,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -855,14 +918,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa01_radiance_unc",
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "radiance for removed pixels for OLCI acquisition band 01",
+                "long_name": "radiance in removed pixels for OLCI acquisition band 01",
+                "short_name": "orphan_01_radiance",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 0.01394646,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -880,14 +944,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa02_radiance_unc",
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "radiance for removed pixels for OLCI acquisition band 02",
+                "long_name": "radiance in removed pixels for OLCI acquisition band 02",
+                "short_name": "orphan_02_radiance",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 0.01338726,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -905,14 +970,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa03_radiance_unc",
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "radiance for removed pixels for OLCI acquisition band 03",
+                "long_name": "radiance in removed pixels for OLCI acquisition band 03",
+                "short_name": "orphan_03_radiance",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 0.01214812,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -930,14 +996,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa04_radiance_unc",
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "radiance for removed pixels for OLCI acquisition band 04",
+                "long_name": "radiance in removed pixels for OLCI acquisition band 04",
+                "short_name": "orphan_04_radiance",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 0.01151982,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -955,14 +1022,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa05_radiance_unc",
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "radiance for removed pixels for OLCI acquisition band 05",
+                "long_name": "radiance in removed pixels for OLCI acquisition band 05",
+                "short_name": "orphan_05_radiance",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 0.01009526,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -980,14 +1048,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa06_radiance_unc",
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "radiance for removed pixels for OLCI acquisition band 06",
+                "long_name": "radiance in removed pixels for OLCI acquisition band 06",
+                "short_name": "orphan_06_radiance",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 0.0123538,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -1005,14 +1074,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa07_radiance_unc",
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "radiance for removed pixels for OLCI acquisition band 07",
+                "long_name": "radiance in removed pixels for OLCI acquisition band 07",
+                "short_name": "orphan_07_radiance",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 0.00879161,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -1030,14 +1100,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa08_radiance_unc",
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "radiance for removed pixels for OLCI acquisition band 08",
+                "long_name": "radiance in removed pixels for OLCI acquisition band 08",
+                "short_name": "orphan_08_radiance",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 0.00876539,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -1055,14 +1126,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa09_radiance_unc",
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "radiance for removed pixels for OLCI acquisition band 09",
+                "long_name": "radiance in removed pixels for OLCI acquisition band 09",
+                "short_name": "orphan_09_radiance",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 0.0095103,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -1080,14 +1152,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa10_radiance_unc",
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "radiance for removed pixels for OLCI acquisition band 10",
+                "long_name": "radiance in removed pixels for OLCI acquisition band 10",
+                "short_name": "orphan_10_radiance",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 0.00773378,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -1105,14 +1178,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa11_radiance_unc",
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "radiance for removed pixels for OLCI acquisition band 11",
+                "long_name": "radiance in removed pixels for OLCI acquisition band 11",
+                "short_name": "orphan_11_radiance",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 0.00675523,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -1130,14 +1204,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa12_radiance_unc",
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "radiance for removed pixels for OLCI acquisition band 12",
+                "long_name": "radiance in removed pixels for OLCI acquisition band 12",
+                "short_name": "orphan_12_radiance",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 0.0071996,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -1155,14 +1230,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa13_radiance_unc",
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "radiance for removed pixels for OLCI acquisition band 13",
+                "long_name": "radiance in removed pixels for OLCI acquisition band 13",
+                "short_name": "orphan_13_radiance",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 0.00749684,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -1180,14 +1256,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa14_radiance_unc",
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "radiance for removed pixels for OLCI acquisition band 14",
+                "long_name": "radiance in removed pixels for OLCI acquisition band 14",
+                "short_name": "orphan_14_radiance",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 0.0086512,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -1205,14 +1282,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa15_radiance_unc",
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "radiance for removed pixels for OLCI acquisition band 15",
+                "long_name": "radiance in removed pixels for OLCI acquisition band 15",
+                "short_name": "orphan_15_radiance",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 0.00526779,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -1230,14 +1308,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa16_radiance_unc",
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "radiance for removed pixels for OLCI acquisition band 16",
+                "long_name": "radiance in removed pixels for OLCI acquisition band 16",
+                "short_name": "orphan_16_radiance",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 0.00530267,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -1255,14 +1334,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa17_radiance_unc",
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "radiance for removed pixels for OLCI acquisition band 17",
+                "long_name": "radiance in removed pixels for OLCI acquisition band 17",
+                "short_name": "orphan_17_radiance",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 0.00493004,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -1280,14 +1360,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa18_radiance_unc",
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "radiance for removed pixels for OLCI acquisition band 18",
+                "long_name": "radiance in removed pixels for OLCI acquisition band 18",
+                "short_name": "orphan_18_radiance",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 0.00549962,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -1305,14 +1386,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa19_radiance_unc",
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "radiance for removed pixels for OLCI acquisition band 19",
+                "long_name": "radiance in removed pixels for OLCI acquisition band 19",
+                "short_name": "orphan_19_radiance",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 0.00502847,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -1330,14 +1412,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa20_radiance_unc",
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "radiance for removed pixels for OLCI acquisition band 20",
+                "long_name": "radiance in removed pixels for OLCI acquisition band 20",
+                "short_name": "orphan_20_radiance",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 0.00326378,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -1355,14 +1438,15 @@
             "attributes": {
                 "_FillValue": 65535,
                 "add_offset": 0.0,
-                "ancillary_variables": "oa21_radiance_unc",
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "radiance for removed pixels for OLCI acquisition band 21",
+                "long_name": "radiance in removed pixels for OLCI acquisition band 21",
+                "short_name": "orphan_21_radiance",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 0.00324118,
                 "units": "mW.m-2.sr-1.nm-1",
                 "valid_max": 65534,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -1413,7 +1497,10 @@
                     1
                 ],
                 "flag_meanings": "land coastline fresh_inland_water tidal_region bright straylight_risk invalid cosmetic duplicated sunglint_risk dubious saturated@Oa01 saturated@Oa02 saturated@Oa03 saturated@Oa04 saturated@Oa05 saturated@Oa06 saturated@Oa07 saturated@Oa08 saturated@Oa09 saturated@Oa10 saturated@Oa11 saturated@Oa12 saturated@Oa13 saturated@Oa14 saturated@Oa15 saturated@Oa16 saturated@Oa17 saturated@Oa18 saturated@Oa19 saturated@Oa20 saturated@Oa21",
-                "long_name": "Classification and quality flags"
+                "long_name": "classification and quality flags",
+                "short_name": "quality_flags",
+                "dimensions": "rows columns",
+                "dtype": "<u4"
             }
         },
         {
@@ -1465,7 +1552,10 @@
                     1
                 ],
                 "flag_meanings": "land coastline fresh_inland_water tidal_region bright straylight_risk invalid cosmetic duplicated sun-glint_risk dubious saturated@Oa01 saturated@Oa02 saturated@Oa03 saturated@Oa04 saturated@Oa05 saturated@Oa06 saturated@Oa07 saturated@Oa08 saturated@Oa09 saturated@Oa10 saturated@Oa11 saturated@Oa12 saturated@Oa13 saturated@Oa14 saturated@Oa15 saturated@Oa16 saturated@Oa17 saturated@Oa18 saturated@Oa19 saturated@Oa20 saturated@Oa21",
-                "long_name": "Classification and quality flags for removed pixels"
+                "long_name": "classification and quality flags for removed pixels",
+                "short_name": "orphan_quality_flags",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<u4"
             }
         },
         {
@@ -1484,7 +1574,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.193583,
                 "coordinates": "latitude longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for OLCI acquisition band 01",
+                "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 01",
+                "short_name": "oa01_radiance_unc",
+                "dimensions": "rows columns",
+                "dtype": "<u1",
                 "scale_factor": 0.005472,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1507,7 +1600,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.215237,
                 "coordinates": "latitude longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for OLCI acquisition band 02",
+                "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 02",
+                "short_name": "oa02_radiance_unc",
+                "dimensions": "rows columns",
+                "dtype": "<u1",
                 "scale_factor": 0.005103,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1530,7 +1626,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.271474,
                 "coordinates": "latitude longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for OLCI acquisition band 03",
+                "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 03",
+                "short_name": "oa03_radiance_unc",
+                "dimensions": "rows columns",
+                "dtype": "<u1",
                 "scale_factor": 0.005387,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1553,7 +1652,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.309644,
                 "coordinates": "latitude longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for OLCI acquisition band 04",
+                "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 04",
+                "short_name": "oa04_radiance_unc",
+                "dimensions": "rows columns",
+                "dtype": "<u1",
                 "scale_factor": 0.005244,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1576,7 +1678,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.370684,
                 "coordinates": "latitude longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for OLCI acquisition band 05",
+                "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 05",
+                "short_name": "oa05_radiance_unc",
+                "dimensions": "rows columns",
+                "dtype": "<u1",
                 "scale_factor": 0.005743,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1599,7 +1704,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.444358,
                 "coordinates": "latitude longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for OLCI acquisition band 06",
+                "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 06",
+                "short_name": "oa06_radiance_unc",
+                "dimensions": "rows columns",
+                "dtype": "<u1",
                 "scale_factor": 0.006068,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1622,7 +1730,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.572183,
                 "coordinates": "latitude longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for OLCI acquisition band 07",
+                "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 07",
+                "short_name": "oa07_radiance_unc",
+                "dimensions": "rows columns",
+                "dtype": "<u1",
                 "scale_factor": 0.006867,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1645,7 +1756,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.670704,
                 "coordinates": "latitude longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for OLCI acquisition band 08",
+                "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 08",
+                "short_name": "oa08_radiance_unc",
+                "dimensions": "rows columns",
+                "dtype": "<u1",
                 "scale_factor": 0.007137,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1668,7 +1782,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.621169,
                 "coordinates": "latitude longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for OLCI acquisition band 09",
+                "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 09",
+                "short_name": "oa09_radiance_unc",
+                "dimensions": "rows columns",
+                "dtype": "<u1",
                 "scale_factor": 0.00655,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1691,7 +1808,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.679264,
                 "coordinates": "latitude longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for OLCI acquisition band 10",
+                "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 10",
+                "short_name": "oa10_radiance_unc",
+                "dimensions": "rows columns",
+                "dtype": "<u1",
                 "scale_factor": 0.00678,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1714,7 +1834,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.737785,
                 "coordinates": "latitude longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for OLCI acquisition band 11",
+                "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 11",
+                "short_name": "oa11_radiance_unc",
+                "dimensions": "rows columns",
+                "dtype": "<u1",
                 "scale_factor": 0.007145,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1737,7 +1860,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.781871,
                 "coordinates": "latitude longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for OLCI acquisition band 12",
+                "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 12",
+                "short_name": "oa12_radiance_unc",
+                "dimensions": "rows columns",
+                "dtype": "<u1",
                 "scale_factor": 0.006775,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1760,7 +1886,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.722058,
                 "coordinates": "latitude longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for OLCI acquisition band 13",
+                "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 13",
+                "short_name": "oa13_radiance_unc",
+                "dimensions": "rows columns",
+                "dtype": "<u1",
                 "scale_factor": 0.005899,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1783,7 +1912,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.691792,
                 "coordinates": "latitude longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for OLCI acquisition band 14",
+                "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 14",
+                "short_name": "oa14_radiance_unc",
+                "dimensions": "rows columns",
+                "dtype": "<u1",
                 "scale_factor": 0.006148,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1806,7 +1938,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.722513,
                 "coordinates": "latitude longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for OLCI acquisition band 15",
+                "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 15",
+                "short_name": "oa15_radiance_unc",
+                "dimensions": "rows columns",
+                "dtype": "<u1",
                 "scale_factor": 0.006641,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1829,7 +1964,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.984846,
                 "coordinates": "latitude longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for OLCI acquisition band 16",
+                "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 16",
+                "short_name": "oa16_radiance_unc",
+                "dimensions": "rows columns",
+                "dtype": "<u1",
                 "scale_factor": 0.008099,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1852,7 +1990,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.987349,
                 "coordinates": "latitude longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for OLCI acquisition band 17",
+                "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 17",
+                "short_name": "oa17_radiance_unc",
+                "dimensions": "rows columns",
+                "dtype": "<u1",
                 "scale_factor": 0.00839,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1875,7 +2016,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.790826,
                 "coordinates": "latitude longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for OLCI acquisition band 18",
+                "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 18",
+                "short_name": "oa18_radiance_unc",
+                "dimensions": "rows columns",
+                "dtype": "<u1",
                 "scale_factor": 0.007825,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1898,7 +2042,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.83446,
                 "coordinates": "latitude longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for OLCI acquisition band 19",
+                "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 19",
+                "short_name": "oa19_radiance_unc",
+                "dimensions": "rows columns",
+                "dtype": "<u1",
                 "scale_factor": 0.007403,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1921,7 +2068,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.924365,
                 "coordinates": "latitude longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for OLCI acquisition band 20",
+                "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 20",
+                "short_name": "oa20_radiance_unc",
+                "dimensions": "rows columns",
+                "dtype": "<u1",
                 "scale_factor": 0.008166,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1944,7 +2094,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.592938,
                 "coordinates": "latitude longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for OLCI acquisition band 21",
+                "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 21",
+                "short_name": "oa21_radiance_unc",
+                "dimensions": "rows columns",
+                "dtype": "<u1",
                 "scale_factor": 0.005783,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1967,7 +2120,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.193583,
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for removed pixels for OLCI acquisition band 01",
+                "long_name": "log10 scaled radiometric uncertainty estimate for removed pixels for OLCI acquisition band 01",
+                "short_name": "orphan_01_radiance_unc",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<u1",
                 "scale_factor": 0.005472,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1990,7 +2146,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.215237,
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for removed pixels for OLCI acquisition band 02",
+                "long_name": "log10 scaled radiometric uncertainty estimate for removed pixels for OLCI acquisition band 02",
+                "short_name": "orphan_02_radiance_unc",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<u1",
                 "scale_factor": 0.005103,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -2013,7 +2172,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.271474,
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for removed pixels for OLCI acquisition band 03",
+                "long_name": "log10 scaled radiometric uncertainty estimate for removed pixels for OLCI acquisition band 03",
+                "short_name": "orphan_03_radiance_unc",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<u1",
                 "scale_factor": 0.005387,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -2030,7 +2192,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.309644,
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for removed pixels for OLCI acquisition band 04",
+                "long_name": "log10 scaled radiometric uncertainty estimate for removed pixels for OLCI acquisition band 04",
+                "short_name": "orphan_04_radiance_unc",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<u1",
                 "scale_factor": 0.005244,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -2054,7 +2219,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.370684,
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for removed pixels for OLCI acquisition band 05",
+                "long_name": "log10 scaled radiometric uncertainty estimate for removed pixels for OLCI acquisition band 05",
+                "short_name": "orphan_05_radiance_unc",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<u1",
                 "scale_factor": 0.005743,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -2077,7 +2245,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.444358,
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for removed pixels for OLCI acquisition band 06",
+                "long_name": "log10 scaled radiometric uncertainty estimate for removed pixels for OLCI acquisition band 06",
+                "short_name": "orphan_06_radiance_unc",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<u1",
                 "scale_factor": 0.006068,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -2100,7 +2271,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.572183,
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for removed pixels for OLCI acquisition band 07",
+                "long_name": "log10 scaled radiometric uncertainty estimate for removed pixels for OLCI acquisition band 07",
+                "short_name": "orphan_07_radiance_unc",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<u1",
                 "scale_factor": 0.006867,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -2123,7 +2297,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.670704,
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for removed pixels for OLCI acquisition band 08",
+                "long_name": "log10 scaled radiometric uncertainty estimate for removed pixels for OLCI acquisition band 08",
+                "short_name": "orphan_08_radiance_unc",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<u1",
                 "scale_factor": 0.007137,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -2146,7 +2323,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.621169,
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for removed pixels for OLCI acquisition band 09",
+                "long_name": "log10 scaled radiometric uncertainty estimate for removed pixels for OLCI acquisition band 09",
+                "short_name": "orphan_09_radiance_unc",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<u1",
                 "scale_factor": 0.00655,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -2169,7 +2349,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.679264,
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for removed pixels for OLCI acquisition band 10",
+                "long_name": "log10 scaled radiometric uncertainty estimate for removed pixels for OLCI acquisition band 10",
+                "short_name": "orphan_10_radiance_unc",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<u1",
                 "scale_factor": 0.00678,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -2192,7 +2375,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.737785,
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for removed pixels for OLCI acquisition band 11",
+                "long_name": "log10 scaled radiometric uncertainty estimate for removed pixels for OLCI acquisition band 11",
+                "short_name": "orphan_11_radiance_unc",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<u1",
                 "scale_factor": 0.007145,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -2215,7 +2401,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.781871,
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for removed pixels for OLCI acquisition band 12",
+                "long_name": "log10 scaled radiometric uncertainty estimate for removed pixels for OLCI acquisition band 12",
+                "short_name": "orphan_12_radiance_unc",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<u1",
                 "scale_factor": 0.006775,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -2238,7 +2427,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.722058,
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for removed pixels for OLCI acquisition band 13",
+                "long_name": "log10 scaled radiometric uncertainty estimate for removed pixels for OLCI acquisition band 13",
+                "short_name": "orphan_13_radiance_unc",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<u1",
                 "scale_factor": 0.005899,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -2261,7 +2453,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.691792,
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for removed pixels for OLCI acquisition band 14",
+                "long_name": "log10 scaled radiometric uncertainty estimate for removed pixels for OLCI acquisition band 14",
+                "short_name": "orphan_14_radiance_unc",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<u1",
                 "scale_factor": 0.006148,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -2278,7 +2473,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.722513,
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for removed pixels for OLCI acquisition band 15",
+                "long_name": "log10 scaled radiometric uncertainty estimate for removed pixels for OLCI acquisition band 15",
+                "short_name": "orphan_15_radiance_unc",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<u1",
                 "scale_factor": 0.006641,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -2302,7 +2500,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.984846,
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for removed pixels for OLCI acquisition band 16",
+                "long_name": "log10 scaled radiometric uncertainty estimate for removed pixels for OLCI acquisition band 16",
+                "short_name": "orphan_16_radiance_unc",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<u1",
                 "scale_factor": 0.008099,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -2325,7 +2526,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.987349,
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for removed pixels for OLCI acquisition band 17",
+                "long_name": "log10 scaled radiometric uncertainty estimate for removed pixels for OLCI acquisition band 17",
+                "short_name": "orphan_17_radiance_unc",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<u1",
                 "scale_factor": 0.00839,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -2348,7 +2552,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.790826,
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for removed pixels for OLCI acquisition band 18",
+                "long_name": "log10 scaled radiometric uncertainty estimate for removed pixels for OLCI acquisition band 18",
+                "short_name": "orphan_18_radiance_unc",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<u1",
                 "scale_factor": 0.007825,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -2371,7 +2578,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.83446,
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for removed pixels for OLCI acquisition band 19",
+                "long_name": "log10 scaled radiometric uncertainty estimate for removed pixels for OLCI acquisition band 19",
+                "short_name": "orphan_19_radiance_unc",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<u1",
                 "scale_factor": 0.007403,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -2394,7 +2604,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.924365,
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for removed pixels for OLCI acquisition band 20",
+                "long_name": "log10 scaled radiometric uncertainty estimate for removed pixels for OLCI acquisition band 20",
+                "short_name": "orphan_20_radiance_unc",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<u1",
                 "scale_factor": 0.008166,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -2417,7 +2630,10 @@
                 "_FillValue": 255,
                 "add_offset": -0.592938,
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "log10 scaled Radiometric Uncertainty Estimate for removed pixels for OLCI acquisition band 21",
+                "long_name": "log10 scaled radiometric uncertainty estimate for removed pixels for OLCI acquisition band 21",
+                "short_name": "orphan_21_radiance_unc",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<u1",
                 "scale_factor": 0.005783,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -2444,12 +2660,14 @@
             "attributes": {
                 "_FillValue": -2147483648,
                 "coordinates": "tp_latitude tp_longitude",
-                "long_name": "Observation (Viewing) Azimuth Angle",
+                "long_name": "observation (viewing) azimuth angle",
+                "short_name": "oaa",
+                "dimensions": "tp_rows tp_columns",
                 "scale_factor": 1e-06,
                 "units": "degrees",
                 "valid_max": 180000000,
                 "valid_min": -180000000,
-                "dtype": "<f8"
+                "dtype": "<i4"
             }
         },
         {
@@ -2472,12 +2690,14 @@
             "attributes": {
                 "_FillValue": 4294967295,
                 "coordinates": "tp_latitude tp_longitude",
-                "long_name": "Observation (Viewing) Zenith Angle",
+                "long_name": "observation (viewing) zenith angle",
+                "short_name": "oza",
+                "dimensions": "tp_rows tp_columns",
                 "scale_factor": 1e-06,
                 "units": "degrees",
                 "valid_max": 180000000,
                 "valid_min": 0,
-                "dtype": "<f8"
+                "dtype": "<i4"
             }
         },
         {
@@ -2500,12 +2720,14 @@
             "attributes": {
                 "_FillValue": -2147483648,
                 "coordinates": "tp_latitude tp_longitude",
-                "long_name": "Sun Azimuth Angle",
+                "long_name": "sun azimuth angle",
+                "short_name": "saa",
+                "dimensions": "tp_rows tp_columns",
                 "scale_factor": 1e-06,
                 "units": "degrees",
                 "valid_max": 180000000,
                 "valid_min": -180000000,
-                "dtype": "<f8"
+                "dtype": "<i4"
             }
         },
         {
@@ -2528,12 +2750,14 @@
             "attributes": {
                 "_FillValue": 4294967295,
                 "coordinates": "tp_latitude tp_longitude",
-                "long_name": "Sun Zenith Angle",
+                "long_name": "sun zenith angle",
+                "short_name": "sza",
+                "dimensions": "tp_rows tp_columns",
                 "scale_factor": 1e-06,
                 "units": "degrees",
                 "valid_max": 180000000,
                 "valid_min": 0,
-                "dtype": "<f8"
+                "dtype": "<i4"
             }
         },
         {
@@ -2550,11 +2774,14 @@
             "attributes": {
                 "_FillValue": -32768,
                 "coordinates": "latitude longitude",
-                "long_name": "DEM corrected altitude",
+                "long_name": "DEM corrected altitude of surface elevation above reference ellipsoid",
+                "short_name": "altitude",
+                "dimensions": "rows columns",
                 "standard_name": "altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -1000
+                "valid_min": -1000,
+                "dtype": "<i2"
             }
         },
         {
@@ -2590,13 +2817,15 @@
             },
             "attributes": {
                 "_FillValue": -1.0,
-                "ancillary_variables": "reference_pressure_level",
                 "coordinates": "pressure_level tp_latitude tp_longitude",
-                "long_name": "air temperature profile",
+                "long_name": "air temperature vertical profile",
                 "standard_name": "air_temperature",
+                "short_name": "atmospheric_temperature_profile",
+                "dimensions": "pressure_level tp_rows tp_columns",
                 "units": "K",
                 "valid_max": 400.0,
-                "valid_min": 0.0
+                "valid_min": 0.0,
+                "dtype": "<f4"
             }
         },
         {
@@ -2607,7 +2836,7 @@
             "parameters": {
                 "dimensions": {
                     "eopf": [
-                        "wind_vector",
+                        "wind_vector_dim",
                         "tp_rows",
                         "tp_columns"
                     ],
@@ -2631,12 +2860,15 @@
                 }
             },
             "attributes": {
-                "_FillValue": 9.969209968386869e+36,
-                "coordinates": "wind_vector tp_latitude tp_longitude",
+                "_FillValue": 999,
+                "coordinates": "wind_vector_dim tp_latitude tp_longitude",
                 "long_name": "horizontal wind vector at 10m altitude",
+                "short_name": "horizontal_wind",
+                "dimensions": "wind_vector_dim tp_rows tp_columns",
                 "units": "m.s-1",
                 "valid_max": 100.0,
-                "valid_min": -100.0
+                "valid_min": -100.0,
+                "dtype": "<f4"
             }
         },
         {
@@ -2661,9 +2893,12 @@
                 "coordinates": "tp_latitude tp_longitude",
                 "long_name": "relative humidity",
                 "standard_name": "relative_humidity",
+                "short_name": "humidity",
+                "dimensions": "tp_rows tp_columns",
                 "units": "%",
                 "valid_max": 100.0,
-                "valid_min": 0.0
+                "valid_min": 0.0,
+                "dtype": "<f4"
             }
         },
         {
@@ -2683,10 +2918,12 @@
             },
             "attributes": {
                 "_FillValue": -1.0,
-                "coordinates": "tp_latitude tp_longitude",
-                "long_name": "reference pressure level",
+                "long_name": "vector of reference pressure levels",
                 "standard_name": "air_pressure",
+                "short_name": "reference_pressure_level",
+                "dimensions": "pressure_level",
                 "units": "hPa",
+                "dtype": "<f4",
                 "valid_max": 1500.0,
                 "valid_min": 0.0
             }
@@ -2713,7 +2950,10 @@
                 "coordinates": "tp_latitude tp_longitude",
                 "long_name": "mean sea level pressure",
                 "standard_name": "air_pressure_at_sea_level",
+                "short_name": "sea_level_pressure",
+                "dimensions": "tp_rows tp_columns",
                 "units": "hPa",
+                "dtype": "<f4",
                 "valid_max": 1500.0,
                 "valid_min": 0.0
             }
@@ -2738,9 +2978,12 @@
             "attributes": {
                 "_FillValue": -1.0,
                 "coordinates": "tp_latitude tp_longitude",
-                "long_name": "Total column water vapour",
+                "long_name": "total column water vapour content",
                 "standard_name": "atmosphere_water_vapor_content",
+                "short_name": "total_columnar_water_vapour",
+                "dimensions": "tp_rows tp_columns",
                 "units": "kg.m-2",
+                "dtype": "<f4",
                 "valid_max": 100.0,
                 "valid_min": 0.0
             }
@@ -2765,9 +3008,12 @@
             "attributes": {
                 "_FillValue": -1.0,
                 "coordinates": "tp_latitude tp_longitude",
-                "long_name": "Total columnar ozone",
+                "long_name": "total columnar ozone content",
                 "standard_name": "atmosphere_mass_content_of_ozone",
+                "short_name": "total_ozone",
+                "dimensions": "tp_rows tp_columns",
                 "units": "kg.m-2",
+                "dtype": "<f4",
                 "valid_max": 100.0,
                 "valid_min": 0.0
             }
@@ -2785,9 +3031,11 @@
             },
             "attributes": {
                 "_FillValue": -1.0,
-                "ancillary_variables": "detector_index lambda0",
                 "long_name": "OLCI bandwidth (Full Width at Half Maximum)",
+                "short_name": "fwhm",
+                "dimensions": "bands detectors",
                 "units": "nm",
+                "dtype": "<f4",
                 "valid_max": 650.0,
                 "valid_min": 0.0
             }
@@ -2804,8 +3052,10 @@
             },
             "attributes": {
                 "_FillValue": -32768,
-                "ancillary_variables": "detector_index",
                 "long_name": "resampling along-track frame offset",
+                "short_name": "frame_offset",
+                "dimensions": "detectors",
+                "dtype": "<i1", 
                 "valid_max": 15,
                 "valid_min": -15
             }
@@ -2823,8 +3073,10 @@
             },
             "attributes": {
                 "_FillValue": -1.0,
-                "ancillary_variables": "detector_index fwhm",
                 "long_name": "OLCI characterised central wavelength",
+                "short_name": "lambda0",
+                "dimensions": "bands detectors",
+                "dtype": "<f4",
                 "units": "nm",
                 "valid_max": 1040.0,
                 "valid_min": 390.0
@@ -2842,8 +3094,10 @@
                 ]
             },
             "attributes": {
-                "ancillary_variables": "lambda0",
-                "long_name": "relative spectral covariance matrix"
+                "long_name": "relative spectral covariance matrix",
+                "short_name": "relative_spectral_covariance",
+                "dimensions": "bands bands",
+                "dtype": "<f4"
             }
         },
         {
@@ -2859,8 +3113,10 @@
             },
             "attributes": {
                 "_FillValue": -1.0,
-                "ancillary_variables": "detector_index lambda0",
                 "long_name": "in-band solar irradiance, seasonally corrected",
+                "short_name": "solar_flux",
+                "dimensions": "bands detectors",
+                "dtype": "<f4",
                 "units": "mW.m-2.nm-1",
                 "valid_max": 2500.0,
                 "valid_min": 500.0
@@ -2881,12 +3137,14 @@
             "attributes": {
                 "_FillValue": 4294967295,
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "Sun Zenith Angle for removed pixels",
+                "long_name": "sun zenith angle for removed pixels",
+                "short_name": "orphan_sza",
+                "dimensions": "rows removed_pixels",
                 "scale_factor": 1e-06,
                 "units": "degrees",
                 "valid_max": 180000000,
                 "valid_min": 0,
-                "dtype": "<f8"
+                "dtype": "<u4"
             }
         },
         {
@@ -2904,8 +3162,11 @@
             "attributes": {
                 "_FillValue": -32768,
                 "coordinates": "orphan_latitude orphan_longitude",
-                "long_name": "DEM corrected altitude for removed pixels",
+                "long_name": "DEM corrected altitude above ellipsoid for removed pixels",
                 "standard_name": "altitude",
+                "short_name": "orphan_altitude",
+                "dimensions": "rows removed_pixels",
+                "dtype": "<i2",
                 "units": "m",
                 "valid_max": 9000,
                 "valid_min": -1000
@@ -2923,7 +3184,10 @@
                 ]
             },
             "attributes": {
-                "long_name": "number of removed pixels per frame"
+                "long_name": "number of removed pixels per frame",
+                "short_name": "nb_removed_pixels",
+                "dimensions": "rows",
+                "dtype": "u1"
             }
         },
         {
@@ -3188,41 +3452,39 @@
                     "columns_per_tiepoint": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:columnsPerTiePoint)"
                 }
             },
-            "orbit_reference": {
-                "absolute_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:passNumber)",
-                "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
-                "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
-                "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)",
-                "ephemeris": {
-                    "start": {
-                        "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='TAI']",
-                        "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UTC']",
-                        "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UT1']",
-                        "position": {
-                            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:x)",
-                            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:y)",
-                            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:z)"
-                        },
-                        "velocity": {
-                            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:x)",
-                            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:y)",
-                            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:z)"
-                        }
+            "absolute_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:passNumber)",
+            "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
+            "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
+            "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)",
+            "ephemeris": {
+                "start": {
+                    "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='TAI']",
+                    "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UTC']",
+                    "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UT1']",
+                    "position": {
+                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:x)",
+                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:y)",
+                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:z)"
                     },
-                    "stop": {
-                        "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='TAI']",
-                        "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UTC']",
-                        "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UT1']",
-                        "position": {
-                            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:x)",
-                            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:y)",
-                            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:z)"
-                        },
-                        "velocity": {
-                            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:x)",
-                            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:y)",
-                            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:z)"
-                        }
+                    "velocity": {
+                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:x)",
+                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:y)",
+                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:z)"
+                    }
+                },
+                "stop": {
+                    "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='TAI']",
+                    "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UTC']",
+                    "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UT1']",
+                    "position": {
+                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:x)",
+                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:y)",
+                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:z)"
+                    },
+                    "velocity": {
+                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:x)",
+                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:y)",
+                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:z)"
                     }
                 }
             },

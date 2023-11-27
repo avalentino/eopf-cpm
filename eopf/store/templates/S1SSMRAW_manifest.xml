@@ -15,8 +15,8 @@
       <metadataSection>Not Available<metadataObject ID="acquisitionPeriod" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Acquisition Period">Not Available<xmlData>Not Available<ns1:acquisitionPeriod>Not Available<ns1:startTime>{{ PRODUCT['properties']['start_datetime'] }}</ns1:startTime>
                      <ns1:stopTime>{{ PRODUCT['properties']['end_datetime'] }}</ns1:stopTime>
                      <ns1:extension>
-                           <ns2:timeANX>Not Available<ns2:startTimeANX>{{ PRODUCT['orbit_reference']['start_datetime_anx'] }}</ns2:startTimeANX>
-                           <ns2:stopTimeANX>{{ PRODUCT['orbit_reference']['stop_datetime_anx'] }}</ns2:stopTimeANX>
+                           <ns2:timeANX>Not Available<ns2:startTimeANX>{{ PRODUCT["other_metadata"]['start_datetime_anx'] }}</ns2:startTimeANX>
+                           <ns2:stopTimeANX>{{ PRODUCT["other_metadata"]['stop_datetime_anx'] }}</ns2:stopTimeANX>
                         </ns2:timeANX>
                      </ns1:extension>
                   </ns1:acquisitionPeriod>
@@ -44,19 +44,19 @@
          </metadataObject>
          <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="General Product Information">Not Available<xmlData>Not Available<ns3:standAloneProductInformation>Not Available<ns3:productClass>{{ PRODUCT['id'] }}</ns3:productClass>
                      <ns3:productClassDescription>{{ PRODUCT['id'] }}</ns3:productClassDescription>
-                     <ns3:productConsolidation>{{ PRODUCT['consolidation'] }}</ns3:productConsolidation>
-                     <ns3:calISPPresent>{{ PRODUCT['cal_isp_present'] }}</ns3:calISPPresent>
-                     <ns3:noiseISPPresent>{{ PRODUCT['noise_isp_present'] }}</ns3:noiseISPPresent>
+                     <ns3:productConsolidation>{{ PRODUCT["other_metadata"]['consolidation'] }}</ns3:productConsolidation>
+                     <ns3:calISPPresent>{{ PRODUCT["other_metadata"]['cal_isp_present'] }}</ns3:calISPPresent>
+                     <ns3:noiseISPPresent>{{ PRODUCT["other_metadata"]['noise_isp_present'] }}</ns3:noiseISPPresent>
                      <ns3:instrumentConfigurationID>{{ PRODUCT['instrument_configuration_id'] }}</ns3:instrumentConfigurationID>
                      <ns3:missionDataTakeID>{{ PRODUCT['properties']['eopf:data_take_id'] }}</ns3:missionDataTakeID>
-                     <ns3:circulationFlag>{{ PRODUCT['circulation_flag'] }}</ns3:circulationFlag>
-                     <ns3:sliceProductFlag>{{ PRODUCT['slice_product_flag'] }}</ns3:sliceProductFlag>
-                     <ns3:sliceNumber>{{ PRODUCT['slice_number'] }}</ns3:sliceNumber>
-                     <ns3:theoreticalSliceLength>{{ PRODUCT['theoretical_length_of_slice_in_seconds'] }}</ns3:theoreticalSliceLength>
-                     <ns3:sliceOverlap>{{ PRODUCT['slice_overlap_in_seconds'] }}</ns3:sliceOverlap>
-                     <ns3:echoCompressionType>{{ PRODUCT['echo_compression_type'] }}</ns3:echoCompressionType>
-                     <ns3:noiseCompressionType>{{ PRODUCT['noise_compression_type'] }}</ns3:noiseCompressionType>
-                     <ns3:calCompressionType>{{ PRODUCT['cal_compression_type'] }}</ns3:calCompressionType>
+                     <ns3:circulationFlag>{{ PRODUCT["other_metadata"]['circulation_flag'] }}</ns3:circulationFlag>
+                     <ns3:sliceProductFlag>{{ PRODUCT["other_metadata"]['slice_product_flag'] }}</ns3:sliceProductFlag>
+                     <ns3:sliceNumber>{{ PRODUCT["other_metadata"]['slice_number'] }}</ns3:sliceNumber>
+                     <ns3:theoreticalSliceLength>{{ PRODUCT["other_metadata"]['theoretical_length_of_slice_in_seconds'] }}</ns3:theoreticalSliceLength>
+                     <ns3:sliceOverlap>{{ PRODUCT["other_metadata"]['slice_overlap_in_seconds'] }}</ns3:sliceOverlap>
+                     <ns3:echoCompressionType>{{ PRODUCT["other_metadata"]['echo_compression_type'] }}</ns3:echoCompressionType>
+                     <ns3:noiseCompressionType>{{ PRODUCT["other_metadata"]['noise_compression_type'] }}</ns3:noiseCompressionType>
+                     <ns3:calCompressionType>{{ PRODUCT["other_metadata"]['cal_compression_type'] }}</ns3:calCompressionType>
                      <ns3:transmitterReceiverPolarisation dataObjectID="measurementData1">Not Available</ns3:transmitterReceiverPolarisation>
                      <ns3:transmitterReceiverPolarisation dataObjectID="measurementData2">Not Available</ns3:transmitterReceiverPolarisation>
                      <ns3:packetStoreID dataObjectID="measurementData1">Not Available</ns3:packetStoreID>
@@ -73,8 +73,8 @@
                      <ns1:orbitNumber type="stop">Not Available</ns1:orbitNumber>
                      <ns1:relativeOrbitNumber type="start">{{ PRODUCT['properties']['sat:relative_orbit'] }}</ns1:relativeOrbitNumber>
                      <ns1:relativeOrbitNumber type="stop">Not Available</ns1:relativeOrbitNumber>
-                     <ns1:cycleNumber>{{ PRODUCT['orbit_reference']['cycle_number'] }}</ns1:cycleNumber>
-                     <ns1:phaseIdentifier>{{ PRODUCT['orbit_reference']['phase_identifier'] }}</ns1:phaseIdentifier>
+                     <ns1:cycleNumber>{{ PRODUCT["other_metadata"]['cycle_number'] }}</ns1:cycleNumber>
+                     <ns1:phaseIdentifier>{{ PRODUCT["other_metadata"]['phase_identifier'] }}</ns1:phaseIdentifier>
                      <ns1:extension>
                         <ns2:orbitProperties>
                            <ns2:pass>{{ PRODUCT['properties']['sat:orbit_state'] }}</ns2:pass>
@@ -85,7 +85,7 @@
                </xmlData>
             </metadataWrap>
          </metadataObject>
-         <metadataObject ID="processing" classification="PROVENANCE" category="PDI">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Processing">Not Available<xmlData>Not Available<ns1:processing name="Generation of Sentinel-1 L0 SAR Product, dual polarisation" start="2022-04-06T14:21:56.622406" stop='{{ PRODUCT['history'][0]['processingTime'] }}'>Not Available<ns1:facility country="France" name="{{ PRODUCT["properties"]["processing:facility"] }}" organisation="ESA" site="{{ PRODUCT["properties"]["providers"][0]["name"] }}" />
+         <metadataObject ID="processing" classification="PROVENANCE" category="PDI">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Processing">Not Available<xmlData>Not Available<ns1:processing name="Generation of Sentinel-1 L0 SAR Product, dual polarisation" start="2022-04-06T14:21:56.622406" stop='{{ PRODUCT["other_metadata"]['history'][0]['processingTime'] }}'>Not Available<ns1:facility country="France" name="{{ PRODUCT["properties"]["processing:facility"] }}" organisation="ESA" site="{{ PRODUCT["properties"]["providers"][0]["name"] }}" />
                      <ns1:resource name="S-1 Core PDGS S-1 Level-0 Product Format Specifications S1PD.SP.00110.ASTR" role="Applicable Document">Not Available</ns1:resource>
                      <ns1:resource name="Sentinel-1 SAR Space Packet Protocol Data Unit S1-IF-ASD-PL-0007" version="13.0" role="Applicable Document">Not Available</ns1:resource>
                      <ns1:resource name="Unknown" role="Raw Data">Not Available<ns1:processing name="Generation of Sentinel-1 SAR Slice L0 product single polarisation" start="2022-04-06T14:19:27.090161" stop="2022-04-06T14:19:28.522404">Not Available<ns1:resource name="S-1 Core PDGS S-1 Level-0 Product Format Specifications S1PD.SP.00110.ASTR" role="Applicable Document">Not Available</ns1:resource>

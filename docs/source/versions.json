@@ -1,26 +1,30 @@
 [
     {
-        "version": "develop",
-        "url": "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/develop/"
+        "version": "1.4.1",
+        "url": "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/1.4.1/"
     },
     {
-        "version": "main",
-        "url": "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/"
+        "version": "1.4.0",
+        "url": "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/1.4.0/"
     },
     {
-        "version": "0.11.0",
-        "url": "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/0.11.0/"
-    },
-    {
-        "version": "1.1.4",
-        "url": "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/1.1.4/"
+        "version": "1.3.0",
+        "url": "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/1.3.0/"
     },
     {
         "version": "1.2.2",
         "url": "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/1.2.2/"
     },
     {
-        "version": "1.3.0",
-        "url": "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/1.3.0/"
+        "version": "1.1.4",
+        "url": "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/1.1.4/"
+    },
+    {
+        "version": "main",
+        "url": "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/"
+    },
+    {
+        "version": "develop",
+        "url": "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/develop/"
     }
 ]

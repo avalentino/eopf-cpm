@@ -4,10 +4,7 @@ from abc import ABC, abstractmethod
 from typing import Any, Iterator, Sequence
 
 from eopf.config.conf import conf_loader
-from eopf.exceptions import (
-    EOTriggeringConfigurationError,
-    MissingConfigurationParameter,
-)
+from eopf.exceptions import MissingConfigurationParameter, TriggeringConfigurationError
 from eopf.logging import EOLogging
 
 
@@ -106,7 +103,7 @@ class EOTriggeringKeyParser(ParseLoader):
         data = self.load(data_to_parse)
         data = data.get(self.KEY)
         if not data and not self.OPTIONAL:
-            raise EOTriggeringConfigurationError(f"mandatory section {self.KEY} is misconfigured")
+            raise TriggeringConfigurationError(f"mandatory section {self.KEY} is misconfigured")
         elif data:
             results, errors = [], []
             for data in self.get_data(data):
@@ -114,7 +111,7 @@ class EOTriggeringKeyParser(ParseLoader):
                 errors.extend(step_errors)
                 results.append(step_result)
             if errors:
-                raise EOTriggeringConfigurationError("\n".join(errors))
+                raise TriggeringConfigurationError("\n".join(errors))
             return results
         return self.DEFAULT
 

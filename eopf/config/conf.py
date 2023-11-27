@@ -118,14 +118,14 @@ class EOPFConfiguration:
     @property
     def secrets(self) -> Dict[Any, Any]:
         """load the secrets json file"""
-        from eopf.exceptions.errors import EOPCConfigFactoryNoDefaultConfiguration
+        from eopf.exceptions.errors import EOQCConfigFactoryNoDefaultConfiguration
 
         try:
             fid = open(self.secrets_file, "r")
             secrets = json.load(fid)
             fid.close()
         except Exception as e:
-            raise EOPCConfigFactoryNoDefaultConfiguration(f"Error loading configuration file {self.secrets_file} : {e}")
+            raise EOQCConfigFactoryNoDefaultConfiguration(f"Error loading configuration file {self.secrets_file} : {e}")
 
         return secrets
 
@@ -155,17 +155,17 @@ class EOPFConfiguration:
         Parameters
         ----------
         """
-        from eopf.exceptions.errors import EOPCConfigFactoryNoDefaultConfiguration
-
-        self._load_environ()
+        from eopf.exceptions.errors import EOQCConfigFactoryNoDefaultConfiguration
 
         filename, kind = self.default_config_file()
         try:
             self._loader[kind](filename)
             self._param_file_list.append(filename)
         except Exception as e:
-            raise EOPCConfigFactoryNoDefaultConfiguration(f"Error loading configuration file {filename} : {e}")
+            raise EOQCConfigFactoryNoDefaultConfiguration(f"Error loading configuration file {filename} : {e}")
         self._default_configuration_initialized = True
+
+        self._load_environ()
 
     def load(self, config_file: str, config_type: Optional[ConfigFileType] = None) -> None:
         """Parse and load the given configuration file.
@@ -178,7 +178,7 @@ class EOPFConfiguration:
         config_type: ConfigFileType, optional
             type of the config file given if not provided will use extension
         """
-        from eopf.exceptions.errors import EOPCConfigFactoryNoDefaultConfiguration
+        from eopf.exceptions.errors import EOQCConfigFactoryNoDefaultConfiguration
 
         if not self._default_configuration_initialized and self._load_default_configuration:
             self.load_default_configuration_file()
@@ -193,10 +193,12 @@ class EOPFConfiguration:
                         self._loader[config_type](config_file)
                         found = True
                 if not found:
-                    raise EOPCConfigFactoryNoDefaultConfiguration(f"No loader found for {config_file}")
+                    raise EOQCConfigFactoryNoDefaultConfiguration(f"No loader found for {config_file}")
             self._param_file_list.append(config_file)
         except Exception as e:
-            raise EOPCConfigFactoryNoDefaultConfiguration(f"Error loading configuration file {config_file} : {e}")
+            raise EOQCConfigFactoryNoDefaultConfiguration(f"Error loading configuration file {config_file} : {e}")
+        # Env always prevails
+        self._load_environ()
 
     def register_requested_param(
         self,

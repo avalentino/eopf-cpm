@@ -16,4 +16,5 @@ examples that describe many common tasks that you can accomplish when using EOPr
    Converting products <convert>
    Using EOProduct <product_use>
    Using EOVariables <variable>
+   Scaling and Masking EOVariables <scale_mask>
    Indexing and Filtering <filtering>

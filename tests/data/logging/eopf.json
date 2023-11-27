@@ -15,7 +15,6 @@
             "format": "%(asctime)s : %(levelname)s : %(module)s : %(funcName)s : %(lineno)d : (Process Details : (%(process)d, %(processName)s), Thread Details : (%(thread)d, %(threadName)s))\nLog : %(message)s"
         }
     },
-
     "handlers": {
         "file": {
             "class": "logging.NullHandler",
@@ -27,10 +26,5 @@
             "level": "DEBUG",
             "formatter": "console"
         }
-    },
-
-    "root": {
-        "level": "DEBUG",
-        "handlers": ["file", "console"]
     }
 }

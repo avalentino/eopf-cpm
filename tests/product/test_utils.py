@@ -1,117 +1,43 @@
-import datetime
-import os
 import sys
 from cmath import inf
-from typing import Any
+from typing import Any, Mapping
 
-import dask
+import dask.array as da
 import hypothesis.extra.numpy as xps
 import hypothesis.extra.pytz as xptz
 import hypothesis.strategies as st
 import numpy as np
 import pytest
-from hypothesis import HealthCheck, assume, given, settings
+from hypothesis import assume, given
+from numpy import uint16
 
-from eopf.common.date_utils import convert_to_unix_time
-from eopf.common.xml_utils import get_xpath_results, parse_xml
-from eopf.product.utils import bbox_block, conv, reverse_conv
-
-
-@pytest.fixture
-def tree(EMBEDED_TEST_DATA_FOLDER: str):
-    snippet_path = os.path.join(EMBEDED_TEST_DATA_FOLDER, "snippet_xfdumanifest.xml")
-    with open(snippet_path) as f:
-        return parse_xml(f)
-
-
-@st.composite
-def value_with_type(draw, elements=st.integers(), expected_type=int, expected_container_type=None):
-    if isinstance(expected_type, st.SearchStrategy):
-        expected_type = draw(expected_type)
-
-    if expected_container_type is not None:
-        if isinstance(expected_container_type, st.SearchStrategy):
-            expected_container_type = draw(expected_container_type)
-        return (draw(elements), expected_type, expected_container_type)
-
-    return (draw(elements), expected_type)
-
-
-@st.composite
-def numpy_value(draw, dtype_st=xps.scalar_dtypes(), allow_infinity=True, allow_nan=True):
-    return draw(xps.from_dtype(draw(dtype_st), allow_infinity=allow_infinity, allow_nan=allow_nan))
+from eopf.product.eo_variable import EOVariable
+from eopf.product.utils import (
+    bbox_block,
+    convert_to_native,
+    decode_all_attrs,
+    decode_attr,
+    encode_all_attrs,
+    encode_attr,
+    reverse_conv,
+    transformation_attributes,
+    transformation_dimensions,
+    transformation_expand_dims,
+    transformation_pack_bits,
+    transformation_squeeze,
+    transformation_sub_array,
+    transformation_transpose,
+)
+from tests.test_miscellaneous import numpy_value, value_with_type
 
 
 @pytest.mark.unit
-def test_parse_xml(tree):
-    """Given an input xml,
-    the output of the function must match the expected output"""
-    result = ""
-    display_namespaces = True
-    for element in tree.iter():
-        tag = element.tag
-        result += f"{tag}\n"
-        if display_namespaces:
-            display_namespaces = False
-            for key, value in element.nsmap.items():
-                result += f"{key} : {value}\n"
-        attributes = element.attrib
-        for key, value in attributes.items():
-            result += f"{key} : {value}\n"
-        textual_content = element.text
-        if textual_content and textual_content.strip():
-            result += textual_content + "\n"
-    file_path = os.path.join(os.path.abspath("tests/data"), "solutions.txt")
-    with open(file_path, "r") as f:
-        expected = f.read()
-    assert result == expected
-
-
-@pytest.mark.unit
-def test_apply_xpath(tree):
-    """Given an input xml,
-    the output of the function must match the expected output"""
-    MAP = {
-        "title": "concat('',metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/"
-        "sentinel3:generalProductInformation/sentinel3:productName/text())",
-        "Conventions": "'CF-1.9'",
-    }
-    NAMESPACES = {
-        "xfdu": "urn:ccsds:schema:xfdu:1",
-        "gml": "http://www.opengis.net/gml",
-        "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
-        "sentinel3": "http://www.esa.int/safe/sentinel/sentinel-3/1.0",
-        "olci": "http://www.esa.int/safe/sentinel/sentinel-3/olci/1.0",
-    }
-    result = {attr: get_xpath_results(tree, MAP[attr], NAMESPACES) for attr in MAP}
-    assert result == {
-        "title": "S3A_OL_1_EFR____20220116T092821_20220116T093121_20220117T134858_0179_081_036_2160_LN1_O_NT_002.SEN3",
-        "Conventions": "CF-1.9",
-    }
-
-
-@pytest.mark.unit
-def test_convert_unix_time():
-    import pytz
-
-    # Define datetime-like string and verify if conversion match with datetime object and expected unix time. (MS)
-    string_date = "2020-03-31T17:19:29.230522Z"
-    dt_date = datetime.datetime(2020, 3, 31, 17, 19, 29, 230522, pytz.UTC)
-    expected_unix_time = 1585675169230522
-
-    assert convert_to_unix_time(string_date) == convert_to_unix_time(dt_date) == expected_unix_time
-
-    # Define datetime-like string in Zulu Time Zone, and verify that it doesnt match with expected unix time
-    string_date = "2020-03-31T17:19:29.230522GMT-3"
-    assert convert_to_unix_time(string_date) != convert_to_unix_time(dt_date)
-    assert convert_to_unix_time(string_date) != expected_unix_time
-
-    #
-    try:
-        string_date = "a string that is not a valid date"
-        convert_to_unix_time(string_date)
-    except ValueError:
-        assert True
+@pytest.mark.parametrize(
+    "obj, result",
+    [([0, 1, 2], [0, 1, 2]), ((1, 2, 3), (1, 2, 3))],
+)
+def test_convert_to_native(obj, result):
+    assert convert_to_native(obj) == result
 
 
 @pytest.mark.unit
@@ -142,7 +68,7 @@ def test_convert_unix_time():
 def test_conv_sequences(value_and_types: tuple[Any, type, type]):
     values, type_, container_type = value_and_types
     assume(inf not in values)
-    converted_list = conv(values)
+    converted_list = convert_to_native(values)
     assert isinstance(converted_list, container_type)
     # Check if size of converted value doesn't change
     assert len(converted_list) == len(values)
@@ -155,7 +81,7 @@ def test_conv_sequences(value_and_types: tuple[Any, type, type]):
         original = values
     for converted_value, value in zip(sorted(iterator), sorted(original)):
         assert isinstance(converted_value, type_)
-        conv_value = conv(value)
+        conv_value = convert_to_native(value)
         # check if converted values are the same or both are nan
         assert converted_value == conv_value or (converted_value != converted_value and conv_value != conv_value)
 
@@ -164,7 +90,7 @@ def test_conv_sequences(value_and_types: tuple[Any, type, type]):
 @pytest.mark.parametrize("EPSILON", [0.1])
 @given(value=numpy_value(xps.floating_dtypes(), allow_infinity=False, allow_nan=False))
 def test_epsilon_on_fp_conv(value, EPSILON):
-    converted_value = conv(value)
+    converted_value = convert_to_native(value)
     assert value - converted_value < EPSILON
     assert converted_value - value < EPSILON
 
@@ -188,7 +114,7 @@ def test_epsilon_on_fp_conv(value, EPSILON):
 )
 def test_conv(value_and_type):
     value, expected_type = value_and_type
-    converted_value = conv(value)
+    converted_value = convert_to_native(value)
     assert isinstance(converted_value, expected_type)
 
 
@@ -201,7 +127,7 @@ def test_conv(value_and_type):
 )
 def test_maxint_conv(sysmax, maxint):
     # Robustness
-    assert conv(sysmax) == maxint
+    assert convert_to_native(sysmax) == maxint
 
 
 @pytest.mark.unit
@@ -245,32 +171,64 @@ def test_reverse_conv(value_and_types):
 
 
 @pytest.mark.unit
-@given(
-    value_and_type=st.one_of(
-        value_with_type(
-            elements=numpy_value(xps.floating_dtypes(), allow_infinity=False, allow_nan=False),
-            expected_type=float,
-        ),
-        value_with_type(
-            elements=numpy_value(xps.integer_dtypes(), allow_infinity=False, allow_nan=False),
-            expected_type=int,
-        ),
-        value_with_type(
-            elements=st.datetimes(),
-            expected_type=int,
-        ),
-    ),
+@pytest.mark.parametrize(
+    "data_type, obj, result",
+    [
+        (uint16, 0, 0),
+    ],
 )
-@settings(suppress_health_check=(HealthCheck.function_scoped_fixture,))
-def test_hypotesis_with_dask(dask_client_all, value_and_type):
-    """Cf conftest comment. Function level fixture and hypothesis interaction is non trival."""
-    # The scheduler coonfig is assigned when the distributed client is created
-    try:
-        assert dask.config.get("scheduler") == "dask.distributed"
-        dask_distributed = True
-    except KeyError:
-        dask_distributed = False
-    assert dask_distributed == (dask_client_all is not None)
+def test_reverse_conv_bis(data_type: Any, obj: Any, result):
+    assert reverse_conv(data_type, obj) == result
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "attrs_map, result",
+    [
+        ({"truc": "machin"}, {"truc": "machin"}),
+    ],
+)
+def test_decode_all_attrs(attrs_map: Mapping[str, Any], result):
+    assert decode_all_attrs(attrs_map) == result
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "attr, result",
+    [
+        ("machin", "machin"),
+    ],
+)
+def test_decode_attr(attr: Any, result) -> Any:
+    assert decode_attr(attr) == result
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "attrs_map, data_type, result",
+    [
+        ({"truc": "machin"}, None, {"truc": "machin"}),
+    ],
+)
+def test_encode_all_attrs(attrs_map: Mapping[str, Any], data_type: Any, result):
+    assert encode_all_attrs(attrs_map, data_type) == result
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "attr, result",
+    [
+        ("machin", "machin"),
+    ],
+)
+def test_encode_attr(attr: Any, result) -> Any:
+    assert encode_attr(attr) == result
+
+
+@pytest.mark.unit
+def test_xarray_to_data_map_block():
+    # TODO
+    pass
 
 
 @pytest.mark.unit
@@ -294,3 +252,91 @@ def test_bbox_block(testdata_block_x, testdata_block_y):
     assert bbox[1, 0, 0] == 3
     assert bbox[2, 0, 0] == 11
     assert bbox[3, 0, 0] == 3
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "var, axis, dimensions",
+    [
+        (EOVariable("test", data=da.from_array(np.zeros((5, 5)))), [0], ("x", "y", "z")),
+    ],
+)
+def test_transformation_expand_dims(var, axis, dimensions):
+    transformed = transformation_expand_dims(var, {"axis": axis, "dimensions": dimensions})
+    assert transformed.dims == dimensions
+    assert len(transformed.data.shape) == len(var.data.shape) + 1
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "var, axis, dimensions",
+    [
+        (EOVariable("test", data=da.from_array(np.zeros((5, 1)))), [1], ("x",)),
+    ],
+)
+def test_transformation_squeeze(var, axis, dimensions):
+    transformed = transformation_squeeze(var, {"axis": axis, "dimensions": dimensions})
+    assert transformed.dims == dimensions
+    assert len(transformed.data.shape) == len(var.data.shape) - 1
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "var, axis, new_shape",
+    [
+        (EOVariable("test", data=da.from_array(np.zeros((1, 5)))), None, (5, 1)),
+    ],
+)
+def test_transformation_transpose(var, axis, new_shape):
+    transformed = transformation_transpose(var, axis)
+    assert transformed.shape == new_shape
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "var, dimensions",
+    [
+        (EOVariable("test", data=da.from_array(np.zeros((5, 5)))), ("x", "y")),
+    ],
+)
+def test_transformation_dimensions(var, dimensions):
+    transformed = transformation_dimensions(var, dimensions)
+    assert transformed.dims == dimensions
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "var, attrs",
+    [
+        (EOVariable("test", data=da.from_array(np.zeros((5, 5)))), {"machin": "truc"}),
+    ],
+)
+def test_transformation_attributes(var, attrs):
+    transformed = transformation_attributes(var, attrs)
+    for key, values in attrs.items():
+        assert transformed.attrs[key] == values
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "var, selector, result",
+    [
+        (EOVariable("test", data=da.from_array(np.zeros((5, 5)))), {"dim_0": 0}, ("dim_1",)),
+    ],
+)
+def test_transformation_sub_array(var, selector, result):
+    transformed = transformation_sub_array(var, selector)
+    assert transformed.dims == result
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "var, axis",
+    [
+        (EOVariable("test", data=da.from_array(np.zeros((5, 5), dtype=bool))), "dim_1"),
+    ],
+)
+def test_transformation_pack_bits(var, axis):
+    print(var.dims)
+    transformed = transformation_pack_bits(var, axis)
+    assert len(transformed.data.shape) == len(var.data.shape) - 1

@@ -1,3 +1,4 @@
+import logging
 from json import load
 from logging import CRITICAL, DEBUG, ERROR, INFO, NOTSET, WARNING, Logger, getLogger
 from logging.config import dictConfig
@@ -17,6 +18,8 @@ class EOLogging(object):
     """A factory generating Python Logger based on given configuration"""
 
     DEFAULT_CFG_DIR = Path(__file__).parent / "conf"
+    DEFAULT_LOG_FORMAT = "%(asctime)s - %(name)s : [%(levelname)s] %(module)s : %(funcName)s :: %(message)s"
+    DEFAULT_LOG_LEVEL = logging.INFO
     """Default directory containing configurations"""
 
     _instance: Optional["EOLogging"] = None
@@ -31,11 +34,13 @@ class EOLogging(object):
             When the preset or given logging directory does not exist
         """
         if not EOLogging._initialized:
-            self.cfg_dir: Optional[Path] = None
+            self.default_cfg_dir: Optional[Path] = None
             """path to the directory containing logger configurations"""
             self._cfgs: dict[str, Path] = {}
             """dictionary of logger configurations"""
             EOLogging._initialized = True
+            self.register_default_conf = False
+            self.default_conf_loaded = False
 
     def __new__(cls) -> "EOLogging":
         """Ensures there is only one object of EOLogFactory (singleton)"""
@@ -43,7 +48,81 @@ class EOLogging(object):
             cls._instance = super().__new__(cls)
         return cls._instance
 
-    def set_cfg_dir(self, url: Union[str, Path] = Path(__file__).parent / "conf") -> None:
+    def disable_default_conf(self) -> None:
+        """
+        Disable the loading of the default conf in the cfg_dir folder
+        Returns
+        -------
+
+        """
+        self.register_default_conf = False
+
+    def enable_default_conf(self) -> None:
+        """
+        Enable the loading of the default conf in the cfg_dir folder
+        Returns
+        -------
+
+        """
+        self.register_default_conf = True
+        self.default_conf_loaded = False
+
+    @property
+    def config_dict(self) -> dict[str, Path]:
+        """
+
+        Returns the dictionary of loaded files
+        -------
+
+        """
+        return self._cfgs
+
+    @staticmethod
+    def setup_basic_config(level: Optional[int], format: Optional[str], file: Optional[str]) -> None:
+        from eopf.exceptions.warnings import LoggingLevelIsNoneStandard
+
+        if format is None:
+            format_str = EOLogging.DEFAULT_LOG_FORMAT
+        else:
+            format_str = format
+        # override the logging level from the cfg file
+        if level and level != NOTSET:
+            if level not in [DEBUG, INFO, WARNING, ERROR, CRITICAL]:
+                raise LoggingLevelIsNoneStandard("The given log level is set to a value which is none Python standard")
+        elif conf_loader().has_value("logging_level"):
+            level = logging.getLevelName(conf_loader().logging_level)
+            if level not in [DEBUG, INFO, WARNING, ERROR, CRITICAL]:
+                raise LoggingLevelIsNoneStandard("The given log level is set to a value which is none Python standard")
+        else:
+            level = EOLogging.DEFAULT_LOG_LEVEL
+        if file is not None:
+            logging.basicConfig(level=level, format=format_str, filename=file)
+        else:
+            logging.basicConfig(level=level, format=format_str)
+
+    def reset(self) -> None:
+        """
+        Clear all the logging configuration
+        Beware : if someone still has a reference to the logger it  will not be destroyed by the garbage collect
+        but will no longer have handlers
+        Returns
+        -------
+
+        """
+        self.default_conf_loaded = False
+        self._cfgs = {}
+        # Iterate through all loggers and their handlers
+        for logger_name, logger in logging.Logger.manager.loggerDict.items():
+            if isinstance(logger, logging.Logger):
+                # Close and remove handlers associated with the logger
+                for handler in logger.handlers:
+                    handler.close()
+                    logger.removeHandler(handler)
+
+        # Clear the logger hierarchy by removing all loggers from the logger dictionary
+        logging.Logger.manager.loggerDict.clear()
+
+    def set_default_cfg_dir(self, url: Optional[Union[str, Path]]) -> None:
         """Set the ``cfg_dir`` parameter, remove old configurations and add those in the new ``cfg_dir``
 
         Parameters
@@ -58,22 +137,26 @@ class EOLogging(object):
         """
         from eopf.exceptions import LoggingConfigurationDirDoesNotExist
 
-        if not isinstance(url, Path):
-            self.cfg_dir = Path(url)
+        if url is None:
+            """Set the default config dir according to the eopf configuration folder if none given"""
+            self.default_cfg_dir = self.get_default_cfg_dir()
+        elif not isinstance(url, Path):
+            self.default_cfg_dir = Path(url)
         else:
-            self.cfg_dir = url
-        if not self.cfg_dir.is_dir():
+            self.default_cfg_dir = url
+        if not self.default_cfg_dir.is_dir():
             raise LoggingConfigurationDirDoesNotExist("The logging configuration directory must exist")
-        self.register_cfg_dir()
+        self.enable_default_conf()
+        self.register_cfg_dir(self.default_cfg_dir, True)
 
-    def set_default_cfg_dir(self) -> None:
-        """Set the default config dir according to the eopf configuration folder"""
-        conf = conf_loader()
-        if conf.has_value("logging_folder"):
-            self.cfg_dir = Path(conf.logging_folder)
-        else:
-            self.cfg_dir = self.DEFAULT_CFG_DIR
-        self.register_cfg_dir()
+    def get_default_cfg_dir(self) -> Path:
+        if self.default_cfg_dir is None:
+            conf = conf_loader()
+            if conf.has_value("logging_folder"):
+                self.default_cfg_dir = Path(conf.logging_folder)
+            else:
+                self.default_cfg_dir = self.DEFAULT_CFG_DIR
+        return self.default_cfg_dir
 
     def register_cfg(self, cfg_name: str, cfg_path: Union[Path, str]) -> None:
         """Register a logger configuration by name and path
@@ -107,10 +190,11 @@ class EOLogging(object):
             if not cfg_file_path.is_file():
                 raise FileNotFoundError(f"File {cfg_file_path} can not be found")
             if cfg_file_path.suffix not in [".json", ".yaml"]:
-                raise LoggingConfigurationFileTypeNotSupported("Unsuported configuration file type")
+                raise LoggingConfigurationFileTypeNotSupported("Unsupported configuration file type")
             if cfg_file_path.suffix == ".json":
                 # load the json configuration
                 try:
+                    logging.debug(f"Registering logging config for {cfg_name} with file {cfg_file_path}")
                     with open(cfg_file_path, "r") as f:
                         json_cfg = load(f)
                         EOLogging._dict_cfg(json_cfg)
@@ -122,6 +206,7 @@ class EOLogging(object):
             elif cfg_file_path.suffix == ".yaml":
                 # load the json configuration
                 try:
+                    logging.debug(f"Registering logging config for {cfg_name} with file {cfg_file_path}")
                     with open(cfg_file_path, "r") as f:
                         yaml_cfg = yaml.load(f, Loader=SafeLoader)
                         EOLogging._dict_cfg(yaml_cfg)
@@ -131,31 +216,38 @@ class EOLogging(object):
                         f"Can not setup dict given logging configuration due to: {e} in file {cfg_file_path}",
                     )
 
-    def register_cfg_dir(self) -> None:
-        """Removes current logger configurations and registers new configurations from cfg_dir
+    def register_cfg_dir(self, cfg_dir: Path, mandatory: bool = False) -> None:
+        """
 
-        Raises
+        Parameters
         ----------
-        NoLoggingConfigurationFile
-            When the preset/given logging configuration file does not contain .json files
+        cfg_dir : directory to load from
+        mandatory : flag if the dir should mandatory have conf file in it
+
+        Returns
+        -------
+        None
         """
         from eopf.exceptions.warnings import NoLoggingConfigurationFile
 
-        # remove current configurations
-        self._cfgs = {}
-
         # register the configurations in the cfg_dir
         configuration_present = False
-        if self.cfg_dir is not None:
-            for cfg_path in self.cfg_dir.glob("*.json"):
+        if cfg_dir is not None:
+            # root logger prevails
+            for cfg_path in cfg_dir.glob("root*.json"):
                 configuration_present = True
                 self.register_cfg(cfg_path.stem, cfg_path)
-            for cfg_path in self.cfg_dir.glob("*.yaml"):
+            for cfg_path in cfg_dir.glob("*.json"):
+                configuration_present = True
+                self.register_cfg(cfg_path.stem, cfg_path)
+            for cfg_path in cfg_dir.glob("*.yaml"):
                 configuration_present = True
                 self.register_cfg(cfg_path.stem, cfg_path)
 
-        if not configuration_present:
-            raise NoLoggingConfigurationFile(f"No logging configuration file .json/.yaml is present in {self.cfg_dir}")
+        if not configuration_present and mandatory:
+            raise NoLoggingConfigurationFile(
+                f"No logging configuration file .json/.yaml is present in {self.default_cfg_dir}",
+            )
 
     @staticmethod
     def _dict_cfg(cfg: dict[Any, Any]) -> None:
@@ -179,12 +271,6 @@ class EOLogging(object):
             dictConfig(cfg)
         except Exception as e:
             raise LoggingDictConfigurationIsNotValid(f"Invalid configuration, reason: {e}")
-
-    def get_cfg_dir(self) -> Path:
-        if self.cfg_dir is None:
-            return Path()
-        else:
-            return self.cfg_dir
 
     def get_cfg_path(self, cfg_name: str) -> Path:
         """Retrieve a logger configuration path by its name
@@ -230,8 +316,8 @@ class EOLogging(object):
         from eopf.exceptions.warnings import LoggingLevelIsNoneStandard
 
         # if not init try to init with defaults
-        if len(self._cfgs) == 0:
-            self.set_default_cfg_dir()
+        if not self.default_conf_loaded and self.register_default_conf:
+            self.set_default_cfg_dir(url=None)
         # if the requested logger is defined in the config file it will be returned else a new one will be created with
         # a default config
         logger = getLogger(name)
@@ -246,4 +332,5 @@ class EOLogging(object):
                 raise LoggingLevelIsNoneStandard("The given log level is set to a value which is none Python standard")
             logger.setLevel(level_str)
 
+        logger.debug(f"Logger {name} initialised with level {logger.getEffectiveLevel()}")
         return logger

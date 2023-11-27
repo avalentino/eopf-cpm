@@ -1,5 +1,5 @@
 Logging
-=======
+========
 
 We provide the developers of eopf-cpm the ability to dynamically define and
 map logging configurations through the :py:class:`~eopf.logging.log.EOLogging`. Thus, the developer can easily
@@ -30,7 +30,7 @@ following should be followed for the sake of uniformity:
 - For log files one should use :py:class:`~logging.handlers.TimedRotatingFileHandler`, with a rotation *interval* and *backupcount* which can be freely defined.
 Nevertheless, we recommend either a daily or weekly rotation.
 
-Out of the box logging configurations
+Default logging configurations directory
 -------------------------------------
 
 We advise not to use the *default* configuration as provided by
@@ -38,9 +38,53 @@ eopf-cpm as it just displays the log to *stdout*; it is meant only
 for developing purposes. Nevertheless, you are free to modify and
 extend it as you please
 
-The *file* configuration can be used both for production and
-developing purposes.
+By default EOLogging will search in EOLogging().get_default_cfg_dir() for configurations files with json or yaml extensions.
+This default folder can be overriden to any folder you want but it has to contains at least one config file.
 
+Default folder is set to the conf folder in the eopf/logging execution folder but
+if the configuration contains the "logging_folder" parameter this one will prevails.
+
+If you want to deactivate this default behavior you can call EOLogging().disable_default_conf().
+To reactivate it use EOLogging().enable_default_conf()
+
+Setup a basic configuration
+---------------------------
+
+If you want to simply setup the root logger you can call EOLogging().setup_basic_config(level: Optional[int],
+format: Optional[str], file: Optional[str]) with the wanted parameters.
+This doesn't deactivate the default configuration loading.
+
+Loading other log configurations
+--------------------------------
+
+One type of logging configuration files is supported: **.json**.
+The default logging configuration directory in located at **eopf/logging/conf/**. We
+recommend that any other log configurations to be added here but you can register any configuration file.
+Keep in mind that the :py:class:`~eopf.logging.log.EOLogging` is just a mapper of file configurations, it will
+not store the actual files in memory.
+
+One can see the mapped logging configurations by looking in the
+*config_dict* attribute of the :py:class:`~eopf.logging.log.EOLogging`.
+
+
+    ..
+
+        EOLogging().config_dict
+
+
+There are two options available for mapping new logging configuration:
+
+    - map one configuration, with **register_cfg()**
+
+        ..
+
+            EOLogging.register_cfg("log_cfg_name", "log_cfg_file_path.json")
+
+    - map all configurations from a dir , with **register_cfg_dir()**
+
+        ..
+
+            EOLogging.register_cfg_dir("log_cfgs_dir_path")
 
 Creating your own logging configurations
 ----------------------------------------
@@ -94,37 +138,7 @@ loggers as you any other python logger, as exemplified below.
         except Exception as e:
             log.exception(f"Exception {e} encountered when converting to float")
 
-Loading other log configurations
---------------------------------
 
-One type of logging configuration files is supported: **.json**.
-The default logging configuration directory in located at **eopf/logging/conf/**. We
-recommend that any other log configurations to be added here.
-Keep in mind that the :py:class:`~eopf.logging.log.EOLogging` is just a mapper of file configurations, it will
-not store the actual files in memory.
-
-One can see the mapped logging configurations by looking in the
-*_cfgs* attribute of the :py:class:`~eopf.logging.log.EOLogging`.
-
-
-    ..
-
-        EOLogging()._cfgs
-
-
-There are two options available for mapping new logging configuration:
-
-    - map one configuration, with **register_cfg()**
-
-        ..
-
-            EOLogging.register_cfg("log_cfg_name", "log_cfg_file_path.json")
-
-    - map all configurations from a dir and remove current ones, with **set_cfg_dir()**
-
-        ..
-
-            EOLogging.set_cfg_dir("log_cfgs_dir_path")
 
 
 Guarding for unnecessary object creation
@@ -157,3 +171,12 @@ Dask logging
 We recommend that you use the dask.yaml logging configuration file, placed in
 *eopf/logging/conf/dask.yaml*. To use this logging configuration copy it to
 *~/.config/dask*, or where your dask configuration files reside.
+
+
+EOLogging reset
+---------------
+
+You can reset the logging configuration by using:
+
+    ..
+        EOLogging().reset()

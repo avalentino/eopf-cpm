@@ -1,11 +1,13 @@
 import warnings
+from re import search
 from typing import Any, List
 
 import lxml.etree
 import numpy
 
+from eopf.exceptions import FormattingError
+
 from .abstract import EOAbstractXMLFormatter
-from .utils import poly_coords_parsing
 
 
 class ToBands(EOAbstractXMLFormatter):
@@ -101,7 +103,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
                             inputs[role + str(i)] = input
                             break
                         if i > 997:
-                            raise KeyError("too many inputs with identical role " + role + " for " + output)
+                            raise FormattingError("too many inputs with identical role " + role + " for " + output)
                 else:
                     inputs[role] = input
             record = dict()
@@ -134,14 +136,20 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
         Any:
             Returns the input
         """
-        xml_node, self.namespaces, product_name, safe_namespace, url = packed_data
-        self.safe_namespace = "sentinel-safe" if safe_namespace is None else safe_namespace
+        xml_node, self.namespaces, product_name, url = packed_data
+
+        # S1 namespaces differs from S2 and S4
+        s1_rex = r"S1[ABCD]_.{2}_.{4}_(\d).{3}_.*"
+        if search(s1_rex, url):
+            self.safe_namespace = "safe"
+        else:
+            self.safe_namespace = "sentinel-safe"
+
         accu: List[Any] = list()
 
         # determine the product level based on the url of the product
         level = ""
         if url is not None:
-            import re
 
             # Sentinels 1, 2, 3 regexes to retrieve the level
             sentinels_rex = [
@@ -151,7 +159,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
             ]
             i = 0
             while level == "" and i < len(sentinels_rex):
-                match = re.search(sentinels_rex[i], url)
+                match = search(sentinels_rex[i], url)
                 if match and match[1]:
                     if match[1][0] != "L":
                         level = "L" + match[1]
@@ -170,70 +178,16 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
         return accu
 
 
-class ToSlicedGeoJson(EOAbstractXMLFormatter):
-    name = "to_sliced_geoJson"
-
-    def format(self, xpath_input: List[lxml.etree._Element]) -> Any:
-        # when reconverting back to safe the input can be directly evaluated as a list
-        coordinates_list, *_ = xpath_input
-        if len(coordinates_list) > 1:  # Handle multiple coordinates splits
-            ful_coordinates_list = []
-            for coordinate in coordinates_list:
-                # frame, footprint, coordinates
-                _, _, coordinate = coordinate.getiterator()
-                ful_coordinates_list.append(poly_coords_parsing(coordinate.text))
-            return ful_coordinates_list
-        else:  # Reverse conversion case, where coordinates are already formatted.
-            _, _, coordinate = coordinates_list[0].getiterator()
-            import ast
-
-            return ast.literal_eval(coordinate.text)
-
-
-class ToSlicedBbox(EOAbstractXMLFormatter):
-    """Formatter for computing coordinates of a polygon bounding box"""
+class ToBoolInt(EOAbstractXMLFormatter):
+    """Formatter for converting a string to an integer representation of bool"""
 
     # docstr-coverage: inherited
-    name = "to_sliced_bbox"
+    name = "to_bool_int"
 
-    # docstr-coverage: inherited
-    def format(self, xpath_input: Any) -> List[List[float]]:
-        """Computes coordinates of a polygon bounding box
+    def format(self, xpath_input: Any) -> int:
 
-        Parameters
-        ----------
-        path: str
-            xpath
-
-        Returns
-        ----------
-        List[float]:
-            Returns a list with coordinates, longitude, latitude for SW/NE points
-
-        Raises
-        ----------
-        FormattingError
-            When formatting can not be carried out
-        """
-        # when reconverting back to safe the input can be directly evaluated as a list
-        # when converting from safe we need to parse the input
-        coordinates_list, *_ = xpath_input
-        if len(coordinates_list) > 1:
-            ful_coordinates_list = []
-            for coordinate in coordinates_list:
-                # frame, footprint, coordinates
-                _, _, coordinate = coordinate.getiterator()
-                ful_coordinates_list.append(poly_coords_parsing(coordinate.text))
-            # Remove STAC-coordinates nesting, and flatten list
-            ful_coordinates_list = [item for sublist in ful_coordinates_list for item in sublist]
+        low_input = xpath_input[0].lower()
+        if low_input in ["true"]:
+            return 1
         else:
-            _, _, coordinate = coordinates_list[0].getiterator()
-            import ast
-
-            coordinate = ast.literal_eval(coordinate.text)
-            ful_coordinates_list = [item for sublist in coordinate for item in sublist]
-        max_lon = max(ful_coordinates_list, key=lambda x: x[0])[0]  # Return tuple with biggest value on index 0
-        min_lon = min(ful_coordinates_list, key=lambda x: x[0])[0]  # Return tuple with smallest value on index 0
-        max_lat = max(ful_coordinates_list, key=lambda x: x[1])[1]  # Return tuple with biggest value on index 1
-        min_lat = min(ful_coordinates_list, key=lambda x: x[1])[1]  # Return tuple with smallest value on index 1
-        return [max_lon, min_lat, min_lon, max_lat]  # Order to be reviewed
+            return 0

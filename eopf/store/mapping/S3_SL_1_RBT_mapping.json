@@ -720,7 +720,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -747,7 +748,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -775,7 +777,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -803,7 +806,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -831,7 +835,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -858,7 +863,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -885,7 +891,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -913,7 +920,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -941,7 +949,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -969,7 +978,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -996,7 +1006,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1023,7 +1034,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1051,7 +1063,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1079,7 +1092,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1107,7 +1121,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -1134,7 +1149,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1161,7 +1177,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1189,7 +1206,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1217,7 +1235,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1245,7 +1264,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -1272,7 +1292,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1299,7 +1320,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1327,7 +1349,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1355,7 +1378,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1383,7 +1407,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -1410,7 +1435,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1437,7 +1463,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1465,7 +1492,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1493,7 +1521,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1521,7 +1550,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -1548,7 +1578,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1575,7 +1606,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1603,7 +1635,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1631,7 +1664,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1659,7 +1693,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -1686,7 +1721,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1713,7 +1749,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1741,7 +1778,8 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1769,7 +1807,8 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f8"
             }
         },
         {
@@ -1797,7 +1836,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f8"
             }
         },
         {
@@ -1988,7 +2028,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2015,7 +2056,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2043,7 +2085,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -2067,11 +2110,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2095,11 +2139,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2126,7 +2171,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2153,7 +2199,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2181,7 +2228,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -2205,11 +2253,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2233,11 +2282,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2264,7 +2314,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2291,7 +2342,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2319,7 +2371,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -2343,11 +2396,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2371,11 +2425,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2402,7 +2457,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2429,7 +2485,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2457,7 +2514,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -2481,11 +2539,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2509,11 +2568,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2540,7 +2600,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2567,7 +2628,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2595,7 +2657,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -2619,11 +2682,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2647,11 +2711,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2678,7 +2743,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2705,7 +2771,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2733,7 +2800,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -2757,11 +2825,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2785,11 +2854,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2816,7 +2886,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2843,7 +2914,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2871,7 +2943,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -2895,11 +2968,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2923,11 +2997,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2954,7 +3029,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
-                "valid_min": -500000
+                "valid_min": -500000,
+                "dtype": "<f4"
             }
         },
         {
@@ -2981,7 +3057,8 @@
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
-                "valid_min": -1000000
+                "valid_min": -1000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -3009,7 +3086,8 @@
                 "standard_name": "surface_altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -450
+                "valid_min": -450,
+                "dtype": "<f4"
             }
         },
         {
@@ -3033,11 +3111,12 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
-                "valid_min": -90000000
+                "valid_min": -90000000,
+                "dtype": "<f4"
             }
         },
         {
@@ -3061,16 +3140,17 @@
                 "_FillValue": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
-                "scale_factor": 9.999999974752427e-07,
+                "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
-                "valid_min": -180000000
+                "valid_min": -180000000,
+                "dtype": "<f4"
             }
         },
         {
             "short_name": "s1_radiance_an",
-            "target_path": "/measurements/an/s1_radiance_an",
+            "target_path": "/measurements/anadir/s1_radiance_an",
             "source_path": "S1_radiance_an.nc:S1_radiance_an",
             "item_format": "netcdf",
             "parameters": {
@@ -3090,12 +3170,13 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S1 (A stripe grid, nadir view)",
                 "scale_factor": 0.01785,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "s2_radiance_an",
-            "target_path": "/measurements/an/s2_radiance_an",
+            "target_path": "/measurements/anadir/s2_radiance_an",
             "source_path": "S2_radiance_an.nc:S2_radiance_an",
             "item_format": "netcdf",
             "parameters": {
@@ -3115,12 +3196,13 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S2 (A stripe grid, nadir view)",
                 "scale_factor": 0.0145,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "s3_radiance_an",
-            "target_path": "/measurements/an/s3_radiance_an",
+            "target_path": "/measurements/anadir/s3_radiance_an",
             "source_path": "S3_radiance_an.nc:S3_radiance_an",
             "item_format": "netcdf",
             "parameters": {
@@ -3140,12 +3222,13 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S3 (A stripe grid, nadir view)",
                 "scale_factor": 0.009,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "s4_radiance_an",
-            "target_path": "/measurements/an/s4_radiance_an",
+            "target_path": "/measurements/anadir/s4_radiance_an",
             "source_path": "S4_radiance_an.nc:S4_radiance_an",
             "item_format": "netcdf",
             "parameters": {
@@ -3165,12 +3248,13 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S4 (A stripe grid, nadir view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "s5_radiance_an",
-            "target_path": "/measurements/an/s5_radiance_an",
+            "target_path": "/measurements/anadir/s5_radiance_an",
             "source_path": "S5_radiance_an.nc:S5_radiance_an",
             "item_format": "netcdf",
             "parameters": {
@@ -3190,12 +3274,13 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S5 (A stripe grid, nadir view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "s6_radiance_an",
-            "target_path": "/measurements/an/s6_radiance_an",
+            "target_path": "/measurements/anadir/s6_radiance_an",
             "source_path": "S6_radiance_an.nc:S6_radiance_an",
             "item_format": "netcdf",
             "parameters": {
@@ -3215,12 +3300,13 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S6 (A stripe grid, nadir view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "s4_radiance_bn",
-            "target_path": "/measurements/bn/s4_radiance_bn",
+            "target_path": "/measurements/bnadir/s4_radiance_bn",
             "source_path": "S4_radiance_bn.nc:S4_radiance_bn",
             "item_format": "netcdf",
             "parameters": {
@@ -3240,12 +3326,13 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S4 (B stripe grid, nadir view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "s5_radiance_bn",
-            "target_path": "/measurements/bn/s5_radiance_bn",
+            "target_path": "/measurements/bnadir/s5_radiance_bn",
             "source_path": "S5_radiance_bn.nc:S5_radiance_bn",
             "item_format": "netcdf",
             "parameters": {
@@ -3265,12 +3352,13 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S5 (B stripe grid, nadir view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "s6_radiance_bn",
-            "target_path": "/measurements/bn/s6_radiance_bn",
+            "target_path": "/measurements/bnadir/s6_radiance_bn",
             "source_path": "S6_radiance_bn.nc:S6_radiance_bn",
             "item_format": "netcdf",
             "parameters": {
@@ -3290,12 +3378,13 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S6 (B stripe grid, nadir view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "f2_bt_in",
-            "target_path": "/measurements/in/f2_bt_in",
+            "target_path": "/measurements/inadir/f2_bt_in",
             "source_path": "F2_BT_in.nc:F2_BT_in",
             "item_format": "netcdf",
             "parameters": {
@@ -3316,12 +3405,13 @@
                 "long_name": "gridded pixel brightness temperature for channel F2 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "s7_bt_in",
-            "target_path": "/measurements/in/s7_bt_in",
+            "target_path": "/measurements/inadir/s7_bt_in",
             "source_path": "S7_BT_in.nc:S7_BT_in",
             "item_format": "netcdf",
             "parameters": {
@@ -3342,12 +3432,13 @@
                 "long_name": "gridded pixel brightness temperature for channel S7 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "s8_bt_in",
-            "target_path": "/measurements/in/s8_bt_in",
+            "target_path": "/measurements/inadir/s8_bt_in",
             "source_path": "S8_BT_in.nc:S8_BT_in",
             "item_format": "netcdf",
             "parameters": {
@@ -3368,12 +3459,13 @@
                 "long_name": "gridded pixel brightness temperature for channel S8 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "s9_bt_in",
-            "target_path": "/measurements/in/s9_bt_in",
+            "target_path": "/measurements/inadir/s9_bt_in",
             "source_path": "S9_BT_in.nc:S9_BT_in",
             "item_format": "netcdf",
             "parameters": {
@@ -3394,12 +3486,13 @@
                 "long_name": "gridded pixel brightness temperature for channel S9 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "f1_bt_fn",
-            "target_path": "/measurements/fn/f1_bt_fn",
+            "target_path": "/measurements/fnadir/f1_bt_fn",
             "source_path": "F1_BT_fn.nc:F1_BT_fn",
             "item_format": "netcdf",
             "parameters": {
@@ -3420,12 +3513,13 @@
                 "long_name": "gridded pixel brightness temperature for channel F1(1km F1 grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "s1_radiance_ao",
-            "target_path": "/measurements/ao/s1_radiance_ao",
+            "target_path": "/measurements/aoblique/s1_radiance_ao",
             "source_path": "S1_radiance_ao.nc:S1_radiance_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -3445,12 +3539,13 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S1 (A stripe grid, oblique view)",
                 "scale_factor": 0.01785,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "s2_radiance_ao",
-            "target_path": "/measurements/ao/s2_radiance_ao",
+            "target_path": "/measurements/aoblique/s2_radiance_ao",
             "source_path": "S2_radiance_ao.nc:S2_radiance_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -3470,12 +3565,13 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S2 (A stripe grid, oblique view)",
                 "scale_factor": 0.0145,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "s3_radiance_ao",
-            "target_path": "/measurements/ao/s3_radiance_ao",
+            "target_path": "/measurements/aoblique/s3_radiance_ao",
             "source_path": "S3_radiance_ao.nc:S3_radiance_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -3495,12 +3591,13 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S3 (A stripe grid, oblique view)",
                 "scale_factor": 0.009,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "s4_radiance_ao",
-            "target_path": "/measurements/ao/s4_radiance_ao",
+            "target_path": "/measurements/aoblique/s4_radiance_ao",
             "source_path": "S4_radiance_ao.nc:S4_radiance_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -3520,12 +3617,13 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S4 (A stripe grid, oblique view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "s5_radiance_ao",
-            "target_path": "/measurements/ao/s5_radiance_ao",
+            "target_path": "/measurements/aoblique/s5_radiance_ao",
             "source_path": "S5_radiance_ao.nc:S5_radiance_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -3545,12 +3643,13 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S5 (A stripe grid, oblique view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "s6_radiance_ao",
-            "target_path": "/measurements/ao/s6_radiance_ao",
+            "target_path": "/measurements/aoblique/s6_radiance_ao",
             "source_path": "S6_radiance_ao.nc:S6_radiance_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -3570,12 +3669,13 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S6 (A stripe grid, oblique view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "s4_radiance_bo",
-            "target_path": "/measurements/bo/s4_radiance_bo",
+            "target_path": "/measurements/boblique/s4_radiance_bo",
             "source_path": "S4_radiance_bo.nc:S4_radiance_bo",
             "item_format": "netcdf",
             "parameters": {
@@ -3595,12 +3695,13 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S4 (B stripe grid, oblique view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "s5_radiance_bo",
-            "target_path": "/measurements/bo/s5_radiance_bo",
+            "target_path": "/measurements/boblique/s5_radiance_bo",
             "source_path": "S5_radiance_bo.nc:S5_radiance_bo",
             "item_format": "netcdf",
             "parameters": {
@@ -3620,12 +3721,13 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S5 (B stripe grid, oblique view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "s6_radiance_bo",
-            "target_path": "/measurements/bo/s6_radiance_bo",
+            "target_path": "/measurements/boblique/s6_radiance_bo",
             "source_path": "S6_radiance_bo.nc:S6_radiance_bo",
             "item_format": "netcdf",
             "parameters": {
@@ -3645,12 +3747,13 @@
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S6 (B stripe grid, oblique view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "f2_bt_io",
-            "target_path": "/measurements/io/f2_bt_io",
+            "target_path": "/measurements/ioblique/f2_bt_io",
             "source_path": "F2_BT_io.nc:F2_BT_io",
             "item_format": "netcdf",
             "parameters": {
@@ -3671,12 +3774,13 @@
                 "long_name": "gridded pixel brightness temperature for channel F2 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "s7_bt_io",
-            "target_path": "/measurements/io/s7_bt_io",
+            "target_path": "/measurements/ioblique/s7_bt_io",
             "source_path": "S7_BT_io.nc:S7_BT_io",
             "item_format": "netcdf",
             "parameters": {
@@ -3697,12 +3801,13 @@
                 "long_name": "gridded pixel brightness temperature for channel S7 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "s8_bt_io",
-            "target_path": "/measurements/io/s8_bt_io",
+            "target_path": "/measurements/ioblique/s8_bt_io",
             "source_path": "S8_BT_io.nc:S8_BT_io",
             "item_format": "netcdf",
             "parameters": {
@@ -3723,12 +3828,13 @@
                 "long_name": "gridded pixel brightness temperature for channel S8 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "s9_bt_io",
-            "target_path": "/measurements/io/s9_bt_io",
+            "target_path": "/measurements/ioblique/s9_bt_io",
             "source_path": "S9_BT_io.nc:S9_BT_io",
             "item_format": "netcdf",
             "parameters": {
@@ -3749,12 +3855,13 @@
                 "long_name": "gridded pixel brightness temperature for channel S9 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "f1_bt_fo",
-            "target_path": "/measurements/fo/f1_bt_fo",
+            "target_path": "/measurements/foblique/f1_bt_fo",
             "source_path": "F1_BT_fo.nc:F1_BT_fo",
             "item_format": "netcdf",
             "parameters": {
@@ -3775,7 +3882,8 @@
                 "long_name": "gridded pixel brightness temperature for channel F1 (1km F1 grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -3800,7 +3908,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S1 (A stripe grid, nadir view)",
                 "scale_factor": 0.01785,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3825,7 +3934,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S2 (A stripe grid, nadir view)",
                 "scale_factor": 0.0145,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3850,7 +3960,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S3 (A stripe grid, nadir view)",
                 "scale_factor": 0.009,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3875,7 +3986,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S4 (A stripe grid, nadir view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3900,7 +4012,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S4 (B stripe grid, nadir view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3925,7 +4038,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S5 (A stripe grid, nadir view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3950,7 +4064,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S5 (B stripe grid, nadir view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -3975,7 +4090,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S6 (A stripe grid, nadir view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4000,7 +4116,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S6 (B stripe grid, nadir view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4025,7 +4142,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S1 (A stripe grid, oblique view)",
                 "scale_factor": 0.01785,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4050,7 +4168,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S2 (A stripe grid, oblique view)",
                 "scale_factor": 0.0145,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4075,7 +4194,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S3 (A stripe grid, oblique view)",
                 "scale_factor": 0.009,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4100,7 +4220,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S4 (A stripe grid, oblique view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4125,7 +4246,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S4 (B stripe grid, oblique view)",
                 "scale_factor": 0.003452,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4150,7 +4272,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S5 (A stripe grid, oblique view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4175,7 +4298,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S5 (B stripe grid, oblique view)",
                 "scale_factor": 0.002258,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4200,7 +4324,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S6 (A stripe grid, oblique view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4225,7 +4350,8 @@
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S6 (B stripe grid, oblique view)",
                 "scale_factor": 0.000742,
-                "units": "mW.m-2.sr-1.nm-1"
+                "units": "mW.m-2.sr-1.nm-1",
+                "dtype": "<f8"
             }
         },
         {
@@ -4251,7 +4377,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel F1 (1km F1 grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4277,7 +4404,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel F2 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4303,7 +4431,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel S7 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4329,7 +4458,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel S8 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4355,7 +4485,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel S9 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4381,7 +4512,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel F1 (1km F1 grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4407,7 +4539,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel F2 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4433,7 +4566,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel S7 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4459,7 +4593,8 @@
                 "long_name": "brightness temperatures for orphan pixels for channel S8 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
@@ -4485,12 +4620,13 @@
                 "long_name": "brightness temperatures for orphan pixels for channel S8 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "bayes_an",
-            "target_path": "/quality/an/bayes_an",
+            "target_path": "/quality/anadir/bayes_an",
             "source_path": "flags_an.nc:bayes_an",
             "item_format": "netcdf",
             "parameters": {
@@ -4521,7 +4657,7 @@
         },
         {
             "short_name": "cloud_an",
-            "target_path": "/quality/an/cloud_an",
+            "target_path": "/quality/anadir/cloud_an",
             "source_path": "flags_an.nc:cloud_an",
             "item_format": "netcdf",
             "parameters": {
@@ -4560,7 +4696,7 @@
         },
         {
             "short_name": "confidence_an",
-            "target_path": "/quality/an/confidence_an",
+            "target_path": "/quality/anadir/confidence_an",
             "source_path": "flags_an.nc:confidence_an",
             "item_format": "netcdf",
             "parameters": {
@@ -4599,7 +4735,7 @@
         },
         {
             "short_name": "pointing_an",
-            "target_path": "/quality/an/pointing_an",
+            "target_path": "/quality/anadir/pointing_an",
             "source_path": "flags_an.nc:pointing_an",
             "item_format": "netcdf",
             "parameters": {
@@ -4630,7 +4766,7 @@
         },
         {
             "short_name": "bayes_bn",
-            "target_path": "/quality/bn/bayes_bn",
+            "target_path": "/quality/bnadir/bayes_bn",
             "source_path": "flags_bn.nc:bayes_bn",
             "item_format": "netcdf",
             "parameters": {
@@ -4661,7 +4797,7 @@
         },
         {
             "short_name": "cloud_bn",
-            "target_path": "/quality/bn/cloud_bn",
+            "target_path": "/quality/bnadir/cloud_bn",
             "source_path": "flags_bn.nc:cloud_bn",
             "item_format": "netcdf",
             "parameters": {
@@ -4700,7 +4836,7 @@
         },
         {
             "short_name": "confidence_bn",
-            "target_path": "/quality/bn/confidence_bn",
+            "target_path": "/quality/bnadir/confidence_bn",
             "source_path": "flags_bn.nc:confidence_bn",
             "item_format": "netcdf",
             "parameters": {
@@ -4739,7 +4875,7 @@
         },
         {
             "short_name": "pointing_bn",
-            "target_path": "/quality/bn/pointing_bn",
+            "target_path": "/quality/bnadir/pointing_bn",
             "source_path": "flags_bn.nc:pointing_bn",
             "item_format": "netcdf",
             "parameters": {
@@ -4770,7 +4906,7 @@
         },
         {
             "short_name": "bayes_in",
-            "target_path": "/quality/in/bayes_in",
+            "target_path": "/quality/inadir/bayes_in",
             "source_path": "flags_in.nc:bayes_in",
             "item_format": "netcdf",
             "parameters": {
@@ -4801,7 +4937,7 @@
         },
         {
             "short_name": "cloud_in",
-            "target_path": "/quality/in/cloud_in",
+            "target_path": "/quality/inadir/cloud_in",
             "source_path": "flags_in.nc:cloud_in",
             "item_format": "netcdf",
             "parameters": {
@@ -4840,7 +4976,7 @@
         },
         {
             "short_name": "confidence_in",
-            "target_path": "/quality/in/confidence_in",
+            "target_path": "/quality/inadir/confidence_in",
             "source_path": "flags_in.nc:confidence_in",
             "item_format": "netcdf",
             "parameters": {
@@ -4879,7 +5015,7 @@
         },
         {
             "short_name": "pointing_in",
-            "target_path": "/quality/in/pointing_in",
+            "target_path": "/quality/inadir/pointing_in",
             "source_path": "flags_in.nc:pointing_in",
             "item_format": "netcdf",
             "parameters": {
@@ -4910,7 +5046,7 @@
         },
         {
             "short_name": "probability_cloud_dual_in",
-            "target_path": "/quality/in/probability_cloud_dual_in",
+            "target_path": "/quality/inadir/probability_cloud_dual_in",
             "source_path": "flags_in.nc:probability_cloud_dual_in",
             "item_format": "netcdf",
             "parameters": {
@@ -4931,12 +5067,13 @@
                 "long_name": "probability of cloud in pixel (dual view)",
                 "scale_factor": 0.005,
                 "valid_max": 19900,
-                "valid_min": -20100
+                "valid_min": -20100,
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "probability_cloud_single_in",
-            "target_path": "/quality/in/probability_cloud_single_in",
+            "target_path": "/quality/inadir/probability_cloud_single_in",
             "source_path": "flags_in.nc:probability_cloud_single_in",
             "item_format": "netcdf",
             "parameters": {
@@ -4957,12 +5094,13 @@
                 "long_name": "probability of cloud in pixel (single view)",
                 "scale_factor": 0.005,
                 "valid_max": 19900,
-                "valid_min": -20100
+                "valid_min": -20100,
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "bayes_fn",
-            "target_path": "/quality/fn/bayes_fn",
+            "target_path": "/quality/fnadir/bayes_fn",
             "source_path": "flags_fn.nc:bayes_fn",
             "item_format": "netcdf",
             "parameters": {
@@ -4993,7 +5131,7 @@
         },
         {
             "short_name": "cloud_fn",
-            "target_path": "/quality/fn/cloud_fn",
+            "target_path": "/quality/fnadir/cloud_fn",
             "source_path": "flags_fn.nc:cloud_fn",
             "item_format": "netcdf",
             "parameters": {
@@ -5032,7 +5170,7 @@
         },
         {
             "short_name": "confidence_fn",
-            "target_path": "/quality/fn/confidence_fn",
+            "target_path": "/quality/fnadir/confidence_fn",
             "source_path": "flags_fn.nc:confidence_fn",
             "item_format": "netcdf",
             "parameters": {
@@ -5071,7 +5209,7 @@
         },
         {
             "short_name": "pointing_fn",
-            "target_path": "/quality/fn/pointing_fn",
+            "target_path": "/quality/fnadir/pointing_fn",
             "source_path": "flags_fn.nc:pointing_fn",
             "item_format": "netcdf",
             "parameters": {
@@ -5102,7 +5240,7 @@
         },
         {
             "short_name": "bayes_ao",
-            "target_path": "/quality/ao/bayes_ao",
+            "target_path": "/quality/aoblique/bayes_ao",
             "source_path": "flags_ao.nc:bayes_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -5133,7 +5271,7 @@
         },
         {
             "short_name": "cloud_ao",
-            "target_path": "/quality/ao/cloud_ao",
+            "target_path": "/quality/aoblique/cloud_ao",
             "source_path": "flags_ao.nc:cloud_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -5172,7 +5310,7 @@
         },
         {
             "short_name": "confidence_ao",
-            "target_path": "/quality/ao/confidence_ao",
+            "target_path": "/quality/aoblique/confidence_ao",
             "source_path": "flags_ao.nc:confidence_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -5211,7 +5349,7 @@
         },
         {
             "short_name": "pointing_ao",
-            "target_path": "/quality/ao/pointing_ao",
+            "target_path": "/quality/aoblique/pointing_ao",
             "source_path": "flags_ao.nc:pointing_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -5242,7 +5380,7 @@
         },
         {
             "short_name": "bayes_bo",
-            "target_path": "/quality/bo/bayes_bo",
+            "target_path": "/quality/boblique/bayes_bo",
             "source_path": "flags_bo.nc:bayes_bo",
             "item_format": "netcdf",
             "parameters": {
@@ -5273,7 +5411,7 @@
         },
         {
             "short_name": "cloud_bo",
-            "target_path": "/quality/bo/cloud_bo",
+            "target_path": "/quality/boblique/cloud_bo",
             "source_path": "flags_bo.nc:cloud_bo",
             "item_format": "netcdf",
             "parameters": {
@@ -5312,7 +5450,7 @@
         },
         {
             "short_name": "confidence_bo",
-            "target_path": "/quality/bo/confidence_bo",
+            "target_path": "/quality/boblique/confidence_bo",
             "source_path": "flags_bo.nc:confidence_bo",
             "item_format": "netcdf",
             "parameters": {
@@ -5351,7 +5489,7 @@
         },
         {
             "short_name": "pointing_bo",
-            "target_path": "/quality/bo/pointing_bo",
+            "target_path": "/quality/boblique/pointing_bo",
             "source_path": "flags_bo.nc:pointing_bo",
             "item_format": "netcdf",
             "parameters": {
@@ -5382,7 +5520,7 @@
         },
         {
             "short_name": "bayes_io",
-            "target_path": "/quality/io/bayes_io",
+            "target_path": "/quality/ioblique/bayes_io",
             "source_path": "flags_io.nc:bayes_io",
             "item_format": "netcdf",
             "parameters": {
@@ -5413,7 +5551,7 @@
         },
         {
             "short_name": "cloud_io",
-            "target_path": "/quality/io/cloud_io",
+            "target_path": "/quality/ioblique/cloud_io",
             "source_path": "flags_io.nc:cloud_io",
             "item_format": "netcdf",
             "parameters": {
@@ -5452,7 +5590,7 @@
         },
         {
             "short_name": "confidence_io",
-            "target_path": "/quality/io/confidence_io",
+            "target_path": "/quality/ioblique/confidence_io",
             "source_path": "flags_io.nc:confidence_io",
             "item_format": "netcdf",
             "parameters": {
@@ -5491,7 +5629,7 @@
         },
         {
             "short_name": "pointing_io",
-            "target_path": "/quality/io/pointing_io",
+            "target_path": "/quality/ioblique/pointing_io",
             "source_path": "flags_io.nc:pointing_io",
             "item_format": "netcdf",
             "parameters": {
@@ -5522,7 +5660,7 @@
         },
         {
             "short_name": "probability_cloud_dual_io",
-            "target_path": "/quality/io/probability_cloud_dual_io",
+            "target_path": "/quality/ioblique/probability_cloud_dual_io",
             "source_path": "flags_io.nc:probability_cloud_dual_io",
             "item_format": "netcdf",
             "parameters": {
@@ -5543,12 +5681,13 @@
                 "long_name": "probability of cloud in pixel (dual view)",
                 "scale_factor": 0.005,
                 "valid_max": 19900,
-                "valid_min": -20100
+                "valid_min": -20100,
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "probability_cloud_single_io",
-            "target_path": "/quality/io/probability_cloud_single_io",
+            "target_path": "/quality/ioblique/probability_cloud_single_io",
             "source_path": "flags_io.nc:probability_cloud_single_io",
             "item_format": "netcdf",
             "parameters": {
@@ -5569,12 +5708,13 @@
                 "long_name": "probability of cloud in pixel (single view)",
                 "scale_factor": 0.005,
                 "valid_max": 19900,
-                "valid_min": -20100
+                "valid_min": -20100,
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "bayes_fo",
-            "target_path": "/quality/fo/bayes_fo",
+            "target_path": "/quality/foblique/bayes_fo",
             "source_path": "flags_fo.nc:bayes_fo",
             "item_format": "netcdf",
             "parameters": {
@@ -5605,7 +5745,7 @@
         },
         {
             "short_name": "cloud_fo",
-            "target_path": "/quality/fo/cloud_fo",
+            "target_path": "/quality/foblique/cloud_fo",
             "source_path": "flags_fo.nc:cloud_fo",
             "item_format": "netcdf",
             "parameters": {
@@ -5644,7 +5784,7 @@
         },
         {
             "short_name": "confidence_fo",
-            "target_path": "/quality/fo/confidence_fo",
+            "target_path": "/quality/foblique/confidence_fo",
             "source_path": "flags_fo.nc:confidence_fo",
             "item_format": "netcdf",
             "parameters": {
@@ -5683,7 +5823,7 @@
         },
         {
             "short_name": "pointing_fo",
-            "target_path": "/quality/fo/pointing_fo",
+            "target_path": "/quality/foblique/pointing_fo",
             "source_path": "flags_fo.nc:pointing_fo",
             "item_format": "netcdf",
             "parameters": {
@@ -5714,7 +5854,7 @@
         },
         {
             "short_name": "s1_exception_an",
-            "target_path": "/quality/an/s1_exception_an",
+            "target_path": "/quality/anadir/s1_exception_an",
             "source_path": "S1_radiance_an.nc:S1_exception_an",
             "item_format": "netcdf",
             "parameters": {
@@ -5745,7 +5885,7 @@
         },
         {
             "short_name": "s2_exception_an",
-            "target_path": "/quality/an/s2_exception_an",
+            "target_path": "/quality/anadir/s2_exception_an",
             "source_path": "S2_radiance_an.nc:S2_exception_an",
             "item_format": "netcdf",
             "parameters": {
@@ -5776,7 +5916,7 @@
         },
         {
             "short_name": "s3_exception_an",
-            "target_path": "/quality/an/s3_exception_an",
+            "target_path": "/quality/anadir/s3_exception_an",
             "source_path": "S3_radiance_an.nc:S3_exception_an",
             "item_format": "netcdf",
             "parameters": {
@@ -5807,7 +5947,7 @@
         },
         {
             "short_name": "s4_exception_an",
-            "target_path": "/quality/an/s4_exception_an",
+            "target_path": "/quality/anadir/s4_exception_an",
             "source_path": "S4_radiance_an.nc:S4_exception_an",
             "item_format": "netcdf",
             "parameters": {
@@ -5838,7 +5978,7 @@
         },
         {
             "short_name": "s5_exception_an",
-            "target_path": "/quality/an/s5_exception_an",
+            "target_path": "/quality/anadir/s5_exception_an",
             "source_path": "S5_radiance_an.nc:S5_exception_an",
             "item_format": "netcdf",
             "parameters": {
@@ -5869,7 +6009,7 @@
         },
         {
             "short_name": "s6_exception_an",
-            "target_path": "/quality/an/s6_exception_an",
+            "target_path": "/quality/anadir/s6_exception_an",
             "source_path": "S6_radiance_an.nc:S6_exception_an",
             "item_format": "netcdf",
             "parameters": {
@@ -5900,7 +6040,7 @@
         },
         {
             "short_name": "s4_exception_bn",
-            "target_path": "/quality/bn/s4_exception_bn",
+            "target_path": "/quality/bnadir/s4_exception_bn",
             "source_path": "S4_radiance_bn.nc:S4_exception_bn",
             "item_format": "netcdf",
             "parameters": {
@@ -5931,7 +6071,7 @@
         },
         {
             "short_name": "s5_exception_bn",
-            "target_path": "/quality/bn/s5_exception_bn",
+            "target_path": "/quality/bnadir/s5_exception_bn",
             "source_path": "S5_radiance_bn.nc:S5_exception_bn",
             "item_format": "netcdf",
             "parameters": {
@@ -5962,7 +6102,7 @@
         },
         {
             "short_name": "s6_exception_bn",
-            "target_path": "/quality/bn/s6_exception_bn",
+            "target_path": "/quality/bnadir/s6_exception_bn",
             "source_path": "S6_radiance_bn.nc:S6_exception_bn",
             "item_format": "netcdf",
             "parameters": {
@@ -5993,7 +6133,7 @@
         },
         {
             "short_name": "f2_exception_in",
-            "target_path": "/quality/in/f2_exception_in",
+            "target_path": "/quality/inadir/f2_exception_in",
             "source_path": "F2_BT_in.nc:F2_exception_in",
             "item_format": "netcdf",
             "parameters": {
@@ -6025,7 +6165,7 @@
         },
         {
             "short_name": "s7_exception_in",
-            "target_path": "/quality/in/s7_exception_in",
+            "target_path": "/quality/inadir/s7_exception_in",
             "source_path": "S7_BT_in.nc:S7_exception_in",
             "item_format": "netcdf",
             "parameters": {
@@ -6057,7 +6197,7 @@
         },
         {
             "short_name": "s8_exception_in",
-            "target_path": "/quality/in/s8_exception_in",
+            "target_path": "/quality/inadir/s8_exception_in",
             "source_path": "S8_BT_in.nc:S8_exception_in",
             "item_format": "netcdf",
             "parameters": {
@@ -6089,7 +6229,7 @@
         },
         {
             "short_name": "s9_exception_in",
-            "target_path": "/quality/in/s9_exception_in",
+            "target_path": "/quality/inadir/s9_exception_in",
             "source_path": "S9_BT_in.nc:S9_exception_in",
             "item_format": "netcdf",
             "parameters": {
@@ -6121,7 +6261,7 @@
         },
         {
             "short_name": "f1_exception_fn",
-            "target_path": "/quality/fn/f1_exception_fn",
+            "target_path": "/quality/fnadir/f1_exception_fn",
             "source_path": "F1_BT_fn.nc:F1_exception_fn",
             "item_format": "netcdf",
             "parameters": {
@@ -6153,7 +6293,7 @@
         },
         {
             "short_name": "s1_exception_ao",
-            "target_path": "/quality/ao/s1_exception_ao",
+            "target_path": "/quality/aoblique/s1_exception_ao",
             "source_path": "S1_radiance_ao.nc:S1_exception_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -6184,7 +6324,7 @@
         },
         {
             "short_name": "s2_exception_ao",
-            "target_path": "/quality/ao/s2_exception_ao",
+            "target_path": "/quality/aoblique/s2_exception_ao",
             "source_path": "S2_radiance_ao.nc:S2_exception_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -6215,7 +6355,7 @@
         },
         {
             "short_name": "s3_exception_ao",
-            "target_path": "/quality/ao/s3_exception_ao",
+            "target_path": "/quality/aoblique/s3_exception_ao",
             "source_path": "S3_radiance_ao.nc:S3_exception_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -6246,7 +6386,7 @@
         },
         {
             "short_name": "s4_exception_ao",
-            "target_path": "/quality/ao/s4_exception_ao",
+            "target_path": "/quality/aoblique/s4_exception_ao",
             "source_path": "S4_radiance_ao.nc:S4_exception_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -6277,7 +6417,7 @@
         },
         {
             "short_name": "s5_exception_ao",
-            "target_path": "/quality/ao/s5_exception_ao",
+            "target_path": "/quality/aoblique/s5_exception_ao",
             "source_path": "S5_radiance_ao.nc:S5_exception_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -6308,7 +6448,7 @@
         },
         {
             "short_name": "s6_exception_ao",
-            "target_path": "/quality/ao/s6_exception_ao",
+            "target_path": "/quality/aoblique/s6_exception_ao",
             "source_path": "S6_radiance_ao.nc:S6_exception_ao",
             "item_format": "netcdf",
             "parameters": {
@@ -6339,7 +6479,7 @@
         },
         {
             "short_name": "s4_exception_bo",
-            "target_path": "/quality/bo/s4_exception_bo",
+            "target_path": "/quality/boblique/s4_exception_bo",
             "source_path": "S4_radiance_bo.nc:S4_exception_bo",
             "item_format": "netcdf",
             "parameters": {
@@ -6370,7 +6510,7 @@
         },
         {
             "short_name": "s5_exception_bo",
-            "target_path": "/quality/bo/s5_exception_bo",
+            "target_path": "/quality/boblique/s5_exception_bo",
             "source_path": "S5_radiance_bo.nc:S5_exception_bo",
             "item_format": "netcdf",
             "parameters": {
@@ -6401,7 +6541,7 @@
         },
         {
             "short_name": "s6_exception_bo",
-            "target_path": "/quality/bo/s6_exception_bo",
+            "target_path": "/quality/boblique/s6_exception_bo",
             "source_path": "S6_radiance_bo.nc:S6_exception_bo",
             "item_format": "netcdf",
             "parameters": {
@@ -6432,7 +6572,7 @@
         },
         {
             "short_name": "f2_exception_io",
-            "target_path": "/quality/io/f2_exception_io",
+            "target_path": "/quality/ioblique/f2_exception_io",
             "source_path": "F2_BT_io.nc:F2_exception_io",
             "item_format": "netcdf",
             "parameters": {
@@ -6464,7 +6604,7 @@
         },
         {
             "short_name": "s7_exception_io",
-            "target_path": "/quality/io/s7_exception_io",
+            "target_path": "/quality/ioblique/s7_exception_io",
             "source_path": "S7_BT_io.nc:S7_exception_io",
             "item_format": "netcdf",
             "parameters": {
@@ -6496,7 +6636,7 @@
         },
         {
             "short_name": "s8_exception_io",
-            "target_path": "/quality/io/s8_exception_io",
+            "target_path": "/quality/ioblique/s8_exception_io",
             "source_path": "S8_BT_io.nc:S8_exception_io",
             "item_format": "netcdf",
             "parameters": {
@@ -6528,7 +6668,7 @@
         },
         {
             "short_name": "s9_exception_io",
-            "target_path": "/quality/io/s9_exception_io",
+            "target_path": "/quality/ioblique/s9_exception_io",
             "source_path": "S9_BT_io.nc:S9_exception_io",
             "item_format": "netcdf",
             "parameters": {
@@ -6560,7 +6700,7 @@
         },
         {
             "short_name": "f1_exception_fo",
-            "target_path": "/quality/fo/f1_exception_fo",
+            "target_path": "/quality/foblique/f1_exception_fo",
             "source_path": "F1_BT_fo.nc:F1_exception_fo",
             "item_format": "netcdf",
             "parameters": {
@@ -9897,7 +10037,6 @@
                 "units": "mW m^-2 sr^-1 nm^-1"
             }
         },
-
         {
             "short_name": "s1_radiometric_uncertainty_an",
             "target_path": "/conditions/instrument_an/s1_radiometric_uncertainty_an",
@@ -23989,17 +24128,6 @@
             }
         },
         {
-            "short_name": "processing_history",
-            "target_path": "",
-            "source_path": "xfdumanifest.xml",
-            "item_format": "xmlmetadata",
-            "accessor_config": {
-                "mapping": "processing_history",
-                "namespaces": "namespaces",
-                "path_template": "manifest_template_path"
-            }
-        },
-        {
             "short_name": "other_metadata",
             "target_path": "",
             "source_path": "",
@@ -24049,7 +24177,7 @@
             "eopf:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
             "eopf:baseline": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline)",
-            "eopf:type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productType",
+            "eopf:type": "Text(S3SLSRBT)",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
             "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection",
@@ -24382,175 +24510,177 @@
         }
     },
     "other_metadata": {
-        "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
-        "voltage_gain_applied_to_detector_signal_s1_an": "to_float(S1_quality_an.nc:S1_FEE_gain_an)",
-        "voltage_gain_applied_to_detector_signal_s2_an": "to_float(S2_quality_an.nc:S2_FEE_gain_an)",
-        "voltage_gain_applied_to_detector_signal_s3_an": "to_float(S3_quality_an.nc:S3_FEE_gain_an)",
-        "voltage_gain_applied_to_detector_signal_s1_ao": "to_float(S1_quality_ao.nc:S1_FEE_gain_ao)",
-        "voltage_gain_applied_to_detector_signal_s2_ao": "to_float(S2_quality_ao.nc:S2_FEE_gain_ao)",
-        "voltage_gain_applied_to_detector_signal_s3_ao": "to_float(S3_quality_ao.nc:S3_FEE_gain_ao)",
-        "integration_start_delay_in_microseconds_s1_an": "to_float(S1_quality_an.nc:S1_du_t_start_an)",
-        "integration_start_delay_in_microseconds_s1_ao": "to_float(S1_quality_ao.nc:S1_du_t_start_ao)",
-        "integration_start_delay_in_microseconds_s2_an": "to_float(S2_quality_an.nc:S2_du_t_start_an)",
-        "integration_start_delay_in_microseconds_s2_ao": "to_float(S2_quality_ao.nc:S2_du_t_start_ao)",
-        "integration_start_delay_in_microseconds_s3_an": "to_float(S3_quality_an.nc:S3_du_t_start_an)",
-        "integration_start_delay_in_microseconds_s3_ao": "to_float(S3_quality_ao.nc:S3_du_t_start_ao)",
-        "integration_start_delay_in_microseconds_s4_an": "to_float(S4_quality_an.nc:S4_du_t_start_an)",
-        "integration_start_delay_in_microseconds_s4_ao": "to_float(S4_quality_ao.nc:S4_du_t_start_ao)",
-        "integration_start_delay_in_microseconds_s5_an": "to_float(S5_quality_an.nc:S5_du_t_start_an)",
-        "integration_start_delay_in_microseconds_s5_ao": "to_float(S5_quality_ao.nc:S5_du_t_start_ao)",
-        "integration_start_delay_in_microseconds_s6_an": "to_float(S6_quality_an.nc:S6_du_t_start_an)",
-        "integration_start_delay_in_microseconds_s6_ao": "to_float(S6_quality_ao.nc:S6_du_t_start_ao)",
-        "integration_start_delay_in_microseconds_s4_bn": "to_float(S4_quality_bn.nc:S4_du_t_start_bn)",
-        "integration_start_delay_in_microseconds_s4_bo": "to_float(S4_quality_bo.nc:S4_du_t_start_bo)",
-        "integration_start_delay_in_microseconds_s5_bn": "to_float(S5_quality_bn.nc:S5_du_t_start_bn)",
-        "integration_start_delay_in_microseconds_s5_bo": "to_float(S5_quality_bo.nc:S5_du_t_start_bo)",
-        "integration_start_delay_in_microseconds_s6_bn": "to_float(S6_quality_bn.nc:S6_du_t_start_bn)",
-        "integration_start_delay_in_microseconds_s6_bo": "to_float(S6_quality_bo.nc:S6_du_t_start_bo)",
-        "integration_start_delay_in_microseconds_s7_in": "to_float(S7_quality_in.nc:S7_du_t_start_in)",
-        "integration_start_delay_in_microseconds_s7_io": "to_float(S7_quality_io.nc:S7_du_t_start_io)",
-        "integration_start_delay_in_microseconds_s8_in": "to_float(S8_quality_in.nc:S8_du_t_start_in)",
-        "integration_start_delay_in_microseconds_s8_io": "to_float(S8_quality_io.nc:S8_du_t_start_io)",
-        "integration_start_delay_in_microseconds_s9_in": "to_float(S9_quality_in.nc:S9_du_t_start_in)",
-        "integration_start_delay_in_microseconds_s9_io": "to_float(S9_quality_io.nc:S9_du_t_start_io)",
-        "integration_start_delay_in_microseconds_f2_in": "to_float(F2_quality_in.nc:F2_du_t_start_in)",
-        "integration_start_delay_in_microseconds_f2_io": "to_float(F2_quality_io.nc:F2_du_t_start_io)",
-        "integration_start_delay_in_microseconds_f1_fn": "to_float(F1_quality_fn.nc:F1_du_t_start_fn)",
-        "integration_start_delay_in_microseconds_f1_fo": "to_float(F1_quality_fo.nc:F1_du_t_start_fo)",
-        "adjustable_integration_time_in_microseconds_s4_an": "to_float(S4_quality_an.nc:S4_du_int_Time_an)",
-        "adjustable_integration_time_in_microseconds_s4_ao": "to_float(S4_quality_ao.nc:S4_du_int_Time_ao)",
-        "adjustable_integration_time_in_microseconds_s4_bo": "to_float(S4_quality_bo.nc:S4_du_int_Time_bo)",
-        "adjustable_integration_time_in_microseconds_s5_an": "to_float(S5_quality_an.nc:S5_du_int_Time_an)",
-        "adjustable_integration_time_in_microseconds_s5_ao": "to_float(S5_quality_ao.nc:S5_du_int_Time_ao)",
-        "adjustable_integration_time_in_microseconds_s6_an": "to_float(S6_quality_an.nc:S6_du_int_Time_an)",
-        "adjustable_integration_time_in_microseconds_s6_ao": "to_float(S6_quality_ao.nc:S6_du_int_Time_ao)",
-        "adjustable_integration_time_in_microseconds_s4_bn": "to_float(S4_quality_bn.nc:S4_du_int_Time_bn)",
-        "adjustable_integration_time_in_microseconds_s5_bn": "to_float(S5_quality_bn.nc:S5_du_int_Time_bn)",
-        "adjustable_integration_time_in_microseconds_s5_bo": "to_float(S5_quality_bo.nc:S5_du_int_Time_bo)",
-        "adjustable_integration_time_in_microseconds_s6_bn": "to_float(S6_quality_bn.nc:S6_du_int_Time_bn)",
-        "adjustable_integration_time_in_microseconds_s6_bo": "to_float(S6_quality_bo.nc:S6_du_int_Time_bo)",
-        "adjustable_integration_time_in_microseconds_s7_in": "to_float(S7_quality_in.nc:S7_du_int_Time_in)",
-        "adjustable_integration_time_in_microseconds_s7_io": "to_float(S7_quality_io.nc:S7_du_int_Time_io)",
-        "adjustable_integration_time_in_microseconds_s8_in": "to_float(S8_quality_in.nc:S8_du_int_Time_in)",
-        "adjustable_integration_time_in_microseconds_s8_io": "to_float(S8_quality_io.nc:S8_du_int_Time_io)",
-        "adjustable_integration_time_in_microseconds_s9_in": "to_float(S9_quality_in.nc:S9_du_int_Time_in)",
-        "adjustable_integration_time_in_microseconds_s9_io": "to_float(S9_quality_io.nc:S9_du_int_Time_io)",
-        "adjustable_integration_time_in_microseconds_f2_in": "to_float(F2_quality_in.nc:F2_du_int_Time_in)",
-        "adjustable_integration_time_in_microseconds_f2_io": "to_float(F2_quality_io.nc:F2_du_int_Time_io)",
-        "adjustable_integration_time_in_microseconds_f1_fn": "to_float(F1_quality_fn.nc:F1_du_int_Time_fn)",
-        "adjustable_integration_time_in_microseconds_f1_fo": "to_float(F1_quality_fo.nc:F1_du_int_Time_fo)",
-        "L0_offset_between_scan_index_and_ISP_scan_count_an": "to_int(indices_an.nc:l0_scan_offset_an)",
-        "L0_offset_between_scan_index_and_ISP_scan_count_bn": "to_int(indices_bn.nc:l0_scan_offset_bn)",
-        "L0_offset_between_scan_index_and_ISP_scan_count_in": "to_int(indices_in.nc:l0_scan_offset_in)",
-        "L0_offset_between_scan_index_and_ISP_scan_count_fn": "to_int(indices_fn.nc:l0_scan_offset_fn)",
-        "L0_offset_between_scan_index_and_ISP_scan_count_ao": "to_int(indices_ao.nc:l0_scan_offset_ao)",
-        "L0_offset_between_scan_index_and_ISP_scan_count_bo": "to_int(indices_bo.nc:l0_scan_offset_bo)",
-        "L0_offset_between_scan_index_and_ISP_scan_count_io": "to_int(indices_io.nc:l0_scan_offset_io)",
-        "L0_offset_between_scan_index_and_ISP_scan_count_fo": "to_int(indices_fo.nc:l0_scan_offset_fo)",
-        "calibration_time": "to_unix_time(viscal.nc:calibration_time)",
-        "monitor_diode_noise_counts": "to_int(viscal.nc:monitor_SD)",
-        "monitor_diode_average_counts": "to_int(viscal.nc:monitor_mean)",
-        "a_nadir_first_pixel_acquisition_time": "time_an.nc:NADIR_FIRST_PIXEL_a",
-        "b_nadir_first_pixel_acquisition_time": "time_bn.nc:NADIR_FIRST_PIXEL_b",
-        "i_nadir_first_pixel_acquisition_time": "time_in.nc:NADIR_FIRST_PIXEL_i",
-        "a_oblique_first_pixel_acquisition_time": "time_an.nc:OBLIQUE_FIRST_PIXEL_a",
-        "b_oblique_first_pixel_acquisition_time": "time_bn.nc:OBLIQUE_FIRST_PIXEL_b",
-        "i_oblique_first_pixel_acquisition_time": "time_in.nc:OBLIQUE_FIRST_PIXEL_i",
-        "pixel_time_sampling_interval_along_scan_a_in_microseconds": "time_an.nc:PIXSYNC_a",
-        "pixel_time_sampling_interval_along_scan_b_in_microseconds": "time_bn.nc:PIXSYNC_b",
-        "pixel_time_sampling_interval_along_scan_i_in_microseconds": "time_in.nc:PIXSYNC_i",
-        "an_scan_period_in_microseconds": "time_an.nc:SCANSYNC",
-        "bn_scan_period_in_microseconds": "time_bn.nc:SCANSYNC",
-        "in_scan_period_in_microseconds": "time_in.nc:SCANSYNC",
-        "data_information": {
-            "measurement_accuracy": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:measurementAccuracy",
-            "accuracy_reference": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:accuracyReference"
-        },
-        "band_description": {
-            "s1": {
-                "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S1_Detector']/slstr:min)",
-                "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S1_Detector']/slstr:max)"
+        "other_metadata": {
+            "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
+            "voltage_gain_applied_to_detector_signal_s1_an": "to_float(S1_quality_an.nc:S1_FEE_gain_an)",
+            "voltage_gain_applied_to_detector_signal_s2_an": "to_float(S2_quality_an.nc:S2_FEE_gain_an)",
+            "voltage_gain_applied_to_detector_signal_s3_an": "to_float(S3_quality_an.nc:S3_FEE_gain_an)",
+            "voltage_gain_applied_to_detector_signal_s1_ao": "to_float(S1_quality_ao.nc:S1_FEE_gain_ao)",
+            "voltage_gain_applied_to_detector_signal_s2_ao": "to_float(S2_quality_ao.nc:S2_FEE_gain_ao)",
+            "voltage_gain_applied_to_detector_signal_s3_ao": "to_float(S3_quality_ao.nc:S3_FEE_gain_ao)",
+            "integration_start_delay_in_microseconds_s1_an": "to_float(S1_quality_an.nc:S1_du_t_start_an)",
+            "integration_start_delay_in_microseconds_s1_ao": "to_float(S1_quality_ao.nc:S1_du_t_start_ao)",
+            "integration_start_delay_in_microseconds_s2_an": "to_float(S2_quality_an.nc:S2_du_t_start_an)",
+            "integration_start_delay_in_microseconds_s2_ao": "to_float(S2_quality_ao.nc:S2_du_t_start_ao)",
+            "integration_start_delay_in_microseconds_s3_an": "to_float(S3_quality_an.nc:S3_du_t_start_an)",
+            "integration_start_delay_in_microseconds_s3_ao": "to_float(S3_quality_ao.nc:S3_du_t_start_ao)",
+            "integration_start_delay_in_microseconds_s4_an": "to_float(S4_quality_an.nc:S4_du_t_start_an)",
+            "integration_start_delay_in_microseconds_s4_ao": "to_float(S4_quality_ao.nc:S4_du_t_start_ao)",
+            "integration_start_delay_in_microseconds_s5_an": "to_float(S5_quality_an.nc:S5_du_t_start_an)",
+            "integration_start_delay_in_microseconds_s5_ao": "to_float(S5_quality_ao.nc:S5_du_t_start_ao)",
+            "integration_start_delay_in_microseconds_s6_an": "to_float(S6_quality_an.nc:S6_du_t_start_an)",
+            "integration_start_delay_in_microseconds_s6_ao": "to_float(S6_quality_ao.nc:S6_du_t_start_ao)",
+            "integration_start_delay_in_microseconds_s4_bn": "to_float(S4_quality_bn.nc:S4_du_t_start_bn)",
+            "integration_start_delay_in_microseconds_s4_bo": "to_float(S4_quality_bo.nc:S4_du_t_start_bo)",
+            "integration_start_delay_in_microseconds_s5_bn": "to_float(S5_quality_bn.nc:S5_du_t_start_bn)",
+            "integration_start_delay_in_microseconds_s5_bo": "to_float(S5_quality_bo.nc:S5_du_t_start_bo)",
+            "integration_start_delay_in_microseconds_s6_bn": "to_float(S6_quality_bn.nc:S6_du_t_start_bn)",
+            "integration_start_delay_in_microseconds_s6_bo": "to_float(S6_quality_bo.nc:S6_du_t_start_bo)",
+            "integration_start_delay_in_microseconds_s7_in": "to_float(S7_quality_in.nc:S7_du_t_start_in)",
+            "integration_start_delay_in_microseconds_s7_io": "to_float(S7_quality_io.nc:S7_du_t_start_io)",
+            "integration_start_delay_in_microseconds_s8_in": "to_float(S8_quality_in.nc:S8_du_t_start_in)",
+            "integration_start_delay_in_microseconds_s8_io": "to_float(S8_quality_io.nc:S8_du_t_start_io)",
+            "integration_start_delay_in_microseconds_s9_in": "to_float(S9_quality_in.nc:S9_du_t_start_in)",
+            "integration_start_delay_in_microseconds_s9_io": "to_float(S9_quality_io.nc:S9_du_t_start_io)",
+            "integration_start_delay_in_microseconds_f2_in": "to_float(F2_quality_in.nc:F2_du_t_start_in)",
+            "integration_start_delay_in_microseconds_f2_io": "to_float(F2_quality_io.nc:F2_du_t_start_io)",
+            "integration_start_delay_in_microseconds_f1_fn": "to_float(F1_quality_fn.nc:F1_du_t_start_fn)",
+            "integration_start_delay_in_microseconds_f1_fo": "to_float(F1_quality_fo.nc:F1_du_t_start_fo)",
+            "adjustable_integration_time_in_microseconds_s4_an": "to_float(S4_quality_an.nc:S4_du_int_Time_an)",
+            "adjustable_integration_time_in_microseconds_s4_ao": "to_float(S4_quality_ao.nc:S4_du_int_Time_ao)",
+            "adjustable_integration_time_in_microseconds_s4_bo": "to_float(S4_quality_bo.nc:S4_du_int_Time_bo)",
+            "adjustable_integration_time_in_microseconds_s5_an": "to_float(S5_quality_an.nc:S5_du_int_Time_an)",
+            "adjustable_integration_time_in_microseconds_s5_ao": "to_float(S5_quality_ao.nc:S5_du_int_Time_ao)",
+            "adjustable_integration_time_in_microseconds_s6_an": "to_float(S6_quality_an.nc:S6_du_int_Time_an)",
+            "adjustable_integration_time_in_microseconds_s6_ao": "to_float(S6_quality_ao.nc:S6_du_int_Time_ao)",
+            "adjustable_integration_time_in_microseconds_s4_bn": "to_float(S4_quality_bn.nc:S4_du_int_Time_bn)",
+            "adjustable_integration_time_in_microseconds_s5_bn": "to_float(S5_quality_bn.nc:S5_du_int_Time_bn)",
+            "adjustable_integration_time_in_microseconds_s5_bo": "to_float(S5_quality_bo.nc:S5_du_int_Time_bo)",
+            "adjustable_integration_time_in_microseconds_s6_bn": "to_float(S6_quality_bn.nc:S6_du_int_Time_bn)",
+            "adjustable_integration_time_in_microseconds_s6_bo": "to_float(S6_quality_bo.nc:S6_du_int_Time_bo)",
+            "adjustable_integration_time_in_microseconds_s7_in": "to_float(S7_quality_in.nc:S7_du_int_Time_in)",
+            "adjustable_integration_time_in_microseconds_s7_io": "to_float(S7_quality_io.nc:S7_du_int_Time_io)",
+            "adjustable_integration_time_in_microseconds_s8_in": "to_float(S8_quality_in.nc:S8_du_int_Time_in)",
+            "adjustable_integration_time_in_microseconds_s8_io": "to_float(S8_quality_io.nc:S8_du_int_Time_io)",
+            "adjustable_integration_time_in_microseconds_s9_in": "to_float(S9_quality_in.nc:S9_du_int_Time_in)",
+            "adjustable_integration_time_in_microseconds_s9_io": "to_float(S9_quality_io.nc:S9_du_int_Time_io)",
+            "adjustable_integration_time_in_microseconds_f2_in": "to_float(F2_quality_in.nc:F2_du_int_Time_in)",
+            "adjustable_integration_time_in_microseconds_f2_io": "to_float(F2_quality_io.nc:F2_du_int_Time_io)",
+            "adjustable_integration_time_in_microseconds_f1_fn": "to_float(F1_quality_fn.nc:F1_du_int_Time_fn)",
+            "adjustable_integration_time_in_microseconds_f1_fo": "to_float(F1_quality_fo.nc:F1_du_int_Time_fo)",
+            "L0_offset_between_scan_index_and_ISP_scan_count_an": "to_int(indices_an.nc:l0_scan_offset_an)",
+            "L0_offset_between_scan_index_and_ISP_scan_count_bn": "to_int(indices_bn.nc:l0_scan_offset_bn)",
+            "L0_offset_between_scan_index_and_ISP_scan_count_in": "to_int(indices_in.nc:l0_scan_offset_in)",
+            "L0_offset_between_scan_index_and_ISP_scan_count_fn": "to_int(indices_fn.nc:l0_scan_offset_fn)",
+            "L0_offset_between_scan_index_and_ISP_scan_count_ao": "to_int(indices_ao.nc:l0_scan_offset_ao)",
+            "L0_offset_between_scan_index_and_ISP_scan_count_bo": "to_int(indices_bo.nc:l0_scan_offset_bo)",
+            "L0_offset_between_scan_index_and_ISP_scan_count_io": "to_int(indices_io.nc:l0_scan_offset_io)",
+            "L0_offset_between_scan_index_and_ISP_scan_count_fo": "to_int(indices_fo.nc:l0_scan_offset_fo)",
+            "calibration_time": "to_unix_time(viscal.nc:calibration_time)",
+            "monitor_diode_noise_counts": "to_int(viscal.nc:monitor_SD)",
+            "monitor_diode_average_counts": "to_int(viscal.nc:monitor_mean)",
+            "a_nadir_first_pixel_acquisition_time": "time_an.nc:NADIR_FIRST_PIXEL_a",
+            "b_nadir_first_pixel_acquisition_time": "time_bn.nc:NADIR_FIRST_PIXEL_b",
+            "i_nadir_first_pixel_acquisition_time": "time_in.nc:NADIR_FIRST_PIXEL_i",
+            "a_oblique_first_pixel_acquisition_time": "time_an.nc:OBLIQUE_FIRST_PIXEL_a",
+            "b_oblique_first_pixel_acquisition_time": "time_bn.nc:OBLIQUE_FIRST_PIXEL_b",
+            "i_oblique_first_pixel_acquisition_time": "time_in.nc:OBLIQUE_FIRST_PIXEL_i",
+            "pixel_time_sampling_interval_along_scan_a_in_microseconds": "time_an.nc:PIXSYNC_a",
+            "pixel_time_sampling_interval_along_scan_b_in_microseconds": "time_bn.nc:PIXSYNC_b",
+            "pixel_time_sampling_interval_along_scan_i_in_microseconds": "time_in.nc:PIXSYNC_i",
+            "an_scan_period_in_microseconds": "time_an.nc:SCANSYNC",
+            "bn_scan_period_in_microseconds": "time_bn.nc:SCANSYNC",
+            "in_scan_period_in_microseconds": "time_in.nc:SCANSYNC",
+            "data_information": {
+                "measurement_accuracy": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:measurementAccuracy",
+                "accuracy_reference": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:accuracyReference"
             },
-            "s2": {
-                "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S2_Detector']/slstr:min)",
-                "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S2_Detector']/slstr:max)"
-            },
-            "s3": {
-                "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S3_Detector']/slstr:min)",
-                "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S3_Detector']/slstr:max)"
-            },
-            "s4": {
-                "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S4_Detector']/slstr:min)",
-                "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S4_Detector']/slstr:max)"
-            },
-            "s5": {
-                "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S5_Detector']/slstr:min)",
-                "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S5_Detector']/slstr:max)"
-            },
-            "s6": {
-                "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S6_Detector']/slstr:min)",
-                "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S6_Detector']/slstr:max)"
-            },
-            "s7": {
-                "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S7_Detector']/slstr:min)",
-                "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S7_Detector']/slstr:max)"
-            },
-            "s8": {
-                "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S8_Detector']/slstr:min)",
-                "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S8_Detector']/slstr:max)"
-            },
-            "s9": {
-                "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S9_Detector']/slstr:min)",
-                "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S9_Detector']/slstr:max)"
-            }
-        },
-        "orbit_reference": {
-            "absolute_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:passNumber)",
-            "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
-            "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
-            "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)",
-            "ephemeris": {
-                "start": {
-                    "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='TAI']",
-                    "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UTC']",
-                    "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UT1']",
-                    "position": {
-                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:x)",
-                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:y)",
-                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:z)"
-                    },
-                    "velocity": {
-                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:x)",
-                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:y)",
-                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:z)"
-                    }
+            "band_description": {
+                "s1": {
+                    "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S1_Detector']/slstr:min)",
+                    "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S1_Detector']/slstr:max)"
                 },
-                "stop": {
-                    "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='TAI']",
-                    "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UTC']",
-                    "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UT1']",
-                    "position": {
-                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:x)",
-                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:y)",
-                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:z)"
+                "s2": {
+                    "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S2_Detector']/slstr:min)",
+                    "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S2_Detector']/slstr:max)"
+                },
+                "s3": {
+                    "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S3_Detector']/slstr:min)",
+                    "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S3_Detector']/slstr:max)"
+                },
+                "s4": {
+                    "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S4_Detector']/slstr:min)",
+                    "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S4_Detector']/slstr:max)"
+                },
+                "s5": {
+                    "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S5_Detector']/slstr:min)",
+                    "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S5_Detector']/slstr:max)"
+                },
+                "s6": {
+                    "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S6_Detector']/slstr:min)",
+                    "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S6_Detector']/slstr:max)"
+                },
+                "s7": {
+                    "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S7_Detector']/slstr:min)",
+                    "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S7_Detector']/slstr:max)"
+                },
+                "s8": {
+                    "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S8_Detector']/slstr:min)",
+                    "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S8_Detector']/slstr:max)"
+                },
+                "s9": {
+                    "detector_temperature_min": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S9_Detector']/slstr:min)",
+                    "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S9_Detector']/slstr:max)"
+                }
+            },
+            "orbit_reference": {
+                "absolute_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:passNumber)",
+                "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
+                "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
+                "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)",
+                "ephemeris": {
+                    "start": {
+                        "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='TAI']",
+                        "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UTC']",
+                        "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UT1']",
+                        "position": {
+                            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:x)",
+                            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:y)",
+                            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:z)"
+                        },
+                        "velocity": {
+                            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:x)",
+                            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:y)",
+                            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:z)"
+                        }
                     },
-                    "velocity": {
-                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:x)",
-                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:y)",
-                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:z)"
+                    "stop": {
+                        "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='TAI']",
+                        "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UTC']",
+                        "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UT1']",
+                        "position": {
+                            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:x)",
+                            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:y)",
+                            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:z)"
+                        },
+                        "velocity": {
+                            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:x)",
+                            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:y)",
+                            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:z)"
+                        }
                     }
                 }
+            },
+            "product_unit": {
+                "type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:type",
+                "duration": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:duration)",
+                "alongtrack_coordinate": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:alongtrackCoordinate)"
+            },
+            "meteo": {
+                "source": "Text(ECMWF)",
+                "type": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:ecmwfType",
+                "missing_time": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:ecmwfType/@timeRelevance)"
             }
-        },
-        "product_unit": {
-            "type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:type",
-            "duration": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:duration)",
-            "alongtrack_coordinate": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:alongtrackCoordinate)"
-        },
-        "meteo": {
-            "source": "Text(ECMWF)",
-            "type": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:ecmwfType",
-            "missing_time": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:ecmwfType/@timeRelevance)"
         }
     },
     "manifest_template_path": {

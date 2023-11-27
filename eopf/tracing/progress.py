@@ -4,7 +4,8 @@ from typing import Any, Callable, Optional
 from dask.diagnostics import ProgressBar
 from dask.distributed import progress
 
-from eopf.exceptions import EOProgressConfigurationError, EOProgressStepProgress
+from eopf.exceptions import ProgressConfigurationError, ProgressStepProgress
+from eopf.exceptions.errors import TriggeringInternalError
 from eopf.logging import EOLogging
 
 CARRIAGE_RETURN = "\r"
@@ -31,7 +32,7 @@ class EOProgress(object):
 
     Examples
     --------
-    >>> with Progress().cfg() as p:
+    >>> with EOProgress().cfg() as p:
     >>> for i in range(10):
     ...     time.sleep(0.5)
     ...     p.step(step_progress=10)
@@ -39,21 +40,22 @@ class EOProgress(object):
 
     >>> def a_func():
     ...     time.sleep(0.5)
-    ...     Progress().step("first", step_progress=5)
+    ...     EOProgress().step("first", step_progress=5)
     ...     time.sleep(1)
-    ...     Progress().step("second", step_progress=10)
+    ...     EOProgress().step("second", step_progress=10)
     ...     time.sleep(2)
-    ...     Progress().step("third", step_progress=20)
+    ...     EOProgress().step("third", step_progress=20)
     ...     time.sleep(4)
-    ...     Progress().step("fourth", step_progress=40)
+    ...     EOProgress().step("fourth", step_progress=40)
     ...     time.sleep(2.5)
-    ...     Progress().step("fifth", step_progress=25)
+    ...     EOProgress().step("fifth", step_progress=25)
     ...
-    >>> with Progress().cfg() as p:
+    >>> with EOProgress().cfg() as p:
     ...     a_func()
     """
 
     def __init__(self) -> None:
+        self._step_start_time: datetime = datetime.now()
         self._max_progress: int
         self._bar_width: int
         self._report_path: str
@@ -64,7 +66,7 @@ class EOProgress(object):
         """Function that ensure the setup of the EOProgress upon entering the with clause"""
 
         if not self._cfg_set:
-            raise EOProgressConfigurationError("Do set the configuration before using the EOProgress")
+            raise ProgressConfigurationError("Do set the configuration before using the EOProgress")
         self._progress: int = 0
         self._draw_progress_bar()
         open(self._report_path, "w").close()
@@ -78,7 +80,7 @@ class EOProgress(object):
         self._end_time = datetime.now()
         elapsed_time = self._end_time - self._start_time
         if self._progress != self._max_progress:
-            raise EOProgressStepProgress(
+            raise ProgressStepProgress(
                 f"Update your step loads, the sum of the step_progress must be {self._max_progress}",
             )
         self.logger.info(f" Finished in {elapsed_time}")
@@ -146,7 +148,7 @@ class EOProgress(object):
             self._step_start_time = datetime.now()
         else:
             # TBD define propper error
-            raise KeyError("You have surpassed the total number of steps")
+            raise TriggeringInternalError("You have surpassed the total number of steps")
 
     def _draw_progress_bar(self) -> None:
         """Function to draw the progress bar"""
@@ -175,7 +177,7 @@ def local_progress(fn: Callable[[Any, Any], Any]) -> Any:
     Examples
     --------
     >>> @local_progress
-    >>> def conv():
+    >>> def convert_to_native():
     ...     safe_store = EOSafeStore("data/olci.SEN3")
     ...     nc_store = EONetCDFStore("data/olci.nc")
     ...     convert(safe_store, nc_store)
@@ -209,7 +211,7 @@ def distributed_progress(fn: Callable[[Any, Any], Any]) -> Any:
     Examples
     --------
     >>> @distributed_progress
-    >>> def conv():
+    >>> def convert_to_native():
     ...     safe_store = EOSafeStore("data/olci.SEN3")
     ...     nc_store = EONetCDFStore("data/olci.nc")
     ...     convert(safe_store, nc_store)

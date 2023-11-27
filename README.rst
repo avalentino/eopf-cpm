@@ -25,21 +25,21 @@ It is providing features such as:
 Installation
 =============
 
-See https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/installation.html for installation documentation
+See https://cpm.pages.eopf.copernicus.eu/eopf-cpm/develop/installation.html for installation documentation
 
 Contributing
 ============
 
-See https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/developer-guide/index.html for developer documentation
+See https://cpm.pages.eopf.copernicus.eu/eopf-cpm/develop/developer-guide/index.html for developer documentation
 
 
 API Reference
 =============
 
-See https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/api/eopf.html for the latest release API
+See https://cpm.pages.eopf.copernicus.eu/eopf-cpm/develop/api/eopf.html for the latest release API
 
 License
-=======
+========
 
 EOPF CPM is licensed under the Apache License, Version 2.0. See LICENSE.txt for the full license text.
 

@@ -122,7 +122,7 @@ def test_write_cog(OUTPUT_DIR):
 @pytest.mark.parametrize(
     "store, path, storage_options",
     [
-        (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG", S3_CONFIG_REAL),
+        (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG.cogs", S3_CONFIG_REAL),
     ],
 )
 def test_s3_reading_cog_store(dask_client_all, store: type, path: str, storage_options: dict[str, Any]):

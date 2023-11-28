@@ -276,7 +276,7 @@
             },
             "dimensions": [
                "packet_number",
-               "fep_info"
+               "fep_dem"
             ]
          }
       },

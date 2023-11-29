@@ -1,9 +1,15 @@
+import os
+import pathlib
 from typing import TYPE_CHECKING, Any, Iterator, MutableMapping, Optional
+
+import zarr
 
 from eopf.accessor.abstract import EOAccessor
 from eopf.accessor.zarr import EOZarrAccessor
+from eopf.common import file_utils
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import StoreNotOpenError
+from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
 from eopf.store.abstract import EOProductStore, StorageStatus
 from eopf.store.store_factory import EOStoreFactory
 
@@ -62,6 +68,9 @@ class EOZarrStore(EOProductStore):
     zarr.storage
     """
 
+    URL_VALIDITY_DESCRIPTION = "Filename with .zarr or .zarr.zip"
+    PRODUCT_VALIDITY_DESCRIPTION = "Folder with .zarr extension or zip file with .zarr.zip extension"
+
     # docstr-coverage: inherited
     def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
         super().__init__(url, *args, **kwargs)
@@ -100,6 +109,17 @@ class EOZarrStore(EOProductStore):
         **kwargs: Any
             extra kwargs of open on library used.
         """
+        dict_storage = dict()
+        if zarr_kwargs:
+            dict_storage = zarr_kwargs
+        if (
+            mode == OpeningMode.CREATE
+            and self.guess_can_read(self.url, **dict_storage)
+            and not isinstance(self.url, zarr.storage.Store)
+        ):
+            raise EOStoreProductAlreadyExistsError(
+                f"Product {self.url} already exists and open mode doesn't allow overwriting"
+            )
         self._sub_accessor = EOZarrAccessor(self.url)
         self._sub_accessor.open(mode, consolidated, delayed_writing, zarr_kwargs, dask_kwargs, mask_and_scale, **kwargs)
         super().open()
@@ -157,5 +177,44 @@ class EOZarrStore(EOProductStore):
 
     # docstr-coverage: inherited
     @staticmethod
-    def guess_can_read(file_path: str) -> bool:
-        return EOZarrAccessor.guess_can_read(file_path)
+    def guess_can_read(file_path: str, storage_options: Optional[dict[str, Any]] = None) -> bool:
+        # special case when reading with kerchunk ( netcdfAccessor )
+        if file_path == "reference://":
+            return True
+        # Special case when directly providing a ZarrStore
+        if isinstance(file_path, zarr.storage.Store):
+            return True
+        tmp_path: pathlib.Path = pathlib.Path(file_path)
+        if tmp_path.suffixes is not None and ".zarr" in tmp_path.suffixes and tmp_path.suffix in [".zarr", ".zip"]:
+            dict_storage = dict()
+            if storage_options:
+                dict_storage = storage_options
+            if not file_utils.exists(file_path, **dict_storage):
+                return False
+            if tmp_path.suffix == ".zip":
+                if not file_utils.is_file(file_path, **dict_storage):
+                    return False
+            else:
+                if not file_utils.is_dir(file_path, **dict_storage) or not file_utils.exists(
+                    os.path.join(file_path, ".zattrs"), **dict_storage
+                ):
+                    return False
+            # No reason found not to be able to read it
+            return True
+        else:
+            return False
+
+    @staticmethod
+    def is_valid_url(file_path: str) -> bool:
+        # special case when reading with kerchunk ( netcdfAccessor )
+        if file_path == "reference://":
+            return True
+        try:
+            tmp_path: pathlib.Path = pathlib.Path(file_path)
+            return (
+                tmp_path.suffixes is not None and ".zarr" in tmp_path.suffixes and tmp_path.suffix in [".zarr", ".zip"]
+            )
+        except TypeError:
+            # path can be a memory
+            # TODO : change type of str to allow other stuff ?
+            return isinstance(file_path, zarr.storage.Store)

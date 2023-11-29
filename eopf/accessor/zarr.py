@@ -161,9 +161,9 @@ class EOZarrAccessor(EOAccessor):
             if "zip::s3" in self.url and "s3" not in zarr_kwargs["storage_options"]:
                 self._zarr_kwargs["storage_options"] = dict(s3=zarr_kwargs["storage_options"])
                 self._dask_kwargs["storage_options"] = dict(self._zarr_kwargs["storage_options"])
-            self._root = zarr.open_consolidated(store=self.url, mode=mode.value, **self._zarr_kwargs)
+            self._root = zarr.open_consolidated(store=self.url, mode=mode.value.file_opening_mode, **self._zarr_kwargs)
         else:
-            self._root = zarr.open(store=self.url, mode=mode.value, **self._zarr_kwargs)
+            self._root = zarr.open(store=self.url, mode=mode.value.file_opening_mode, **self._zarr_kwargs)
         self._fs = self._root.store
 
         return self
@@ -190,7 +190,7 @@ class EOZarrAccessor(EOAccessor):
         super().close()
 
         # only if we write
-        if self._mode in [OpeningMode.CREATE, OpeningMode.UPDATE]:
+        if self._mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE]:
             zarr.consolidate_metadata(self._root.store)
 
         self._root = None
@@ -226,7 +226,7 @@ class EOZarrAccessor(EOAccessor):
         self._compute()
 
         # only if we write
-        if self._mode in [OpeningMode.CREATE, OpeningMode.UPDATE]:
+        if self._mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE]:
             zarr.consolidate_metadata(self._root.store)
 
     # docstr-coverage: inherited

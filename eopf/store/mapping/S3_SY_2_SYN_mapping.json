@@ -21,7 +21,8 @@
             },
             "attributes": {
                 "long_name": "number of rows in images",
-                "short_name": "rows"
+                "short_name": "rows",
+                "dimensions": "rows"
             }
         },
         {
@@ -36,7 +37,8 @@
             },
             "attributes": {
                 "long_name": "number of columns in images",
-                "short_name": "columns"
+                "short_name": "columns",
+                "dimensions": "columns"
             }
         },
         {
@@ -51,7 +53,8 @@
             },
             "attributes": {
                 "long_name": "maximum number of removed pixels per row",
-                "short_name": "removed_pixels"
+                "short_name": "removed_pixels",
+                "dimensions": "removed_pixels"
             }
         },
         {
@@ -66,7 +69,8 @@
             },
             "attributes": {
                 "long_name": "number of olci tie points",
-                "short_name": "olci_tp"
+                "short_name": "olci_tp",
+                "dimensions": "olci_tp"
             }
         },
         {
@@ -81,7 +85,8 @@
             },
             "attributes": {
                 "long_name": "number of slstr nadir view tie points",
-                "short_name": "slstr_n_tp"
+                "short_name": "slstr_n_tp",
+                "dimensions": "slstr_n_tp"
             }
         },
         {
@@ -96,7 +101,8 @@
             },
             "attributes": {
                 "long_name": "number of slstr oblique view tie points",
-                "short_name": "slstr_o_tp""
+                "short_name": "slstr_o_tp",
+                "dimensions": "slstr_o_tp"
             }
         },
         {
@@ -119,7 +125,8 @@
                 "units": "degrees_north",
                 "valid_max": 90000000,
                 "valid_min": -90000000,
-                "dtype": "<f4"
+                "dtype": "<i4",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -142,7 +149,8 @@
                 "units": "degrees_east",
                 "valid_max": 180000000,
                 "valid_min": -180000000,
-                "dtype": "<f4"
+                "dtype": "<i4",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -163,7 +171,9 @@
                 "short_name": "altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -1000
+                "valid_min": -1000,
+                "dtype": "<i2",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -175,12 +185,13 @@
                 "_FillValue": -2147483648,
                 "dimensions": "rows removed_pixels",
                 "long_name": "DEM corrected latitude for removed pixels",
+                "short_name": "latitude_orphan",
                 "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
                 "valid_min": -90000000,
-                "dtype": "<f4"
+                "dtype": "<i4"
             },
             "parameters": {}
         },
@@ -193,12 +204,13 @@
                 "_FillValue": -2147483648,
                 "dimensions": "rows removed_pixels",
                 "long_name": "DEM corrected longitude for removed pixels",
+                "short_name": "longitude_orphan",
                 "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
                 "valid_min": -180000000,
-                "dtype": "<f4"
+                "dtype": "<i4"
             },
             "parameters": {}
         },
@@ -211,10 +223,12 @@
                 "_FillValue": -32768,
                 "dimensions": "rows removed_pixels",
                 "long_name": "DEM corrected altitude for removed pixels",
+                "short_name": "altitude_orphan",
                 "standard_name": "altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -1000
+                "valid_min": -1000,
+                "dtype": "<i2"
             }
         },
         {

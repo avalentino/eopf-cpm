@@ -214,7 +214,7 @@ class EOSafeStore(EOProductStore):
         # Otherwise Hierachy accessor are opened twice.
         if mode == OpeningMode.CREATE and self.guess_can_read(self.url, storage_options):
             raise EOStoreProductAlreadyExistsError(
-                f"Product {self.url} already exists and open mode doesn't allow overwriting"
+                f"Product {self.url} already exists and open mode doesn't allow overwriting",
             )
         super().open(mode)
         if "s3" in self.url and "s3" not in storage_options:
@@ -527,7 +527,7 @@ class EOSafeStore(EOProductStore):
         pattern_ok: bool = False
 
         tmp_path: pathlib.Path = pathlib.Path(file_path)
-        if tmp_path.suffixes and any(ext in tmp_path.suffixes for ext in [".SEN3", ".SAFE"]):
+        if tmp_path.suffixes and any(ext in tmp_path.suffixes for ext in [".SEN3", ".SAFE", ".zip"]):
             pattern_ok = True
         if not pattern_ok:
             # s2 l0 products do not end in SAFE or SEN3

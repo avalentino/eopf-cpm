@@ -216,6 +216,8 @@ class EOVarScaleMaskConfig:
                 return self._eovar.dtype
             else:
                 return np.intc
+        except TypeError:
+            return None
 
     @target_dtype.setter
     def target_dtype(self, value: Any) -> Any:

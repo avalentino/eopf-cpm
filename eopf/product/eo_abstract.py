@@ -82,5 +82,5 @@ class EOAbstract(ABC):  # pragma: no cover
         See Also
         --------
         EOProduct.open
-        EOProduct.load
+        EOProduct.load_file
         """

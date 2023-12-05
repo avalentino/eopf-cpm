@@ -35,11 +35,11 @@ def create_product(
     filename: str,
     name: str,
     attrs: Optional[MutableMapping[str, Any]] = None,
-    type: str = "",
+    product_type: str = "",
     strict: bool = False,
 ) -> EOProduct:
     store_class: Type[EOProductStore] = EOStoreFactory.get_product_store_by_file(filename)
-    return store_class.create_product(filename, name=name, attrs=attrs, type=type, strict=strict)
+    return store_class.create_product(filename, name=name, attrs=attrs, product_type=product_type, strict=strict)
 
 
 def convert_file(

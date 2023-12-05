@@ -9,10 +9,8 @@ from numpy.typing import DTypeLike
 from pytest_lazyfixture import lazy_fixture
 
 from eopf.computing import EOProcessingStep, EOProcessingUnit
-from eopf.config.conf import EOPFConfiguration
 from eopf.product import EOProduct
 from eopf.product.conveniences import init_product
-
 from ..utils import assert_is_subeocontainer
 
 
@@ -56,15 +54,6 @@ class TestAbstractOverlapProcessingStep(EOProcessingStep):
 
     def apply(self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any) -> np.ndarray[Any, np.dtype[Any]]:
         ...
-
-
-@pytest.fixture(autouse=True)
-def setup_and_cleanup_files(FOLDER_WITH_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
-    conf = EOPFConfiguration()
-    conf.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
-    conf.register_requested_param("logging_folder", EMBEDED_TEST_DATA_FOLDER)
-    yield
-    conf.clear_loaded_configurations()
 
 
 @pytest.fixture

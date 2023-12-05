@@ -170,7 +170,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         Normally, it should not be necessary to call this method in user code,
         because all xarray functions should either work on deferred data or
-        load data automatically. However, this method can be necessary when
+        load_file data automatically. However, this method can be necessary when
         working with many file objects on disk.
 
         Parameters

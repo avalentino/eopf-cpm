@@ -812,13 +812,14 @@ def FOLDER_WITH_LOGGING_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
 
 @pytest.fixture(autouse=True)
 def setup_log_and_conf(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
-    from eopf.config.conf import EOPFConfiguration
+    from eopf.config.conf import EOConfiguration
 
-    conf = EOPFConfiguration()
-    conf.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
-    conf.register_requested_param("logging_folder", FOLDER_WITH_LOGGING_CONFIGS)
-    conf.register_requested_param("logging_level", "DEBUG")
-    conf.register_requested_param("qualitycontrol_folder", os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"))
+    conf = EOConfiguration()
+    conf.clear_loaded_configurations()
+    conf.load_file(os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml"))
+    conf.set("logging_folder", FOLDER_WITH_LOGGING_CONFIGS)
+    conf.set("logging_level", "DEBUG")
+    conf.set("qualitycontrol_folder", os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"))
     eo_logging = EOLogging()
     eo_logging.reset()
     eo_logging.enable_default_conf()

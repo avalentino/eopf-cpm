@@ -172,7 +172,7 @@ class EOCogStoreCloud(EOProductStore):
     def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> EOProductStore:
         # Use wrapper-class if target path is an S3, otherwise, use normal CogStore
         self._storage_options = kwargs.pop("storage_options", dict())
-        # To be fixed, bypass to eop.load() error when endpoint does not contain https
+        # To be fixed, bypass to eop.load_file() error when endpoint does not contain https
         new_endpoint = self._storage_options["client_kwargs"]["endpoint_url"].replace("https://", "")
         local_cfg = dict(
             key=self._storage_options["key"],

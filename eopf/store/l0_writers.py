@@ -25,7 +25,6 @@ class L0Writers:
         # verify mandatory variables
         packet_data_length = source["/conditions/packet_data_length"]
         if not isinstance(packet_data_length, EOVariable):
-            print(type(packet_data_length))
             raise EOProductError("missing variable for l0 writer : packet_data_length")
         pid = source["/conditions/pid"]
         if not isinstance(pid, EOVariable):

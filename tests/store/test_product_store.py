@@ -642,7 +642,7 @@ def test_iterate_variables_and_groups(store_cls, target: str, store_params):
                 assert len(item._variables) == 0
                 for _, gr in item.groups:
                     assert isinstance(gr, EOGroup)
-                # groups should not load variables
+                # groups should not load_file variables
                 assert len(item._variables) == 0
                 for _, variable in item.variables:
                     assert isinstance(variable, EOVariable)

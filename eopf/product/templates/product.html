@@ -14,9 +14,9 @@
         {% include "static/images/icons-svg-quality.svg" %}
     {% elif class_name == "attrs" %}
         {% include "static/images/icons-svg-attributes.svg" %}
-    {%else%}
+    {% else %}
         {% include "static/images/icons-svg-root.svg" %}
-    {%endif%}
+    {% endif %}
 
 {% endblock %}
 
@@ -41,12 +41,12 @@
                 {% include "group.html" %}
             {% endwith %}
         </li>
-    {%endif%}
+    {% endif %}
 
-    {% for group in product.values() %}
-        {% if group.name != "coordinates" %}
+    {% for group_name, group in product.groups %}
+        {% if group_name != "coordinates" %}
             <li class="eopf-section-item">
-                {% with group=group, class_name=group.name %}
+                {% with group=group, class_name=group_name %}
                     {% include "group.html" %}
                 {% endwith %}
             </li>

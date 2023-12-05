@@ -96,6 +96,10 @@ class ProductNotLoaded(EOProductError):
     """Raised when compute is called on an EOProduct that was not loaded"""
 
 
+class ProductAlreadyOpened(EOProductError):
+    """Raised when opening an already opened product"""
+
+
 """
 Store Exceptions
 """
@@ -106,6 +110,10 @@ class EOStoreException(Exception):
 
 
 class EOStoreInvalidRequestError(EOStoreException):
+    """When a bad request have been done in an eo store"""
+
+
+class EOStoreAlreadyOpenRequestError(EOStoreException):
     """When a bad request have been done in an eo store"""
 
 

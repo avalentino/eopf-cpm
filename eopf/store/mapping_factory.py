@@ -6,7 +6,7 @@ from typing import Any, Dict, Optional
 import pkg_resources
 
 from eopf.common import file_utils
-from eopf.config.conf import conf_loader, register_requested_parameter
+from eopf.config.conf import EOConfiguration
 from eopf.exceptions import (
     EOQCConfigFactoryNoDefaultConfiguration,
     MissingConfigurationParameter,
@@ -14,7 +14,7 @@ from eopf.exceptions import (
 from eopf.exceptions.errors import MappingMissingError, MissingArgumentError
 from eopf.logging import EOLogging
 
-register_requested_parameter("mapping_folder", None)
+EOConfiguration().set("mapping_folder", None)
 
 
 class EOMappingFactory:
@@ -29,9 +29,8 @@ class EOMappingFactory:
             self.load_default_mapping()
 
     def load_default_mapping(self) -> None:
-        conf = conf_loader()
         try:
-            path_directory = Path(conf.mapping_folder)
+            path_directory = Path(EOConfiguration().mapping_folder)
             for mapping_path in path_directory.glob("*.json"):
                 self.register_mapping(str(mapping_path))
         except (MissingConfigurationParameter, EOQCConfigFactoryNoDefaultConfiguration):

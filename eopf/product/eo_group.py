@@ -8,6 +8,7 @@ from typing import (
     Iterator,
     List,
     Optional,
+    Tuple,
     cast,
 )
 
@@ -154,17 +155,20 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         elif key in self._groups:
             item = self._groups[key]
         elif self.store is not None:
+            from .eo_variable import EOVariable
+
             item = self.store[self._store_key(key)]
             if isinstance(item, EOGroup):
                 self._add_local_group(key, item)
-            else:
+            elif isinstance(item, EOVariable):
                 self._add_local_variable(key, item, new_eo=False)
+            else:
+                raise TypeError("Not supported type")
 
         if subkey is not None:
             if not isinstance(item, EOGroup):
                 raise KeyError(f"Item {key}/{subkey} is not a Group")
             return item[subkey]
-
         if item is None:
             raise EOProductError("Item cannot be None !!!")
         return item
@@ -326,6 +330,24 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             group = self._add_local_group(path)
         return group._recursive_add(keys, add_local_method, *args, **kwargs)
 
+    def _recognize_child_group(self, group: "EOGroup", name: str = "") -> None:
+        """
+        Set this group as a child, basically when getting a group from a store it doesn't belong to anybody
+        We then have to recognize descenders
+        EOGroup
+            newly created EOGroup
+
+        Raises
+        ------
+        EOObjectExistError
+            If an object is already a descendant exist at this path.
+        """
+        if name == "":
+            name = group.name
+        if name == "":
+            raise EOGroupInvalidRequestError("group name can't be empty")
+        group._repath(name, self)
+
     def _add_local_group(self, name: str = "", group: Optional["EOGroup"] = None, **kwargs: Any) -> "EOGroup":
         """Add a group local to the EOGroup. Does not support paths and recursively adding subgroups.
 
@@ -346,9 +368,17 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             name = group.name
         if name == "":
             raise EOGroupInvalidRequestError("group name can't be empty")
-        group._repath(name, self)
+        self._recognize_child_group(group, name)
+        # Add it to the memory group list
         self._groups[name] = group
         return group
+
+    def _recognize_child_variable(self, variable: "EOVariable", name: str = "") -> None:
+        if name == "":
+            name = getattr(variable, "name", "")
+        if name == "":
+            raise EOGroupInvalidRequestError("variable name can't be empty")
+        variable._repath(name, self)
 
     def _add_local_variable(
         self, name: str = "", data: Optional[Any] = None, new_eo: bool = True, **kwargs: Any
@@ -387,7 +417,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         if new_eo or not isinstance(data, EOVariable):
             variable = EOVariable(name, data, self, **kwargs)
         else:
-            data._repath(name, self)
+            self._recognize_child_variable(data, name)
             variable = data
         self._variables[name] = variable
 
@@ -599,7 +629,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         See Also
         --------
         EOProduct.open
-        EOProduct.load
+        EOProduct.load_file
         """
         if self.store is None:  # pragma: no cover
             raise StoreNotDefinedError("Store must be defined to write group")
@@ -691,10 +721,13 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         for key, value in self._groups.items():
             yield key, value
         if self.store is not None and self.store.status == StorageStatus.OPEN:
+            path_list: List[Tuple[str, str]] = []
             for key in self.store.iter(self.path):
                 path = path_utils.join_path(self.path, key)
                 if key not in self._groups and self.store.is_group(path):
-                    yield key, self[path]
+                    path_list.append((key, path))
+            for key, path in path_list:
+                yield key, self[path]
         elif self.store is not None and self.store.status == StorageStatus.CLOSE:
             warnings.warn("`for in` statement can't check store")
 
@@ -706,10 +739,13 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         for key, value in self._variables.items():
             yield key, value
         if self.store is not None and self.store.status == StorageStatus.OPEN:
+            path_list: List[Tuple[str, str]] = []
             for key in self.store.iter(self.path):
                 path = path_utils.join_path(self.path, key)
                 if key not in self._variables and self.store.is_variable(path):
-                    yield key, self[path]
+                    path_list.append((key, path))
+            for key, path in path_list:
+                yield key, self[path]
         elif self.store is not None and self.store.status == StorageStatus.CLOSE:
             warnings.warn("`for in` statement can't check store")
 

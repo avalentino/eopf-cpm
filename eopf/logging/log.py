@@ -8,10 +8,10 @@ from typing import Any, Optional, Union
 import yaml
 from yaml import SafeLoader
 
-from eopf.config.conf import conf_loader, register_requested_parameter
+from eopf.config.conf import EOConfiguration
 
-register_requested_parameter("logging_folder", None, False)
-register_requested_parameter("logging_level", None, False)
+EOConfiguration().set("logging_folder", None, False)
+EOConfiguration().set("logging_level", None, False)
 
 
 class EOLogging(object):
@@ -89,8 +89,8 @@ class EOLogging(object):
         if level and level != NOTSET:
             if level not in [DEBUG, INFO, WARNING, ERROR, CRITICAL]:
                 raise LoggingLevelIsNoneStandard("The given log level is set to a value which is none Python standard")
-        elif conf_loader().has_value("logging_level"):
-            level = logging.getLevelName(conf_loader().logging_level)
+        elif EOConfiguration().has_value("logging_level"):
+            level = logging.getLevelName(EOConfiguration().logging_level)
             if level not in [DEBUG, INFO, WARNING, ERROR, CRITICAL]:
                 raise LoggingLevelIsNoneStandard("The given log level is set to a value which is none Python standard")
         else:
@@ -151,7 +151,7 @@ class EOLogging(object):
 
     def get_default_cfg_dir(self) -> Path:
         if self.default_cfg_dir is None:
-            conf = conf_loader()
+            conf = EOConfiguration()
             if conf.has_value("logging_folder"):
                 self.default_cfg_dir = Path(conf.logging_folder)
             else:
@@ -192,7 +192,7 @@ class EOLogging(object):
             if cfg_file_path.suffix not in [".json", ".yaml"]:
                 raise LoggingConfigurationFileTypeNotSupported("Unsupported configuration file type")
             if cfg_file_path.suffix == ".json":
-                # load the json configuration
+                # load_file the json configuration
                 try:
                     logging.debug(f"Registering logging config for {cfg_name} with file {cfg_file_path}")
                     with open(cfg_file_path, "r") as f:
@@ -204,7 +204,7 @@ class EOLogging(object):
                         f"Can not setup dict given logging configuration due to: {e} in file {cfg_file_path}",
                     )
             elif cfg_file_path.suffix == ".yaml":
-                # load the json configuration
+                # load_file the json configuration
                 try:
                     logging.debug(f"Registering logging config for {cfg_name} with file {cfg_file_path}")
                     with open(cfg_file_path, "r") as f:
@@ -221,7 +221,7 @@ class EOLogging(object):
 
         Parameters
         ----------
-        cfg_dir : directory to load from
+        cfg_dir : directory to load_file from
         mandatory : flag if the dir should mandatory have conf file in it
 
         Returns
@@ -326,8 +326,8 @@ class EOLogging(object):
             if level not in [DEBUG, INFO, WARNING, ERROR, CRITICAL]:
                 raise LoggingLevelIsNoneStandard("The given log level is set to a value which is none Python standard")
             logger.setLevel(level=level)
-        elif conf_loader().has_value("logging_level"):
-            level_str: str = str(conf_loader().logging_level).upper()
+        elif EOConfiguration().has_value("logging_level"):
+            level_str: str = str(EOConfiguration().logging_level).upper()
             if level_str not in ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]:
                 raise LoggingLevelIsNoneStandard("The given log level is set to a value which is none Python standard")
             logger.setLevel(level_str)

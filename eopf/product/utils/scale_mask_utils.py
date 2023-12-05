@@ -30,6 +30,8 @@ def apply_mask_and_scale(var: "EOVariable", default_scaled: bool = False, scale_
 
     from eopf.product import EOVariable
 
+    if np.issubdtype(var.dtype, np.string_):
+        return var
     mask_info = EOVarScaleMaskConfig(var, default_scaled)
     if not scale_and_mask:
         mask_info.is_scaled = mask_info.is_scaled
@@ -210,13 +212,10 @@ class EOVarScaleMaskConfig:
     @property
     def target_dtype(self) -> Any:
         try:
-            return np.dtype(self[self.TARGET_TYPE_ATTR])
-        except KeyError:
             if not self.is_scaled:
                 return self._eovar.dtype
-            else:
-                return np.intc
-        except TypeError:
+            return np.dtype(self[self.TARGET_TYPE_ATTR])
+        except:
             return None
 
     @target_dtype.setter

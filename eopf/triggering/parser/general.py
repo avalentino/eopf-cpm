@@ -4,7 +4,10 @@ from abc import ABC, abstractmethod
 from typing import Any, Iterator, Sequence
 
 from eopf.config.config import EOConfiguration
-from eopf.exceptions import MissingConfigurationParameterError, TriggeringConfigurationError
+from eopf.exceptions import (
+    MissingConfigurationParameterError,
+    TriggeringConfigurationError,
+)
 from eopf.logging import EOLogging
 
 

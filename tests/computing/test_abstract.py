@@ -11,6 +11,7 @@ from pytest_lazyfixture import lazy_fixture
 from eopf.computing import EOProcessingStep, EOProcessingUnit
 from eopf.product import EOProduct
 from eopf.product.conveniences import init_product
+
 from ..utils import assert_is_subeocontainer
 
 

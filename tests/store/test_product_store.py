@@ -17,6 +17,7 @@ from pytest_lazyfixture import lazy_fixture
 
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import StoreNotOpenError
+from eopf.exceptions.errors import EOStoreInvalidPathError
 from eopf.exceptions.warnings import AlreadyOpen, StoreNotOpen
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product
@@ -302,7 +303,7 @@ def test_read_stores(dask_context, store: Type[EOProductStore], file):
 )
 def test_read_stores_notfound_products(dask_context, store: Type[EOProductStore], file):
     store_instance = store(file)
-    with pytest.raises(FileNotFoundError):
+    with pytest.raises(EOStoreInvalidPathError):
         with store_instance.open(mode=OpeningMode.OPEN):
             pass
 
@@ -522,14 +523,16 @@ def test_zarr_open_on_different_fs(
     with patch("dask.array.core.get_mapper") as mock_dask:
         with patch("fsspec.get_mapper") as mock_zarr:
             with patch("eopf.common.file_utils.exists") as file_utils_mock:
-                file_utils_mock.return_value = True
-                mock_dask.return_value = fsspec.FSMap(fakefilename, LocalFileSystem())
-                mock_zarr.return_value = fsspec.FSMap(fakefilename, LocalFileSystem())
-                with product.open(storage_options=open_kwargs):
-                    product.load()
-                assert mock_zarr.call_count == 1
-                mock_zarr.assert_called_with(product.store.url, **open_kwargs)
-                assert mock_dask.call_count == 10
+                with patch("eopf.common.file_utils.is_dir") as file_utils_dir_mock:
+                    file_utils_mock.return_value = True
+                    file_utils_dir_mock.return_value = True
+                    mock_dask.return_value = fsspec.FSMap(fakefilename, LocalFileSystem())
+                    mock_zarr.return_value = fsspec.FSMap(fakefilename, LocalFileSystem())
+                    with product.open(storage_options=open_kwargs):
+                        product.load()
+                    assert mock_zarr.call_count == 1
+                    mock_zarr.assert_called_with(product.store.url, **open_kwargs)
+                    assert mock_dask.call_count == 10
 
 
 @pytest.mark.real_s3

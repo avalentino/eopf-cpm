@@ -7,8 +7,10 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Tuple
 
 import toml
 
-from eopf.exceptions.errors import MissingConfigurationParameterError
-from eopf.exceptions.errors import InvalidConfigurationError
+from eopf.exceptions.errors import (
+    InvalidConfigurationError,
+    MissingConfigurationParameterError,
+)
 
 
 class ConfigFileType(enum.Enum):
@@ -162,7 +164,7 @@ class EOConfiguration:
         """
         return [k for k in self._param_list_requested_optional if k.startswith(prefix)]
 
-    def load_secret_file(self, config: str):
+    def load_secret_file(self, config: str) -> None:
         """
         Parse a secret JSON file and add these params to the SECRETS__ group or params
 

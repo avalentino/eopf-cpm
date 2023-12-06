@@ -165,7 +165,8 @@ def single_thread_profiler(report_name: Optional[str] = None, enable: bool = Tru
     >>> stats = convert_to_native()
     >>> stats.stats.strip_dirs().print_stats()
 
-    Can be used together with dask_reporter decorator as long as it does not register_requested_parameter a specific dask configuration:
+    Can be used together with dask_reporter decorator as long as it does not register_requested_parameter a
+    specific dask configuration:
     >>> @single_thread_profiler("stats.dump")
     >>> @dask_profiler(report_name="dask_out.html")
     >>> def convert_to_native():

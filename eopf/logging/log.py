@@ -10,8 +10,8 @@ from yaml import SafeLoader
 
 from eopf.config.config import EOConfiguration
 
-EOConfiguration().register_requested_parameter("logging_folder", None, False)
-EOConfiguration().register_requested_parameter("logging_level", None, False)
+EOConfiguration().register_requested_parameter("logging__folder", param_is_optional=True)
+EOConfiguration().register_requested_parameter("logging__level", param_is_optional=True)
 
 
 class EOLogging(object):
@@ -91,8 +91,8 @@ class EOLogging(object):
                 raise LoggingLevelIsNoneStandard(
                     "The given log level is register_requested_parameter to a value which is none Python standard"
                 )
-        elif EOConfiguration().has_value("logging_level"):
-            level = logging.getLevelName(EOConfiguration().logging_level)
+        elif EOConfiguration().has_value("logging__level"):
+            level = logging.getLevelName(EOConfiguration().logging__level)
             if level not in [DEBUG, INFO, WARNING, ERROR, CRITICAL]:
                 raise LoggingLevelIsNoneStandard(
                     "The given log level is register_requested_parameter to a value which is none Python standard"
@@ -156,8 +156,8 @@ class EOLogging(object):
     def get_default_cfg_dir(self) -> Path:
         if self.default_cfg_dir is None:
             conf = EOConfiguration()
-            if conf.has_value("logging_folder"):
-                self.default_cfg_dir = Path(conf.logging_folder)
+            if conf.has_value("logging__folder"):
+                self.default_cfg_dir = Path(conf.logging__folder)
             else:
                 self.default_cfg_dir = self.DEFAULT_CFG_DIR
         return self.default_cfg_dir
@@ -332,8 +332,8 @@ class EOLogging(object):
                     "The given log level is register_requested_parameter to a value which is none Python standard"
                 )
             logger.setLevel(level=level)
-        elif EOConfiguration().has_value("logging_level"):
-            level_str: str = str(EOConfiguration().logging_level).upper()
+        elif EOConfiguration().has_value("logging__level"):
+            level_str: str = str(EOConfiguration().logging__level).upper()
             if level_str not in ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]:
                 raise LoggingLevelIsNoneStandard(
                     "The given log level is register_requested_parameter to a value which is none Python standard"

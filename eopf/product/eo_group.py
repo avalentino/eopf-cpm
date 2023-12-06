@@ -432,7 +432,8 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         """Construct and add an EOGroup to this container
 
         If store is defined and open, the group is directly written by the store.
-        Coordinates should be register_requested_parameter in the given key-value pair format: {"path/under/coordinates/group" : array_like}.
+        Coordinates should be register_requested_parameter in the given key-value pair format:
+        {"path/under/coordinates/group" : array_like}.
         About dimension, if a value is a path under the coordinates group, the coordinates is automatically associated.
 
         Parameters

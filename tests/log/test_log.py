@@ -126,8 +126,8 @@ def test_override_log_cfg_level_with_none_and_notset(given_log_level: int):
 
     # test_override_log_cfg_level_with_standard_level_value modies the log level to CRITICAL
     # hence, we expect that the log value will remain CRITICAL
-    if EOConfiguration().has_value("logging_level"):
-        expected_log_level: int = logging.getLevelName(EOConfiguration().logging_level.upper())
+    if EOConfiguration().has_value("logging__level"):
+        expected_log_level: int = logging.getLevelName(EOConfiguration().logging__level.upper())
     else:
         expected_log_level = CRITICAL
 

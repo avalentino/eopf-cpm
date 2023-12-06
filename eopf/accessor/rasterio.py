@@ -13,6 +13,7 @@ import rioxarray
 import xarray
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
+from eopf.accessor.abstract import AccessorStatus
 from eopf.common import xml_utils
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import AccessorNotOpenError
@@ -237,6 +238,12 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
             store.open(mode)
         super().open()
         return self
+
+    def close(self) -> None:
+        if self.status == AccessorStatus.OPEN:
+            for store in self._stores:
+                store.close()
+        super().close()
 
     def _get_ndarray_from_stores(self) -> np.typing.NDArray[Any]:
         ndarray_list = [store["value"] for store in self._stores]

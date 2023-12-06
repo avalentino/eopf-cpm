@@ -110,7 +110,7 @@ class EOQCProcessor(EOProcessingUnit):
         """
         if "quality" not in eoproduct:
             eoproduct.add_group("quality")
-        if "qc" not in eoproduct.quality.attrs:  # type: ignore[operator]  # Quality is a EOGroup
+        if "qc" not in eoproduct.quality.attrs:
             eoproduct.quality.attrs["qc"] = {}
         for qc in qc_config.qclist.values():
             if qc.status:

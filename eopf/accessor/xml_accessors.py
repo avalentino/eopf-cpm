@@ -331,7 +331,7 @@ class XMLManifestAccessor(EOAccessor):
         self.LOGGER = EOLogging().get_logger(name="eopf.accessor.xml_accessor")
 
     def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
-        """Open the store, the xml file and set the necessary configuration parameters
+        """Open the store, the xml file and register_requested_parameter the necessary configuration parameters
 
         Parameters
         ----------
@@ -341,7 +341,7 @@ class XMLManifestAccessor(EOAccessor):
             extra kwargs through which configuration parameters are passed
         """
         self.LOGGER.debug(f"Opening file {self.url}")
-        if mode in [OpeningMode.CREATE, OpeningMode.UPDATE, OpeningMode.APPEND]:
+        if mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE, OpeningMode.APPEND]:
             try:
                 pattern_infos = kwargs["path_template"]
             except KeyError as e:
@@ -393,7 +393,7 @@ class XMLManifestAccessor(EOAccessor):
         if self._parsed_xml is None:
             self._parse_xml()
 
-        # create an EOGroup and set its attributes with a dictionary containing CF and OM_EOP
+        # create an EOGroup and register_requested_parameter its attributes with a dictionary containing CF and OM_EOP
         from eopf.product import EOGroup
 
         if self._metada_mapping:

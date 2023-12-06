@@ -41,7 +41,7 @@ def test_patch_cog_store(store_cls: type[EOCogStore], format_file: str):
         patch("xarray.DataArray.rio.to_raster") as mock_raster,
         patch("eopf.store.netcdf.EONetCDFStore.__setitem__") as mock_netcdf,
     ):
-        with cog.open(mode=OpeningMode.CREATE):
+        with cog.open(mode=OpeningMode.CREATE_OVERWRITE):
             cog["var1"] = EOVariable(data=xarray.DataArray(data_val, coords={"x": coord_a, "y": coord_b}))
             assert mock_raster.call_count == 1
             cog["group0"] = EOGroup(
@@ -81,14 +81,14 @@ def test_write_cog(OUTPUT_DIR):
 
     # Test setitem
 
-    # Try to set an item when item type is not EOV, EOG, DataArray
+    # Try to register_requested_parameter an item when item type is not EOV, EOG, DataArray
     with pytest.raises(NotImplementedError), cog_store.open(mode=OpeningMode.CREATE):
         cog_store["name"] = "incorrect_data_type"
 
     with cog_store.open(mode=OpeningMode.CREATE):
         cog_store["empty_group"] = EOGroup("empty_group")
         assert os.path.isdir(os.path.join(target_dir, "empty_group"))
-    # Try to set an item when open mode is reading
+    # Try to register_requested_parameter an item when open mode is reading
     with pytest.raises(NotImplementedError), cog_store.open(mode=OpeningMode.OPEN):
         cog_store["name"] = EOVariable("name", data=[])
     with cog_store.open(mode=OpeningMode.OPEN):
@@ -125,7 +125,7 @@ def test_write_cog(OUTPUT_DIR):
         (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG.cogs", S3_CONFIG_REAL),
     ],
 )
-def test_s3_reading_cog_store(dask_client_all, store: type, path: str, storage_options: dict[str, Any]):
+def test_s3_reading_cog_store(dask_context, store: type, path: str, storage_options: dict[str, Any]):
     cog_store = store
     product = EOProduct("s3_test_product", storage_driver=cog_store, url=path)
     with product.open(storage_options=storage_options):
@@ -159,7 +159,7 @@ def test_access_cog_store(legacy_product_path):
         cog_store.open(mode="incorrect_mode")
 
     # Test getitem
-    # Try to get an item when mode is set to write
+    # Try to get an item when mode is register_requested_parameter to write
     with cog_store.open(mode=OpeningMode.CREATE), pytest.raises(NotImplementedError):
         cog_store[""]  # noqa
 

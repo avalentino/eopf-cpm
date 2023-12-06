@@ -110,7 +110,7 @@ class EONetCDFAccessor(EOAccessor):
             sub_accessor = self._open_with_zarr(mode, **kwargs)
             if sub_accessor is not None:
                 self._sub_accessor = sub_accessor
-        elif mode == OpeningMode.CREATE:
+        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
             self._sub_accessor = self._open_with_netcdf4py(mode, **kwargs)
         else:
             raise AccessorError(f"Unsupported mode : {mode}")
@@ -416,7 +416,7 @@ class EONetCDFDAttrAccessor(EOAccessor):
             storage_options = kwargs.pop("storage_options", dict())
             self.url = fsspec.open_local(
                 "filecache::" + self.url,
-                mode=mode.value,
+                mode=mode.value.file_opening_mode,
                 s3=storage_options,
                 filecache={"cache_storage": "TMP"},
             )
@@ -583,7 +583,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
             variable[:] = data
 
         else:
-            raise AccessorInvalidRequestError("Only EOGroup and EOVariable can be set")
+            raise AccessorInvalidRequestError("Only EOGroup and EOVariable can be register_requested_parameter")
 
     # docstr-coverage: inherited
     def close(self) -> None:
@@ -642,7 +642,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
             storage_options = kwargs.pop("storage_options", dict())
             self.url = fsspec.open_local(
                 "filecache::" + self.url,
-                mode.value,
+                mode.value.file_opening_mode,
                 s3=storage_options,
                 filecache={"cache_storage": "TMP"},
             )
@@ -651,7 +651,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         self.complevel = kwargs.pop("netcdf_comp_level", self.complevel)
         self.shuffle = kwargs.pop("netcdf_shuffle", self.shuffle)
         try:
-            self._root = Dataset(self.url, mode.value, **kwargs)
+            self._root = Dataset(self.url, mode.value.file_opening_mode, **kwargs)
         except PermissionError:
             if pathlib.Path.exists(pathlib.Path(self.url)):
                 self._root = Dataset(self.url, mode="a", **kwargs)

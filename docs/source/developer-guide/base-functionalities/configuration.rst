@@ -4,7 +4,7 @@
 How to configure the EOPF CPM
 #############################
 
-Configuration in CPM is handled through a singleton in :py:class:`~eopf.conf.EOPFConfiguration`
+Configuration in CPM is handled through a singleton in :py:class:`~eopf.conf.EOConfiguration`
 
 You can use different way to configure the eopf:
 
@@ -34,7 +34,7 @@ Indeed policy is to overwrite existing value by the latest provided.
 Secrets
 ~~~~~~~
 
-Secrets ( for example S3 access information ) are loaded from the file ``secrets.json`` in the ``default_configuration_folder``.
+Secrets ( for example S3 access information ) can be loaded from json files.
 
 Here is an example of an S3 store configuration for the common s3 alias in the file ``secrets.json``:
 

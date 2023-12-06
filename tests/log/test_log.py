@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from eopf.config.conf import EOConfiguration
+from eopf.config.config import EOConfiguration
 from eopf.exceptions import LoggingConfigurationDirDoesNotExist
 from eopf.exceptions.warnings import (
     LoggingLevelIsNoneStandard,

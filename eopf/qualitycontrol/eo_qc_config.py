@@ -5,7 +5,7 @@ from collections import defaultdict
 from collections.abc import MutableMapping
 from typing import Iterator
 
-from eopf.config.conf import EOConfiguration
+from eopf.config.config import EOConfiguration
 from eopf.exceptions import (
     EOQCConfigFactoryAlreadyDefaultConfiguration,
     EOQCConfigFactoryNoDefaultConfiguration,

@@ -8,10 +8,10 @@ from typing import Any, Optional, Union
 import yaml
 from yaml import SafeLoader
 
-from eopf.config.conf import EOConfiguration
+from eopf.config.config import EOConfiguration
 
-EOConfiguration().set("logging_folder", None, False)
-EOConfiguration().set("logging_level", None, False)
+EOConfiguration().register_requested_parameter("logging_folder", None, False)
+EOConfiguration().register_requested_parameter("logging_level", None, False)
 
 
 class EOLogging(object):
@@ -88,11 +88,15 @@ class EOLogging(object):
         # override the logging level from the cfg file
         if level and level != NOTSET:
             if level not in [DEBUG, INFO, WARNING, ERROR, CRITICAL]:
-                raise LoggingLevelIsNoneStandard("The given log level is set to a value which is none Python standard")
+                raise LoggingLevelIsNoneStandard(
+                    "The given log level is register_requested_parameter to a value which is none Python standard"
+                )
         elif EOConfiguration().has_value("logging_level"):
             level = logging.getLevelName(EOConfiguration().logging_level)
             if level not in [DEBUG, INFO, WARNING, ERROR, CRITICAL]:
-                raise LoggingLevelIsNoneStandard("The given log level is set to a value which is none Python standard")
+                raise LoggingLevelIsNoneStandard(
+                    "The given log level is register_requested_parameter to a value which is none Python standard"
+                )
         else:
             level = EOLogging.DEFAULT_LOG_LEVEL
         if file is not None:
@@ -297,8 +301,8 @@ class EOLogging(object):
         level: Optional[int] = None,
     ) -> Logger:
         """Retrieve a logger by specifying the name of the configuration
-        and set the logger's level
-        Warning : this will set the level for all code having this logger
+        and register_requested_parameter the logger's level
+        Warning : this will register_requested_parameter the level for all code having this logger
 
         Parameters
         ----------
@@ -324,12 +328,16 @@ class EOLogging(object):
         # override the logging level from the cfg file
         if level and level != NOTSET:
             if level not in [DEBUG, INFO, WARNING, ERROR, CRITICAL]:
-                raise LoggingLevelIsNoneStandard("The given log level is set to a value which is none Python standard")
+                raise LoggingLevelIsNoneStandard(
+                    "The given log level is register_requested_parameter to a value which is none Python standard"
+                )
             logger.setLevel(level=level)
         elif EOConfiguration().has_value("logging_level"):
             level_str: str = str(EOConfiguration().logging_level).upper()
             if level_str not in ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]:
-                raise LoggingLevelIsNoneStandard("The given log level is set to a value which is none Python standard")
+                raise LoggingLevelIsNoneStandard(
+                    "The given log level is register_requested_parameter to a value which is none Python standard"
+                )
             logger.setLevel(level_str)
 
         logger.debug(f"Logger {name} initialised with level {logger.getEffectiveLevel()}")

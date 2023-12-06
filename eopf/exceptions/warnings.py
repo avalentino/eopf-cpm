@@ -23,7 +23,7 @@ class DaskProfilerHtmlDisplayNotWorking(Warning):
 
 
 class LoggingLevelIsNoneStandard(Warning):
-    """When the given log level is set to a value which is none Python standard"""
+    """When the given log level is register_requested_parameter to a value which is none Python standard"""
 
 
 class FormatterAlreadyRegistered(Warning):

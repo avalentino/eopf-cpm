@@ -66,7 +66,9 @@ class EOProgress(object):
         """Function that ensure the setup of the EOProgress upon entering the with clause"""
 
         if not self._cfg_set:
-            raise ProgressConfigurationError("Do set the configuration before using the EOProgress")
+            raise ProgressConfigurationError(
+                "Do register_requested_parameter the configuration before using the EOProgress"
+            )
         self._progress: int = 0
         self._draw_progress_bar()
         open(self._report_path, "w").close()
@@ -101,7 +103,7 @@ class EOProgress(object):
         bar_width: int = 100,
         report_path: str = "./eopf/tracing/progress.log",
     ) -> "EOProgress":
-        """Function to set the configuration attributes of the EOProgress
+        """Function to register_requested_parameter the configuration attributes of the EOProgress
 
         Parameters
         ----------

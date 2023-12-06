@@ -220,15 +220,18 @@ class EOProduct(EOGroup):
         return self._status == StorageStatus.OPEN
 
     def write(self) -> None:
-        if self._mode in [OpeningMode.UPDATE, OpeningMode.CREATE, OpeningMode.APPEND]:
+        if self._mode in [OpeningMode.UPDATE, OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.APPEND]:
             if self.store is None:
                 raise StoreNotDefinedError("Store must be defined to write an EOProduct")
             if self.store.status == StorageStatus.CLOSE:
                 raise StoreNotOpenError("Store must be open to write the EOProduct")
             self.store.write_attrs("", attrs=self.attrs)
-            super().write()
+            # then go for sub groups and sub variables
+            for name in self:
+                self[name].write()
             # Do some finalization on store level in case of asynchrnuous stuff ( delayed)
             self.store.write()
+            self._dirty = False
         else:
             warnings.warn("Can't write a product not in compatible mode")
 

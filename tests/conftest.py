@@ -3,6 +3,7 @@ import os
 import shutil
 from datetime import timedelta
 
+import dask.distributed
 import pytest
 
 # import required dask fixtures :
@@ -49,7 +50,7 @@ def pytest_collection_modifyitems(config, items):
 # ----------------------------------#
 # ---------- DATA FOLDER -----------#
 # ----------------------------------#
-@pytest.fixture
+@pytest.fixture(scope="session")
 def INPUT_DIR():
     """Path to the folder from where the input data should be read"""
     folder = TEST_DATA_PATH
@@ -72,13 +73,13 @@ def OUTPUT_DIR(tmp_path):
         yield tmp_path
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def MAPPING_FOLDER():
     """Path to the folder that contains all the mappings"""
     return MAPPING_PATH
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def EMBEDED_TEST_DATA_FOLDER():
     """Path to test data folder"""
     return EMBEDED_TEST_DATA_PATH
@@ -89,73 +90,73 @@ def EMBEDED_TEST_DATA_FOLDER():
 # ----------------------------------#
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def S1_L1_GRD_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 LEVEL 1 mapping"""
     return os.path.join(MAPPING_FOLDER, "S1_L1_GRH_mapping.json")
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def S1_L1_SLC_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 LEVEL 1 mapping"""
     return os.path.join(MAPPING_FOLDER, "S1_L1_SLC_mapping.json")
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def S1_L0_IW_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 RAW IW Level 0 mapping"""
     return os.path.join(MAPPING_FOLDER, "S1SIWRAW_mapping.json")
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def S1_L0_SM_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 RAW SM Level 0 mapping"""
     return os.path.join(MAPPING_FOLDER, "S1SSMRAW_mapping.json")
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def S1_L0_EW_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 RAW EW Level 0 mapping"""
     return os.path.join(MAPPING_FOLDER, "S1SEWRAW_mapping.json")
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def S1_L0_WV_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 RAW WV Level 0 mapping"""
     return os.path.join(MAPPING_FOLDER, "S1SWVRAW_mapping.json")
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def S1_IW_OCN_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 OCN IW 1 mapping"""
     return os.path.join(MAPPING_FOLDER, "S1_OCN_IW_mapping.json")
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def S1_SM_OCN_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 OCN SM 1 mapping"""
     return os.path.join(MAPPING_FOLDER, "S1_OCN_SM_mapping.json")
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def S2_L0_MAPPING(MAPPING_FOLDER: str):
     """Path to a S2 Level 0 mapping"""
     return os.path.join(MAPPING_FOLDER, "S2_L0_mapping.json")
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def S2_MSIL1C_MAPPING(MAPPING_FOLDER: str):
     """Path to a S2 MSIL1C mapping"""
     return os.path.join(MAPPING_FOLDER, "S2_MSIL1C_mapping.json")
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def S2_MSIL2A_MAPPING(MAPPING_FOLDER: str):
     """Path to a S2 MSIL1C mapping"""
     return os.path.join(MAPPING_FOLDER, "S2_MSIL2A_mapping.json")
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def S3_L0_OL_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 LEVEL 0 mapping"""
     print("\nS3_L0_OLC__MAPPING = ")
@@ -163,7 +164,7 @@ def S3_L0_OL_MAPPING(MAPPING_FOLDER: str):
     return os.path.join(MAPPING_FOLDER, "S3OLCL0_mapping.json")
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def S3_L0_SL_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 LEVEL 0 mapping"""
     print("\nS3_L0_SLS_MAPPING = ")
@@ -171,7 +172,7 @@ def S3_L0_SL_MAPPING(MAPPING_FOLDER: str):
     return os.path.join(MAPPING_FOLDER, "S3SLSL0_mapping.json")
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def S3_L0_MW_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 LEVEL 0 mapping"""
     print("\nS3_L0_MW__MAPPING = ")
@@ -179,7 +180,7 @@ def S3_L0_MW_MAPPING(MAPPING_FOLDER: str):
     return os.path.join(MAPPING_FOLDER, "S3MWRL0_mapping.json")
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def S3_SR_0_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SR  0 mapping"""
     print("\nS3_L0_ALT_MAPPING = ")
@@ -187,43 +188,43 @@ def S3_SR_0_MAPPING(MAPPING_FOLDER: str):
     return os.path.join(MAPPING_FOLDER, "S3ALTL0_mapping.json")
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def S3_OL_1_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 OL LEVEL 1 mapping"""
     return os.path.join(MAPPING_FOLDER, "S3_OL_1_mapping.json")
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def S3_OL_2_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 OL LEVEL 1 mapping"""
     return os.path.join(MAPPING_FOLDER, "S3_OL_2_mapping.json")
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def S3_SL_1_RBT_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SL 1 RBT mapping"""
     return os.path.join(MAPPING_FOLDER, "S3_SL_1_RBT_mapping.json")
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def S3_SL_2_LST_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SL 2 LST mapping"""
     return os.path.join(MAPPING_FOLDER, "S3_SL_2_LST_mapping.json")
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def S3_SY_2_SYN_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SY 2 SYN mapping"""
     return os.path.join(MAPPING_FOLDER, "S3_SY_2_SYN_mapping.json")
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def S3_SR_1_SRA_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SR 1 SRA mapping"""
     return os.path.join(MAPPING_FOLDER, "S3_SR_1_SRA_BS_mapping.json")
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def S3_SR_2_LAN_HY_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SR 2 LAN mapping"""
     return os.path.join(MAPPING_FOLDER, "S3_SRA_HY_L2H_mapping.json")
@@ -738,7 +739,7 @@ def FAKE_S3_OL_1_COG(request):
     return request.param
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def tree(EMBEDED_TEST_DATA_FOLDER: str):
     snippet_path = os.path.join(EMBEDED_TEST_DATA_FOLDER, "snippet_xfdumanifest.xml")
     with open(snippet_path) as f:
@@ -782,9 +783,9 @@ settings.load_profile("function_fixture_fast")
 
 
 @pytest.fixture
-def TRIGGER_JSON_FILE(dask_client_all, EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR, S3_OL_1):
+def TRIGGER_JSON_FILE_FILLED(dask_client_all, EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR, S3_OL_1):
     trigger_filename = "trigger.json"
-    filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, trigger_filename)
+    filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
     with open(filepath) as f:
         data = json.load(f)
     data["I/O"]["inputs_products"][0]["path"] = S3_OL_1
@@ -800,26 +801,26 @@ def TRIGGER_JSON_FILE(dask_client_all, EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR, S3_
     return output_name
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def FOLDER_WITH_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
     return os.path.join(EMBEDED_TEST_DATA_FOLDER, "config")
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def FOLDER_WITH_LOGGING_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
     return os.path.join(EMBEDED_TEST_DATA_FOLDER, "logging")
 
 
 @pytest.fixture(autouse=True)
 def setup_log_and_conf(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
-    from eopf.config.conf import EOConfiguration
+    from eopf.config.config import EOConfiguration
 
     conf = EOConfiguration()
     conf.clear_loaded_configurations()
     conf.load_file(os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml"))
-    conf.set("logging_folder", FOLDER_WITH_LOGGING_CONFIGS)
-    conf.set("logging_level", "DEBUG")
-    conf.set("qualitycontrol_folder", os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"))
+    conf.register_requested_parameter("logging_folder", FOLDER_WITH_LOGGING_CONFIGS)
+    conf.register_requested_parameter("logging_level", "DEBUG")
+    conf.register_requested_parameter("qualitycontrol_folder", os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"))
     eo_logging = EOLogging()
     eo_logging.reset()
     eo_logging.enable_default_conf()
@@ -831,7 +832,13 @@ def setup_log_and_conf(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED
     eo_logging.reset()
 
 
-@pytest.fixture
+@pytest.fixture(scope="module")
 def dask_context(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
+    try:
+        if dask.distributed.default_client() is not None:
+            dask.distributed.default_client().close()
+    except Exception:
+        pass
+
     with init_from_configuration():
         yield

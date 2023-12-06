@@ -1,4 +1,4 @@
-from typing import Any, Callable, Type
+from typing import Any, Callable, Optional, Type
 
 from eopf.exceptions.errors import EOStoreFactoryNoRegisteredStoreError
 from eopf.store import EOProductStore
@@ -19,11 +19,40 @@ class EOStoreFactory:
         return inner_register
 
     @classmethod
-    def get_product_store_by_file(cls, file_path: str) -> Type[EOProductStore]:
+    def get_product_store_by_file(
+        cls, file_path: str, storage_options: Optional[dict[str, Any]] = None
+    ) -> Type[EOProductStore]:
+        """
+        Get the store able to read this file, file need to exist
+        Parameters
+        ----------
+        file_path
+
+        Returns
+        -------
+
+        """
         for store_type in cls.product_formats.values():
-            if store_type.guess_can_read(file_path):
+            if store_type.guess_can_read(file_path, storage_options):
                 return store_type
         raise EOStoreFactoryNoRegisteredStoreError(f"No registered store compatible with : {file_path}")
+
+    @classmethod
+    def get_product_store_by_filename(cls, file_path: str) -> Type[EOProductStore]:
+        """
+        Get the store able to read this filename, this is a simple dummy test on the filename
+        Parameters
+        ----------
+        file_path
+
+        Returns
+        -------
+
+        """
+        for store_type in cls.product_formats.values():
+            if store_type.is_valid_url(file_path):
+                return store_type
+        raise EOStoreFactoryNoRegisteredStoreError(f"No registered store compatible with filename : {file_path}")
 
     @classmethod
     def get_product_store_by_format(cls, item_format: str) -> Type[EOProductStore]:

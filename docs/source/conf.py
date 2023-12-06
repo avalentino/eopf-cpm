@@ -7,14 +7,14 @@ from pathlib import Path
 
 # -- Project information -----------------------------------------------------
 from eopf import __version__  # noqa
-from eopf.config.conf import EOConfiguration
+from eopf.config.config import EOConfiguration
 
 test_data_folder = (Path(__file__).parent.parent.parent / "tests" / "data").absolute()
 
 conf = EOConfiguration()
 conf.set_default_configuration_folder(str(test_data_folder / "config"))
-conf.set("logging_folder", str(test_data_folder / "logging"))
-conf.set("qualitycontrol_folder", str(test_data_folder / "qualitycontrol"))
+conf.register_requested_parameter("logging_folder", str(test_data_folder / "logging"))
+conf.register_requested_parameter("qualitycontrol_folder", str(test_data_folder / "qualitycontrol"))
 
 # -- Path setup --------------------------------------------------------------
 
@@ -34,7 +34,7 @@ author = "CS GROUP"
 # The full version, including alpha/beta/rc tags
 #
 # The value is patched by the CI pipeline when generating the documentation.
-# The value is set to the name of the branch or the tag of the pipeline.
+# The value is register_requested_parameter to the name of the branch or the tag of the pipeline.
 # The 'release' value is used by the version selector.
 # Sphinx does not seem to support overriding theme configuration parameters
 # with multiple levels, so the value must be patched before the generation.
@@ -80,14 +80,14 @@ html_theme_options = {
     "home_page_in_toc": False,
     "path_to_docs": "docs/source",
     "logo": {
-        # The logo image attributes must be set directly in the
+        # The logo image attributes must be register_requested_parameter directly in the
         # _templates/navbar-logo.html template
         "text": "EOPF CPM Documentation",
     },
     "primary_sidebar_end": ["navbar-footer.html"],
     "switcher": {
         "json_url": "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/versions.json",
-        # The version match must be set by the
+        # The version match must be register_requested_parameter by the
         # CI pipeline actually generating the documentation.
         "version_match": release,
         # If the documentation cannot be generated due to errors in a
@@ -96,7 +96,7 @@ html_theme_options = {
     },
 }
 
-# The logo image attributes must be set directly in the
+# The logo image attributes must be register_requested_parameter directly in the
 # _static/navbar-logo.html template
 # html_logo = "_static/EOPF_CPM_logo.png"
 html_favicon = "_static/EOPF_CPM_icon.png"

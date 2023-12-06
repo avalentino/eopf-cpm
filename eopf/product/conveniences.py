@@ -35,6 +35,7 @@ def init_product(
     """
     product = EOProduct(product_name, url=url, storage_driver=storage_driver, **kwargs)
 
+    # TODO : open the product ?
     for group_name in product.MANDATORY_FIELD:
         product.add_group(group_name)
     return product

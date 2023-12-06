@@ -1,4 +1,4 @@
-from eopf.config.conf import EOConfiguration
+from eopf.config.config import EOConfiguration
 from eopf.logging.log import EOLogging
 from eopf.triggering.dask_configuration.dask_cluster_type import ClusterType
 from eopf.triggering.dask_configuration.dask_context_manager import DaskContext

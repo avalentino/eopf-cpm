@@ -56,6 +56,7 @@ def test_convert_test_mapping(
 ):
     mapping_factory = EOMappingFactory(False)
     mapping_factory.register_mapping(mapping_filename)
+    print(input_path)
     impl_test_convert_safe_mapping(
         input_path,
         mapping_filename,
@@ -392,6 +393,7 @@ def impl_test_convert_safe_mapping(
     output_name, _ = os.path.splitext(output_name)
     output_name += output_extension
     target_store = output_store(os.path.join(OUTPUT_DIR, output_name))
+    print(os.path.join(OUTPUT_DIR, output_name))
     convert(source_store, target_store, target_kwargs=target_kwargs)
     source_product = EOProduct("", storage_driver=EOSafeStore, url=input_path, mapping_factory=mapping_factory)
     target_product = EOProduct(

@@ -1,3 +1,3 @@
-from .conf import EOConfiguration
+from .config import EOConfiguration
 
 __all__ = ["EOConfiguration"]

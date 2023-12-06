@@ -6,15 +6,15 @@ from typing import Any, Dict, Optional
 import pkg_resources
 
 from eopf.common import file_utils
-from eopf.config.conf import EOConfiguration
+from eopf.config.config import EOConfiguration
 from eopf.exceptions import (
     EOQCConfigFactoryNoDefaultConfiguration,
-    MissingConfigurationParameter,
+    MissingConfigurationParameterError,
 )
 from eopf.exceptions.errors import MappingMissingError, MissingArgumentError
 from eopf.logging import EOLogging
 
-EOConfiguration().set("mapping_folder", None)
+EOConfiguration().register_requested_parameter("mapping_folder", None)
 
 
 class EOMappingFactory:
@@ -33,7 +33,7 @@ class EOMappingFactory:
             path_directory = Path(EOConfiguration().mapping_folder)
             for mapping_path in path_directory.glob("*.json"):
                 self.register_mapping(str(mapping_path))
-        except (MissingConfigurationParameter, EOQCConfigFactoryNoDefaultConfiguration):
+        except (MissingConfigurationParameterError, EOQCConfigFactoryNoDefaultConfiguration):
             # mapping has not been provided in configuration
             pass
 

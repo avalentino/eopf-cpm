@@ -10,7 +10,7 @@ import eopf.store as store
 from eopf import EOProduct
 from eopf.common import path_utils
 from eopf.common.constants import OpeningMode
-from eopf.exceptions import MissingConfigurationParameter
+from eopf.exceptions import MissingConfigurationParameterError
 from eopf.exceptions.errors import EOStoreException
 from eopf.logging import EOLogging
 from eopf.product.eo_variable import EOVariable
@@ -47,8 +47,8 @@ def convert_file(
     target_filename: str = "",
     base_dir: str = "",
     output_extension: str = "zarr",
-    source_kwargs: Optional[dict[str, str]] = None,
-    target_kwargs: Optional[dict[str, str]] = None,
+    source_kwargs: Optional[dict[str, Any]] = None,
+    target_kwargs: Optional[dict[str, Any]] = None,
 ) -> EOProductStore:
     if target_kwargs is None:
         target_kwargs = {}
@@ -59,7 +59,7 @@ def convert_file(
     source_store_driver: Type[EOProductStore] = EOStoreFactory.get_product_store_by_file(source_filename)
     if target_filename == "":
         if base_dir == "":
-            raise MissingConfigurationParameter("Mandatory basepath if no output filename provided")
+            raise MissingConfigurationParameterError("Mandatory basepath if no output filename provided")
         output_filename = os.path.join(
             base_dir,
             product.EOProduct("default", url=source_filename, storage_driver=source_store_driver)
@@ -71,7 +71,7 @@ def convert_file(
     else:
         output_filename = target_filename
     # create target store based on extension
-    target_store_driver: Type[EOProductStore] = EOStoreFactory.get_product_store_by_file(output_filename)
+    target_store_driver: Type[EOProductStore] = EOStoreFactory.get_product_store_by_filename(output_filename)
     return convert(
         source_store_driver(source_filename),
         target_store_driver(output_filename),

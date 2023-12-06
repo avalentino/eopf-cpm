@@ -7,6 +7,9 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Tuple
 
 import toml
 
+from eopf.exceptions.errors import MissingConfigurationParameterError
+from eopf.exceptions.errors import InvalidConfigurationError
+
 
 class ConfigFileType(enum.Enum):
     TOML = ".toml"
@@ -26,7 +29,7 @@ class EOConfiguration:
      { logging : {level : "DEBUG" } will become logging__level = "DEBUG"
 
     To register a parameter :
-    EOPFConfiguration().set("logging__level", default_value="DEBUG")
+    EOPFConfiguration().register_requested_parameter("logging__level", default_value="DEBUG")
 
     To load a file:
     EOPFConfiguration().load_file("toto.toml")
@@ -37,7 +40,7 @@ class EOConfiguration:
     To check if a parameter has a value:
     EOPFConfiguration().has_value("logging__level")
 
-    To get the value of a parameter and throw is not set:
+    To get the value of a parameter and throw is not register_requested_parameter:
     EOPFConfiguration().get("logging__level",throws=True)
 
     To reset all the configurations:
@@ -58,7 +61,8 @@ class EOConfiguration:
                 ConfigFileType.INI: self._load_ini,
                 ConfigFileType.JSON: self._load_json,
             }
-            self.secrets_file = DEFAULT_SECRET_FILE
+            self._secrets_file_list: List[str] = []
+            self._secrets: dict[str, dict[Any, Any]] = {}
             self._param_list_available: List[str] = []
             self._param_file_list: List[str] = []
             self._registered_params: List[Tuple[str, Any, bool]] = []
@@ -75,14 +79,13 @@ class EOConfiguration:
         return cls._instance
 
     def __getattr__(self, item: str) -> Any:
-        from eopf.exceptions.errors import MissingConfigurationParameter
 
         try:
             # Refresh from environ if updated
             self._load_environ()
             return self.__getattribute__(item)
         except AttributeError:
-            raise MissingConfigurationParameter(
+            raise MissingConfigurationParameterError(
                 f"Missing configuration parameter {item} in files {self._param_file_list}, "
                 f"availables : {self._param_list_available}",
             )
@@ -90,19 +93,37 @@ class EOConfiguration:
     def __getitem__(self, item: str) -> Any:
         return self.__getattr__(item)
 
-    @property
-    def secrets(self) -> Dict[Any, Any]:
-        """load_file the secrets json file"""
-        from eopf.exceptions.errors import EOQCConfigFactoryNoDefaultConfiguration
+    def secrets(self, secret_name: Optional[str] = None) -> dict[str, Any]:
+        """
+        Return the secret dict for the secret name where keys are the first level groups:
+        for exemple if you loaded a json file containing :
+            {
+            "common" : {
+                            "key" : "key",
+                            "secret" : "<SECRET>",
+                            "endpoint_url" : "<URL>",
+                            "region_name" : "<REGION>"
+                        },
+            "cpm-input" : {
+                            "key" : "key",
+                            "secret" : "<SECRET>",
+                            "endpoint_url" : "<URL>",
+                            "region_name" : "<REGION>"
+                        }
+            }
 
-        try:
-            fid = open(self.secrets_file, "r")
-            secrets = json.load(fid)
-            fid.close()
-        except Exception as e:
-            raise EOQCConfigFactoryNoDefaultConfiguration(f"Error loading configuration file {self.secrets_file} : {e}")
+        If not found for the name will throw an exception
 
-        return secrets
+
+        """
+        if secret_name:
+            if secret_name not in self._secrets:
+                raise MissingConfigurationParameterError(
+                    f"Missing secret {secret_name} in secret files {self._secrets_file_list}",
+                )
+            return self._secrets[secret_name]
+        else:
+            return self._secrets
 
     @property
     def param_list_available(self) -> list[str]:
@@ -141,6 +162,19 @@ class EOConfiguration:
         """
         return [k for k in self._param_list_requested_optional if k.startswith(prefix)]
 
+    def load_secret_file(self, config: str):
+        """
+        Parse a secret JSON file and add these params to the SECRETS__ group or params
+
+        """
+        try:
+            fid = open(config, "r")
+            secrets = json.load(fid)
+            fid.close()
+            self._secrets.update(secrets)
+        except Exception as e:
+            raise InvalidConfigurationError(f"Error loading secret file {config} : {e}")
+
     def load_file(self, config: str, config_type: Optional[ConfigFileType] = None, prefix: str = "") -> None:
         """Parse and load_file the given configuration file
 
@@ -156,7 +190,6 @@ class EOConfiguration:
         ------
         None
         """
-        from eopf.exceptions.errors import EOQCConfigFactoryNoDefaultConfiguration
 
         try:
             if config_type is not None:
@@ -169,10 +202,10 @@ class EOConfiguration:
                         self._loader[config_type](config, prefix)
                         found = True
                 if not found:
-                    raise EOQCConfigFactoryNoDefaultConfiguration(f"No loader found for {config}")
+                    raise InvalidConfigurationError(f"No loader found for {config}")
             self._param_file_list.append(config)
         except Exception as e:
-            raise EOQCConfigFactoryNoDefaultConfiguration(f"Error loading configuration file {config} : {e}")
+            raise InvalidConfigurationError(f"Error loading configuration file {config} : {e}")
         # Env always prevails
         self._load_environ()
 
@@ -196,7 +229,7 @@ class EOConfiguration:
                 setattr(self, canonical_name, entry_dict[config_value])
                 self._param_list_available.append(canonical_name)
 
-    def set(
+    def register_requested_parameter(
         self,
         name: str,
         default_value: Optional[Any] = None,
@@ -218,7 +251,7 @@ class EOConfiguration:
 
     def has_value(self, param_name: str) -> bool:
         """
-        Test if the param_name has a value set
+        Test if the param_name has a value register_requested_parameter
         Parameters
         ----------
         param_name: The name of the param in canonical form i.e with subgroup separated by __
@@ -246,11 +279,10 @@ class EOConfiguration:
         the value of the parameter or None is throws==False and no value registered in conf
 
         """
-        from eopf.exceptions.errors import MissingConfigurationParameter
 
         try:
             return self.__getattr__(param_name)
-        except MissingConfigurationParameter:
+        except MissingConfigurationParameterError:
             if throws:
                 raise
             else:
@@ -272,12 +304,11 @@ class EOConfiguration:
         the boolean flag: True if all params are available, False if not
 
         """
-        from eopf.exceptions.errors import MissingConfigurationParameter
 
         for param in self.mandatory_list(prefix):
             if param not in self._param_list_available:
                 if throws:
-                    raise MissingConfigurationParameter(
+                    raise MissingConfigurationParameterError(
                         f"Missing parameter {param} in configuration files {self._param_file_list}",
                     )
                 else:
@@ -310,7 +341,7 @@ class EOConfiguration:
         self._param_list_requested_mandatory = []
         self._param_list_requested_optional = []
         for param_name, param_default_value, param_is_optional in self._registered_params:
-            self.set(param_name, param_default_value, param_is_optional)
+            self.register_requested_parameter(param_name, param_default_value, param_is_optional)
 
     def export_list_of_requested(self, filename: str) -> None:
         """

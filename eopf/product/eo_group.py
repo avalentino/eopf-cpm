@@ -84,12 +84,12 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
 
         if key == "":
             raise KeyError("Invalid key")
-        # set as dirty to overwrite output when writing
+        # register_requested_parameter as dirty to overwrite output when writing
         self._dirty = True
         if is_absolute_eo_path(key):
             self.product[product_relative_path(self.path, key)] = value
             return
-        # fixme should probably set the product and path
+        # fixme should probably register_requested_parameter the product and path
         key, subkeys = downsplit_eo_path(key)
         if subkeys:
             sub_container = self[key]
@@ -178,18 +178,18 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             raise KeyError("__delitem__ can't take an absolute path as argument")
         if key in self._variables:
             del self._variables[key]
-            # set as dirty to overwrite output when writing
+            # register_requested_parameter as dirty to overwrite output when writing
             self._dirty = True
             return
         name, keys = downsplit_eo_path(key)
 
         if keys is None:
             if name in self._groups:
-                # set as dirty to overwrite output when writing
+                # register_requested_parameter as dirty to overwrite output when writing
                 self._dirty = True
                 del self._groups[name]
             if self.store is not None and (store_key := self._store_key(name)) in self.store:
-                # set as dirty to overwrite output when writing
+                # register_requested_parameter as dirty to overwrite output when writing
                 self._dirty = True
                 del self.store[store_key]
         else:
@@ -200,7 +200,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
                     f"a container ( xarray.DataArray )",
                 )
             del sub_container[keys]
-            # set as dirty to overwrite output when writing
+            # register_requested_parameter as dirty to overwrite output when writing
             self._dirty = True
 
     def __len__(self) -> int:
@@ -432,7 +432,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         """Construct and add an EOGroup to this container
 
         If store is defined and open, the group is directly written by the store.
-        Coordinates should be set in the given key-value pair format: {"path/under/coordinates/group" : array_like}.
+        Coordinates should be register_requested_parameter in the given key-value pair format: {"path/under/coordinates/group" : array_like}.
         About dimension, if a value is a path under the coordinates group, the coordinates is automatically associated.
 
         Parameters
@@ -458,7 +458,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         def local_adder(subcontainer: EOGroup, name: str) -> "EOGroup":
             return subcontainer._add_local_group(name, attrs=attrs, dims=dims)
 
-        # set as dirty to overwrite output when writing
+        # register_requested_parameter as dirty to overwrite output when writing
         self._dirty = True
 
         if is_absolute_eo_path(name):
@@ -499,7 +499,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         def local_adder(subcontainer: EOGroup, name: str, data: Optional[Any], **kwargs: Any) -> "EOVariable":
             return subcontainer._add_local_variable(name, data, **kwargs)
 
-        # set as dirty to overwrite output when writing
+        # register_requested_parameter as dirty to overwrite output when writing
         self._dirty = True
 
         if is_absolute_eo_path(name):

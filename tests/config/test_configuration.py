@@ -145,7 +145,7 @@ def test_register_parameter_no_default():
     with pytest.raises(MissingConfigurationParameterError):
         print(config.foo)
     with pytest.raises(MissingConfigurationParameterError):
-        config.validate_mandatory_params()
+        config.validate_mandatory_parameters()
     config.register_requested_parameter("foo", "machin")
-    config.validate_mandatory_params()
+    config.validate_mandatory_parameters()
     EOConfiguration.reset()

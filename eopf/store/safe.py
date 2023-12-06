@@ -215,7 +215,7 @@ class EOSafeStore(EOProductStore):
         # Otherwise Hierachy accessor are opened twice.
         if mode == OpeningMode.CREATE and self.guess_can_read(self.url, storage_options):
             raise EOStoreProductAlreadyExistsError(
-                f"Product {self.url} already exists and open mode doesn't allow overwriting"
+                f"Product {self.url} already exists and open mode doesn't allow overwriting",
             )
         super().open(mode)
         if "s3" in self.url and "s3" not in storage_options:

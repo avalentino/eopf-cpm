@@ -67,7 +67,7 @@ class EOProgress(object):
 
         if not self._cfg_set:
             raise ProgressConfigurationError(
-                "Do register_requested_parameter the configuration before using the EOProgress"
+                "Do register_requested_parameter the configuration before using the EOProgress",
             )
         self._progress: int = 0
         self._draw_progress_bar()

@@ -89,13 +89,13 @@ class EOLogging(object):
         if level and level != NOTSET:
             if level not in [DEBUG, INFO, WARNING, ERROR, CRITICAL]:
                 raise LoggingLevelIsNoneStandard(
-                    "The given log level is register_requested_parameter to a value which is none Python standard"
+                    "The given log level is register_requested_parameter to a value which is none Python standard",
                 )
         elif EOConfiguration().has_value("logging__level"):
             level = logging.getLevelName(EOConfiguration().logging__level)
             if level not in [DEBUG, INFO, WARNING, ERROR, CRITICAL]:
                 raise LoggingLevelIsNoneStandard(
-                    "The given log level is register_requested_parameter to a value which is none Python standard"
+                    "The given log level is register_requested_parameter to a value which is none Python standard",
                 )
         else:
             level = EOLogging.DEFAULT_LOG_LEVEL
@@ -329,14 +329,14 @@ class EOLogging(object):
         if level and level != NOTSET:
             if level not in [DEBUG, INFO, WARNING, ERROR, CRITICAL]:
                 raise LoggingLevelIsNoneStandard(
-                    "The given log level is register_requested_parameter to a value which is none Python standard"
+                    "The given log level is register_requested_parameter to a value which is none Python standard",
                 )
             logger.setLevel(level=level)
         elif EOConfiguration().has_value("logging__level"):
             level_str: str = str(EOConfiguration().logging__level).upper()
             if level_str not in ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]:
                 raise LoggingLevelIsNoneStandard(
-                    "The given log level is register_requested_parameter to a value which is none Python standard"
+                    "The given log level is register_requested_parameter to a value which is none Python standard",
                 )
             logger.setLevel(level_str)
 

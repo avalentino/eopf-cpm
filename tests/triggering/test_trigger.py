@@ -169,7 +169,7 @@ def test_web_trigger(client, TRIGGER_JSON_FILE_FILLED):
             "I/O": {
                 "modification_mode": "newproduct",
                 "inputs_products": [
-                    {"id": "OLCI", "path": "product_path.SAFE", "store_type": "safe", "store_params": {}}
+                    {"id": "OLCI", "path": "product_path.SAFE", "store_type": "safe", "store_params": {}},
                 ],
                 "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr", "store_params": {}},
             },
@@ -183,7 +183,7 @@ def test_web_trigger(client, TRIGGER_JSON_FILE_FILLED):
             "I/O": {
                 "modification_mode": "newproduct",
                 "inputs_products": [
-                    {"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe", "store_params": {}}
+                    {"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe", "store_params": {}},
                 ],
                 "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr", "store_params": {}},
             },
@@ -222,7 +222,7 @@ def test_web_trigger(client, TRIGGER_JSON_FILE_FILLED):
             "I/O": {
                 "modification_mode": "newproduct",
                 "inputs_products": [
-                    {"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe", "store_params": {}}
+                    {"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe", "store_params": {}},
                 ],
                 "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr", "store_params": {}},
             },

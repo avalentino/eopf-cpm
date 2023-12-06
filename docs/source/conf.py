@@ -7,12 +7,12 @@ from pathlib import Path
 
 # -- Project information -----------------------------------------------------
 from eopf import __version__  # noqa
-from eopf.config.config import EOConfiguration
+from eopf.config import EOConfiguration
 
 test_data_folder = (Path(__file__).parent.parent.parent / "tests" / "data").absolute()
 
 conf = EOConfiguration()
-conf.set_default_configuration_folder(str(test_data_folder / "config"))
+conf.load_file(str(test_data_folder / "config" / "eopf.toml"))
 conf.register_requested_parameter("logging_folder", str(test_data_folder / "logging"))
 conf.register_requested_parameter("qualitycontrol_folder", str(test_data_folder / "qualitycontrol"))
 

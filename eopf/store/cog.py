@@ -235,7 +235,10 @@ class EOCogStoreCloud(EOProductStore):
             # for ZIP, opened with a dict(s3=credentials)
             self._url_stripped = self.url.replace("zip::", "")
             self._fsspec_handle = fsspec.open(
-                self.url, mode.value.file_opening_mode, s3=self._storage_options, use_ssl=False
+                self.url,
+                mode.value.file_opening_mode,
+                s3=self._storage_options,
+                use_ssl=False,
             )
             self._is_zip = True
         else:

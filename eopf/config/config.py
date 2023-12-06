@@ -2,6 +2,7 @@ import configparser
 import enum
 import json
 import os
+import warnings
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Mapping, Optional, Tuple
 
@@ -11,6 +12,7 @@ from eopf.exceptions.errors import (
     InvalidConfigurationError,
     MissingConfigurationParameterError,
 )
+from eopf.exceptions.warnings import IgnoredConfigurationParameter
 
 
 class ConfigFileType(enum.Enum):
@@ -21,7 +23,6 @@ class ConfigFileType(enum.Enum):
 
 DEFAULT_CFG_DIR: Path = Path(__file__).parent / "default"
 DEFAULT_CONFIG_FILE = os.path.join(DEFAULT_CFG_DIR, "eopf.toml")
-DEFAULT_SECRET_FILE = os.path.join(DEFAULT_CFG_DIR, "secrets.json")
 
 
 class EOConfiguration:
@@ -56,6 +57,8 @@ class EOConfiguration:
     _instance: Optional["EOConfiguration"] = None
     _initialized: bool = False
 
+    _reserved_parameters: list[str] = ["CONFIGURATION_FOLDER"]
+
     def __init__(self) -> None:
         if not EOConfiguration._initialized:
             self._loader: dict[ConfigFileType, Callable[[str, str], None]] = {
@@ -73,7 +76,15 @@ class EOConfiguration:
             # Flag to validate correct singleton creation
             EOConfiguration._initialized = True
             # Load the default installed
-            self.load_file(DEFAULT_CONFIG_FILE)
+            if "EOPF_CONFIGURATION_FOLDER" in os.environ:
+                try:
+                    self.load_file(os.path.join(os.environ["EOPF_CONFIGURATION_FOLDER"], "eopf.toml"))
+                except InvalidConfigurationError as e:
+                    raise InvalidConfigurationError(
+                        f"EOPF_CONFIGURATION_FOLDER env var provided has invalid eopf.toml file in it : {e}",
+                    )
+            else:
+                self.load_file(DEFAULT_CONFIG_FILE)
 
     def __new__(cls, *args: List[Any], **kwargs: Dict[str, Any]) -> "EOConfiguration":
         if cls._instance is None:
@@ -228,6 +239,11 @@ class EOConfiguration:
                 self.load_dict(entry_dict[config_value], prefix + config_value + "__")
             else:
                 canonical_name: str = prefix + config_value.replace("-", "_").replace(".", "__")
+                if canonical_name.upper() in EOConfiguration._reserved_parameters:
+                    warnings.warn(
+                        f"{canonical_name} is a reserved name, behaviour is not guaranteed",
+                        IgnoredConfigurationParameter,
+                    )
                 setattr(self, canonical_name, entry_dict[config_value])
                 self._param_list_available.append(canonical_name)
 
@@ -290,7 +306,7 @@ class EOConfiguration:
             else:
                 return None
 
-    def validate_mandatory_params(self, prefix: str = "", throws: bool = True) -> bool:
+    def validate_mandatory_parameters(self, prefix: str = "", throws: bool = True) -> bool:
         """
         Validate that all the mandatory parameters with "prefix" have a value in the configuration
         If throws==True will throw a MissingConfigurationParameter exception,

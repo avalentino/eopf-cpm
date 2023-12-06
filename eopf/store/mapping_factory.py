@@ -14,7 +14,7 @@ from eopf.exceptions import (
 from eopf.exceptions.errors import MappingMissingError, MissingArgumentError
 from eopf.logging import EOLogging
 
-EOConfiguration().register_requested_parameter("mapping_folder", None)
+EOConfiguration().register_requested_parameter("mapping_folder", param_is_optional=True)
 
 
 class EOMappingFactory:

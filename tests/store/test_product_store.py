@@ -303,7 +303,7 @@ def test_read_stores(dask_context, store: Type[EOProductStore], file):
 )
 def test_read_stores_notfound_products(dask_context, store: Type[EOProductStore], file):
     store_instance = store(file)
-    with pytest.raises(EOStoreInvalidPathError):
+    with pytest.raises(FileNotFoundError):
         with store_instance.open(mode=OpeningMode.OPEN):
             pass
 

@@ -20,7 +20,9 @@ class EOStoreFactory:
 
     @classmethod
     def get_product_store_by_file(
-        cls, file_path: str, storage_options: Optional[dict[str, Any]] = None
+        cls,
+        file_path: str,
+        storage_options: Optional[dict[str, Any]] = None,
     ) -> Type[EOProductStore]:
         """
         Get the store able to read this file, file need to exist

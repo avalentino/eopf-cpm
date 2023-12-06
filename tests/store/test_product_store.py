@@ -17,7 +17,6 @@ from pytest_lazyfixture import lazy_fixture
 
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import StoreNotOpenError
-from eopf.exceptions.errors import EOStoreInvalidPathError
 from eopf.exceptions.warnings import AlreadyOpen, StoreNotOpen
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product

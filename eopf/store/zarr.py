@@ -9,10 +9,7 @@ from eopf.accessor.zarr import EOZarrAccessor
 from eopf.common import file_utils
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import StoreNotOpenError
-from eopf.exceptions.errors import (
-    EOStoreInvalidPathError,
-    EOStoreProductAlreadyExistsError,
-)
+from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
 from eopf.store.abstract import EOProductStore, StorageStatus
 from eopf.store.store_factory import EOStoreFactory
 

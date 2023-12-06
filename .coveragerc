@@ -1,4 +1,4 @@
 [run]
 omit =
-    eopf/product/convert.py
-    eopf/product/store/templates/*
+    eopf/store/templates/*
+    eopf/product/templates/*

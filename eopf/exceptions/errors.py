@@ -259,3 +259,7 @@ class ProgressConfigurationError(TracingError):
 
 class ProgressStepProgress(TracingError):
     """When the sum of each progress step is not sum _max_progress"""
+
+
+class MaskingError(TracingError):
+    """When an error is issued during the masking of an EOVariable"""

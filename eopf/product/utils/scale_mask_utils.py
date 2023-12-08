@@ -7,6 +7,87 @@ import numpy as np
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product import EOVariable
 
+from warnings import warn
+
+from eopf.exceptions.errors import MaskingError
+from eopf.exceptions.warnings import MaskingWarning
+
+
+def mask_eovar(
+    eovar: "EOVariable",
+    mask_valid_min: Optional[np.number] = None,
+    mask_valid_max: Optional[np.number] = None,
+    mask_fill_value: Optional[np.number] = None,
+    mask_apply: Optional[bool] = None,
+) -> "EOVariable":
+    if mask_apply is not None:
+        apply_masking = mask_apply
+    elif "mask_apply" in eovar.attrs:
+        apply_masking = eovar.attrs["mask_apply"]
+    else:
+        pass
+
+    if not mask_apply:
+        # no masking done
+        return eovar
+
+    # an already masked eovar will not be remasked
+    if ("is_masked" in eovar.attrs) and (eovar.attrs["is_masked"]):
+        warn("Masking not applied: the EOVar is already masked", MaskingWarning)
+        return eovar
+
+    # non numeric data types will not be masked
+    if np.issubdtype(eovar.dtype, np.number):
+        warn("Masking not applied: the EOVar dtype is non numeric", MaskingWarning)
+        return eovar
+
+    if mask_valid_min is not None:
+        valid_min = mask_valid_min
+    elif "mask_valid_min" in eovar.attrs:
+        valid_min = eovar.attrs["mask_valid_min"]
+    else:
+        # valid min is mandatory
+        raise MaskingError("Masking missing mandatory parameter: mask_valid_min")
+
+    if mask_valid_max is not None:
+        valid_max = mask_valid_max
+    elif "mask_valid_max" in eovar.attrs:
+        valid_max = eovar.attrs["mask_valid_max"]
+    else:
+        # valid max is mandatory
+        raise MaskingError("Masking missing mandatory parameter: mask_valid_max")
+
+    if mask_fill_value is not None:
+        fill_value = mask_fill_value
+    elif "mask_fill_value" in eovar.attrs:
+        fill_value = eovar.attrs["mask_fill_value"]
+    else:
+        # numpy default fill values are considered if not fill value is given
+        fill_value = np.ma.default_fill_value(eovar)
+
+    masked_data = mask(eovar.data, valid_min=valid_min, valid_max=valid_max, fill_value=fill_value)
+    ret_attrs = eovar.attrs
+    ret_attrs["is_masked"] = True
+    ret_attrs["mask_valid_min"] = valid_min
+    ret_attrs["mask_valid_max"] = valid_max
+    ret_attrs["mask_apply"] = apply_masking
+
+    return EOVariable(data=masked_data, parent=eovar.parent, attrs=ret_attrs)
+
+
+def mask(
+    data: da.Array,
+    valid_min: np.number,
+    valid_max: np.number,
+    fill_value: np.number,
+) -> da.Array:
+
+    mask = False
+    mask = da.logical_or(mask, data < valid_min)
+    mask = da.logical_or(mask, data > valid_max)
+
+    return da.ma.masked_array(data, mask, fill_value=fill_value)
+
 
 def mask_scaled(var: "EOVariable", scale_and_mask: bool = True) -> "EOVariable":
     """Mask invalid data on already scaled variable."""

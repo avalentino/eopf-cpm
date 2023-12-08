@@ -65,7 +65,7 @@ class MemMapAccessor(EOAccessor):
         super().open(mode=mode)
         if mode == OpeningMode.OPEN:
             self._memmap.load_buffer()
-        elif mode == OpeningMode.CREATE:
+        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
             self._memmap._to_be_saved = True
         else:
             raise AccessorError(f"Unsupported mode : {mode}")
@@ -193,7 +193,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         super().open(mode=mode)
         if mode == OpeningMode.OPEN:
             self._memmap.load_buffer()
-        elif mode == OpeningMode.CREATE:
+        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
             self._memmap._to_be_saved = True
         else:
             raise AccessorError(f"Unsupported mode : {mode}")
@@ -308,7 +308,7 @@ class FixedMemMapAccessor(EOAccessor):
         super().open(mode=mode)
         if mode == OpeningMode.OPEN:
             self._memmap.load_buffer()
-        elif mode == OpeningMode.CREATE:
+        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
             self._memmap._to_be_saved = True
         else:
             raise AccessorError(f"Unsupported mode : {mode}")

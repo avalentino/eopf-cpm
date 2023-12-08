@@ -13,6 +13,7 @@ from eopf.common.constants import OpeningMode
 from eopf.exceptions import MissingConfigurationParameter
 from eopf.exceptions.errors import EOStoreException
 from eopf.logging import EOLogging
+from eopf.product.eo_variable import EOVariable
 from eopf.store import EOProductStore
 from eopf.store.cog import EOCogStore
 from eopf.store.l0_writers import L0Writers
@@ -46,8 +47,8 @@ def convert_file(
     target_filename: str = "",
     base_dir: str = "",
     output_extension: str = "zarr",
-    source_kwargs: Optional[dict[str, str]] = None,
-    target_kwargs: Optional[dict[str, str]] = None,
+    source_kwargs: Optional[dict[str, Any]] = None,
+    target_kwargs: Optional[dict[str, Any]] = None,
 ) -> EOProductStore:
     if target_kwargs is None:
         target_kwargs = {}
@@ -70,7 +71,7 @@ def convert_file(
     else:
         output_filename = target_filename
     # create target store based on extension
-    target_store_driver: Type[EOProductStore] = EOStoreFactory.get_product_store_by_file(output_filename)
+    target_store_driver: Type[EOProductStore] = EOStoreFactory.get_product_store_by_filename(output_filename)
     return convert(
         source_store_driver(source_filename),
         target_store_driver(output_filename),
@@ -129,7 +130,8 @@ def convert(
             # pass to the store so that it can pass it to the accessor
             import numpy as np
 
-            target._reconversion_attrs = np.asarray(source["conditions/packet_data_length"].data)
+            if isinstance(source["conditions/packet_data_length"], EOVariable):
+                target._reconversion_attrs = np.asarray(source["conditions/packet_data_length"].data)
 
     def _pass_cog_attrs() -> None:
         if source.product_type in ["S1_L1_GRD", "S1_L1_SLC"]:  # type: ignore

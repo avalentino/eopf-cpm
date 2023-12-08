@@ -1,6 +1,6 @@
 import warnings
 from types import MappingProxyType
-from typing import TYPE_CHECKING, Iterable, Optional
+from typing import TYPE_CHECKING, Any, Iterable, Optional, Tuple, Union
 
 from xarray.backends import zarr
 
@@ -46,16 +46,15 @@ class EOObject(EOAbstract):
         parent: "Optional[EOGroup]" = None,
         dims: tuple[str, ...] = tuple(),
     ) -> None:
-        self._name: str = ""
+        self._name: str = name
         self._parent: Optional["EOGroup"] = None
         self._repath(name, parent)
         self.assign_dims(dims=dims)
         # consider dirty at creation
         self._dirty = True
 
-    def __getattr__(self, attr: str) -> "EOObject":
-        # make mypy check dynamic attrs for all subtypes
-        raise AttributeError(attr)
+    def __reduce__(self) -> Union[str, Tuple[Any, ...]]:
+        raise TypeError("Class is not serializable !!! ")
 
     def assign_dims(self, dims: Iterable[str]) -> None:
         """Assign dimension to this object

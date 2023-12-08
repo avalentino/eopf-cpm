@@ -253,4 +253,4 @@ def glob_fixture(
 ):
     params = kwargs.setdefault("params", [])
     params.extend(_glob_to_url(input_dir, glob_pattern, protocols=protocols, with_protocol=with_protocol))
-    return pytest.fixture(**kwargs)
+    return pytest.fixture(**kwargs, scope="session")

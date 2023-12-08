@@ -110,7 +110,7 @@ class EONetCDFAccessor(EOAccessor):
             sub_accessor = self._open_with_zarr(mode, **kwargs)
             if sub_accessor is not None:
                 self._sub_accessor = sub_accessor
-        elif mode == OpeningMode.CREATE:
+        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
             self._sub_accessor = self._open_with_netcdf4py(mode, **kwargs)
         else:
             raise AccessorError(f"Unsupported mode : {mode}")
@@ -416,7 +416,7 @@ class EONetCDFDAttrAccessor(EOAccessor):
             storage_options = kwargs.pop("storage_options", dict())
             self.url = fsspec.open_local(
                 "filecache::" + self.url,
-                mode=mode.value,
+                mode=mode.value.file_opening_mode,
                 s3=storage_options,
                 filecache={"cache_storage": "TMP"},
             )
@@ -502,7 +502,6 @@ class EONetCDFAccessorNCpy(EOAccessor):
         self.compression: bool = True
         self.complevel: int = 4
         self.shuffle: bool = True
-        self._scale_and_mask = True
 
     @formatable_method()
     def __getitem__(self, key: str) -> "EOObject":
@@ -516,6 +515,10 @@ class EONetCDFAccessorNCpy(EOAccessor):
         except IndexError as e:  # if key is invalid, netcdf4 raise IndexError ...
             raise KeyError(e)
         attrs = decode_all_attrs(obj.__dict__)
+        if np.issubdtype(obj.dtype, np.string_):
+            # string like objects can not be masked
+            if "_FillValue" in attrs:
+                attrs.pop("_FillValue")
         if self.is_group(key):
             return EOGroup(attrs=attrs)
         raw_eovar = EOVariable(data=obj[:], attrs=attrs, dims=obj.dimensions)
@@ -561,7 +564,8 @@ class EONetCDFAccessorNCpy(EOAccessor):
             # Manually apply scaling and filling for cross compatibility
             # as while very close there are some subtle difference
             # to default behaviours when writing.
-            value_conv = unscale_and_fill(value_conv, trim_private=True)
+            if self._scale_and_mask:
+                value_conv = unscale_and_fill(value_conv, trim_private=True)
             data = value_conv.data
             dtype = value_conv.dtype
             if np.issubdtype(value_conv.dtype, np.character):
@@ -642,7 +646,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
             storage_options = kwargs.pop("storage_options", dict())
             self.url = fsspec.open_local(
                 "filecache::" + self.url,
-                mode.value,
+                mode.value.file_opening_mode,
                 s3=storage_options,
                 filecache={"cache_storage": "TMP"},
             )
@@ -651,7 +655,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         self.complevel = kwargs.pop("netcdf_comp_level", self.complevel)
         self.shuffle = kwargs.pop("netcdf_shuffle", self.shuffle)
         try:
-            self._root = Dataset(self.url, mode.value, **kwargs)
+            self._root = Dataset(self.url, mode.value.file_opening_mode, **kwargs)
         except PermissionError:
             if pathlib.Path.exists(pathlib.Path(self.url)):
                 self._root = Dataset(self.url, mode="a", **kwargs)

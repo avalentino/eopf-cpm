@@ -225,7 +225,8 @@
                     "dimensions": "detector",
                     "dtype": "<u1",
                     "valid_min": 1,
-                    "valid_max": 12
+                    "valid_max": 12,
+                    "_FillValue": 0
                 }
             }
         },
@@ -1301,7 +1302,8 @@
                     "coordinates": "y_20m x_20m",
                     "units": "percentage",
                     "valid_min": 0,
-                    "valid_max": 100
+                    "valid_max": 100,
+                    "_FillValue": 101
                 },
                 "dimensions": [
                     "y_20m",
@@ -1326,7 +1328,8 @@
                     "coordinates": "y_60m x_60m",
                     "units": "percentage",
                     "valid_min": 0,
-                    "valid_max": 100
+                    "valid_max": 100,
+                    "_FillValue": 101
                 },
                 "dimensions": [
                     "y_60m",
@@ -1351,7 +1354,8 @@
                     "coordinates": "y_20m x_20m",
                     "units": "percentage",
                     "valid_min": 0,
-                    "valid_max": 100
+                    "valid_max": 100,
+                    "_FillValue": 101
                 },
                 "dimensions": [
                     "y_20m",
@@ -1376,7 +1380,8 @@
                     "coordinates": "y_60m x_60m",
                     "units": "percentage",
                     "valid_min": 0,
-                    "valid_max": 100
+                    "valid_max": 100,
+                    "_FillValue": 0
                 },
                 "dimensions": [
                     "y_60m",

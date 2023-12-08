@@ -10,6 +10,7 @@
          "target_path":"/conditions/osw/auxiliary_wind_direction",
          "source_path":"measurement/.*nc:oswEcmwfWindDirection",
          "item_format":"netcdf",
+	 "is_optional":true,
          "target_attributes":{
             "units":"degrees",
            "long_name":"ECMWF wind direction (meteorological convention = clockwise direction from where the wind comes respect to north)",
@@ -24,6 +25,7 @@
          "target_path":"/conditions/osw/auxiliary_wind_speed",
          "source_path":"measurement/.*nc:oswEcmwfWindSpeed",
          "item_format":"netcdf",
+	 "is_optional":true,
          "target_attributes":{
            "units":"m/s",
            "long_name":"ECMWF wind speed",

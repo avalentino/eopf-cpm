@@ -225,7 +225,8 @@
                     "dimensions": "detector",
                     "dtype": "<u1",
                     "valid_min": 1,
-                    "valid_max": 12
+                    "valid_max": 12,
+                    "_FillValue": 0
                 }
             }
         },

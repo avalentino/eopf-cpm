@@ -1,7 +1,8 @@
 from typing import Any
 
-from eopf.triggering.dask_configuration.dask_context_manager import DaskContext
+from eopf.daskconfig import DaskContext
 
+from ...daskconfig.dask_cluster_type import get_enum_from_value
 from .general import EOTriggeringKeyParser
 
 
@@ -22,7 +23,13 @@ class EODaskContextParser(EOTriggeringKeyParser):
         errors = self.check_mandatory(data_to_parse) + self.check_unknown(data_to_parse)
         if errors:
             return None, errors
-        return DaskContext(**data_to_parse), errors
+        data_parsed = {
+            "cluster_type": get_enum_from_value(str(data_to_parse.get("cluster_type"))),
+            "addr": data_to_parse.get("addr", None),
+            "cluster_config": data_to_parse.get("cluster_config", {}),
+            "client_config": data_to_parse.get("client_config", {}),
+        }
+        return DaskContext(**data_parsed), errors
 
     def parse(self, data_to_parse: Any, **kwargs: Any) -> Any:
         result = super().parse(data_to_parse, **kwargs)

@@ -82,7 +82,7 @@ class EONetCDFStore(EOProductStore):
     def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":
         if mode == OpeningMode.CREATE and self.guess_can_read(self.url, **kwargs):
             raise EOStoreProductAlreadyExistsError(
-                f"Product {self.url} already exists and open mode doesn't allow overwriting"
+                f"Product {self.url} already exists and open mode doesn't allow overwriting",
             )
         self._sub_accessor = EONetCDFAccessor(self.url)
         if self._sub_accessor is None:

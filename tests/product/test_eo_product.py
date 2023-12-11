@@ -386,7 +386,7 @@ def test_write_product(product):
         product.write()
 
     assert mock_method.call_count == 21
-    assert product._store is not None, "store must be set"
+    assert product._store is not None, "store must be register_requested_parameter"
 
     product._store = None
     with pytest.raises(StoreNotDefinedError):
@@ -407,7 +407,7 @@ def test_load_product(product):
         product.load()
 
     assert mock_method.call_count == 1
-    assert product._store is not None, "store must be set"
+    assert product._store is not None, "store must be register_requested_parameter"
 
     product._store = None
     with pytest.raises(StoreNotDefinedError):
@@ -463,7 +463,9 @@ def test_product_tree(product, capsys):
 @pytest.mark.unit
 def test_hierarchy_html(product: EOProduct):
     tree = etree.HTML(product._repr_html_())
+    print(product._repr_html_())
     tree_structure = compute_tree_structure(tree)
+    print(tree_structure)
     result_structure = {
         "product_name": {
             "coordinates": {

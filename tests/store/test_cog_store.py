@@ -81,14 +81,14 @@ def test_write_cog(OUTPUT_DIR):
 
     # Test setitem
 
-    # Try to set an item when item type is not EOV, EOG, DataArray
+    # Try to register_requested_parameter an item when item type is not EOV, EOG, DataArray
     with pytest.raises(NotImplementedError), cog_store.open(mode=OpeningMode.CREATE):
         cog_store["name"] = "incorrect_data_type"
 
     with cog_store.open(mode=OpeningMode.CREATE):
         cog_store["empty_group"] = EOGroup("empty_group")
         assert os.path.isdir(os.path.join(target_dir, "empty_group"))
-    # Try to set an item when open mode is reading
+    # Try to register_requested_parameter an item when open mode is reading
     with pytest.raises(NotImplementedError), cog_store.open(mode=OpeningMode.OPEN):
         cog_store["name"] = EOVariable("name", data=[])
     with cog_store.open(mode=OpeningMode.OPEN):
@@ -159,7 +159,7 @@ def test_access_cog_store(legacy_product_path):
         cog_store.open(mode="incorrect_mode")
 
     # Test getitem
-    # Try to get an item when mode is set to write
+    # Try to get an item when mode is register_requested_parameter to write
     with cog_store.open(mode=OpeningMode.CREATE), pytest.raises(NotImplementedError):
         cog_store[""]  # noqa
 

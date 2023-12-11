@@ -522,14 +522,16 @@ def test_zarr_open_on_different_fs(
     with patch("dask.array.core.get_mapper") as mock_dask:
         with patch("fsspec.get_mapper") as mock_zarr:
             with patch("eopf.common.file_utils.exists") as file_utils_mock:
-                file_utils_mock.return_value = True
-                mock_dask.return_value = fsspec.FSMap(fakefilename, LocalFileSystem())
-                mock_zarr.return_value = fsspec.FSMap(fakefilename, LocalFileSystem())
-                with product.open(storage_options=open_kwargs):
-                    product.load()
-                assert mock_zarr.call_count == 1
-                mock_zarr.assert_called_with(product.store.url, **open_kwargs)
-                assert mock_dask.call_count == 10
+                with patch("eopf.common.file_utils.is_dir") as file_utils_dir_mock:
+                    file_utils_mock.return_value = True
+                    file_utils_dir_mock.return_value = True
+                    mock_dask.return_value = fsspec.FSMap(fakefilename, LocalFileSystem())
+                    mock_zarr.return_value = fsspec.FSMap(fakefilename, LocalFileSystem())
+                    with product.open(storage_options=open_kwargs):
+                        product.load()
+                    assert mock_zarr.call_count == 1
+                    mock_zarr.assert_called_with(product.store.url, **open_kwargs)
+                    assert mock_dask.call_count == 10
 
 
 @pytest.mark.real_s3
@@ -656,7 +658,7 @@ def test_iterate_variables_and_groups(store_cls, target: str, store_params):
                 assert len(item._variables) == 0
                 for _, gr in item.groups:
                     assert isinstance(gr, EOGroup)
-                # groups should not load variables
+                # groups should not load_file variables
                 assert len(item._variables) == 0
                 for _, variable in item.variables:
                     assert isinstance(variable, EOVariable)

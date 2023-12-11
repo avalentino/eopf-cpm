@@ -118,8 +118,9 @@ class EOZarrStore(EOProductStore):
             and not isinstance(self.url, zarr.storage.Store)
         ):
             raise EOStoreProductAlreadyExistsError(
-                f"Product {self.url} already exists and open mode doesn't allow overwriting"
+                f"Product {self.url} already exists and open mode doesn't allow overwriting",
             )
+
         self._sub_accessor = EOZarrAccessor(self.url)
         self._sub_accessor.open(mode, consolidated, delayed_writing, zarr_kwargs, dask_kwargs, mask_and_scale, **kwargs)
         super().open()

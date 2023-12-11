@@ -178,7 +178,7 @@ def apply_fir_filter(
     """
     # input_signal_2 is EOVariable.data, therefore data is chunked and should be normalized.
     # check on which axis filter is performed. and check chunking on that axis (rechunk if needed only on that axis.)
-    axis = kwargs.get("axes", 0)  # default set to 0 or None? axes not axis !! fftconvolve docs
+    axis = kwargs.get("axes", 0)  # default register_requested_parameter to 0 or None? axes not axis !! fftconvolve docs
     if hasattr(input_signal_1, "chunks") and hasattr(input_signal_2, "chunks"):
         if len(input_signal_1[axis].chunks) > 1:
             # input_signal_1 = rechunk_array(input_signal_1, axis=axis)  # type: ignore

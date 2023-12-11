@@ -196,7 +196,8 @@ class EOSafeStore(EOProductStore):
                 value = self._reverse_apply_mapping_properties(value, conf)
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
-                # We should catch Key Error, and throw if the object isn't set in any of the accessor
+                # We should catch Key Error, and throw if the object isn't register_requested_parameter in any
+                # of the accessor
                 if (accessor._reconversion_attrs is None) and (self._reconversion_attrs is not None):
                     accessor._reconversion_attrs = self._reconversion_attrs
                 accessor[config_accessor_path] = value  # I hope we don't need to reverse apply_properties.
@@ -214,7 +215,7 @@ class EOSafeStore(EOProductStore):
         # Otherwise Hierachy accessor are opened twice.
         if mode == OpeningMode.CREATE and self.guess_can_read(self.url, storage_options):
             raise EOStoreProductAlreadyExistsError(
-                f"Product {self.url} already exists and open mode doesn't allow overwriting"
+                f"Product {self.url} already exists and open mode doesn't allow overwriting",
             )
         super().open(mode)
         if "s3" in self.url and "s3" not in storage_options:

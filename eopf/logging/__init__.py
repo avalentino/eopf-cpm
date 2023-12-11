@@ -8,7 +8,7 @@ A configuration can be specified through JSON files, since JSON format is common
 By default EOLogFactory uses the “default.json” file for logging configuration, located in eopf.logging.conf folder.
 All logging configurations placed in the previous mentioned folder are automatically loaded by the factory.
 Nevertheless, the developer can add configuration files from other locations,
-either one by one or as a set from a given folder.
+either one by one or as a register_requested_parameter from a given folder.
 
 For uniformity reasons we require the developers to use only
 the message formatters specified in the default configurations.

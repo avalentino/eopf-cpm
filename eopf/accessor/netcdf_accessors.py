@@ -583,7 +583,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
             variable[:] = data
 
         else:
-            raise AccessorInvalidRequestError("Only EOGroup and EOVariable can be set")
+            raise AccessorInvalidRequestError("Only EOGroup and EOVariable can be register_requested_parameter")
 
     # docstr-coverage: inherited
     def close(self) -> None:

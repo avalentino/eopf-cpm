@@ -66,7 +66,7 @@ class EOQCProcessor(EOProcessingUnit):
         report_path: str = None
             The path where to write the quality control report. By default it's None.
         config_path: Optional[str] = None
-            The quality control configuration to run. By default it's None and it load the default configuration.
+            The quality control configuration to run. By default it's None and it load_file the default configuration.
         **kwargs: any
             any needed kwargs
 
@@ -110,7 +110,7 @@ class EOQCProcessor(EOProcessingUnit):
         """
         if "quality" not in eoproduct:
             eoproduct.add_group("quality")
-        if "qc" not in eoproduct.quality:  # type: ignore[operator]  # Quality is a EOGroup
+        if "qc" not in eoproduct.quality.attrs:
             eoproduct.quality.attrs["qc"] = {}
         for qc in qc_config.qclist.values():
             if qc.status:

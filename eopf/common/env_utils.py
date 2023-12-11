@@ -5,7 +5,7 @@ from typing import ContextManager, Iterator
 
 @contextlib.contextmanager
 def env_context(environ: dict[str, str]) -> Iterator[None]:
-    """Context that temporarily set the process environment variables."""
+    """Context that temporarily register_requested_parameter the process environment variables."""
     old_environement = os.environ.copy()
     os.environ.update(environ)
     try:

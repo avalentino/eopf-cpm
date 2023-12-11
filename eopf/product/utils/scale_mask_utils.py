@@ -64,7 +64,7 @@ def unscale_and_fill(var: "EOVariable", default_scaled: bool = True, trim_privat
         if mask_info.offset:  # for these 0 is also ignored
             var_data = da.subtract(var_data, mask_info.offset)
         if mask_info.scale:
-            # cant set dtype in divide kwarg as dask don't support unsafe cast.
+            # cant register_requested_parameter dtype in divide kwarg as dask don't support unsafe cast.
             var_data = da.divide(var_data, mask_info.scale)
     attrs = copy.deepcopy(var.attrs)
     is_masked = var.is_masked  # should we always act as if it was masked instead?
@@ -236,7 +236,7 @@ class EOVarScaleMaskConfig:
         self[self.FILL_ATTR] = value
 
     def fill_config_generation(self) -> None:
-        """If missing set the attrs necessary for filling then writing data.
+        """If missing register_requested_parameter the attrs necessary for filling then writing data.
         Note that we consider a fill_value without valid_min/valid_max as having implicit
         valid_min/valid_max that make it invalid, while it should be valid according to netCDF standard.
         You can use the corresponding type limits as valid_min/max to bypass this and having an filled array without
@@ -333,7 +333,7 @@ class EOVarScaleMaskConfig:
     def valid_min(self, value: Any) -> None:
         if self.MIN_ATTR not in self._eovar.attrs:
             if self.RANGE_ATTR in self._eovar.attrs:
-                # we want to set it to a public min/max even if their is a private range.
+                # we want to register_requested_parameter it to a public min/max even if their is a private range.
                 # we will merge them later
                 self._set_valid_range(0, value)
         self[self.MIN_ATTR] = value
@@ -351,7 +351,7 @@ class EOVarScaleMaskConfig:
     def valid_max(self, value: Any) -> None:
         if self.MAX_ATTR not in self._eovar.attrs:
             if self.RANGE_ATTR in self._eovar.attrs:
-                # we want to set it to a public min/max even if their is a private range.
+                # we want to register_requested_parameter it to a public min/max even if their is a private range.
                 # we will merge them later
                 self._set_valid_range(1, value)
         self[self.MAX_ATTR] = value

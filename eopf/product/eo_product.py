@@ -26,6 +26,7 @@ from eopf.product.utils import is_absolute_eo_path, product_relative_path
 from eopf.store.mapping_factory import EOMappingFactory
 
 from ..common.constants import OpeningMode
+from ..exceptions.errors import ProductAlreadyOpened
 from ..exceptions.warnings import EOPFDeprecated, NoMappingFile
 from ..store import EOProductStore, StorageStatus
 from .eo_group import EOGroup
@@ -182,6 +183,9 @@ class EOProduct(EOGroup):
         **kwargs: Any
             extra kwargs to open the store
         """
+        if self._status == StorageStatus.OPEN:
+            raise ProductAlreadyOpened("Can't open an already opened product")
+
         if storage_driver is not None:
             if url is not None:
                 self._url = url
@@ -201,10 +205,13 @@ class EOProduct(EOGroup):
                 self.set_type(attributes["properties"]["eopf:type"])
             else:
                 self.set_type("")
-        if not self._strict and mode in [OpeningMode.OPEN]:
+        if not self._strict and mode in [OpeningMode.OPEN, OpeningMode.UPDATE]:
             if "coordinates" not in self:
                 warnings.warn("No coordinate group in product read. Implicitly added.")
                 self["coordinates"] = EOGroup()
+            else:
+                # TODO : load_file all coordinates
+                self["coordinates"] = self["coordinates"]
         self._mode = mode
         self._status = StorageStatus.OPEN
         return self
@@ -324,7 +331,7 @@ class EOProduct(EOGroup):
             else:
                 node_path = path_utils.join_path(*level, sep=self.store.sep)  # type: ignore
             if self.store.is_group(node_path):  # type: ignore
-                # load each sublevel
+                # load_file each sublevel
                 for sublevel in self.store.iter(path_utils.join_path(*level, sep=self.store.sep)):  # type: ignore
                     _recursive_load([*level, sublevel])
             else:
@@ -336,7 +343,8 @@ class EOProduct(EOGroup):
     @property
     def coordinates(self) -> MappingProxyType[str, "EOObject"]:
         """EOGroup: Coordinates mandatory group"""
-        coords = self.get("coordinates")
+        coords = self["coordinates"]
+
         if not isinstance(coords, EOGroup):  # pragma: no cover (theorically impossible)
             if self._strict:
                 raise InvalidProductError("coordinates must be defined at product level and must be an EOGroup")
@@ -426,10 +434,6 @@ class EOProduct(EOGroup):
         interactive: bool, optional
             prefer an interactive html representation to a console print.
         """
-        # the tree function requires loading of the entire structure
-        if (self.store is not None) and (not self._is_loaded):
-            self.load()
-
         try:  # pragma: no cover
             from IPython import display, get_ipython
             from IPython.terminal.interactiveshell import TerminalInteractiveShell

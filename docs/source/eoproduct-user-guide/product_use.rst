@@ -12,13 +12,13 @@ HOW TO USE AN EOPRODUCT
     import numpy as np
     import os
     from pathlib import Path
-    from eopf.config.conf import EOPFConfiguration
+    from eopf.config import EOConfiguration
 
     test_data_folder = (Path(os.getcwd()) / "tests" / "data" ).absolute()
     print(test_data_folder)
-    conf = EOPFConfiguration()
-    conf.set_default_configuration_folder(str(test_data_folder / "config"))
-    conf.register_requested_param("logging_folder", str(test_data_folder / "logging"))
+    conf = EOConfiguration()
+    conf.load_file(str(test_data_folder / "config" / "eopf.toml"))
+    conf.register_requested_parameter("logging_folder", str(test_data_folder / "logging"))
 
 
 

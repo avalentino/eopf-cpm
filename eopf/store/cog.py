@@ -108,7 +108,7 @@ class EOCogStore(EOProductStore):
     def iter(self, path: str) -> Iterator[str]:
         if self.status == StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
-        # Return sub_accessor iter if it's set
+        # Return sub_accessor iter if it's register_requested_parameter
         if self._sub_store is not None:
             yield from self._sub_store.iter(path)
             return
@@ -204,7 +204,7 @@ class EOCogStoreCloud(EOProductStore):
     def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> EOProductStore:
         # Use wrapper-class if target path is an S3, otherwise, use normal CogStore
         self._storage_options = kwargs.pop("storage_options", dict())
-        # To be fixed, bypass to eop.load() error when endpoint does not contain https
+        # To be fixed, bypass to eop.load_file() error when endpoint does not contain https
         new_endpoint = self._storage_options["client_kwargs"]["endpoint_url"].replace("https://", "")
         local_cfg = dict(
             key=self._storage_options["key"],
@@ -235,7 +235,10 @@ class EOCogStoreCloud(EOProductStore):
             # for ZIP, opened with a dict(s3=credentials)
             self._url_stripped = self.url.replace("zip::", "")
             self._fsspec_handle = fsspec.open(
-                self.url, mode.value.file_opening_mode, s3=self._storage_options, use_ssl=False
+                self.url,
+                mode.value.file_opening_mode,
+                s3=self._storage_options,
+                use_ssl=False,
             )
             self._is_zip = True
         else:
@@ -754,7 +757,7 @@ class EOCogStoreLOCAL(EOProductStore):
         # add tif suffix and make sure the path is absolute
         abs_file_path = file_path.with_suffix(".tif").resolve()
 
-        # set spatial coordinates of the subtracted raster
+        # register_requested_parameter spatial coordinates of the subtracted raster
         raster.rio.set_spatial_dims(x_dim=x_dim, y_dim=y_dim, inplace=True)
 
         # break eovariable internals like dims.
@@ -860,7 +863,7 @@ class EOCogStoreLOCAL(EOProductStore):
             )
         else:
             # more than 2 dimensions
-            # iterate over each cartesian prod sub-set
+            # iterate over each cartesian prod sub-register_requested_parameter
             from ast import literal_eval
 
             for cur_combination in dims_cp:
@@ -912,7 +915,7 @@ class EOCogStoreLOCAL(EOProductStore):
         var_name: str
             Name of EOVariable
         """
-        # set suffix .nc and transfrom to absolute path (path-like string)
+        # register_requested_parameter suffix .nc and transfrom to absolute path (path-like string)
         nc_path = file_path.with_suffix(".nc")
         abs_nc_path = str(nc_path.resolve())
 

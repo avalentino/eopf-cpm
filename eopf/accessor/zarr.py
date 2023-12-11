@@ -284,7 +284,7 @@ class EOZarrAccessor(EOAccessor):
                 self._root.create(key, shape=dask_array.shape)
                 self.write_attrs(key, value.attrs)
         else:
-            raise TypeError("Only EOGroup and EOVariable can be set")
+            raise TypeError("Only EOGroup and EOVariable can be register_requested_parameter")
         if not self._delayed_writing:
             self._compute()
 

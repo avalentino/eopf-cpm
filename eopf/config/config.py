@@ -16,6 +16,10 @@ from eopf.exceptions.warnings import IgnoredConfigurationParameter
 
 
 class ConfigFileType(enum.Enum):
+    """
+    Hold the possible types for config files
+    """
+
     TOML = ".toml"
     INI = ".ini"
     JSON = ".json"
@@ -142,9 +146,11 @@ class EOConfiguration:
     def param_list_available(self) -> list[str]:
         """
         Get the list of all available parameters loaded in conf either from a file or from the user
+
         Returns
         -------
         The list of available params
+
         """
         return self._param_list_available
 
@@ -155,6 +161,7 @@ class EOConfiguration:
         ----------
         prefix: The prefix to search for. For exemple to get only the logging parameters do
                 EOConfiguration().mandatory_list("logging")
+
         Returns
         -------
         The list of mandatory parameters for the suffix
@@ -169,6 +176,7 @@ class EOConfiguration:
         ----------
         prefix: The prefix to search for. For exemple to get only the logging parameters do
                 EOConfiguration().mandatory_list("logging")
+
         Returns
         -------
         The list of mandatory parameters for the suffix

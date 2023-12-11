@@ -19,7 +19,7 @@ from hypothesis import HealthCheck, settings
 
 from eopf import EOLogging
 from eopf.common.xml_utils import parse_xml
-from eopf.triggering.dask_configuration.dask_utils import init_from_configuration
+from eopf.daskconfig import init_from_eo_configuration
 
 from .data_retrieval import EMBEDED_TEST_DATA_PATH, MAPPING_PATH, TEST_DATA_PATH
 from .utils import glob_fixture
@@ -840,5 +840,5 @@ def dask_context(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_
     except Exception:
         pass
 
-    with init_from_configuration():
+    with init_from_eo_configuration():
         yield

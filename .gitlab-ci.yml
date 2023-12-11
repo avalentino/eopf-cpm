@@ -236,8 +236,8 @@ build-doc:
     # Sphinx does not seem to support overriding theme configuration parameters
     # with multiple levels, so the value must be patched before the generation.
     # BRANCH_NAME must be in the versions.json file.
-    - sed -i s+'release = __version__'+"release = \"${BRANCH_NAME}\""+ docs/source/config.py
-    - grep 'release =' docs/source/config.py
+    - sed -i s+'release = __version__'+"release = \"${BRANCH_NAME}\""+ docs/source/conf.py
+    - grep 'release =' docs/source/conf.py
 
     - sphinx-build -d /tmp/eopf-cpm/doctrees docs/source docs/build/html
   artifacts:

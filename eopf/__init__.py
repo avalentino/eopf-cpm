@@ -1,4 +1,5 @@
 """Earth Observation Platform Core Python Modules"""
+from .common import OpeningMode
 from .config import EOConfiguration
 from .logging import EOLogging
 from .product import EOProduct
@@ -20,5 +21,6 @@ __all__ = [
     "create_product",
     "EOConfiguration",
     "EOLogging",
+    "OpeningMode",
 ]
 __version__ = "1.4.1"

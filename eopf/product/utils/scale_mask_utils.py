@@ -20,6 +20,7 @@ def mask_eovar(
     mask_fill_value: Optional[np.number] = None,
     mask_apply: Optional[bool] = None,
 ) -> "EOVariable":
+    breakpoint()
     if mask_apply is not None:
         apply_masking = mask_apply
     elif "mask_apply" in eovar.attrs:
@@ -27,7 +28,7 @@ def mask_eovar(
     else:
         pass
 
-    if not mask_apply:
+    if not apply_masking:
         # no masking done
         return eovar
 
@@ -37,7 +38,7 @@ def mask_eovar(
         return eovar
 
     # non numeric data types will not be masked
-    if np.issubdtype(eovar.dtype, np.number):
+    if not np.issubdtype(eovar.dtype, np.number):
         warn("Masking not applied: the EOVar dtype is non numeric", MaskingWarning)
         return eovar
 

@@ -40,3 +40,7 @@ class EOPFDeprecated(Warning):
 
 class MaskingWarning(Warning):
     """When an warning is issued during the masking of an EOVariable"""
+
+
+class ScalingWarning(Warning):
+    """When an warning is issued during the scaling of an EOVariable"""

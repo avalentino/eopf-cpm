@@ -9,6 +9,17 @@ from tests.utils import assert_eoobject_equal, assert_eovariable_equal
 
 
 @pytest.mark.unit
+def test_mask():
+    from eopf.product.eo_variable import EOVariable
+    from eopf.product.utils import mask_eovar
+
+    data = np.array([1, 2, 3, 4])
+    in_eov = EOVariable(data)
+    out_eov = mask_eovar(data, mask_apply=False)
+    assert_eoobject_equal(in_eov, out_eov)
+
+
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "base, expected_scaled, expected_unscaled",
     [

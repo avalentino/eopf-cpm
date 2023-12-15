@@ -103,6 +103,8 @@ def mask_eovar(
     from eopf.config.conf import EOPFConfiguration
     from eopf.product.eo_variable import EOVariable
 
+    breakpoint()
+
     if mask_apply is not None:
         mask_apply = mask_apply
     else:
@@ -147,6 +149,10 @@ def mask_eovar(
             # no masking applied
             return eovar
 
+    # force valid min and max to be the same dtype as the data
+    valid_min = valid_min.astype(eovar.dtype)
+    valid_max = valid_min.astype(eovar.dtype)
+
     # get/determine fill value
     if Fill_Value is not None:
         fill_value = Fill_Value
@@ -155,6 +161,13 @@ def mask_eovar(
     else:
         # numpy default fill values are considered if not fill value is given
         fill_value = np.ma.default_fill_value(eovar)
+
+    if fill_value <= valid_max or fill_value >= valid_min:
+        raise MaskingError("Fill_Value needs to be outside the valid range [valid_min, valid_max]")
+
+    # fill value can not be NaN
+    if np.isnan(fill_value):
+        raise MaskingError("Fill_Value can not be NaN")
 
     # mask the data
     masked_data = mask(eovar.data, valid_min=valid_min, valid_max=valid_max, Fill_Value=fill_value)
@@ -182,11 +195,8 @@ def is_scaled(eovar: "EOVariable") -> bool:
     bool
     """
 
-    if "is_scaled" in eovar._attrs:
-        if eovar._attrs["is_scaled"]:
-            return True
-        else:
-            return False
+    if "scale_factor" in eovar._attrs or "add_offset" in eovar.attrs:
+        return True
     else:
         return False
 
@@ -195,7 +205,7 @@ def scale_array(
     data: da.Array,
     scale_factor: Optional[np.number],
     add_offset: Optional[np.number],
-    target_dtype: np.dtype,
+    target_dtype: Optional[np.dtype],
 ) -> da.Array:
 
     try:
@@ -207,8 +217,9 @@ def scale_array(
         if add_offset is not None:
             data = da.add(data, add_offset)
 
-        # make sure the scaled data has the target_dtype
-        data = data.astype(target_dtype)
+        # make sure the scaled data has the target_dtype if present
+        if target_dtype is not None:
+            data = data.astype(target_dtype)
 
         return data
     except Exception as e:
@@ -231,8 +242,9 @@ def scale_val(
         if add_offset is not None:
             val = np.add(val, add_offset)
 
-        # make sure the scaled val has the target_dtype
-        val = val.astype(target_dtype)
+        # make sure the scaled val has the target_dtype if present
+        if target_dtype is not None:
+            val = val.astype(target_dtype)
 
         return val
     except Exception as e:
@@ -276,7 +288,7 @@ def scale_eovar(
     elif "scale_factor" in eovar.attrs:
         scale_factor = eovar.attrs["scale_factor"]
     else:
-        scale_factor = 1
+        scale_factor = np.dtype(eovar.data).type(1)
 
     # determine offset
     if add_offset is not None:
@@ -284,10 +296,10 @@ def scale_eovar(
     elif "add_offset" in eovar.attrs:
         add_offset = eovar.attrs["add_offset"]
     else:
-        add_offset = 0
+        add_offset = np.dtype(eovar.data).type(0)
 
     # determine target_dtype
-    if add_offset is not None:
+    if target_dtype is not None:
         pass
     elif "scaled_dtype" in eovar._attrs:
         target_dtype = eovar.attrs["scaled_dtype"]
@@ -322,7 +334,6 @@ def scale_eovar(
         )
 
     updated_private_attrs = eovar._attrs
-    updated_private_attrs["is_scaled"] = True
     updated_private_attrs["scaled_dtype"] = target_dtype
 
     return EOVariable(data=scaled_data, parent=eovar.parent, dims=eovar.dims, attrs=updated_attrs)
@@ -332,21 +343,25 @@ def unscale_array(
     data: da.Array,
     scale_factor: Optional[np.number],
     add_offset: Optional[np.number],
-    target_dtype: np.dtype,
+    target_dtype: Optional[np.dtype],
 ) -> da.Array:
 
-    # unapply offset if present
-    if add_offset is not None:
-        data = da.subtract(data, add_offset)
+    try:
+        # unapply offset if present
+        if add_offset is not None:
+            data = da.subtract(data, add_offset)
 
-    # unapply scale factor if present
-    if scale_factor is not None:  # for these 0 is also ignored
-        data = da.divide(data, scale_factor)
+        # unapply scale factor if present
+        if scale_factor is not None:  # for these 0 is also ignored
+            data = da.divide(data, scale_factor)
 
-    # make sure the unscaled data has the target_dtype
-    data = data.astype(target_dtype)
+        # make sure the unscaled data has the target_dtype if present
+        if target_dtype is not None:
+            data = data.astype(target_dtype)
 
-    return data
+        return data
+    except Exception as e:
+        raise ScalingError(f"{e}")
 
 
 def unscale_val(
@@ -356,37 +371,42 @@ def unscale_val(
     target_dtype: np.dtype,
 ) -> da.Array:
 
-    # apply offset if present
-    if add_offset is not None:
-        val = np.subtract(val, add_offset)
+    try:
+        # apply offset if present
+        if add_offset is not None:
+            val = np.subtract(val, add_offset)
 
-    # apply scale factor if present
-    if scale_factor is not None:  # for these 0 is also ignored
-        val = np.devide(val, scale_factor)
+        # apply scale factor if present
+        if scale_factor is not None:  # for these 0 is also ignored
+            val = np.devide(val, scale_factor)
 
-    # make sure the unscaled val has the target_dtype
-    val = val.astype(target_dtype)
+        # make sure the unscaled val has the target_dtype if present
+        if target_dtype is not None:
+            val = val.astype(target_dtype)
 
-    return val
+        return val
+    except Exception as e:
+        raise ScalingError(f"{e}")
 
 
 def unscale_eovar(
     eovar: "EOVariable",
     scale_factor: Optional[np.number] = None,
     add_offset: Optional[np.number] = None,
-    unscale_apply: Optional[bool] = None,
+    scale_apply: Optional[bool] = None,
+    target_dtype: Optional[np.dtype] = None,
 ) -> "EOVariable":
 
     from eopf.config.conf import EOPFConfiguration
     from eopf.product.eo_variable import EOVariable
 
-    if unscale_apply is not None:
+    if scale_apply is not None:
         pass
     else:
         eopf_config = EOPFConfiguration()
-        unscale_apply = eopf_config.get_or_throw("product_unscale_apply")
+        scale_apply = eopf_config.get_or_throw("product_scale_apply")
 
-    if not unscale_apply:
+    if not scale_apply:
         # no unscalling applied
         return eovar
 
@@ -416,35 +436,40 @@ def unscale_eovar(
     else:
         add_offset = 0
 
+    # determine target_dtype
+    if target_dtype is not None:
+        pass
+    else:
+        target_dtype = eovar.attrs["dtype"]
+
     # no need for scalling if scale_factor and add_offset are not defined
     if scale_factor == 1 and add_offset == 0:
         return eovar
 
     # scale the data
-    scaled_data = scale_array(eovar.data, scale_factor=scale_factor, add_offset=add_offset)
+    unscaled_data = unscale_array(
+        eovar.data,
+        scale_factor=scale_factor,
+        add_offset=add_offset,
+        target_dtype=target_dtype,
+    )
 
-    # update scaled attrs
-    updated_attrs = eovar.attrs
-    updated_attrs["scale_factor"] = scale_factor
-    updated_attrs["add_offset"] = add_offset
-    updated_attrs["dtype"] = np.dtype(scale_factor).name
-    if "valid_min" in updated_attrs:
-        updated_attrs["valid_min"] = scale_val(
-            val=updated_attrs["valid_min"],
+    if "valid_min" in eovar.attrs:
+        eovar.attrs["valid_min"] = unscale_val(
+            val=eovar.attrs["valid_min"],
             scale_factor=scale_factor,
             add_offset=add_offset,
+            target_dtype=target_dtype,
         )
-    if "valid_max" in updated_attrs:
-        updated_attrs["valid_max"] = scale_val(
-            val=updated_attrs["valid_max"],
+    if "valid_max" in eovar.attrs:
+        eovar.attrs["valid_max"] = unscale_val(
+            val=eovar.attrs["valid_max"],
             scale_factor=scale_factor,
             add_offset=add_offset,
+            target_dtype=target_dtype,
         )
 
-    updated_private_attrs = eovar._attrs
-    updated_private_attrs["is_scaled"] = True
-
-    return EOVariable(data=scaled_data, parent=eovar.parent, dims=eovar.dims, attrs=updated_attrs)
+    return EOVariable(data=unscaled_data, parent=eovar.parent, dims=eovar.dims, attrs=eovar.attrs)
 
 
 def mask_scaled(var: "EOVariable", scale_and_mask: bool = True) -> "EOVariable":

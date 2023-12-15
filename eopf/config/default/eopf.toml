@@ -12,4 +12,5 @@ level = "INFO"
 packet_cache_size = 5000
 
 [product]
-mask_apply = false
+mask_apply = true
+scale_apply = true

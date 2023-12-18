@@ -10,34 +10,10 @@ if TYPE_CHECKING:  # pragma: no cover
 from warnings import warn
 
 from eopf.exceptions.errors import MaskingError, ScalingError
-from eopf.exceptions.warnings import MaskingWarning, ScalingWarning
+from eopf.exceptions.warnings import ScalingWarning
 
 
-def is_masked(eovar: "EOVariable") -> bool:
-    """
-    Determine if an EOVariable data is masked
-
-    Parameters
-    ----------
-    eovar : EOVariable
-        EOVariable to mask
-
-    Returns
-    -------
-    bool
-    """
-
-    try:
-        if type(eovar.data._meta) is np.ma.core.MaskedArray:
-            return True
-        else:
-            return False
-    except Exception as e:
-        warn(f"Determining if data is masked: {e}", MaskingWarning)
-        return False
-
-
-def mask(
+def mask_array(
     data: da.Array,
     valid_min: np.number,
     valid_max: np.number,
@@ -70,135 +46,6 @@ def mask(
         return da.ma.masked_array(data, mask, fill_value=Fill_Value)
     except Exception as e:
         raise MaskingError(f"{e}")
-
-
-def mask_eovar(
-    eovar: "EOVariable",
-    valid_min: Optional[np.number] = None,
-    valid_max: Optional[np.number] = None,
-    Fill_Value: Optional[np.number] = None,
-    mask_apply: Optional[bool] = None,
-) -> "EOVariable":
-    """
-    Mask and EOVariable
-
-    Parameters
-    ----------
-    eovar : EOVariable
-        EOVariable to mask
-    valid_min : Optional[np.number]
-        valid minimum value
-    valid_max : Optional[np.number]
-        valid maximum value
-    Fill_Value : Optional[np.number]
-        fill value
-    mask_apply : Optional[bool]
-        turn masking on or off
-
-    Returns
-    -------
-    EOVariable
-    """
-
-    from eopf.config.conf import EOPFConfiguration
-    from eopf.product.eo_variable import EOVariable
-
-    breakpoint()
-
-    if mask_apply is not None:
-        mask_apply = mask_apply
-    else:
-        eopf_config = EOPFConfiguration()
-        mask_apply = eopf_config.get_or_throw("product_mask_apply")
-
-    if not mask_apply:
-        # no masking applied
-        return eovar
-
-    # an already masked eovar will not be remasked
-    if is_masked(eovar):
-        warn("Masking not applied: the EOVar is already masked", MaskingWarning)
-        return eovar
-
-    # non numeric data types will not be masked
-    if not np.issubdtype(eovar.dtype, np.number):
-        warn("Masking not applied: the EOVar dtype is non numeric", MaskingWarning)
-        return eovar
-
-    # check for the presence of valid_min and valid_max in eop.attrs
-    # if they are present the eovar shall be masked
-    valid_min_in_attrs = False
-    if "valid_min" in eovar.attrs:
-        valid_min_in_attrs = True
-    valid_max_in_attrs = False
-    if "valid_max" in eovar.attrs:
-        valid_max_in_attrs = True
-
-    if valid_min_in_attrs:
-        if not valid_max_in_attrs:
-            raise MaskingError("Masking missing mandatory parameter: valid_max")
-        else:
-            # continue with masking
-            valid_min = eovar.attrs["valid_min"]
-            valid_max = eovar.attrs["valid_max"]
-    else:
-        # valid_min not in attrs
-        if valid_max_in_attrs:
-            raise MaskingError("Masking missing mandatory parameter: valid_min")
-        else:
-            # no masking applied
-            return eovar
-
-    # force valid min and max to be the same dtype as the data
-    valid_min = valid_min.astype(eovar.dtype)
-    valid_max = valid_min.astype(eovar.dtype)
-
-    # get/determine fill value
-    if Fill_Value is not None:
-        fill_value = Fill_Value
-    elif "Fill_Value" in eovar.attrs:
-        fill_value = eovar.attrs["Fill_Value"]
-    else:
-        # numpy default fill values are considered if not fill value is given
-        fill_value = np.ma.default_fill_value(eovar)
-
-    if fill_value <= valid_max or fill_value >= valid_min:
-        raise MaskingError("Fill_Value needs to be outside the valid range [valid_min, valid_max]")
-
-    # fill value can not be NaN
-    if np.isnan(fill_value):
-        raise MaskingError("Fill_Value can not be NaN")
-
-    # mask the data
-    masked_data = mask(eovar.data, valid_min=valid_min, valid_max=valid_max, Fill_Value=fill_value)
-
-    # update masked attrs
-    updated_attrs = eovar.attrs
-    updated_attrs["valid_min"] = valid_min
-    updated_attrs["valid_max"] = valid_max
-    updated_attrs["Fill_Value"] = fill_value
-
-    return EOVariable(data=masked_data, parent=eovar.parent, dims=eovar.dims, attrs=updated_attrs)
-
-
-def is_scaled(eovar: "EOVariable") -> bool:
-    """
-    Determine if an EOVariable data is scaled
-
-    Parameters
-    ----------
-    eovar : EOVariable
-        EOVariable to scale
-
-    Returns
-    -------
-    bool
-    """
-
-    if "scale_factor" in eovar._attrs or "add_offset" in eovar.attrs:
-        return True
-    else:
-        return False
 
 
 def scale_array(
@@ -251,94 +98,6 @@ def scale_val(
         raise ScalingError(f"{e}")
 
 
-def scale_eovar(
-    eovar: "EOVariable",
-    scale_factor: Optional[np.number] = None,
-    add_offset: Optional[np.number] = None,
-    scale_apply: Optional[bool] = None,
-    target_dtype: Optional[np.dtype] = None,
-) -> "EOVariable":
-
-    from eopf.config.conf import EOPFConfiguration
-    from eopf.product.eo_variable import EOVariable
-
-    if scale_apply is not None:
-        pass
-    else:
-        eopf_config = EOPFConfiguration()
-        scale_apply = eopf_config.get_or_throw("product_scale_apply")
-
-    if not scale_apply:
-        # no scalling applied
-        return eovar
-
-    # an already scaled eovar will not be rescaled
-    if is_scaled(eovar):
-        warn("Scalling not applied: the EOVar is already scaled", ScalingWarning)
-        return eovar
-
-    # non numeric data types will not be scaled
-    if not np.issubdtype(eovar.dtype, np.number):
-        warn("Scalling not applied: the EOVar dtype is non numeric", ScalingWarning)
-        return eovar
-
-    # determine scale factor
-    if scale_factor is not None:
-        pass
-    elif "scale_factor" in eovar.attrs:
-        scale_factor = eovar.attrs["scale_factor"]
-    else:
-        scale_factor = np.dtype(eovar.data).type(1)
-
-    # determine offset
-    if add_offset is not None:
-        pass
-    elif "add_offset" in eovar.attrs:
-        add_offset = eovar.attrs["add_offset"]
-    else:
-        add_offset = np.dtype(eovar.data).type(0)
-
-    # determine target_dtype
-    if target_dtype is not None:
-        pass
-    elif "scaled_dtype" in eovar._attrs:
-        target_dtype = eovar.attrs["scaled_dtype"]
-    else:
-        target_dtype = np.dtype(scale_factor)
-
-    # no need for scalling if scale_factor and add_offset are not defined
-    if scale_factor == 1 and add_offset == 0:
-        return eovar
-
-    # scale the data
-    scaled_data = scale_array(eovar.data, scale_factor=scale_factor, add_offset=add_offset)
-
-    # update scaled attrs
-    updated_attrs = eovar.attrs
-    updated_attrs["scale_factor"] = scale_factor
-    updated_attrs["add_offset"] = add_offset
-    updated_attrs["dtype"] = np.dtype(scale_factor).name
-    if "valid_min" in updated_attrs:
-        updated_attrs["valid_min"] = scale_val(
-            val=updated_attrs["valid_min"],
-            scale_factor=scale_factor,
-            add_offset=add_offset,
-            target_dtype=target_dtype,
-        )
-    if "valid_max" in updated_attrs:
-        updated_attrs["valid_max"] = scale_val(
-            val=updated_attrs["valid_max"],
-            scale_factor=scale_factor,
-            add_offset=add_offset,
-            target_dtype=target_dtype,
-        )
-
-    updated_private_attrs = eovar._attrs
-    updated_private_attrs["scaled_dtype"] = target_dtype
-
-    return EOVariable(data=scaled_data, parent=eovar.parent, dims=eovar.dims, attrs=updated_attrs)
-
-
 def unscale_array(
     data: da.Array,
     scale_factor: Optional[np.number],
@@ -378,7 +137,7 @@ def unscale_val(
 
         # apply scale factor if present
         if scale_factor is not None:  # for these 0 is also ignored
-            val = np.devide(val, scale_factor)
+            val = np.divide(val, scale_factor)
 
         # make sure the unscaled val has the target_dtype if present
         if target_dtype is not None:
@@ -411,13 +170,13 @@ def unscale_eovar(
         return eovar
 
     # an already masked eovar will not be remasked
-    if not is_scaled(eovar):
-        warn("Unscalling not applied: the EOVar is already unscalled", MaskingWarning)
+    if not eovar.is_scaled:
+        warn("Unscalling not applied: the EOVar is already unscalled", ScalingWarning)
         return eovar
 
     # non numeric data types will not be scaled
     if not np.issubdtype(eovar.dtype, np.number):
-        warn("Masking not applied: the EOVar dtype is non numeric", MaskingWarning)
+        warn("Masking not applied: the EOVar dtype is non numeric", ScalingWarning)
         return eovar
 
     # determine scale factor
@@ -469,6 +228,11 @@ def unscale_eovar(
             target_dtype=target_dtype,
         )
 
+    # pop scaling attrs from eovar attrs
+    updated_attrs = eovar.attrs
+    updated_attrs.pop("scale_factor", None)
+    updated_attrs.pop("add_offset", None)
+
     return EOVariable(data=unscaled_data, parent=eovar.parent, dims=eovar.dims, attrs=eovar.attrs)
 
 
@@ -501,7 +265,7 @@ def apply_mask_and_scale(var: "EOVariable", default_scaled: bool = False, scale_
         mask_info.is_scaled = mask_info.is_scaled
         return var
 
-    var_data = mask_array(var.data, mask_info)
+    var_data = 0
     new_attrs = copy.deepcopy(var.attrs)
     if not mask_info.is_scaled:
         var_data = scale_array(var_data, mask_info)
@@ -553,33 +317,33 @@ def unscale_and_fill(var: "EOVariable", default_scaled: bool = True, trim_privat
     return output_var
 
 
-def mask_array(var_data: da.Array, mask_info: "EOVarScaleMaskConfig") -> da.Array:
-    """if valid_min or valid max is given but no fill values send exception"""
-    if (mask_info.valid_min is not None or mask_info.valid_max is not None) and mask_info.fill_value is None:
-        raise Exception("Can't have a valid_min/valid_max without a fill value")
-    """Estimate mask and apply it to var_data."""
-    mask = False  # true for indexes out of bounds
-    if mask_info.valid_min is not None:  # For these one we consider 0 as a valid valid_min/max
-        mask = da.logical_or(mask, var_data < mask_info.valid_min)
-    if mask_info.valid_max is not None:
-        mask = da.logical_or(mask, var_data > mask_info.valid_max)
-    # Special cases for fill_value that are incompatible with the valid_min/max exclusion.
-    if mask_info.fill_value is not None:
-        try:
-            is_nan_fill_value = np.isnan(mask_info.fill_value)
-        except TypeError:
-            is_nan_fill_value = False  # isnan not suported on this dtype -> dtype don't conta.
-        if is_nan_fill_value:
-            mask = da.logical_or(mask, da.isnan(var_data))  # The == would return false with NaN
-        # TODO: investigate why was if np.issubdtype(type, np.character) ?:
-        else:
-            mask = da.logical_or(mask, var_data == mask_info.fill_value)
+# def mask_array(var_data: da.Array, mask_info: "EOVarScaleMaskConfig") -> da.Array:
+#     """if valid_min or valid max is given but no fill values send exception"""
+#     if (mask_info.valid_min is not None or mask_info.valid_max is not None) and mask_info.fill_value is None:
+#         raise Exception("Can't have a valid_min/valid_max without a fill value")
+#     """Estimate mask and apply it to var_data."""
+#     mask = False  # true for indexes out of bounds
+#     if mask_info.valid_min is not None:  # For these one we consider 0 as a valid valid_min/max
+#         mask = da.logical_or(mask, var_data < mask_info.valid_min)
+#     if mask_info.valid_max is not None:
+#         mask = da.logical_or(mask, var_data > mask_info.valid_max)
+#     # Special cases for fill_value that are incompatible with the valid_min/max exclusion.
+#     if mask_info.fill_value is not None:
+#         try:
+#             is_nan_fill_value = np.isnan(mask_info.fill_value)
+#         except TypeError:
+#             is_nan_fill_value = False  # isnan not suported on this dtype -> dtype don't conta.
+#         if is_nan_fill_value:
+#             mask = da.logical_or(mask, da.isnan(var_data))  # The == would return false with NaN
+#         # TODO: investigate why was if np.issubdtype(type, np.character) ?:
+#         else:
+#             mask = da.logical_or(mask, var_data == mask_info.fill_value)
 
-    if mask is not False:
-        var_data = da.ma.masked_array(var_data, mask, fill_value=mask_info.fill_value, dtype=var_data.dtype)
-    else:
-        var_data = da.asarray(var_data, dtype=var_data.dtype)  # force data array kind to dask array
-    return var_data
+#     if mask is not False:
+#         var_data = da.ma.masked_array(var_data, mask, fill_value=mask_info.fill_value, dtype=var_data.dtype)
+#     else:
+#         var_data = da.asarray(var_data, dtype=var_data.dtype)  # force data array kind to dask array
+#     return var_data
 
 
 class EOVarScaleMaskConfig:

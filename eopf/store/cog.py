@@ -46,8 +46,8 @@ warnings.filterwarnings("ignore", category=rasterio.errors.NotGeoreferencedWarni
 @EOStoreFactory.register_store("cogs")
 class EOCogStore(EOProductStore):
 
-    URL_VALIDITY_DESCRIPTION = "filename with .cogs or .cogs.zip extension"
-    PRODUCT_VALIDITY_DESCRIPTION = "Folder with .cogs extension of file with .cogs.zip extension"
+    URL_VALIDITY_DESCRIPTION = "filename with .cog or .cog.zip extension"
+    PRODUCT_VALIDITY_DESCRIPTION = "Folder with .cog extension of file with .cog.zip extension"
 
     # Wrapper class
     ATTRIBUTES_FILE_NAME = "attrs.json"
@@ -168,7 +168,7 @@ class EOCogStore(EOProductStore):
     @staticmethod
     def is_valid_url(file_path: str) -> bool:
         tmp_path: Path = pathlib.Path(file_path)
-        return tmp_path.suffixes is not None and ".cogs" in tmp_path.suffixes and tmp_path.suffix in [".cogs", ".zip"]
+        return tmp_path.suffixes is not None and ".cog" in tmp_path.suffixes and tmp_path.suffix in [".cog", ".zip"]
 
     @staticmethod
     def _guess_can_read_files(file_path: str) -> bool:
@@ -185,8 +185,8 @@ class EOCogStore(EOProductStore):
 
 class EOCogStoreCloud(EOProductStore):
 
-    URL_VALIDITY_DESCRIPTION = "filename with .cogs or .cogs.zip extension"
-    PRODUCT_VALIDITY_DESCRIPTION = "Folder with .cogs extension of file with .cogs.zip extension"
+    URL_VALIDITY_DESCRIPTION = "filename with .cog or .cog.zip extension"
+    PRODUCT_VALIDITY_DESCRIPTION = "Folder with .cog extension of file with .cog.zip extension"
 
     # Wrapper class
     ATTRIBUTES_FILE_NAME = "attrs.json"
@@ -417,7 +417,7 @@ class EOCogStoreCloud(EOProductStore):
     @staticmethod
     def is_valid_url(file_path: str) -> bool:
         tmp_path = pathlib.Path(file_path)
-        return tmp_path.suffixes is not None and ".cogs" in tmp_path.suffixes and tmp_path.suffix in [".cogs", ".zip"]
+        return tmp_path.suffixes is not None and ".cog" in tmp_path.suffixes and tmp_path.suffix in [".cog", ".zip"]
 
     @staticmethod
     def _guess_can_read_files(file_path: str) -> bool:
@@ -484,8 +484,8 @@ class EOCogStoreLOCAL(EOProductStore):
         path or url to access
     """
 
-    URL_VALIDITY_DESCRIPTION = "filename with .cogs or .cogs.zip extension"
-    PRODUCT_VALIDITY_DESCRIPTION = "Folder with .cogs extension of file with .cogs.zip extension"
+    URL_VALIDITY_DESCRIPTION = "Local filename with .cog or .cog.zip extension"
+    PRODUCT_VALIDITY_DESCRIPTION = "Local folder with .cog extension of file with .cog.zip extension"
 
     sep = "/"
     attributes_file_name = "attrs.json"
@@ -1096,7 +1096,7 @@ class EOCogStoreLOCAL(EOProductStore):
     @staticmethod
     def is_valid_url(file_path: str) -> bool:
         tmp_path = pathlib.Path(file_path)
-        return tmp_path.suffixes is not None and ".cogs" in tmp_path.suffixes and tmp_path.suffix in [".cogs", ".zip"]
+        return tmp_path.suffixes is not None and ".cog" in tmp_path.suffixes and tmp_path.suffix in [".cog", ".zip"]
 
     @staticmethod
     def _guess_can_read_subfile(file_path: str) -> bool:

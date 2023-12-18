@@ -213,6 +213,11 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         return f"[EOGroup]{hex(id(self))}"
 
     def _repr_html_(self) -> str:  # pragma: no cover
+        from eopf.store.abstract import StorageStatus
+
+        if self.store is not None and self.store.status == StorageStatus.CLOSE:
+            warnings.warn("store closed, it will be ignored in html repr")
+
         from .rendering import renderer
 
         return renderer("group.html", group=self)

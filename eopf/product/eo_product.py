@@ -499,6 +499,9 @@ class EOProduct(EOGroup):
         return True
 
     def _repr_html_(self) -> str:
+        if self.store is not None and self.store.status == StorageStatus.CLOSE:
+            warnings.warn("store closed, it will be ignored in html repr")
+
         from eopf.product.rendering import renderer
 
         return renderer("product.html", product=self)

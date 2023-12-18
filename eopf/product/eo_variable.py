@@ -41,6 +41,24 @@ FILL_VALUE = "Fill_Value"
 ADD_OFFSET = "add_offset"
 SCALE_FACTOR = "scale_factor"
 DTYPE = "dtype"
+LONG_NAME = "long_name"
+STANDARD_NAME = "standard_name"
+COORDINATES = "coordinates"
+UNITS = "units"
+
+# EOVar valid attrs
+VALID_ATTRS = [
+    VALID_MIN,
+    VALID_MAX,
+    FILL_VALUE,
+    ADD_OFFSET,
+    SCALE_FACTOR,
+    DTYPE,
+    LONG_NAME,
+    STANDARD_NAME,
+    COORDINATES,
+    UNITS,
+]
 
 
 class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
@@ -78,10 +96,14 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         scale_apply: bool = True,
         **kwargs: Any,
     ):
+        # parse attrs to keep only valid ones
+        attrs = self._parse_attrs(attrs)
+
         # automatically apply masking if necessary
         do_mask = False
         if attrs and VALID_MIN in attrs and VALID_MAX in attrs:
             do_mask = True
+            breakpoint()
             valid_min = attrs.pop(VALID_MIN)
             valid_max = attrs.pop(VALID_MAX)
             fill_value = attrs.pop(FILL_VALUE, None)
@@ -92,8 +114,6 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             do_scale = True
             scale_factor = attrs.pop(SCALE_FACTOR, None)
             add_offset = attrs.pop(ADD_OFFSET, None)
-
-        attrs = dict(attrs) if attrs is not None else {}
 
         from .eo_object import DIMENSIONS_NAME
 
@@ -828,6 +848,9 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     def update_attrs(self, attrs: dict[str, Any]):
         """Update EOVar attrs and apply masking and scalling if necessary"""
 
+        # keep only valid attrs
+        attrs = self._parse_attrs(attrs)
+
         # automatically apply masking if necessary
         do_mask = False
         if attrs and VALID_MIN in attrs and VALID_MAX in attrs:
@@ -896,6 +919,26 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         from eopf.product.rendering import renderer
 
         return renderer("variable.html", variable=self)
+
+    def _parse_attrs(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        """Parse attrs to keep only valid ones and allow attrs operations"""
+
+        # attrs coming from zarr are read-only
+        # hence we convert them to dict to be able to manipulate them
+        attrs = dict(attrs) if attrs is not None else {}
+
+        # removed non CF standard attrs
+        # determine which attrs are not valid
+        attrs_to_pop = []
+        for k in attrs.keys():
+            if k not in VALID_ATTRS:
+                attrs_to_pop.append(k)
+
+        # pop the non valid attrs
+        for k in attrs_to_pop:
+            attrs.pop(k)
+
+        return attrs
 
 
 class _LocIndexer:

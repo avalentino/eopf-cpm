@@ -289,7 +289,6 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         from eopf.product import EOVariable
 
         ndarray = self._get_ndarray_from_stores()
-        breakpoint()
         return EOVariable(data=ndarray)
 
     def _sort_source_urls(self) -> None:

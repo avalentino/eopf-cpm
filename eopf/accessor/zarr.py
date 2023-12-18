@@ -13,12 +13,7 @@ from eopf.accessor.abstract import EOAccessor
 from eopf.common import file_utils
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import AccessorNotOpenError
-from eopf.product.utils import (
-    EOVarScaleMaskConfig,
-    apply_mask_and_scale,
-    convert_to_native,
-    unscale_and_fill,
-)
+from eopf.product.utils import EOVarScaleMaskConfig, convert_to_native
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -250,7 +245,7 @@ class EOZarrAccessor(EOAccessor):
         raw_variable = EOVariable(data=var_data, attrs=obj.attrs)
         if hasattr(obj, "fill_value"):
             raw_variable.attrs[EOVarScaleMaskConfig.FILL_ATTR] = obj.fill_value
-        return apply_mask_and_scale(raw_variable, scale_and_mask=self._scale_and_mask)
+        return raw_variable
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
         from ..product import EOGroup, EOVariable
@@ -263,8 +258,7 @@ class EOZarrAccessor(EOAccessor):
         elif isinstance(value, EOVariable):
             # apply scale and offset, convert masked into filled array
             if self._scale_and_mask:
-                value = unscale_and_fill(value, trim_private=True)
-
+                value.unscale()
             dask_array = da.asarray(value.data, dtype=value.dtype)  # .data is generally already a dask array.
             if dask_array.size > 0:
                 # We must use to_zarr for writing on a distributed cluster,

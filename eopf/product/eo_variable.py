@@ -78,15 +78,17 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         scale_apply: bool = True,
         **kwargs: Any,
     ):
+        # automatically apply masking if necessary
         do_mask = False
-        if VALID_MIN in attrs and VALID_MAX in attrs:
+        if attrs and VALID_MIN in attrs and VALID_MAX in attrs:
             do_mask = True
             valid_min = attrs.pop(VALID_MIN)
             valid_max = attrs.pop(VALID_MAX)
             fill_value = attrs.pop(FILL_VALUE, None)
 
+        # automatically apply scaling if necessary
         do_scale = False
-        if SCALE_FACTOR in attrs or ADD_OFFSET in attrs:
+        if (attrs is not None) and (SCALE_FACTOR in attrs or ADD_OFFSET in attrs):
             do_scale = True
             scale_factor = attrs.pop(SCALE_FACTOR, None)
             add_offset = attrs.pop(ADD_OFFSET, None)
@@ -329,6 +331,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         # numpy default fill values are considered if not fill value is given
         if Fill_Value is None:
             fill_value = np.ma.default_fill_value(self.data)
+        else:
+            fill_value = Fill_Value
 
         if fill_value <= valid_max and fill_value >= valid_min:
             warn(
@@ -426,12 +430,11 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
                 target_dtype=target_dtype,
             )
 
-        if self.attrs[FILL_VALUE] >= self.attrs[VALID_MIN] and self.attrs[FILL_VALUE] <= self.attrs[VALID_MAX]:
-            valid_min = self.attrs[VALID_MIN]
-            valid_max = self.attrs[VALID_MAX]
-            Warning(
-                f"Scaling applied: Fill_Value {self.attrs[FILL_VALUE]} in valid range [{valid_min}, {valid_max}]",
-                MaskingWarning,
+            self.attrs[FILL_VALUE] = scale_val(
+                val=self.attrs[FILL_VALUE],
+                scale_factor=scale_factor,
+                add_offset=add_offset,
+                target_dtype=target_dtype,
             )
 
     def unscale(
@@ -472,8 +475,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             add_offset = self.attrs[ADD_OFFSET]
 
         # determine target_dtype
-        if target_dtype is None:
-            target_dtype = self.attrs.pop(DTYPE, None)
+        if target_dtype is None and DTYPE in self.attrs:
+            target_dtype = self.attrs[DTYPE]
 
         # unscale the data
         self._data.data = unscale_array(
@@ -497,6 +500,13 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             )
             self.attrs[VALID_MAX] = unscale_val(
                 val=self.attrs[VALID_MAX],
+                scale_factor=scale_factor,
+                add_offset=add_offset,
+                target_dtype=target_dtype,
+            )
+
+            self.attrs[FILL_VALUE] = unscale_val(
+                val=self.attrs[FILL_VALUE],
                 scale_factor=scale_factor,
                 add_offset=add_offset,
                 target_dtype=target_dtype,
@@ -814,6 +824,32 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     def has_higher_resolution(self, ref: Optional["EOVariable"]) -> bool:
         return ref is None or (max(self.sizes.values()) > max(ref.sizes.values()))
+
+    def update_attrs(self, attrs: dict[str, Any]):
+        """Update EOVar attrs and apply masking and scalling if necessary"""
+
+        # automatically apply masking if necessary
+        do_mask = False
+        if attrs and VALID_MIN in attrs and VALID_MAX in attrs:
+            do_mask = True
+            valid_min = attrs.pop(VALID_MIN)
+            valid_max = attrs.pop(VALID_MAX)
+            fill_value = attrs.pop(FILL_VALUE, None)
+
+        # automatically apply scaling if necessary
+        do_scale = False
+        if (attrs is not None) and (SCALE_FACTOR in attrs or ADD_OFFSET in attrs):
+            do_scale = True
+            scale_factor = attrs.pop(SCALE_FACTOR, None)
+            add_offset = attrs.pop(ADD_OFFSET, None)
+
+        super().update_attrs(attrs)
+
+        if do_mask:
+            self.mask(valid_min=valid_min, valid_max=valid_max, Fill_Value=fill_value)
+
+        if do_scale:
+            self.scale(scale_factor=scale_factor, add_offset=add_offset)
 
     def __getitem__(self, key: Any) -> "EOVariable":
         data = self._data[key]

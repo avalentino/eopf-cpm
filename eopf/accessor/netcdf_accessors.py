@@ -28,13 +28,7 @@ from eopf.formatting.decorators import (
 )
 from eopf.logging.log import EOLogging
 from eopf.product import EOVariable
-from eopf.product.utils import (
-    EOVarScaleMaskConfig,
-    apply_mask_and_scale,
-    decode_all_attrs,
-    encode_all_attrs,
-    unscale_and_fill,
-)
+from eopf.product.utils import EOVarScaleMaskConfig, decode_all_attrs, encode_all_attrs
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -524,7 +518,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         raw_eovar = EOVariable(data=obj[:], attrs=attrs, dims=obj.dimensions)
         # manually apply msk and scalling
         # is equivalent to netcdf default mask_and_scale behaviour.
-        return apply_mask_and_scale(raw_eovar, scale_and_mask=self._scale_and_mask)
+        return raw_eovar
 
     def __iter__(self) -> Iterator[str]:
         if self._root is None:
@@ -565,7 +559,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
             # as while very close there are some subtle difference
             # to default behaviours when writing.
             if self._scale_and_mask:
-                value_conv = unscale_and_fill(value_conv, trim_private=True)
+                value_conv.unscale()
             data = value_conv.data
             dtype = value_conv.dtype
             if np.issubdtype(value_conv.dtype, np.character):

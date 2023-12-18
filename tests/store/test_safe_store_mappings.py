@@ -418,7 +418,7 @@ def compare_values_in_stores(
     # TODO call EOMappingFactory direclty with file type instead of json file
     with open(mapping_filename) as f:
         mappin_data = json.load(f)
-        mappin_data = EOMappingFactory.unroll_mapping(mappin_data)
+        mappin_data = EOMappingFactory._unroll_mapping(mappin_data)
     optional_miss = 0
     with open_store(source_product), open_store(target_product):
         for item in mappin_data["data_mapping"]:

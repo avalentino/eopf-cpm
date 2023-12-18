@@ -28,7 +28,7 @@ variables:
   SQ_ENCODING: UTF-8
   SQ_PROJECTBASE: .
   SQ_LANGUAGE: py
-  SQ_EXCLUSIONS: "eopf/product/**/*.xml"
+  SQ_EXCLUSIONS: "eopf/product/**/*.xml,eopf/store/templates/*.xml,eopf/product/**/*.html"
 
 
 workflow:

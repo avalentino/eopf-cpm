@@ -76,7 +76,7 @@ def test_patch_cog_store(store_cls: type[EOCogStore], format_file: str):
 
 @pytest.mark.unit
 def test_write_cog(OUTPUT_DIR):
-    target_dir = os.path.join(OUTPUT_DIR, "writted_cog.cogs")
+    target_dir = os.path.join(OUTPUT_DIR, "writted_cog.cog")
     cog_store = EOCogStore(target_dir)
 
     # Test setitem
@@ -122,7 +122,7 @@ def test_write_cog(OUTPUT_DIR):
 @pytest.mark.parametrize(
     "store, path, storage_options",
     [
-        (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG.cogs", S3_CONFIG_REAL),
+        (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG.cog", S3_CONFIG_REAL),
     ],
 )
 def test_s3_reading_cog_store(dask_context, store: type, path: str, storage_options: dict[str, Any]):

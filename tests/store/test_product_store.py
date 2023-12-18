@@ -46,7 +46,7 @@ _FILES = {
     "zarr": "test_zarr_files_.zarr",
     "zarr0": "test_zarr_read_files_.zarr",
     "zarr1": "test_zarr_write_files_.zarr",
-    "cog": "test_cog.cogs",
+    "cog": "test_cog.cog",
     "notfound": "test_not_here",
 }
 
@@ -268,7 +268,7 @@ def test_read_stores(dask_context, store: Type[EOProductStore], file):
     [
         (EOZarrStore, _FILES["notfound"] + ".zarr"),
         (EONetCDFStore, _FILES["notfound"] + ".nc"),
-        (EOCogStore, _FILES["notfound"] + ".cogs"),
+        (EOCogStore, _FILES["notfound"] + ".cog"),
         (
             EOZarrStore,
             "zip::olci_zarr_test_nothere.zarr.zip",
@@ -292,11 +292,11 @@ def test_read_stores(dask_context, store: Type[EOProductStore], file):
         ),
         (
             EOCogStore,
-            "OLCI_COG_nothere.cogs",
+            "OLCI_COG_nothere.cog",
         ),
         (
             EOCogStore,
-            "zip::OLCI_COG_nothere.cogs.zip",
+            "zip::OLCI_COG_nothere.cog.zip",
         ),
     ],
 )
@@ -320,7 +320,7 @@ def test_abstract_store_cant_be_instantiate():
         (EOZarrStore, "a_product.zarr"),
         (EONetCDFStore, "a_product.nc"),
         (EOSafeStore, "a_product.SAFE"),
-        (EOCogStore, "a_product.cogs"),
+        (EOCogStore, "a_product.cog"),
     ],
 )
 def test_store_must_be_open_read_method(store_cls, filename):
@@ -352,7 +352,7 @@ def test_store_must_be_open_read_method(store_cls, filename):
         (EOZarrStore, "a_product.zarr"),
         (EONetCDFStore, "a_product.nc"),
         (EOSafeStore, "a_product.SAFE"),
-        (EOCogStore, "a_product.cogs"),
+        (EOCogStore, "a_product.cog"),
     ],
 )
 def test_store_must_be_open_write_method(store_cls, filename):
@@ -413,15 +413,15 @@ def test_open_close_already(store, file, exceptions):
         (EOZarrStore, (".zarr", ".zarr.zip")),
         (EONetCDFStore, (".nc", ".nc.zip")),
         (EOSafeStore, (".SAFE", ".SEN3", ".SAFE.zip", ".SEN3.zip")),
-        (EOCogStore, (".cogs", ".cogs.zip")),
+        (EOCogStore, (".cog", ".cog.zip")),
     ],
 )
 def test_accepted_filenames(store, ok_formats):
     all_guessed_formats = (
         "",
         ".cog",
-        ".cogs",
-        ".cogs.zip",
+        ".cog",
+        ".cog.zip",
         ".false",
         ".grib",
         ".jp2",
@@ -552,7 +552,7 @@ def test_zarr_open_on_different_fs(
             + "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip",
             dict(s3=S3_CONFIG_REAL),
         ),
-        (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG.cogs", S3_CONFIG_REAL),
+        (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG.cog", S3_CONFIG_REAL),
     ],
 )
 def test_read_real_s3(dask_context, store: Type[EOProductStore], path: str, open_kwargs: dict[str, Any]):
@@ -597,12 +597,12 @@ def test_read_real_s3(dask_context, store: Type[EOProductStore], path: str, open
         ),
         (
             EOCogStore,
-            f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG_nothere.cogs",
+            f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG_nothere.cog",
             dict(S3_CONFIG_REAL),
         ),
         (
             EOCogStore,
-            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG_nothere.cogs.zip",
+            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG_nothere.cog.zip",
             dict(S3_CONFIG_REAL),
         ),
     ],

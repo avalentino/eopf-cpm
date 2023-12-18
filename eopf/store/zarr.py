@@ -101,7 +101,7 @@ class EOZarrStore(EOProductStore):
         delayed_writing: bool
             writing should be made when closing or when setting an item
         zarr_kwargs: dict
-            kwargs for zarr library
+            kwargs passed to the zarr library
         dask_kwargs: dict
             kwargs for dask
         mask_and_scale: bool

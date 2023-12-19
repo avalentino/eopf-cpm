@@ -43,8 +43,12 @@ SCALE_FACTOR = "scale_factor"
 DTYPE = "dtype"
 LONG_NAME = "long_name"
 STANDARD_NAME = "standard_name"
+SHORT_NAME = "short_name"
 COORDINATES = "coordinates"
 UNITS = "units"
+FLAG_VALUES = "flag_values"
+FLAG_MEANINGS = "flag_meanings"
+DIMENSIONS = "dimensions"
 
 # EOVar valid attrs
 VALID_ATTRS = [
@@ -56,8 +60,12 @@ VALID_ATTRS = [
     DTYPE,
     LONG_NAME,
     STANDARD_NAME,
+    SHORT_NAME,
     COORDINATES,
     UNITS,
+    FLAG_VALUES,
+    FLAG_MEANINGS,
+    DIMENSIONS,
 ]
 
 
@@ -101,11 +109,10 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         # automatically apply masking if necessary
         do_mask = False
-        if attrs and VALID_MIN in attrs and VALID_MAX in attrs:
+        if attrs and (VALID_MIN in attrs or VALID_MAX in attrs or FILL_VALUE in attrs):
             do_mask = True
-            breakpoint()
-            valid_min = attrs.pop(VALID_MIN)
-            valid_max = attrs.pop(VALID_MAX)
+            valid_min = attrs.pop(VALID_MIN, None)
+            valid_max = attrs.pop(VALID_MAX, None)
             fill_value = attrs.pop(FILL_VALUE, None)
 
         # automatically apply scaling if necessary
@@ -300,15 +307,15 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     @property
     def is_masked(self) -> bool:
-        if VALID_MIN in self.attrs and VALID_MAX in self.attrs:
+        if VALID_MIN in self.attrs or VALID_MAX in self.attrs or FILL_VALUE in self.attrs:
             return True
         else:
             return False
 
     def mask(
         self,
-        valid_min: np.number = None,
-        valid_max: np.number = None,
+        valid_min: Optional[np.number] = None,
+        valid_max: Optional[np.number] = None,
         Fill_Value: Optional[np.number] = None,
         mask_apply: Optional[bool] = None,
     ) -> None:
@@ -317,9 +324,9 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         Parameters
         ----------
-        valid_min : np.number
+        valid_min : Optional[np.number]
             valid minimum value
-        valid_max : np.number
+        valid_max : Optional[np.number]
             valid maximum value
         Fill_Value : Optional[np.number]
             fill value
@@ -353,13 +360,6 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             fill_value = np.ma.default_fill_value(self.data)
         else:
             fill_value = Fill_Value
-
-        if fill_value <= valid_max and fill_value >= valid_min:
-            warn(
-                f"Masking not applied: Fill_Value needs to be outside the valid range [{valid_min}, {valid_max}]",
-                MaskingWarning,
-            )
-            return
 
         # fill value can not be NaN
         if np.isnan(fill_value):
@@ -853,10 +853,10 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         # automatically apply masking if necessary
         do_mask = False
-        if attrs and VALID_MIN in attrs and VALID_MAX in attrs:
+        if attrs and (VALID_MIN in attrs or VALID_MAX in attrs or FILL_VALUE in attrs):
             do_mask = True
-            valid_min = attrs.pop(VALID_MIN)
-            valid_max = attrs.pop(VALID_MAX)
+            valid_min = attrs.pop(VALID_MIN, None)
+            valid_max = attrs.pop(VALID_MAX, None)
             fill_value = attrs.pop(FILL_VALUE, None)
 
         # automatically apply scaling if necessary

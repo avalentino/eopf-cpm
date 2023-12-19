@@ -12,9 +12,9 @@ from eopf.exceptions.errors import MaskingError, ScalingError
 
 def mask_array(
     data: da.Array,
-    valid_min: np.number,
-    valid_max: np.number,
-    Fill_Value: np.number,
+    valid_min: Optional[np.number],
+    valid_max: Optional[np.number],
+    Fill_Value: Optional[np.number],
 ) -> da.Array:
     """
     Mask a dask array
@@ -23,11 +23,11 @@ def mask_array(
     ----------
     data : da.Array
         dask array to mask
-    valid_min : np.number
+    valid_min : Optional[np.number]
         valid minimum value
-    valid_max : np.number
+    valid_max : Optional[np.number]
         valid maximum value
-    Fill_Value : np.number
+    Fill_Value : Optional[np.number]
         fill value
 
     Returns
@@ -37,8 +37,10 @@ def mask_array(
 
     try:
         mask = False
-        mask = da.logical_or(mask, data < valid_min)
-        mask = da.logical_or(mask, data > valid_max)
+        if valid_min:
+            mask = da.logical_or(mask, data < valid_min)
+        if valid_max:
+            mask = da.logical_or(mask, data > valid_max)
 
         return da.ma.masked_array(data, mask, fill_value=Fill_Value)
     except Exception as e:

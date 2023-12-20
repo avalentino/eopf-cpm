@@ -59,6 +59,10 @@ class EmptyTestStore(EOProductStore):
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = ...):
         return super().write_attrs(group_path, attrs)
 
+    @staticmethod
+    def is_valid_url(file_path: str) -> bool:
+        return True
+
 
 @pytest.fixture
 def product() -> EOProduct:
@@ -103,6 +107,12 @@ def product() -> EOProduct:
             "eopf:timeline": "NR",
         }
     return product
+
+
+@pytest.mark.unit
+def test_empty_product():
+    eoproduct = EOProduct("test")
+    del eoproduct
 
 
 @pytest.mark.unit
@@ -375,8 +385,8 @@ def test_write_product(product):
     ):
         product.write()
 
-    assert mock_method.call_count == 22
-    assert product._store is not None, "store must be set"
+    assert mock_method.call_count == 21
+    assert product._store is not None, "store must be register_requested_parameter"
 
     product._store = None
     with pytest.raises(StoreNotDefinedError):
@@ -397,7 +407,7 @@ def test_load_product(product):
         product.load()
 
     assert mock_method.call_count == 1
-    assert product._store is not None, "store must be set"
+    assert product._store is not None, "store must be register_requested_parameter"
 
     product._store = None
     with pytest.raises(StoreNotDefinedError):
@@ -453,7 +463,9 @@ def test_product_tree(product, capsys):
 @pytest.mark.unit
 def test_hierarchy_html(product: EOProduct):
     tree = etree.HTML(product._repr_html_())
+    print(product._repr_html_())
     tree_structure = compute_tree_structure(tree)
+    print(tree_structure)
     result_structure = {
         "product_name": {
             "coordinates": {

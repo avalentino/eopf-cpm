@@ -6,15 +6,15 @@ from typing import Any, Dict, Optional
 import pkg_resources
 
 from eopf.common import file_utils
-from eopf.config.conf import conf_loader, register_requested_parameter
+from eopf.config.config import EOConfiguration
 from eopf.exceptions import (
     EOQCConfigFactoryNoDefaultConfiguration,
-    MissingConfigurationParameter,
+    MissingConfigurationParameterError,
 )
 from eopf.exceptions.errors import MappingMissingError, MissingArgumentError
 from eopf.logging import EOLogging
 
-register_requested_parameter("mapping_folder", None)
+EOConfiguration().register_requested_parameter("mapping_folder", param_is_optional=True)
 
 
 class EOMappingFactory:
@@ -26,15 +26,18 @@ class EOMappingFactory:
         self.LOGGER = EOLogging().get_logger("eopf.mapping_factory")
         self.mapping_set: set[str] = set()
         if default_mappings:
-            self.load_default_mapping()
+            self._load_default_mapping()
 
-    def load_default_mapping(self) -> None:
-        conf = conf_loader()
+    def _load_default_mapping(self) -> None:
+        """
+
+        :return:
+        """
         try:
-            path_directory = Path(conf.mapping_folder)
+            path_directory = Path(EOConfiguration().mapping_folder)
             for mapping_path in path_directory.glob("*.json"):
-                self.register_mapping(str(mapping_path))
-        except (MissingConfigurationParameter, EOQCConfigFactoryNoDefaultConfiguration):
+                self._register_mapping_internal(str(mapping_path))
+        except (MissingConfigurationParameterError, EOQCConfigFactoryNoDefaultConfiguration):
             # mapping has not been provided in configuration
             pass
 
@@ -42,9 +45,22 @@ class EOMappingFactory:
             module, _, folder = resource.module_name.rpartition(".")
             path_directory = Path(pkg_resources.resource_filename(module, folder))
             for mapping_path in path_directory.glob("*.json"):
-                self.register_mapping(str(mapping_path))
+                self._register_mapping_internal(str(mapping_path))
+
+        self._verify_mappings()
 
     def get_mapping(self, file_path: Optional[str] = None, product_type: Optional[str] = None) -> dict[str, Any]:
+        """
+
+        :param file_path: file path if provided uses regex pattern matching to get the mapping
+        :param product_type: if no path provided will try with the product type
+        :return:
+        the mapping
+
+        :exception:
+        MissingArgumentError if no file_name or product type provided
+        MappingMissingError if no matching mapping found
+        """
         if file_path:
             recognised = file_path
             reco = self.FILENAME_RECO
@@ -56,27 +72,97 @@ class EOMappingFactory:
 
         for json_mapping_path in self.mapping_set:
             json_mapping_data = file_utils.load_json_file(json_mapping_path)
-            json_mapping_data = EOMappingFactory.unroll_mapping(json_mapping_data)
+            json_mapping_data = EOMappingFactory._unroll_mapping(json_mapping_data)
             if self.guess_can_read(json_mapping_data, recognised, reco):
                 self.LOGGER.debug(f"Found {json_mapping_path} for file {file_path} and product type {product_type}")
                 return json_mapping_data
         raise MappingMissingError(f"No registered mapping compatible with : {recognised}")
 
-    def guess_can_read(self, json_mapping_data: dict[str, Any], recognised: str, recogniton_key: str) -> bool:
+    @staticmethod
+    def guess_can_read(json_mapping_data: dict[str, Any], recognised: str, recogniton_key: str) -> bool:
         pattern = json_mapping_data.get("recognition", {}).get(recogniton_key)
         if pattern:
             return re.match(pattern, recognised) is not None
         return False
 
-    def register_mapping(self, store_class: str) -> None:
+    def _register_mapping_internal(self, store_class: str) -> None:
+        """
+        Internal placeholder
+        :param store_class:
+        :return:
+        """
         self.mapping_set.add(store_class)
 
-    @staticmethod
-    def unroll_mapping(json_data_in: dict[str, Any]) -> dict[str, Any]:
+    def register_mapping(self, store_class: str) -> None:
         """
-
-        :param json_data_in:
+        Can be call by user to add custom mappings other then the defaults
+        :param store_class: A path to a json file
         :return:
+        """
+        self._register_mapping_internal(store_class)
+        # In case someone register from outside
+        self._verify_mappings()
+
+    def _verify_mappings(self) -> None:
+        """
+        Verify the integrity of loaded mappings
+        :return:
+        """
+        # Verify that we don't have two time the same product type
+        product_types_availables = []
+        for json_mapping_path in self.mapping_set:
+            json_mapping_data = file_utils.load_json_file(json_mapping_path)
+            product_type = json_mapping_data.get("recognition", {}).get(self.TYPE_RECO)
+            if product_type in product_types_availables:
+                self.LOGGER.warning(
+                    f"Found multiple mappings for product type {product_type} for example in {json_mapping_path}"
+                )
+            else:
+                product_types_availables.append(product_type)
+
+    @staticmethod
+    def _unroll_mapping(json_data_in: dict[str, Any]) -> dict[str, Any]:
+        """
+          Unroll the special unroll cases :
+          See S2 L0 mapping for example :
+          "data_mapping": [
+          {
+          "unroll_vars": {
+              "XX": [
+              "01",
+              "02",
+              "03",
+              "04",
+              "05",
+              "06",
+              "07",
+              "08",
+              "8A",
+              "09",
+              "10",
+              "11",
+                "12"
+              ],
+              "YY": [
+              "01",
+              "02",
+              "03",
+              "04",
+              "05",
+              "06",
+              "07",
+              "08",
+              "09",
+              "10",
+              "11",
+              "12"
+              ]
+        },
+        "short_name": "dpc_packet_to_be_ignored_detectorYY_bandXX",
+        }
+
+          :param json_data_in:
+          :return:
         """
         json_data_out: dict[str, Any] = dict()
         for k in json_data_in:
@@ -86,7 +172,7 @@ class EOMappingFactory:
                     if "unroll_vars" in json_data_in[k][idx]:
                         tmp_json_list = [json_data_in[k][idx]]
                         for variable in json_data_in[k][idx]["unroll_vars"]:
-                            tmp_json_list = EOMappingFactory.copy_replace_vars_list(
+                            tmp_json_list = EOMappingFactory._copy_replace_vars_list(
                                 tmp_json_list,
                                 variable,
                                 json_data_in[k][idx]["unroll_vars"][variable],
@@ -99,7 +185,7 @@ class EOMappingFactory:
         return json_data_out
 
     @staticmethod
-    def copy_replace_vars_list(
+    def _copy_replace_vars_list(
         json_data_list: list[Dict[Any, Any]],
         var_name: str,
         var_values: list[str],
@@ -107,13 +193,13 @@ class EOMappingFactory:
         json_data_list_out = []
         for mapping in json_data_list:
             for value in var_values:
-                tmp_mapping = EOMappingFactory.copy_replace_var(mapping, var_name, value)
+                tmp_mapping = EOMappingFactory._copy_replace_var(mapping, var_name, value)
                 tmp_mapping.pop("unroll_vars", "")
                 json_data_list_out.append(tmp_mapping)
         return json_data_list_out
 
     @staticmethod
-    def copy_replace_var(json_data_in: dict[str, Any], var_name: str, var_value: str) -> dict[str, Any]:
+    def _copy_replace_var(json_data_in: dict[str, Any], var_name: str, var_value: str) -> dict[str, Any]:
         json_data_out = copy.deepcopy(json_data_in)
         if isinstance(json_data_out, dict):
             for k in json_data_out:
@@ -123,11 +209,11 @@ class EOMappingFactory:
                     else:
                         json_data_out[k] = json_data_out[k].replace(var_name, var_value)
                 else:
-                    json_data_out[k] = EOMappingFactory.copy_replace_var(json_data_out[k], var_name, var_value)
+                    json_data_out[k] = EOMappingFactory._copy_replace_var(json_data_out[k], var_name, var_value)
         elif isinstance(json_data_out, list):
             for idx in range(len(json_data_out)):
                 if isinstance(json_data_out[idx], str):
                     json_data_out[idx] = json_data_out[idx].replace(var_name, var_value.lower())
                 else:
-                    json_data_out[idx] = EOMappingFactory.copy_replace_var(json_data_out[idx], var_name, var_value)
+                    json_data_out[idx] = EOMappingFactory._copy_replace_var(json_data_out[idx], var_name, var_value)
         return json_data_out

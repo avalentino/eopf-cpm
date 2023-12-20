@@ -8,6 +8,7 @@ from typing import (
     Iterator,
     List,
     Optional,
+    Tuple,
     cast,
 )
 
@@ -83,12 +84,12 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
 
         if key == "":
             raise KeyError("Invalid key")
-        # set as dirty to overwrite output when writing
+        # register_requested_parameter as dirty to overwrite output when writing
         self._dirty = True
         if is_absolute_eo_path(key):
             self.product[product_relative_path(self.path, key)] = value
             return
-        # fixme should probably set the product and path
+        # fixme should probably register_requested_parameter the product and path
         key, subkeys = downsplit_eo_path(key)
         if subkeys:
             sub_container = self[key]
@@ -154,17 +155,20 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         elif key in self._groups:
             item = self._groups[key]
         elif self.store is not None:
+            from .eo_variable import EOVariable
+
             item = self.store[self._store_key(key)]
             if isinstance(item, EOGroup):
                 self._add_local_group(key, item)
-            else:
+            elif isinstance(item, EOVariable):
                 self._add_local_variable(key, item, new_eo=False)
+            else:
+                raise TypeError("Not supported type")
 
         if subkey is not None:
             if not isinstance(item, EOGroup):
                 raise KeyError(f"Item {key}/{subkey} is not a Group")
             return item[subkey]
-
         if item is None:
             raise EOProductError("Item cannot be None !!!")
         return item
@@ -174,18 +178,18 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             raise KeyError("__delitem__ can't take an absolute path as argument")
         if key in self._variables:
             del self._variables[key]
-            # set as dirty to overwrite output when writing
+            # register_requested_parameter as dirty to overwrite output when writing
             self._dirty = True
             return
         name, keys = downsplit_eo_path(key)
 
         if keys is None:
             if name in self._groups:
-                # set as dirty to overwrite output when writing
+                # register_requested_parameter as dirty to overwrite output when writing
                 self._dirty = True
                 del self._groups[name]
             if self.store is not None and (store_key := self._store_key(name)) in self.store:
-                # set as dirty to overwrite output when writing
+                # register_requested_parameter as dirty to overwrite output when writing
                 self._dirty = True
                 del self.store[store_key]
         else:
@@ -196,7 +200,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
                     f"a container ( xarray.DataArray )",
                 )
             del sub_container[keys]
-            # set as dirty to overwrite output when writing
+            # register_requested_parameter as dirty to overwrite output when writing
             self._dirty = True
 
     def __len__(self) -> int:
@@ -209,6 +213,11 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         return f"[EOGroup]{hex(id(self))}"
 
     def _repr_html_(self) -> str:  # pragma: no cover
+        from eopf.store.abstract import StorageStatus
+
+        if self.store is not None and self.store.status == StorageStatus.CLOSE:
+            warnings.warn("store closed, it will be ignored in html repr")
+
         from .rendering import renderer
 
         return renderer("group.html", group=self)
@@ -326,6 +335,24 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             group = self._add_local_group(path)
         return group._recursive_add(keys, add_local_method, *args, **kwargs)
 
+    def _recognize_child_group(self, group: "EOGroup", name: str = "") -> None:
+        """
+        Set this group as a child, basically when getting a group from a store it doesn't belong to anybody
+        We then have to recognize descenders
+        EOGroup
+            newly created EOGroup
+
+        Raises
+        ------
+        EOObjectExistError
+            If an object is already a descendant exist at this path.
+        """
+        if name == "":
+            name = group.name
+        if name == "":
+            raise EOGroupInvalidRequestError("group name can't be empty")
+        group._repath(name, self)
+
     def _add_local_group(self, name: str = "", group: Optional["EOGroup"] = None, **kwargs: Any) -> "EOGroup":
         """Add a group local to the EOGroup. Does not support paths and recursively adding subgroups.
 
@@ -346,9 +373,17 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             name = group.name
         if name == "":
             raise EOGroupInvalidRequestError("group name can't be empty")
-        group._repath(name, self)
+        self._recognize_child_group(group, name)
+        # Add it to the memory group list
         self._groups[name] = group
         return group
+
+    def _recognize_child_variable(self, variable: "EOVariable", name: str = "") -> None:
+        if name == "":
+            name = getattr(variable, "name", "")
+        if name == "":
+            raise EOGroupInvalidRequestError("variable name can't be empty")
+        variable._repath(name, self)
 
     def _add_local_variable(
         self, name: str = "", data: Optional[Any] = None, new_eo: bool = True, **kwargs: Any
@@ -387,7 +422,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         if new_eo or not isinstance(data, EOVariable):
             variable = EOVariable(name, data, self, **kwargs)
         else:
-            data._repath(name, self)
+            self._recognize_child_variable(data, name)
             variable = data
         self._variables[name] = variable
 
@@ -402,7 +437,8 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         """Construct and add an EOGroup to this container
 
         If store is defined and open, the group is directly written by the store.
-        Coordinates should be set in the given key-value pair format: {"path/under/coordinates/group" : array_like}.
+        Coordinates should be register_requested_parameter in the given key-value pair format:
+        {"path/under/coordinates/group" : array_like}.
         About dimension, if a value is a path under the coordinates group, the coordinates is automatically associated.
 
         Parameters
@@ -428,7 +464,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         def local_adder(subcontainer: EOGroup, name: str) -> "EOGroup":
             return subcontainer._add_local_group(name, attrs=attrs, dims=dims)
 
-        # set as dirty to overwrite output when writing
+        # register_requested_parameter as dirty to overwrite output when writing
         self._dirty = True
 
         if is_absolute_eo_path(name):
@@ -469,7 +505,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         def local_adder(subcontainer: EOGroup, name: str, data: Optional[Any], **kwargs: Any) -> "EOVariable":
             return subcontainer._add_local_variable(name, data, **kwargs)
 
-        # set as dirty to overwrite output when writing
+        # register_requested_parameter as dirty to overwrite output when writing
         self._dirty = True
 
         if is_absolute_eo_path(name):
@@ -599,7 +635,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         See Also
         --------
         EOProduct.open
-        EOProduct.load
+        EOProduct.load_file
         """
         if self.store is None:  # pragma: no cover
             raise StoreNotDefinedError("Store must be defined to write group")
@@ -691,10 +727,13 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         for key, value in self._groups.items():
             yield key, value
         if self.store is not None and self.store.status == StorageStatus.OPEN:
+            path_list: List[Tuple[str, str]] = []
             for key in self.store.iter(self.path):
                 path = path_utils.join_path(self.path, key)
                 if key not in self._groups and self.store.is_group(path):
-                    yield key, self[path]
+                    path_list.append((key, path))
+            for key, path in path_list:
+                yield key, self[path]
         elif self.store is not None and self.store.status == StorageStatus.CLOSE:
             warnings.warn("`for in` statement can't check store")
 
@@ -706,10 +745,13 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         for key, value in self._variables.items():
             yield key, value
         if self.store is not None and self.store.status == StorageStatus.OPEN:
+            path_list: List[Tuple[str, str]] = []
             for key in self.store.iter(self.path):
                 path = path_utils.join_path(self.path, key)
                 if key not in self._variables and self.store.is_variable(path):
-                    yield key, self[path]
+                    path_list.append((key, path))
+            for key, path in path_list:
+                yield key, self[path]
         elif self.store is not None and self.store.status == StorageStatus.CLOSE:
             warnings.warn("`for in` statement can't check store")
 

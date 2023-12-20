@@ -18,7 +18,7 @@ Options:
   --help  Show this message and exit.
 
 Commands:
-  kafka-consumer  Get and load messages from kafka an execute EOTrigger
+  kafka-consumer  Get and load_file messages from kafka an execute EOTrigger
   trigger         CLI commands to trigger EOProcessingUnit
   web-server      Run web server to run EOTrigger with post payload
 """

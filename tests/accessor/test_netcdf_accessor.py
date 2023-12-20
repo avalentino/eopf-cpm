@@ -143,7 +143,7 @@ def test_netcdf_dimension_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, poin
     val = netcdf_accessor[key].data.compute()
 
     try:
-        # Doesn't support set
+        # Doesn't support register_requested_parameter
         netcdf_accessor["truc"] = EOVariable()
         assert val.data[point] == value
         # see coment on the function

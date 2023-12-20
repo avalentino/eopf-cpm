@@ -33,7 +33,7 @@ def convert_to_native(obj: Any) -> Any:
             res[k] = convert_to_native(v)
         return res
 
-    # check if list or tuple or set
+    # check if list or tuple or register_requested_parameter
     if isinstance(obj, (list, tuple, set)):
         return type(obj)(map(convert_to_native, obj))
 

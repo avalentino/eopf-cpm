@@ -24,11 +24,12 @@ import fsspec
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus, EOAccessor
 from eopf.accessor.safe_accessor import SafeHierarchy
-from eopf.common import env_utils
+from eopf.common import env_utils, file_utils
 from eopf.exceptions import StoreNotOpenError
 from eopf.exceptions.errors import (
     EOSafeStoreInvalidPathError,
     EOStoreInvalidRequestError,
+    EOStoreProductAlreadyExistsError,
     MappingAccessorNotFoundError,
     MappingConfigurationError,
 )
@@ -77,6 +78,9 @@ class EOSafeStore(EOProductStore):
     -------
     zarr.storage
     """
+
+    URL_VALIDITY_DESCRIPTION = "Filename with .SAFE extension, .SEN3 extension, S2 L0 DS Pattern or S3 pattern"
+    PRODUCT_VALIDITY_DESCRIPTION = "Folder with .SAFE extension, .SEN3 extension, S2 L0 DS Pattern or S3 pattern"
 
     sep = "/"
     DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST: list[tuple[str, Callable[[EOObject, Any], EOObject]]] = [
@@ -192,7 +196,8 @@ class EOSafeStore(EOProductStore):
                 value = self._reverse_apply_mapping_properties(value, conf)
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
-                # We should catch Key Error, and throw if the object isn't set in any of the accessor
+                # We should catch Key Error, and throw if the object isn't register_requested_parameter in any
+                # of the accessor
                 if (accessor._reconversion_attrs is None) and (self._reconversion_attrs is not None):
                     accessor._reconversion_attrs = self._reconversion_attrs
                 accessor[config_accessor_path] = value  # I hope we don't need to reverse apply_properties.
@@ -208,6 +213,10 @@ class EOSafeStore(EOProductStore):
             storage_options = {}
         # Must not read the product mapping between  super.open and accessor.open
         # Otherwise Hierachy accessor are opened twice.
+        if mode == OpeningMode.CREATE and self.guess_can_read(self.url, storage_options):
+            raise EOStoreProductAlreadyExistsError(
+                f"Product {self.url} already exists and open mode doesn't allow overwriting",
+            )
         super().open(mode)
         if "s3" in self.url and "s3" not in storage_options:
             if all(key in storage_options.keys() for key in ["key", "secret", "client_kwargs"]):
@@ -222,7 +231,7 @@ class EOSafeStore(EOProductStore):
         self._open_kwargs = kwargs
         self._scale_and_mask = kwargs.get("mask_and_scale", True)
         self._fs_map_access = fsspec.get_mapper(self.url, **storage_options)
-        if mode == OpeningMode.CREATE:
+        if mode == OpeningMode.CREATE or mode == OpeningMode.CREATE_OVERWRITE:
             if fsspec.utils.infer_compression(self.url):
                 raise NotImplementedError()
             try:
@@ -497,16 +506,47 @@ class EOSafeStore(EOProductStore):
         return EOGroup(attrs=attrs, dims=tuple(dims))
 
     @staticmethod
-    def guess_can_read(file_path: str) -> bool:
-        if pathlib.Path(file_path).suffix in [".SEN3", ".SAFE"]:
-            return True
-        # s2 l0 products do not end in SAFE or SEN3
-        s2_l0_pattern = re.compile(
-            ".*S2[A-Z]_OPER_MSI_L0__DS_[0-9A-Z]{4}_[0-9]{8}T[0-9]{6}_S[0-9]{8}T[0-9]{6}_N[0-9]{2}\.[0-9]{2}",
-        )
-        if s2_l0_pattern.match(file_path) is not None:
-            return True
+    def guess_can_read(file_path: str, storage_options: Optional[dict[str, Any]] = None) -> bool:
+        pattern_ok: bool = EOSafeStore.is_valid_url(file_path)
+        if pattern_ok:
+            dict_storage = dict()
+            if storage_options:
+                dict_storage = storage_options
+            if not file_utils.exists(file_path, **dict_storage):
+                return False
+            if pathlib.Path(file_path).suffix == ".zip":
+                if not file_utils.is_file(file_path, **dict_storage):
+                    return False
+            else:
+                if not file_utils.is_dir(file_path, **dict_storage):
+                    return False
+
         return False
+
+    @staticmethod
+    def is_valid_url(file_path: str) -> bool:
+        pattern_ok: bool = False
+
+        tmp_path: pathlib.Path = pathlib.Path(file_path)
+        if tmp_path.suffixes and any(ext in tmp_path.suffixes for ext in [".SEN3", ".SAFE"]):
+            pattern_ok = True
+        if not pattern_ok:
+            # s2 l0 products do not end in SAFE or SEN3
+            s2_l0_pattern = re.compile(
+                ".*S2[A-Z]_OPER_MSI_L0__DS_[0-9A-Z]{4}_[0-9]{8}T[0-9]{6}_S[0-9]{8}T[0-9]{6}_N[0-9]{2}\.[0-9]{2}",
+            )
+            if s2_l0_pattern.match(file_path) is not None:
+                pattern_ok = True
+        # zip files
+        if tmp_path.suffix == ".zip" and not pattern_ok:
+            # S3
+            s3_pattern = re.compile(
+                ".*S3[A-Z]_[0-9A-Z_]{11}_[0-9]{8}T[0-9]{6}_[0-9]{8}T[0-9]{6}_[0-9]{8}T[0-9]{6}_"
+                "[0-9]{4}_[0-9]{3}_[0-9]{3}_[0-9]{4}_[0-9A-Z_]{8}_[0-9]{3}",
+            )
+            if s3_pattern.match(tmp_path.stem) is not None:
+                pattern_ok = True
+        return pattern_ok
 
 
 class SafeMappingManager:
@@ -763,10 +803,10 @@ class SafeMappingManager:
                 if self._is_compressed:
                     accessor_file = self._uncompress_file(file_path)
                 else:
-                    if self._mode in [OpeningMode.UPDATE, OpeningMode.CREATE]:
+                    if self._mode in [OpeningMode.UPDATE, OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
                         file_path = self._manage_regex_path(file_path)
                     accessor_file = self._fs_map_access.fs.sep.join([self._fs_map_access.root, file_path])
-                if self._mode in [OpeningMode.UPDATE, OpeningMode.CREATE]:
+                if self._mode in [OpeningMode.UPDATE, OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
                     # We are writing
                     parent_path, _ = upsplit_eo_path(file_path)
                     accessor_parent = self._fs_map_access.fs.sep.join([self._fs_map_access.root, parent_path])
@@ -923,6 +963,7 @@ class SafeMappingManager:
             top_level = top_level[0]
             self._is_compressed = True
             self._top_level = top_level
+
         else:
             top_level = self._fs_map_access.root.rpartition(self._fs_map_access.fs.sep)[-1]
         json_data = self._mapping_factory.get_mapping(top_level)

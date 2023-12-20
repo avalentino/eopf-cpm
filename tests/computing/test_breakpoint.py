@@ -5,7 +5,7 @@ from unittest import mock
 import pytest
 
 from eopf.common.constants import OpeningMode
-from eopf.computing import eopf_breakpoint, eopf_class_breakpoint
+from eopf.computing import eopf_breakpoint_decorator, eopf_class_breakpoint_decorator
 from eopf.computing.breakpoint import BreakMode, _retrieve_product, _write_product
 from eopf.product import EOProduct
 from eopf.product.conveniences import init_product
@@ -112,12 +112,19 @@ def fake_url():
     ],
 )
 def test_breakpoint_on_func(allowed_mode, breakpoint_params, expected_data, expected_exception):
-    wrapper = eopf_breakpoint(fake_func, allowed_mode=allowed_mode, retrieve=fake_retrieve, write=fake_write)
+    wrapper = eopf_breakpoint_decorator(fake_func, allowed_mode=allowed_mode, retrieve=fake_retrieve, write=fake_write)
     for test_mode in [True, False]:
         if test_mode:
-            wrapper = eopf_breakpoint(fake_func, allowed_mode=allowed_mode, retrieve=fake_retrieve, write=fake_write)
+            wrapper = eopf_breakpoint_decorator(
+                fake_func,
+                allowed_mode=allowed_mode,
+                retrieve=fake_retrieve,
+                write=fake_write,
+            )
         else:
-            wrapper = eopf_breakpoint(allowed_mode=allowed_mode, retrieve=fake_retrieve, write=fake_write)(fake_func)
+            wrapper = eopf_breakpoint_decorator(allowed_mode=allowed_mode, retrieve=fake_retrieve, write=fake_write)(
+                fake_func,
+            )
         with contextlib.ExitStack() as stack:
             for exception, match_reg in expected_exception:
                 stack.enter_context(pytest.raises(exception, match=match_reg))
@@ -130,7 +137,7 @@ def test_breakpoint_on_func(allowed_mode, breakpoint_params, expected_data, expe
             and breakpoint_params["storage"]
         ):
             with mock.patch("tests.computing.test_breakpoint.fake_retrieve", return_value=None):
-                wrapper = eopf_breakpoint(
+                wrapper = eopf_breakpoint_decorator(
                     fake_func,
                     allowed_mode=allowed_mode,
                     retrieve=fake_retrieve,
@@ -154,16 +161,20 @@ def test_breakpoint_on_func(allowed_mode, breakpoint_params, expected_data, expe
 )
 def test_breakpoint_on_class(wrapped_methods, expected_calls):
     for test_mode in [True, False]:
-        with mock.patch("eopf.computing.breakpoint.eopf_breakpoint") as f:
+        with mock.patch("eopf.computing.breakpoint.eopf_breakpoint_decorator") as f:
             if test_mode:
-                WrappedClass = eopf_class_breakpoint(
+                WrappedClass = eopf_class_breakpoint_decorator(
                     FakeClass,
                     methods=wrapped_methods,
                     write=fake_write,
                     retrieve=fake_retrieve,
                 )
             else:
-                WrappedClass = eopf_class_breakpoint(methods=wrapped_methods, write=fake_write, retrieve=fake_retrieve)(
+                WrappedClass = eopf_class_breakpoint_decorator(
+                    methods=wrapped_methods,
+                    write=fake_write,
+                    retrieve=fake_retrieve,
+                )(
                     FakeClass,
                 )
             WrappedClass()
@@ -176,7 +187,7 @@ def test_write_product():
         mock.patch("eopf.product.eo_product.EOProduct.open") as open_product,
         mock.patch("eopf.product.eo_product.EOProduct.write", return_value=None) as write_product,
     ):
-        _write_product(EOProduct(""), "")
+        _write_product(EOProduct(""), "product.zarr")
     assert open_product.call_count == 2
     assert all(
         ("mode", mode) in kwargs

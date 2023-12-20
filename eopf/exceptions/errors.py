@@ -9,8 +9,16 @@ class MissingArgumentError(Exception):
     """Raised when missing an argument on a function call"""
 
 
-class MissingConfigurationParameter(Exception):
-    """Raised when object configuration is not set"""
+class EOConfigurationError(Exception):
+    """Parent class of all configuration errors"""
+
+
+class MissingConfigurationParameterError(Exception):
+    """Raised when object configuration is not register_requested_parameter"""
+
+
+class InvalidConfigurationError(Exception):
+    """Raised when object configuration is not register_requested_parameter"""
 
 
 class NetcdfIncompatibilityError(Exception):
@@ -84,7 +92,7 @@ class EOVariableInvalidDimensionsError(EOProductError):
 
 
 class EOObjectMultipleParentError(EOProductError):
-    """Raised by `EOObject` with already set parent and
+    """Raised by `EOObject` with already register_requested_parameter parent and
     manipulate them in context with an other one"""
 
 
@@ -94,6 +102,10 @@ class InvalidProductError(EOProductError):
 
 class ProductNotLoaded(EOProductError):
     """Raised when compute is called on an EOProduct that was not loaded"""
+
+
+class ProductAlreadyOpened(EOProductError):
+    """Raised when opening an already opened product"""
 
 
 """
@@ -107,6 +119,18 @@ class EOStoreException(Exception):
 
 class EOStoreInvalidRequestError(EOStoreException):
     """When a bad request have been done in an eo store"""
+
+
+class EOStoreAlreadyOpenRequestError(EOStoreException):
+    """When a bad request have been done in an eo store"""
+
+
+class EOStoreInvalidPathError(EOStoreException):
+    """When a bad path have been register_requested_parameter in an eo store"""
+
+
+class EOStoreProductAlreadyExistsError(EOStoreException):
+    """When a bad path have been register_requested_parameter in an eo store"""
 
 
 class MappingAccessorNotFoundError(EOStoreException):
@@ -165,6 +189,10 @@ class AccessorNotOpenError(AccessorError):
 
 class AccessorInvalidRequestError(AccessorError):
     """Raised when an invalid request is done on an accessor for example non existing path"""
+
+
+class AccessorInvalidPathError(EOStoreException):
+    """When a bad path have been register_requested_parameter in an eo accessor"""
 
 
 class AccessorRetrieveError(AccessorError):
@@ -254,7 +282,7 @@ class TracingError(Exception):
 
 
 class ProgressConfigurationError(TracingError):
-    """When Progress configuration was not set"""
+    """When Progress configuration was not register_requested_parameter"""
 
 
 class ProgressStepProgress(TracingError):

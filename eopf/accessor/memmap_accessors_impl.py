@@ -8,14 +8,14 @@ import dask.array as da
 import numpy as np
 
 from eopf.common import file_utils
-from eopf.config.conf import EOPFConfiguration, register_requested_parameter
+from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import AccessorInvalidRequestError
 from eopf.logging import EOLogging
 
-PACKET_CACHE_SIZE_PARAM_NAME: str = "accessors_memmap_packet_cache_size"
+PACKET_CACHE_SIZE_PARAM_NAME: str = "accessors__memmap__packet_cache_size"
 PACKET_CACHE_SIZE_DEFAULT: int = 30000
 
-register_requested_parameter(PACKET_CACHE_SIZE_PARAM_NAME, PACKET_CACHE_SIZE_DEFAULT, True)
+EOConfiguration().register_requested_parameter(PACKET_CACHE_SIZE_PARAM_NAME, PACKET_CACHE_SIZE_DEFAULT, True)
 
 
 class MultipleFileMemMap:
@@ -134,7 +134,7 @@ class MultipleFileMemMap:
 
     def _load_packets(self, url: str, sl: slice, dtype: Any = np.dtype("B")) -> Any:
         """
-        load those packets
+        load_file those packets
         """
         with open(url, "rb") as f:
             offset_in_file_bytes = self._packet_offset_per_file_bytes[url][sl.start]
@@ -197,7 +197,7 @@ class MultipleFileMemMap:
             self.load_buffer()
         chunks: List[Any] = []
         loader = dask.delayed(self._load_chunk)
-        nb_packet_cache: int = EOPFConfiguration().__getattr__(PACKET_CACHE_SIZE_PARAM_NAME)
+        nb_packet_cache: int = EOConfiguration().__getattr__(PACKET_CACHE_SIZE_PARAM_NAME)
         if output_type == "var_bytearray":
 
             start_byte = int(offset_in_bits // 8)

@@ -10,6 +10,10 @@ class StoreNotOpen(Warning):
     """When a store is not open"""
 
 
+class IgnoredConfigurationParameter(Warning):
+    """When a parameter in conf is ignored because reserved"""
+
+
 class NoLoggingConfigurationFile(Warning):
     """When the preset/given logging configuration file does not contain any .conf or yaml file"""
 
@@ -23,7 +27,7 @@ class DaskProfilerHtmlDisplayNotWorking(Warning):
 
 
 class LoggingLevelIsNoneStandard(Warning):
-    """When the given log level is set to a value which is none Python standard"""
+    """When the given log level is register_requested_parameter to a value which is none Python standard"""
 
 
 class FormatterAlreadyRegistered(Warning):

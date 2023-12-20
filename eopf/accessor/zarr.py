@@ -13,7 +13,12 @@ from eopf.accessor.abstract import EOAccessor
 from eopf.common import file_utils
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import AccessorNotOpenError
-from eopf.product.utils import apply_mask_and_scale, convert_to_native, unscale_and_fill
+from eopf.product.utils import (
+    EOVarScaleMaskConfig,
+    apply_mask_and_scale,
+    convert_to_native,
+    unscale_and_fill,
+)
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -82,7 +87,6 @@ class EOZarrAccessor(EOAccessor):
         self._zarr_kwargs: dict[str, Any] = dict()
         self._dask_kwargs: dict[str, Any] = dict()
         self._waiting_attrs: dict[str, Any] = dict()
-        self._scale_and_mask = True
         # docstr-coverage: inherited
 
     def open(
@@ -157,16 +161,23 @@ class EOZarrAccessor(EOAccessor):
             if "zip::s3" in self.url and "s3" not in zarr_kwargs["storage_options"]:
                 self._zarr_kwargs["storage_options"] = dict(s3=zarr_kwargs["storage_options"])
                 self._dask_kwargs["storage_options"] = dict(self._zarr_kwargs["storage_options"])
-            self._root = zarr.open_consolidated(store=self.url, mode=mode.value, **self._zarr_kwargs)
+            self._root = zarr.open_consolidated(store=self.url, mode=mode.value.file_opening_mode, **self._zarr_kwargs)
         else:
-            self._root = zarr.open(store=self.url, mode=mode.value, **self._zarr_kwargs)
+            self._root = zarr.open(store=self.url, mode=mode.value.file_opening_mode, **self._zarr_kwargs)
         self._fs = self._root.store
+
         return self
 
     def _compute(self) -> None:
         if len(self._delayed_list) > 0:
             dask.compute(self._delayed_list)
+        if self._root is None and len(self._waiting_attrs) > 0:
+            raise AccessorNotOpenError("Store must be open before access to it")
         for group_path, attrs in self._waiting_attrs.items():
+            if EOVarScaleMaskConfig.FILL_ATTR in attrs:
+                self._root[group_path].fill_value = convert_to_native(  # type: ignore[index]
+                    attrs[EOVarScaleMaskConfig.FILL_ATTR],
+                )
             self._root[group_path].attrs.update(convert_to_native(attrs))  # type: ignore[index]
         self._delayed_list = []
         self._waiting_attrs = {}
@@ -179,7 +190,7 @@ class EOZarrAccessor(EOAccessor):
         super().close()
 
         # only if we write
-        if self._mode in [OpeningMode.CREATE, OpeningMode.UPDATE]:
+        if self._mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE]:
             zarr.consolidate_metadata(self._root.store)
 
         self._root = None
@@ -215,7 +226,7 @@ class EOZarrAccessor(EOAccessor):
         self._compute()
 
         # only if we write
-        if self._mode in [OpeningMode.CREATE, OpeningMode.UPDATE]:
+        if self._mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE]:
             zarr.consolidate_metadata(self._root.store)
 
     # docstr-coverage: inherited
@@ -237,6 +248,8 @@ class EOZarrAccessor(EOAccessor):
         # - read in parallel
         var_data = da.from_zarr(self.url, component=key, storage_options=self._dask_kwargs["storage_options"])
         raw_variable = EOVariable(data=var_data, attrs=obj.attrs)
+        if hasattr(obj, "fill_value"):
+            raw_variable.attrs[EOVarScaleMaskConfig.FILL_ATTR] = obj.fill_value
         return apply_mask_and_scale(raw_variable, scale_and_mask=self._scale_and_mask)
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
@@ -249,7 +262,8 @@ class EOZarrAccessor(EOAccessor):
             self.write_attrs(key, value.attrs)
         elif isinstance(value, EOVariable):
             # apply scale and offset, convert masked into filled array
-            value = unscale_and_fill(value, trim_private=True)
+            if self._scale_and_mask:
+                value = unscale_and_fill(value, trim_private=True)
 
             dask_array = da.asarray(value.data, dtype=value.dtype)  # .data is generally already a dask array.
             if dask_array.size > 0:
@@ -270,7 +284,7 @@ class EOZarrAccessor(EOAccessor):
                 self._root.create(key, shape=dask_array.shape)
                 self.write_attrs(key, value.attrs)
         else:
-            raise TypeError("Only EOGroup and EOVariable can be set")
+            raise TypeError("Only EOGroup and EOVariable can be register_requested_parameter")
         if not self._delayed_writing:
             self._compute()
 

@@ -19,19 +19,19 @@ Restrictions on the logging configurations
 Generally speaking we do not impose many restrictions. However, the
 following should be followed for the sake of uniformity:
 
-- The format of the messages written in log files should as given below:
+    - The format of the messages written in log files should as given below:
 
-    .. code-block:: python
+        .. code-block:: python
 
-        format = "%(asctime)s : %(levelname)s : %(module)s : %(funcName)s : %(lineno)d : (Process Details : (%(process)d, %(processName)s), Thread Details : (%(thread)d, %(threadName)s))\nLog : %(message)s"
-        datefmt = "%Y-%m-%d %H:%M:%S"
+            format = "%(asctime)s : %(levelname)s : %(module)s : %(funcName)s : %(lineno)d : (Process Details : (%(process)d, %(processName)s), Thread Details : (%(thread)d, %(threadName)s))\nLog : %(message)s"
+            datefmt = "%Y-%m-%d %H:%M:%S"
 
 
-- For log files one should use :py:class:`~logging.handlers.TimedRotatingFileHandler`, with a rotation *interval* and *backupcount* which can be freely defined.
-Nevertheless, we recommend either a daily or weekly rotation.
+    - For log files one should use :py:class:`~logging.handlers.TimedRotatingFileHandler`, with a rotation *interval* and *backupcount* which can be freely defined. Nevertheless, we recommend either a daily or weekly rotation.
+
 
 Default logging configurations directory
--------------------------------------
+-----------------------------------------
 
 We advise not to use the *default* configuration as provided by
 eopf-cpm as it just displays the log to *stdout*; it is meant only

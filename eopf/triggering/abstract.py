@@ -3,11 +3,11 @@ from abc import ABC
 from typing import Any
 
 from eopf.computing.abstract import EOProcessingUnit
+from eopf.daskconfig.dask_context_manager import DaskContext
 from eopf.logging import EOLogging
 from eopf.product.eo_product import EOProduct
 
 from ..common.constants import OpeningMode
-from .dask_configuration.dask_context_manager import DaskContext
 from .parser.dask_context_parser import EODaskContextParser
 from .parser.general import EOProcessParser, parse_store_params
 from .parser.io import EOIOParser, ModificationMode
@@ -39,9 +39,8 @@ class EOTrigger(ABC):
             dict of metadata to find and run the processing unit, create the output product
             and write it.
         """
-        logger = EOLogging().get_logger()
+        logger = EOLogging().get_logger("eopf.triggering")
         logger.debug(f" >> {EOTrigger.run.__qualname__}")
-        print(payload)
         (processing_unit, io_config, dask_context, logging_config) = EOTrigger.extract_from_payload(payload)
         inputs_products = io_config["inputs"]
         mode = io_config["file_mode"]
@@ -70,8 +69,6 @@ class EOTrigger(ABC):
                 # setting the right name for the output product by updating the store url
                 store = output_store["instance"]
                 store_params = parse_store_params(output_store["parameters"])
-                print(output_store)
-                print(io_config)
                 stack.enter_context(
                     output.open(
                         mode=OpeningMode.CREATE, storage_driver=store, url=output_store["path"], **store_params

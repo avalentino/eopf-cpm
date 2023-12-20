@@ -499,6 +499,10 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         from eopf.product.utils.scale_mask_utils import unscale_array, unscale_val
 
+        if not self.is_scaled:
+            # Unscaling not applied: the EOVar is not scaled
+            return
+
         if scale_apply is None:
             eopf_config = EOPFConfiguration()
             scale_apply = eopf_config.get_or_throw("product_scale_apply")
@@ -506,11 +510,6 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         if not scale_apply:
             # no unscaling applied
             warn("Unscaling not applied: the EOVar apply_scale is False", ScalingWarning)
-            return
-
-        # an already masked eovar will not be remasked
-        if not self.is_scaled:
-            warn("Unscaling not applied: the EOVar is not scaled", ScalingWarning)
             return
 
         # non numeric data types will not be scaled

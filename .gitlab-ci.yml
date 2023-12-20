@@ -15,8 +15,9 @@ default:
   # Once the EOPF CPM Python 3.11 package is present in
   # the EOPF GitLab, the CPM build environment will rely on this
   # version and can be reintroduced in the CI pipeline.
-  image: registry.eopf.copernicus.eu/sde/python-build-environment:feat-python-3-11
-  pull_policy: always
+  image:
+    name: registry.eopf.copernicus.eu/sde/python-build-environment:feat-python-3-11
+    pull_policy: always
 
 stages:
 - test

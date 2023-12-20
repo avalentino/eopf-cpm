@@ -974,6 +974,9 @@ class EOCogStoreLOCAL(EOProductStore):
         var_name = var_name.removeprefix(self.sep)
         file_path: pathlib.Path = output_dir / var_name
 
+        # unscale EOVar and keep the attrs, as they need to written to disk
+        value.unscale(remove_scale_attrs=False)
+
         # determine if an EOVariable can be written as cog
         if self._is_cogable(value):
             self._write_cog(value, file_path)

@@ -91,7 +91,8 @@ class EOZarrAccessor(EOAccessor):
         delayed_writing: bool = True,
         zarr_kwargs: Optional[dict[str, Any]] = None,
         dask_kwargs: Optional[dict[str, Any]] = None,
-        mask_and_scale: bool = True,
+        scale_apply: bool = True,
+        mask_apply: bool = True,
         **kwargs: Any,
     ) -> "EOAccessor":
         """Open the file in the given mode
@@ -111,8 +112,10 @@ class EOZarrAccessor(EOAccessor):
             kwargs for zarr library
         dask_kwargs: dict
             kwargs for dask
-        mask_and_scale: bool
-           toggle scaling and masking of read data.
+        mask apply: bool
+           toggle masking of read data.
+        scale_apply: bool
+           toggle scaling of read data.
         **kwargs: Any
             extra kwargs of open on library used.
         """
@@ -141,7 +144,8 @@ class EOZarrAccessor(EOAccessor):
         self._dask_kwargs = dask_kwargs
         self._zarr_kwargs.update(**kwargs)
         self._dask_kwargs.update(**kwargs)
-        self._scale_and_mask = mask_and_scale
+        self._mask_apply = mask_apply
+        self._scale_appy = scale_apply
 
         # test if file exists, reference is a special case with kerchunk
         if mode == OpeningMode.OPEN and not self.url == "reference://":
@@ -255,8 +259,7 @@ class EOZarrAccessor(EOAccessor):
             self.write_attrs(key, value.attrs)
         elif isinstance(value, EOVariable):
             # apply scale and offset, convert masked into filled array
-            if self._scale_and_mask:
-                value.unscale()
+            value.unscale(scale_apply=self._scale_appy, remove_scale_attrs=False)
             dask_array = da.asarray(value.data, dtype=value.dtype)  # .data is generally already a dask array.
             if dask_array.size > 0:
                 # We must use to_zarr for writing on a distributed cluster,

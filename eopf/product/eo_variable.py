@@ -361,18 +361,24 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         else:
             fill_value = Fill_Value
 
-        # fill value can not be NaN
-        if np.isnan(fill_value):
-            warn("Masking not applied: Fill_Value can not be NaN", MaskingWarning)
-            return
+        # fill_value min and max can not be NaN
+        if Fill_Value and np.isnan(Fill_Value):
+            fill_value = None
+        if valid_min and np.isnan(valid_min):
+            valid_min = None
+        if valid_max and np.isnan(valid_max):
+            valid_max = None
 
         # mask the data
         self._data.data = mask_array(self.data, valid_min=valid_min, valid_max=valid_max, Fill_Value=fill_value)
 
         # update masked attrs
-        self.attrs[VALID_MIN] = valid_min
-        self.attrs[VALID_MAX] = valid_max
-        self.attrs[FILL_VALUE] = fill_value
+        if valid_min:
+            self.attrs[VALID_MIN] = valid_min
+        if valid_max:
+            self.attrs[VALID_MAX] = valid_max
+        if fill_value:
+            self.attrs[FILL_VALUE] = fill_value
 
     @property
     def is_scaled(self) -> bool:
@@ -388,6 +394,20 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         scale_apply: Optional[bool] = None,
         target_dtype: Optional[np.dtype] = None,
     ) -> None:
+        """
+        Scale the data of the current EOVar
+
+        Parameters
+        ----------
+        scale_factor : Optional[np.number]
+            valid minimum value
+        add_offset : Optional[np.number]
+            valid maximum value
+        scale_apply : Optional[bool]
+            toggle scaling on or off
+        target_dtype : Optional[np.dtype]
+            dtype of the scaled data
+        """
 
         from eopf.product.utils.scale_mask_utils import scale_array, scale_val
 
@@ -436,13 +456,15 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         # update masked attrs
         if self.is_masked:
-            self.attrs[VALID_MIN] = scale_val(
-                val=self.attrs[VALID_MIN],
-                scale_factor=scale_factor,
-                add_offset=add_offset,
-                target_dtype=target_dtype,
-            )
+            if VALID_MIN in self.attrs:
+                self.attrs[VALID_MIN] = scale_val(
+                    val=self.attrs[VALID_MIN],
+                    scale_factor=scale_factor,
+                    add_offset=add_offset,
+                    target_dtype=target_dtype,
+                )
 
+        if VALID_MAX in self.attrs:
             self.attrs[VALID_MAX] = scale_val(
                 val=self.attrs[VALID_MAX],
                 scale_factor=scale_factor,
@@ -450,6 +472,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
                 target_dtype=target_dtype,
             )
 
+        if FILL_VALUE in self.attrs:
             self.attrs[FILL_VALUE] = scale_val(
                 val=self.attrs[FILL_VALUE],
                 scale_factor=scale_factor,
@@ -463,7 +486,24 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         add_offset: Optional[np.number] = None,
         scale_apply: Optional[bool] = None,
         target_dtype: Optional[np.dtype] = None,
+        remove_scale_attrs: bool = True,
     ) -> None:
+        """
+        Unscale the data of the current EOVar
+
+        Parameters
+        ----------
+        scale_factor : Optional[np.number]
+            valid minimum value
+        add_offset : Optional[np.number]
+            valid maximum value
+        scale_apply : Optional[bool]
+            toggle scaling on or off
+        target_dtype : Optional[np.dtype]
+            dtype of the scaled data
+        remove_scale_attrs : bool
+            toggle removing scale_factor and add_offset from EOVar attrs
+        """
 
         from eopf.product.utils.scale_mask_utils import unscale_array, unscale_val
 
@@ -506,31 +546,37 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             target_dtype=target_dtype,
         )
 
-        # pop scaling attrs from eovar attrs
-        self.attrs.pop("scale_factor", None)
-        self.attrs.pop("add_offset", None)
+        # when writing to disk the attrs should be kept
+        if remove_scale_attrs:
+            # pop scaling attrs from eovar attrs
+            self.attrs.pop("scale_factor", None)
+            self.attrs.pop("add_offset", None)
 
         # unscale mask attrs
         if self.is_masked:
-            self.attrs[VALID_MIN] = unscale_val(
-                val=self.attrs[VALID_MIN],
-                scale_factor=scale_factor,
-                add_offset=add_offset,
-                target_dtype=target_dtype,
-            )
-            self.attrs[VALID_MAX] = unscale_val(
-                val=self.attrs[VALID_MAX],
-                scale_factor=scale_factor,
-                add_offset=add_offset,
-                target_dtype=target_dtype,
-            )
+            if VALID_MIN in self.attrs:
+                self.attrs[VALID_MIN] = unscale_val(
+                    val=self.attrs[VALID_MIN],
+                    scale_factor=scale_factor,
+                    add_offset=add_offset,
+                    target_dtype=target_dtype,
+                )
 
-            self.attrs[FILL_VALUE] = unscale_val(
-                val=self.attrs[FILL_VALUE],
-                scale_factor=scale_factor,
-                add_offset=add_offset,
-                target_dtype=target_dtype,
-            )
+            if VALID_MAX in self.attrs:
+                self.attrs[VALID_MAX] = unscale_val(
+                    val=self.attrs[VALID_MAX],
+                    scale_factor=scale_factor,
+                    add_offset=add_offset,
+                    target_dtype=target_dtype,
+                )
+
+            if FILL_VALUE in self.attrs:
+                self.attrs[FILL_VALUE] = unscale_val(
+                    val=self.attrs[FILL_VALUE],
+                    scale_factor=scale_factor,
+                    add_offset=add_offset,
+                    target_dtype=target_dtype,
+                )
 
     @property
     def ndim(self) -> int:

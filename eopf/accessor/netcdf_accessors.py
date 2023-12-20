@@ -558,8 +558,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
             # Manually apply scaling and filling for cross compatibility
             # as while very close there are some subtle difference
             # to default behaviours when writing.
-            if self._scale_and_mask:
-                value_conv.unscale()
+            value_conv.unscale(scale_apply=self._scale_appy, remove_scale_attrs=False)
             data = value_conv.data
             dtype = value_conv.dtype
             if np.issubdtype(value_conv.dtype, np.character):
@@ -631,7 +630,9 @@ class EONetCDFAccessorNCpy(EOAccessor):
         return itertools.chain(iter(current_node.groups), iter(current_node.variables))
 
     # docstr-coverage: inherited
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, mask_and_scale: bool = True, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self, mode: OpeningMode = OpeningMode.OPEN, mask_apply: bool = True, scale_apply: bool = True, **kwargs: Any
+    ) -> "EOAccessor":
         super().open()
         if self.url.startswith("s3:"):
             # Get a local url to a read only local cache of the s3 file.
@@ -654,9 +655,11 @@ class EONetCDFAccessorNCpy(EOAccessor):
             if pathlib.Path.exists(pathlib.Path(self.url)):
                 self._root = Dataset(self.url, mode="a", **kwargs)
             else:
+                breakpoint()
                 raise FileNotFoundError(self.url)
         self._root.set_auto_maskandscale(False)
-        self._scale_and_mask = mask_and_scale
+        self._mask_apply = mask_apply
+        self._scale_appy = scale_apply
         return self
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}, data_type: Any = int) -> None:

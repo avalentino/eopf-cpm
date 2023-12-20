@@ -1,5 +1,7 @@
 [build-system]
-requires = ["flit_core ==3.8.0"]
+requires = [
+    "flit_core ==3.8.0"
+]
 build-backend = "flit_core.buildapi"
 
 [project]
@@ -72,7 +74,9 @@ tests = [
     "pytest-error-for-skips ==2.0.2",
     "eopf[cluster-plugin]",
 ]
-linter = ["flake8 ==6.1.0"]
+linter = [
+    "flake8 ==6.1.0"
+]
 typing = [
     "mypy ==1.7.0",
     "types-python-dateutil ==2.8.19.14",
@@ -81,8 +85,14 @@ typing = [
     "types-toml ==0.10.8.7",
     "eopf[cluster-plugin]",
 ]
-formatter = ["black ==22.12.0", "isort ==5.12.0"]
-security = ["bandit ==1.7.5", "safety ==2.3.5"]
+formatter = [
+    "black ==22.12.0",
+    "isort ==5.12.0"
+]
+security = [
+    "bandit ==1.7.5",
+    "safety ==2.3.5"
+]
 notebook = [
     "jupyter ==1.0.0",
     "Jinja2 ==3.1.2",
@@ -109,9 +119,13 @@ doc = [
     "eopf[notebook]",
     "eopf[cluster-plugin]",
 ]
-complexity = ["xenon ==0.9.1"]
+complexity = [
+    "xenon ==0.9.1"
+]
 
-doc-cov = ["docstr-coverage ==2.3.0"]
+doc-cov = [
+    "docstr-coverage ==2.3.0"
+]
 dev = [
     "pre-commit ==3.5.0",
     "eopf[complexity,tests,doc-cov]",

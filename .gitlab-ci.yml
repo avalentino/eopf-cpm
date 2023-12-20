@@ -10,11 +10,13 @@ default:
   # The CPM build environment image cannot be used for the first
   # release of the EOPF CPM due to the circular dependency between the
   # two project.
-  # Thus, for the first EOPF CPM Python 3.11 release the plain Python
-  # image is used. Once the EOPF CPM Python 3.11 package is present in
+  # Thus, for the first EOPF CPM Python 3.11 release the base EOPF
+  # Python build environment image is used.
+  # Once the EOPF CPM Python 3.11 package is present in
   # the EOPF GitLab, the CPM build environment will rely on this
   # version and can be reintroduced in the CI pipeline.
-  image: python:3.11.4-bullseye
+  image: registry.eopf.copernicus.eu/sde/python-build-environment:feat-python-3-11
+  pull_policy: always
 
 stages:
 - test

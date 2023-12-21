@@ -10,3 +10,7 @@ level = "INFO"
 
 [accessors.memmap]
 packet_cache_size = 5000
+
+[product]
+mask_apply = true
+scale_apply = true

@@ -38,7 +38,6 @@ from eopf.product import EOGroup, EOVariable
 from eopf.product.eo_object import EOObject
 from eopf.product.utils import (
     join_eo_path_optional,
-    mask_scaled,
     partition_eo_path,
     transformation_astype,
     transformation_attributes,
@@ -160,8 +159,8 @@ class EOSafeStore(EOProductStore):
                 # We should catch Key Error, and throw if the object isn't found in any of the accessor
                 try:
                     accessed_object = accessor[config_accessor_path]
-                    processed_object = self._apply_mapping_properties(accessed_object, config, key)
-                    eo_obj_list.append(processed_object)
+                    map_updated_object = self._apply_mapping_properties(accessed_object, config, key)
+                    eo_obj_list.append(map_updated_object)
                 except KeyError as error:
                     last_error = error
                     pass
@@ -173,7 +172,6 @@ class EOSafeStore(EOProductStore):
         try:
             eo_obj = self._eo_object_merge(*eo_obj_list)
             if isinstance(eo_obj, EOVariable):
-                eo_obj = mask_scaled(eo_obj, scale_and_mask=self._scale_and_mask)
                 eo_obj = self._mapping_manager.rechunk(eo_obj, self._custom_chunk_size)
             return eo_obj
         except NotImplementedError as e:
@@ -528,7 +526,7 @@ class EOSafeStore(EOProductStore):
         pattern_ok: bool = False
 
         tmp_path: pathlib.Path = pathlib.Path(file_path)
-        if tmp_path.suffixes and any(ext in tmp_path.suffixes for ext in [".SEN3", ".SAFE"]):
+        if tmp_path.suffixes and any(ext in tmp_path.suffixes for ext in [".SEN3", ".SAFE", ".zip"]):
             pattern_ok = True
         if not pattern_ok:
             # s2 l0 products do not end in SAFE or SEN3

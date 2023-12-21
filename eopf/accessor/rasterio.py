@@ -90,11 +90,9 @@ class EORasterIOAccessor(EOAccessor):
         if isinstance(value, EOVariable) and len(value.dims) == 2:
             import xarray
 
-            from eopf.product.utils import unscale_and_fill
-
             # unscale values if they were scaled
             if self._scale_and_mask:
-                value = unscale_and_fill(value, default_scaled=False, trim_private=True)
+                value.unscale()
 
             da = xarray.DataArray(value)
             da.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0])

@@ -62,6 +62,10 @@ class EOAbstract(ABC):  # pragma: no cover
         """
 
     @abstractmethod
+    def update_attrs(self) -> None:
+        """Update self.attrs"""
+
+    @abstractmethod
     def write(self) -> None:
         """Write non synchronized subgroups, variables to the store
 

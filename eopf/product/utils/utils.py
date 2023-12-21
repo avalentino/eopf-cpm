@@ -376,7 +376,7 @@ def transformation_dimensions(eo_obj: EOObject, parameter: Any) -> EOObject:
 
 def transformation_attributes(eo_obj: EOObject, parameter: Any) -> EOObject:
     """Update the object attributes with the dictionary of attribute parameter"""
-    eo_obj.attrs.update(parameter)
+    eo_obj.update_attrs(parameter)
     return eo_obj
 
 

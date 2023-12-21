@@ -7,6 +7,217 @@ import numpy as np
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product import EOVariable
 
+from eopf.exceptions.errors import MaskingError, ScalingError
+
+
+def mask_array(
+    data: da.Array,
+    valid_min: Optional[np.number],
+    valid_max: Optional[np.number],
+    Fill_Value: Optional[np.number],
+) -> da.Array:
+    """
+    Mask a dask array
+
+    Parameters
+    ----------
+    data : da.Array
+        dask array to mask
+    valid_min : Optional[np.number]
+        valid minimum value
+    valid_max : Optional[np.number]
+        valid maximum value
+    Fill_Value : Optional[np.number]
+        fill value
+
+    Returns
+    -------
+    da.Array
+    """
+
+    try:
+        mask = False
+        if valid_min:
+            mask = da.logical_or(mask, data < valid_min)
+        if valid_max:
+            mask = da.logical_or(mask, data > valid_max)
+
+        return da.ma.masked_array(data, mask, fill_value=Fill_Value)
+    except Exception as e:
+        raise MaskingError(f"{e}")
+
+
+def scale_array(
+    data: da.Array,
+    scale_factor: Optional[np.number],
+    add_offset: Optional[np.number],
+    target_dtype: Optional[np.dtype],
+) -> da.Array:
+    """
+    Scale and/or offset a dask array
+
+    Parameters
+    ----------
+    data : da.Array
+        dask array to mask
+    scale_factor : Optional[np.number]
+        valid minimum value
+    add_offset : Optional[np.number]
+        valid maximum value
+    target_dtype: Optional[np.dtype]
+        force dtype after scalling/offseting
+
+    Returns
+    -------
+    da.Array
+    """
+
+    try:
+        # apply scale factor if present
+        if scale_factor is not None:  # for these 0 is also ignored
+            data = da.multiply(data, scale_factor)
+
+        # apply offset if present
+        if add_offset is not None:
+            data = da.add(data, add_offset)
+
+        # make sure the scaled data has the target_dtype if present
+        if target_dtype is not None:
+            data = data.astype(target_dtype)
+
+        return data
+    except Exception as e:
+        raise ScalingError(f"{e}")
+
+
+def scale_val(
+    val: np.number,
+    scale_factor: Optional[np.number],
+    add_offset: Optional[np.number],
+    target_dtype: np.dtype,
+) -> np.number:
+    """
+    Scale and/or offset a numpy number
+
+    Parameters
+    ----------
+    data : da.Array
+        dask array to mask
+    scale_factor : Optional[np.number]
+        valid minimum value
+    add_offset : Optional[np.number]
+        valid maximum value
+    target_dtype: Optional[np.dtype]
+        force dtype after scalling/offseting
+
+    Returns
+    -------
+    np.number
+    """
+
+    try:
+        # apply scale factor if present
+        if scale_factor is not None:  # for these 0 is also ignored
+            val = np.multiply(val, scale_factor)
+
+        # apply offset if present
+        if add_offset is not None:
+            val = np.add(val, add_offset)
+
+        # make sure the scaled val has the target_dtype if present
+        if target_dtype is not None:
+            val = val.astype(target_dtype)
+
+        return val
+    except Exception as e:
+        raise ScalingError(f"{e}")
+
+
+def unscale_array(
+    data: da.Array,
+    scale_factor: Optional[np.number],
+    add_offset: Optional[np.number],
+    target_dtype: Optional[np.dtype],
+) -> da.Array:
+    """
+    Un-scale and/or un-offset a dask array
+
+    Parameters
+    ----------
+    data : da.Array
+        dask array to mask
+    scale_factor : Optional[np.number]
+        valid minimum value
+    add_offset : Optional[np.number]
+        valid maximum value
+    target_dtype: Optional[np.dtype]
+        force dtype after un-scalling/un-offseting
+
+    Returns
+    -------
+    da.Array
+    """
+
+    try:
+        # unapply offset if present
+        if add_offset is not None:
+            data = da.subtract(data, add_offset)
+
+        # unapply scale factor if present
+        if scale_factor is not None:  # for these 0 is also ignored
+            data = da.divide(data, scale_factor)
+
+        # make sure the unscaled data has the target_dtype if present
+        if target_dtype is not None:
+            data = data.astype(target_dtype)
+
+        return data
+    except Exception as e:
+        raise ScalingError(f"{e}")
+
+
+def unscale_val(
+    val: np.number,
+    scale_factor: Optional[np.number],
+    add_offset: Optional[np.number],
+    target_dtype: np.dtype,
+) -> np.number:
+    """
+    Scale and/or offset a numpy number
+
+    Parameters
+    ----------
+    data : da.Array
+        dask array to mask
+    scale_factor : Optional[np.number]
+        valid minimum value
+    add_offset : Optional[np.number]
+        valid maximum value
+    target_dtype: Optional[np.dtype]
+        force dtype after scalling/offseting
+
+    Returns
+    -------
+    np.number
+    """
+
+    try:
+        # apply offset if present
+        if add_offset is not None:
+            val = np.subtract(val, add_offset)
+
+        # apply scale factor if present
+        if scale_factor is not None:  # for these 0 is also ignored
+            val = np.divide(val, scale_factor)
+
+        # make sure the unscaled val has the target_dtype if present
+        if target_dtype is not None:
+            val = val.astype(target_dtype)
+
+        return val
+    except Exception as e:
+        raise ScalingError(f"{e}")
+
 
 def mask_scaled(var: "EOVariable", scale_and_mask: bool = True) -> "EOVariable":
     """Mask invalid data on already scaled variable."""
@@ -30,12 +241,14 @@ def apply_mask_and_scale(var: "EOVariable", default_scaled: bool = False, scale_
 
     from eopf.product import EOVariable
 
+    if np.issubdtype(var.dtype, np.string_):
+        return var
     mask_info = EOVarScaleMaskConfig(var, default_scaled)
     if not scale_and_mask:
         mask_info.is_scaled = mask_info.is_scaled
         return var
 
-    var_data = mask_array(var.data, mask_info)
+    var_data = 0
     new_attrs = copy.deepcopy(var.attrs)
     if not mask_info.is_scaled:
         var_data = scale_array(var_data, mask_info)
@@ -87,41 +300,33 @@ def unscale_and_fill(var: "EOVariable", default_scaled: bool = True, trim_privat
     return output_var
 
 
-def mask_array(var_data: da.Array, mask_info: "EOVarScaleMaskConfig") -> da.Array:
-    """if valid_min or valid max is given but no fill values send exception"""
-    if (mask_info.valid_min is not None or mask_info.valid_max is not None) and mask_info.fill_value is None:
-        raise Exception("Can't have a valid_min/valid_max without a fill value")
-    """Estimate mask and apply it to var_data."""
-    mask = False  # true for indexes out of bounds
-    if mask_info.valid_min is not None:  # For these one we consider 0 as a valid valid_min/max
-        mask = da.logical_or(mask, var_data < mask_info.valid_min)
-    if mask_info.valid_max is not None:
-        mask = da.logical_or(mask, var_data > mask_info.valid_max)
-    # Special cases for fill_value that are incompatible with the valid_min/max exclusion.
-    if mask_info.fill_value is not None:
-        try:
-            is_nan_fill_value = np.isnan(mask_info.fill_value)
-        except TypeError:
-            is_nan_fill_value = False  # isnan not suported on this dtype -> dtype don't conta.
-        if is_nan_fill_value:
-            mask = da.logical_or(mask, da.isnan(var_data))  # The == would return false with NaN
-        # TODO: investigate why was if np.issubdtype(type, np.character) ?:
-        else:
-            mask = da.logical_or(mask, var_data == mask_info.fill_value)
+# def mask_array(var_data: da.Array, mask_info: "EOVarScaleMaskConfig") -> da.Array:
+#     """if valid_min or valid max is given but no fill values send exception"""
+#     if (mask_info.valid_min is not None or mask_info.valid_max is not None) and mask_info.fill_value is None:
+#         raise Exception("Can't have a valid_min/valid_max without a fill value")
+#     """Estimate mask and apply it to var_data."""
+#     mask = False  # true for indexes out of bounds
+#     if mask_info.valid_min is not None:  # For these one we consider 0 as a valid valid_min/max
+#         mask = da.logical_or(mask, var_data < mask_info.valid_min)
+#     if mask_info.valid_max is not None:
+#         mask = da.logical_or(mask, var_data > mask_info.valid_max)
+#     # Special cases for fill_value that are incompatible with the valid_min/max exclusion.
+#     if mask_info.fill_value is not None:
+#         try:
+#             is_nan_fill_value = np.isnan(mask_info.fill_value)
+#         except TypeError:
+#             is_nan_fill_value = False  # isnan not suported on this dtype -> dtype don't conta.
+#         if is_nan_fill_value:
+#             mask = da.logical_or(mask, da.isnan(var_data))  # The == would return false with NaN
+#         # TODO: investigate why was if np.issubdtype(type, np.character) ?:
+#         else:
+#             mask = da.logical_or(mask, var_data == mask_info.fill_value)
 
-    if mask is not False:
-        var_data = da.ma.masked_array(var_data, mask, fill_value=mask_info.fill_value, dtype=var_data.dtype)
-    else:
-        var_data = da.asarray(var_data, dtype=var_data.dtype)  # force data array kind to dask array
-    return var_data
-
-
-def scale_array(var_data: da.Array, mask_info: "EOVarScaleMaskConfig") -> da.Array:
-    if mask_info.scale:  # for these 0 is also ignored
-        var_data = da.multiply(var_data, mask_info.scale)
-    if mask_info.offset:
-        var_data = da.add(var_data, mask_info.offset)
-    return var_data
+#     if mask is not False:
+#         var_data = da.ma.masked_array(var_data, mask, fill_value=mask_info.fill_value, dtype=var_data.dtype)
+#     else:
+#         var_data = da.asarray(var_data, dtype=var_data.dtype)  # force data array kind to dask array
+#     return var_data
 
 
 class EOVarScaleMaskConfig:
@@ -209,13 +414,10 @@ class EOVarScaleMaskConfig:
 
     @property
     def target_dtype(self) -> Any:
-        try:
-            return np.dtype(self[self.TARGET_TYPE_ATTR])
-        except KeyError:
-            if not self.is_scaled:
-                return self._eovar.dtype
-            else:
-                return np.intc
+
+        if not self.is_scaled:
+            return self._eovar.dtype
+        return np.dtype(self[self.TARGET_TYPE_ATTR])
 
     @target_dtype.setter
     def target_dtype(self, value: Any) -> Any:

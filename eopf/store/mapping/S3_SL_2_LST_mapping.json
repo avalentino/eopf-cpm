@@ -91,7 +91,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -1000000,
+                "Fill_Value": -1000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -121,7 +121,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -5000000,
+                "Fill_Value": -5000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -151,7 +151,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                 "scale_factor": 1.0,
@@ -182,7 +182,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -2147483648,
+                "Fill_Value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -213,7 +213,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -2147483648,
+                "Fill_Value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -244,7 +244,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "short_name": "x_tp",
                 "dimensions": "rows_tp columns_tp",
@@ -270,7 +269,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "short_name": "y_tp",
                 "dimensions": "rows_tp columns_tp",
@@ -296,7 +294,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "latitude of detector FOV centre on the earth's surface",
                 "standard_name": "latitude",
                 "short_name": "latitude_tp",
@@ -325,7 +322,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "longitude of detector FOV centre on the earth's surface",
                 "standard_name": "longitude",
                 "short_name": "longitude_tp",
@@ -370,7 +366,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -1000000,
+                "Fill_Value": -1000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "short_name": "x_orphan_in",
@@ -400,7 +396,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -5000000,
+                "Fill_Value": -5000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "short_name": "y_orphan_in",
@@ -430,7 +426,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                 "scale_factor": 1.0,
@@ -461,7 +457,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -2147483648,
+                "Fill_Value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -492,7 +488,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -2147483648,
+                "Fill_Value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -679,7 +675,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.5,
                 "long_name": "probability of cloud in pixel (dual view)",
                 "short_name": "probability_cloud_dual_in",
@@ -708,7 +704,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.5,
                 "long_name": "probability of cloud in pixel (single view)",
                 "short_name": "probability_cloud_single_in",
@@ -925,7 +921,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "satellite azimuth angle",
                 "standard_name": "sensor_azimuth_angle",
                 "short_name": "sat_azimuth_tn",
@@ -953,7 +948,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "distance from satellite to surface",
                 "short_name": "sat_path_tn",
                 "dimensions": "rows_tn columns_tn",
@@ -980,7 +974,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "satellite zenith angle",
                 "standard_name": "sensor_zenith_angle",
                 "short_name": "sat_zenith_tn",
@@ -1008,7 +1001,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "solar azimuth angle",
                 "standard_name": "solar_azimuth_angle",
                 "short_name": "solar_azimuth_tn",
@@ -1036,7 +1028,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "distance from sun to surface",
                 "short_name": "solar_path_tn",
                 "dimensions": "rows_tn columns_tn",
@@ -1063,7 +1054,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "solar zenith angle",
                 "standard_name": "solar_zenith_angle",
                 "short_name": "solar_zenith_tn",
@@ -1091,7 +1081,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": 255,
+                "Fill_Value": 255,
                 "long_name": "gridded pixel detector number",
                 "short_name": "detector_in",
                 "dimensions": "rows_in columns_in",
@@ -1117,7 +1107,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": 65535,
+                "Fill_Value": 65535,
                 "long_name": "gridded pixel number",
                 "short_name": "pixel_in",
                 "dimensions": "rows_in columns_in",
@@ -1143,7 +1133,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": 65535,
+                "Fill_Value": 65535,
                 "long_name": "pixel scan number",
                 "short_name": "scan_in",
                 "dimensions": "rows_in columns_in",
@@ -1169,7 +1159,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": 255,
+                "Fill_Value": 255,
                 "long_name": "gridded pixel detector number",
                 "short_name": "detector_orphan_in",
                 "dimensions": "rows_in orphan_pixels_in",
@@ -1194,7 +1184,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": 65535,
+                "Fill_Value": 65535,
                 "long_name": "gridded pixel number",
                 "short_name": "pixel_orphan_in",
                 "dimensions": "rows_in orphan_pixel_in",
@@ -1219,7 +1209,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": 65535,
+                "Fill_Value": 65535,
                 "long_name": "pixel scan number",
                 "short_name": "scan_orphan_in",
                 "dimensions": "rows_in orphan_pixel_in",
@@ -1244,7 +1234,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "gridded locally correlated LST uncertainties due to atmospheric fit",
                 "scale_factor": 0.002,
@@ -1274,7 +1264,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "gridded locally correlated LST uncertainties due to geolocation",
                 "scale_factor": 0.002,
@@ -1304,7 +1294,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "gridded locally correlated LST uncertainties due to fractional vegetation",
                 "scale_factor": 0.002,
@@ -1334,7 +1324,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "gridded locally correlated LST uncertainties from pre-launch calibration",
                 "scale_factor": 0.002,
@@ -1364,7 +1354,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "gridded uncorrelated LST uncertainties from on-board calibration",
                 "scale_factor": 0.002,
@@ -1394,7 +1384,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "gridded large systematic LST uncertainties",
                 "scale_factor": 0.002,
@@ -1424,7 +1414,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "ungridded locally correlated LST uncertainties due to atmospheric fit",
                 "scale_factor": 0.002,
@@ -1454,7 +1444,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "ungridded locally correlated LST uncertainties due to geolocation",
                 "scale_factor": 0.002,
@@ -1484,7 +1474,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "ungridded locally correlated LST uncertainties due to fractional vegetation",
                 "scale_factor": 0.002,
@@ -1514,7 +1504,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "ungridded locally correlated LST uncertainties from pre-lauch calibration",
                 "scale_factor": 0.002,
@@ -1544,7 +1534,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "ungridded uncorrelated LST uncertainties from on-board calibration",
                 "scale_factor": 0.002,
@@ -1574,7 +1564,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "ungridded large systematic LST uncertainties",
                 "scale_factor": 0.002,
@@ -1604,7 +1594,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "Gridded Normalized Difference Vegetation Index",
                 "scale_factor": 5e-05,
@@ -1635,7 +1625,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 30.0,
                 "long_name": "Gridded Total Column Water Vapour",
                 "scale_factor": 0.001,
@@ -1748,7 +1738,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.5,
                 "long_name": "gridded fractional vegetation cover",
                 "scale_factor": 2e-05,
@@ -1779,7 +1769,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "Ungridded Normalized Difference Vegetation Index",
                 "scale_factor": 5e-05,
@@ -1809,7 +1799,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 30.0,
                 "long_name": "Ungridded Total Column Water Vapour",
                 "scale_factor": 0.001,
@@ -1866,7 +1856,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.5,
                 "long_name": "ungridded fractional vegetation cover",
                 "scale_factor": 2e-05,
@@ -1889,7 +1879,7 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "long_name": "synoptic times of time series meteo fields",
                 "standard_name": "time",
                 "short_name": "t_series",
@@ -1925,7 +1915,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "fractional cloud cover from ECMWF parameter 164 at synoptic time",
                 "standard_name": "cloud_area_fraction",
                 "short_name": "cloud_fraction_tp",
@@ -1964,7 +1953,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "2m dew point from ECMWF parameter 168 at synoptic time",
                 "standard_name": "dew_point_temperature",
                 "short_name": "dew_point_tp",
@@ -1994,7 +1982,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "east-west integrated surface wind stress from ECMWF parameter 180 at synoptic times",
                 "short_name": "east_west_stress_tp",
                 "dimensions": "t_series rows_tp columns_tp",
@@ -2023,7 +2010,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "integrated surface latent heat flux from ECMWF parameter 147 at synoptic times",
                 "short_name": "latent_heat_tp",
                 "dimensions": "t_series rows_tp columns_tp",
@@ -2052,7 +2038,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "north-south integrated surface wind stress from ECMWF parameter 181 at synoptic times",
                 "short_name": "north_south_stress_tp",
                 "dimensions": "t_series rows_tp columns_tp",
@@ -2088,7 +2073,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "sea ice fraction from ECMWF parameter 31 at synoptic time",
                 "standard_name": "sea_ice_area_fraction",
                 "short_name": "sea_ice_fraction_tp",
@@ -2124,7 +2108,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "sea surface temperature from ECMWF parameter 34 at synoptic time",
                 "standard_name": "sea_surface_temperature",
                 "short_name": "sea_surface_temperature_tp",
@@ -2154,7 +2137,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "integrated surface sensible heat flux from ECMWF parameter 146 at synoptic times",
                 "short_name": "sensible_heat_tp",
                 "dimensions": "t_series rows_tp columns_tp",
@@ -2190,7 +2172,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "skin temperature from ECMWF parameter 235 at synoptic time",
                 "standard_name": "surface_temperature",
                 "short_name": "skin_temperature_tp",
@@ -2227,7 +2208,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "snow albedo from ECMWF parameter 32 at synoptic time",
                 "standard_name": "surface_albedo_assuming_deep_snow",
                 "short_name": "snow_albedo_tp",
@@ -2263,7 +2243,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "snow liquid water equivalent thickness from ECMWF parameter 141 at synoptic time",
                 "standard_name": "lwe_thickness_of_surface_snow_amount",
                 "short_name": "snow_depth_tp",
@@ -2300,7 +2279,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "volumetric soil water layer 1 from ECMWF parameter 39 at synoptic time",
                 "standard_name": "lwe_thickness_of_moisture_content_of_soil_layer",
                 "short_name": "soil_wetness_tp",
@@ -2330,7 +2308,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "integrated surface solar radiation from ECMWF parameter 176 at synoptic times",
                 "short_name": "solar_radiation_tp",
                 "dimensions": "t_series rows_tp columns_tp",
@@ -2350,7 +2327,7 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "long_name": "atmospheric pressure level coordinates",
                 "standard_name": "air_pressure",
                 "short_name": "p_atmos",
@@ -2388,7 +2365,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "specific humidity vertical profile from ECMWF parameter 133 at synoptic time",
                 "standard_name": "specific_humidity",
                 "short_name": "specific_humidity_tp",
@@ -2425,7 +2401,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "surface atmospheric pressure from ECMWF parameter 134 at synoptic time",
                 "standard_name": "surface_air_pressure",
                 "short_name": "surface_pressure_tp",
@@ -2464,7 +2439,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "atmospheric temperature vertical profile from ECMWF parameter 130 at synoptic time",
                 "standard_name": "air_temperature",
                 "short_name": "temperature_profile_tp",
@@ -2504,7 +2478,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "2m air temperature from ECMWF parameter 167 at synoptic time",
                 "standard_name": "air_temperature",
                 "short_name": "temperature_tp",
@@ -2534,7 +2507,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "integrated surface thermal radiation from ECMWF parameter 177 at synoptic times",
                 "short_name": "thermal_radiation_tp",
                 "dimensions": "t_series rows_tp columns_tp",
@@ -2570,7 +2542,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "total atmospheric column ozone from ECMWF parameter 206 at synoptic time",
                 "standard_name": "atmosphere_mass_content_of_ozone",
                 "short_name": "total_column_ozone_tp",
@@ -2607,7 +2578,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "total column water vapour from ECMWF parameter 137 at synoptic time",
                 "standard_name": "atmosphere_water_vapor_content",
                 "short_name": "total_column_water_vapour_tp",
@@ -2646,7 +2616,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "10m U wind component from ECMWF parameter 165 at synoptic times",
                 "standard_name": "eastward_wind",
                 "short_name": "u_wind_tp",
@@ -2685,7 +2654,6 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "10m V wind component from ECMWF parameter 166 at synoptic times",
                 "standard_name": "northward_wind",
                 "short_name": "v_wind_tp",
@@ -2713,7 +2681,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 290.0,
                 "long_name": "gridded land surface temperature",
                 "scale_factor": 0.002,
@@ -2745,7 +2713,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "gridded land surface temperature estimated total uncertainty",
                 "short_name": "lst_uncertainty",
@@ -2815,7 +2783,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 290.0,
                 "long_name": "ungridded land surface temperature",
                 "scale_factor": 0.002,
@@ -2846,7 +2814,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "ungridded land surface temperature estimated total uncertainty",
                 "short_name": "lst_uncertainty_orphan",
@@ -2912,7 +2880,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": 65535,
+                "Fill_Value": 65535,
                 "long_name": "scan number of the first nadir scan contributing to each line",
                 "short_name": "nadir_first_scan_i",
                 "dimensions": "rows_in",
@@ -2937,7 +2905,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": 65535,
+                "Fill_Value": 65535,
                 "long_name": "scan number of the last nadir scan contributing to each line",
                 "short_name": "nadir_last_scan_i",
                 "dimensions": "rows_in",
@@ -2962,7 +2930,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -9223372036854775808,
+                "Fill_Value": -9223372036854775808,
                 "long_name": "time at SCANSYNC of the last scan contributing to each nadir image row",
                 "standard_name": "time",
                 "short_name": "nadir_maximal_ts_i",
@@ -2987,7 +2955,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -9223372036854775808,
+                "Fill_Value": -9223372036854775808,
                 "long_name": "time at SCANSYNC of the first scan contributing to each nadir image row",
                 "standard_name": "time",
                 "short_name": "nadir_minimal_ts_i",
@@ -3012,7 +2980,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": 65535,
+                "Fill_Value": 65535,
                 "long_name": "scan number of the first oblique scan contributing to each line",
                 "short_name": "oblique_first_scan_i",
                 "dimensions": "rows_io",
@@ -3037,7 +3005,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": 65535,
+                "Fill_Value": 65535,
                 "long_name": "scan number of the last oblique scan contributing to each line",
                 "short_name": "oblique_last_scan_i",
                 "dimensions": "rows_io",
@@ -3062,7 +3030,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -9223372036854775808,
+                "Fill_Value": -9223372036854775808,
                 "long_name": "time at SCANSYNC of the last scan contributing to each oblique image row",
                 "standard_name": "time",
                 "short_name": "oblique_maximal_ts_i",
@@ -3087,7 +3055,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -9223372036854775808,
+                "Fill_Value": -9223372036854775808,
                 "long_name": "time at SCANSYNC of the first scan contributing to each oblique image row",
                 "standard_name": "time",
                 "short_name": "oblique_minimal_ts_i",
@@ -3112,7 +3080,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -9223372036854775808,
+                "Fill_Value": -9223372036854775808,
                 "long_name": "time at which the sub-satellite point crosses the image row",
                 "standard_name": "time",
                 "units": "microseconds since 2000-01-01T00:00:00Z",

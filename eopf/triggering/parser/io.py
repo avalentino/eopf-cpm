@@ -7,6 +7,7 @@ from eopf.product import EOProduct
 from eopf.store import EOProductStore
 from eopf.store.store_factory import EOStoreFactory
 
+from ...common.constants import OpeningMode
 from .general import EOTriggeringKeyParser
 
 
@@ -123,11 +124,11 @@ class EOIOParser(EOTriggeringKeyParser):
     OPTIONAL_KEYS = ("output_product", "modification_mode")
 
     @property
-    def modif_mode_mapping(self) -> dict[ModificationMode, str]:
+    def modif_mode_mapping(self) -> dict[ModificationMode, OpeningMode]:
         return {
-            ModificationMode.INPLACE: "r+",
-            ModificationMode.READONLY: "r",
-            ModificationMode.NEWPRODUCT: "r",
+            ModificationMode.INPLACE: OpeningMode.UPDATE,
+            ModificationMode.READONLY: OpeningMode.OPEN,
+            ModificationMode.NEWPRODUCT: OpeningMode.OPEN,
         }
 
     def _parse(self, data_to_parse: Any, **kwargs: Any) -> Any:

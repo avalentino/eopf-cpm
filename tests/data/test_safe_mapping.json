@@ -1,6 +1,6 @@
 {
   "recognition": {
-    "filename_pattern": "test.*test",
+    "filename_pattern": "test.*SAFE",
     "product_type": "test_type",
     "product_type_pattern": "test"
   },

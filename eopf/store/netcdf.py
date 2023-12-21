@@ -4,8 +4,10 @@ from typing import TYPE_CHECKING, Any, Iterator, Optional
 
 from eopf.accessor.abstract import EOAccessor
 from eopf.accessor.netcdf_accessors import EONetCDFAccessor
+from eopf.common import file_utils
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import StoreNotOpenError
+from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
 from eopf.formatting.decorators import (
     formatable_method,
     reverse_formatable_method,
@@ -37,6 +39,9 @@ class EONetCDFStore(EOProductStore):
     url: str
         path url or the target store
     """
+
+    URL_VALIDITY_DESCRIPTION = "filename with .nc or .nc.zip extension"
+    PRODUCT_VALIDITY_DESCRIPTION = "File with .nc extension of file with .nc.zip extension"
 
     # docstr-coverage: inherited
     def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
@@ -75,6 +80,10 @@ class EONetCDFStore(EOProductStore):
 
     # docstr-coverage: inherited
     def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":
+        if mode == OpeningMode.CREATE and self.guess_can_read(self.url, **kwargs):
+            raise EOStoreProductAlreadyExistsError(
+                f"Product {self.url} already exists and open mode doesn't allow overwriting",
+            )
         self._sub_accessor = EONetCDFAccessor(self.url)
         if self._sub_accessor is None:
             raise Exception(f"Unable to create netcdf accessor on {self.url}")
@@ -109,5 +118,26 @@ class EONetCDFStore(EOProductStore):
 
     # docstr-coverage: inherited
     @staticmethod
-    def guess_can_read(file_path: str) -> bool:
-        return pathlib.Path(file_path).suffix in [".nc"]
+    def guess_can_read(file_path: str, storage_options: Optional[dict[str, Any]] = None) -> bool:
+        tmp_path: pathlib.Path = pathlib.Path(file_path)
+        if tmp_path.suffixes is not None and ".nc" in tmp_path.suffixes and tmp_path.suffix in [".nc", ".zip"]:
+            dict_storage = dict()
+            if storage_options:
+                dict_storage = storage_options
+            if not file_utils.exists(file_path, **dict_storage):
+                return False
+            if tmp_path.suffix == ".zip":
+                if not file_utils.is_file(file_path, **dict_storage):
+                    return False
+            else:
+                if not file_utils.is_file(file_path, **dict_storage):
+                    return False
+        else:
+            return False
+        # No reason found not to be able to read it
+        return True
+
+    @staticmethod
+    def is_valid_url(file_path: str) -> bool:
+        tmp_path: pathlib.Path = pathlib.Path(file_path)
+        return tmp_path.suffixes is not None and ".nc" in tmp_path.suffixes and tmp_path.suffix in [".nc", ".zip"]

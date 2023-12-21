@@ -36,3 +36,11 @@ class LoggingDictConfigurationIsNotValid(Warning):
 
 class EOPFDeprecated(Warning):
     """When a previous functionality is no longer used"""
+
+
+class MaskingWarning(Warning):
+    """When an warning is issued during the masking of an EOVariable"""
+
+
+class ScalingWarning(Warning):
+    """When an warning is issued during the scaling of an EOVariable"""

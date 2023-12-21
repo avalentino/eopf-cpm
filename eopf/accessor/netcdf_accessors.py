@@ -28,13 +28,7 @@ from eopf.formatting.decorators import (
 )
 from eopf.logging.log import EOLogging
 from eopf.product import EOVariable
-from eopf.product.utils import (
-    EOVarScaleMaskConfig,
-    apply_mask_and_scale,
-    decode_all_attrs,
-    encode_all_attrs,
-    unscale_and_fill,
-)
+from eopf.product.utils import EOVarScaleMaskConfig, decode_all_attrs, encode_all_attrs
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -110,7 +104,7 @@ class EONetCDFAccessor(EOAccessor):
             sub_accessor = self._open_with_zarr(mode, **kwargs)
             if sub_accessor is not None:
                 self._sub_accessor = sub_accessor
-        elif mode == OpeningMode.CREATE:
+        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
             self._sub_accessor = self._open_with_netcdf4py(mode, **kwargs)
         else:
             raise AccessorError(f"Unsupported mode : {mode}")
@@ -416,7 +410,7 @@ class EONetCDFDAttrAccessor(EOAccessor):
             storage_options = kwargs.pop("storage_options", dict())
             self.url = fsspec.open_local(
                 "filecache::" + self.url,
-                mode=mode.value,
+                mode=mode.value.file_opening_mode,
                 s3=storage_options,
                 filecache={"cache_storage": "TMP"},
             )
@@ -515,12 +509,16 @@ class EONetCDFAccessorNCpy(EOAccessor):
         except IndexError as e:  # if key is invalid, netcdf4 raise IndexError ...
             raise KeyError(e)
         attrs = decode_all_attrs(obj.__dict__)
+        if np.issubdtype(obj.dtype, np.string_):
+            # string like objects can not be masked
+            if "_FillValue" in attrs:
+                attrs.pop("_FillValue")
         if self.is_group(key):
             return EOGroup(attrs=attrs)
         raw_eovar = EOVariable(data=obj[:], attrs=attrs, dims=obj.dimensions)
         # manually apply msk and scalling
         # is equivalent to netcdf default mask_and_scale behaviour.
-        return apply_mask_and_scale(raw_eovar, scale_and_mask=self._scale_and_mask)
+        return raw_eovar
 
     def __iter__(self) -> Iterator[str]:
         if self._root is None:
@@ -560,8 +558,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
             # Manually apply scaling and filling for cross compatibility
             # as while very close there are some subtle difference
             # to default behaviours when writing.
-            if self._scale_and_mask:
-                value_conv = unscale_and_fill(value_conv, trim_private=True)
+            value_conv.unscale(scale_apply=self._scale_appy, remove_scale_attrs=False)
             data = value_conv.data
             dtype = value_conv.dtype
             if np.issubdtype(value_conv.dtype, np.character):
@@ -633,7 +630,9 @@ class EONetCDFAccessorNCpy(EOAccessor):
         return itertools.chain(iter(current_node.groups), iter(current_node.variables))
 
     # docstr-coverage: inherited
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, mask_and_scale: bool = True, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self, mode: OpeningMode = OpeningMode.OPEN, mask_apply: bool = True, scale_apply: bool = True, **kwargs: Any
+    ) -> "EOAccessor":
         super().open()
         if self.url.startswith("s3:"):
             # Get a local url to a read only local cache of the s3 file.
@@ -642,7 +641,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
             storage_options = kwargs.pop("storage_options", dict())
             self.url = fsspec.open_local(
                 "filecache::" + self.url,
-                mode.value,
+                mode.value.file_opening_mode,
                 s3=storage_options,
                 filecache={"cache_storage": "TMP"},
             )
@@ -651,14 +650,16 @@ class EONetCDFAccessorNCpy(EOAccessor):
         self.complevel = kwargs.pop("netcdf_comp_level", self.complevel)
         self.shuffle = kwargs.pop("netcdf_shuffle", self.shuffle)
         try:
-            self._root = Dataset(self.url, mode.value, **kwargs)
+            self._root = Dataset(self.url, mode.value.file_opening_mode, **kwargs)
         except PermissionError:
             if pathlib.Path.exists(pathlib.Path(self.url)):
                 self._root = Dataset(self.url, mode="a", **kwargs)
             else:
+                breakpoint()
                 raise FileNotFoundError(self.url)
         self._root.set_auto_maskandscale(False)
-        self._scale_and_mask = mask_and_scale
+        self._mask_apply = mask_apply
+        self._scale_appy = scale_apply
         return self
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}, data_type: Any = int) -> None:

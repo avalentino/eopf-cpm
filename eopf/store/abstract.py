@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, Any, Iterator, Optional, Type
 
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import StoreNotOpenError
+from eopf.exceptions.errors import EOStoreInvalidPathError
 from eopf.exceptions.warnings import AlreadyOpen, StoreNotOpen
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -38,6 +39,9 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         url to the target store
     """
 
+    URL_VALIDITY_DESCRIPTION = ""
+    PRODUCT_VALIDITY_DESCRIPTION = ""
+
     sep: str = "/"
     # attrs used for conveting form zarr to safe
     _reconversion_attrs: Any = None
@@ -57,6 +61,11 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         self.url = url
         self._status = StorageStatus.CLOSE
         self._mode: Optional[OpeningMode] = None
+        if not self.is_valid_url(url):
+            raise EOStoreInvalidPathError(
+                f"{url} is no a valid filename for store {self.__class__.__name__}"
+                f", check filename and extension, requested : {self.URL_VALIDITY_DESCRIPTION}",
+            )
 
     def __del__(self) -> None:
         if self._status != StorageStatus.CLOSE:
@@ -125,6 +134,23 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
 
         See Also
         --------
+        """
+
+    @abstractmethod
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
+        """Update attrs in the store
+
+        Parameters
+        ----------
+        group_path: str
+            path of the object to write attributes
+        attrs: MutableMapping[str, Any], optional
+            dict like representation of attributes to write
+
+        Raises
+        ------
+        StoreNotOpenError
+            If the store is closed
         """
 
     def close(self) -> None:
@@ -229,11 +255,12 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         return self._status
 
     @staticmethod
-    def guess_can_read(file_path: str) -> bool:
+    def guess_can_read(file_path: str, storage_options: Optional[dict[str, Any]] = None) -> bool:
         """The given file path is readable or not by this store
 
         Parameters
         ----------
+        storage_options
         file_path: str
             File path to check
 
@@ -243,22 +270,20 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         """
         return False
 
-    @abstractmethod
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
-        """Update attrs in the store
-
+    @staticmethod
+    def is_valid_url(file_path: str) -> bool:
+        """
+        Test if it is a valid path to write a product
         Parameters
         ----------
-        group_path: str
-            path of the object to write attributes
-        attrs: MutableMapping[str, Any], optional
-            dict like representation of attributes to write
+        file_path : path to test
 
-        Raises
-        ------
-        StoreNotOpenError
-            If the store is closed
+        Returns
+        -------
+        yes or not the path is a valid filename. Default all invalid
+
         """
+        return False
 
 
 class EOReadOnlyStore(EOProductStore, ABC):

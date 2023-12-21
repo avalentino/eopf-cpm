@@ -225,7 +225,8 @@
                     "dimensions": "detector",
                     "dtype": "<u1",
                     "valid_min": 1,
-                    "valid_max": 12
+                    "valid_max": 12,
+                    "Fill_Value": 0
                 }
             }
         },
@@ -287,14 +288,11 @@
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -318,14 +316,11 @@
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -349,14 +344,11 @@
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -380,14 +372,11 @@
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -411,14 +400,11 @@
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -442,14 +428,11 @@
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -473,14 +456,11 @@
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -504,14 +484,11 @@
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -535,14 +512,11 @@
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -566,14 +540,11 @@
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -597,14 +568,11 @@
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -627,14 +595,11 @@
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-3,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -658,14 +623,11 @@
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
                     "units": "cm",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-3,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -687,14 +649,11 @@
                     "short_name": "scl_60m",
                     "dtype": "<u1",
                     "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m",                    "_FillValue": 0,
+                    "coordinates": "y_60m x_60m",                    "Fill_Value": 0,
                     "scale_factor": 1,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -718,14 +677,11 @@
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -749,14 +705,11 @@
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -780,14 +733,11 @@
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -811,14 +761,11 @@
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -842,14 +789,11 @@
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -873,14 +817,11 @@
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -904,14 +845,11 @@
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -935,14 +873,11 @@
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -966,14 +901,11 @@
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -997,14 +929,11 @@
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -1027,14 +956,11 @@
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-3,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -1058,14 +984,11 @@
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
                     "units": "cm",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-3,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -1088,14 +1011,11 @@
                     "dtype": "<u1",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -1118,14 +1038,11 @@
                     "dtype": "<u2",
                     "dimensions": "y_10m x_10m",
                     "coordinates": "y_10m x_10m",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-3,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -1149,14 +1066,11 @@
                     "dimensions": "y_10m x_10m",
                     "coordinates": "y_10m x_10m",
                     "units": "cm",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-3,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -1180,14 +1094,11 @@
                     "dimensions": "y_10m x_10m",
                     "coordinates": "y_10m x_10m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -1211,14 +1122,11 @@
                     "dimensions": "y_10m x_10m",
                     "coordinates": "y_10m x_10m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -1242,14 +1150,11 @@
                     "dimensions": "y_10m x_10m",
                     "coordinates": "y_10m x_10m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -1273,14 +1178,11 @@
                     "dimensions": "y_10m x_10m",
                     "coordinates": "y_10m x_10m",
                     "units": "digital_counts",
-                    "_FillValue": 0,
+                    "Fill_Value": 0,
                     "scale_factor": 1e-4,
                     "add_offset": 0,
                     "valid_min": 1,
-                    "valid_max": 65535,
-                    "_io_config": {
-                        "masked_and_scaled": false
-                    }
+                    "valid_max": 65535
                 }
             }
         },
@@ -1301,7 +1203,8 @@
                     "coordinates": "y_20m x_20m",
                     "units": "percentage",
                     "valid_min": 0,
-                    "valid_max": 100
+                    "valid_max": 100,
+                    "Fill_Value": 101
                 },
                 "dimensions": [
                     "y_20m",
@@ -1326,7 +1229,8 @@
                     "coordinates": "y_60m x_60m",
                     "units": "percentage",
                     "valid_min": 0,
-                    "valid_max": 100
+                    "valid_max": 100,
+                    "Fill_Value": 101
                 },
                 "dimensions": [
                     "y_60m",
@@ -1351,7 +1255,8 @@
                     "coordinates": "y_20m x_20m",
                     "units": "percentage",
                     "valid_min": 0,
-                    "valid_max": 100
+                    "valid_max": 100,
+                    "Fill_Value": 101
                 },
                 "dimensions": [
                     "y_20m",
@@ -1376,7 +1281,8 @@
                     "coordinates": "y_60m x_60m",
                     "units": "percentage",
                     "valid_min": 0,
-                    "valid_max": 100
+                    "valid_max": 100,
+                    "Fill_Value": 0
                 },
                 "dimensions": [
                     "y_60m",

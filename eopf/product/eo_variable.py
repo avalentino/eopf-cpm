@@ -343,7 +343,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         if mask_apply is None:
             eopf_config = EOConfiguration()
-            mask_apply = eopf_config.get_or_throw("product_mask_apply")
+            mask_apply = eopf_config.get("product__mask_apply")
 
         if not mask_apply:
             warn("Masking not applied: mask_apply is False", MaskingWarning)
@@ -416,7 +416,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         if scale_apply is None:
             eopf_config = EOConfiguration()
-            scale_apply = eopf_config.get_or_throw("product_scale_apply")
+            scale_apply = eopf_config.get("product__scale_apply")
 
         if not scale_apply:
             # no scaling applied
@@ -505,7 +505,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         if scale_apply is None:
             eopf_config = EOConfiguration()
-            scale_apply = eopf_config.get_or_throw("product_scale_apply")
+            scale_apply = eopf_config.get("product__scale_apply")
 
         if not scale_apply:
             # no unscaling applied

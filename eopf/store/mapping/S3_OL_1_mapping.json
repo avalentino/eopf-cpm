@@ -232,7 +232,7 @@
                 "_FillValue": -2147483648,
                 "long_name": "latitude of tie points",
                 "short_name": "tp_latitude",
-                "dimensions": "tp_rows tp_columns"
+                "dimensions": "tp_rows tp_columns",
                 "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
@@ -3055,7 +3055,7 @@
                 "long_name": "resampling along-track frame offset",
                 "short_name": "frame_offset",
                 "dimensions": "detectors",
-                "dtype": "<i1", 
+                "dtype": "<i1",
                 "valid_max": 15,
                 "valid_min": -15
             }

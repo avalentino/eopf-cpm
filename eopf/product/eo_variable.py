@@ -31,7 +31,7 @@ from eopf.product.eo_object import DIMENSIONS_NAME, EOObject
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_group import EOGroup
 
-from eopf.config.conf import EOPFConfiguration
+from eopf.config.config import EOConfiguration
 from eopf.exceptions.warnings import MaskingWarning, ScalingWarning
 
 # EOVar attr names
@@ -342,7 +342,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             return
 
         if mask_apply is None:
-            eopf_config = EOPFConfiguration()
+            eopf_config = EOConfiguration()
             mask_apply = eopf_config.get_or_throw("product_mask_apply")
 
         if not mask_apply:
@@ -415,7 +415,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             return
 
         if scale_apply is None:
-            eopf_config = EOPFConfiguration()
+            eopf_config = EOConfiguration()
             scale_apply = eopf_config.get_or_throw("product_scale_apply")
 
         if not scale_apply:
@@ -504,7 +504,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             return
 
         if scale_apply is None:
-            eopf_config = EOPFConfiguration()
+            eopf_config = EOConfiguration()
             scale_apply = eopf_config.get_or_throw("product_scale_apply")
 
         if not scale_apply:

@@ -66,6 +66,7 @@ VALID_ATTRS = [
     FLAG_VALUES,
     FLAG_MEANINGS,
     DIMENSIONS,
+    "_ARRAY_DIMENSIONS",  # this is a temporary fix, to be replaced with dimension attrs
 ]
 
 

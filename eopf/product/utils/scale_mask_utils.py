@@ -126,7 +126,7 @@ def scale_val(
 
         # make sure the scaled val has the target_dtype if present
         if target_dtype is not None:
-            val = val.astype(target_dtype)
+            val = np.dtype(target_dtype).type(val)
 
         return val
     except Exception as e:
@@ -212,7 +212,7 @@ def unscale_val(
 
         # make sure the unscaled val has the target_dtype if present
         if target_dtype is not None:
-            val = val.astype(target_dtype)
+            val = np.dtype(target_dtype).type(val)
 
         return val
     except Exception as e:

@@ -167,7 +167,7 @@ def test_reverse_conv(value_and_types):
     # check if conversion is performed according to given data (int -> np.int64, float -> np.float64)
     assert np.issubdtype(type(converted_value), data_type)
     # check if converted data type is changed and not match with old one
-    assert type(converted_value) != current_type
+    assert type(converted_value) is not current_type
 
 
 @pytest.mark.unit

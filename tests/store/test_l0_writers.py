@@ -54,19 +54,17 @@ def test_s3_l0_writers(OUTPUT_DIR):
                     "instrument_configuration_id": [1],
                     "PRODUCT": {"properties": {"providers": [{"name": "CS"}, {"name": "CS"}]}},
                     "product_unit": {"type": "L1C"},
-                    "orbit_reference": {
-                        "absolute_pass_number": 128,
-                        "ephemeris": {
-                            "start": {
-                                "UTC": "2021-08-08T01:01:01.888Z",
-                                "position": {"x": 1, "y": 1},
-                                "velocity": {"x": 1, "y": 1},
-                            },
-                            "stop": {
-                                "UTC": "2021-08-08T01:01:01.888Z",
-                                "position": {"x": 1, "y": 1},
-                                "velocity": {"x": 1, "y": 1},
-                            },
+                    "absolute_pass_number": 128,
+                    "ephemeris": {
+                        "start": {
+                            "UTC": "2021-08-08T01:01:01.888Z",
+                            "position": {"x": 1, "y": 1},
+                            "velocity": {"x": 1, "y": 1},
+                        },
+                        "stop": {
+                            "UTC": "2021-08-08T01:01:01.888Z",
+                            "position": {"x": 1, "y": 1},
+                            "velocity": {"x": 1, "y": 1},
                         },
                     },
                 },

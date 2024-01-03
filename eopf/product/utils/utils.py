@@ -143,13 +143,9 @@ def encode_all_attrs(attrs_map: Mapping[str, Any], data_type: Any) -> dict[str, 
         either the attributes as json or the attributes as received
     """
     conv_attr = dict()
-    from eopf.product.utils import EOVarScaleMaskConfig
 
     for attr, attr_value in attrs_map.items():
-        if attr not in EOVarScaleMaskConfig.restricted_attributes():
-            attr_value = encode_attr(attr_value)
-        elif attr == EOVarScaleMaskConfig.FILL_ATTR and type(attr_value) is not data_type:
-            attr_value = reverse_conv(data_type, attr_value)
+        attr_value = encode_attr(attr_value)
         conv_attr[attr] = attr_value
     return conv_attr
 
@@ -376,7 +372,7 @@ def transformation_dimensions(eo_obj: EOObject, parameter: Any) -> EOObject:
 
 def transformation_attributes(eo_obj: EOObject, parameter: Any) -> EOObject:
     """Update the object attributes with the dictionary of attribute parameter"""
-    eo_obj.attrs.update(parameter)
+    eo_obj.update_attrs(parameter)
     return eo_obj
 
 

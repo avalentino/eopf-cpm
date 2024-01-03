@@ -10,7 +10,6 @@ from hypothesis import strategies as st
 
 from eopf.product import EOProduct, EOVariable
 from eopf.product.eo_group import EOGroup
-from eopf.product.utils import EOVarScaleMaskConfig
 from tests.data_retrieval import TEST_DATA_PATH, TEST_ONLY_ONE_PRODUCT
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -131,9 +130,6 @@ def assert_eoobject_equal(
     else:
         attrs1 = obj1.attrs.copy()
         attrs2 = obj2.attrs.copy()
-        for restrict_attr in EOVarScaleMaskConfig.restricted_attributes():
-            attrs1.pop(restrict_attr, None)
-            attrs2.pop(restrict_attr, None)
 
         # the dataset is an attribute used in the conversion process,
         # not an actual attr of the product, case specific for S1 L2
@@ -160,11 +156,21 @@ def assert_eoobject_equal(
 
 def assert_eovariable_equal(variable1: EOVariable, variable2: EOVariable):
     """Check both variables have the same data."""
+    from eopf.product.eo_variable import SCALE_FACTOR
+
     source_data = variable1.data.compute()
     target_data = variable2.data.compute()
 
     # some variable are scalled int (self.scale * int) and can have large atol.
-    atol = max(EOVarScaleMaskConfig(variable1).scale or 1.0e-8, EOVarScaleMaskConfig(variable2).scale or 1.0e-8)
+    if SCALE_FACTOR in variable1.attrs:
+        variable1_scale = variable1.attrs[SCALE_FACTOR]
+    else:
+        variable1_scale = None
+    if SCALE_FACTOR in variable2.attrs:
+        variable2_scale = variable2.attrs[SCALE_FACTOR]
+    else:
+        variable2_scale = None
+    atol = max(variable1_scale or 1.0e-8, variable2_scale or 1.0e-8)
     try:
         if source_data.dtype == np.dtype("datetime64[us]"):
             source_data = source_data.astype("datetime64[s]").astype(np.int32)

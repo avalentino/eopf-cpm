@@ -13,12 +13,7 @@ from eopf.accessor.abstract import EOAccessor
 from eopf.common import file_utils
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import AccessorNotOpenError
-from eopf.product.utils import (
-    EOVarScaleMaskConfig,
-    apply_mask_and_scale,
-    convert_to_native,
-    unscale_and_fill,
-)
+from eopf.product.utils import convert_to_native
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -96,7 +91,8 @@ class EOZarrAccessor(EOAccessor):
         delayed_writing: bool = True,
         zarr_kwargs: Optional[dict[str, Any]] = None,
         dask_kwargs: Optional[dict[str, Any]] = None,
-        mask_and_scale: bool = True,
+        scale_apply: bool = True,
+        mask_apply: bool = True,
         **kwargs: Any,
     ) -> "EOAccessor":
         """Open the file in the given mode
@@ -116,8 +112,10 @@ class EOZarrAccessor(EOAccessor):
             kwargs for zarr library
         dask_kwargs: dict
             kwargs for dask
-        mask_and_scale: bool
-           toggle scaling and masking of read data.
+        mask apply: bool
+           toggle masking of read data.
+        scale_apply: bool
+           toggle scaling of read data.
         **kwargs: Any
             extra kwargs of open on library used.
         """
@@ -146,7 +144,8 @@ class EOZarrAccessor(EOAccessor):
         self._dask_kwargs = dask_kwargs
         self._zarr_kwargs.update(**kwargs)
         self._dask_kwargs.update(**kwargs)
-        self._scale_and_mask = mask_and_scale
+        self._mask_apply = mask_apply
+        self._scale_appy = scale_apply
 
         # test if file exists, reference is a special case with kerchunk
         if mode == OpeningMode.OPEN and not self.url == "reference://":
@@ -174,10 +173,6 @@ class EOZarrAccessor(EOAccessor):
         if self._root is None and len(self._waiting_attrs) > 0:
             raise AccessorNotOpenError("Store must be open before access to it")
         for group_path, attrs in self._waiting_attrs.items():
-            if EOVarScaleMaskConfig.FILL_ATTR in attrs:
-                self._root[group_path].fill_value = convert_to_native(  # type: ignore[index]
-                    attrs[EOVarScaleMaskConfig.FILL_ATTR],
-                )
             self._root[group_path].attrs.update(convert_to_native(attrs))  # type: ignore[index]
         self._delayed_list = []
         self._waiting_attrs = {}
@@ -248,9 +243,7 @@ class EOZarrAccessor(EOAccessor):
         # - read in parallel
         var_data = da.from_zarr(self.url, component=key, storage_options=self._dask_kwargs["storage_options"])
         raw_variable = EOVariable(data=var_data, attrs=obj.attrs)
-        if hasattr(obj, "fill_value"):
-            raw_variable.attrs[EOVarScaleMaskConfig.FILL_ATTR] = obj.fill_value
-        return apply_mask_and_scale(raw_variable, scale_and_mask=self._scale_and_mask)
+        return raw_variable
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
         from ..product import EOGroup, EOVariable
@@ -262,9 +255,7 @@ class EOZarrAccessor(EOAccessor):
             self.write_attrs(key, value.attrs)
         elif isinstance(value, EOVariable):
             # apply scale and offset, convert masked into filled array
-            if self._scale_and_mask:
-                value = unscale_and_fill(value, trim_private=True)
-
+            value.unscale(scale_apply=self._scale_appy, remove_scale_attrs=False)
             dask_array = da.asarray(value.data, dtype=value.dtype)  # .data is generally already a dask array.
             if dask_array.size > 0:
                 # We must use to_zarr for writing on a distributed cluster,

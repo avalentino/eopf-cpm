@@ -115,7 +115,7 @@ class EOMappingFactory:
             product_type = json_mapping_data.get("recognition", {}).get(self.TYPE_RECO)
             if product_type in product_types_availables:
                 self.LOGGER.warning(
-                    f"Found multiple mappings for product type {product_type} for example in {json_mapping_path}"
+                    f"Found multiple mappings for product type {product_type} for example in {json_mapping_path}",
                 )
             else:
                 product_types_availables.append(product_type)

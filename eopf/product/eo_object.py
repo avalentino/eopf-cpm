@@ -173,7 +173,7 @@ class EOObject(EOAbstract):
     def store(self) -> Optional[EOProductStore]:
         return self.product.store if self.parent is not None else None
 
-    def update_attrs(self, attrs: []) -> None:
+    def update_attrs(self, attrs: dict[str, Any]) -> None:
         return self.attrs.update(attrs)
 
     # docstr-coverage: inherited

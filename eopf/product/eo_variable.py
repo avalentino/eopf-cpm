@@ -315,9 +315,9 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     def mask(
         self,
-        valid_min: Optional[np.number] = None,
-        valid_max: Optional[np.number] = None,
-        Fill_Value: Optional[np.number] = None,
+        valid_min: Optional[np.number[Any]] = None,
+        valid_max: Optional[np.number[Any]] = None,
+        Fill_Value: Optional[np.number[Any]] = None,
         mask_apply: Optional[bool] = None,
     ) -> None:
         """
@@ -325,11 +325,11 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         Parameters
         ----------
-        valid_min : Optional[np.number]
+        valid_min : Optional[np.number[Any]]
             valid minimum value
-        valid_max : Optional[np.number]
+        valid_max : Optional[np.number[Any]]
             valid maximum value
-        Fill_Value : Optional[np.number]
+        Fill_Value : Optional[np.number[Any]]
             fill value
         mask_apply : Optional[bool]
             turn masking on or off
@@ -389,23 +389,23 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     def scale(
         self,
-        scale_factor: Optional[np.number] = None,
-        add_offset: Optional[np.number] = None,
+        scale_factor: Optional[np.number[Any]] = None,
+        add_offset: Optional[np.number[Any]] = None,
         scale_apply: Optional[bool] = None,
-        target_dtype: Optional[np.dtype] = None,
+        target_dtype: Optional[np.dtype[Any]] = None,
     ) -> None:
         """
         Scale the data of the current EOVar
 
         Parameters
         ----------
-        scale_factor : Optional[np.number]
+        scale_factor : Optional[np.number[Any]]
             valid minimum value
-        add_offset : Optional[np.number]
+        add_offset : Optional[np.number[Any]]
             valid maximum value
         scale_apply : Optional[bool]
             toggle scaling on or off
-        target_dtype : Optional[np.dtype]
+        target_dtype : Optional[np.dtype[Any]]
             dtype of the scaled data
         """
 
@@ -475,10 +475,10 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     def unscale(
         self,
-        scale_factor: Optional[np.number] = None,
-        add_offset: Optional[np.number] = None,
+        scale_factor: Optional[np.number[Any]] = None,
+        add_offset: Optional[np.number[Any]] = None,
         scale_apply: Optional[bool] = None,
-        target_dtype: Optional[np.dtype] = None,
+        target_dtype: Optional[np.dtype[Any]] = None,
         remove_scale_attrs: bool = True,
     ) -> None:
         """
@@ -486,13 +486,13 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         Parameters
         ----------
-        scale_factor : Optional[np.number]
+        scale_factor : Optional[np.number[Any]]
             valid minimum value
-        add_offset : Optional[np.number]
+        add_offset : Optional[np.number[Any]]
             valid maximum value
         scale_apply : Optional[bool]
             toggle scaling on or off
-        target_dtype : Optional[np.dtype]
+        target_dtype : Optional[np.dtype[Any]]
             dtype of the scaled data
         remove_scale_attrs : bool
             toggle removing scale_factor and add_offset from EOVar attrs
@@ -883,7 +883,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     def has_higher_resolution(self, ref: Optional["EOVariable"]) -> bool:
         return ref is None or (max(self.sizes.values()) > max(ref.sizes.values()))
 
-    def update_attrs(self, attrs: dict[str, Any]):
+    def update_attrs(self, attrs: dict[str, Any]) -> None:
         """Update EOVar attrs and apply masking and scalling if necessary"""
 
         # keep only valid attrs
@@ -958,7 +958,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         return renderer("variable.html", variable=self)
 
-    def _parse_attrs(self, attrs: dict[str, Any]) -> dict[str, Any]:
+    def _parse_attrs(self, attrs: Optional[MutableMapping[str, Any]]) -> dict[str, Any]:
         """Parse attrs to keep only valid ones and allow attrs operations"""
 
         # attrs coming from zarr are read-only

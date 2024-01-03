@@ -62,7 +62,7 @@ class EOAbstract(ABC):  # pragma: no cover
         """
 
     @abstractmethod
-    def update_attrs(self) -> None:
+    def update_attrs(self, attrs: dict[str, Any]) -> None:
         """Update self.attrs"""
 
     @abstractmethod

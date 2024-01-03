@@ -13,7 +13,7 @@ from eopf.accessor.abstract import EOAccessor
 from eopf.common import file_utils
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import AccessorNotOpenError
-from eopf.product.utils import EOVarScaleMaskConfig, convert_to_native
+from eopf.product.utils import convert_to_native
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -173,10 +173,6 @@ class EOZarrAccessor(EOAccessor):
         if self._root is None and len(self._waiting_attrs) > 0:
             raise AccessorNotOpenError("Store must be open before access to it")
         for group_path, attrs in self._waiting_attrs.items():
-            if EOVarScaleMaskConfig.FILL_ATTR in attrs:
-                self._root[group_path].fill_value = convert_to_native(  # type: ignore[index]
-                    attrs[EOVarScaleMaskConfig.FILL_ATTR],
-                )
             self._root[group_path].attrs.update(convert_to_native(attrs))  # type: ignore[index]
         self._delayed_list = []
         self._waiting_attrs = {}

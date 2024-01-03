@@ -28,7 +28,7 @@ from eopf.formatting.decorators import (
 )
 from eopf.logging.log import EOLogging
 from eopf.product import EOVariable
-from eopf.product.utils import EOVarScaleMaskConfig, decode_all_attrs, encode_all_attrs
+from eopf.product.utils import decode_all_attrs, encode_all_attrs
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -529,6 +529,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
     @reverse_formatable_method()
     def __setitem__(self, key: str, value: "EOObject") -> None:
         from eopf.product import EOGroup, EOVariable
+        from eopf.product.eo_variable import FILL_VALUE
 
         if self._root is None:
             raise AccessorNotOpenError("Store must be open before access to it")
@@ -561,6 +562,10 @@ class EONetCDFAccessorNCpy(EOAccessor):
                 data = np.asarray(data, dtype="S")
                 dtype = f"S{dtype.itemsize}"  # type: ignore[union-attr]
             # Create and write EOVariable
+            if FILL_VALUE in value_conv.attrs:
+                fill_value = value_conv.attrs[FILL_VALUE]
+            else:
+                fill_value = None
             variable: Variable = self._root.createVariable(
                 key,
                 dtype,
@@ -568,7 +573,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
                 zlib=self.compression,
                 complevel=self.complevel,
                 shuffle=self.shuffle,
-                fill_value=EOVarScaleMaskConfig(value_conv).fill_value,
+                fill_value=fill_value,
             )
 
             variable.set_auto_maskandscale(False)
@@ -651,7 +656,6 @@ class EONetCDFAccessorNCpy(EOAccessor):
             if pathlib.Path.exists(pathlib.Path(self.url)):
                 self._root = Dataset(self.url, mode="a", **kwargs)
             else:
-                breakpoint()
                 raise FileNotFoundError(self.url)
         self._root.set_auto_maskandscale(False)
         self._mask_apply = mask_apply

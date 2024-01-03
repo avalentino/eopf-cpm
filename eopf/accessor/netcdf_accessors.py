@@ -509,10 +509,6 @@ class EONetCDFAccessorNCpy(EOAccessor):
         except IndexError as e:  # if key is invalid, netcdf4 raise IndexError ...
             raise KeyError(e)
         attrs = decode_all_attrs(obj.__dict__)
-        if np.issubdtype(obj.dtype, np.string_):
-            # string like objects can not be masked
-            if "_FillValue" in attrs:
-                attrs.pop("_FillValue")
         if self.is_group(key):
             return EOGroup(attrs=attrs)
         raw_eovar = EOVariable(data=obj[:], attrs=attrs, dims=obj.dimensions)

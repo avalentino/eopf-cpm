@@ -574,6 +574,7 @@ def test_eop_write(
     source_product.open()
     source_product.load()
     source_product.compute()
+    source_product.close()
     with source_product.open(storage_driver=output_store, url=output_name, mode=OpeningMode.CREATE) as eop:
         eop.write()
 

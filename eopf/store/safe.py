@@ -544,6 +544,16 @@ class EOSafeStore(EOProductStore):
             )
             if s3_pattern.match(tmp_path.stem) is not None:
                 pattern_ok = True
+
+        # avoid recognising .cog.zip files
+        if ".cog" in tmp_path.suffixes:
+            return False
+        # avoid recognising .nc.zip files
+        if ".nc" in tmp_path.suffixes:
+            return False
+        # avoid recognising .zarr.zip files
+        if ".zarr" in tmp_path.suffixes:
+            return False
         return pattern_ok
 
 

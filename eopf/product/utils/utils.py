@@ -10,6 +10,8 @@ from eopf.common import date_utils
 from eopf.product.eo_object import EOObject
 from eopf.product.eo_variable import EOVariable
 
+RESTRICTED_ATTRS = ["_ARRAY_DIMENSIONS"]
+
 
 def convert_to_native(obj: Any) -> Any:
     """Convert an object to native python data types if possible,
@@ -143,10 +145,10 @@ def encode_all_attrs(attrs_map: Mapping[str, Any], data_type: Any) -> dict[str, 
         either the attributes as json or the attributes as received
     """
     conv_attr = dict()
-
     for attr, attr_value in attrs_map.items():
         attr_value = encode_attr(attr_value)
-        conv_attr[attr] = attr_value
+        if attr not in RESTRICTED_ATTRS:
+            conv_attr[attr] = attr_value
     return conv_attr
 
 

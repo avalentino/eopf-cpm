@@ -308,7 +308,7 @@ def test_transformation_dimensions(var, dimensions):
 @pytest.mark.parametrize(
     "var, attrs",
     [
-        (EOVariable("test", data=da.from_array(np.zeros((5, 5)))), {"machin": "truc"}),
+        (EOVariable("test", data=da.from_array(np.zeros((5, 5)))), {"units": "meters"}),
     ],
 )
 def test_transformation_attributes(var, attrs):

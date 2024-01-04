@@ -86,7 +86,7 @@ def product() -> EOProduct:
         )
         product.measurements.group1.group2.assign_dims(["c1"])
 
-        product.measurements.add_variable("group3/variable_e", attrs={"HELLO": "WORLD"})
+        product.measurements.add_variable("group3/variable_e", attrs={"long_name": "some long name"})
         product.measurements.add_variable("group3/sgroup3/variable_f")
 
         product.add_variable("measurements/group1/group2/variable_d", [[1, 2, 3, 4], [5, 7, 4, 8]])
@@ -535,7 +535,7 @@ def test_hierarchy_html(product: EOProduct):
                         "attrs": {},
                         "coords": [],
                     },
-                    "variable_e": {"dims": (), "attrs": {"HELLO": "WORLD"}, "coords": []},
+                    "variable_e": {"dims": (), "attrs": {"long_name": "some long name"}, "coords": []},
                     "dims": (),
                     "attrs": {},
                     "coords": [],

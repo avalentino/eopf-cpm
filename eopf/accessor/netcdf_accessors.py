@@ -555,7 +555,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
             # Manually apply scaling and filling for cross compatibility
             # as while very close there are some subtle difference
             # to default behaviours when writing.
-            value_conv.unscale(scale_apply=self._scale_appy, remove_scale_attrs=False)
+            value_conv.unscale(scale_apply=self._scale_apply, remove_scale_attrs=False)
             data = value_conv.data
             dtype = value_conv.dtype
             if np.issubdtype(value_conv.dtype, np.character):
@@ -659,7 +659,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
                 raise FileNotFoundError(self.url)
         self._root.set_auto_maskandscale(False)
         self._mask_apply = mask_apply
-        self._scale_appy = scale_apply
+        self._scale_apply = scale_apply
         return self
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}, data_type: Any = int) -> None:

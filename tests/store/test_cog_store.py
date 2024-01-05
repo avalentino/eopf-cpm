@@ -1,5 +1,4 @@
 import os
-from typing import Any
 from unittest.mock import patch
 
 import numpy as np
@@ -8,15 +7,10 @@ import xarray
 from netCDF4 import Dataset
 from pytest_lazyfixture import lazy_fixture
 
-from eopf import EOCogStore, EOProduct
+from eopf import EOCogStore
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import StoreNotOpenError
 from eopf.product import EOGroup, EOVariable
-from tests.data_retrieval import (
-    S3_CONFIG_REAL,
-    S3_TEST_DATA_PATH,
-    S3_TEST_DATA_PROTOCOL,
-)
 from tests.store.test_product_store import _FILES
 
 
@@ -116,16 +110,17 @@ def test_write_cog(OUTPUT_DIR):
         var_c_ds = Dataset(os.path.join(target_dir, "full_group", "c.nc"))
         assert (var_c_ds[c_var][:] == c_data._data).all()
 
+
 # temporary remove test as the cog store needs to be fixed in versions 1.5.1
-#@pytest.mark.real_s3
-#@pytest.mark.unit
-#@pytest.mark.parametrize(
+# @pytest.mark.real_s3
+# @pytest.mark.unit
+# @pytest.mark.parametrize(
 #    "store, path, storage_options",
 #    [
 #        (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG.cog", S3_CONFIG_REAL),
 #    ],
-#)
-#def test_s3_reading_cog_store(dask_context, store: type, path: str, storage_options: dict[str, Any]):
+# )
+# def test_s3_reading_cog_store(dask_context, store: type, path: str, storage_options: dict[str, Any]):
 #    cog_store = store
 #    product = EOProduct("s3_test_product", storage_driver=cog_store, url=path)
 #    with product.open(storage_options=storage_options):

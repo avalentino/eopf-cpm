@@ -482,7 +482,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         remove_scale_attrs: bool = True,
     ) -> None:
         """
-        Unscale the data of the current EOVar
+        Un-scale the data of the current EOVar
 
         Parameters
         ----------
@@ -884,7 +884,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         return ref is None or (max(self.sizes.values()) > max(ref.sizes.values()))
 
     def update_attrs(self, attrs: dict[str, Any]) -> None:
-        """Update EOVar attrs and apply masking and scalling if necessary"""
+        """Update EOVar attrs and apply masking and scaling if necessary"""
 
         # keep only valid attrs
         attrs = self._parse_attrs(attrs)

@@ -44,7 +44,7 @@ This default folder can be overriden to any folder you want but it has to contai
 Default folder is set to the conf folder in the eopf/logging execution folder but
 if the configuration contains the "logging_folder" parameter this one will prevails.
 
-If you want to deactivate this default behavior you can call EOLogging().disable_default_conf().
+If you want to deactivate this default behaviour you can call EOLogging().disable_default_conf().
 To reactivate it use EOLogging().enable_default_conf()
 
 Setup a basic configuration

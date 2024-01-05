@@ -9,7 +9,7 @@ Configuration in CPM is handled through a singleton in :py:class:`~eopf.conf.EOC
 You can use different way to configure the eopf:
 
     - using the default ``eopf.toml`` file, located by default in ``<default_configuration_folder>/eopf.toml``.
-      The ``default_configuration_folder`` is set to ``<install_folder>/config/default/`` but can be overloaded using the env var ``EOPF_CONFIGURATION_FOLDER``.
+      The ``default_configuration_folder`` is set to ``<install_folder>/config/default/`` but can be overloaded using the environment var ``EOPF_CONFIGURATION_FOLDER``.
     - using any configuration file in ``TOML``, ``INI`` or ``JSON`` and registering it to the configuration module with the load_file method
     - using any dictionary with the load_dict method
     - using environment variable setting the value in upper case
@@ -25,7 +25,7 @@ default configuration file loading
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The default configuration file will always be loaded.
-The default file is ``<default_configuration_folder>/eopf.toml`` but the location of the ``eopf.toml`` file can be overriden
+The default file is ``<default_configuration_folder>/eopf.toml`` but the location of the ``eopf.toml`` file can be changed
 using the environment variable EOPF_ROOT.
 
 
@@ -34,7 +34,7 @@ Secrets
 
 Secrets ( for example S3 access information ) can be loaded from json files.
 
-To load a secret file in the configuration you have to launch the foloowing command ::
+To load a secret file in the configuration you have to launch the following command ::
 
     EOConfiguration().load_secret_file(filename)
 
@@ -90,7 +90,7 @@ Once loaded parameters are view as attributes of the configuration singleton::
 
     EOConfiguration().logging__level
 
-Requesting a non existant parameter will trigger a :py:class:`~eopf.exceptions.errors.MissingConfigurationParameter` that can be handled by your software.
+Requesting a non existent parameter will trigger a :py:class:`~eopf.exceptions.errors.MissingConfigurationParameter` that can be handled by your software.
 
 You can also call :
 
@@ -124,7 +124,7 @@ In order to list the available parameters you can call ::
 
   EOConfiguration().param_list_available()
 
- In order to list the requested mandatory parameters for a given prefix, for exemple ""logging__" you can call ::
+ In order to list the requested mandatory parameters for a given prefix, for example ""logging__" you can call ::
 
   EOConfiguration().mandatory_list(prefix=<prefix>) and EOConfiguration().optional_list(<prefix>)
 

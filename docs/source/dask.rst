@@ -17,7 +17,7 @@ You can use different way to configure the dask cluster:
 Using EOConfiguration
 ~~~~~~~~~~~~~~~~~~~~~
 
-By using init_from_configuration() in dask_utils it will instanciate a DaskContext.
+By using init_from_configuration() in dask_utils it will instantiate a DaskContext.
 To do so it will search for those parameters in EOConfiguration ( see :ref:`configuration` ) :
 
     - dask_context_cluster_type : the cluster type, can be any of the enum :py:class:`~eopf.triggering.dask_configuration.dask_cluster_type.ClusterType`
@@ -28,7 +28,7 @@ To do so it will search for those parameters in EOConfiguration ( see :ref:`conf
 Using DaskContext
 ~~~~~~~~~~~~~~~~~~
 
-You can instanciate a DaskContext manager
+You can instantiate a DaskContext manager
 
 .. code-block::python
 

@@ -124,7 +124,7 @@ def get_text(xml_data: Any) -> Optional[Union[List[str], str]]:
 
 def filter_pos_list(xpath_result: list[etree._Element]) -> Optional[str]:
     """
-    Use to filter the posList element to provide a specific formating for them
+    Use to filter the posList element to provide a specific formatting for them
     Parameters
     ----------
     xpath_result

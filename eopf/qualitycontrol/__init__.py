@@ -21,7 +21,7 @@ The EOPF-QC report contains for each inspected product:
 
     * The file name of the inspected product
     * The filet type of the inspected product
-    * The processing center
+    * The processing centre
     * The processing time of the product
     * The start/stop sensing time
     * The orbit numbers (absolute and relative)

@@ -35,7 +35,7 @@ If both source / target interact with S3 bucket, than the structure must be pass
     zarr_store = EOZarrStore('s3::path/to/zarr')
     convert(safe_store, zarr_store, source_kwargs=S3_CONFIG, target_kwargs=S3_CONFIG)
 
-Aside from connection credentials, user can define custom parametrization for stores that write product.
+Aside from connection credentials, user can define custom parameters for stores that write product.
 
 .. code-block:: python
 

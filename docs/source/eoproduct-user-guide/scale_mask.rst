@@ -1,35 +1,34 @@
 How to handle scaling and masking on an EOProduct
 ==================================================
 
-EOPF-CPM provide a mechanism that allow users to apply a scaling factor and mask an EOVariable.
+EOPF-CPM provide a mechanism that allow users to apply a scaling (i.e., scaling and offsetting) and masking on a EOVariable.
 
-* :py:func:`~eopf.product.utils.scale_mask_utils.apply_mask_and_scale` function that perform scaling and masking
-* :py:func:`~eopf.product.utils.scale_mask_utils.unscale_and_fill` function that perform unscaling and value filling
-* :py:class:`~eopf.product.utils.scale_mask_utils.EOVarScaleMaskConfig` Class that internally handle the scaling and mask config
-
+* :py:func:`~eopf.product.EOVariable.scale ` function that performs scaling
+* :py:func:`~eopf.product.EOVariable.unscale` function that perform un-scaling
+* :py:func:`~eopf.product.EOVariable.mask ` function that performs masking
 
 Scale and mask configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Scale and mask configuration is handled through the variable attributes. They can also be found in an hidden subgroup : "_io_config" when scaling has been applied.
-They are all optional but might be linked together :
+Scale and mask configuration is handled through the variable attributes, they are all optional but might be linked together :
 
-* "_FillValue" : the fill value used for missing or invalid value after masking ( mandatory if valid_min or valid_max is set)
-* "valid_min" : Min value for the masking. Will be cast to int and multiply by scale if the variable is considered scaled (see scale/unscale function doc)
-* "valid_max" : Maximum value for the masking. Will be cast to int and multiply by scale if the variable is considered scaled (see scale/unscale function doc)
-* "add_offset" : Offset to add/remove when applying scale
-* "valid_range" : Replace Min/Max in a string like "[0.0, 100.0]"
-* "scale_factor" : Scaling factor to apply
-* "masked_and_scaled" : Bool to know if the variable is already mask and scaled
-* "target_dtype" : Target dtype that will be applied on output of the scale/unscale
+* "Fill_Value" : used for masking invalid or missing values. In case of scaling it shall also be scaled.
+* "valid_min" : used for masking values that are less than it. In case of scaling it shall also be scaled.
+* "valid_max" : used for masking values that are bigger than it. In case of scaling it shall also be scaled.
+* "scale_factor" : scaling factor to apply/unapply
+* "add_offset" : used for offsetting/unoffsetting after/before applying the scale factor.
 
-Note : when the scaling is applied all these attributes will be placed in an hidden subgroup : "_io_config". When unscaling they will be put directly in attrs
+The scaling will be applied automatically on the EOVariable if one of the "scale_factor" or "add_offset" attributes are present.
+Masking will be applied automatically on the EOVariable if one of "Fill_Value", "valid_min" or "valid_max" attributes are present.
+Scaling/unscaling and masking can also be applied manually by the user, via calling the above mentioned methods.
 
-Default behaviour within store/accessors
+
+Default behaviour
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Default behaviour is to always provides decoded values as per the NetCDF convention.
-
-However you can overload this behaviour when reading/writing a file/product by passing the scale_and_mask parameter to false on the store/accessor.
-
-On writing if you don't want to encode a single variable you can set the "masked_and_scaled" attribute to False to this var.
+Default behaviour for EOVariable is to encode and mask data when such attributes are present.
+Default behaviour for stores/accessors is to provide an encoded data upon reading and decoded upon writing.
+However the user has the capability to change the default behaviour in two ways:
+- via the "EOConfiguration", where one can globally turn on or off the scaling and masking via "product__mask_apply" and "product__scale_apply", on by default.
+- via mappings, where the user can individually add or remove scalling and masking attributes.
+- via the "scale_apply" and "mask_apply" parameter of scaling and masking functions, needs code changes.

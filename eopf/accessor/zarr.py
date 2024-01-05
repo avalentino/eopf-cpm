@@ -211,7 +211,7 @@ class EOZarrAccessor(EOAccessor):
 
     def write(self) -> None:
         """
-        Finalize the writing for asynchrunous vars/groups ( delayed)
+        Finalise the writing for asynchronous vars/groups ( delayed)
         Returns
         -------
 

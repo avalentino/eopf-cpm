@@ -8,9 +8,8 @@ Requirements
 ============
 
 .. warning::
-    To install eopf, you must use:
-
-        * **Python 3.10**
+    To install the last version of eopf (cpm 1.5.0 or bigger), you must use:
+        * **Python 3.11 supported (Python 3.11.4 tested)**
         * **pip 22.0.0** or higher (``$ pip install -U pip`` to update `pip`_)
 
 Virtual Environment

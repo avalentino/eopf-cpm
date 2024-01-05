@@ -84,11 +84,25 @@ typing:
   script:
   - python -m mypy ${SOURCES}
 
-# This unit test job has an empty needs attribute to start the job as
-# soon as the pipeline starts.
-# This empty dependency has been introduced to make the job start as
-# early as possible as it has a big impact on the overall execution
-# time of the pipeline.
+# Generate dependency management information with pipdeptree
+freeze-environment:
+  stage: test
+  # Keep the image synchronized with the EOPF CPM Python target version
+  image: python:3.11.7-bullseye
+  before_script:
+    # Install required tools
+    - pip install --upgrade pip
+    - pip install --upgrade flit-core # Build backend
+    - pip install --upgrade pip-tools
+  script:
+    # Generate pinned dependency list
+    # Generate to plain file to ease the use of the artifact by
+    # dependent projects, e.g. the EOPF CPM build environment project.
+    - pip-compile --verbose --strip-extras --no-build-isolation --annotate --output-file requirements.txt pyproject.toml
+  artifacts:
+    paths:
+      - requirements.txt
+
 unit-tests:
   stage: test
   # Empty to force the start of the job at the start of the pipeline.
@@ -175,9 +189,12 @@ security:
 deps-sec:
   stage: test
   before_script:
-  - pip install .[security]
+    # Use the latest version of pip to avoid security warnings
+    # on pip itslef
+    - pip install --upgrade pip
+    - pip install .[security]
   script:
-  - safety check --full-report
+    - safety check --full-report
   allow_failure: true
 
 docs-cov:

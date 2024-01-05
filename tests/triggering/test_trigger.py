@@ -10,12 +10,12 @@ from click.testing import CliRunner
 from fastapi.testclient import TestClient
 
 from eopf.common.constants import OpeningMode
+from eopf.daskconfig import DaskContext
+from eopf.daskconfig.dask_logging import configure_dask_logging
 from eopf.product.conveniences import init_product
 from eopf.store.store_factory import EOStoreFactory
 from eopf.triggering import EOCLITrigger, EOEventTrigger, EOWebTrigger
 from eopf.triggering.abstract import EOTrigger
-from eopf.triggering.dask_configuration.dask_context_manager import DaskContext
-from eopf.triggering.dask_configuration.dask_logging import configure_dask_logging
 from eopf.triggering.parser.io import ModificationMode
 from eopf.triggering.parser.workflow import EOProcessorWorkFlow
 
@@ -169,7 +169,7 @@ def test_web_trigger(client, TRIGGER_JSON_FILE_FILLED):
             "I/O": {
                 "modification_mode": "newproduct",
                 "inputs_products": [
-                    {"id": "OLCI", "path": "product_path.SAFE", "store_type": "safe", "store_params": {}}
+                    {"id": "OLCI", "path": "product_path.SAFE", "store_type": "safe", "store_params": {}},
                 ],
                 "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr", "store_params": {}},
             },
@@ -183,7 +183,7 @@ def test_web_trigger(client, TRIGGER_JSON_FILE_FILLED):
             "I/O": {
                 "modification_mode": "newproduct",
                 "inputs_products": [
-                    {"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe", "store_params": {}}
+                    {"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe", "store_params": {}},
                 ],
                 "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr", "store_params": {}},
             },
@@ -222,7 +222,7 @@ def test_web_trigger(client, TRIGGER_JSON_FILE_FILLED):
             "I/O": {
                 "modification_mode": "newproduct",
                 "inputs_products": [
-                    {"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe", "store_params": {}}
+                    {"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe", "store_params": {}},
                 ],
                 "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr", "store_params": {}},
             },

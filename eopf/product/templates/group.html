@@ -14,9 +14,9 @@
         {% include "static/images/icons-svg-quality.svg" %}
     {% elif class_name == "attrs" %}
         {% include "static/images/icons-svg-attributes.svg" %}
-    {%else%}
+    {% else %}
         {% include "static/images/icons-svg-group.svg" %}
-    {%endif%}
+    {% endif %}
 {% endblock %}
 
 {% block sections %}
@@ -57,19 +57,21 @@
         </li>
     {% endif %}
 
-    {% for group_name, group in group.groups %}
+    {% for sgroup_name, sgroup in obj.groups %}
         <li class="eopf-section-item">
-            {% with group=group, class_name=group_name %}
+            {% with group=sgroup, class_name=sgroup_name %}
                 {% include "group.html" %}
             {% endwith %}
         </li>
     {% endfor %}
 
-    {% for _, variable in group.variables %}
+
+    {% for _, variable in obj.variables %}
         <li class="eopf-section-item">
         {% with variable=variable %}
             {% include "variable.html" %}
         {% endwith %}
         </li>
     {% endfor %}
+
 {% endblock %}

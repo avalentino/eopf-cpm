@@ -418,7 +418,7 @@ def compare_values_in_stores(
     # TODO call EOMappingFactory direclty with file type instead of json file
     with open(mapping_filename) as f:
         mappin_data = json.load(f)
-        mappin_data = EOMappingFactory.unroll_mapping(mappin_data)
+        mappin_data = EOMappingFactory._unroll_mapping(mappin_data)
     optional_miss = 0
     with open_store(source_product), open_store(target_product):
         for item in mappin_data["data_mapping"]:
@@ -574,6 +574,7 @@ def test_eop_write(
     source_product.open()
     source_product.load()
     source_product.compute()
+    source_product.close()
     with source_product.open(storage_driver=output_store, url=output_name, mode=OpeningMode.CREATE) as eop:
         eop.write()
 
@@ -1089,9 +1090,10 @@ def test_cog(
     EMBEDED_TEST_DATA_FOLDER,
 ):
     source_store = store(input_path)
-    cog_name = os.path.basename(input_path).replace("zip", "cog")
-    cog_name = os.path.basename(input_path).replace("SAFE", "cog")
-    cog_name = os.path.basename(input_path).replace("SEN3", "cog")
+    cog_name = os.path.basename(input_path)
+    cog_name = cog_name.replace("zip", "cogs")
+    cog_name = cog_name.replace("SAFE", "cogs")
+    cog_name = cog_name.replace("SEN3", "cogs")
     target_path = os.path.join(EMBEDED_TEST_DATA_FOLDER, "tmp", cog_name)
     target_store = EOCogStore(target_path)
 

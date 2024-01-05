@@ -86,7 +86,7 @@ def product() -> EOProduct:
         )
         product.measurements.group1.group2.assign_dims(["c1"])
 
-        product.measurements.add_variable("group3/variable_e", attrs={"HELLO": "WORLD"})
+        product.measurements.add_variable("group3/variable_e", attrs={"long_name": "some long name"})
         product.measurements.add_variable("group3/sgroup3/variable_f")
 
         product.add_variable("measurements/group1/group2/variable_d", [[1, 2, 3, 4], [5, 7, 4, 8]])
@@ -386,7 +386,7 @@ def test_write_product(product):
         product.write()
 
     assert mock_method.call_count == 21
-    assert product._store is not None, "store must be set"
+    assert product._store is not None, "store must be register_requested_parameter"
 
     product._store = None
     with pytest.raises(StoreNotDefinedError):
@@ -407,7 +407,7 @@ def test_load_product(product):
         product.load()
 
     assert mock_method.call_count == 1
-    assert product._store is not None, "store must be set"
+    assert product._store is not None, "store must be register_requested_parameter"
 
     product._store = None
     with pytest.raises(StoreNotDefinedError):
@@ -463,7 +463,9 @@ def test_product_tree(product, capsys):
 @pytest.mark.unit
 def test_hierarchy_html(product: EOProduct):
     tree = etree.HTML(product._repr_html_())
+    print(product._repr_html_())
     tree_structure = compute_tree_structure(tree)
+    print(tree_structure)
     result_structure = {
         "product_name": {
             "coordinates": {
@@ -533,7 +535,7 @@ def test_hierarchy_html(product: EOProduct):
                         "attrs": {},
                         "coords": [],
                     },
-                    "variable_e": {"dims": (), "attrs": {"HELLO": "WORLD"}, "coords": []},
+                    "variable_e": {"dims": (), "attrs": {"long_name": "some long name"}, "coords": []},
                     "dims": (),
                     "attrs": {},
                     "coords": [],

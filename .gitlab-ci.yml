@@ -28,7 +28,7 @@ variables:
   SQ_ENCODING: UTF-8
   SQ_PROJECTBASE: .
   SQ_LANGUAGE: py
-  SQ_EXCLUSIONS: "eopf/product/**/*.xml"
+  SQ_EXCLUSIONS: "eopf/product/**/*.xml,eopf/store/templates/*.xml,eopf/product/**/*.html"
 
 
 workflow:
@@ -49,16 +49,17 @@ workflow:
 linter:
   stage: test
   before_script:
-  - pip install .[linter]
+    # Make sure all dependencies are installed
+    - pip install .[linter]
   script:
-  - >-
-    python -m flake8 ${SOURCES} ${TESTS}
-    --output-file linter.txt
-  - python -m flake8 ${SOURCES} ${TESTS}
+    - python -m flake8 --count --output-file linter.txt --statistics --tee ${SOURCES} ${TESTS}
   artifacts:
+    # The flake8 command will fail if there is any errors or warnings,
+    # which means that the artifact must also be uploaded for job failures.
+    when: always
     expire_in: 1h
     paths:
-    - linter.txt
+      - linter.txt
 
 formater:
   stage: test
@@ -75,8 +76,15 @@ typing:
   script:
   - python -m mypy ${SOURCES}
 
+# This unit test job has an empty needs attribute to start the job as
+# soon as the pipeline starts.
+# This empty dependency has been introduced to make the job start as
+# early as possible as it has a big impact on the overall execution
+# time of the pipeline.
 unit-tests:
   stage: test
+  # Empty to force the start of the job at the start of the pipeline.
+  needs: []
   before_script:
   - pip install .[tests] .[notebook]
   script:
@@ -138,16 +146,23 @@ integration-tests:
 security:
   stage: test
   before_script:
-  - pip install .[security]
+    - pip install .[security]
   script:
-  - >-
-    python -m bandit -c bandit.yml -r ${SOURCES}
-    -f json -o vulnerability.json
-  - python -m bandit -c bandit.yml -r ${SOURCES}
+    # Create JSON report
+    # Do not make the job fail in case of errors. The second run will do that.
+    - python -m bandit --configfile bandit.yml --exit-zero --format json --output vulnerability.json --recursive ${SOURCES}
+
+    # Produce a human readable report.
+    # This run will fail if any problems are reported.
+    # Running bandit is quick (under 1 min), so running it twice is not penalizing.
+    - python -m bandit --configfile bandit.yml --recursive src
   artifacts:
+    # The bandit command will fail if there is any errors or warnings,
+    # which means that the artifact must also be uploaded for job failures.
+    when: always
     expire_in: 1h
     paths:
-    - vulnerability.json
+      - vulnerability.json
 
 deps-sec:
   stage: test
@@ -217,16 +232,25 @@ spell-check:
 #############################################
 ############# BUILD SECTION #################
 #############################################
+
+# Start the build package job before the end of the unit test job,
+# as that job is quite slow. Hopefully all other jobs could run in
+# parallel.
 build-package:
   stage: build
+  needs: ["deps-sec"]
   script:
-    - pip wheel -w dist --no-deps .
+    - pip wheel --wheel-dir dist --no-deps .
   artifacts:
     paths:
-    - dist/
+      - dist/
 
+# Start the build doc job before the end of the unit test job,
+# as that job is quite slow. Hopefully all other jobs could run in
+# parallel.
 build-doc:
   stage: build
+  needs: ["spell-check"]
   script:
     # Make sure to install the up-to-date dependencies
     - pip install .[doc]

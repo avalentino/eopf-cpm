@@ -19,7 +19,7 @@ from hypothesis import HealthCheck, settings
 
 from eopf import EOLogging
 from eopf.common.xml_utils import parse_xml
-from eopf.triggering.dask_configuration.dask_utils import init_from_configuration
+from eopf.daskconfig import init_from_eo_configuration
 
 from .data_retrieval import EMBEDED_TEST_DATA_PATH, MAPPING_PATH, TEST_DATA_PATH
 from .utils import glob_fixture
@@ -732,7 +732,7 @@ Fake
 
 
 @glob_fixture(
-    "FAKE_S3A_OL_1_EFR____20220116T092821_20220116T093121_20220117T134858_0179_081_036_2160_LN1_O_NT_002.cogs",
+    "FAKE_S3A_OL_1_EFR____20220116T092821_20220116T093121_20220117T134858_0179_081_036_2160_LN1_O_NT_002.cog",
     with_protocol=False,
 )
 def FAKE_S3_OL_1_COG(request):
@@ -813,13 +813,14 @@ def FOLDER_WITH_LOGGING_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
 
 @pytest.fixture(autouse=True)
 def setup_log_and_conf(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
-    from eopf.config.conf import EOPFConfiguration
+    from eopf.config.config import EOConfiguration
 
-    conf = EOPFConfiguration()
-    conf.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
-    conf.register_requested_param("logging_folder", FOLDER_WITH_LOGGING_CONFIGS)
-    conf.register_requested_param("logging_level", "DEBUG")
-    conf.register_requested_param("qualitycontrol_folder", os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"))
+    conf = EOConfiguration()
+    conf.clear_loaded_configurations()
+    conf.load_file(os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml"))
+    conf.register_requested_parameter("logging_folder", FOLDER_WITH_LOGGING_CONFIGS)
+    conf.register_requested_parameter("logging_level", "DEBUG")
+    conf.register_requested_parameter("qualitycontrol_folder", os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"))
     eo_logging = EOLogging()
     eo_logging.reset()
     eo_logging.enable_default_conf()
@@ -839,5 +840,5 @@ def dask_context(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_
     except Exception:
         pass
 
-    with init_from_configuration():
+    with init_from_eo_configuration():
         yield

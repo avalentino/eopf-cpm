@@ -50,6 +50,7 @@ docstring
 docstrings
 Docusaurus
 doxygen
+dtype
 dunders
 eo
 eopf

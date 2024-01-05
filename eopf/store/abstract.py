@@ -52,10 +52,10 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         url: str,
         name: str,
         attrs: Optional[MutableMapping[str, Any]] = None,
-        type: str = "",
+        product_type: str = "",
         strict: bool = False,
     ) -> "EOProduct":
-        return EOProduct(name=name, storage_driver=cls, url=url, type=type, strict=strict, attrs=attrs)
+        return EOProduct(name=name, storage_driver=cls, url=url, type=product_type, strict=strict, attrs=attrs)
 
     def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
         self.url = url
@@ -64,7 +64,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         if not self.is_valid_url(url):
             raise EOStoreInvalidPathError(
                 f"{url} is no a valid filename for store {self.__class__.__name__}"
-                f", check filename and extension, requested : {self.URL_VALIDITY_DESCRIPTION}"
+                f", check filename and extension, requested : {self.URL_VALIDITY_DESCRIPTION}",
             )
 
     def __del__(self) -> None:
@@ -170,7 +170,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         Get the opening mode
         Returns
         -------
-        The opening mode set by the open call
+        The opening mode register_requested_parameter by the open call
         """
         return self._mode
 

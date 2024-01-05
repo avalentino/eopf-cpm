@@ -38,7 +38,6 @@ from eopf.product import EOGroup, EOVariable
 from eopf.product.eo_object import EOObject
 from eopf.product.utils import (
     join_eo_path_optional,
-    mask_scaled,
     partition_eo_path,
     transformation_astype,
     transformation_attributes,
@@ -160,8 +159,8 @@ class EOSafeStore(EOProductStore):
                 # We should catch Key Error, and throw if the object isn't found in any of the accessor
                 try:
                     accessed_object = accessor[config_accessor_path]
-                    processed_object = self._apply_mapping_properties(accessed_object, config, key)
-                    eo_obj_list.append(processed_object)
+                    map_updated_object = self._apply_mapping_properties(accessed_object, config, key)
+                    eo_obj_list.append(map_updated_object)
                 except KeyError as error:
                     last_error = error
                     pass
@@ -173,7 +172,6 @@ class EOSafeStore(EOProductStore):
         try:
             eo_obj = self._eo_object_merge(*eo_obj_list)
             if isinstance(eo_obj, EOVariable):
-                eo_obj = mask_scaled(eo_obj, scale_and_mask=self._scale_and_mask)
                 eo_obj = self._mapping_manager.rechunk(eo_obj, self._custom_chunk_size)
             return eo_obj
         except NotImplementedError as e:
@@ -196,7 +194,8 @@ class EOSafeStore(EOProductStore):
                 value = self._reverse_apply_mapping_properties(value, conf)
                 if config_accessor_path is None or (accessor_path and config_accessor_path):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
-                # We should catch Key Error, and throw if the object isn't set in any of the accessor
+                # We should catch Key Error, and throw if the object isn't register_requested_parameter in any
+                # of the accessor
                 if (accessor._reconversion_attrs is None) and (self._reconversion_attrs is not None):
                     accessor._reconversion_attrs = self._reconversion_attrs
                 accessor[config_accessor_path] = value  # I hope we don't need to reverse apply_properties.
@@ -214,7 +213,7 @@ class EOSafeStore(EOProductStore):
         # Otherwise Hierachy accessor are opened twice.
         if mode == OpeningMode.CREATE and self.guess_can_read(self.url, storage_options):
             raise EOStoreProductAlreadyExistsError(
-                f"Product {self.url} already exists and open mode doesn't allow overwriting"
+                f"Product {self.url} already exists and open mode doesn't allow overwriting",
             )
         super().open(mode)
         if "s3" in self.url and "s3" not in storage_options:
@@ -527,7 +526,7 @@ class EOSafeStore(EOProductStore):
         pattern_ok: bool = False
 
         tmp_path: pathlib.Path = pathlib.Path(file_path)
-        if tmp_path.suffixes and any(ext in tmp_path.suffixes for ext in [".SEN3", ".SAFE"]):
+        if tmp_path.suffixes and any(ext in tmp_path.suffixes for ext in [".SEN3", ".SAFE", ".zip"]):
             pattern_ok = True
         if not pattern_ok:
             # s2 l0 products do not end in SAFE or SEN3
@@ -545,6 +544,16 @@ class EOSafeStore(EOProductStore):
             )
             if s3_pattern.match(tmp_path.stem) is not None:
                 pattern_ok = True
+
+        # avoid recognising .cog.zip files
+        if ".cog" in tmp_path.suffixes:
+            return False
+        # avoid recognising .nc.zip files
+        if ".nc" in tmp_path.suffixes:
+            return False
+        # avoid recognising .zarr.zip files
+        if ".zarr" in tmp_path.suffixes:
+            return False
         return pattern_ok
 
 

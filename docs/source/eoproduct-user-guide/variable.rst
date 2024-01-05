@@ -13,7 +13,7 @@ EOVariables and Dask arrays
 
 EOPF-CPM uses Dask_, a flexible library for parallel computing in Python.
 :py:class:`~eopf.product.eo_variable.EOVariable` data container is also a
-Dask array which is organized in chunks, smaller data blocks.
+Dask array which is organised in chunks, smaller data blocks.
 These chunks are key to Dask parallel and distributed computing.
 In many cases all chunks of a Dask array can be processed concurrently, Therefore, the choice of chunk sizes for EOProduct variables is essential for performance.
 

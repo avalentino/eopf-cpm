@@ -15,7 +15,7 @@ as long as the aim is the same as the original python exception and warning.
 
 For example it is expected to be normal to have a KeyError on a __get_item__ function if the key is not available.
 
-Additional Exceptions should only be defined if they can provide additional informations to the user to understand the
+Additional Exceptions should only be defined if they can provide additional information to the user to understand the
 source of the error. If they are strictly related to a particular module/functionality they should derive from
 the mother Exception for this module/functionality such as :py:class:`~eopf.exceptions.errors.AccessorNotDefinedError`
 derive from the :py:class:`~eopf.exceptions.errors.AccessorError` exception

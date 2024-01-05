@@ -6,7 +6,7 @@ The tracing module provides two functions for basic tracing and continuous traci
 Basic Tracing
 --------------
 
-The profiler function provides two parametrisable
+The profiler function provides two parametric
 decorators, which are meant to give parallel processing feedback
 (through `dask`_) and single thread profile (through ``pstats``):
 

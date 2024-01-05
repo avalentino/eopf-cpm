@@ -113,7 +113,7 @@ class EOConfiguration:
     def secrets(self, secret_name: Optional[str] = None) -> dict[str, Any]:
         """
         Return the secret dict for the secret name where keys are the first level groups:
-        for exemple if you loaded a json file containing :
+        for example if you loaded a json file containing :
             {
             "common" : {
                             "key" : "key",
@@ -159,7 +159,7 @@ class EOConfiguration:
         Get the list of mandatory parameters registered
          Parameters
         ----------
-        prefix: The prefix to search for. For exemple to get only the logging parameters do
+        prefix: The prefix to search for. For example to get only the logging parameters do
                 EOConfiguration().mandatory_list("logging")
 
         Returns
@@ -174,7 +174,7 @@ class EOConfiguration:
         Get the list of optional parameters registered
         Parameters
         ----------
-        prefix: The prefix to search for. For exemple to get only the logging parameters do
+        prefix: The prefix to search for. For example to get only the logging parameters do
                 EOConfiguration().mandatory_list("logging")
 
         Returns
@@ -205,7 +205,7 @@ class EOConfiguration:
             path to config file that store settings
         config_type: ConfigFileType, optional
             type of the config file given if not provided will use extension to define format
-        prefix: prefix to register the file with, for exemple for logging params "logging__"
+        prefix: prefix to register the file with, for example for logging params "logging__"
 
         Return
         ------
@@ -236,7 +236,7 @@ class EOConfiguration:
         Parameters
         ----------
         entry_dict : A dict to load
-        prefix: prefix to register the dict with, for exemple for logging params "logging__"
+        prefix: prefix to register the dict with, for example for logging params "logging__"
 
         Return
         ------

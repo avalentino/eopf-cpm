@@ -227,7 +227,7 @@ def bbox_block(
 
     Returns
     -------
-    3-D array of shape (4,1,1) with min_x, min_y, max_x, max_y, to be mosaicked by map_blocks
+    3-D array of shape (4,1,1) with min_x, min_y, max_x, max_y, to be put in a mosaic by map_blocks
     """
     x_pos = np.tile(
         np.arange(x_block.data.shape[1]) + block_id[-1] * chunksize[1],  # type: ignore
@@ -389,7 +389,7 @@ def _block_pack_bit(array: np.ndarray[Any, Any], *args: Any, **kwargs: Any) -> n
 
 
 def transformation_pack_bits(eo_obj: EOObject, parameter: Any) -> EOObject:
-    """Pack bit the parmater dimension of eo_obj."""
+    """Pack bit the parameter dimension of eo_obj."""
 
     if not isinstance(eo_obj, EOVariable):
         raise TypeError("Only eovariable accepted")

@@ -99,7 +99,7 @@ Let's create an example of an OLCI L1 product with the same top level structure 
     import numpy as np
 
     # Prepare the variable's attributes
-    attrs = { '_FillValue': 65535,
+    attrs = { 'Fill_Value': 65535,
             'add_offset': 0.0,
             'scale_factor': 0.013946459628641605,
             'valid_max': 65534,

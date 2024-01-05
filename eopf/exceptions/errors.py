@@ -204,7 +204,7 @@ class AccessorInvalidMode(AccessorError):
 
 
 class AccessorInvalidMappingParameters(AccessorError):
-    """Raised when parameters comming from mapping are invalid"""
+    """Raised when parameters from mapping are invalid"""
 
 
 """
@@ -213,7 +213,7 @@ Logging Exceptions
 
 
 class LoggingError(Exception):
-    """ " Parent exception for all logging excepions"""
+    """ " Parent exception for all logging exceptions"""
 
 
 class LoggingConfigurationDirDoesNotExist(LoggingError):
@@ -294,4 +294,4 @@ class MaskingError(TracingError):
 
 
 class ScalingError(TracingError):
-    """When an error is issued during the scalling of an EOVariable"""
+    """When an error is issued during the scaling of an EOVariable"""

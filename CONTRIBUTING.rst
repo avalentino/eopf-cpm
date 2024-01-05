@@ -44,7 +44,7 @@ Testing
 Test are written using `pytest`_ and provided in the ``tests`` folder.
 To run all the tests, be sure to have the needed data or filter them by marks (described below).
 
-Also, we have some mark to help to categorize tests and only run unit tests or integration tests.
+Also, we use marking to categorize tests, thus we are able to run unit tests and integration tests.
 
 - to mark unit tests, please mark them with ``@pytest.mark.unit``
 - to mark integration tests, please mark them with ``@pytest.mark.integration``
@@ -106,8 +106,8 @@ Linting and formatting
 
 To ensure that our code follows the coding guide lines, we use:
 
-* `flake8`_ as linter to be sure code conventions are respected, with the ``.flake8`` configuration file
-* `black`_ as formatter to rewrite some coding parts and uniform them, with configuration in the ``pyproject.toml`` (section ``[tool.black]``)
+* `flake8`_ as linter, to ensure code conventions are respected, with the ``.flake8`` configuration file
+* `black`_ as formatter, to ensure PEP8 code compliance, with configuration in the ``pyproject.toml`` (section ``[tool.black]``)
 * `isort`_ as ``import`` formatter to reformat the ``import`` order, with configuration in the ``pyproject.toml`` (section ``[tool.isort]``)
 
 Typing

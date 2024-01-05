@@ -28,8 +28,8 @@ class EOProcessingStep(EOProcessingBase):
     """Converts one or several input arrays (of one or several variables)
     into one array (of one intermediate or output variable).
 
-    These algorithms should be useable outside a Dask context to allow re-use in other
-    software or integration of existings algorithms.
+    These algorithms should be usable outside a Dask context to allow re-use in other
+    software or integration of existing algorithms.
 
 
     Parameters

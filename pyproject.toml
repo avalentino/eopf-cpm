@@ -18,52 +18,63 @@ classifiers = [
     "Private :: Do Not Upload",
 ]
 requires-python = ">=3.10"
+# The runtime dependencies required by the EOPF CPM.
+# As a general rule, only the first level dependencies are defined,
+# with open-ended versions.
+# First level dependencies are defined as libraries used directly by
+# the EOPF CPM source code, in other words libraries imported by the
+# code.
+# All Dask versions are pinned to match the Dask version of the target cluster.
+# These dependencies are identified below.
+# All first level dependencies shall be explicitly defined with the
+# 'First level' marker.
+# In addition, lower level dependencies can be defined to fix for
+# example security vulnerabilities.
 dependencies = [
-    "cryptography >= 41.0.2", # deps-sec
     "aiohttp >= 3.8.5", # deps-sec
+    "aiokafka >= 0.7.2", # First level
+    "boto3 >= 1.21.21", # First level
     "certifi >= 2023.07.22", # deps-sec
-    "future ==0.18.3",
-    "setuptools ==65.5.1",
-    "dask ==2022.6.1",
-    "distributed ==2022.6.1",
-    "dask-gateway ==2022.6.1",
-    "xarray ==2022.6.0",
-    "netcdf4 ==1.5.8",
-    "numpy ==1.23.2",
-    "zarr ==2.11.3",
-    "fsspec ==2022.5.0",
-    "lxml==4.9.2",
-    "ecmwflibs >=0.5.1",
-    "cfgrib ==0.9.10.1",
-    "rioxarray ==0.12.0",
-    "rasterio==1.3.2",
-    "kerchunk ==0.0.7",
-    "h5py ==3.7.0",
-    "s3fs ==2022.5.0",
-    "boto3 ==1.21.21",
-    "bokeh ==2.4.3",
-    "click ==8.1.3",
-    "starlette[full] ==0.27.0",
-    "pydantic >=1.10.13",
-    "fastapi ==0.97.0",
-    "uvicorn[standard] ==0.17.6",
-    "requests ==2.31.0",
-    "aiokafka ==0.7.2",
-    "pytz ==2022.1",
-    "Shapely ==1.8.4",
-    "scipy ==1.11.1",
-    "importlib-metadata ==4.12.0",
-    "rio-cogeo == 3.3.0",
-    "toml ==0.10.2",
-    "configparser ==5.2.0",
-    "cloudpickle ==2.1.0",
+    "cfgrib >= 0.9.10.1", # First level
+    "click >= 8.1.3", # First level
+    # Align version with target Dask cluster version
+    "cloudpickle == 2.1.0",
+    "configparser >= 5.2.0", # First level
+    "cryptography >= 41.0.6", # deps-sec
+    # All Dask versions are pinned to match the versions of the Dask target cluster
+    "dask == 2022.6.1", # First level
+    "dask-gateway == 2022.6.1", # First level
+    "distributed == 2022.6.1", # First level
+    "ecmwflibs >= 0.5.1", # First level
+    "fastapi >= 0.97.0", # First level
+    "fsspec >= 2022.5.0", # First level
+    "future >= 0.18.3", # First level
+    "h5py >= 3.7.0", # First level
+    "importlib-metadata >= 4.12.0", # First level
+    "kerchunk >= 0.0.7", # First level
+    "lxml >= 4.9.2", # First level
+    "netcdf4 >= 1.5.8", # First level
+    "numpy >= 1.23.2", # First level
+    "pytz >= 2022.1", # First level
+    "rasterio >= 1.3.2", # First level
+    "requests >= 2.31.0", # First level
+    "rio-cogeo >= 3.3.0", # First level
+    "rioxarray >= 0.12.0", # First level
+    "s3fs >= 2022.5.0", # First level
+    "scipy >= 1.11.1", # First level
+    "Shapely >= 1.8.4", # First level
+    "starlette[full] >= 0.27.0", # First level
+    "toml >= 0.10.2", # First level
+    "uvicorn[standard] >= 0.17.6", # First level
+    # Align version with target Dask cluster version
+    "xarray == 2022.6.0", # First level
+    "zarr >= 2.11.3", # First level
 ]
 license = {file = "LICENSE"}
 
 [project.optional-dependencies]
 cluster-plugin = [
-    "dask-jobqueue ==0.8.1",
-    "dask-gateway ==2022.6.1",
+    "dask-jobqueue == 0.8.1",
 ]
 tests = [
     "pytest ==7.3.0",

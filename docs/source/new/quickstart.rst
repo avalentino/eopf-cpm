@@ -27,48 +27,71 @@ You can use any tools you want to manage your virtual environment (ex: poetry, p
 
 **Create a virtual environment with conda:**
 
-1. Install conda or Miniconda
-2. Create your environment with the command:
+#. Install conda or Miniconda
+#. Create your environment with the command:
 
     conda create --name cpm_environment python=3.10.0
     
     (here the environment is named 'cpm_env' but you can change the name)
-3. Once created, activate your environment:
+#. Once created, activate your environment:
 
-    conda activate cpm_env
+     conda activate cpm_env
 
-
-    (if you want to deactivate your environment, type 'conda deactivate')
+   (when you want to deactivate your environment, type 'conda deactivate')
 
 **Create a virtual environment with venv:**
 
-1. Go to the folder where you want to save your environment:
+#. Go to the folder where you want to save your environment:
 
-    cd path/to/folder
+     cd path/to/folder
 
-
-2. Install virtualenv:
+#. Install virtualenv:
 
     pip install virtualenv
 
 
-3. Create a virtual environment:
+#. Create a virtual environment:
 
     python3.10.0 -m venv cpm_env
 
 
-4. Once created, activate your environment:
+#. Once created, activate your environment:
     
     source env/bin/activate
-    (if you want to deactivate your environment, type 'deactivate')
+
+   (if you want to deactivate your environment, type 'deactivate')
 
 
 Install CPM
----------------
+------------
+
+Once your virtual environment is created and activated, you can now install the CPM library with all required dependencies. 
+
+1. First go to the eopf-cpm folder:
+
+   cd path/to/eopf-cpm/folder
+
+2. If you want to install eopf-cpm without any extra dependencies, type the following:
+
+    pip install -e .
+
+   However, depending on your use of eopf-cpm, you can select a given tag (that are available in pyproject.toml file in the 
+   [project.optional-dependencies] section) in order to install additional libraries. If you need to use a tag, type:
+
+     pip install -e . [YOUR_TAG]
+   
+   For example:
+
+   - If you are a developper, use:
+    
+       pip install -e . dev
+
+   - If you want to use the notebooks to discover eopf-cpm:
+     
+       pip install -e . dev
+
+
 
 
 EOPF-CPM notebooks
 ==================
-
-Part 3
-======

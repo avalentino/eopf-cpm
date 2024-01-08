@@ -28,14 +28,19 @@ To better understand how EOPF-CPM works, let's look at the following schematic d
     EOPF CPM global architecture
 
 On this diagram, we can see that CPM is structured in different parts:
-   * EOPF store/accessors: Stores and accessors are Python object allowing to read data from specific type of products. 
+   * **EOPF store/accessors:** Stores and accessors are Python object allowing to read data from specific type of products. 
      For instance the EOSafeStore and EOSafeAccessor Python classes allow to read SAFE products (which corresponds to the legacy 
      data format for Earth Observation products).
-   * EOPF product (EOProduct): Python class representing the new format for Earth Observation products. The aim of this class is
+   * **EOPF product (EOProduct):** Python class representing the new format for Earth Observation products. The aim of this class is
      to create a common  format for all types of sentinel 1, 2 and 3 products.
-   * EOPF computing: This part of the CPM allows to create and launch a processor with an EOProduct as input. 
-   * Conveniences features: different features that are used for the implementation of the processors.
-
+   * **EOPF computing:** This part of the CPM allows to create and launch a processor with an EOProduct as input. An EO
+   * **Conveniences features:** different features that are used for the implementation of the processors. It includes:
+     - **Common utils:** Tool to provide a filesystem manager for different file formats with path management on the s3 bucket,...
+     - **EOPF logging:** Allows to configure in one file a log format for specific functionalities of the cpm (e.g one log format for Dask processes, 
+      one for the processors, etc). EOPF logging also allows to easily manage log levels.
+     - **EOPF configuration:**
+     - **Quality control:**
+     - **Parallelization with Dask:**
 
 There are two main types of cpm user: **developpers** and **scientists**.
 To better understand the CPM workflow, let's present two main scenario examples linked linled to both kinds of users.
@@ -72,7 +77,10 @@ Examples of scenarios
    Let's imagine you want to change an existing processor and to test different kinds of radiometric corrections on a Sentinel-2 MSI
    optical image for example. In this case, the scientist can proceed with the following steps:
 
-   - First, he can test the implemented processors on an existing EOProduct using the triggering functionaliy.
+   - First, he can manipulate some EOProducts, generate a subsets of this EOProduct if he only needs to work on a specific EOGroup or 
+     EOVariable and apply some processings using standard libraries like numpy. 
+   
+   - He can also launch the existing processors on his EOProduct using the triggering functionality.
    
    - The scientist now wants to create a custom s2 MSI EOproduct. He has to generate a mapping file configured to extract only measurements he needs from the 
      legacy product. He can then create an EOProduct and fill it thanks to a Store object.
@@ -82,8 +90,8 @@ Examples of scenarios
 
 For a concrete example of processor implementation, you can access and run the s2 MSI L1 and s3 OLCI L2 prototypes on the following links:
 
-- S2-MSI-L1 processor prototype: `S2-MSI-L1  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_.
-- S3-OLCI-L2 processor prototype: `S3-OLCI-L2 <https://gitlab.eopf.copernicus.eu/proc-examples/s3-olci-l2-example/>`_.
+- **S2-MSI-L1 processor prototype**: `S2-MSI-L1  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_
+- **S3-OLCI-L2 processor prototype**: `S3-OLCI-L2 <https://gitlab.eopf.copernicus.eu/proc-examples/s3-olci-l2-example/>`_
 
 
 Table of contents

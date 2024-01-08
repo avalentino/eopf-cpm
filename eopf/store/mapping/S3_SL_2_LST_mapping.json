@@ -20,7 +20,9 @@
                 ]
             },
             "attributes": {
-                "long_name": "rows of meteo grid"
+                "long_name": "rows of meteo grid",
+                "short_name": "rows_tp",
+                "dimensions": "rows_tp"
             }
         },
         {
@@ -34,7 +36,9 @@
                 ]
             },
             "attributes": {
-                "long_name": "columns of meteo grid"
+                "long_name": "columns of meteo grid",
+                "short_name": "columns_tp",
+                "dimensions": "columns_tp"
             }
         },
         {
@@ -48,7 +52,9 @@
                 ]
             },
             "attributes": {
-                "long_name": "rows of image nadir view"
+                "long_name": "rows of image nadir view",
+                "short_name": "rows_in",
+                "dimensions": "rows_in"
             }
         },
         {
@@ -62,7 +68,9 @@
                 ]
             },
             "attributes": {
-                "long_name": "columns of image nadir view"
+                "long_name": "columns of image nadir view",
+                "short_name": "columns_in",
+                "dimensions": "columns_in"
             }
         },
         {
@@ -83,14 +91,16 @@
                 }
             },
             "attributes": {
-                "_FillValue": -1000000,
+                "Fill_Value": -1000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
                 "valid_min": -500000,
-                "dtype": "<f8"
+                "dtype": "<f8",
+                "short_name": "x_in",
+                "dimensions": "rows_in columns_in"
             }
         },
         {
@@ -111,14 +121,16 @@
                 }
             },
             "attributes": {
-                "_FillValue": -5000000,
+                "Fill_Value": -5000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
                 "valid_min": -1000000,
-                "dtype": "<f8"
+                "dtype": "<f8",
+                "short_name": "y_in",
+                "dimensions": "rows_in columns_in"
             }
         },
         {
@@ -139,7 +151,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                 "scale_factor": 1.0,
@@ -147,7 +159,9 @@
                 "units": "m",
                 "valid_max": 9000,
                 "valid_min": -450,
-                "dtype": "<f8"
+                "dtype": "<f8",
+                "short_name": "elevation_in",
+                "dimensions": "rows_in columns_in"
             }
         },
         {
@@ -168,7 +182,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -2147483648,
+                "Fill_Value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -176,7 +190,9 @@
                 "units": "degrees_north",
                 "valid_max": 90000000,
                 "valid_min": -90000000,
-                "dtype": "<f8"
+                "dtype": "<f8",
+                "short_name": "latitude_in",
+                "dimensions": "rows_in columns_in"
             }
         },
         {
@@ -197,7 +213,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -2147483648,
+                "Fill_Value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -205,7 +221,9 @@
                 "units": "degrees_east",
                 "valid_max": 180000000,
                 "valid_min": -180000000,
-                "dtype": "<f8"
+                "dtype": "<f8",
+                "short_name": "longitude_in",
+                "dimensions": "rows_in columns_in"
             }
         },
         {
@@ -226,8 +244,10 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "geolocated x (across track) coordinate of detector FOV centre",
+                "short_name": "x_tp",
+                "dimensions": "rows_tp columns_tp",
+                "dtype": "<f4",
                 "units": "m"
             }
         },
@@ -249,8 +269,10 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "geolocated y (along track) coordinate of detector FOV centre",
+                "short_name": "y_tp",
+                "dimensions": "rows_tp columns_tp",
+                "dtype": "<f4",
                 "units": "m"
             }
         },
@@ -272,9 +294,11 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "latitude of detector FOV centre on the earth's surface",
                 "standard_name": "latitude",
+                "short_name": "latitude_tp",
+                "dimensions": "rows_tp columns_tp",
+                "dtype": "<f4",
                 "units": "degrees_north",
                 "valid_max": 90.0,
                 "valid_min": -90.0
@@ -298,9 +322,11 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "longitude of detector FOV centre on the earth's surface",
                 "standard_name": "longitude",
+                "short_name": "longitude_tp",
+                "dimensions": "rows_tp columns_tp",
+                "dtype": "<f4",
                 "units": "degrees_east",
                 "valid_max": 180.0,
                 "valid_min": -180.0
@@ -317,7 +343,9 @@
                 ]
             },
             "attributes": {
-                "long_name": "columns of orphan nadir view"
+                "long_name": "columns of orphan nadir view",
+                "short_name": "orphan_pixels_in",
+                "dimensions": "orphan_pixels_in"
             }
         },
         {
@@ -338,9 +366,11 @@
                 }
             },
             "attributes": {
-                "_FillValue": -1000000,
+                "Fill_Value": -1000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated x (across track) coordinate of detector FOV centre",
+                "short_name": "x_orphan_in",
+                "dimensions": "rows_in orphan_pixels_in",
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 1000000,
@@ -366,9 +396,11 @@
                 }
             },
             "attributes": {
-                "_FillValue": -5000000,
+                "Fill_Value": -5000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated y (along track) coordinate of detector FOV centre",
+                "short_name": "y_orphan_in",
+                "dimensions": "rows_in orphan_pixels_in",
                 "scale_factor": 1.0,
                 "units": "m",
                 "valid_max": 100000000,
@@ -394,11 +426,13 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                 "scale_factor": 1.0,
                 "standard_name": "surface_altitude",
+                "short_name": "elevation_orphan_in",
+                "dimensions": "rows_in orphan_pixels_in",
                 "units": "m",
                 "valid_max": 9000,
                 "valid_min": -450,
@@ -423,11 +457,13 @@
                 }
             },
             "attributes": {
-                "_FillValue": -2147483648,
+                "Fill_Value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
                 "standard_name": "latitude",
+                "short_name": "latitude_orphan_in",
+                "dimensions": "rows_in orphan_pixels_in",
                 "units": "degrees_north",
                 "valid_max": 90000000,
                 "valid_min": -90000000,
@@ -452,11 +488,13 @@
                 }
             },
             "attributes": {
-                "_FillValue": -2147483648,
+                "Fill_Value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
                 "standard_name": "longitude",
+                "short_name": "longitude_orphan_in",
+                "dimensions": "rows_in orphan_pixels_in",
                 "units": "degrees_east",
                 "valid_max": 180000000,
                 "valid_min": -180000000,
@@ -481,6 +519,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_in columns_in",
+                "dtype": "<u1",
+                "long_name": "bayesian cloud flag from low or moderate probability threshold",
+                "short_name": "bayes_in",
                 "flag_masks": [
                     1,
                     2,
@@ -512,6 +554,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_in columns_in",
+                "dtype": "<u2",
+                "long_name": "global cloud flag from various tests",
+                "short_name": "cloud_in",
                 "flag_masks": [
                     1,
                     2,
@@ -530,7 +576,7 @@
                     16384,
                     32768
                 ],
-                "flag_meanings": "visible 1.37_threshold 1.6_small_histogram 1.6_large_histogram 2.25_small_histogram 2.25_large_histogram 11_spatial_coherence gross_cloud thin_cirrus medium_high fog_low_stratus 11_12_view_difference 3.7_11_view_difference thermal_histogram spare spare"
+                "flag_meanings": "visible 1.37_threshold 1.6_small_histogram 1.6_large_histogram 2.25_small_histogram 2.25_large_histogram 11_spatial_coherence 12_gross_cloud thin_cirrus medium_high fog_low_stratus 11_12_view_difference 3.7_11_view_difference thermal_histogram spare spare"
             }
         },
         {
@@ -551,6 +597,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_in columns_in",
+                "dtype": "<u2",
+                "long_name": "global confidence flag from various tests",
+                "short_name": "confidence_in",
                 "flag_masks": [
                     1,
                     2,
@@ -590,6 +640,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_in columns_in",
+                "dtype": "<u1",
+                "long_name": "global pointing flag from various tests",
+                "short_name": "pointing_in",
                 "flag_masks": [
                     1,
                     2,
@@ -621,13 +675,15 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.5,
-                "long_name": "Probability of cloud in pixel (dual view)",
+                "long_name": "probability of cloud in pixel (dual view)",
+                "short_name": "probability_cloud_dual_in",
                 "scale_factor": 0.005,
                 "valid_max": 19900,
                 "valid_min": -20100,
-                "dtype": "<f8"
+                "dtype": "<f8",
+                "dimensions": "rows_in columns_in"
             }
         },
         {
@@ -648,13 +704,15 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.5,
                 "long_name": "probability of cloud in pixel (single view)",
+                "short_name": "probability_cloud_single_in",
                 "scale_factor": 0.005,
                 "valid_max": 19900,
                 "valid_min": -20100,
-                "dtype": "<f8"
+                "dtype": "<f8",
+                "dimensions": "rows_in columns_in"
             }
         },
         {
@@ -675,6 +733,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_in orphan_pixels_in",
+                "dtype": "<u1",
+                "long_name": "bayesian cloud flag from low or moderate probability threshold",
+                "short_name": "bayes_orphan_in",
                 "flag_masks": [
                     1,
                     2,
@@ -706,6 +768,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_in orphan_pixels_in",
+                "dtype": "<u2",
+                "long_name": "global cloud flag from various tests",
+                "short_name": "cloud_orphan_in",
                 "flag_masks": [
                     1,
                     2,
@@ -724,7 +790,7 @@
                     16384,
                     32768
                 ],
-                "flag_meanings": "visible 1.37_threshold 1.6_small_histogram 1.6_large_histogram 2.25_small_histogram 2.25_large_histogram 11_spatial_coherence gross_cloud thin_cirrus medium_high fog_low_stratus 11_12_view_difference 3.7_11_view_difference thermal_histogram spare spare"
+                "flag_meanings": "visible 1.37_threshold 1.6_small_histogram 1.6_large_histogram 2.25_small_histogram 2.25_large_histogram 11_spatial_coherence 12_gross_cloud thin_cirrus medium_high fog_low_stratus 11_12_view_difference 3.7_11_view_difference thermal_histogram spare spare"
             }
         },
         {
@@ -745,6 +811,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_in orphan_pixels_in",
+                "dtype": "<u2",
+                "long_name": "global confidence flag from various tests",
+                "short_name": "confidence_orphan_in",
                 "flag_masks": [
                     1,
                     2,
@@ -784,6 +854,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_in orphan_pixels_in",
+                "dtype": "<u1",
+                "long_name": "global pointing flag from various tests",
+                "short_name": "pointing_orphan_in",
                 "flag_masks": [
                     1,
                     2,
@@ -808,7 +882,9 @@
                 ]
             },
             "attributes": {
-                "long_name": "rows of solar nadir view"
+                "long_name": "rows of solar nadir view",
+                "short_name": "rows_tn",
+                "dimensions": "rows_tn"
             }
         },
         {
@@ -822,7 +898,9 @@
                 ]
             },
             "attributes": {
-                "long_name": "columns of solar nadir view"
+                "long_name": "columns of solar nadir view",
+                "short_name": "columns_tn",
+                "dimensions": "columns_tn"
             }
         },
         {
@@ -843,9 +921,12 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "satellite azimuth angle",
                 "standard_name": "sensor_azimuth_angle",
+                "short_name": "sat_azimuth_tn",
+                "dimensions": "rows_tn columns_tn",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "degrees"
             }
         },
@@ -867,8 +948,11 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "distance from satellite to surface",
+                "short_name": "sat_path_tn",
+                "dimensions": "rows_tn columns_tn",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "m"
             }
         },
@@ -890,9 +974,12 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "satellite zenith angle",
                 "standard_name": "sensor_zenith_angle",
+                "short_name": "sat_zenith_tn",
+                "dimensions": "rows_tn columns_tn",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "degrees"
             }
         },
@@ -914,9 +1001,12 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "solar azimuth angle",
                 "standard_name": "solar_azimuth_angle",
+                "short_name": "solar_azimuth_tn",
+                "dimensions": "rows_tn columns_tn",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "degrees"
             }
         },
@@ -938,8 +1028,11 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "distance from sun to surface",
+                "short_name": "solar_path_tn",
+                "dimensions": "rows_tn columns_tn",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "m"
             }
         },
@@ -961,9 +1054,12 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
                 "long_name": "solar zenith angle",
                 "standard_name": "solar_zenith_angle",
+                "short_name": "solar_zenith_tn",
+                "dimensions": "rows_tn columns_tn",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "degrees"
             }
         },
@@ -985,8 +1081,12 @@
                 }
             },
             "attributes": {
-                "_FillValue": 255,
-                "long_name": "gridded pixel detector number"
+                "Fill_Value": 255,
+                "long_name": "gridded pixel detector number",
+                "short_name": "detector_in",
+                "dimensions": "rows_in columns_in",
+                "dtype": "<u1",
+                "coordinates": "latitude_in longitude_in"
             }
         },
         {
@@ -1007,8 +1107,12 @@
                 }
             },
             "attributes": {
-                "_FillValue": 65535,
-                "long_name": "gridded pixel number"
+                "Fill_Value": 65535,
+                "long_name": "gridded pixel number",
+                "short_name": "pixel_in",
+                "dimensions": "rows_in columns_in",
+                "dtype": "<u2",
+                "coordinates": "latitude_in longitude_in"
             }
         },
         {
@@ -1029,8 +1133,12 @@
                 }
             },
             "attributes": {
-                "_FillValue": 65535,
-                "long_name": "pixel scan number"
+                "Fill_Value": 65535,
+                "long_name": "pixel scan number",
+                "short_name": "scan_in",
+                "dimensions": "rows_in columns_in",
+                "dtype": "<u2",
+                "coordinates": "latitude_in longitude_in"
             }
         },
         {
@@ -1051,8 +1159,11 @@
                 }
             },
             "attributes": {
-                "_FillValue": 255,
-                "long_name": "gridded pixel detector number"
+                "Fill_Value": 255,
+                "long_name": "gridded pixel detector number",
+                "short_name": "detector_orphan_in",
+                "dimensions": "rows_in orphan_pixels_in",
+                "dtype": "<u1"
             }
         },
         {
@@ -1073,8 +1184,11 @@
                 }
             },
             "attributes": {
-                "_FillValue": 65535,
-                "long_name": "gridded pixel number"
+                "Fill_Value": 65535,
+                "long_name": "gridded pixel number",
+                "short_name": "pixel_orphan_in",
+                "dimensions": "rows_in orphan_pixel_in",
+                "dtype": "<u2"
             }
         },
         {
@@ -1095,8 +1209,11 @@
                 }
             },
             "attributes": {
-                "_FillValue": 65535,
-                "long_name": "pixel scan number"
+                "Fill_Value": 65535,
+                "long_name": "pixel scan number",
+                "short_name": "scan_orphan_in",
+                "dimensions": "rows_in orphan_pixel_in",
+                "dtype": "<u2"
             }
         },
         {
@@ -1117,14 +1234,16 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "gridded locally correlated LST uncertainties due to atmospheric fit",
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<i2",
+                "short_name": "lst_uncertainty_atm",
+                "dimensions": "rows_in columns_in"
             }
         },
         {
@@ -1145,14 +1264,16 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "gridded locally correlated LST uncertainties due to geolocation",
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<i2",
+                "short_name": "lst_uncertainty_geo",
+                "dimensions": "rows_in columns_in"
             }
         },
         {
@@ -1173,14 +1294,16 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "gridded locally correlated LST uncertainties due to fractional vegetation",
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<i2",
+                "short_name": "lst_uncertainty_sf",
+                "dimensions": "rows_in columns_in"
             }
         },
         {
@@ -1201,14 +1324,16 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "gridded locally correlated LST uncertainties from pre-launch calibration",
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<i2",
+                "short_name": "lst_uncertainty_t",
+                "dimensions": "rows_in columns_in"
             }
         },
         {
@@ -1229,14 +1354,16 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "gridded uncorrelated LST uncertainties from on-board calibration",
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<i2",
+                "short_name": "lst_uncertainty_random",
+                "dimensions": "rows_in columns_in"
             }
         },
         {
@@ -1257,14 +1384,16 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "gridded large systematic LST uncertainties",
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<i2",
+                "short_name": "lst_uncertainty_sys",
+                "dimensions": "rows_in columns_in"
             }
         },
         {
@@ -1285,14 +1414,16 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "ungridded locally correlated LST uncertainties due to atmospheric fit",
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<i2",
+                "short_name": "lst_uncertainty_atm_orphan",
+                "dimensions": "rows_in orphan_pixels_in"
             }
         },
         {
@@ -1313,14 +1444,16 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "ungridded locally correlated LST uncertainties due to geolocation",
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<i2",
+                "short_name": "lst_uncertainty_geo_orphan",
+                "dimensions": "rows_in orphan_pixels_in"
             }
         },
         {
@@ -1341,14 +1474,16 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "ungridded locally correlated LST uncertainties due to fractional vegetation",
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<i2",
+                "short_name": "lst_uncertainty_sf_orphan",
+                "dimensions": "rows_in orphan_pixels_in"
             }
         },
         {
@@ -1369,14 +1504,16 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "ungridded locally correlated LST uncertainties from pre-lauch calibration",
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<i2",
+                "short_name": "lst_uncertainty_t_orphan",
+                "dimensions": "rows_in orphan_pixels_in"
             }
         },
         {
@@ -1397,14 +1534,16 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "ungridded uncorrelated LST uncertainties from on-board calibration",
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<i2",
+                "short_name": "lst_uncertainty_random_orphan",
+                "dimensions": "rows_in orphan_pixels_in"
             }
         },
         {
@@ -1425,14 +1564,16 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "ungridded large systematic LST uncertainties",
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<i2",
+                "short_name": "lst_uncertainty_sys_orphan",
+                "dimensions": "rows_in orphan_pixels_in"
             }
         },
         {
@@ -1453,14 +1594,17 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "Gridded Normalized Difference Vegetation Index",
                 "scale_factor": 5e-05,
                 "standard_name": "normalized_difference_vegetation_index",
                 "valid_max": 25000,
                 "valid_min": -25000,
-                "dtype": "<f4"
+                "dtype": "<i2",
+                "short_name": "ndvi",
+                "coordinates": "latitude_in longitude_in",
+                "dimensions": "rows_in columns_in"
             }
         },
         {
@@ -1481,7 +1625,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 30.0,
                 "long_name": "Gridded Total Column Water Vapour",
                 "scale_factor": 0.001,
@@ -1489,7 +1633,10 @@
                 "units": "kg m-2",
                 "valid_max": 32767,
                 "valid_min": -30000,
-                "dtype": "<f4"
+                "dtype": "<i2",
+                "short_name": "tcwv",
+                "coordinates": "latitude_in longitude_in",
+                "dimensions": "rows_in columns_in"
             }
         },
         {
@@ -1542,7 +1689,11 @@
                     27,
                     28
                 ],
-                "long_name": "gridded globcover surface classification code"
+                "long_name": "gridded globcover surface classification code",
+                "dtype": "<u1",
+                "short_name": "biome",
+                "coordinates": "latitude_in longitude_in",
+                "dimensions": "rows_in columns_in"
             }
         },
         {
@@ -1563,7 +1714,10 @@
                     1,
                     2
                 ],
-                "long_name": "LST validation status for biome class"
+                "long_name": "LST validation status flag for biome class",
+                "dtype": "<i1",
+                "short_name": "validation",
+                "dimensions": "nval"
             }
         },
         {
@@ -1584,14 +1738,17 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.5,
                 "long_name": "gridded fractional vegetation cover",
                 "scale_factor": 2e-05,
                 "standard_name": "vegetation_area_fraction",
                 "valid_max": 25000,
                 "valid_min": -25000,
-                "dtype": "<f4"
+                "dtype": "<i2",
+                "short_name": "fraction",
+                "coordinates": "latitude_in longitude_in",
+                "dimensions": "rows_in columns_in"
             }
         },
         {
@@ -1612,14 +1769,16 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "Ungridded Normalized Difference Vegetation Index",
                 "scale_factor": 5e-05,
                 "standard_name": "normalized_difference_vegetation_index",
                 "valid_max": 25000,
                 "valid_min": -25000,
-                "dtype": "<f4"
+                "dtype": "<i2",
+                "short_name": "ndvi_orphan",
+                "dimensions": "rows_in orphan_pixels_in"
             }
         },
         {
@@ -1640,7 +1799,7 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 30.0,
                 "long_name": "Ungridded Total Column Water Vapour",
                 "scale_factor": 0.001,
@@ -1648,7 +1807,9 @@
                 "units": "kg m-2",
                 "valid_max": 32767,
                 "valid_min": -30000,
-                "dtype": "<f4"
+                "dtype": "<i2",
+                "short_name": "tcwv_orphan",
+                "dimensions": "rows_in orphan_pixels_in"
             }
         },
         {
@@ -1671,7 +1832,10 @@
             "attributes": {
                 "flag_meanings": "0",
                 "flag_values": 0,
-                "long_name": "ungridded globcover surface classification code"
+                "long_name": "ungridded globcover surface classification code",
+                "dtype": "<u1",
+                "short_name": "biome_orphan",
+                "dimensions": "rows_in orphan_pixels_in"
             }
         },
         {
@@ -1692,14 +1856,16 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.5,
                 "long_name": "ungridded fractional vegetation cover",
                 "scale_factor": 2e-05,
                 "standard_name": "vegetation_area_fraction",
                 "valid_max": 25000,
                 "valid_min": -25000,
-                "dtype": "<f4"
+                "dtype": "<i2",
+                "short_name": "fraction_orphan",
+                "dimensions": "rows_in orphan_pixels_in"
             }
         },
         {
@@ -1713,29 +1879,13 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -32768,
-                "axis": "T",
-                "long_name": "synoptic times of time series fields",
+                "Fill_Value": -32768,
+                "long_name": "synoptic times of time series meteo fields",
                 "standard_name": "time",
-                "units": "hours since 2022-06-21T03:00:00.000000Z"
-            }
-        },
-        {
-            "short_name": "t_single",
-            "target_path": "/conditions/meteo/t_single",
-            "source_path": "met_tx.nc:t_single",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "t_single"
-                ]
-            },
-            "attributes": {
-                "_FillValue": -32768,
-                "axis": "T",
-                "long_name": "synoptic time of single time fields",
-                "standard_name": "time",
-                "units": "hours since 2022-06-21T03:00:00.000000Z"
+                "short_name": "t_series",
+                "dimensions": "t_series",
+                "dtype": "<M4[h]",
+                "units": "hours UTC"
             }
         },
         {
@@ -1765,11 +1915,12 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "fractional cloud cover",
-                "model": "ECMWF_F",
-                "parameter": "164",
-                "standard_name": "cloud_area_fraction"
+                "long_name": "fractional cloud cover from ECMWF parameter 164 at synoptic time",
+                "standard_name": "cloud_area_fraction",
+                "short_name": "cloud_fraction_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4"
             }
         },
         {
@@ -1802,11 +1953,12 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "2m dew point",
-                "model": "ECMWF_F",
-                "parameter": "168",
+                "long_name": "2m dew point from ECMWF parameter 168 at synoptic time",
                 "standard_name": "dew_point_temperature",
+                "short_name": "dew_point_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "K"
             }
         },
@@ -1830,10 +1982,11 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "east-west integrated surface wind stress",
-                "model": "ECMWF_F",
-                "parameter": "180",
+                "long_name": "east-west integrated surface wind stress from ECMWF parameter 180 at synoptic times",
+                "short_name": "east_west_stress_tp",
+                "dimensions": "t_series rows_tp columns_tp",
+                "coordinates": "t_series latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "N m-2 s"
             }
         },
@@ -1857,10 +2010,11 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "integrated surface latent heat flux",
-                "model": "ECMWF_F",
-                "parameter": "147",
+                "long_name": "integrated surface latent heat flux from ECMWF parameter 147 at synoptic times",
+                "short_name": "latent_heat_tp",
+                "dimensions": "t_series rows_tp columns_tp",
+                "coordinates": "t_series latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "W m-2 s"
             }
         },
@@ -1884,10 +2038,11 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "north-south integrated surface wind stress",
-                "model": "ECMWF_F",
-                "parameter": "181",
+                "long_name": "north-south integrated surface wind stress from ECMWF parameter 181 at synoptic times",
+                "short_name": "north_south_stress_tp",
+                "dimensions": "t_series rows_tp columns_tp",
+                "coordinates": "t_series latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "N m-2 s"
             }
         },
@@ -1918,11 +2073,12 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "sea ice fraction",
-                "model": "ECMWF_F",
-                "parameter": "31",
-                "standard_name": "sea_ice_area_fraction"
+                "long_name": "sea ice fraction from ECMWF parameter 31 at synoptic time",
+                "standard_name": "sea_ice_area_fraction",
+                "short_name": "sea_ice_fraction_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4"
             }
         },
         {
@@ -1952,11 +2108,12 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "sea surface temperature",
-                "model": "ECMWF_F",
-                "parameter": "34",
+                "long_name": "sea surface temperature from ECMWF parameter 34 at synoptic time",
                 "standard_name": "sea_surface_temperature",
+                "short_name": "sea_surface_temperature_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "K"
             }
         },
@@ -1980,10 +2137,11 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "integrated surface sensible heat flux",
-                "model": "ECMWF_F",
-                "parameter": "146",
+                "long_name": "integrated surface sensible heat flux from ECMWF parameter 146 at synoptic times",
+                "short_name": "sensible_heat_tp",
+                "dimensions": "t_series rows_tp columns_tp",
+                "coordinates": "t_series latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "W m-2 s"
             }
         },
@@ -2014,11 +2172,12 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "skin temperature",
-                "model": "ECMWF_F",
-                "parameter": "235",
+                "long_name": "skin temperature from ECMWF parameter 235 at synoptic time",
                 "standard_name": "surface_temperature",
+                "short_name": "skin_temperature_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "K"
             }
         },
@@ -2049,11 +2208,12 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "sea ice fraction",
-                "model": "ECMWF_F",
-                "parameter": "31",
-                "standard_name": "sea_ice_area_fraction"
+                "long_name": "snow albedo from ECMWF parameter 32 at synoptic time",
+                "standard_name": "surface_albedo_assuming_deep_snow",
+                "short_name": "snow_albedo_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4"
             }
         },
         {
@@ -2083,11 +2243,12 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "snow liquid water equivalent depth",
-                "model": "ECMWF_F",
-                "parameter": "141",
+                "long_name": "snow liquid water equivalent thickness from ECMWF parameter 141 at synoptic time",
                 "standard_name": "lwe_thickness_of_surface_snow_amount",
+                "short_name": "snow_depth_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "m"
             }
         },
@@ -2118,11 +2279,12 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "Volumetric Soil Water Layer 1",
-                "model": "ECMWF_F",
-                "parameter": "39",
+                "long_name": "volumetric soil water layer 1 from ECMWF parameter 39 at synoptic time",
                 "standard_name": "lwe_thickness_of_moisture_content_of_soil_layer",
+                "short_name": "soil_wetness_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "m"
             }
         },
@@ -2146,10 +2308,11 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "integrated surface solar radiation",
-                "model": "ECMWF_F",
-                "parameter": "176",
+                "long_name": "integrated surface solar radiation from ECMWF parameter 176 at synoptic times",
+                "short_name": "solar_radiation_tp",
+                "dimensions": "t_series rows_tp columns_tp",
+                "coordinates": "t_series latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "W m-2 s"
             }
         },
@@ -2164,10 +2327,12 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -32768,
-                "axis": "Z",
+                "Fill_Value": -32768,
                 "long_name": "atmospheric pressure level coordinates",
                 "standard_name": "air_pressure",
+                "short_name": "p_atmos",
+                "dimensions": "p_atmos",
+                "dtype": "<u2",
                 "units": "hPa"
             }
         },
@@ -2200,11 +2365,12 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "specific humidity profile",
-                "model": "ECMWF_F",
-                "parameter": "133",
+                "long_name": "specific humidity vertical profile from ECMWF parameter 133 at synoptic time",
                 "standard_name": "specific_humidity",
+                "short_name": "specific_humidity_tp",
+                "dimensions": "p_atmos rows_tp columns_tp",
+                "coordinates": "p_atmos latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "kg/kg"
             }
         },
@@ -2235,11 +2401,12 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "surface atmospheric pressure",
-                "model": "ECMWF_F",
-                "parameter": "134",
+                "long_name": "surface atmospheric pressure from ECMWF parameter 134 at synoptic time",
                 "standard_name": "surface_air_pressure",
+                "short_name": "surface_pressure_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "hPa"
             }
         },
@@ -2272,11 +2439,12 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "atmospheric temperature profile",
-                "model": "ECMWF_F",
-                "parameter": "130",
+                "long_name": "atmospheric temperature vertical profile from ECMWF parameter 130 at synoptic time",
                 "standard_name": "air_temperature",
+                "short_name": "temperature_profile_tp",
+                "dimensions": "p_atmos rows_tp columns_tp",
+                "coordinates": "p_atmos latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "K"
             }
         },
@@ -2310,11 +2478,12 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "2m air temperature",
-                "model": "ECMWF_F",
-                "parameter": "167",
+                "long_name": "2m air temperature from ECMWF parameter 167 at synoptic time",
                 "standard_name": "air_temperature",
+                "short_name": "temperature_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "K"
             }
         },
@@ -2338,10 +2507,11 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "integrated surface thermal radiation",
-                "model": "ECMWF_F",
-                "parameter": "177",
+                "long_name": "integrated surface thermal radiation from ECMWF parameter 177 at synoptic times",
+                "short_name": "thermal_radiation_tp",
+                "dimensions": "t_series rows_tp columns_tp",
+                "coordinates": "t_series latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "W m-2 s"
             }
         },
@@ -2372,11 +2542,12 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "total column atmospheric ozone",
-                "model": "ECMWF_F",
-                "parameter": "206",
+                "long_name": "total atmospheric column ozone from ECMWF parameter 206 at synoptic time",
                 "standard_name": "atmosphere_mass_content_of_ozone",
+                "short_name": "total_column_ozone_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "kg m-2"
             }
         },
@@ -2407,11 +2578,12 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "total column atmospheric water vapour",
-                "model": "ECMWF_F",
-                "parameter": "137",
+                "long_name": "total column water vapour from ECMWF parameter 137 at synoptic time",
                 "standard_name": "atmosphere_water_vapor_content",
+                "short_name": "total_column_water_vapour_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "kg m-2"
             }
         },
@@ -2444,11 +2616,12 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "10m U wind component",
-                "model": "ECMWF_F",
-                "parameter": "165",
+                "long_name": "10m U wind component from ECMWF parameter 165 at synoptic times",
                 "standard_name": "eastward_wind",
+                "short_name": "u_wind_tp",
+                "dimensions": "t_series rows_tp columns_tp",
+                "coordinates": "t_series latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "m s-1"
             }
         },
@@ -2481,11 +2654,12 @@
                 }
             },
             "attributes": {
-                "_FillValue": "NaN",
-                "long_name": "10m V wind component",
-                "model": "ECMWF_F",
-                "parameter": "166",
+                "long_name": "10m V wind component from ECMWF parameter 166 at synoptic times",
                 "standard_name": "northward_wind",
+                "short_name": "v_wind_tp",
+                "dimensions": "t_series rows_tp columns_tp",
+                "coordinates": "t_series latitude_tp longitude_tp",
+                "dtype": "<f4",
                 "units": "m s-1"
             }
         },
@@ -2507,15 +2681,18 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 290.0,
-                "long_name": "Gridded Land Surface Temperature",
+                "long_name": "gridded land surface temperature",
                 "scale_factor": 0.002,
                 "standard_name": "surface_temperature",
+                "short_name": "lst_inadir",
+                "dimensions": "rows_in columns_in",
+                "coordinates": "latitude_in longitude_in",
                 "units": "K",
                 "valid_max": 32767,
                 "valid_min": -32767,
-                "dtype": "<f4"
+                "dtype": "<i2"
             }
         },
         {
@@ -2536,14 +2713,17 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
-                "long_name": "Gridded Land Surface Temperature estimated total uncertainty",
+                "long_name": "gridded land surface temperature estimated total uncertainty",
+                "short_name": "lst_uncertainty",
+                "dimensions": "rows_in columns_in",
+                "coordinates": "latitude_in longitude_in",
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<i2"
             }
         },
         {
@@ -2578,7 +2758,11 @@
                     1024
                 ],
                 "flag_meanings": "ISP_absent pixel_absent not_decompressed no_signal saturation invalid_radiance no_parameters unfilled_pixel LST_underflow LST_overflow biome",
-                "long_name": "gridded LST pixel exception flags"
+                "long_name": "gridded LST pixel exception flags",
+                "short_name": "exception",
+                "dimensions": "rows_in columns_in",
+                "coordinates": "latitude_in longitude_in",
+                "dtype": "<i2"
             }
         },
         {
@@ -2599,15 +2783,17 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 290.0,
                 "long_name": "ungridded land surface temperature",
                 "scale_factor": 0.002,
                 "standard_name": "surface_temperature",
+                "short_name": "lst_orphan",
+                "dimensions": "rows_in orphan_pixels_in",
                 "units": "K",
                 "valid_max": 32767,
                 "valid_min": -32767,
-                "dtype": "<f4"
+                "dtype": "<i2"
             }
         },
         {
@@ -2628,14 +2814,16 @@
                 }
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "add_offset": 0.0,
                 "long_name": "ungridded land surface temperature estimated total uncertainty",
+                "short_name": "lst_uncertainty_orphan",
+                "dimensions": "rows_in orphan_pixels_in",
                 "scale_factor": 0.002,
                 "units": "K",
                 "valid_max": 4000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<i2"
             }
         },
         {
@@ -2670,7 +2858,10 @@
                     1024
                 ],
                 "flag_meanings": "ISP_absent pixel_absent not_decompressed no_signal saturation invalid_radiance no_parameters unfilled_pixel LST_underflow LST_overflow biome",
-                "long_name": "ungridded LST pixel exception flags"
+                "long_name": "ungridded LST pixel exception flags",
+                "short_name": "exception_orphan",
+                "dimensions": "rows_in orphan_pixels_in",
+                "dtype": "<i2"
             }
         },
         {
@@ -2689,8 +2880,11 @@
                 }
             },
             "attributes": {
-                "_FillValue": 65535,
+                "Fill_Value": 65535,
                 "long_name": "scan number of the first nadir scan contributing to each line",
+                "short_name": "nadir_first_scan_i",
+                "dimensions": "rows_in",
+                "dtype": "<u2",
                 "valid_max": 19353,
                 "valid_min": 0
             }
@@ -2711,8 +2905,11 @@
                 }
             },
             "attributes": {
-                "_FillValue": 65535,
+                "Fill_Value": 65535,
                 "long_name": "scan number of the last nadir scan contributing to each line",
+                "short_name": "nadir_last_scan_i",
+                "dimensions": "rows_in",
+                "dtype": "<u2",
                 "valid_max": 19353,
                 "valid_min": 0
             }
@@ -2733,10 +2930,13 @@
                 }
             },
             "attributes": {
-                "_FillValue": -9223372036854775808,
+                "Fill_Value": -9223372036854775808,
                 "long_name": "time at SCANSYNC of the last scan contributing to each nadir image row",
                 "standard_name": "time",
-                "units": "microseconds since 2000-01-01T00:00:00Z"
+                "short_name": "nadir_maximal_ts_i",
+                "dimensions": "rows_in",
+                "dtype": "<M8[us]",
+                "units": "microseconds UTC"
             }
         },
         {
@@ -2755,10 +2955,13 @@
                 }
             },
             "attributes": {
-                "_FillValue": -9223372036854775808,
+                "Fill_Value": -9223372036854775808,
                 "long_name": "time at SCANSYNC of the first scan contributing to each nadir image row",
                 "standard_name": "time",
-                "units": "microseconds since 2000-01-01T00:00:00Z"
+                "short_name": "nadir_minimal_ts_i",
+                "dimensions": "rows_in",
+                "dtype": "<M8[us]",
+                "units": "microseconds UTC"
             }
         },
         {
@@ -2769,7 +2972,7 @@
             "parameters": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in"
+                        "rows_io"
                     ],
                     "safe": [
                         "rows"
@@ -2777,8 +2980,11 @@
                 }
             },
             "attributes": {
-                "_FillValue": 65535,
+                "Fill_Value": 65535,
                 "long_name": "scan number of the first oblique scan contributing to each line",
+                "short_name": "oblique_first_scan_i",
+                "dimensions": "rows_io",
+                "dtype": "<u2",
                 "valid_max": 19353,
                 "valid_min": 0
             }
@@ -2791,7 +2997,7 @@
             "parameters": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in"
+                        "rows_io"
                     ],
                     "safe": [
                         "rows"
@@ -2799,8 +3005,11 @@
                 }
             },
             "attributes": {
-                "_FillValue": 65535,
+                "Fill_Value": 65535,
                 "long_name": "scan number of the last oblique scan contributing to each line",
+                "short_name": "oblique_last_scan_i",
+                "dimensions": "rows_io",
+                "dtype": "<u2",
                 "valid_max": 19353,
                 "valid_min": 0
             }
@@ -2813,7 +3022,7 @@
             "parameters": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in"
+                        "rows_io"
                     ],
                     "safe": [
                         "rows"
@@ -2821,10 +3030,13 @@
                 }
             },
             "attributes": {
-                "_FillValue": -9223372036854775808,
+                "Fill_Value": -9223372036854775808,
                 "long_name": "time at SCANSYNC of the last scan contributing to each oblique image row",
                 "standard_name": "time",
-                "units": "microseconds since 2000-01-01T00:00:00Z"
+                "short_name": "oblique_maximal_ts_i",
+                "dimensions": "rows_io",
+                "dtype": "<M8[us]",
+                "units": "microseconds UTC"
             }
         },
         {
@@ -2835,7 +3047,7 @@
             "parameters": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in"
+                        "rows_io"
                     ],
                     "safe": [
                         "rows"
@@ -2843,10 +3055,13 @@
                 }
             },
             "attributes": {
-                "_FillValue": -9223372036854775808,
+                "Fill_Value": -9223372036854775808,
                 "long_name": "time at SCANSYNC of the first scan contributing to each oblique image row",
                 "standard_name": "time",
-                "units": "microseconds since 2000-01-01T00:00:00Z"
+                "short_name": "oblique_minimal_ts_i",
+                "dimensions": "rows_io",
+                "dtype": "<M8[us]",
+                "units": "microseconds UTC"
             }
         },
         {
@@ -2865,10 +3080,13 @@
                 }
             },
             "attributes": {
-                "_FillValue": -9223372036854775808,
+                "Fill_Value": -9223372036854775808,
                 "long_name": "time at which the sub-satellite point crosses the image row",
                 "standard_name": "time",
-                "units": "microseconds since 2000-01-01T00:00:00Z"
+                "units": "microseconds since 2000-01-01T00:00:00Z",
+                "dtype": "<i8",
+                "short_name": "time_stamp_i",
+                "dimensions": "rows_in"
             }
         },
         {
@@ -3024,6 +3242,7 @@
             "i_oblique_first_pixel_acquisition_time": "time_in.nc:OBLIQUE_FIRST_PIXEL_i",
             "pixel_time_sampling_interval_along_scan_i_in_microseconds": "time_in.nc:PIXSYNC_i",
             "in_scan_period_in_microseconds": "time_in.nc:SCANSYNC",
+            "single_meteofield_synoptic_time_UTC_hours": "met_tx.nc:t_single",
             "data_information": {
                 "measurement_accuracy": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:measurementAccuracy",
                 "accuracy_reference": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:accuracyReference"
@@ -3066,41 +3285,40 @@
                     "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S9_Detector']/slstr:max)"
                 }
             },
-            "orbit_reference": {
-                "absolute_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:passNumber)",
-                "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
-                "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
-                "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)",
-                "ephemeris": {
-                    "start": {
-                        "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='TAI']",
-                        "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UTC']",
-                        "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UT1']",
-                        "position": {
-                            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:x)",
-                            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:y)",
-                            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:z)"
-                        },
-                        "velocity": {
-                            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:x)",
-                            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:y)",
-                            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:z)"
-                        }
+
+            "absolute_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:passNumber)",
+            "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
+            "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
+            "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)",
+            "ephemeris": {
+                "start": {
+                    "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='TAI']",
+                    "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UTC']",
+                    "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UT1']",
+                    "position": {
+                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:x)",
+                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:y)",
+                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:z)"
                     },
-                    "stop": {
-                        "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='TAI']",
-                        "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UTC']",
-                        "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UT1']",
-                        "position": {
-                            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:x)",
-                            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:y)",
-                            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:z)"
-                        },
-                        "velocity": {
-                            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:x)",
-                            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:y)",
-                            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:z)"
-                        }
+                    "velocity": {
+                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:x)",
+                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:y)",
+                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:z)"
+                    }
+                },
+                "stop": {
+                    "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='TAI']",
+                    "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UTC']",
+                    "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UT1']",
+                    "position": {
+                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:x)",
+                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:y)",
+                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:z)"
+                    },
+                    "velocity": {
+                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:x)",
+                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:y)",
+                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:z)"
                     }
                 }
             },

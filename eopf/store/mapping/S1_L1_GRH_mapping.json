@@ -30,7 +30,6 @@
                    2,
                    3
                 ],
-                "_FillValue":255,
                 "dimensions":"sub_image",
                 "dtype":"<u1"
              },
@@ -93,8 +92,7 @@
                    17
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image",
-                "_FillValue":255
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -116,8 +114,7 @@
                 "short_name":"start_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image",
-                "_FillValue":0
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -139,8 +136,7 @@
                 "short_name":"stop_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image",
-                "_FillValue":0
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -162,7 +158,6 @@
                 "short_name":"geolocation_grid_azimuth_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "_FillValue":0,
                 "dimensions":"sub_image points"
              },
              "dimensions":[
@@ -186,8 +181,7 @@
                 "short_name":"geolocation_grid_slant_range_time",
                 "units":"s",
                 "dtype":"<f8",
-                "dimensions":"sub_image points",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image points"
              },
              "dimensions":[
                 "sub_image",
@@ -254,8 +248,7 @@
                 "short_name":"geolocation_grid_latitude",
                 "units":"degrees",
                 "dtype":"<f8",
-                "dimensions":"sub_image points",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image points"
              },
              "dimensions":[
                 "sub_image",
@@ -278,7 +271,6 @@
                 "short_name":"geolocation_grid_longitude",
                 "units":"degrees",
                 "dtype":"<f8",
-                "_FillValue":"NaN",
                 "dimensions":"sub_image points"
              },
              "dimensions":[
@@ -302,7 +294,6 @@
                 "short_name":"geolocation_grid_height",
                 "units":"m",
                 "dtype":"<f8",
-                "_FillValue":"NaN",
                 "dimensions":"sub_image points"
              },
              "dimensions":[
@@ -326,7 +317,6 @@
                 "short_name":"geolocation_grid_incidence_angle",
                 "units":"degrees",
                 "dtype":"<f8",
-                "_FillValue":"NaN",
                 "dimensions":"sub_image points"
              },
              "dimensions":[
@@ -350,7 +340,6 @@
                 "short_name":"geolocation_grid_elevation_angle",
                 "units":"degrees",
                 "dtype":"<f8",
-                "_FillValue":"NaN",
                 "dimensions":"sub_image points"
              },
              "dimensions":[
@@ -374,7 +363,6 @@
                 "short_name":"terrain_height_azimuth_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "_FillValue":0,
                 "dimensions":"sub_image points"
              },
              "dimensions":[
@@ -398,7 +386,6 @@
                 "short_name":"terrain_height_value",
                 "units":"m",
                 "dtype":"<f8",
-                "_FillValue":"NaN",
                 "dimensions":"sub_image points"
              },
              "dimensions":[
@@ -423,7 +410,6 @@
                 "short_name":"coord_conversion_azimuth_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "_FillValue":0,
                 "dimensions":"sub_image points"
              },
              "dimensions":[
@@ -448,7 +434,6 @@
                 "short_name":"coord_conversion_slant_range_time",
                 "units":"s",
                 "dtype":"<f8",
-                "_FillValue":"NaN",
                 "dimensions":"sub_image points"
              },
              "dimensions":[
@@ -473,7 +458,6 @@
                 "short_name":"coord_conversion_sr0",
                 "units":"m",
                 "dtype":"<f8",
-                "_FillValue":"NaN",
                 "dimensions":"sub_image points"
              },
              "dimensions":[
@@ -497,7 +481,6 @@
                 "long_name":"coefficients to convert from slant range to ground range, ground range = g0 + g1(sr-sr0) + g2(sr-sr0)^2 + g3(sr-sr0)^3 + g4(sr-sr0)^4...+ gN(sr-sr0)^N where sr is the slant range distance to the desired pixel and N is the number of coefficients in the array minus one",
                 "short_name":"coord_conversion_srgr_coefficients",
                 "dtype":"<f8",
-                "_FillValue":"NaN",
                 "dimensions":"sub_image points srgr_coefficients_dim"
              },
              "dimensions":[
@@ -523,7 +506,6 @@
                 "short_name":"coord_conversion_gr0",
                 "units":"m",
                 "dtype":"<f8",
-                "_FillValue":"NaN",
                 "dimensions":"sub_image points"
              },
              "dimensions":[
@@ -547,8 +529,7 @@
                 "long_name":"coefficients to convert from ground range to slant range, slant range = s0 + s1(gr-gr0) + s2(gr-gr0)^2 + s3(gr-gr0)^3 + s4(gr-gr0)^4...+ sN(gr-gr0)^N where gr is the ground range distance to the desired pixel and N is the number of coefficients in the array minus one",
                 "short_name":"coord_conversion_grsr_coefficients",
                 "dtype":"<f8",
-                "dimensions":"sub_image points grsr_coefficients_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image points grsr_coefficients_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -612,7 +593,6 @@
                    17
                 ],
                 "dtype":"<u1",
-                "_FillValue":255,
                 "dimensions":"sub_image swaths"
              },
              "dimensions":[
@@ -637,7 +617,6 @@
                 "short_name":"swath_bounds_azimuth_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "_FillValue":0,
                 "dimensions":"sub_image swaths bounds"
              },
              "dimensions":[
@@ -782,7 +761,6 @@
                 "long_name":"calculated mean of the input data for the i channel",
                 "short_name":"i_input_data_mean",
                 "dtype":"<f8",
-                "_FillValue":"NaN",
                 "dimensions":"sub_image"
              },
              "dimensions":[
@@ -804,7 +782,6 @@
                 "long_name":"calculated mean of the input data for the q channel",
                 "short_name":"q_input_data_mean",
                 "dtype":"<f8",
-                "_FillValue":"NaN",
                 "dimensions":"sub_image"
              },
              "dimensions":[
@@ -826,7 +803,6 @@
                 "long_name":"false if the mean of i and q input values are both within specified range of expected mean (x between x-threshold and x+threshold), true otherwise",
                 "short_name":"input_data_mean_outside_nominal_range_flag",
                 "dtype":"<b1",
-                "_FillValue":false,
                 "dimensions":"sub_image"
              },
              "dimensions":[
@@ -848,7 +824,6 @@
                 "long_name":"calculated standard deviation of the input data for the i channel",
                 "short_name":"i_input_data_std_dev",
                 "dtype":"<f8",
-                "_FillValue":"NaN",
                 "dimensions":"sub_image"
              },
              "dimensions":[
@@ -870,7 +845,6 @@
                 "long_name":"calculated standard deviation of the input data for the q channel",
                 "short_name":"q_input_data_std_dev",
                 "dtype":"<f8",
-                "_FillValue":"NaN",
                 "dimensions":"sub_image"
              },
              "dimensions":[
@@ -892,7 +866,6 @@
                 "long_name":"false if the standard deviation values of i and q input values are both within specified range of expected standard deviation (x between x-threshold to x+threshold), true otherwise",
                 "short_name":"input_data_std_outside_nominal_range_flag",
                 "dtype":"<b1",
-                "_FillValue":false,
                 "dimensions":"sub_image"
              },
              "dimensions":[
@@ -935,7 +908,6 @@
                 "long_name":"significant downlink input data gap is defined as a contiguous block of N downlink missing lines (the value of N is predefined for each product); false if number of downlink input gaps is less than or equal to the threshold value, true if number of downlink input data gaps is more than the threshold value",
                 "short_name":"downlink_gaps_in_input_data_significant_flag",
                 "dtype":"<b1",
-                "_FillValue":false,
                 "dimensions":"sub_image"
              },
              "dimensions":[
@@ -978,8 +950,7 @@
                 "long_name":"false if the percentage of downlink missing lines is less than or equal to the threshold value, true if the percentage of downlink missing lines is more than the threshold value",
                 "short_name":"downlink_missing_lines_significant_flag",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1021,8 +992,7 @@
                 "long_name":"significant instrument input data gap is defined as a contiguous block of N instrument missing lines (the value of N is predefined for each product); false if the number of instrument input gaps is less than or equal to the threshold value, true if number of instrument input data gaps is more than the threshold value",
                 "short_name":"instrument_gaps_in_input_data_significant_flag",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1064,8 +1034,7 @@
                 "long_name":"false if the percentage of instrument missing lines is less than or equal to the threshold value, true if the percentage of instrument missing lines is more than the threshold value",
                 "short_name":"instrument_missing_lines_significant_flag",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1107,8 +1076,7 @@
                 "long_name":"significant SSB error input data gap is defined as a contiguous block of N lines in which the SSB error flag is set to true (the value of N is predefined for each product); false if the number of SSB error input gaps is less than or equal to the threshold value, true if number of SSB error input data gaps is more than the threshold value",
                 "short_name":"ssb_error_gaps_in_input_data_significant_flag",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1150,8 +1118,7 @@
                 "long_name":"false if the percentage of SSB error missing lines is less than or equal to the threshold value, true if the percentage of SSB error missing lines is more than the threshold value",
                 "short_name":"ssb_error_missing_lines_significant_flag",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1180,8 +1147,7 @@
                    0,
                    1
                 ],
-                "dimensions":"sub_image",
-                "_FillValue":255
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1210,8 +1176,7 @@
                    0,
                    1
                 ],
-                "dimensions":"sub_image",
-                "_FillValue":255
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1242,8 +1207,7 @@
                    1,
                    2
                 ],
-                "dimensions":"sub_image",
-                "_FillValue":255
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1264,8 +1228,7 @@
                 "long_name":"false if able to reconstruct at least one valid extracted chirp replica during process, true if unable to reconstruct any valid extracted replica during process (a replica is valid if it was successfully reconstructed and all quality measures were acceptable), if this flag is true then the processor uses the nominal range pulse and a nominal elevation beam scaling factor",
                 "short_name":"replica_reconstruction_failed_flag",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1286,8 +1249,7 @@
                 "long_name":"mean of all power gain product amplitude values",
                 "short_name":"mean_pg_product_amplitude",
                 "dtype":"<f8",
-                "dimensions":"sub_image",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1308,8 +1270,7 @@
                 "long_name":"standard deviation of all power gain product amplitude values",
                 "short_name":"std_dev_pg_product_amplitude",
                 "dtype":"<f8",
-                "dimensions":"sub_image",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1331,8 +1292,7 @@
                 "short_name":"mean_pg_product_phase",
                 "units":"radians",
                 "dtype":"<f8",
-                "dimensions":"sub_image",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1354,8 +1314,7 @@
                 "short_name":"std_dev_pg_product_phase",
                 "units":"radians",
                 "dtype":"<f8",
-                "dimensions":"sub_image",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1376,8 +1335,7 @@
                 "long_name":"false if the percentage of invalid relative and absolute pg products is below the configured threshold, true otherwise (if this flag is set to true then the values from the pg product model are used in place of the derived pg product values)",
                 "short_name":"pg_product_derivation_failed_flag",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1398,8 +1356,7 @@
                 "long_name":"false if all parameters read from the downlinked data were valid, true if any downlink parameter is out of range and therefore a default value has been used",
                 "short_name":"invalid_downlink_params_flag",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1420,8 +1377,7 @@
                 "long_name":"calculated i bias (this value is a copy of the value from the raw data analysis record)",
                 "short_name":"i_bias",
                 "dtype":"<f8",
-                "dimensions":"sub_image",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1442,8 +1398,7 @@
                 "long_name":"true if i bias falls within acceptable range, false otherwise",
                 "short_name":"i_bias_significance_flag",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1464,8 +1419,7 @@
                 "long_name":"calculated q bias (this value is a copy of the value from the raw data analysis record)",
                 "short_name":"q_bias",
                 "dtype":"<f8",
-                "dimensions":"sub_image",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1486,8 +1440,7 @@
                 "long_name":"true if q bias falls within acceptable range, false otherwise",
                 "short_name":"q_bias_significance_flag",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1508,8 +1461,7 @@
                 "long_name":"calculated i/q gain imbalance (this value is a copy of the value from the raw data analysis record)",
                 "short_name":"iq_gain_imbalance",
                 "dtype":"<f8",
-                "dimensions":"sub_image",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1530,8 +1482,7 @@
                 "long_name":"true if i/q gain imbalance falls within acceptable range, false otherwise",
                 "short_name":"iq_gain_significance_flag",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1552,8 +1503,7 @@
                 "long_name":"calculated i/q quadrature departure",
                 "short_name":"iq_quadrature_departure",
                 "dtype":"<f8",
-                "dimensions":"sub_image",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1574,8 +1524,7 @@
                 "long_name":"true if quadrature departure falls within acceptable range, false otherwise",
                 "short_name":"iq_quadrature_departure_significance_flag",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1606,8 +1555,7 @@
                    1,
                    2
                 ],
-                "dimensions":"sub_image",
-                "_FillValue":255
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1628,8 +1576,7 @@
                 "long_name":"false if the RMS error for the DCE method used for image process is less than the specified threshold, true if the RMS error is more than or equal to the specified threshold (if more than one doppler centroid estimation is performed, the flag is set if any RMS error is more than or equal to the threshold)",
                 "short_name":"doppler_centroid_uncertain_flag",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1650,8 +1597,7 @@
                 "long_name":"mean value of output data",
                 "short_name":"output_data_mean",
                 "dtype":"<f8",
-                "dimensions":"sub_image",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1672,8 +1618,7 @@
                 "long_name":"standard deviation of output data",
                 "short_name":"output_data_std_dev",
                 "dtype":"<f8",
-                "dimensions":"sub_image",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1694,8 +1639,7 @@
                 "long_name":"false if the mean of i and q output values for SLC image or mean of detected pixels for a detected product, are both within specified range from expected mean (x between x-threshold and x+threshold), true otherwise",
                 "short_name":"output_data_mean_outside_nominal_range_flag",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1716,8 +1660,7 @@
                 "long_name":"false if the std of i and q output values for SLC image or std of detected pixels for a detected product, are both within specified range from expected std (x between x-threshold and x+threshold), true otherwise",
                 "short_name":"output_data_std_outside_nominal_range_flag",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -1778,8 +1721,7 @@
                    16,
                    17
                 ],
-                "dimensions":"sub_image downlink_information_dim",
-                "_FillValue":255
+                "dimensions":"sub_image downlink_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -1802,8 +1744,7 @@
                 "short_name":"downlink_information_azimuth_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image downlink_information_dim",
-                "_FillValue":0
+                "dimensions":"sub_image downlink_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -1826,8 +1767,7 @@
                 "short_name":"downlink_information_first_line_sensing_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image downlink_information_dim",
-                "_FillValue":0
+                "dimensions":"sub_image downlink_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -1850,8 +1790,7 @@
                 "short_name":"downlink_information_last_line_sensing_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image downlink_information_dim",
-                "_FillValue":0
+                "dimensions":"sub_image downlink_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -1874,8 +1813,7 @@
                 "short_name":"downlink_information_prf",
                 "units":"Hz",
                 "dtype":"<f8",
-                "dimensions":"sub_image downlink_information_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image downlink_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -2624,8 +2562,7 @@
                 "short_name":"downlink_info_pri",
                 "units":"s",
                 "dtype":"<f8",
-                "dimensions":"sub_image downlink_information_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image downlink_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -2735,8 +2672,7 @@
                 "long_name":"applied value of the commandable receive attenuation in the receiver channel of the synthetic electronic system",
                 "short_name":"downlink_info_rx_gain",
                 "dtype":"<f8",
-                "dimensions":"sub_image downlink_information_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image downlink_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -2759,8 +2695,7 @@
                 "short_name":"downlink_info_tx_pulse_length",
                 "units":"s",
                 "dtype":"<f8",
-                "dimensions":"sub_image downlink_information_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image downlink_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -2783,8 +2718,7 @@
                 "short_name":"downlink_info_tx_pulse_start_frequency",
                 "units":"Hz",
                 "dtype":"<f8",
-                "dimensions":"sub_image downlink_information_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image downlink_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -2807,8 +2741,7 @@
                 "short_name":"downlink_info_tx_pulse_ramp_rate",
                 "units":"Hz/s",
                 "dtype":"<f8",
-                "dimensions":"sub_image downlink_information_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image downlink_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -2830,8 +2763,7 @@
                 "long_name":"SPPDU swath number identifier",
                 "short_name":"downlink_info_swath_number",
                 "dtype":"<u1",
-                "dimensions":"sub_image downlink_information_dim",
-                "_FillValue":255
+                "dimensions":"sub_image downlink_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -2854,8 +2786,7 @@
                 "short_name":"downlink_info_swst_azimuth_time",
                 "dtype":"<M8[us]",
                 "units":"UTC",
-                "dimensions":"sub_image downlink_information_dim swst_dim",
-                "_FillValue":0
+                "dimensions":"sub_image downlink_information_dim swst_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -2879,8 +2810,7 @@
                 "short_name":"downlink_info_swst_value",
                 "units":"s",
                 "dtype":"<f8",
-                "dimensions":"sub_image downlink_information_dim swst_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image downlink_information_dim swst_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -2904,8 +2834,7 @@
                 "short_name":"downlink_info_swl_azimuth_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image downlink_information_dim swl_dim",
-                "_FillValue":0
+                "dimensions":"sub_image downlink_information_dim swl_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -2929,8 +2858,7 @@
                 "short_name":"downlink_info_swl_value",
                 "units":"s",
                 "dtype":"<f8",
-                "dimensions":"sub_image downlink_information_dim swl_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image downlink_information_dim swl_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -2953,8 +2881,7 @@
                 "long_name":"adaptive quantisation block length for all packets",
                 "short_name":"data_format_baq_block_length",
                 "dtype":"<u1",
-                "dimensions":"sub_image downlink_information_dim",
-                "_FillValue":255
+                "dimensions":"sub_image downlink_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3006,8 +2933,7 @@
                    12
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image downlink_information_dim",
-                "_FillValue":255
+                "dimensions":"sub_image downlink_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3059,8 +2985,7 @@
                    12
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image downlink_information_dim",
-                "_FillValue":255
+                "dimensions":"sub_image downlink_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3112,8 +3037,7 @@
                    12
                 ],
                  "dtype":"<u1",
-                "dimensions":"sub_image downlink_information_dim",
-                "_FillValue":255
+                "dimensions":"sub_image downlink_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3136,8 +3060,7 @@
                 "short_name":"data_format_mean_bit_rate",
                 "units":"Mbps",
                 "dtype":"<f8",
-                "dimensions":"sub_image downlink_information_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image downlink_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3160,8 +3083,7 @@
                 "short_name":"decimation_filter_bandwidth",
                 "units":"Hz",
                 "dtype":"<f8",
-                "dimensions":"sub_image downlink_information_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image downlink_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3184,8 +3106,7 @@
                 "short_name":"sampling_frequency_after_decimation",
                 "units":"Hz",
                 "dtype":"<f8",
-                "dimensions":"sub_image downlink_information_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image downlink_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3231,8 +3152,7 @@
                 "short_name":"pointing_status_azimuth_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image downlink_information_dim pointing_status_dim",
-                "_FillValue":0
+                "dimensions":"sub_image downlink_information_dim pointing_status_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3265,8 +3185,7 @@
                    2
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image downlink_information_dim pointing_status_dim",
-                "_FillValue":255
+                "dimensions":"sub_image downlink_information_dim pointing_status_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3289,8 +3208,7 @@
                 "long_name":"false when the roll axis is nominally pointed and true when the roll axis is degraded",
                 "short_name":"pointing_status_roll_error_flag",
                 "dtype":"<b1",
-                "dimensions":"sub_image downlink_information_dim pointing_status_dim",
-                "_FillValue":false
+                "dimensions":"sub_image downlink_information_dim pointing_status_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3313,8 +3231,7 @@
                 "long_name":"false when the pitch axis is nominally pointed and true when the pitch axis is degraded",
                 "short_name":"pointing_status_pitch_error_flag",
                 "dtype":"<b1",
-                "dimensions":"sub_image downlink_information_dim pointing_status_dim",
-                "_FillValue":false
+                "dimensions":"sub_image downlink_information_dim pointing_status_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3337,8 +3254,7 @@
                 "long_name":"false when the yaw axis is nominally pointed and true when the yaw axis is degraded",
                 "short_name":"pointing_status_yaw_error_flag",
                 "dtype":"<b1",
-                "dimensions":"sub_image downlink_information_dim pointing_status_dim",
-                "_FillValue":false
+                "dimensions":"sub_image downlink_information_dim pointing_status_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3362,8 +3278,7 @@
                 "short_name":"raw_data_analysis_azimuth_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image raw_data_analysis_dim",
-                "_FillValue":0
+                "dimensions":"sub_image raw_data_analysis_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3385,8 +3300,7 @@
                 "long_name":"calculated i bias (this value is a copy of the value from the raw data analysis record)",
                 "short_name":"raw_data_analysis_i_bias",
                 "dtype":"<f8",
-                "dimensions":"sub_image raw_data_analysis_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image raw_data_analysis_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3408,8 +3322,7 @@
                 "long_name":"calculated q bias (this value is a copy of the value from the raw data analysis record)",
                 "short_name":"raw_data_analysis_q_bias",
                 "dtype":"<f8",
-                "dimensions":"sub_image raw_data_analysis_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image raw_data_analysis_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3431,8 +3344,7 @@
                 "long_name":"calculated i/q quadrature departure",
                 "short_name":"raw_data_analysis_iq_quadrature_departure",
                 "dtype":"<f8",
-                "dimensions":"sub_image raw_data_analysis_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image raw_data_analysis_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3454,8 +3366,7 @@
                 "long_name":"calculated i/q gain imbalance (this value is a copy of the value from the raw data analysis record)",
                 "short_name":"raw_data_analysis_iq_gain_imbalance",
                 "dtype":"<f8",
-                "dimensions":"sub_image raw_data_analysis_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image raw_data_analysis_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3477,8 +3388,7 @@
                 "long_name":"i bias upper bound",
                 "short_name":"support_i_bias_upper_bound",
                 "dtype":"<f8",
-                "dimensions":"sub_image raw_data_analysis_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image raw_data_analysis_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3500,8 +3410,7 @@
                 "long_name":"i bias lower bound",
                 "short_name":"support_i_bias_lower_bound",
                 "dtype":"<f8",
-                "dimensions":"sub_image raw_data_analysis_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image raw_data_analysis_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3523,8 +3432,7 @@
                 "long_name":"q bias upper bound",
                 "short_name":"support_q_bias_upper_bound",
                 "dtype":"<f8",
-                "dimensions":"sub_image raw_data_analysis_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image raw_data_analysis_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3546,8 +3454,7 @@
                 "long_name":"q bias lower bound",
                 "short_name":"support_q_bias_lower_bound",
                 "dtype":"<f8",
-                "dimensions":"sub_image raw_data_analysis_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image raw_data_analysis_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3569,8 +3476,7 @@
                 "long_name":"i/q gain upper bound",
                 "short_name":"support_iq_gain_upper_bound",
                 "dtype":"<f8",
-                "dimensions":"sub_image raw_data_analysis_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image raw_data_analysis_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3592,8 +3498,7 @@
                 "long_name":"i/q gain lower bound",
                 "short_name":"support_iq_gain_lower_bound",
                 "dtype":"<f8",
-                "dimensions":"sub_image raw_data_analysis_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image raw_data_analysis_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3615,8 +3520,7 @@
                 "short_name":"support_iq_quadrature_departure_upper_bound",
                 "long_name":"i/q quadrature departure upper bound",
                 "dtype":"<f8",
-                "dimensions":"sub_image raw_data_analysis_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image raw_data_analysis_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3638,8 +3542,7 @@
                 "long_name":"i/q quadrature departure lower bound",
                 "short_name":"support_iq_quadrature_departure_lower_bound",
                 "dtype":"<f8",
-                "dimensions":"sub_image raw_data_analysis_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image raw_data_analysis_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3661,8 +3564,7 @@
                 "long_name":"i channel bias used for correction (may be different from the calculated bias)",
                 "short_name":"support_i_bias_used_for_correction",
                 "dtype":"<f8",
-                "dimensions":"sub_image raw_data_analysis_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image raw_data_analysis_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3684,8 +3586,7 @@
                 "long_name":"q channel bias used for correction (may be different from the calculated bias)",
                 "short_name":"support_q_bias_used_for_correction",
                 "dtype":"<f8",
-                "dimensions":"sub_image raw_data_analysis_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image raw_data_analysis_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3707,8 +3608,7 @@
                 "long_name":"i/q gain imbalance used for correction (may be different from the calculated gain)",
                 "short_name":"support_iq_gain_imbalance_used_for_correction",
                 "dtype":"<f8",
-                "dimensions":"sub_image raw_data_analysis_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image raw_data_analysis_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3730,8 +3630,7 @@
                 "long_name":"i/q quadrature departure used for correction (may be different from the calculated quadrature departure)",
                 "short_name":"support_iq_quadrature_departure_used_for_correction",
                 "dtype":"<f8",
-                "dimensions":"sub_image raw_data_analysis_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image raw_data_analysis_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3793,8 +3692,7 @@
                    17
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image replica_information_dim",
-                "_FillValue":255
+                "dimensions":"sub_image replica_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3817,8 +3715,7 @@
                 "short_name":"replica_information_azimuth_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image replica_information_dim replica_dim",
-                "_FillValue":0
+                "dimensions":"sub_image replica_information_dim replica_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3842,8 +3739,7 @@
                 "short_name":"replica_information_cross_correlation_bandwidth",
                 "dtype":"<f4",
                 "units":"Hz",
-                "dimensions":"sub_image replica_information_dim replica_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image replica_information_dim replica_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3867,8 +3763,7 @@
                 "short_name":"replica_information_cross_correlation_pslr",
                 "units":"dB",
                 "dtype":"<f4",
-                "dimensions":"sub_image replica_information_dim replica_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image replica_information_dim replica_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3892,8 +3787,7 @@
                 "short_name":"replica_information_cross_correlation_islr",
                 "units":"dB",
                 "dtype":"<f4",
-                "dimensions":"sub_image replica_information_dim replica_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image replica_information_dim replica_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3917,8 +3811,7 @@
                 "short_name":"replica_information_cross_correlation_peak_location",
                 "units":"samples",
                 "dtype":"<f4",
-                "dimensions":"sub_image replica_information_dim replica_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image replica_information_dim replica_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3941,8 +3834,7 @@
                 "long_name":"true if a valid peak location was found in the cross-correlation between the nominal PG replica and this extracted PG replica, false otherwise",
                 "short_name":"replica_information_reconstructed_replica_valid_flag",
                 "dtype":"<b1",
-                "dimensions":"sub_image replica_information_dim replica_dim",
-                "_FillValue":false
+                "dimensions":"sub_image replica_information_dim replica_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3965,8 +3857,7 @@
                 "long_name":"amplitude of the power gain product derived from this replica (the amplitude value is:abs(1/PG * meanRxCalPow(swath1)/meanRxCalPow(swathn)) where abs() is the absolute value function for a complex number, meanRxCalPow(swath1) is the mean rx calibration power of swath 1, meanRxCalPow(swathn) is the mean rx calibration power of the current swath; PG product values can only be calculated for products that have at least one valid extracted reconstructed replica; if no valid extracted reconstructed replica exists within the product then this value is set to the default value of 1.0)",
                 "short_name":"replica_information_pg_product_amplitude",
                 "dtype":"<f4",
-                "dimensions":"sub_image replica_information_dim replica_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image replica_information_dim replica_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -3989,8 +3880,7 @@
                 "long_name":"phase of the power gain product derived from this replica [radians] (the phase value is:arg(1/PG * meanRxCalPow(swath1)/meanRxCalPow(swathn)) where arg() is the phase value function for a complex number, meanRxCalPow(swath1) is the mean rx calibration power of swath 1, meanRxCalPow(swathn) is the mean rx calibration power of the current swath; PG product values can only be calculated for products that have at least one valid extracted reconstructed replica; if no valid extracted reconstructed replica exists within the product then this value is set to the default value of 0.0)",
                 "short_name":"replica_information_pg_product_phase",
                 "dtype":"<f4",
-                "dimensions":"sub_image replica_information_dim replica_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image replica_information_dim replica_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -4013,8 +3903,7 @@
                 "long_name":"PG product amplitude value from the input PG product model",
                 "short_name":"replica_information_model_pg_product_amplitude",
                 "dtype":"<f4",
-                "dimensions":"sub_image replica_information_dim replica_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image replica_information_dim replica_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -4038,8 +3927,7 @@
                 "short_name":"replica_information_model_pg_product_phase",
                 "units":"radians",
                 "dtype":"<f4",
-                "dimensions":"sub_image replica_information_dim replica_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image replica_information_dim replica_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -4062,8 +3950,7 @@
                 "long_name":"true if |pgProductAmplitude - meanPgProductAmplitude| < pgAmpStdFractionThreshold * stdPgProductAmplitude and |pgProductPhase - meanPgProductPhase| < pgPhaseStdFractionThreshold * stdPgProductPhase, false otherwise; PG product values can only be calculated and validated for products that have at least one valid extracted reconstructed replica; if no valid extracted reconstructed replica exists within the product then this flag is set to false for every replica record",
                 "short_name":"replica_information_relative_pg_product_valid_flag",
                 "dtype":"<b1",
-                "dimensions":"sub_image replica_information_dim replica_dim",
-                "_FillValue":false
+                "dimensions":"sub_image replica_information_dim replica_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -4086,8 +3973,7 @@
                 "long_name":"true if |pgProductAmplitude - modelPgProductAmplitude| < maxPgAmpErrorThreshold and |pgProductPhase - modelPgProductPhase| < maxPgPhaseErrorThreshold, false otherwise; PG product values can only be calculated and validated for products that have at least one valid extracted reconstructed replica; if no valid extracted reconstructed replica exists within the product then this flag is set to false for every replica record",
                 "short_name":"replica_information_absolute_pg_product_valid_flag",
                 "dtype":"<b1",
-                "dimensions":"sub_image replica_information_dim replica_dim",
-                "_FillValue":false
+                "dimensions":"sub_image replica_information_dim replica_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -4111,8 +3997,7 @@
                 "short_name":"replica_information_internal_time_delay",
                 "units":"s",
                 "dtype":"<f4",
-                "dimensions":"sub_image replica_information_dim replica_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image replica_information_dim replica_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -4136,8 +4021,7 @@
                 "short_name":"reference_replica_azimuth_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image replica_information_dim",
-                "_FillValue":0
+                "dimensions":"sub_image replica_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -4167,8 +4051,7 @@
                    1
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image replica_information_dim",
-                "_FillValue":255
+                "dimensions":"sub_image replica_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -4198,8 +4081,7 @@
                    1
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image replica_information_dim",
-                "_FillValue":255
+                "dimensions":"sub_image replica_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -4221,8 +4103,7 @@
                 "long_name":"reference replica amplitude coefficients in single precision floating point values",
                 "short_name":"reference_replica_amplitude_coefficients",
                 "dtype":"<f4",
-                "dimensions":"sub_image replica_information_dim amplitude_coef_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image replica_information_dim amplitude_coef_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -4245,8 +4126,7 @@
                 "long_name":"reference replica phase coefficients in single precision floating point values",
                 "short_name":"reference_replica_phase_coefficients",
                 "dtype":"<f4",
-                "dimensions":"sub_image replica_information_dim phase_coef_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image replica_information_dim phase_coef_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -4270,8 +4150,7 @@
                 "short_name":"reference_replica_time_delay",
                 "units":"s",
                 "dtype":"<f4",
-                "dimensions":"sub_image replica_information_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image replica_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -4293,8 +4172,7 @@
                 "long_name":"complex gain to be applied to the range match filter to compensate for the amplitude and phase differences between the two channels in dual polarization data",
                 "short_name":"reference_replica_gain",
                 "dtype":"<c4",
-                "dimensions":"sub_image replica_information_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image replica_information_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -4317,8 +4195,7 @@
                 "short_name":"product_first_line_utc_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image",
-                "_FillValue":0
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -4340,8 +4217,7 @@
                 "short_name":"product_last_line_utc_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image",
-                "_FillValue":0
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -4363,8 +4239,7 @@
                 "short_name":"ascending_node_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image",
-                "_FillValue":0
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -4386,8 +4261,7 @@
                 "short_name":"image_anchor_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image",
-                "_FillValue":0
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -4418,8 +4292,7 @@
                    2
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image",
-                "_FillValue":255
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -4441,8 +4314,7 @@
                 "short_name":"image_slant_range_time",
                 "units":"s",
                 "dtype":"<f8",
-                "dimensions":"sub_image",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -4514,8 +4386,7 @@
                    1
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image",
-                "_FillValue":255
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -4548,8 +4419,7 @@
                    3
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image",
-                "_FillValue":255
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -4571,8 +4441,7 @@
                 "short_name":"image_range_pixel_space",
                 "units":"m",
                 "dtype":"<f4",
-                "dimensions":"sub_image",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -4594,8 +4463,7 @@
                 "short_name":"image_azimuth_pixel_space",
                 "units":"m",
                 "dtype":"<f4",
-                "dimensions":"sub_image",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -4617,8 +4485,7 @@
                 "short_name":"image_azimuth_time_interval",
                 "units":"s",
                 "dtype":"<f8",
-                "dimensions":"sub_image",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -4640,8 +4507,7 @@
                 "short_name":"image_azimuth_frequency",
                 "units":"Hz",
                 "dtype":"<f8",
-                "dimensions":"sub_image",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -4705,8 +4571,7 @@
                 "short_name":"image_zerodop_minus_acq_time",
                 "units":"s",
                 "dtype":"<f8",
-                "dimensions":"sub_image",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -4728,8 +4593,7 @@
                 "short_name":"image_mid_swath_incidence_angle",
                 "units":"degrees",
                 "dtype":"<f8",
-                "dimensions":"sub_image",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -4750,8 +4614,7 @@
                 "long_name":"mean value of output data",
                 "short_name":"image_output_data_mean",
                 "dtype":"<c4",
-                "dimensions":"sub_image",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -4772,8 +4635,7 @@
                 "long_name":"standard deviation of output data",
                 "short_name":"image_output_data_stdev",
                 "dtype":"<c4",
-                "dimensions":"sub_image",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -4796,8 +4658,7 @@
                 "short_name":"slice_sensing_start_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image slice_dim",
-                "_FillValue":0
+                "dimensions":"sub_image slice_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -4821,8 +4682,7 @@
                 "short_name":"slice_sensing_stop_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image slice_dim",
-                "_FillValue":0
+                "dimensions":"sub_image slice_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -4844,8 +4704,7 @@
                 "long_name":"false if correction was done using default parameters, true if correction was done using raw data analysis",
                 "short_name":"processing_info_raw_data_analysis_used",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -4866,8 +4725,7 @@
                 "long_name":"true if the orbit data came from an external file, false if the orbit data came from the downlink",
                 "short_name":"processing_info_orbit_data_file_used",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -4888,8 +4746,7 @@
                 "long_name":"true if the attitude data came from an external file, false if the attitude data came from the downlink",
                 "short_name":"processing_info_attitude_data_file_used",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -4910,8 +4767,7 @@
                 "long_name":"false if the receive variation correction was not applied, true if the receive variation correction was applied",
                 "short_name":"processing_info_rx_variation_correction_applied",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -4932,8 +4788,7 @@
                 "long_name":"false if antenna elevation pattern correction was not applied, true if antenna elevation pattern correction was applied",
                 "short_name":"processing_info_antenna_elevation_pattern_applied",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -4954,8 +4809,7 @@
                 "long_name":"false if antenna azimuth pattern correction was not applied, true if antenna azimuth pattern correction was applied",
                 "short_name":"processing_info_antenna_azimuth_pattern_applied",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -4976,8 +4830,7 @@
                 "long_name":"false if antenna azimuth element pattern correction was not applied, true if antenna azimuth element pattern correction was applied",
                 "short_name":"processing_info_antenna_azimuth_element_pattern_applied",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -5008,8 +4861,7 @@
                    2
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image",
-                "_FillValue":255
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -5038,8 +4890,7 @@
                    1
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image",
-                "_FillValue":255
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -5060,8 +4911,7 @@
                 "long_name":"false if range spreading loss compensation was not performed, true if range spreading loss compensation was performed",
                 "short_name":"processing_info_range_spreading_loss_compensation_applied",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -5082,8 +4932,7 @@
                 "long_name":"false if slant range to ground range conversion has not been performed, true if slant range to ground range conversion has been performed",
                 "short_name":"processing_info_srgr_conversion_applied",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -5104,8 +4953,7 @@
                 "long_name":"false if detection has not been performed, true if detection has been performed",
                 "short_name":"processing_info_detection_performed",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -5126,8 +4974,7 @@
                 "long_name":"false if thermal noise correction has not been performed, true if thermal noise correction has been performed",
                 "short_name":"processing_info_thermal_noise_correction_performed",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -5158,8 +5005,7 @@
                    2
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image",
-                "_FillValue":255
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -5190,8 +5036,7 @@
                    2
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image",
-                "_FillValue":255
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -5220,8 +5065,7 @@
                    1
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image",
-                "_FillValue":255
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -5250,8 +5094,7 @@
                    1
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image",
-                "_FillValue":255
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -5282,8 +5125,7 @@
                    2
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image",
-                "_FillValue":255
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -5326,8 +5168,7 @@
                 "short_name":"processing_info_reference_range",
                 "units":"m",
                 "dtype":"<f8",
-                "dimensions":"sub_image",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -5370,8 +5211,7 @@
                 "short_name":"processing_info_ellipsoid_semi_major_axis",
                 "units":"m",
                 "dtype":"<f8",
-                "dimensions":"sub_image",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -5393,8 +5233,7 @@
                 "short_name":"processing_info_ellipsoid_semi_minor_axis",
                 "units":"m",
                 "dtype":"<f8",
-                "dimensions":"sub_image",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -5415,8 +5254,7 @@
                 "long_name":"false if bi-static delay correction was not applied, true if bi-static delay correction was applied",
                 "short_name":"processing_info_bistatic_delay_correction_applied",
                 "dtype":"<b1",
-                "dimensions":"sub_image",
-                "_FillValue":false
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -5445,8 +5283,7 @@
                    1
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image",
-                "_FillValue":255
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -5474,8 +5311,7 @@
                    1
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image",
-                "_FillValue":255
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -5504,8 +5340,7 @@
                    1
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image",
-                "_FillValue":255
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -5566,8 +5401,7 @@
                    17
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image swaths",
-                "_FillValue":255
+                "dimensions":"sub_image swaths"
              },
              "dimensions":[
                 "sub_image",
@@ -5589,8 +5423,7 @@
                 "long_name":"processor scaling factor (this value includes the input scaling factor and the range and azimuth oversampling factors from the auxiliary input and is applied multiplicatively to the image data)",
                 "short_name":"swath_processor_scaling_factor",
                 "dtype":"<f4",
-                "dimensions":"sub_image swaths",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image swaths"
              },
              "dimensions":[
                 "sub_image",
@@ -5622,8 +5455,7 @@
                    2
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image swaths",
-                "_FillValue":255
+                "dimensions":"sub_image swaths"
              },
              "dimensions":[
                 "sub_image",
@@ -5645,8 +5477,7 @@
                 "long_name":"value of the weighting window coefficient",
                 "short_name":"range_processing_window_coefficient",
                 "dtype":"<f8",
-                "dimensions":"sub_image swaths",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image swaths"
              },
              "dimensions":[
                 "sub_image",
@@ -5669,8 +5500,7 @@
                 "short_name":"range_processing_total_bandwidth",
                 "units":"Hz",
                 "dtype":"<f8",
-                "dimensions":"sub_image swaths",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image swaths"
              },
              "dimensions":[
                 "sub_image",
@@ -5693,8 +5523,7 @@
                 "short_name":"range_processing_bandwidth",
                 "units":"Hz",
                 "dtype":"<f8",
-                "dimensions":"sub_image swaths",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image swaths"
              },
              "dimensions":[
                 "sub_image",
@@ -5717,8 +5546,7 @@
                 "short_name":"range_processing_look_bandwidth",
                 "units":"Hz",
                 "dtype":"<f8",
-                "dimensions":"sub_image swaths",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image swaths"
              },
              "dimensions":[
                 "sub_image",
@@ -5763,8 +5591,7 @@
                 "short_name":"range_processing_look_overlap",
                 "units":"Hz",
                 "dtype":"<f8",
-                "dimensions":"sub_image swaths",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image swaths"
              },
              "dimensions":[
                 "sub_image",
@@ -5796,8 +5623,7 @@
                    2
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image swaths",
-                "_FillValue":255
+                "dimensions":"sub_image swaths"
              },
              "dimensions":[
                 "sub_image",
@@ -5819,8 +5645,7 @@
                 "long_name":"value of the weighting window coefficient",
                 "short_name":"azimuth_processing_window_coefficient",
                 "dtype":"<f8",
-                "dimensions":"sub_image swaths",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image swaths"
              },
              "dimensions":[
                 "sub_image",
@@ -5843,8 +5668,7 @@
                 "short_name":"azimuth_processing_total_bandwidth",
                 "units":"Hz",
                 "dtype":"<f8",
-                "dimensions":"sub_image swaths",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image swaths"
              },
              "dimensions":[
                 "sub_image",
@@ -5867,8 +5691,7 @@
                 "short_name":"azimuth_processing_bandwidth",
                 "units":"Hz",
                 "dtype":"<f8",
-                "dimensions":"sub_image swaths",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image swaths"
              },
              "dimensions":[
                 "sub_image",
@@ -5891,8 +5714,7 @@
                 "short_name":"azimuth_processing_look_bandwidth",
                 "units":"Hz",
                 "dtype":"<f8",
-                "dimensions":"sub_image swaths",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image swaths"
              },
              "dimensions":[
                 "sub_image",
@@ -5937,8 +5759,7 @@
                 "short_name":"azimuth_processing_look_overlap",
                 "units":"Hz",
                 "dtype":"<f8",
-                "dimensions":"sub_image swaths",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image swaths"
              },
              "dimensions":[
                 "sub_image",
@@ -5961,8 +5782,7 @@
                 "short_name":"input_dimensions_azimuth_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image input_dim",
-                "_FillValue":0
+                "dimensions":"sub_image input_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -6024,8 +5844,7 @@
                    17
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image input_dim",
-                "_FillValue":255
+                "dimensions":"sub_image input_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -6103,8 +5922,7 @@
                    3
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image",
-                "_FillValue":255
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -6127,8 +5945,7 @@
                 "short_name":"rfi_detection_noise_sensing_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image rfi_noise_dim",
-                "_FillValue":0
+                "dimensions":"sub_image rfi_noise_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -6151,8 +5968,7 @@
                 "long_name":"true if rfi was detected in the noise sequence",
                 "short_name":"noise_report_rfi_detected",
                 "dtype":"<b1",
-                "dimensions":"sub_image rfi_noise_dim",
-                "_FillValue":false
+                "dimensions":"sub_image rfi_noise_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -6198,8 +6014,7 @@
                 "long_name":"maximum value of the fisher z statistic in the noise sequence",
                 "short_name":"noise_report_max_fisher_z",
                 "dtype":"<f4",
-                "dimensions":"sub_image rfi_noise_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image rfi_noise_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -6222,8 +6037,7 @@
                 "long_name":"maximum power spectral density recorded in a frequency bin containing rfi (it is zero if no rfi was found)",
                 "short_name":"noise_report_max_rfi_psd",
                 "dtype":"<f4",
-                "dimensions":"sub_image rfi_noise_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image rfi_noise_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -6247,8 +6061,7 @@
                 "short_name":"rfi_burst_report_azimuth_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image rfi_burst_dim",
-                "_FillValue":0
+                "dimensions":"sub_image rfi_burst_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -6271,8 +6084,7 @@
                 "short_name":"rfi_burst_report_in_band_out_band_power_ratio",
                 "long_name":"ratio between in-band and out-of-band power of the burst",
                 "dtype":"<f4",
-                "dimensions":"sub_image rfi_burst_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image rfi_burst_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -6295,8 +6107,7 @@
                 "long_name":"percentage of level-0 lines affected by isolated rfi",
                 "short_name":"rfi_report_percentage_affected_lines",
                 "dtype":"<f4",
-                "dimensions":"sub_image rfi_burst_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image rfi_burst_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -6319,8 +6130,7 @@
                 "long_name":"average percentage of affected level-0 samples in the lines containing rfi",
                 "short_name":"rfi_report_avg_percentage_affected_samples",
                 "dtype":"<f4",
-                "dimensions":"sub_image rfi_burst_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image rfi_burst_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -6343,8 +6153,7 @@
                 "long_name":"maximum percentage of level-0 samples affected by rfi in the same line",
                 "short_name":"rfi_report_max_percentage_affected_samples",
                 "dtype":"<f4",
-                "dimensions":"sub_image rfi_burst_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image rfi_burst_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -6413,8 +6222,7 @@
                 "long_name":"percentage of blocks affected by persistent rfi",
                 "short_name":"burst_report_percentage_blocks_persistent_rfi",
                 "dtype":"<f4",
-                "dimensions":"sub_image rfi_burst_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image rfi_burst_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -6437,8 +6245,7 @@
                 "long_name":"max percentage bandwidth affected by persistent rfi in a single block",
                 "short_name":"burst_report_max_percentage_bw_affected_persistent_rfi",
                 "dtype":"<f4",
-                "dimensions":"sub_image rfi_burst_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image rfi_burst_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -6461,8 +6268,7 @@
                 "long_name":"percentage of level-0 lines affected by isolated rfi",
                 "short_name":"isolated_rfi_report_percentage_affected_lines",
                 "dtype":"<f4",
-                "dimensions":"sub_image rfi_burst_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image rfi_burst_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -6485,8 +6291,7 @@
                 "long_name":"max percentage of bandwidth affected by isolated rfi in a single line",
                 "short_name":"isolated_rfi_report_max_percentage_affected_bw",
                 "dtype":"<f4",
-                "dimensions":"sub_image rfi_burst_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image rfi_burst_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -6508,8 +6313,7 @@
                 "short_name":"absolute_calibration_constant",
                 "long_name":"swath dependent absolute calibration constant",
                 "dtype":"<f8",
-                "dimensions":"sub_image",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image"
              },
              "dimensions":[
                 "sub_image"
@@ -6531,8 +6335,7 @@
                 "short_name":"calibration_vector_azimuth_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image cal_dim",
-                "_FillValue":0
+                "dimensions":"sub_image cal_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -6599,8 +6402,7 @@
                 "long_name":"sigma nought calibration vector (this array contains the count attribute number of floating point values; the values in this vector are aligned with the pixel vector)",
                 "short_name":"calibration_vector_sigma_nought",
                 "dtype":"<f4",
-                "dimensions":"sub_image cal_dim calibration_vector_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image cal_dim calibration_vector_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -6623,8 +6425,7 @@
                 "long_name":"beta nought calibration vector (this array contains the count attribute number of floating point values; the values in this vector are aligned with the pixel vector)",
                 "short_name":"calibration_vector_beta_nought",
                 "dtype":"<f4",
-                "dimensions":"sub_image cal_dim calibration_vector_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image cal_dim calibration_vector_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -6647,8 +6448,7 @@
                 "long_name":"gamma calibration vector (this array contains the count attribute number of floating point values; the values in this vector are aligned with the pixel vector)",
                 "short_name":"calibration_vector_gamma",
                 "dtype":"<f4",
-                "dimensions":"sub_image cal_dim calibration_vector_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image cal_dim calibration_vector_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -6671,8 +6471,7 @@
                 "long_name":"digital number calibration vector (this array contains the count attribute number of floating point values; the values in this vector are aligned with the pixel vector)",
                 "short_name":"calibration_vector_dn",
                 "dtype":"<f4",
-                "dimensions":"sub_image cal_dim calibration_vector_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image cal_dim calibration_vector_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -6696,8 +6495,7 @@
                 "short_name":"noise_range_vector_azimuth_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image noise_range_dim",
-                "_FillValue":0
+                "dimensions":"sub_image noise_range_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -6828,8 +6626,7 @@
                    17
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image noise_azimuth_dim",
-                "_FillValue":255
+                "dimensions":"sub_image noise_azimuth_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -6968,8 +6765,7 @@
                 "long_name":"azimuth thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
                 "short_name":"noise_azimuth_vector_lut",
                 "dtype":"<f4",
-                "dimensions":"sub_image noise_azimuth_dim noise_azimuth_vector_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image noise_azimuth_dim noise_azimuth_vector_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -6993,8 +6789,7 @@
                 "short_name":"orbit_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image orbit_dim",
-                "_FillValue":0
+                "dimensions":"sub_image orbit_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7050,8 +6845,7 @@
                    13
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image orbit_dim",
-                "_FillValue":255
+                "dimensions":"sub_image orbit_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7074,8 +6868,7 @@
                 "short_name":"position_x",
                 "units":"m",
                 "dtype":"<f8",
-                "dimensions":"sub_image orbit_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image orbit_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7098,8 +6891,7 @@
                 "short_name":"position_y",
                 "units":"m",
                 "dtype":"<f8",
-                "dimensions":"sub_image orbit_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image orbit_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7122,8 +6914,7 @@
                 "short_name":"position_z",
                 "units":"m",
                 "dtype":"<f8",
-                "dimensions":"sub_image orbit_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image orbit_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7146,8 +6937,7 @@
                 "short_name":"velocity_x",
                 "units":"m/s",
                 "dtype":"<f8",
-                "dimensions":"sub_image orbit_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image orbit_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7170,8 +6960,7 @@
                 "short_name":"velocity_y",
                 "units":"m/s",
                 "dtype":"<f8",
-                "dimensions":"sub_image orbit_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image orbit_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7194,8 +6983,7 @@
                 "short_name":"velocity_z",
                 "units":"m/s",
                 "dtype":"<f8",
-                "dimensions":"sub_image orbit_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image orbit_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7218,8 +7006,7 @@
                 "short_name":"attitude_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image attitude_dim",
-                "_FillValue":0
+                "dimensions":"sub_image attitude_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7275,8 +7062,7 @@
                    13
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image attitude_dim",
-                "_FillValue":255
+                "dimensions":"sub_image attitude_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7298,8 +7084,7 @@
                 "short_name":"attitude_q0",
                 "long_name":"q0 attitude quaternion as extracted from ancillary attitude data",
                 "dtype":"<f4",
-                "dimensions":"sub_image attitude_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image attitude_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7321,8 +7106,7 @@
                 "long_name":"q1 attitude quaternion as extracted from ancillary attitude data",
                 "short_name":"attitude_q1",
                 "dtype":"<f4",
-                "dimensions":"sub_image attitude_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image attitude_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7344,8 +7128,7 @@
                 "long_name":"q2 attitude quaternion as extracted from ancillary attitude data",
                 "short_name":"attitude_q2",
                 "dtype":"<f4",
-                "dimensions":"sub_image attitude_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image attitude_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7367,8 +7150,7 @@
                 "long_name":"q3 attitude quaternion as extracted from ancillary attitude data",
                 "short_name":"attitude_q3",
                 "dtype":"<f4",
-                "dimensions":"sub_image attitude_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image attitude_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7391,8 +7173,7 @@
                 "short_name":"attitude_wx",
                 "units":"degrees/s",
                 "dtype":"<f8",
-                "dimensions":"sub_image attitude_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image attitude_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7415,8 +7196,7 @@
                 "short_name":"attitude_wy",
                 "units":"degrees/s",
                 "dtype":"<f8",
-                "dimensions":"sub_image attitude_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image attitude_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7439,8 +7219,7 @@
                 "short_name":"attitude_wz",
                 "units":"degrees/s",
                 "dtype":"<f8",
-                "dimensions":"sub_image attitude_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image attitude_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7463,8 +7242,7 @@
                 "short_name":"attitude_roll",
                 "units":"degrees",
                 "dtype":"<f8",
-                "dimensions":"sub_image attitude_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image attitude_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7487,8 +7265,7 @@
                 "short_name":"attitude_pitch",
                 "units":"degrees",
                 "dtype":"<f8",
-                "dimensions":"sub_image attitude_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image attitude_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7511,8 +7288,7 @@
                 "short_name":"attitude_yaw",
                 "units":"degrees",
                 "dtype":"<f8",
-                "dimensions":"sub_image attitude_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image attitude_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7535,8 +7311,7 @@
                 "short_name":"fm_rate_azimuth_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image fm_rate_dim",
-                "_FillValue":0
+                "dimensions":"sub_image fm_rate_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7559,8 +7334,7 @@
                 "short_name":"azimuth_fm_rate_t0",
                 "units":"s",
                 "dtype":"<f8",
-                "dimensions":"sub_image fm_rate_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image fm_rate_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7583,8 +7357,7 @@
                 "short_name":"azimuth_fm_rate_polynomial",
                 "units":"Hz/s^3",
                 "dtype":"<f8",
-                "dimensions":"sub_image fm_rate_dim fm_rate_coefficients",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image fm_rate_dim fm_rate_coefficients"
              },
              "dimensions":[
                 "sub_image",
@@ -7608,8 +7381,7 @@
                 "short_name":"doppler_centroid_azimuth_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image dc_estimate_dim",
-                "_FillValue":0
+                "dimensions":"sub_image dc_estimate_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7632,8 +7404,7 @@
                 "short_name":"doppler_centroid_t0",
                 "units":"s",
                 "dtype":"<f8",
-                "dimensions":"sub_image dc_estimate_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image dc_estimate_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7655,8 +7426,7 @@
                 "long_name":"doppler centroid estimated from orbit, expressed as polynomial with 5 coefficients: doppler centroid = d0 + d1(tsr-t0) + d2(tsr-t0)^2 + d3(tsr-t0)^3 + d4(tsr-t0)^4, where tsr = 2-way slant range time",
                 "short_name":"doppler_centroid_geometry_polynomial",
                 "dtype":"<f4",
-                "dimensions":"sub_image dc_estimate_dim geometry_dc_coefficients",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image dc_estimate_dim geometry_dc_coefficients"
              },
              "dimensions":[
                 "sub_image",
@@ -7679,8 +7449,7 @@
                 "long_name":"doppler centroid estimated from data, expressed as polynomial with 5 coefficients: doppler centroid = d0 + d1(tsr-t0) + d2(tsr-t0)^2 + d3(tsr-t0)^3 + d4(tsr-t0)^4, where tsr = 2-way slant range time",
                 "short_name":"doppler_centroid_data_polynomial",
                 "dtype":"<f4",
-                "dimensions":"sub_image dc_estimate_dim data_dc_coefficients",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image dc_estimate_dim data_dc_coefficients"
              },
              "dimensions":[
                 "sub_image",
@@ -7703,8 +7472,7 @@
                 "long_name":"RMS error of the doppler centroid estimate (calculated as the average of the individual RMS residual errors between input fine doppler centroid estimates and the fitted polynomial; if the doppler centroid was not estimated from data, this is set to 0)",
                 "short_name":"doppler_centroid_data_rms_error",
                  "dtype":"<f8",
-                "dimensions":"sub_image dc_estimate_dim",
-               "_FillValue":"NaN"
+                "dimensions":"sub_image dc_estimate_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7726,8 +7494,7 @@
                 "long_name":"false if the RMS error is less than the acceptable threshold for the doppler centroid estimated from the data; true if the RMS error is more than or equal to the acceptable threshold",
                 "short_name":"doppler_centroid_data_rms_error_above_threshold",
                 "dtype":"<b1",
-                "dimensions":"sub_image dc_estimate_dim",
-                "_FillValue":false
+                "dimensions":"sub_image dc_estimate_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7750,8 +7517,7 @@
                 "short_name":"fine_dce_azimuth_start_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image dc_estimate_dim",
-                "_FillValue":0
+                "dimensions":"sub_image dc_estimate_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7774,8 +7540,7 @@
                 "short_name":"fine_dce_azimuth_stop_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image dc_estimate_dim",
-                "_FillValue":0
+                "dimensions":"sub_image dc_estimate_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7798,8 +7563,7 @@
                 "short_name":"fine_dce_slant_range_time",
                 "units":"s",
                 "dtype":"<f8",
-                "dimensions":"sub_image dc_estimate_dim fine_dce_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image dc_estimate_dim fine_dce_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7823,8 +7587,7 @@
                 "short_name":"fine_dce_frequency",
                 "units":"Hz",
                 "dtype":"<f8",
-                "dimensions":"sub_image dc_estimate_dim fine_dce_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image dc_estimate_dim fine_dce_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7887,8 +7650,7 @@
                    17
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image antenna_pattern_dim",
-                "_FillValue":255
+                "dimensions":"sub_image antenna_pattern_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7911,8 +7673,7 @@
                 "short_name":"antenna_pattern_azimuth_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image antenna_pattern_dim",
-                "_FillValue":0
+                "dimensions":"sub_image antenna_pattern_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -7935,8 +7696,7 @@
                 "short_name":"antenna_pattern_slant_range_time",
                 "units":"s",
                 "dtype":"<f8",
-                "dimensions":"sub_image antenna_pattern_dim antenna_pattern_samples",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image antenna_pattern_dim antenna_pattern_samples"
              },
              "dimensions":[
                 "sub_image",
@@ -7960,8 +7720,7 @@
                 "short_name":"antenna_pattern_elevation_angle",
                 "units":"degrees",
                 "dtype":"<f4",
-                "dimensions":"sub_image antenna_pattern_dim antenna_pattern_samples",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image antenna_pattern_dim antenna_pattern_samples"
              },
              "dimensions":[
                 "sub_image",
@@ -7984,8 +7743,7 @@
                 "long_name":"corresponding two-way antenna elevation pattern value for this point (this array contains the count attribute number of complex floating point values (i.e. one value per point in the antenna pattern), in the order I Q I Q I Q... and it contains the same number of values as the slant range time array)",
                 "short_name":"antenna_pattern_elevation_pattern",
                 "dtype":"<c4",
-                "dimensions":"sub_image antenna_pattern_dim antenna_pattern_samples",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image antenna_pattern_dim antenna_pattern_samples"
              },
              "dimensions":[
                 "sub_image",
@@ -8009,8 +7767,7 @@
                 "short_name":"antenna_pattern_incidence_angle",
                 "units":"degrees",
                 "dtype":"<f4",
-                "dimensions":"sub_image antenna_pattern_dim antenna_pattern_samples",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image antenna_pattern_dim antenna_pattern_samples"
              },
              "dimensions":[
                 "sub_image",
@@ -8034,8 +7791,7 @@
                 "short_name":"antenna_pattern_terrain_height",
                 "units":"m",
                 "dtype":"<f8",
-                "dimensions":"sub_image antenna_pattern_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image antenna_pattern_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -8058,8 +7814,7 @@
                 "short_name":"antenna_pattern_roll",
                 "units":"degrees",
                 "dtype":"<f8",
-                "dimensions":"sub_image antenna_pattern_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image antenna_pattern_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -8121,8 +7876,7 @@
                    17
                 ],
                 "dtype":"<u1",
-                "dimensions":"sub_image noise_dim",
-                "_FillValue":255
+                "dimensions":"sub_image noise_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -8145,8 +7899,7 @@
                 "short_name":"noise_azimuth_time",
                 "units":"UTC",
                 "dtype":"<M8[us]",
-                "dimensions":"sub_image noise_dim",
-                "_FillValue":0
+                "dimensions":"sub_image noise_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -8168,8 +7921,7 @@
                 "long_name":"noise power correction factor",
                 "short_name":"noise_power_correction_factor",
                 "dtype":"<f4",
-                "dimensions":"sub_image noise_dim",
-                "_FillValue":"NaN"
+                "dimensions":"sub_image noise_dim"
              },
              "dimensions":[
                 "sub_image",
@@ -8249,8 +8001,7 @@
                    3
                 ],
                 "dtype":"<u1",
-                "dimensions":"polarisations",
-                "_FillValue":255
+                "dimensions":"polarisations"
              },
              "dimensions":[
                 "polarisations"
@@ -8307,8 +8058,7 @@
                    3
                 ],
                 "dtype":"<u1",
-                "dimensions":"polarisations",
-                "_FillValue":255
+                "dimensions":"polarisations"
              },
              "dimensions":[
                 "polarisations"

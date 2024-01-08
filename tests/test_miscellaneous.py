@@ -2,6 +2,7 @@ import dask
 import hypothesis.extra.numpy as xps
 import hypothesis.strategies as st
 import pytest
+from distributed.utils_test import loop_in_thread  # noqa
 from hypothesis import HealthCheck, given, settings
 
 

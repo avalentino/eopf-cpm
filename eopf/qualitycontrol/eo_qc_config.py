@@ -5,7 +5,7 @@ from collections import defaultdict
 from collections.abc import MutableMapping
 from typing import Iterator
 
-from eopf.config.conf import conf_loader
+from eopf.config.config import EOConfiguration
 from eopf.exceptions import (
     EOQCConfigFactoryAlreadyDefaultConfiguration,
     EOQCConfigFactoryNoDefaultConfiguration,
@@ -40,7 +40,6 @@ class EOQCConfig(MutableMapping[str, EOQC]):
         super().__init__()
         self._qclist = {}
         self.default = False
-        conf = conf_loader()
         with open(config_path, "r") as f:
             qc_config = json.load(f)
             self.id = qc_config["id"]
@@ -48,7 +47,7 @@ class EOQCConfig(MutableMapping[str, EOQC]):
             self.product_type = qc_config["product_type"]
             self.version = qc_config["version"]
             if qc_config.get("common_qc", False) is not False:
-                common_qc_paths = os.path.join(conf.qualitycontrol_folder, qc_config["common_qc"])
+                common_qc_paths = os.path.join(EOConfiguration().qualitycontrol_folder, qc_config["common_qc"])
                 with open(common_qc_paths, "r") as w:
                     common_qc = json.load(w)
                     for qc_type in common_qc["quality_checks"]:
@@ -100,7 +99,7 @@ class EOPQCConfigFactory:
 
     def __init__(self) -> None:
         self._configs: dict[str, EOQCConfig] = {}
-        conf = conf_loader()
+        conf = EOConfiguration()
         qc_configs_paths = glob.glob(f"{conf.qualitycontrol_folder}/*.json")
         for path_to_config in qc_configs_paths:
             if not os.path.basename(path_to_config) == "common_qc.json":

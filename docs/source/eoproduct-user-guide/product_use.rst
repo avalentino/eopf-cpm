@@ -12,13 +12,13 @@ HOW TO USE AN EOPRODUCT
     import numpy as np
     import os
     from pathlib import Path
-    from eopf.config.conf import EOPFConfiguration
+    from eopf.config import EOConfiguration
 
     test_data_folder = (Path(os.getcwd()) / "tests" / "data" ).absolute()
     print(test_data_folder)
-    conf = EOPFConfiguration()
-    conf.set_default_configuration_folder(str(test_data_folder / "config"))
-    conf.register_requested_param("logging_folder", str(test_data_folder / "logging"))
+    conf = EOConfiguration()
+    conf.load_file(str(test_data_folder / "config" / "eopf.toml"))
+    conf.register_requested_parameter("logging_folder", str(test_data_folder / "logging"))
 
 
 
@@ -99,7 +99,7 @@ Let's create an example of an OLCI L1 product with the same top level structure 
     import numpy as np
 
     # Prepare the variable's attributes
-    attrs = { '_FillValue': 65535,
+    attrs = { 'Fill_Value': 65535,
             'add_offset': 0.0,
             'scale_factor': 0.013946459628641605,
             'valid_max': 65534,

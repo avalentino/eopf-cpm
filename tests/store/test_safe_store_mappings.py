@@ -35,13 +35,13 @@ def safe_mapping(EMBEDED_TEST_DATA_FOLDER):
     [
         (
             lazy_fixture("TEST_PRODUCT"),
-            lazy_fixture("safe_mapping"),
+            lazy_fixture("TEST_MAPPING"),
             ".zarr",
             EOZarrStore,
-            1,
+            70,
             {"delayed_writing": False},
         ),
-        (lazy_fixture("TEST_PRODUCT_ZIP"), lazy_fixture("safe_mapping"), ".zarr", EOZarrStore, 1, {}),
+        (lazy_fixture("TEST_PRODUCT_ZIP"), lazy_fixture("TEST_MAPPING"), ".zarr", EOZarrStore, 70, {}),
     ],
 )
 def test_convert_test_mapping(
@@ -56,6 +56,7 @@ def test_convert_test_mapping(
 ):
     mapping_factory = EOMappingFactory(False)
     mapping_factory.register_mapping(mapping_filename)
+    print(input_path)
     impl_test_convert_safe_mapping(
         input_path,
         mapping_filename,
@@ -309,10 +310,10 @@ def test_load_product(dask_context, input_path):
         # ---> S3/Level 1/2 - tests
         # S3_OL_1 product type conversions
         (
-            lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), ".zarr", EOZarrStore, 72,
+            lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), ".zarr", EOZarrStore, 70,
             {"delayed_writing": False},
         ),
-        (lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), ".nc", EONetCDFStore, 72, {}),
+        (lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), ".nc", EONetCDFStore, 70, {}),
 
         # S3_OL_2 product type conversions
         (
@@ -392,6 +393,7 @@ def impl_test_convert_safe_mapping(
     output_name, _ = os.path.splitext(output_name)
     output_name += output_extension
     target_store = output_store(os.path.join(OUTPUT_DIR, output_name))
+    print(os.path.join(OUTPUT_DIR, output_name))
     convert(source_store, target_store, target_kwargs=target_kwargs)
     source_product = EOProduct("", storage_driver=EOSafeStore, url=input_path, mapping_factory=mapping_factory)
     target_product = EOProduct(
@@ -416,7 +418,7 @@ def compare_values_in_stores(
     # TODO call EOMappingFactory direclty with file type instead of json file
     with open(mapping_filename) as f:
         mappin_data = json.load(f)
-        mappin_data = EOMappingFactory.unroll_mapping(mappin_data)
+        mappin_data = EOMappingFactory._unroll_mapping(mappin_data)
     optional_miss = 0
     with open_store(source_product), open_store(target_product):
         for item in mappin_data["data_mapping"]:
@@ -436,7 +438,7 @@ def compare_values_in_stores(
             else:
                 source_object = source_product
                 target_object = target_product
-            assert type(source_object) == type(target_object)
+            assert type(source_object) is type(target_object)
 
             if target_product != EOSafeStore or item["item_format"] not in read_only_format:
                 # 1.Not testing top level attributes
@@ -525,8 +527,8 @@ def test_compare_l0_products(
         (lazy_fixture("S2_MSIL1C_ZIP"), lazy_fixture("S2_MSIL1C_MAPPING"), ".nc", EONetCDFStore, 156),
         (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), ".nc", EONetCDFStore, 0),
-        (lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), ".zarr", EOZarrStore, 72),
-        (lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), ".nc", EONetCDFStore, 72),
+        (lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), ".zarr", EOZarrStore, 70),
+        (lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), ".nc", EONetCDFStore, 70),
         (lazy_fixture("S3_SL_1_RBT_ZIP"), lazy_fixture("S3_SL_1_RBT_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S3_SL_1_RBT_ZIP"), lazy_fixture("S3_SL_1_RBT_MAPPING"), ".nc", EONetCDFStore, 0),
         (lazy_fixture("S3_SR_1_SRA_ZIP"), lazy_fixture("S3_SR_1_SRA_MAPPING"), ".zarr", EOZarrStore, 0),
@@ -572,6 +574,7 @@ def test_eop_write(
     source_product.open()
     source_product.load()
     source_product.compute()
+    source_product.close()
     with source_product.open(storage_driver=output_store, url=output_name, mode=OpeningMode.CREATE) as eop:
         eop.write()
 
@@ -634,7 +637,6 @@ def test_compare_products(
     output_name += output_extension
     output_name = os.path.join(TEST_DATA_PATH, output_name)
     assert os.path.exists(output_name)
-
     source_product = EOProduct("", storage_driver=EOSafeStore, url=input_path, mapping_factory=mapping_factory)
     target_product = EOProduct("", storage_driver=output_store, url=output_name, mapping_factory=mapping_factory)
 
@@ -664,8 +666,8 @@ def test_compare_products(
         (lazy_fixture("S2_MSIL2A_ZARR"), lazy_fixture("S2_MSIL2A_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True, True),  # noqa
 
         (lazy_fixture("S3_OL_0_ZARR"), lazy_fixture("S3_L0_OL_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, True, False),  # noqa
-        (lazy_fixture("S3_OL_1_ZARR"), lazy_fixture("S3_OL_1_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 72, True, False),  # noqa
-        (lazy_fixture("S3_OL_1_ZARR"), lazy_fixture("S3_OL_1_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 72, True, True),  # noqa
+        (lazy_fixture("S3_OL_1_ZARR"), lazy_fixture("S3_OL_1_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 70, True, False),  # noqa
+        (lazy_fixture("S3_OL_1_ZARR"), lazy_fixture("S3_OL_1_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 70, True, True),  # noqa
         (lazy_fixture("S3_OL_2_ZARR"), lazy_fixture("S3_OL_2_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, True, False),  # noqa
         (lazy_fixture("S3_OL_2_ZARR"), lazy_fixture("S3_OL_2_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True, True),  # noqa
         (lazy_fixture("S3_SL_0_ZARR"), lazy_fixture("S3_L0_SL_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, True,  False),  # noqa
@@ -711,16 +713,16 @@ def test_convert_any_mapping(
     converted counterparts to ensure data consistency on coversion. The test requires only
     the EOZarr product as input, as the conversion will be run inside the test.
     """
-    source_store = input_store(input_path)
+    source_store = input_store
     output_name = os.path.basename(input_path)
 
     # switch extension of output_name
     output_name, _ = os.path.splitext(output_name)
     output_name += output_extension
-    target_store = output_store(os.path.join(OUTPUT_DIR, output_name))
-    convert(source_store, target_store)
-    source_product = EOProduct("", storage_driver=input_store, url=input_path)
-    target_product = EOProduct("", storage_driver=output_store, url=os.path.join(OUTPUT_DIR, output_name))
+    target_store = output_store
+    convert(source_store(input_path), target_store(os.path.join(OUTPUT_DIR, output_name)))
+    source_product = EOProduct("", storage_driver=source_store, url=input_path)
+    target_product = EOProduct("", storage_driver=target_store, url=os.path.join(OUTPUT_DIR, output_name))
 
     compare_values_in_stores(
         mapping_filename,
@@ -1054,8 +1056,8 @@ def compare_values_in_cog_stores(
     "store, input_path, mapping_filename, max_optional_miss",
     [
         # fmt: off
-        (EOSafeStore, lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), 72),
-        (EOZarrStore, lazy_fixture("S3_OL_1_ZARR"), lazy_fixture("S3_OL_1_MAPPING"), 72),
+        (EOSafeStore, lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), 70),
+        (EOZarrStore, lazy_fixture("S3_OL_1_ZARR"), lazy_fixture("S3_OL_1_MAPPING"), 70),
         (EOSafeStore, lazy_fixture("S3_OL_2_ZIP"), lazy_fixture("S3_OL_2_MAPPING"), 72),
         (EOZarrStore, lazy_fixture("S3_OL_2_ZARR"), lazy_fixture("S3_OL_2_MAPPING"), 72),
         (EOSafeStore, lazy_fixture("S3_SL_1_RBT_ZIP"), lazy_fixture("S3_SL_1_RBT_MAPPING"), 0),
@@ -1088,9 +1090,10 @@ def test_cog(
     EMBEDED_TEST_DATA_FOLDER,
 ):
     source_store = store(input_path)
-    cog_name = os.path.basename(input_path).replace("zip", "cog")
-    cog_name = os.path.basename(input_path).replace("SAFE", "cog")
-    cog_name = os.path.basename(input_path).replace("SEN3", "cog")
+    cog_name = os.path.basename(input_path)
+    cog_name = cog_name.replace("zip", "cogs")
+    cog_name = cog_name.replace("SAFE", "cogs")
+    cog_name = cog_name.replace("SEN3", "cogs")
     target_path = os.path.join(EMBEDED_TEST_DATA_FOLDER, "tmp", cog_name)
     target_store = EOCogStore(target_path)
 

@@ -41,7 +41,7 @@ Evolution since previous version
 
     This section shall
 
-    1. summarize the main information on the software configuration item, and
+    1. summarise the main information on the software configuration item, and
     2. describe the changes implemented since previous version.
 
     This section can link to the corresponding section in the CHANGELOG if such a file is used.

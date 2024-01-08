@@ -248,6 +248,7 @@ echo "Running test for ${product_type} from ${source_store} to ${target_store}"
 python -m pytest -v store/test_safe_store_mappings.py::test_convert_safe_mapping -k "S1_IW_OCN_ZIP and net" > "${verbose_output}"
 echo "See verbose output at ${verbose_output}"
 tail -1 "${verbose_output}"
+cleanup
 
 #### S1 L2 IW zarr to safe
 product_type=S1_L2_OCN_IW

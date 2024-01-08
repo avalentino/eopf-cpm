@@ -1,18 +1,16 @@
 import contextlib
 import os.path
-from functools import wraps
-from typing import Any, Callable, Iterator, MutableMapping, Optional, Type, Union
-
-from dask.distributed import Client, LocalCluster
+from typing import Any, Iterator, MutableMapping, Optional, Type, Union
 
 import eopf.product as product
 import eopf.store as store
 from eopf import EOProduct
 from eopf.common import path_utils
 from eopf.common.constants import OpeningMode
-from eopf.exceptions import MissingConfigurationParameter
+from eopf.exceptions import MissingConfigurationParameterError
 from eopf.exceptions.errors import EOStoreException
 from eopf.logging import EOLogging
+from eopf.product.eo_variable import EOVariable
 from eopf.store import EOProductStore
 from eopf.store.cog import EOCogStore
 from eopf.store.l0_writers import L0Writers
@@ -20,25 +18,39 @@ from eopf.store.safe import EOSafeStore
 from eopf.store.store_factory import EOStoreFactory
 
 
-def format_kwargs(convert_kwargs: dict[str, Any]) -> dict[str, Any]:
+def format_storage_options_kwargs(in_kwargs: dict[str, Any]) -> dict[str, Any]:
+    """
+    This function will set as a sub group "storage_options" the storage info
+    the "key", "secret" and "client_kwargs" are available in first level dict of kwargs
+
+    Parameters
+    ----------
+    in_kwargs: input kwargs
+
+    Returns
+    -------
+    in_kwargs if ["key", "secret", "client_kwargs"] are not in or
+    {"storage_options" : {"key": key, "secret": secret, "client_kwargs": client}, in_kwargs_no_store_options}
+
+    """
     mandatory_storage_keys = ["key", "secret", "client_kwargs"]
-    if all([mk in convert_kwargs.keys() for mk in mandatory_storage_keys]):
-        key = convert_kwargs.pop("key")
-        secret = convert_kwargs.pop("secret")
-        client = convert_kwargs.pop("client_kwargs")
-        return dict(storage_options={"key": key, "secret": secret, "client_kwargs": client}, **convert_kwargs)
-    return convert_kwargs
+    if all([mk in in_kwargs.keys() for mk in mandatory_storage_keys]):
+        key = in_kwargs.pop("key")
+        secret = in_kwargs.pop("secret")
+        client = in_kwargs.pop("client_kwargs")
+        return dict(storage_options={"key": key, "secret": secret, "client_kwargs": client}, **in_kwargs)
+    return in_kwargs
 
 
 def create_product(
     filename: str,
     name: str,
     attrs: Optional[MutableMapping[str, Any]] = None,
-    type: str = "",
+    product_type: str = "",
     strict: bool = False,
 ) -> EOProduct:
     store_class: Type[EOProductStore] = EOStoreFactory.get_product_store_by_file(filename)
-    return store_class.create_product(filename, name=name, attrs=attrs, type=type, strict=strict)
+    return store_class.create_product(filename, name=name, attrs=attrs, product_type=product_type, strict=strict)
 
 
 def convert_file(
@@ -46,8 +58,8 @@ def convert_file(
     target_filename: str = "",
     base_dir: str = "",
     output_extension: str = "zarr",
-    source_kwargs: Optional[dict[str, str]] = None,
-    target_kwargs: Optional[dict[str, str]] = None,
+    source_kwargs: Optional[dict[str, Any]] = None,
+    target_kwargs: Optional[dict[str, Any]] = None,
 ) -> EOProductStore:
     if target_kwargs is None:
         target_kwargs = {}
@@ -58,7 +70,7 @@ def convert_file(
     source_store_driver: Type[EOProductStore] = EOStoreFactory.get_product_store_by_file(source_filename)
     if target_filename == "":
         if base_dir == "":
-            raise MissingConfigurationParameter("Mandatory basepath if no output filename provided")
+            raise MissingConfigurationParameterError("Mandatory basepath if no output filename provided")
         output_filename = os.path.join(
             base_dir,
             product.EOProduct("default", url=source_filename, storage_driver=source_store_driver)
@@ -70,7 +82,7 @@ def convert_file(
     else:
         output_filename = target_filename
     # create target store based on extension
-    target_store_driver: Type[EOProductStore] = EOStoreFactory.get_product_store_by_file(output_filename)
+    target_store_driver: Type[EOProductStore] = EOStoreFactory.get_product_store_by_filename(output_filename)
     return convert(
         source_store_driver(source_filename),
         target_store_driver(output_filename),
@@ -129,7 +141,8 @@ def convert(
             # pass to the store so that it can pass it to the accessor
             import numpy as np
 
-            target._reconversion_attrs = np.asarray(source["conditions/packet_data_length"].data)
+            if isinstance(source["conditions/packet_data_length"], EOVariable):
+                target._reconversion_attrs = np.asarray(source["conditions/packet_data_length"].data)
 
     def _pass_cog_attrs() -> None:
         if source.product_type in ["S1_L1_GRD", "S1_L1_SLC"]:  # type: ignore
@@ -184,8 +197,8 @@ def convert(
         else:
             _convert([""])
 
-    source_kwargs = format_kwargs(source_kwargs.copy())
-    target_kwargs = format_kwargs(target_kwargs.copy())
+    source_kwargs = format_storage_options_kwargs(source_kwargs.copy())
+    target_kwargs = format_storage_options_kwargs(target_kwargs.copy())
     source_kwargs.setdefault("mode", OpeningMode.OPEN)
     target_kwargs.setdefault("mode", OpeningMode.CREATE)
 
@@ -204,138 +217,6 @@ def convert(
         else:
             _convert([""])
     return target
-
-
-def remote_dask_cluster(config: dict[Any, Any]) -> Any:
-    """Wrapper function used to setup a remote dask cluster and run the wrapped function on it
-
-    Parameters
-    ----------
-    config: Dict
-        dictionary with dask cluster configuration parameters
-
-    Returns
-    ----------
-    Any: the return of the wrapped function
-
-    Examples
-    --------
-    >>> dask_context = {
-    ...    "cluster_type": "gateway",
-    ...    "cluster_config": {
-    ...        "address": "http://xxx.xxx.xxx.xxx/services/dask-gateway",
-    ...        "auth": {
-    ...            "auth": "jupyterhub",
-    ...            "api_token": "xxxxxxxxxxxxxx"
-    ...        },
-    ...        "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:feat-create-docker-image",
-    ...        "worker_memory": 4,
-    ...        "workers" : 8
-    ...    },
-    ...    "client_config": {
-    ...        "timeout" : "320s"
-    ...    }
-    ... }
-    ...
-    >>> @remote_dask_cluster(dask_context)
-    >>> def convert_to_native():
-    ...     safe_store = EOSafeStore("data/olci.SEN3")
-    ...     nc_store = EONetCDFStore("data/olci.nc")
-    ...     convert(safe_store, nc_store)
-    """
-    logger = EOLogging().get_logger("eopf.store.conveniences")
-
-    def wrap_outer(fn: Callable[[Any, Any], Any]) -> Any:
-        @wraps(fn)
-        def wrap_inner(*args: Any, **kwargs: Any) -> Any:
-            if config:
-                from dask_gateway import Gateway
-                from dask_gateway.auth import JupyterHubAuth
-
-                gateway_api_token = config["cluster_config"]["auth"]["api_token"]
-                gateway_url = config["cluster_config"]["address"]
-                processor_image = config["cluster_config"]["image"]
-                workers = config["cluster_config"].get("workers", 2)
-                worker_mem = config["cluster_config"].get("worker_memory", 4)
-
-                auth = JupyterHubAuth(api_token=gateway_api_token)
-                gateway = Gateway(address=gateway_url, auth=auth)
-                if len(gateway.list_clusters()) > 0:
-                    cluster = gateway.connect(gateway.list_clusters()[0].name)
-                    cluster_addr = f"{gateway_url}/clusters/{gateway.list_clusters()[0].name}/status"
-                    logger.info(f"A cluster was found, reusing, open dashboard at: {cluster_addr}")
-                else:
-                    cluster = gateway.new_cluster(image=processor_image, worker_memory=worker_mem)
-                    cluster_addr = f"{gateway_url}/clusters/{gateway.list_clusters()[0].name}/status"
-                    logger.info(f"Cluster created, open dashboard at: {cluster_addr}")
-                cluster.scale(workers)
-                client = cluster.get_client()
-                client.__enter__()
-            result = fn(*args, **kwargs)
-            return result
-
-        return wrap_inner
-
-    return wrap_outer
-
-
-def local_dask_cluster(cluster_config: dict[Any, Any]) -> Any:
-    """
-    Wrapper function used to setup a local dask cluster and run the wrapped function on it
-    This wrapper can run with / without a pre-defined configuration.
-    Note that the call of the wrapped function must be made inside
-    the if __name__ == "__main__" if used in python standalone programs,
-    this is not required for dynamic environments like IPython.
-
-    Parameters
-    ----------
-    cluster_config: Dict
-        dictionary with dask cluster configuration parameters
-
-    Returns
-    ----------
-    Any: the return of the wrapped function
-
-    Examples
-    --------
-    ... "cluster_config": {
-    ...     "n_workers": 2,
-    ...     "worker_memory": "2GB",
-    ...     "threads_per_worker" : 2
-    ... }
-    ...
-    ... @local_dask_cluster(config=cluster_config)
-    ... def conv_to_zarr(input_prod, output_prod):
-    ...     ss = EOSafeStore(input_prod)
-    ...     zs = EOZarrStore(output_prod)
-    ...     convert(ss, zs)
-    ...
-    ... if __name__ == "__main__":
-    ...     input_path = <...>
-    ...     output_path = <...>
-    ...     conv_to_zarr(input_path, output_path)
-    """
-    logger = EOLogging().get_logger("eopf.store.conveniences")
-
-    def wrap_outer(fn: Callable[[Any, Any], Any]) -> Any:
-        @wraps(fn)
-        def wrap_inner(*args: Any, **kwargs: Any) -> Any:
-            n_workers = cluster_config.get("n_workers", 4)
-            memory_limit = cluster_config.get("memory_limit", "8GB")
-            worker_threads = cluster_config.get("threads_per_worker", 2)
-            with LocalCluster(
-                n_workers=n_workers,
-                threads_per_worker=worker_threads,
-                memory_limit=memory_limit,
-            ) as cluster, Client(
-                cluster,
-            ) as client:  # noqa
-                logger.info(f"Dask dashboard address: {client.dashboard_link}")
-                return fn(*args, **kwargs)
-
-        return wrap_inner
-
-    return wrap_outer
 
 
 @contextlib.contextmanager

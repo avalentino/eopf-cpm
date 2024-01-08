@@ -103,7 +103,7 @@ def test_single_thread_profiler_raises_exception(OUTPUT_DIR):
 def test_single_thread_profiler_disabled(OUTPUT_DIR):
     """Test that SingleThreadProfilerError is raised when the decorated function raises an exception"""
 
-    expected_return = 100
+    expected_return = 45
     should_not_exist_report_name = Path(OUTPUT_DIR) / "should-not-be-generated-report"
 
     @single_thread_profiler(
@@ -112,9 +112,18 @@ def test_single_thread_profiler_disabled(OUTPUT_DIR):
     )
     def just_a_simple_dask_func():
         # some dask computation
-        x = da.arange(10, chunks=10)
-        x.sum().compute()
-        return expected_return
+        from dask.distributed import Client, LocalCluster
+
+        with LocalCluster(
+            n_workers=1,
+            processes=False,
+            threads_per_worker=1,
+            memory_limit="10Mb",
+        ) as cluster, Client(cluster) as client:
+            x = da.arange(10, chunks=10)
+            result = x.sum().compute()
+            client.close()
+            return result
 
     # test that the disabled decorator does override the return of the decorated function
     assert just_a_simple_dask_func() == expected_return
@@ -127,7 +136,7 @@ def test_single_thread_profiler_disabled(OUTPUT_DIR):
 def test_dask_profiler_disabled(OUTPUT_DIR):
     """Test that SingleThreadProfilerError is raised when the decorated function raises an exception"""
 
-    expected_return = 100
+    expected_return = 45
     should_not_exist_report_name = Path(OUTPUT_DIR) / "should-not-be-generated-report"
 
     @dask_profiler(
@@ -136,9 +145,18 @@ def test_dask_profiler_disabled(OUTPUT_DIR):
     )
     def just_a_simple_dask_func():
         # some dask computation
-        x = da.arange(10, chunks=10)
-        x.sum().compute()
-        return expected_return
+        from dask.distributed import Client, LocalCluster
+
+        with LocalCluster(
+            n_workers=1,
+            processes=False,
+            threads_per_worker=1,
+            memory_limit="10Mb",
+        ) as cluster, Client(cluster) as client:
+            x = da.arange(10, chunks=10)
+            result = x.sum().compute()
+            client.close()
+            return result
 
     # test that the disabled decorator does override the return of the decorated function
     assert just_a_simple_dask_func() == expected_return

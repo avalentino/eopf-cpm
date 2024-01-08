@@ -3,8 +3,8 @@ from unittest import mock
 
 import pytest
 
-from eopf.config.conf import EOPFConfiguration
-from eopf.exceptions import MissingConfigurationParameter
+from eopf.config.config import ConfigFileType, EOConfiguration
+from eopf.exceptions import MissingConfigurationParameterError
 
 
 @pytest.fixture
@@ -20,6 +20,11 @@ def INI_CONF_FILE(FOLDER_WITH_CONFIGS):
 @pytest.fixture
 def TOML_CONF_FILE(FOLDER_WITH_CONFIGS):
     return os.path.join(FOLDER_WITH_CONFIGS, "conf.toml")
+
+
+@pytest.fixture
+def SECRET_CONF_FILE(FOLDER_WITH_CONFIGS):
+    return os.path.join(FOLDER_WITH_CONFIGS, "secrets.json")
 
 
 @pytest.fixture
@@ -39,32 +44,28 @@ def test_load(FOLDER_WITH_CONFIGS, INI_CONF_FILE):
             },
         ),
     ):
-        config = EOPFConfiguration()
-        config.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
+        config = EOConfiguration()
         print(config.param_list_available)
-        config.load(INI_CONF_FILE)
+        config.load_file(INI_CONF_FILE)
         print(config.param_list_available)
-        assert config.eopf_configuration_folder == "ini_parsed_value"
-        EOPFConfiguration.reset()
+        assert config.eopf__configuration_folder == "ini_parsed_value"
+        EOConfiguration.reset()
 
 
 @pytest.mark.unit
 def test_load_ini(FOLDER_WITH_CONFIGS, INI_CONF_FILE):
-    config = EOPFConfiguration()
-    config = EOPFConfiguration()
-    config.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
-    config.load(INI_CONF_FILE)
-    assert config.eopf_configuration_folder == "ini_parsed_value"
-    EOPFConfiguration.reset()
+    config = EOConfiguration()
+    config.load_file(INI_CONF_FILE)
+    assert config.eopf__configuration_folder == "ini_parsed_value"
+    EOConfiguration.reset()
 
 
 @pytest.mark.unit
 def test_load_toml(FOLDER_WITH_CONFIGS, TOML_CONF_FILE):
-    config = EOPFConfiguration()
-    config.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
-    config._load_toml(TOML_CONF_FILE)
-    assert config.tool_eopf_configuration_folder == "toml_parsed_value"
-    EOPFConfiguration.reset()
+    config = EOConfiguration()
+    config.load_file(TOML_CONF_FILE, config_type=ConfigFileType.TOML)
+    assert config.tool__eopf__configuration_folder == "toml_parsed_value"
+    EOConfiguration.reset()
 
 
 @pytest.mark.unit
@@ -79,18 +80,30 @@ def test_load_environ(FOLDER_WITH_CONFIGS):
             },
         )
     ):
-        config = EOPFConfiguration()
-        config.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
+        config = EOConfiguration()
         config._load_environ()
         assert config.configuration_folder == "environ_parsed_value"
-        with pytest.raises(MissingConfigurationParameter):
-            config.get_or_throw("machin")
-        assert config.get_or_none("machin") is None
-        EOPFConfiguration.reset()
+        with pytest.raises(MissingConfigurationParameterError):
+            config.get("machin", throws=True)
+        assert config.get("machin") is None
+        EOConfiguration.reset()
 
 
 @pytest.mark.unit
-def test_export_list_of_requetsed(CONFIGURATION_FOLDER):
+def test_load_secrets(SECRET_CONF_FILE):
+    config = EOConfiguration()
+    config.load_secret_file(SECRET_CONF_FILE)
+    print(config.secrets())
+    assert config.secrets("common") == {
+        "key": "key",
+        "secret": "<SECRET>",
+        "endpoint_url": "<URL>",
+        "region_name": "<REGION>",
+    }
+
+
+@pytest.mark.unit
+def test_export_list_of_requested(CONFIGURATION_FOLDER):
     with mock.patch.dict(
         os.environ,
         {
@@ -98,49 +111,41 @@ def test_export_list_of_requetsed(CONFIGURATION_FOLDER):
         },
     ):
         os.makedirs(CONFIGURATION_FOLDER, exist_ok=True)
-        config = EOPFConfiguration()
-        config.register_requested_param("foo", "bar")
-        config.register_requested_param(
+        config = EOConfiguration()
+        config.register_requested_parameter("foo", "bar")
+        config.register_requested_parameter(
             "foo",
             param_is_optional=True,
         )  # in case the user wants to handle the missing case
-        config.register_requested_param("foo1")
+        config.register_requested_parameter("foo1")
         config.export_list_of_requested(os.path.join(CONFIGURATION_FOLDER, "eopf.toml"))
         assert config.configuration_folder == CONFIGURATION_FOLDER
         assert os.path.isfile(os.path.join(CONFIGURATION_FOLDER, "eopf.toml"))
-        EOPFConfiguration.reset()
+        EOConfiguration.reset()
 
 
 @pytest.mark.unit
 def test_register_parameter_with_default():
-    config = EOPFConfiguration()
-    config.register_requested_param("foo", "bar")
-    config.register_requested_param("foo2", param_is_optional=False)
-    config.register_requested_param("foo3", param_is_optional=True)
+    config = EOConfiguration()
+    config.register_requested_parameter("foo", "bar")
+    config.register_requested_parameter("foo2", param_is_optional=False)
+    config.register_requested_parameter("foo3", param_is_optional=True)
     assert config.foo == "bar"
-    assert "foo2" in config.param_list_requested_mandatory
-    assert "foo3" in config.param_list_requested_optional
-    EOPFConfiguration.reset()
+    assert "foo2" in config.mandatory_list()
+    assert "foo3" in config.optional_list()
+    EOConfiguration.reset()
 
 
 @pytest.mark.unit
 def test_register_parameter_no_default():
-    from eopf.exceptions.errors import MissingConfigurationParameter
+    from eopf.exceptions.errors import MissingConfigurationParameterError
 
-    config = EOPFConfiguration()
-    config.register_requested_param("foo")
-    with pytest.raises(MissingConfigurationParameter):
+    config = EOConfiguration()
+    config.register_requested_parameter("foo", param_is_optional=False)
+    with pytest.raises(MissingConfigurationParameterError):
         print(config.foo)
-    with pytest.raises(MissingConfigurationParameter):
-        config.validate_mandatory_params()
-    config.register_requested_param("foo", "machin")
-    config.validate_mandatory_params()
-    EOPFConfiguration.reset()
-
-
-@pytest.mark.unit
-def test_secrets(FOLDER_WITH_CONFIGS):
-    config = EOPFConfiguration()
-    config.set_default_configuration_folder(FOLDER_WITH_CONFIGS)
-    secrets = config.secrets
-    assert secrets is not None
+    with pytest.raises(MissingConfigurationParameterError):
+        config.validate_mandatory_parameters()
+    config.register_requested_parameter("foo", "machin")
+    config.validate_mandatory_parameters()
+    EOConfiguration.reset()

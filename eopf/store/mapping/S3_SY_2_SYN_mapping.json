@@ -20,7 +20,9 @@
                 ]
             },
             "attributes": {
-                "long_name": "number of rows in images"
+                "long_name": "number of rows in images",
+                "short_name": "rows",
+                "dimensions": "rows"
             }
         },
         {
@@ -34,7 +36,9 @@
                 ]
             },
             "attributes": {
-                "long_name": "number of columns in images"
+                "long_name": "number of columns in images",
+                "short_name": "columns",
+                "dimensions": "columns"
             }
         },
         {
@@ -48,7 +52,9 @@
                 ]
             },
             "attributes": {
-                "long_name": "maximum number of removed pixels per line"
+                "long_name": "maximum number of removed pixels per row",
+                "short_name": "removed_pixels",
+                "dimensions": "removed_pixels"
             }
         },
         {
@@ -62,7 +68,9 @@
                 ]
             },
             "attributes": {
-                "long_name": "number of olci tie points"
+                "long_name": "number of olci tie points",
+                "short_name": "olci_tp",
+                "dimensions": "olci_tp"
             }
         },
         {
@@ -76,7 +84,9 @@
                 ]
             },
             "attributes": {
-                "long_name": "number of slstr nadir view tie points"
+                "long_name": "number of slstr nadir view tie points",
+                "short_name": "slstr_n_tp",
+                "dimensions": "slstr_n_tp"
             }
         },
         {
@@ -90,7 +100,9 @@
                 ]
             },
             "attributes": {
-                "long_name": "number of slstr oblique view tie points"
+                "long_name": "number of slstr oblique view tie points",
+                "short_name": "slstr_o_tp",
+                "dimensions": "slstr_o_tp"
             }
         },
         {
@@ -105,14 +117,16 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -2147483648,
+                "Fill_Value": -2147483648,
                 "long_name": "DEM corrected latitude",
+                "short_name": "lat",
                 "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
                 "valid_min": -90000000,
-                "dtype": "<f4"
+                "dtype": "<i4",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -127,14 +141,16 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -2147483648,
+                "Fill_Value": -2147483648,
                 "long_name": "DEM corrected longitude",
+                "short_name": "lon",
                 "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
                 "valid_min": -180000000,
-                "dtype": "<f4"
+                "dtype": "<i4",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -149,12 +165,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "long_name": "DEM corrected altitude",
                 "standard_name": "altitude",
+                "short_name": "altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -1000
+                "valid_min": -1000,
+                "dtype": "<i2",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -163,15 +182,16 @@
             "source_path": "Syn_annot_rem.nc:lat",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -2147483648,
+                "Fill_Value": -2147483648,
                 "dimensions": "rows removed_pixels",
                 "long_name": "DEM corrected latitude for removed pixels",
+                "short_name": "latitude_orphan",
                 "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
                 "valid_min": -90000000,
-                "dtype": "<f4"
+                "dtype": "<i4"
             },
             "parameters": {}
         },
@@ -181,15 +201,16 @@
             "source_path": "Syn_annot_rem.nc:lon",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -2147483648,
+                "Fill_Value": -2147483648,
                 "dimensions": "rows removed_pixels",
                 "long_name": "DEM corrected longitude for removed pixels",
+                "short_name": "longitude_orphan",
                 "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
                 "valid_min": -180000000,
-                "dtype": "<f4"
+                "dtype": "<i4"
             },
             "parameters": {}
         },
@@ -199,13 +220,15 @@
             "source_path": "Syn_annot_rem.nc:altitude",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -32768,
+                "Fill_Value": -32768,
                 "dimensions": "rows removed_pixels",
                 "long_name": "DEM corrected altitude for removed pixels",
+                "short_name": "altitude_orphan",
                 "standard_name": "altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -1000
+                "valid_min": -1000,
+                "dtype": "<i2"
             }
         },
         {
@@ -214,15 +237,16 @@
             "source_path": "tiepoints_olci.nc:OLC_TP_lat",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -2147483648,
+                "Fill_Value": -2147483648,
                 "long_name": "latitude (WGS-84)",
+                "short_name": "olci_tp_latitude",
                 "dimensions": "olci_tp",
                 "scale_factor": 1e-06,
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90000000,
                 "valid_min": -90000000,
-                "dtype": "<f4"
+                "dtype": "<i4"
             },
             "parameters": {}
         },
@@ -232,15 +256,16 @@
             "source_path": "tiepoints_olci.nc:OLC_TP_lon",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -2147483648,
+                "Fill_Value": -2147483648,
                 "long_name": "longitude (WGS-84)",
+                "short_name": "olci_tp_longitude",
                 "dimensions": "olci_tp",
                 "scale_factor": 1e-06,
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180000000,
                 "valid_min": -180000000,
-                "dtype": "<f4"
+                "dtype": "<i4"
             },
             "parameters": {}
         },
@@ -250,9 +275,10 @@
             "source_path": "tiepoints_slstr_n.nc:SLN_TP_lat",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": "NaN",
+                "Fill_Value": "999",
                 "dimensions": "slstr_n_tp",
                 "long_name": "latitude (WGS-84)",
+                "short_name": "slstr_n_tp_latitude",
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90.0,
@@ -265,9 +291,10 @@
             "source_path": "tiepoints_slstr_n.nc:SLN_TP_lon",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": "NaN",
+                "Fill_Value": "999",
                 "dimensions": "slstr_n_tp",
                 "long_name": "longitude (WGS-84)",
+                "short_name": "slstr_n_tp_longitude",
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180.0,
@@ -280,9 +307,10 @@
             "source_path": "tiepoints_slstr_o.nc:SLO_TP_lat",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": "NaN",
+                "Fill_Value": "999",
                 "dimensions": "slstr_o_tp",
                 "long_name": "latitude (WGS-84)",
+                "short_name": "slstr_o_tp_latitude",
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_max": 90.0,
@@ -295,9 +323,10 @@
             "source_path": "tiepoints_slstr_o.nc:SLO_TP_lon",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": "NaN",
+                "Fill_Value": "999",
                 "dimensions": "slstr_o_tp",
                 "long_name": "longitude (WGS-84)",
+                "short_name": "slstr_o_tp_longitude",
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_max": 180.0,
@@ -310,9 +339,10 @@
             "source_path": "time.nc:Time",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -1,
+                "Fill_Value": -1,
                 "dimensions": "rows",
                 "long_name": "time of row measurement",
+                "short_name": "time",
                 "standard_name": "time",
                 "units": "microseconds since 2000-01-01 00:00:00",
                 "valid_max": 4294967295,
@@ -331,14 +361,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_oa01_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_oa01",
                 "long_name": "surface directional reflectance associated with OLCI channel 01 (400.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -353,14 +384,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_oa02_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_oa02",
                 "long_name": "surface directional reflectance associated with OLCI channel 02 (412.5 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -375,14 +407,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_oa03_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_oa03",
                 "long_name": "surface directional reflectance associated with OLCI channel 03 (442.5 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -397,14 +430,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_oa04_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_oa04",
                 "long_name": "surface directional reflectance associated with OLCI channel 04 (490.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -419,14 +453,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_oa05_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_oa05",
                 "long_name": "surface directional reflectance associated with OLCI channel 05 (510.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -441,14 +476,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_oa06_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_oa06",
                 "long_name": "surface directional reflectance associated with OLCI channel 06 (560.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -463,14 +499,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_oa07_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_oa07",
                 "long_name": "surface directional reflectance associated with OLCI channel 07 (620.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -485,14 +522,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_oa08_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_oa08",
                 "long_name": "surface directional reflectance associated with OLCI channel 08 (665.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -507,14 +545,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_oa09_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_oa09",
                 "long_name": "surface directional reflectance associated with OLCI channel 09 (673.75 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -529,14 +568,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_oa10_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_oa10",
                 "long_name": "surface directional reflectance associated with OLCI channel 10 (681.25 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -551,14 +591,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_oa11_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_oa11",
                 "long_name": "surface directional reflectance associated with OLCI channel 11 (708.75 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -573,14 +614,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_oa12_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_oa12",
                 "long_name": "surface directional reflectance associated with OLCI channel 12 (753.75 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -595,14 +637,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_oa16_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_oa16",
                 "long_name": "surface directional reflectance associated with OLCI channel 16 (778.75 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -617,14 +660,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_oa17_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_oa17",
                 "long_name": "surface directional reflectance associated with OLCI channel 17 (865.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -639,14 +683,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_oa18_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_oa18",
                 "long_name": "surface directional reflectance associated with OLCI channel 18 (885.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -661,14 +706,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_oa21_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_oa21",
                 "long_name": "surface directional reflectance associated with OLCI channel 21 (1020.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -683,14 +729,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "SDR_s1n_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_s1n",
                 "long_name": "surface directional reflectance associated with SLSTR channel 01 (555.0 nm) acquired in nadir view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -705,14 +752,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_s2n_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_s2n",
                 "long_name": "surface directional reflectance associated with SLSTR channel 02 (659.0 nm) acquired in nadir view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -727,14 +775,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_s3n_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_s3n",
                 "long_name": "surface directional reflectance associated with SLSTR channel 03 (865.0 nm) acquired in nadir view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -749,14 +798,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_s5n_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_s5n",
                 "long_name": "surface directional reflectance associated with SLSTR channel 05 (1610.0 nm) acquired in nadir view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -771,14 +821,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_s6n_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_s6n",
                 "long_name": "surface directional reflectance associated with SLSTR channel 06 (2250.0 nm) acquired in nadir view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -793,14 +844,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_s1o_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_s1o",
                 "long_name": "surface directional reflectance associated with SLSTR channel 01 (555.0 nm) acquired in oblique view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -815,14 +867,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_s2o_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_s2o",
                 "long_name": "surface directional reflectance associated with SLSTR channel 02 (659.0 nm) acquired in oblique view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -837,14 +890,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_s3o_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_s3o",
                 "long_name": "surface directional reflectance associated with SLSTR channel 03 (865.0 nm) acquired in oblique view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -859,14 +913,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_s5o_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_s5o",
                 "long_name": "surface directional reflectance associated with SLSTR channel 05 (1610.0 nm) acquired in oblique view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -881,14 +936,15 @@
                 ]
             },
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "sdr_s6o_err",
+                "dimensions": "rows columns",
+                "short_name": "sdr_s6o",
                 "long_name": "surface directional reflectance associated with SLSTR channel 06 (2250.0 nm) acquired in oblique view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             }
         },
         {
@@ -897,44 +953,50 @@
             "source_path": "Syn_AMIN.nc:AMIN",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": 0,
+                "Fill_Value": 0,
                 "coordinates": "latitude longitude",
-                "long_name": "Aerosol Model Index Number",
+                "dimensions": "rows columns",
+                "long_name": "aerosol model index number",
+                "short_name": "amin",
                 "valid_max": 40,
-                "valid_min": 1
+                "valid_min": 1,
+                "dtype": "<u1"
             }
         },
         {
-            "short_name": "a550",
-            "target_path": "/measurements/meteo/a550",
+            "short_name": "aae550",
+            "target_path": "/measurements/meteo/aae550",
             "source_path": "Syn_Angstrom_exp550.nc:A550",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": 0,
+                "Fill_Value": 0,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "add_offset": -1.0,
                 "long_name": "aerosol angstrom exponent at 550 nm",
+                "short_name": "aae550",
                 "scale_factor": 0.015,
                 "valid_max": 255,
                 "valid_min": 1,
-                "dtype": "<f4"
+                "dtype": "<u1"
             },
             "parameters": {}
         },
         {
-            "short_name": "t550",
-            "target_path": "/measurements/meteo/t550",
+            "short_name": "aot550",
+            "target_path": "/measurements/meteo/aot550",
             "source_path": "Syn_AOT550.nc:T550",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 33333,
                 "coordinates": "latitude longitude",
-                "ancillary_variables": "t550_err",
+                "dimensions": "rows columns",
+                "short_name": "aot550",
                 "long_name": "aerosol optical thickness at 550 nm",
                 "scale_factor": 0.0001,
                 "valid_max": 32767,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -944,14 +1006,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa01",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with OLCI channel 01 (400.0 nm)",
+                "short_name": "sdr_oa01_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -961,14 +1024,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa02",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with OLCI channel 02 (412.5 nm)",
+                "short_name": "sdr_oa02_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -978,14 +1042,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa03",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with OLCI channel 03 (442.5 nm)",
+                "short_name": "sdr_oa03_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -995,14 +1060,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa04",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with OLCI channel 04 (490.0 nm)",
+                "short_name": "sdr_oa04_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1012,14 +1078,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa05",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with OLCI channel 05 (510.0 nm)",
+                "short_name": "sdr_oa05_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1029,14 +1096,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa06",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with OLCI channel 06 (560.0 nm)",
+                "short_name": "sdr_oa06_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1046,14 +1114,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa07",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with OLCI channel 07 (620.0 nm)",
+                "short_name": "sdr_oa07_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1063,14 +1132,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa08",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with OLCI channel 08 (665.0 nm)",
+                "short_name": "sdr_oa08_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1080,14 +1150,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa09",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with OLCI channel 09 (673.75 nm)",
+                "short_name": "sdr_oa09_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1097,14 +1168,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa10",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with OLCI channel 10 (681.25 nm)",
+                "short_name": "sdr_oa10_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1114,14 +1186,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa11",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with OLCI channel 11 (708.75 nm)",
                 "scale_factor": 0.0001,
+                "short_name": "sdr_oa11_orphan",
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1131,14 +1204,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa12",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with OLCI channel 12 (753.75 nm)",
+                "short_name": "sdr_oa12_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1148,14 +1222,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa16",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with OLCI channel 16 (778.75 nm)",
+                "short_name": "sdr_oa16_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1165,14 +1240,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa17",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with OLCI channel 17 (865.0 nm)",
+                "short_name": "sdr_oa17_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1182,14 +1258,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa18",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with OLCI channel 18 (885.0 nm)",
+                "short_name": "sdr_oa18_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1199,14 +1276,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa21",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with OLCI channel 21 (1020.0 nm)",
+                "short_name": "sdr_oa21_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1216,14 +1294,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_S1N",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with SLSTR channel 01 (555.0 nm) acquired in nadir view",
+                "short_name": "sdr_s1n_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1233,14 +1312,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_S1O",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with SLSTR channel 01 (555.0 nm) acquired in oblique view",
+                "short_name": "sdr_s1o_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1250,14 +1330,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_S2N",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with SLSTR channel 02 (659.0 nm) acquired in nadir view",
+                "short_name": "sdr_s2n_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1267,14 +1348,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_S2O",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with SLSTR channel 02 (659.0 nm) acquired in oblique view",
+                "short_name": "sdr_s2o_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1284,14 +1366,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_S3N",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with SLSTR channel 03 (865.0 nm) acquired in nadir view",
+                "short_name": "sdr_s3n_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1301,14 +1384,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_S3O",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with SLSTR channel 03 (865.0 nm) acquired in oblique view",
+                "short_name": "sdr_s3o_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1318,14 +1402,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_S5N",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with SLSTR channel 05 (1610.0 nm) acquired in nadir view",
+                "short_name": "sdr_s5n_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1335,14 +1420,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_S5O",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with SLSTR channel 05 (1610.0 nm) acquired in oblique view",
+                "short_name": "sdr_s5o_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1352,14 +1438,15 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_S6N",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with SLSTR channel 06 (2250.0 nm) acquired in nadir view",
+                "short_name": "sdr_s6n_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1369,49 +1456,52 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_S6O",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "surface directional reflectance associated with SLSTR channel 06 (2250.0 nm) acquired in oblique view",
+                "short_name": "sdr_s6o_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
         {
-            "short_name": "a550_orphan",
-            "target_path": "/measurements/orphan/a550_orphan",
+            "short_name": "aae550_orphan",
+            "target_path": "/measurements/orphan/aae550_orphan",
             "source_path": "Syn_SDR_removed_pixel.nc:A550",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": 0,
+                "Fill_Value": 0,
                 "add_offset": -1.0,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "aerosol angstrom exponent at 550 nm for removed pixels",
+                "short_name": "aae550_orphan",
                 "scale_factor": 0.015,
                 "valid_max": 255,
                 "valid_min": 1,
-                "dtype": "<f4"
+                "dtype": "<u1"
             },
             "parameters": {}
         },
         {
-            "short_name": "t550_orphan",
-            "target_path": "/measurements/orphan/t550_orphan",
+            "short_name": "aot550_orphan",
+            "target_path": "/measurements/orphan/aot550_orphan",
             "source_path": "Syn_SDR_removed_pixel.nc:T550",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 33333,
                 "dimensions": "rows removed_pixels",
                 "coordinates": "latitude_orphan longitude_orphan",
                 "long_name": "aerosol optical thickness at 550 nm for removed pixels",
+                "short_name": "aot550_orphan",
                 "scale_factor": 0.0001,
                 "valid_max": 32767,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1422,6 +1512,7 @@
             "item_format": "netcdf",
             "attributes": {
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "flag_masks": [
                     1,
                     2,
@@ -1429,7 +1520,9 @@
                     8
                 ],
                 "flag_meanings": "CLOUD CLOUD_AMBIGUOUS CLOUD_MARGIN SNOW_ICE",
-                "long_name": "synergy cloud flags"
+                "long_name": "synergy cloud flags",
+                "short_name": "cloud_flags",
+                "dtype": "<u1"
             }
         },
         {
@@ -1439,6 +1532,7 @@
             "item_format": "netcdf",
             "attributes": {
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "flag_masks": [
                     4096,
                     2048,
@@ -1452,7 +1546,9 @@
                     1
                 ],
                 "flag_meanings": "OLC_land OLC_coastline OLC_fresh_water OLC_tidal_region OLC_bright OLC_invalid OLC_cosmetic OLC_sun_glint_risk OLC_dubious OLC_saturated",
-                "long_name": "selected quality and classification flags for OLCI SYN channels"
+                "long_name": "selected quality and classification flags for OLCI SYN channels",
+                "short_name": "olci_flags",
+                "dtype": "<u2"
             }
         },
         {
@@ -1462,6 +1558,7 @@
             "item_format": "netcdf",
             "attributes": {
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "flag_masks": [
                     8388608,
                     4194304,
@@ -1485,7 +1582,9 @@
                     1
                 ],
                 "flag_meanings": "SLN_summary_pointing SLN_summary_cloud SLN_snow SLN_sun_glint SLN_twilight SLN_day SLN_cosmetic SLN_inland_water SLN_land SLN_tidal SLN_ocean SLN_coastline SLN_summary_unfilled_pixel SLN_summary_no_parameters SLN_summary_invalid_radiance SLN_summary_saturation SLN_summary_no_signal SLN_summary_not_decompressed SLN_summary_pixel_absent SLN_summary_ISP_absent",
-                "long_name": "exception summary and confidence flags for SLSTR nadir-view SYN channels"
+                "long_name": "exception summary and confidence flags for SLSTR nadir-view SYN channels",
+                "short_name": "slstr_n_flags",
+                "dtype": "<u3"
             }
         },
         {
@@ -1495,6 +1594,7 @@
             "item_format": "netcdf",
             "attributes": {
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "flag_masks": [
                     8388608,
                     4194304,
@@ -1518,7 +1618,9 @@
                     1
                 ],
                 "flag_meanings": "SLO_summary_pointing SLO_summary_cloud SLO_snow SLO_sun_glint SLO_twilight SLO_day SLO_cosmetic SLO_inland_water SLO_land SLO_tidal SLO_ocean SLO_coastline SLO_summary_unfilled_pixel SLO_summary_no_parameters SLO_summary_invalid_radiance SLO_summary_saturation SLO_summary_no_signal SLO_summary_not_decompressed SLO_summary_pixel_absent SLO_summary_ISP_absent",
-                "long_name": "exception summary and confidence flags for SLSTR oblique-view SYN channels"
+                "long_name": "exception summary and confidence flags for SLSTR oblique-view SYN channels",
+                "short_name": "slstr_o_flags",
+                "dtype": "<u3"
             }
         },
         {
@@ -1528,6 +1630,7 @@
             "item_format": "netcdf",
             "attributes": {
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "flag_masks": [
                     32768,
                     16384,
@@ -1547,7 +1650,9 @@
                     1
                 ],
                 "flag_meanings": "SYN_high_error SYN_too_low SYN_negative_curvature SYN_success SYN_aerosol_filled SYN_border SYN_partly_water SYN_partly_cloudy SYN_no_slo SYN_no_sln SYN_no_olc SYN_land SYN_AOT_climato SYN_SDR_OOR SYN_snow_risk SYN_cloud",
-                "long_name": "synergy classification and aerosol retrieval flags"
+                "long_name": "synergy classification and aerosol retrieval flags",
+                "short_name": "syn_flags",
+                "dtype": "<u2"
             }
         },
         {
@@ -1556,13 +1661,15 @@
             "source_path": "Syn_Oa01_reflectance.nc:SDR_Oa01_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 01 (400.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa01_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1572,13 +1679,15 @@
             "source_path": "Syn_Oa02_reflectance.nc:SDR_Oa02_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 02 (412.5 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa02_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1588,13 +1697,15 @@
             "source_path": "Syn_Oa03_reflectance.nc:SDR_Oa03_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 03 (442.5 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa03_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1604,13 +1715,15 @@
             "source_path": "Syn_Oa04_reflectance.nc:SDR_Oa04_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 04 (490.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa04_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1620,13 +1733,15 @@
             "source_path": "Syn_Oa05_reflectance.nc:SDR_Oa05_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 05 (510.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa05_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1636,13 +1751,15 @@
             "source_path": "Syn_Oa06_reflectance.nc:SDR_Oa06_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 06 (560.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa06_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1652,13 +1769,15 @@
             "source_path": "Syn_Oa07_reflectance.nc:SDR_Oa07_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 07 (620.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa07_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1668,13 +1787,15 @@
             "source_path": "Syn_Oa08_reflectance.nc:SDR_Oa08_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 08 (665.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa08_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1684,13 +1805,15 @@
             "source_path": "Syn_Oa09_reflectance.nc:SDR_Oa09_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 09 (673.75 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa09_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1700,13 +1823,15 @@
             "source_path": "Syn_Oa10_reflectance.nc:SDR_Oa10_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 10 (681.25 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa10_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1716,13 +1841,15 @@
             "source_path": "Syn_Oa11_reflectance.nc:SDR_Oa11_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 11 (708.75 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa11_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1732,13 +1859,15 @@
             "source_path": "Syn_Oa12_reflectance.nc:SDR_Oa12_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 12 (753.75 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa12_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1748,13 +1877,15 @@
             "source_path": "Syn_Oa16_reflectance.nc:SDR_Oa16_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 16 (778.75 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa16_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1764,13 +1895,15 @@
             "source_path": "Syn_Oa17_reflectance.nc:SDR_Oa17_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 17 (865.0 nm)",
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa17_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1780,13 +1913,15 @@
             "source_path": "Syn_Oa18_reflectance.nc:SDR_Oa18_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 18 (885.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa18_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1796,13 +1931,15 @@
             "source_path": "Syn_Oa21_reflectance.nc:SDR_Oa21_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 21 (1020.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa21_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1812,13 +1949,15 @@
             "source_path": "Syn_S1N_reflectance.nc:SDR_S1N_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with SLSTR channel 01 (555.0 nm) acquired in nadir view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_s1n_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1828,13 +1967,15 @@
             "source_path": "Syn_S1O_reflectance.nc:SDR_S1O_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with SLSTR channel 01 (555.0 nm) acquired in oblique view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_s1o_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1844,13 +1985,15 @@
             "source_path": "Syn_S2N_reflectance.nc:SDR_S2N_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with SLSTR channel 02 (659.0 nm) acquired in nadir view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_s2n_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1860,13 +2003,15 @@
             "source_path": "Syn_S2O_reflectance.nc:SDR_S2O_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with SLSTR channel 02 (659.0 nm) acquired in oblique view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_s2o_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1876,13 +2021,15 @@
             "source_path": "Syn_S3N_reflectance.nc:SDR_S3N_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with SLSTR channel 03 (865.0 nm) acquired in nadir view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_s3n_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1892,13 +2039,15 @@
             "source_path": "Syn_S3O_reflectance.nc:SDR_S3O_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with SLSTR channel 03 (865.0 nm) acquired in oblique view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_s3o_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1908,13 +2057,15 @@
             "source_path": "Syn_S5N_reflectance.nc:SDR_S5N_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with SLSTR channel 05 (1610.0 nm) acquired in nadir view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_s5n_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1924,13 +2075,15 @@
             "source_path": "Syn_S5O_reflectance.nc:SDR_S5O_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with SLSTR channel 05 (1610.0 nm) acquired in oblique view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_s5o_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1940,13 +2093,15 @@
             "source_path": "Syn_S6N_reflectance.nc:SDR_S6N_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with SLSTR channel 06 (2250.0 nm) acquired in nadir view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_s6n_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1956,29 +2111,33 @@
             "source_path": "Syn_S6O_reflectance.nc:SDR_S6O_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "surface directional reflectance error estimate associated with SLSTR channel 06 (2250.0 nm) acquired in oblique view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_s6o_err",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
         {
-            "short_name": "t550_err",
-            "target_path": "/quality/uncertainties/t550_err",
+            "short_name": "aot550_err",
+            "target_path": "/quality/uncertainties/aot550_err",
             "source_path": "Syn_AOT550.nc:T550_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 33333,
                 "coordinates": "latitude longitude",
+                "dimensions": "rows columns",
                 "long_name": "standard error of aerosol optical thickness at 550 nm",
+                "short_name": "aot550_err",
                 "scale_factor": 0.0001,
                 "valid_max": 32767,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -1988,10 +2147,14 @@
             "source_path": "Syn_annot_rem.nc:AMIN",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": 0,
-                "long_name": "Aerosol Model Index Number for removed pixels",
+                "Fill_Value": 0,
+                "coordinates": "latitude_orphan longitude_orphan",
+                "dimensions": "rows removed_pixels",
+                "long_name": "aerosol model index number for removed pixels",
+                "short_name": "amin_orphan",
                 "valid_max": 40,
-                "valid_min": 1
+                "valid_min": 1,
+                "dtype": "<u1"
             }
         },
         {
@@ -2000,6 +2163,8 @@
             "source_path": "Syn_annot_rem.nc:CLOUD_flags",
             "item_format": "netcdf",
             "attributes": {
+                "coordinates": "latitude_orphan longitude_orphan",
+                "dimensions": "rows removed_pixels",
                 "flag_masks": [
                     1,
                     2,
@@ -2007,15 +2172,19 @@
                     8
                 ],
                 "flag_meanings": "CLOUD CLOUD_AMBIGUOUS CLOUD_MARGIN SNOW_ICE",
-                "long_name": "synergy cloud flags for removed pixels"
+                "long_name": "synergy cloud flags for removed pixels",
+                "short_name": "cloud_flags_orphan",
+                "dtype": "<u1"
             }
         },
         {
-            "short_name": "olc_flags_orphan",
-            "target_path": "/quality/orphan/olc_flags_orphan",
+            "short_name": "olci_flags_orphan",
+            "target_path": "/quality/orphan/olci_flags_orphan",
             "source_path": "Syn_annot_rem.nc:OLC_flags",
             "item_format": "netcdf",
             "attributes": {
+                "coordinates": "latitude_orphan longitude_orphan",
+                "dimensions": "rows removed_pixels",
                 "flag_masks": [
                     4096,
                     2048,
@@ -2029,7 +2198,9 @@
                     1
                 ],
                 "flag_meanings": "OLC_land OLC_coastline OLC_fresh_water OLC_tidal_region OLC_bright OLC_invalid OLC_cosmetic OLC_sun_glint_risk OLC_dubious OLC_saturated ",
-                "long_name": "selected quality and classification flags for OLCI SYN channels and removed pixels"
+                "long_name": "selected quality and classification flags for OLCI SYN channels and removed pixels",
+                "short_name": "olci_flags_orphan",
+                "dtype": "<u2"
             }
         },
         {
@@ -2061,6 +2232,8 @@
                     1
                 ],
                 "flag_meanings": "SLN_summary_pointing SLN_summary_cloud SLN_snow SLN_sun_glint SLN_twilight SLN_day SLN_cosmetic SLN_inland_water SLN_land SLN_tidal SLN_ocean SLN_coastline SLN_summary_unfilled_pixel SLN_summary_no_parameters SLN_summary_invalid_radiance SLN_summary_saturation SLN_summary_no_signal SLN_summary_not_decompressed SLN_summary_pixel_absent SLN_summary_ISP_absent",
+                "short_name": "sln_flags_orphan",
+                "dtype": "<u3",
                 "long_name": "exception summary and confidence flags for SLSTR nadir-view SYN channels and removed pixels"
             }
         },
@@ -2093,6 +2266,8 @@
                     1
                 ],
                 "flag_meanings": "SLO_summary_pointing SLO_summary_cloud SLO_snow SLO_sun_glint SLO_twilight SLO_day SLO_cosmetic SLO_inland_water SLO_land SLO_tidal SLO_ocean SLO_coastline SLO_summary_unfilled_pixel SLO_summary_no_parameters SLO_summary_invalid_radiance SLO_summary_saturation SLO_summary_no_signal SLO_summary_not_decompressed SLO_summary_pixel_absent SLO_summary_ISP_absent",
+                "short_name": "slo_flags_orphan",
+                "dtype": "<u3",
                 "long_name": "exception summary and confidence flags for SLSTR oblique-view SYN channels and removed pixels"
             }
         },
@@ -2121,6 +2296,8 @@
                     1
                 ],
                 "flag_meanings": "SYN_high_error SYN_too_low SYN_negative_curvature SYN_success SYN_aerosol_filled SYN_border SYN_partly_water SYN_partly_cloudy SYN_no_slo SYN_no_sln SYN_no_olc SYN_land SYN_AOT_climato SYN_SDR_OOR SYN_snow_risk SYN_cloud",
+                "short_name": "syn_flags_orphan",
+                "dtype": "<u2",
                 "long_name": "synergy classification and aerosol retrieval flags for removed pixels"
             }
         },
@@ -2130,12 +2307,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa01_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 01 (400.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa01_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2145,12 +2323,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa02_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 02 (412.5 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa02_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2160,12 +2339,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa03_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 03 (442.5 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa03_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2175,12 +2355,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa04_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 04 (490.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa04_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2190,12 +2371,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa05_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 05 (510.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa05_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2205,12 +2387,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa06_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 06 (560.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa06_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2220,12 +2403,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa07_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 07 (620.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa07_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2235,12 +2419,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa08_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 08 (665.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa08_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2250,12 +2435,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa09_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 09 673.75 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa09_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2265,12 +2451,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa10_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 10 (681.25 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa10_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2280,12 +2467,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa11_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 11 (708.75 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa11_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2295,12 +2483,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa12_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 12 (753.75 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa12_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2310,12 +2499,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa16_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 16 (778.75 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa16_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2325,12 +2515,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa17_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 17 (865.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa17_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2340,12 +2531,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa18_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 18 (885.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa18_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2355,12 +2547,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_Oa21_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with OLCI channel 21 (1020.0 nm)",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_oa21_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2370,12 +2563,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_S1N_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with SLSTR channel 01 (555.0 nm) acquired in nadir view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_s1n_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2385,12 +2579,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_S1O_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with SLSTR channel 01 (555.0 nm) acquired in oblique view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_s1o_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2400,12 +2595,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_S2N_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with SLSTR channel 02 (659.0 nm) acquired in nadir view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_s2n_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2415,12 +2611,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_S2O_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with SLSTR channel 02 (659.0 nm) acquired in oblique view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_s2o_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2430,12 +2627,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_S3N_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with SLSTR channel 03 (865.0 nm) acquired in nadir view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_s3n_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2445,12 +2643,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_S3O_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with SLSTR channel 03 (865.0 nm) acquired in oblique view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_s3o_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2460,12 +2659,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_S5N_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with SLSTR channel 05 (1610.0 nm) acquired in nadir view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_s5n_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2475,12 +2675,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_S5O_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with SLSTR channel 05 (1610.0 nm) acquired in oblique view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_s5o_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2490,12 +2691,13 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_S6N_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with SLSTR channel 06 (2250.0 nm) acquired in nadir view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_s6n_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2505,28 +2707,29 @@
             "source_path": "Syn_SDR_removed_pixel.nc:SDR_S6O_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 10001,
                 "long_name": "surface directional reflectance error estimate associated with SLSTR channel 06 (2250.0 nm) acquired in oblique view",
                 "scale_factor": 0.0001,
                 "valid_max": 10000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "short_name": "sdr_s6o_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
         {
-            "short_name": "t550_err_orphan",
-            "target_path": "/quality/orphan/t550_err_orphan",
+            "short_name": "aot550_err_orphan",
+            "target_path": "/quality/orphan/aot550_err_orphan",
             "source_path": "Syn_SDR_removed_pixel.nc:T550_err",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -10000,
+                "Fill_Value": 33333,
                 "long_name": "standard error of aerosol optical thickness at 550 nm for removed pixels",
                 "scale_factor": 0.0001,
                 "valid_max": 32767,
                 "valid_min": 0,
-                "wavelength": 550.0,
-                "dtype": "<f4"
+                "short_name": "aot550_err_orphan",
+                "dtype": "<u2"
             },
             "parameters": {}
         },
@@ -2536,16 +2739,17 @@
             "source_path": "tiepoints_olci.nc:SAA",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -2147483648,
+                "Fill_Value": -2147483648,
                 "dimensions": "olci_tp",
                 "coordinates": "olci_tp_latitude olci_tp_longitude",
                 "long_name": "sun azimuth angle",
+                "short_name": "saa",
                 "scale_factor": 1e-06,
                 "standard_name": "solar_azimuth_angle",
                 "units": "degrees",
                 "valid_max": 180000000,
                 "valid_min": -180000000,
-                "dtype": "<f4"
+                "dtype": "<i4"
             },
             "parameters": {}
         },
@@ -2555,16 +2759,17 @@
             "source_path": "tiepoints_olci.nc:SZA",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -2147483648,
+                "Fill_Value": -2147483648,
                 "dimensions": "olci_tp",
                 "coordinates": "olci_tp_latitude olci_tp_longitude",
                 "long_name": "sun zenith angle",
+                "short_name": "sza",
                 "scale_factor": 1e-06,
                 "standard_name": "solar_zenith_angle",
                 "units": "degrees",
                 "valid_max": 90000000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<i4"
             },
             "parameters": {}
         },
@@ -2574,16 +2779,17 @@
             "source_path": "tiepoints_olci.nc:OLC_VAA",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -2147483648,
+                "Fill_Value": -2147483648,
                 "dimensions": "olci_tp",
                 "coordinates": "olci_tp_latitude olci_tp_longitude",
-                "long_name": "olci view azimuth angle",
+                "long_name": "olci viewing incidence azimuth angle",
+                "short_name": "olci_vaa",
                 "scale_factor": 1e-06,
                 "standard_name": "sensor_azimuth_angle",
                 "units": "degrees",
                 "valid_max": 180000000,
                 "valid_min": -180000000,
-                "dtype": "<f4"
+                "dtype": "<i4"
             },
             "parameters": {}
         },
@@ -2593,16 +2799,17 @@
             "source_path": "tiepoints_olci.nc:OLC_VZA",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -2147483648,
+                "Fill_Value": -2147483648,
                 "dimensions": "olci_tp",
                 "coordinates": "olci_tp_latitude olci_tp_longitude",
-                "long_name": "olci view zenith angle",
+                "long_name": "olci viewing incidence zenith angle",
+                "short_name": "olci_vza",
                 "scale_factor": 1e-06,
                 "standard_name": "sensor_zenith_angle",
                 "units": "degrees",
                 "valid_max": 90000000,
                 "valid_min": 0,
-                "dtype": "<f4"
+                "dtype": "<i4"
             },
             "parameters": {}
         },
@@ -2612,14 +2819,16 @@
             "source_path": "tiepoints_slstr_n.nc:SLN_VAA",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": "NaN",
+                "Fill_Value": "999",
                 "dimensions": "slstr_n_tp",
                 "coordinates": "slstr_n_tp_latitude slstr_n_tp_longitude",
-                "long_name": "slstr nadir view azimuth angle",
+                "long_name": "slstr nadir viewing incidence azimuth angle",
+                "short_name": "slstr_n_vaa",
                 "standard_name": "sensor_azimuth_angle",
                 "units": "degrees",
                 "valid_max": 180.0,
-                "valid_min": -180.0
+                "valid_min": -180.0,
+                "dtype": "<f4"
             }
         },
         {
@@ -2628,14 +2837,16 @@
             "source_path": "tiepoints_slstr_n.nc:SLN_VZA",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": "NaN",
+                "Fill_Value": "999",
                 "dimensions": "slstr_n_tp",
                 "coordinates": "slstr_n_tp_latitude slstr_n_tp_longitude",
-                "long_name": "slstr nadir view zenith angle",
+                "long_name": "slstr nadir viewing incidence zenith angle",
+                "short_name": "slstr_n_vza",
                 "standard_name": "sensor_zenith_angle",
                 "units": "degrees",
                 "valid_max": 90.0,
-                "valid_min": 0.0
+                "valid_min": 0.0,
+                "dtype": "<f4"
             }
         },
         {
@@ -2644,14 +2855,16 @@
             "source_path": "tiepoints_slstr_o.nc:SLO_VAA",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": "NaN",
+                "Fill_Value": "999",
                 "dimensions": "slstr_o_tp",
                 "coordinates": "slstr_o_tp_latitude slstr_o_tp_longitude",
-                "long_name": "slstr oblique view azimuth angle",
+                "long_name": "slstr oblique viewing incidence azimuth angle",
+                "short_name": "slstr_o_vaa",
                 "standard_name": "sensor_azimuth_angle",
                 "units": "degrees",
                 "valid_max": 180.0,
-                "valid_min": -180.0
+                "valid_min": -180.0,
+                "dtype": "<f4"
             }
         },
         {
@@ -2660,14 +2873,16 @@
             "source_path": "tiepoints_slstr_o.nc:SLO_VZA",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": "NaN",
+                "Fill_Value": "999",
                 "dimensions": "slstr_o_tp",
                 "coordinates": "slstr_o_tp_latitude slstr_o_tp_longitude",
-                "long_name": "slstr oblique view zenith angle",
+                "long_name": "slstr oblique viewing incidence zenith angle",
+                "short_name": "slstr_o_vza",
                 "standard_name": "sensor_zenith_angle",
                 "units": "degrees",
                 "valid_max": 90.0,
-                "valid_min": 0.0
+                "valid_min": 0.0,
+                "dtype": "<f4"
             }
         },
         {
@@ -2676,14 +2891,16 @@
             "source_path": "tiepoints_meteo.nc:air_pressure",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -1.0,
+                "Fill_Value": -1.0,
                 "dimensions": "olci_tp",
                 "coordinates": "olci_tp_latitude olci_tp_longitude",
-                "long_name": "mean air pressure at sea level",
+                "long_name": "air pressure at mean sea level",
                 "standard_name": "air_pressure_at_sea_level",
+                "short_name": "air_pressure",
                 "units": "hPa",
                 "valid_max": 1100.0,
-                "valid_min": 850.0
+                "valid_min": 850.0,
+                "dtype": "<f4"
             }
         },
         {
@@ -2692,12 +2909,14 @@
             "source_path": "tiepoints_meteo.nc:ozone",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -1.0,
+                "Fill_Value": -1.0,
                 "dimensions": "olci_tp",
                 "coordinates": "olci_tp_latitude olci_tp_longitude",
-                "long_name": "total columnar ozone",
+                "long_name": "total atmospheric columnar ozone",
+                "short_name": "ozone",
                 "standard_name": "atmosphere_mass_content_of_ozone",
-                "units": "kg.m-2"
+                "units": "kg.m-2",
+                "dtype": "<f4"
             }
         },
         {
@@ -2706,12 +2925,14 @@
             "source_path": "tiepoints_meteo.nc:water_vapour",
             "item_format": "netcdf",
             "attributes": {
-                "_FillValue": -1.0,
+                "Fill_Value": -1.0,
                 "dimensions": "olci_tp",
                 "coordinates": "olci_tp_latitude olci_tp_longitude",
-                "long_name": "total column water vapour",
+                "long_name": "total atmospheric column water vapour",
+                "short_name": "water_vapour",
                 "standard_name": "atmosphere_water_vapor_content",
-                "units": "g.cm-2"
+                "units": "g.cm-2",
+                "dtype": "<f4"
             }
         },
         {
@@ -2777,7 +2998,7 @@
             ],
             "eopf:type": "Text(S3SYNL2_)",
             "eopf:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
-            "eopf:processing_baseline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline",
+            "eopf:baseline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline",
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
@@ -2954,42 +3175,39 @@
     "other_metadata": {
         "other_metadata": {
             "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
-            "orbit_reference": {
-                "absolute_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:passNumber)",
-                "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
-                "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
-                "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)",
-                "type": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber/@type",
-                "ephemeris": {
-                    "start": {
-                        "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='TAI']",
-                        "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UTC']",
-                        "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UT1']",
-                        "position": {
-                            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:x)",
-                            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:y)",
-                            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:z)"
-                        },
-                        "velocity": {
-                            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:x)",
-                            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:y)",
-                            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:z)"
-                        }
+            "absolute_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:passNumber)",
+            "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
+            "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
+            "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)",
+            "ephemeris": {
+                "start": {
+                    "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='TAI']",
+                    "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UTC']",
+                    "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UT1']",
+                    "position": {
+                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:x)",
+                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:y)",
+                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:z)"
                     },
-                    "stop": {
-                        "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='TAI']",
-                        "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UTC']",
-                        "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UT1']",
-                        "position": {
-                            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:x)",
-                            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:y)",
-                            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:z)"
-                        },
-                        "velocity": {
-                            "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:x)",
-                            "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:y)",
-                            "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:z)"
-                        }
+                    "velocity": {
+                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:x)",
+                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:y)",
+                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:z)"
+                    }
+                },
+                "stop": {
+                    "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='TAI']",
+                    "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UTC']",
+                    "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UT1']",
+                    "position": {
+                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:x)",
+                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:y)",
+                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:z)"
+                    },
+                    "velocity": {
+                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:x)",
+                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:y)",
+                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:z)"
                     }
                 }
             },

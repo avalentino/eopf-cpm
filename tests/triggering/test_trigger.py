@@ -254,7 +254,7 @@ def test_extract_payload(trigger_class, payload):
         assert input_product.name == input_product_data.get("id")
         assert (
             type(input_product.store)
-            == EOStoreFactory.get_product_stores_available()[input_product_data.get("store_type")]
+            is EOStoreFactory.get_product_stores_available()[input_product_data.get("store_type")]
         )
         assert input_product.store.url == input_product_data.get("path")
         assert product["parameters"] == input_product_data.get("store_params", {})

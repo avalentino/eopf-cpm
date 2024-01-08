@@ -208,7 +208,7 @@ def assert_eovariable_equal(variable1: EOVariable, variable2: EOVariable):
 
 
 def assert_is_subeocontainer(container1, container2):
-    assert type(container1) == type(container2)
+    assert type(container1) is type(container2)
     if isinstance(container1, EOVariable):
         assert_eovariable_equal(container1, container2)
         return

@@ -438,7 +438,7 @@ def compare_values_in_stores(
             else:
                 source_object = source_product
                 target_object = target_product
-            assert type(source_object) == type(target_object)
+            assert type(source_object) is type(target_object)
 
             if target_product != EOSafeStore or item["item_format"] not in read_only_format:
                 # 1.Not testing top level attributes

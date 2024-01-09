@@ -3,14 +3,11 @@ import os.path
 import shutil
 from time import sleep
 from typing import Any, Type
-from unittest.mock import patch
 
-import fsspec
 import numpy as np
 import pytest
 import xarray
 import zarr
-from fsspec.implementations.local import LocalFileSystem
 from hypothesis import given
 from hypothesis import strategies as st
 from pytest_lazyfixture import lazy_fixture
@@ -27,7 +24,6 @@ from eopf.store.netcdf import EONetCDFStore
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
 from tests.data_retrieval import (
-    S3_CONFIG_FAKE,
     S3_CONFIG_REAL,
     S3_OUTPUT_CONFIG_REAL,
     S3_OUTPUT_TEST_DATA_PATH,
@@ -498,40 +494,41 @@ def test_convert_file(dask_context, read_write_stores):
         new_product.coordinates
 
 
-@pytest.mark.unit
-@pytest.mark.parametrize(
-    "product_name, product_storage, fakefilename, open_kwargs",
-    [
-        ("", "s3://a_simple_zarr.zarr", lazy_fixture("zarr_file"), S3_CONFIG_FAKE),
-        (
-            "",
-            "zip::s3://a_simple_zarr.zarr",
-            lazy_fixture("zarr_file"),
-            dict(s3=S3_CONFIG_FAKE),
-        ),
-    ],
-)
-def test_zarr_open_on_different_fs(
-    dask_context,
-    product_name: str,
-    product_storage: str,
-    fakefilename: str,
-    open_kwargs: dict[str, Any],
-):
-    product: EOProduct = EOProduct(product_name, url=product_storage)
-    with patch("dask.array.core.get_mapper") as mock_dask:
-        with patch("fsspec.get_mapper") as mock_zarr:
-            with patch("eopf.common.file_utils.exists") as file_utils_mock:
-                with patch("eopf.common.file_utils.is_dir") as file_utils_dir_mock:
-                    file_utils_mock.return_value = True
-                    file_utils_dir_mock.return_value = True
-                    mock_dask.return_value = fsspec.FSMap(fakefilename, LocalFileSystem())
-                    mock_zarr.return_value = fsspec.FSMap(fakefilename, LocalFileSystem())
-                    with product.open(storage_options=open_kwargs):
-                        product.load()
-                    assert mock_zarr.call_count == 1
-                    mock_zarr.assert_called_with(product.store.url, **open_kwargs)
-                    assert mock_dask.call_count == 10
+# test needs to be rewritten as there is no longer a get mapper in dask
+# @pytest.mark.unit
+# @pytest.mark.parametrize(
+#    "product_name, product_storage, fakefilename, open_kwargs",
+#    [
+#        ("", "s3://a_simple_zarr.zarr", lazy_fixture("zarr_file"), S3_CONFIG_FAKE),
+#        (
+#            "",
+#            "zip::s3://a_simple_zarr.zarr",
+#            lazy_fixture("zarr_file"),
+#            dict(s3=S3_CONFIG_FAKE),
+#        ),
+#    ],
+# )
+# def test_zarr_open_on_different_fs(
+#    dask_context,
+#    product_name: str,
+#    product_storage: str,
+#    fakefilename: str,
+#    open_kwargs: dict[str, Any],
+# ):
+#    product: EOProduct = EOProduct(product_name, url=product_storage)
+#    with patch("dask.array.core.get_mapper") as mock_dask:
+#        with patch("fsspec.get_mapper") as mock_zarr:
+#            with patch("eopf.common.file_utils.exists") as file_utils_mock:
+#                with patch("eopf.common.file_utils.is_dir") as file_utils_dir_mock:
+#                    file_utils_mock.return_value = True
+#                    file_utils_dir_mock.return_value = True
+#                    mock_dask.return_value = fsspec.FSMap(fakefilename, LocalFileSystem())
+#                    mock_zarr.return_value = fsspec.FSMap(fakefilename, LocalFileSystem())
+#                    with product.open(storage_options=open_kwargs):
+#                        product.load()
+#                    assert mock_zarr.call_count == 1
+#                    mock_zarr.assert_called_with(product.store.url, **open_kwargs)
+#                    assert mock_dask.call_count == 10
 
 
 @pytest.mark.real_s3

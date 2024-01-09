@@ -776,7 +776,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         return self._init_similar(
             self._data.sel(
                 indexers=indexers,
-                method=method,  # type: ignore
+                method=method,
                 tolerance=tolerance,
                 drop=drop,
                 **indexers_kwargs,

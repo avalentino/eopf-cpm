@@ -23,7 +23,7 @@ Converting a legacy product (safe format) into new Zarr format
 Converting a legacy product stored in a s3 bucket (safe format) into new Zarr format.
 In order to establish connection to an S3 bucket, the user must provide credentials in python-like structure. (Dictionary)
 Passing the structure to convert method is performed by ``source_kwargs`` and ``target_kwargs`` parameters, depending on usage.
-If both source / target interact with S3 bucket, than the structure must be passed for both as in example below.
+If both source / target interact with S3 bucket, then the structure must be passed for both as in example below.
 
 .. code-block:: python
 
@@ -45,7 +45,7 @@ Aside from connection credentials, user can define custom parameters for stores 
     from eopf.store.conveniences import convert
     safe_store = EOSafeStore('s3::path/to/safe')
     zarr_store = EOZarrStore('s3::path/to/zarr')
-    convert(safe_store, zarr_store, target_kwargs=S3_CONFIG)
+    convert(safe_store, zarr_store, target_kwargs=target_store_config)
 
 By default EOPF-CPM use the following configurations for writing stores:
 

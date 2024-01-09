@@ -23,7 +23,8 @@ HOW TO USE AN EOPRODUCT
 
 
 .. hint::
-    You can run a detailed notebook on how to use the EOProduct in the `SDE JupyterHub environment`_
+    You can learn how to use an EOProduct by running the notebook
+    `EOProduct creation example  <https://gitlab.eopf.copernicus.eu/cpm/cpm-notebooks/-/blob/main/eoproduct_creation.ipynb?ref_type=heads>`_
 
 Open an external product
 ------------------------

@@ -4,7 +4,7 @@
 How to configure the EOPF CPM
 #############################
 
-Configuration in CPM is handled through a singleton in :py:class:`~eopf.conf.EOConfiguration`
+Configuration in CPM is handled through a singleton in :py:class:`~eopf.conf.EOPFConfiguration`
 
 You can use different way to configure the eopf:
 
@@ -74,7 +74,7 @@ Registering additional configuration files
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Any additional configuration file can be registered like that::
-    EOConfiguration().load_file("conf_file.toml")
+    EOPFConfiguration().load_file("conf_file.toml")
 
 Registering additional dict
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -126,7 +126,7 @@ In order to list the available parameters you can call ::
 
  In order to list the requested mandatory parameters for a given prefix, for example ""logging__" you can call ::
 
-  EOConfiguration().mandatory_list(prefix=<prefix>) and EOConfiguration().optional_list(<prefix>)
+  EOConfiguration().mandatory_list(prefix=<prefix>) and EOPFConfiguration().optional_list(<prefix>)
 
 
 Clear the configuration

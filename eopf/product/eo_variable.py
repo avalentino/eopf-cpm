@@ -37,7 +37,7 @@ from eopf.exceptions.warnings import MaskingWarning, ScalingWarning
 # EOVar attr names
 VALID_MIN = "valid_min"
 VALID_MAX = "valid_max"
-FILL_VALUE = "Fill_Value"
+FILL_VALUE = "fill_value"
 ADD_OFFSET = "add_offset"
 SCALE_FACTOR = "scale_factor"
 DTYPE = "dtype"
@@ -158,7 +158,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         EOObject.__init__(self, name, parent, dims=tuple(dims))
 
         if do_mask:
-            self.mask(valid_min=valid_min, valid_max=valid_max, Fill_Value=fill_value, mask_apply=mask_apply)
+            self.mask(valid_min=valid_min, valid_max=valid_max, fill_value=fill_value, mask_apply=mask_apply)
 
         if do_scale:
             self.scale(scale_factor=scale_factor, add_offset=add_offset, scale_apply=scale_apply)
@@ -317,7 +317,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         self,
         valid_min: Optional[np.number[Any]] = None,
         valid_max: Optional[np.number[Any]] = None,
-        Fill_Value: Optional[np.number[Any]] = None,
+        fill_value: Optional[np.number[Any]] = None,
         mask_apply: Optional[bool] = None,
     ) -> None:
         """
@@ -329,7 +329,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             valid minimum value
         valid_max : Optional[np.number[Any]]
             valid maximum value
-        Fill_Value : Optional[np.number[Any]]
+        fill_value : Optional[np.number[Any]]
             fill value
         mask_apply : Optional[bool]
             turn masking on or off
@@ -356,13 +356,10 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             return
 
         # numpy default fill values are considered if not fill value is given
-        if Fill_Value is None:
+        if fill_value is None:
             fill_value = np.ma.default_fill_value(self.data)
-        else:
-            fill_value = Fill_Value
-
         # fill_value min and max can not be NaN
-        if Fill_Value and np.isnan(Fill_Value):
+        if fill_value and np.isnan(fill_value):
             fill_value = None
         if valid_min and np.isnan(valid_min):
             valid_min = None
@@ -370,7 +367,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             valid_max = None
 
         # mask the data
-        self._data.data = mask_array(self.data, valid_min=valid_min, valid_max=valid_max, Fill_Value=fill_value)
+        self._data.data = mask_array(self.data, valid_min=valid_min, valid_max=valid_max, fill_value=fill_value)
 
         # update masked attrs
         if valid_min:
@@ -776,7 +773,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         return self._init_similar(
             self._data.sel(
                 indexers=indexers,
-                method=method,
+                method=method,  # type: ignore
                 tolerance=tolerance,
                 drop=drop,
                 **indexers_kwargs,
@@ -907,7 +904,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         super().update_attrs(attrs)
 
         if do_mask:
-            self.mask(valid_min=valid_min, valid_max=valid_max, Fill_Value=fill_value)
+            self.mask(valid_min=valid_min, valid_max=valid_max, fill_value=fill_value)
 
         if do_scale:
             self.scale(scale_factor=scale_factor, add_offset=add_offset)

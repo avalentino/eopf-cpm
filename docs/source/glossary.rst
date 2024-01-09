@@ -97,8 +97,8 @@ EOPF-CPM Glossary (acronyms and definitions)
   form the processing chain of a complete processor. The Processing Unit is
   part of the EOPF Core Python Module (CPM).
 
-* **PSD** = Product Structure definition (document décrivant l'ensemble des caractéristiques d'un produit)
-  (variables, format, attributs) qui utilisées dans les fichiers de mapping)
+* **PSD** = Product Structure definition: document describing all characteristics of an Earth Observation
+  product (variables, format, attributes...)
 
 * **Re-engineered processors** = Updated version of the “input Copernicus processors” as a result of the re-
   engineering process. Output of the activities defined in the present SoW.

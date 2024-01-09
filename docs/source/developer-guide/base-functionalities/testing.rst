@@ -1,14 +1,46 @@
 Testing
 ========
 
-For testing purposes we mainly rely on the **pytest** library to develop and run. All tests can be found on the *EOPF-CPM/tests* folder.
+For testing purposes we mainly rely on the `Pytest <https://docs.pytest.org/en/7.4.x/>`_ library to develop and run. All tests can be found on the *EOPF-CPM/tests* folder.
 The tests are logically divided into unit and integration tests.
 
 Prerequisites
 -------------
 
-Some of the tests require some input data to be provided. In order to properly discover these input data, one needs to specify its location via the $TEST_DATA_FOLDER environment variable.
-Otherwise, the tests requiring input data will be skipped.
+Some of the tests require some input data to be provided. 
+
+
+To run the tests, you first need to download test data from the 'cpm-input' s3 bucket. Apply the following steps:
+
+* To download data, we use the toom 'rclone' that needs to be configured. If not already installed, install rclone in your
+  virtual environment using the command::
+    
+    pip install rclone
+
+  Then, open the rclone configuration file *~/.config/rclone/rclone.conf*. Then paste the following paragraph at the end of the file:
+
+    [common] 
+    type = s3 
+    provide = Other 
+    env_auth = false 
+    access_key_id =  YOUR_ACCESS_KEY_ID
+    secret_access_key = YOUR_SECRET_ACCESS_KEY
+    endpoint = https://s3.sbg.perf.cloud.ovh.net 
+    acl = private 
+    region = sbg 
+    location_constraint = sbg 
+  
+  You have to provide a 'the access_key_id' and 'secret_access_key'. If you don't have these keys, ask them to the eopf-cpm 
+  developement team. Once your *rclone.conf* file is configured, download the test data with the following command:
+    
+    rclone sync common:common/???????? /path/to/your/local/data/folder
+
+* In order to properly discover these input data, one needs to specify its location via the $TEST_DATA_FOLDER environment variable.
+  Otherwise, the tests requiring input data will generate an error indicating that the input data is not supplied and therefore cannot 
+  be launched. To export this environment variable, run the following command:
+  
+    export TEST_DATA_FOLDER=/tmp/wrk/eopf-cpm/data/
+
 
 Unit tests
 ----------

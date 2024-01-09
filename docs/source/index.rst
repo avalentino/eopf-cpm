@@ -35,9 +35,10 @@ On this diagram, we can see that CPM is structured in different parts:
      to create a common  format for all types of sentinel 1, 2 and 3 products.
    * **EOPF computing:** This part of the CPM allows to create and launch a processor with an EOProduct as input. An EO
    * **Conveniences features:** different features that are used for the implementation of the processors. It includes:
+
      - **Common utils:** Tool to provide a filesystem manager for different file formats with path management on the s3 bucket,...
      - **EOPF logging:** Allows to configure in one file a log format for specific functionalities of the cpm (e.g one log format 
-     for Dask processes, one for the processors, etc). EOPF logging also allows to easily manage log levels.
+       for Dask processes, one for the processors, etc). EOPF logging also allows to easily manage log levels.
      - **EOPF configuration:**
      - **Quality control:**
      - **Parallelization with Dask:**
@@ -47,7 +48,7 @@ To better understand the CPM workflow, let's present two main scenario examples 
 
 
 Examples of scenarios
-====================
+=====================
 
 * 1 - Example of a scenario for a developer
    As a developper, let's imagine that you want to implement a processor for a Sentinel-3 Earth Obseration product. 
@@ -101,15 +102,14 @@ Table of contents
    :caption: For users
    
    index_old <index_old>
-   Glossary <new/glossary>
-   Quickstart <new/quickstart>
+   Glossary <glossary>
+   Quickstart <quickstart>
    Installation <installation>
    Dask Configuration <dask>
    Exceptions/Warnings <exceptions>
    EOProduct User Guide <eoproduct-user-guide/index>
-   EOProcessors Orchestration Guide <orchestration-guide/index>
    Developer Guide <developer-guide/index>
-   Troubleshooting <new/troubleshooting>
+   Troubleshooting <troubleshooting>
    API Reference <api/eopf>
    Design Justification File <djf>
    Software Reuse File <srf>

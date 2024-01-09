@@ -72,7 +72,7 @@ input parameter name from configuration files will be modified :
 - ``-`` will be replaced by ``_``
 - ``.`` will be replaced by ``__``
 - Dictionaries ( for configuration format allowing them ) will be flatten out and each key will become a prefix
-with a double _ between levels, for example ``logging__level`` for {logging : {level = "DEBUG"} }
+  with a double _ between levels, for example ``logging__level`` for {logging : {level = "DEBUG"} }
 
 Registering additional configuration files
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -128,9 +128,13 @@ In order to list the available parameters you can call ::
 
   EOConfiguration().param_list_available()
 
-In order to list the requested mandatory parameters for a given prefix, for example ""logging__" you can call ::
+In order to list the requested mandatory parameters for a given prefix, for example "logging__", you can call ::
 
-  EOConfiguration().mandatory_list(prefix=<prefix>) and EOConfiguration().optional_list(<prefix>)
+  EOConfiguration().mandatory_list(prefix=<prefix>)
+  
+and ::
+  
+  EOConfiguration().optional_list(<prefix>)
 
 
 Clear the configuration
@@ -155,7 +159,7 @@ The list of requested mandatory and optional can be exported to a toml file ::
     EOConfiguration().export_list_of_requested(<toml_filename>)
 
 Configuration examples
--------------
+----------------------
 
 ``INI`` file
 ~~~~~~~~~~~~~

@@ -14,8 +14,9 @@ Requirements
 
     Supported OS: **TODO**
     To install the last version of eopf (cpm 1.5.0 or bigger), you must use:
-        * **Python 3.11 supported (Python 3.11.4 tested)**
-        * **pip 22.0.0** or higher (``$ pip install -U pip`` to update `pip <https://pypi.org/project/pip/>`_)
+
+      * **Python 3.11.0 supported (Python 3.11.4 tested)**
+      * **pip 23.3.1** or higher (``$ pip install -U pip`` to update `pip <https://pypi.org/project/pip/>`_)
 
 Create a virtual environment
 ----------------------------
@@ -67,18 +68,18 @@ Install CPM
 
 Once your virtual environment is created and activated, you can now install the CPM library with all required dependencies. 
 
-1. First go to the eopf-cpm folder::
+#. First go to the eopf-cpm folder::
 
-   cd path/to/eopf-cpm/folder
+     cd path/to/eopf-cpm/folder
 
-2. If you want to install eopf-cpm without any extra dependencies, type the following::
+#. If you want to install eopf-cpm without any extra dependencies, type the following::
 
-    pip install --no-cache-dir -e .
+     pip install --no-cache-dir -e .
 
    However, depending on your use of eopf-cpm, you can select a given tag (that are available in pyproject.toml file in the 
    [project.optional-dependencies] section) in order to install additional libraries. If you need to use a tag, type::
 
-     pip install --no-cache-dir -e ".[YOUR_TAG]"
+      pip install --no-cache-dir -e ".[YOUR_TAG]"
    
    For example:
 

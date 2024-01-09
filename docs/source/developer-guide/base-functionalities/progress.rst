@@ -50,8 +50,8 @@ Thus, we recommend that the code should be run multiple times, and the report an
 
 The EOProgress is configurable, such that developer can adjust it to its need:
     
-* Each step completed progress is configurable, defaults to 1.
-* The sum of all completed progresses is configurable, defaults to 100.
+* Each step completed progress is configurable, default is set to 1.
+* The sum of all completed progresses is configurable, default is set to 100.
 * The length in characters of the progress is configurable, defaults to 100.
 * The location to be written of the time report is configurable, defaults to *./eopf/tracing/progress.log*
 

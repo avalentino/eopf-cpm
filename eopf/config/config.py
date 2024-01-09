@@ -36,19 +36,19 @@ class EOConfiguration:
      { logging : {level : "DEBUG" } will become logging__level = "DEBUG"
 
     To register a parameter :
-    EOPFConfiguration().register_requested_parameter("logging__level", default_value="DEBUG")
+    EOConfiguration().register_requested_parameter("logging__level", default_value="DEBUG")
 
     To load a file:
-    EOPFConfiguration().load_file("toto.toml")
+    EOConfiguration().load_file("toto.toml")
 
     To load a file:
-    EOPFConfiguration().load_file("toto.toml")
+    EOConfiguration().load_file("toto.toml")
 
     To check if a parameter has a value:
-    EOPFConfiguration().has_value("logging__level")
+    EOConfiguration().has_value("logging__level")
 
     To get the value of a parameter and throw is not register_requested_parameter:
-    EOPFConfiguration().get("logging__level",throws=True)
+    EOConfiguration().get("logging__level",throws=True)
 
     To reset all the configurations:
      conf.clear_loaded_configurations()
@@ -317,7 +317,7 @@ class EOConfiguration:
     def validate_mandatory_parameters(self, prefix: str = "", throws: bool = True) -> bool:
         """
         Validate that all the mandatory parameters with "prefix" have a value in the configuration
-        If throws==True will throw a MissingConfigurationParameter exception,
+        If throws==True will throw a Error exception,
         If not will simply return False
 
         Parameters

@@ -4,7 +4,8 @@
 How to configure the EOPF CPM
 #############################
 
-Configuration in CPM is handled through a singleton in :py:class:`~eopf.conf.EOPFConfiguration`
+Configuration in CPM is handled through a singleton in :py:class:`~eopf.config.config.EOConfiguration` 
+
 
 You can use different way to configure the eopf:
 
@@ -74,13 +75,13 @@ Registering additional configuration files
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Any additional configuration file can be registered like that::
-    EOPFConfiguration().load_file("conf_file.toml")
+    EOConfiguration().load_file("conf_file.toml")
 
 Registering additional dict
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Any additional configuration dictionary can be registered like that::
-    EOPFConfiguration().load_dict({"logging" : {"level" = "DEBUG"}})
+    EOConfiguration().load_dict({"logging" : {"level" = "DEBUG"}})
 
 
 Retrieving parameters
@@ -88,9 +89,9 @@ Retrieving parameters
 
 Once loaded parameters are view as attributes of the configuration singleton::
 
-    EOPFConfiguration().logging_level
+    EOConfiguration().logging_level
 
-Requesting a non existent parameter will trigger a :py:class:`~eopf.exceptions.errors.MissingConfigurationParameter` that can be handled by your software.
+Requesting a non existent parameter will trigger a :py:class:`~eopf.exceptions.errors.MissingConfigurationParameterError` that can be handled by your software.
 
 You can also call :
 
@@ -99,7 +100,7 @@ You can also call :
 
 Additionally you can check if a parameter is available before the request ::
 
-    EOPFConfiguration().has_value("logging_level")
+    EOConfiguration().has_value("logging_level")
 
 Registering requested parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -107,26 +108,26 @@ Registering requested parameters
 In order to validate that all needed parameters are available in the configuration files you can register, at the beginning of your module file at import level
 , the parameters you will request on the configuration::
 
-    EOPFConfiguration().register_requested_param(param_name = "logging_level", param_default_value = "DEBUG") # will be optional with DEBUG default value
-    EOPFConfiguration().register_requested_param(param_name = "logging_conf_folder") # will be mandatory
-    EOPFConfiguration().register_requested_param(param_name = "mapping_folder", param_is_optional = True) # will be optional, handling of missing to be done by caller
+    EOConfiguration().register_requested_param(param_name = "logging_level", param_default_value = "DEBUG") # will be optional with DEBUG default value
+    EOConfiguration().register_requested_param(param_name = "logging_conf_folder") # will be mandatory
+    EOConfiguration().register_requested_param(param_name = "mapping_folder", param_is_optional = True) # will be optional, handling of missing to be done by caller
 
 Thus before executing the critical code you can verify that all mandatory parameters have been provided by the configuration files::
 
-    EOPFConfiguration().validate_mandatory_params()
+    EOConfiguration().validate_mandatory_params()
 
-This call will raise :py:class:`~eopf.exceptions.errors.MissingConfigurationParameter` in case one mandatory parameter haven't been provided by the configuration
+This call will raise :py:class:`~eopf.exceptions.errors.MissingConfigurationParameterError` in case one mandatory parameter haven't been provided by the configuration
 
 Listing the available/requested parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 In order to list the available parameters you can call ::
 
-  EOPFConfiguration().param_list_available()
+  EOConfiguration().param_list_available()
 
  In order to list the requested mandatory parameters for a given prefix, for example ""logging__" you can call ::
 
-  EOConfiguration().mandatory_list(prefix=<prefix>) and EOPFConfiguration().optional_list(<prefix>)
+  EOConfiguration().mandatory_list(prefix=<prefix>) and EOConfiguration().optional_list(<prefix>)
 
 
 Clear the configuration
@@ -134,8 +135,8 @@ Clear the configuration
 
 There are two different ways to clean the configuration ::
 
-    - EOPFConfiguration.reset() (classmethod) : will clear all the configuration and stats, clear all registered parameters and default
-    - EOPFConfiguration().clear_loaded_configurations() : will clear the loaded configurations, but will keep the registered parameters and default values
+    - EOConfiguration.reset() (classmethod) : will clear all the configuration and stats, clear all registered parameters and default
+    - EOConfiguration().clear_loaded_configurations() : will clear the loaded configurations, but will keep the registered parameters and default values
 
 
 Exporting the list of requested
@@ -143,7 +144,7 @@ Exporting the list of requested
 
 The list of requested mandatory and optional can be exported to a toml file ::
 
-    EOPFConfiguration().export_list_of_requested(<toml_filename>)
+    EOConfiguration().export_list_of_requested(<toml_filename>)
 
 Configuration examples
 -------------

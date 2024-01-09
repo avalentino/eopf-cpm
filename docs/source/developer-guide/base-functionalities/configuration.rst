@@ -6,8 +6,11 @@ How to configure the EOPF CPM
 
 Configuration in CPM is handled through a singleton in :py:class:`~eopf.config.config.EOConfiguration` 
 
+To import this singleton, use the following line::
 
-You can use different way to configure the eopf:
+    from eopf.config.config import EOConfiguration
+
+There are several ways to configure the EOConfiguration singleton:
 
     - using the default ``eopf.toml`` file, located by default in ``<default_configuration_folder>/eopf.toml``.
       The ``default_configuration_folder`` is set to ``<install_folder>/config/default/`` but can be overloaded using the environment var ``EOPF_CONFIGURATION_FOLDER``.
@@ -22,7 +25,7 @@ You can use different way to configure the eopf:
 
 
 
-default configuration file loading
+Default configuration file loading
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The default configuration file will always be loaded.
@@ -125,7 +128,7 @@ In order to list the available parameters you can call ::
 
   EOConfiguration().param_list_available()
 
- In order to list the requested mandatory parameters for a given prefix, for example ""logging__" you can call ::
+In order to list the requested mandatory parameters for a given prefix, for example ""logging__" you can call ::
 
   EOConfiguration().mandatory_list(prefix=<prefix>) and EOConfiguration().optional_list(<prefix>)
 
@@ -133,10 +136,15 @@ In order to list the available parameters you can call ::
 Clear the configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-There are two different ways to clean the configuration ::
+There are two different ways to clean the configuration:
 
-    - EOConfiguration.reset() (classmethod) : will clear all the configuration and stats, clear all registered parameters and default
-    - EOConfiguration().clear_loaded_configurations() : will clear the loaded configurations, but will keep the registered parameters and default values
+    .. code-block:: python
+
+        # The following line will clear all the configuration and stats, 
+        # clear all registered parameters and default
+        EOConfiguration.reset()
+        # The following line will clear the loaded configurations, but will keep the registered parameters and default values
+        EOConfiguration().clear_loaded_configurations()
 
 
 Exporting the list of requested

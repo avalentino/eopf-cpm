@@ -36,8 +36,8 @@ On this diagram, we can see that CPM is structured in different parts:
    * **EOPF computing:** This part of the CPM allows to create and launch a processor with an EOProduct as input. An EO
    * **Conveniences features:** different features that are used for the implementation of the processors. It includes:
      - **Common utils:** Tool to provide a filesystem manager for different file formats with path management on the s3 bucket,...
-     - **EOPF logging:** Allows to configure in one file a log format for specific functionalities of the cpm (e.g one log format for Dask processes, 
-      one for the processors, etc). EOPF logging also allows to easily manage log levels.
+     - **EOPF logging:** Allows to configure in one file a log format for specific functionalities of the cpm (e.g one log format 
+     for Dask processes, one for the processors, etc). EOPF logging also allows to easily manage log levels.
      - **EOPF configuration:**
      - **Quality control:**
      - **Parallelization with Dask:**
@@ -90,8 +90,8 @@ Examples of scenarios
 
 For a concrete example of processor implementation, you can access and run the s2 MSI L1 and s3 OLCI L2 prototypes on the following links:
 
-- **S2-MSI-L1 processor prototype**: `S2-MSI-L1  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_
-- **S3-OLCI-L2 processor prototype**: `S3-OLCI-L2 <https://gitlab.eopf.copernicus.eu/proc-examples/s3-olci-l2-example/>`_
+- **S2-MSI-L1 processor prototype**: `S2-MSI-L1  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_ (compatible with eopf-cpm 1.4.0)
+- **S3-OLCI-L2 processor prototype**: `S3-OLCI-L2 <https://gitlab.eopf.copernicus.eu/proc-examples/s3-olci-l2-example/>`_ (compatible with eopf-cpm 1.4.0)
 
 
 Table of contents

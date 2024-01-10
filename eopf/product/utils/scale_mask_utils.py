@@ -10,7 +10,7 @@ def mask_array(
     data: da.Array,
     valid_min: Optional[np.number[Any]],
     valid_max: Optional[np.number[Any]],
-    Fill_Value: Optional[np.number[Any]],
+    fill_value: Optional[np.number[Any]],
 ) -> da.Array:
     """
     Mask a dask array
@@ -23,7 +23,7 @@ def mask_array(
         valid minimum value
     valid_max : Optional[np.number[Any]]
         valid maximum value
-    Fill_Value : Optional[np.number[Any]]
+    fill_value : Optional[np.number[Any]]
         fill value
 
     Returns
@@ -38,7 +38,7 @@ def mask_array(
         if valid_max:
             mask = da.logical_or(mask, data > valid_max)
 
-        return da.ma.masked_array(data, mask, fill_value=Fill_Value)
+        return da.ma.masked_array(data, mask, fill_value=fill_value)
     except Exception as e:
         raise MaskingError(f"{e}")
 

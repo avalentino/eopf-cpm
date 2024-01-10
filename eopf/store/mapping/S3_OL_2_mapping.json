@@ -84,7 +84,7 @@
                 ]
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "long_name": "DEM corrected latitude",
                 "short_name": "latitude",
                 "dimensions": "rows columns",
@@ -108,7 +108,7 @@
                 ]
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "long_name": "DEM corrected longitude",
                 "short_name": "longitude",
                 "dimensions": "rows columns",
@@ -132,7 +132,7 @@
                 ]
             },
             "attributes": {
-                "Fill_Value": 9999,
+                "fill_value": 9999,
                 "coordinates": "latitude longitude",
                 "long_name": "detector index for each pixel",
                 "short_name": "detector_index",
@@ -153,7 +153,7 @@
                 ]
             },
             "attributes": {
-                "Fill_Value": 9999,
+                "fill_value": 9999,
                 "long_name": "elapsed time since 01 Jan 2000 00:00:00 as time stamp for each row",
                 "standard_name": "time",
                 "units": "microseconds",
@@ -197,7 +197,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "long_name": "latitude of tie points",
                 "short_name": "tp_latitude",
                 "dimensions": "tp_rows tp_columns",
@@ -227,7 +227,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "long_name": "longitude of tie points",
                 "short_name": "tp_longitude",
                 "dimensions": "tp_rows tp_columns",
@@ -251,7 +251,7 @@
                 ]
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "coordinates": "latitude longitude",
                 "add_offset": 0.0,
                 "long_name": "rectified reflectance for the band 10 on the current land pixel",
@@ -274,7 +274,7 @@
                 ]
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "coordinates": "latitude longitude",
                 "add_offset": 0.0,
                 "long_name": "rectified reflectance for the band 17 on the current land pixel",
@@ -297,7 +297,7 @@
                 ]
             },
             "attributes": {
-                "Fill_Value": 255,
+                "fill_value": 255,
                 "coordinates": "latitude longitude",
                 "add_offset": 0.0,
                 "long_name": "Green Instantaneous Fraction of Absorbed Photosynthetically Available Radiation (GIFAPAR) of the current land pixel",
@@ -319,7 +319,7 @@
                 ]
             },
             "attributes": {
-                "Fill_Value": 255,
+                "fill_value": 255,
                 "coordinates": "latitude longitude",
                 "add_offset": 0.0,
                 "long_name": "OLCI Terrestrial Chlorophyll Index of the current land pixel",
@@ -341,7 +341,7 @@
                 ]
             },
             "attributes": {
-                "Fill_Value": 255,
+                "fill_value": 255,
                 "coordinates": "latitude longitude",
                 "add_offset": 0.0,
                 "long_name": "integrated water vapour column above the current pixel",
@@ -439,7 +439,7 @@
                 ]
             },
             "attributes": {
-                "Fill_Value": 255,
+                "fill_value": 255,
                 "coordinates": "latitude longitude",
                 "add_offset": 0.0,
                 "long_name": "uncertainty estimate for the OLCI terrestrial chlorophyll index of the current land pixel",
@@ -461,7 +461,7 @@
                 ]
             },
             "attributes": {
-                "Fill_Value": 255,
+                "fill_value": 255,
                 "coordinates": "latitude longitude",
                 "add_offset": 0.0,
                 "long_name": "uncertainty estimate for the GIFAPAR of the current land pixel",
@@ -483,7 +483,7 @@
                 ]
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "coordinates": "latitude longitude",
                 "add_offset": 0.0,
                 "long_name": "uncertainty estimate for the rectified reflectance for the band 10 on the current land pixel",
@@ -506,7 +506,7 @@
                 ]
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "coordinates": "latitude longitude",
                 "add_offset": 0.0,
                 "long_name": "uncertainty estimate for rectified reflectance for the band 17 on the current land pixel",
@@ -529,7 +529,7 @@
                 ]
             },
             "attributes": {
-                "Fill_Value": 255,
+                "fill_value": 255,
                 "coordinates": "latitude longitude",
                 "add_offset": 0.0,
                 "long_name": "uncertainty estimate for the integrated water vapour column above the current pixel",
@@ -558,7 +558,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "coordinates": "tp_latitude tp_longitude",
                 "long_name": "observation (viewing) azimuth angle",
                 "short_name": "oaa",
@@ -588,7 +588,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 4294967295,
+                "fill_value": 4294967295,
                 "coordinates": "tp_latitude tp_longitude",
                 "long_name": "observation (viewing) zenith angle",
                 "short_name": "oza",
@@ -618,7 +618,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "coordinates": "tp_latitude tp_longitude",
                 "long_name": "sun azimuth angle",
                 "short_name": "saa",
@@ -648,7 +648,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 4294967295,
+                "fill_value": 4294967295,
                 "coordinates": "tp_latitude tp_longitude",
                 "long_name": "sun zenith angle",
                 "short_name": "sza",
@@ -672,7 +672,7 @@
                 ]
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "coordinates": "latitude longitude",
                 "long_name": "DEM corrected altitude of surface elevation above reference ellipsoid",
                 "short_name": "altitude",
@@ -733,7 +733,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -1.0,
+                "fill_value": -1.0,
                 "coordinates": "pressure_level tp_latitude tp_longitude",
                 "long_name": "air temperature vertical profile",
                 "standard_name": "air_temperature",
@@ -777,7 +777,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 999,
+                "fill_value": 999,
                 "coordinates": "wind_vector_dim tp_latitude tp_longitude",
                 "long_name": "horizontal wind vector at 10m altitude",
                 "short_name": "horizontal_wind",
@@ -806,7 +806,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -1.0,
+                "fill_value": -1.0,
                 "coordinates": "tp_latitude tp_longitude",
                 "long_name": "relative humidity",
                 "standard_name": "relative_humidity",
@@ -834,7 +834,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -1.0,
+                "fill_value": -1.0,
                 "long_name": "vector of reference pressure levels",
                 "standard_name": "air_pressure",
                 "short_name": "reference_pressure_level",
@@ -863,7 +863,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -1.0,
+                "fill_value": -1.0,
                 "coordinates": "tp_latitude tp_longitude",
                 "long_name": "mean sea level pressure",
                 "standard_name": "air_pressure_at_sea_level",
@@ -893,7 +893,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -1.0,
+                "fill_value": -1.0,
                 "coordinates": "tp_latitude tp_longitude",
                 "long_name": "total column water vapour content",
                 "standard_name": "atmosphere_water_vapor_content",
@@ -923,7 +923,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -1.0,
+                "fill_value": -1.0,
                 "coordinates": "tp_latitude tp_longitude",
                 "long_name": "total columnar ozone content",
                 "standard_name": "atmosphere_mass_content_of_ozone",
@@ -979,7 +979,7 @@
                 ]
             },
             "attributes": {
-                "Fill_Value": -1.0,
+                "fill_value": -1.0,
                 "long_name": "OLCI bandwidth (Full Width at Half Maximum)",
                 "short_name": "fwhm",
                 "dimensions": "bands detectors",
@@ -1000,7 +1000,7 @@
                 ]
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "long_name": "resampling along-track frame offset",
                 "short_name": "frame_offset",
                 "dimensions": "detectors",
@@ -1021,7 +1021,7 @@
                 ]
             },
             "attributes": {
-                "Fill_Value": -1.0,
+                "fill_value": -1.0,
                 "long_name": "OLCI characterised central wavelength",
                 "short_name": "lambda0",
                 "dimensions": "bands detectors",
@@ -1063,7 +1063,7 @@
             },
             "attributes": {
 
-                "Fill_Value": -1.0,
+                "fill_value": -1.0,
                 "long_name": "in-band solar irradiance, seasonally corrected",
                 "short_name": "solar_flux",
                 "dimensions": "bands detectors",

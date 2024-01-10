@@ -810,7 +810,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -1000000,
+                "fill_value": -1000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -840,7 +840,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -5000000,
+                "fill_value": -5000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -870,7 +870,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -901,7 +901,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -932,7 +932,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                 "scale_factor": 1.0,
@@ -963,7 +963,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -1000000,
+                "fill_value": -1000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -993,7 +993,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -5000000,
+                "fill_value": -5000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -1023,7 +1023,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -1054,7 +1054,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -1085,7 +1085,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                 "scale_factor": 1.0,
@@ -1116,7 +1116,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -1000000,
+                "fill_value": -1000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -1146,7 +1146,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -5000000,
+                "fill_value": -5000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -1176,7 +1176,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -1207,7 +1207,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -1238,7 +1238,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                 "scale_factor": 1.0,
@@ -1269,7 +1269,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -1000000,
+                "fill_value": -1000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -1299,7 +1299,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -5000000,
+                "fill_value": -5000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -1329,7 +1329,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -1360,7 +1360,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -1391,7 +1391,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                 "scale_factor": 1.0,
@@ -1422,7 +1422,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -1000000,
+                "fill_value": -1000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -1452,7 +1452,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -5000000,
+                "fill_value": -5000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -1482,7 +1482,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -1513,7 +1513,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -1544,7 +1544,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                 "scale_factor": 1.0,
@@ -1575,7 +1575,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -1000000,
+                "fill_value": -1000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -1605,7 +1605,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -5000000,
+                "fill_value": -5000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -1635,7 +1635,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -1666,7 +1666,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -1697,7 +1697,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                 "scale_factor": 1.0,
@@ -1728,7 +1728,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -1000000,
+                "fill_value": -1000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -1758,7 +1758,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -5000000,
+                "fill_value": -5000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -1788,7 +1788,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -1819,7 +1819,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -1850,7 +1850,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                 "scale_factor": 1.0,
@@ -1881,7 +1881,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -1000000,
+                "fill_value": -1000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -1911,7 +1911,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -5000000,
+                "fill_value": -5000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -1941,7 +1941,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -1972,7 +1972,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -2003,7 +2003,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                 "scale_factor": 1.0,
@@ -2138,7 +2138,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -9223372036854775808,
+                "fill_value": -9223372036854775808,
                 "long_name": "time at which the sub-satellite point crosses the image row",
                 "standard_name": "time",
                 "units": "microseconds since 2000-01-01T00:00:00Z",
@@ -2163,7 +2163,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -9223372036854775808,
+                "fill_value": -9223372036854775808,
                 "long_name": "time at which the sub-satellite point crosses the image row",
                 "standard_name": "time",
                 "units": "microseconds since 2000-01-01T00:00:00Z",
@@ -2188,7 +2188,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -9223372036854775808,
+                "fill_value": -9223372036854775808,
                 "long_name": "time at which the sub-satellite point crosses the image row",
                 "standard_name": "time",
                 "units": "microseconds since 2000-01-01T00:00:00Z",
@@ -2215,7 +2215,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -1000000,
+                "fill_value": -1000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -2245,7 +2245,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -5000000,
+                "fill_value": -5000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -2275,7 +2275,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                 "scale_factor": 1.0,
@@ -2306,7 +2306,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -2337,7 +2337,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -2368,7 +2368,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -1000000,
+                "fill_value": -1000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -2398,7 +2398,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -5000000,
+                "fill_value": -5000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -2428,7 +2428,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                 "scale_factor": 1.0,
@@ -2459,7 +2459,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -2490,7 +2490,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -2521,7 +2521,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -1000000,
+                "fill_value": -1000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -2551,7 +2551,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -5000000,
+                "fill_value": -5000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -2581,7 +2581,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                 "scale_factor": 1.0,
@@ -2612,7 +2612,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -2643,7 +2643,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -2674,7 +2674,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -1000000,
+                "fill_value": -1000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -2704,7 +2704,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -5000000,
+                "fill_value": -5000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -2734,7 +2734,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                 "scale_factor": 1.0,
@@ -2765,7 +2765,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -2796,7 +2796,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -2827,7 +2827,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -1000000,
+                "fill_value": -1000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -2857,7 +2857,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -5000000,
+                "fill_value": -5000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -2887,7 +2887,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                 "scale_factor": 1.0,
@@ -2918,7 +2918,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -2949,7 +2949,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -2980,7 +2980,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -1000000,
+                "fill_value": -1000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -3010,7 +3010,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -5000000,
+                "fill_value": -5000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -3040,7 +3040,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                 "scale_factor": 1.0,
@@ -3071,7 +3071,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -3102,7 +3102,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -3133,7 +3133,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -1000000,
+                "fill_value": -1000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -3163,7 +3163,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -5000000,
+                "fill_value": -5000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -3193,7 +3193,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                 "scale_factor": 1.0,
@@ -3224,7 +3224,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -3255,7 +3255,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -3286,7 +3286,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -1000000,
+                "fill_value": -1000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -3316,7 +3316,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -5000000,
+                "fill_value": -5000000,
                 "add_offset": 0.0,
                 "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "scale_factor": 1.0,
@@ -3346,7 +3346,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                 "scale_factor": 1.0,
@@ -3377,7 +3377,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "latitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -3408,7 +3408,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -2147483648,
+                "fill_value": -2147483648,
                 "add_offset": 0.0,
                 "long_name": "longitude of detector FOV centre on the earth's surface",
                 "scale_factor": 1e-06,
@@ -3439,7 +3439,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S1 (A stripe grid, nadir view)",
                 "scale_factor": 0.01785,
@@ -3467,7 +3467,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S2 (A stripe grid, nadir view)",
                 "scale_factor": 0.0145,
@@ -3495,7 +3495,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S3 (A stripe grid, nadir view)",
                 "scale_factor": 0.009,
@@ -3523,7 +3523,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S4 (A stripe grid, nadir view)",
                 "scale_factor": 0.003452,
@@ -3551,7 +3551,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S5 (A stripe grid, nadir view)",
                 "scale_factor": 0.002258,
@@ -3579,7 +3579,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S6 (A stripe grid, nadir view)",
                 "scale_factor": 0.000742,
@@ -3607,7 +3607,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S4 (B stripe grid, nadir view)",
                 "scale_factor": 0.003452,
@@ -3635,7 +3635,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S5 (B stripe grid, nadir view)",
                 "scale_factor": 0.002258,
@@ -3663,7 +3663,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S6 (B stripe grid, nadir view)",
                 "scale_factor": 0.000742,
@@ -3691,7 +3691,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 283.73,
                 "long_name": "gridded pixel brightness temperature for channel F2 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
@@ -3720,7 +3720,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 283.73,
                 "long_name": "gridded pixel brightness temperature for channel S7 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
@@ -3749,7 +3749,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 283.73,
                 "long_name": "gridded pixel brightness temperature for channel S8 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
@@ -3778,7 +3778,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 283.73,
                 "long_name": "gridded pixel brightness temperature for channel S9 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
@@ -3807,7 +3807,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 283.73,
                 "long_name": "gridded pixel brightness temperature for channel F1(1km F1 grid, nadir view)",
                 "scale_factor": 0.01,
@@ -3836,7 +3836,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S1 (A stripe grid, oblique view)",
                 "scale_factor": 0.01785,
@@ -3864,7 +3864,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S2 (A stripe grid, oblique view)",
                 "scale_factor": 0.0145,
@@ -3892,7 +3892,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S3 (A stripe grid, oblique view)",
                 "scale_factor": 0.009,
@@ -3920,7 +3920,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S4 (A stripe grid, oblique view)",
                 "scale_factor": 0.003452,
@@ -3948,7 +3948,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S5 (A stripe grid, oblique view)",
                 "scale_factor": 0.002258,
@@ -3976,7 +3976,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S6 (A stripe grid, oblique view)",
                 "scale_factor": 0.000742,
@@ -4004,7 +4004,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S4 (B stripe grid, oblique view)",
                 "scale_factor": 0.003452,
@@ -4032,7 +4032,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S5 (B stripe grid, oblique view)",
                 "scale_factor": 0.002258,
@@ -4060,7 +4060,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "TOA radiance for channel S6 (B stripe grid, oblique view)",
                 "scale_factor": 0.000742,
@@ -4088,7 +4088,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 283.73,
                 "long_name": "gridded pixel brightness temperature for channel F2 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
@@ -4117,7 +4117,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 283.73,
                 "long_name": "gridded pixel brightness temperature for channel S7 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
@@ -4146,7 +4146,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 283.73,
                 "long_name": "gridded pixel brightness temperature for channel S8 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
@@ -4175,7 +4175,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 283.73,
                 "long_name": "gridded pixel brightness temperature for channel S9 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
@@ -4204,7 +4204,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 283.73,
                 "long_name": "gridded pixel brightness temperature for channel F1 (1km F1 grid, oblique view)",
                 "scale_factor": 0.01,
@@ -4233,7 +4233,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S1 (A stripe grid, nadir view)",
                 "scale_factor": 0.01785,
@@ -4261,7 +4261,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S2 (A stripe grid, nadir view)",
                 "scale_factor": 0.0145,
@@ -4289,7 +4289,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S3 (A stripe grid, nadir view)",
                 "scale_factor": 0.009,
@@ -4317,7 +4317,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S4 (A stripe grid, nadir view)",
                 "scale_factor": 0.003452,
@@ -4345,7 +4345,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S4 (B stripe grid, nadir view)",
                 "scale_factor": 0.003452,
@@ -4373,7 +4373,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S5 (A stripe grid, nadir view)",
                 "scale_factor": 0.002258,
@@ -4401,7 +4401,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S5 (B stripe grid, nadir view)",
                 "scale_factor": 0.002258,
@@ -4429,7 +4429,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S6 (A stripe grid, nadir view)",
                 "scale_factor": 0.000742,
@@ -4457,7 +4457,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S6 (B stripe grid, nadir view)",
                 "scale_factor": 0.000742,
@@ -4485,7 +4485,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S1 (A stripe grid, oblique view)",
                 "scale_factor": 0.01785,
@@ -4513,7 +4513,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S2 (A stripe grid, oblique view)",
                 "scale_factor": 0.0145,
@@ -4541,7 +4541,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S3 (A stripe grid, oblique view)",
                 "scale_factor": 0.009,
@@ -4569,7 +4569,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S4 (A stripe grid, oblique view)",
                 "scale_factor": 0.003452,
@@ -4597,7 +4597,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S4 (B stripe grid, oblique view)",
                 "scale_factor": 0.003452,
@@ -4625,7 +4625,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S5 (A stripe grid, oblique view)",
                 "scale_factor": 0.002258,
@@ -4653,7 +4653,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S5 (B stripe grid, oblique view)",
                 "scale_factor": 0.002258,
@@ -4681,7 +4681,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S6 (A stripe grid, oblique view)",
                 "scale_factor": 0.000742,
@@ -4709,7 +4709,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.0,
                 "long_name": "radiances for orphan pixels for channel S6 (B stripe grid, oblique view)",
                 "scale_factor": 0.000742,
@@ -4737,7 +4737,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 283.73,
                 "long_name": "brightness temperatures for orphan pixels for channel F1 (1km F1 grid, nadir view)",
                 "scale_factor": 0.01,
@@ -4766,7 +4766,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 283.73,
                 "long_name": "brightness temperatures for orphan pixels for channel F2 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
@@ -4795,7 +4795,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 283.73,
                 "long_name": "brightness temperatures for orphan pixels for channel S7 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
@@ -4824,7 +4824,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 283.73,
                 "long_name": "brightness temperatures for orphan pixels for channel S8 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
@@ -4853,7 +4853,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 283.73,
                 "long_name": "brightness temperatures for orphan pixels for channel S9 (1km TIR grid, nadir view)",
                 "scale_factor": 0.01,
@@ -4882,7 +4882,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 283.73,
                 "long_name": "brightness temperatures for orphan pixels for channel F1 (1km F1 grid, oblique view)",
                 "scale_factor": 0.01,
@@ -4911,7 +4911,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 283.73,
                 "long_name": "brightness temperatures for orphan pixels for channel F2 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
@@ -4940,7 +4940,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 283.73,
                 "long_name": "brightness temperatures for orphan pixels for channel S7 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
@@ -4969,7 +4969,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 283.73,
                 "long_name": "brightness temperatures for orphan pixels for channel S8 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
@@ -4998,7 +4998,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 283.73,
                 "long_name": "brightness temperatures for orphan pixels for channel S8 (1km TIR grid, oblique view)",
                 "scale_factor": 0.01,
@@ -5495,7 +5495,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.5,
                 "long_name": "probability of cloud in pixel (dual view)",
                 "short_name": "probability_cloud_dual_in",
@@ -5523,7 +5523,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.5,
                 "long_name": "probability of cloud in pixel (single view)",
                 "short_name": "probability_cloud_single_in",
@@ -6175,7 +6175,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.5,
                 "long_name": "probability of cloud in pixel (dual view)",
                 "short_name": "probability_cloud_dual_io",
@@ -6203,7 +6203,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "add_offset": 0.5,
                 "long_name": "probability of cloud in pixel (single view)",
                 "short_name": "probability_cloud_single_io",
@@ -10075,7 +10075,7 @@
                 ]
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "long_name": "atmospheric pressure level coordinates",
                 "standard_name": "air_pressure",
                 "short_name": "p_atmos",
@@ -10439,7 +10439,7 @@
                 ]
             },
             "attributes": {
-                "Fill_Value": -32768,
+                "fill_value": -32768,
                 "long_name": "synoptic times of time series meteo fields",
                 "standard_name": "time",
                 "short_name": "t_series",
@@ -10742,7 +10742,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s1_fee_oversampling_factor_an",
                 "dimensions": "rows_an",
@@ -11085,7 +11085,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s2_fee_oversamplig_factor_an",
                 "dimensions": "rows_an",
@@ -11428,7 +11428,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s3_fee_oversampling_factor_an",
                 "dimensions": "rows_an",
@@ -11771,7 +11771,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s4_fee_oversamplig_factor_an",
                 "dimensions": "rows_an",
@@ -12164,7 +12164,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s5_fee_oversamplig_factor_an",
                 "dimensions": "rows_an",
@@ -12557,7 +12557,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s6_fee_oversamplig_factor_an",
                 "dimensions": "rows_an",
@@ -12975,7 +12975,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s4_fee_oversamplig_factor_an",
                 "dimensions": "rows_an",
@@ -13343,7 +13343,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s5_fee_oversamplig_factor_bn",
                 "dimensions": "rows_bn",
@@ -13736,7 +13736,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s6_fee_oversamplig_factor_bn",
                 "dimensions": "rows_bn",
@@ -14297,7 +14297,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s7_fee_oversamplig_factor_in",
                 "dimensions": "rows_in",
@@ -14951,7 +14951,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s8_fee_oversamplig_factor_in",
                 "dimensions": "rows_in",
@@ -15583,7 +15583,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s9_fee_oversamplig_factor_in",
                 "dimensions": "rows_in",
@@ -17211,7 +17211,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s1_fee_oversamplig_factor_ao",
                 "dimensions": "rows_ao",
@@ -17554,7 +17554,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s2_fee_oversamplig_factor_ao",
                 "dimensions": "rows_ao",
@@ -17897,7 +17897,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s3_fee_oversamplig_factor_ao",
                 "dimensions": "rows_ao",
@@ -18240,7 +18240,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s4_fee_oversamplig_factor_ao",
                 "dimensions": "rows_ao",
@@ -18633,7 +18633,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s5_fee_oversamplig_factor_ao",
                 "dimensions": "rows_ao",
@@ -19026,7 +19026,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s6_fee_oversamplig_factor_ao",
                 "dimensions": "rows_ao",
@@ -19419,7 +19419,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s4_fee_oversamplig_factor_bo",
                 "dimensions": "rows_bo",
@@ -19812,7 +19812,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s5_fee_oversamplig_factor_bo",
                 "dimensions": "rows_bo",
@@ -20205,7 +20205,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s6_fee_oversamplig_factor_bo",
                 "dimensions": "rows_bo",
@@ -20766,7 +20766,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s7_fee_oversamplig_factor_io",
                 "dimensions": "rows_io",
@@ -21420,7 +21420,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s8_fee_oversamplig_factor_io",
                 "dimensions": "rows_io",
@@ -22052,7 +22052,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 99,
+                "fill_value": 99,
                 "long_name": "oversampling factor used in detector reading",
                 "short_name": "s9_fee_oversamplig_factor_io",
                 "dimensions": "rows_io",
@@ -23657,7 +23657,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 255,
+                "fill_value": 255,
                 "long_name": "gridded pixel detector number",
                 "short_name": "detector_an",
                 "dimensions": "rows_an columns_an",
@@ -23683,7 +23683,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "gridded pixel number",
                 "short_name": "pixel_an",
                 "dimensions": "rows_an columns_an",
@@ -23709,7 +23709,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "pixel scan number",
                 "short_name": "scan_an",
                 "dimensions": "rows_an columns_an",
@@ -23735,7 +23735,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 255,
+                "fill_value": 255,
                 "long_name": "gridded pixel detector number",
                 "short_name": "detector_bn",
                 "dimensions": "rows_bn columns_bn",
@@ -23761,7 +23761,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "gridded pixel number",
                 "short_name": "pixel_bn",
                 "dimensions": "rows_bn columns_bn",
@@ -23787,7 +23787,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "pixel scan number",
                 "short_name": "scan_bn",
                 "dimensions": "rows_bn columns_bn",
@@ -23813,7 +23813,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 255,
+                "fill_value": 255,
                 "long_name": "gridded pixel detector number",
                 "short_name": "detector_in",
                 "dimensions": "rows_in columns_in",
@@ -23839,7 +23839,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "gridded pixel number",
                 "short_name": "pixel_in",
                 "dimensions": "rows_in columns_in",
@@ -23865,7 +23865,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "pixel scan number",
                 "short_name": "scan_in",
                 "dimensions": "rows_in columns_in",
@@ -23891,7 +23891,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 255,
+                "fill_value": 255,
                 "long_name": "gridded pixel detector number",
                 "short_name": "detector_fn",
                 "dimensions": "rows_fn columns_fn",
@@ -23917,7 +23917,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "gridded pixel number",
                 "short_name": "pixel_fn",
                 "dimensions": "rows_fn columns_fn",
@@ -23943,7 +23943,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "pixel scan number",
                 "short_name": "scan_fn",
                 "dimensions": "rows_fn columns_fn",
@@ -23969,7 +23969,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 255,
+                "fill_value": 255,
                 "long_name": "gridded pixel detector number",
                 "short_name": "detector_ao",
                 "dimensions": "rows_ao columns_ao",
@@ -23995,7 +23995,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "gridded pixel number",
                 "short_name": "pixel_ao",
                 "dimensions": "rows_ao columns_ao",
@@ -24021,7 +24021,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "pixel scan number",
                 "short_name": "scan_ao",
                 "dimensions": "rows_ao columns_ao",
@@ -24047,7 +24047,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 255,
+                "fill_value": 255,
                 "long_name": "gridded pixel detector number",
                 "short_name": "detector_bo",
                 "dimensions": "rows_bo columns_bo",
@@ -24073,7 +24073,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "gridded pixel number",
                 "short_name": "pixel_bo",
                 "dimensions": "rows_bo columns_bo",
@@ -24099,7 +24099,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "pixel scan number",
                 "short_name": "scan_bo",
                 "dimensions": "rows_bo columns_bo",
@@ -24125,7 +24125,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 255,
+                "fill_value": 255,
                 "long_name": "gridded pixel detector number",
                 "short_name": "detector_io",
                 "dimensions": "rows_io columns_io",
@@ -24151,7 +24151,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "gridded pixel number",
                 "short_name": "pixel_io",
                 "dimensions": "rows_io columns_io",
@@ -24177,7 +24177,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "pixel scan number",
                 "short_name": "scan_io",
                 "dimensions": "rows_io columns_io",
@@ -24203,7 +24203,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 255,
+                "fill_value": 255,
                 "long_name": "gridded pixel detector number",
                 "short_name": "detector_fo",
                 "dimensions": "rows_fo columns_fo",
@@ -24229,7 +24229,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "gridded pixel number",
                 "short_name": "pixel_fo",
                 "dimensions": "rows_fo columns_fo",
@@ -24255,7 +24255,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "pixel scan number",
                 "short_name": "scan_fo",
                 "dimensions": "rows_fo columns_fo",
@@ -24281,7 +24281,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 255,
+                "fill_value": 255,
                 "long_name": "gridded pixel detector number",
                 "short_name": "detector_orphan_an",
                 "dimensions": "rows_an orphan_pixels_an",
@@ -24306,7 +24306,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "gridded pixel number",
                 "short_name": "pixel_orphan_an",
                 "dimensions": "rows_an orphan_pixel_an",
@@ -24331,7 +24331,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "pixel scan number",
                 "short_name": "scan_orphan_an",
                 "dimensions": "rows_an orphan_pixel_an",
@@ -24356,7 +24356,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 255,
+                "fill_value": 255,
                 "long_name": "gridded pixel detector number",
                 "short_name": "detector_orphan_bn",
                 "dimensions": "rows_bn orphan_pixels_bn",
@@ -24381,7 +24381,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "gridded pixel number",
                 "short_name": "pixel_orphan_bn",
                 "dimensions": "rows_n orphan_pixel_bn",
@@ -24406,7 +24406,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "pixel scan number",
                 "short_name": "scan_orphan_bn",
                 "dimensions": "rows_bn orphan_pixel_bn",
@@ -24431,7 +24431,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 255,
+                "fill_value": 255,
                 "long_name": "gridded pixel detector number",
                 "short_name": "detector_orphan_in",
                 "dimensions": "rows_in orphan_pixels_in",
@@ -24456,7 +24456,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "gridded pixel number",
                 "short_name": "pixel_orphan_in",
                 "dimensions": "rows_in orphan_pixel_in",
@@ -24481,7 +24481,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "pixel scan number",
                 "short_name": "scan_orphan_in",
                 "dimensions": "rows_in orphan_pixel_in",
@@ -24506,7 +24506,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 255,
+                "fill_value": 255,
                 "long_name": "gridded pixel detector number",
                 "short_name": "detector_orphan_fn",
                 "dimensions": "rows_fn orphan_pixels_fn",
@@ -24531,7 +24531,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "gridded pixel number",
                 "short_name": "pixel_orphan_fn",
                 "dimensions": "rows_fn orphan_pixel_fn",
@@ -24556,7 +24556,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "pixel scan number",
                 "short_name": "scan_orphan_fn",
                 "dimensions": "rows_fn orphan_pixel_fn",
@@ -24581,7 +24581,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 255,
+                "fill_value": 255,
                 "long_name": "gridded pixel detector number",
                 "short_name": "detector_orphan_ao",
                 "dimensions": "rows_ao orphan_pixels_ao",
@@ -24606,7 +24606,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "gridded pixel number",
                 "short_name": "pixel_orphan_ao",
                 "dimensions": "rows_ao orphan_pixel_ao",
@@ -24631,7 +24631,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "pixel scan number",
                 "short_name": "scan_orphan_ao",
                 "dimensions": "rows_ao orphan_pixel_ao",
@@ -24656,7 +24656,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 255,
+                "fill_value": 255,
                 "long_name": "gridded pixel detector number",
                 "short_name": "detector_orphan_bo",
                 "dimensions": "rows_bo orphan_pixels_bo",
@@ -24681,7 +24681,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "gridded pixel number",
                 "short_name": "pixel_orphan_bo",
                 "dimensions": "rows_bo orphan_pixel_bo",
@@ -24706,7 +24706,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "pixel scan number",
                 "short_name": "scan_orphan_bo",
                 "dimensions": "rows_bo orphan_pixel_bo",
@@ -24731,7 +24731,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 255,
+                "fill_value": 255,
                 "long_name": "gridded pixel detector number",
                 "short_name": "detector_orphan_io",
                 "dimensions": "rows_io orphan_pixels_io",
@@ -24756,7 +24756,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "gridded pixel number",
                 "short_name": "pixel_orphan_io",
                 "dimensions": "rows_io orphan_pixel_io",
@@ -24781,7 +24781,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "pixel scan number",
                 "short_name": "scan_orphan_io",
                 "dimensions": "rows_io orphan_pixel_io",
@@ -24806,7 +24806,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 255,
+                "fill_value": 255,
                 "long_name": "gridded pixel detector number",
                 "short_name": "detector_orphan_fo",
                 "dimensions": "rows_fo orphan_pixels_fo",
@@ -24831,7 +24831,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "gridded pixel number",
                 "short_name": "pixel_orphan_fo",
                 "dimensions": "rows_fo orphan_pixel_fo",
@@ -24856,7 +24856,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "pixel scan number",
                 "short_name": "scan_orphan_fo",
                 "dimensions": "rows_fo orphan_pixel_fo",
@@ -25563,7 +25563,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "scan number of the first nadir scan contributing to each line",
                 "short_name": "nadir_first_scan_a",
                 "dimensions": "rows_an",
@@ -25588,7 +25588,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "scan number of the last nadir scan contributing to each line",
                 "short_name": "nadir_last_scan_a",
                 "dimensions": "rows_an",
@@ -25613,7 +25613,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -9223372036854775808,
+                "fill_value": -9223372036854775808,
                 "long_name": "time at SCANSYNC of the last scan contributing to each nadir image row",
                 "standard_name": "time",
                 "short_name": "nadir_maximal_ts_a",
@@ -25638,7 +25638,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -9223372036854775808,
+                "fill_value": -9223372036854775808,
                 "long_name": "time at SCANSYNC of the first scan contributing to each nadir image row",
                 "standard_name": "time",
                 "short_name": "nadir_manimal_ts_a",
@@ -25663,7 +25663,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "scan number of the first oblique scan contributing to each line",
                 "short_name": "oblique_first_scan_a",
                 "dimensions": "rows_ao",
@@ -25688,7 +25688,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "scan number of the last oblique scan contributing to each line",
                 "short_name": "oblique_last_scan_a",
                 "dimensions": "rows_ao",
@@ -25713,7 +25713,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -9223372036854775808,
+                "fill_value": -9223372036854775808,
                 "long_name": "time at SCANSYNC of the last scan contributing to each oblique image row",
                 "standard_name": "time",
                 "short_name": "oblique_maximal_ts_a",
@@ -25738,7 +25738,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -9223372036854775808,
+                "fill_value": -9223372036854775808,
                 "long_name": "time at SCANSYNC of the first scan contributing to each oblique image row",
                 "standard_name": "time",
                 "short_name": "oblique_minimal_ts_a",
@@ -25763,7 +25763,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "scan number of the first nadir scan contributing to each line",
                 "short_name": "nadir_first_scan_b",
                 "dimensions": "rows_bn",
@@ -25788,7 +25788,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "scan number of the last nadir scan contributing to each line",
                 "short_name": "nadir_last_scan_b",
                 "dimensions": "rows_bn",
@@ -25813,7 +25813,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -9223372036854775808,
+                "fill_value": -9223372036854775808,
                 "long_name": "time at SCANSYNC of the last scan contributing to each nadir image row",
                 "standard_name": "time",
                 "short_name": "nadir_maximal_ts_b",
@@ -25838,7 +25838,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -9223372036854775808,
+                "fill_value": -9223372036854775808,
                 "long_name": "time at SCANSYNC of the first scan contributing to each nadir image row",
                 "standard_name": "time",
                 "short_name": "nadir_minimal_ts_b",
@@ -25863,7 +25863,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "scan number of the first oblique scan contributing to each line",
                 "short_name": "oblique_first_scan_b",
                 "dimensions": "rows_bo",
@@ -25888,7 +25888,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "scan number of the last oblique scan contributing to each line",
                 "short_name": "oblique_last_scan_b",
                 "dimensions": "rows_bo",
@@ -25913,7 +25913,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -9223372036854775808,
+                "fill_value": -9223372036854775808,
                 "long_name": "time at SCANSYNC of the last scan contributing to each oblique image row",
                 "standard_name": "time",
                 "short_name": "oblique_maximal_ts_b",
@@ -25938,7 +25938,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -9223372036854775808,
+                "fill_value": -9223372036854775808,
                 "long_name": "time at SCANSYNC of the first scan contributing to each oblique image row",
                 "standard_name": "time",
                 "short_name": "oblique_minimal_ts_b",
@@ -25963,7 +25963,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "scan number of the first nadir scan contributing to each line",
                 "short_name": "nadir_first_scan_i",
                 "dimensions": "rows_in",
@@ -25988,7 +25988,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "scan number of the last nadir scan contributing to each line",
                 "short_name": "nadir_last_scan_i",
                 "dimensions": "rows_in",
@@ -26013,7 +26013,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -9223372036854775808,
+                "fill_value": -9223372036854775808,
                 "long_name": "time at SCANSYNC of the last scan contributing to each nadir image row",
                 "standard_name": "time",
                 "short_name": "nadir_maximal_ts_i",
@@ -26038,7 +26038,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -9223372036854775808,
+                "fill_value": -9223372036854775808,
                 "long_name": "time at SCANSYNC of the first scan contributing to each nadir image row",
                 "standard_name": "time",
                 "short_name": "nadir_minimal_ts_i",
@@ -26063,7 +26063,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "scan number of the first oblique scan contributing to each line",
                 "short_name": "oblique_first_scan_i",
                 "dimensions": "rows_io",
@@ -26088,7 +26088,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": 65535,
+                "fill_value": 65535,
                 "long_name": "scan number of the last oblique scan contributing to each line",
                 "short_name": "oblique_last_scan_i",
                 "dimensions": "rows_io",
@@ -26113,7 +26113,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -9223372036854775808,
+                "fill_value": -9223372036854775808,
                 "long_name": "time at SCANSYNC of the last scan contributing to each oblique image row",
                 "standard_name": "time",
                 "short_name": "oblique_maximal_ts_i",
@@ -26138,7 +26138,7 @@
                 }
             },
             "attributes": {
-                "Fill_Value": -9223372036854775808,
+                "fill_value": -9223372036854775808,
                 "long_name": "time at SCANSYNC of the first scan contributing to each oblique image row",
                 "standard_name": "time",
                 "short_name": "oblique_minimal_ts_i",

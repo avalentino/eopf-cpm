@@ -18,6 +18,32 @@ Requirements
       * **Python 3.11.0 supported (Python 3.11.4 tested)**
       * **pip 23.3.1** or higher (``$ pip install -U pip`` to update `pip <https://pypi.org/project/pip/>`_)
 
+Virtual Environment
+-------------------
+
+You can use any tools you want to manage your virtual environment
+(ex: poetry, pipenv, pyenv, conda, etc ...).
+
+
+Supported Operating Systems
+---------------------------
+
+eopf-cpm was developped and tested on the "Ubuntu 22.04" Operating System. 
+You can install eopf-cpm on any Operating System that can install Python and pip packages. However, as the rasterio is the most restrictive library 
+used in eopf-cpm, it's important to check that your OS allows this library to be installed.
+
+
+Necessary OS packages
+---------------------
+
+You will need the following os packages to be able to install eopf-cpm. Type the necessary commands on a shell if needed:
+
+  * apt-get update
+  * apt-get -y install pip git
+  * apt-get -y install libnetcdf-c++4-dev
+  * libgdal-dev
+
+
 Create a virtual environment
 ----------------------------
 
@@ -44,21 +70,21 @@ You can use any tools you want to manage your virtual environment (ex: poetry, p
 
 #. Go to the folder where you want to save your environment::
 
-     cd path/to/folder
+     $ cd path/to/folder
 
 #. Install virtualenv::
 
-    pip install virtualenv
+     $ pip install virtualenv
 
 
 #. Create a virtual environment::
 
-    python3.10.0 -m venv cpm_env
+    $ python3.10.0 -m venv cpm_env
 
 
 #. Once created, activate your environment::
     
-    source env/bin/activate
+    $ source env/bin/activate
 
    (if you want to deactivate your environment, type 'deactivate')
 
@@ -66,33 +92,33 @@ You can use any tools you want to manage your virtual environment (ex: poetry, p
 Install CPM
 ------------
 
-Once your virtual environment is created and activated, you can now install the CPM library with all required dependencies. 
+Once your virtual environment is created and activated, you can now install the CPM library with all required dependencies using pip. 
 
 #. First go to the eopf-cpm folder::
 
-     cd path/to/eopf-cpm/folder
+     $ cd path/to/eopf-cpm/folder
 
 #. If you want to install eopf-cpm without any extra dependencies, type the following::
 
-     pip install --no-cache-dir -e .
+     $ pip install eopf --no-cache-dir --extra-index-url https://__token__:<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple -e .
+
+    The ``--extra-index-url`` option allows to help pip retrieving necessary dependencies
+
+    https://sde.pages.eopf.copernicus.eu/sde/main/user-manual/gitlab-setup.html
 
    However, depending on your use of eopf-cpm, you can select a given tag (that are available in pyproject.toml file in the 
    [project.optional-dependencies] section) in order to install additional libraries. If you need to use a tag, type::
 
-      pip install --no-cache-dir -e ".[YOUR_TAG]"
+      $ pip install --no-cache-dir -e ".[YOUR_TAG]"
    
    For example:
 
    - If you are a developper, use::
     
-       pip install --no-cache-dir -e ".[dev]"
+       $ pip install --no-cache-dir -e ".[dev]"
 
    - If you want to use the notebooks to discover eopf-cpm::
      
-       pip install --no-cache-dir -e ".[notebook]"
+       $ pip install --no-cache-dir -e ".[notebook]"
 
    You can find all the other tags in the pyproject.toml file.
-
-
-EOPF-CPM notebooks
-==================

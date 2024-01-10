@@ -72,7 +72,7 @@ input parameter name from configuration files will be modified :
 - ``-`` will be replaced by ``_``
 - ``.`` will be replaced by ``__``
 - Dictionaries ( for configuration format allowing them ) will be flatten out and each key will become a prefix
-  with a double _ between levels, for example ``logging__level`` for {logging : {level = "DEBUG"} }
+  with a double _ between levels, for example ``logging__level`` for {"logging" : {"level" = "DEBUG"} }
 
 Registering additional configuration files
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

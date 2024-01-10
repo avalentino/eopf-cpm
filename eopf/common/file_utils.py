@@ -77,3 +77,66 @@ def is_file(url: Any, **storage_options: Dict[str, Any]) -> bool:
             return local_filesystem.isfile(url_stripped)
         except FileNotFoundError:
             return False
+
+
+class AnyPath:
+    """
+    Wrapper of different types of path (local, remote, archives, ...)
+
+    This class relies on fsspec to do most of the job.
+    """
+
+    def __init__(self, url: Any, fs=None, **kwargs):
+        """
+        Constructor, build the adequate fsspec filesystem. The keyword arguments are passed directly
+        to fsspec.
+
+        :param url: Input URL
+        :param fs: Input filesystem to share (None by default)
+        """
+        self._path = url
+        if isinstance(fs, fsspec.spec.AbstractFileSystem):
+            self._fs = fs
+        else:
+            self._fs = fsspec.filesystem("file")
+
+    def exists(self) -> bool:
+        """
+        Check if path exists
+
+        :return: True if path exists
+        """
+        return self._fs.exists(self._path)
+
+    def isfile(self) -> bool:
+        """
+        Check if path is an existing file
+
+        :return: True if path is an existing file
+        """
+        return self._fs.isfile(self._path)
+
+    def isdir(self) -> bool:
+        """
+        Check if path is an existing directory
+
+        :return: True if path is an existing directory
+        """
+        return self._fs.isdir(self._path)
+
+    def __len__(self) -> int:
+        """
+        Get number of paths under me (directory entries or archive content)
+        """
+        if self.isdir():
+            return len(self._fs.ls(self._path, details=False))
+        return 0
+
+    def ls(self) -> list:
+        """
+        List any file under this path
+        """
+        if self.isdir():
+            return [AnyPath(path, fs=self._fs) for path in self._fs.ls(self._path, details=False)]
+
+        return []

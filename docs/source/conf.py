@@ -88,7 +88,7 @@ html_theme_options = {
         # If the documentation cannot be generated due to errors in a
         # previously deployed versions file, disable the check of the file.
         "check_switcher": False,
-        "json_url": "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/versions.jsonXX",
+        "json_url": "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/versions.json",
         # The version match must be register_requested_parameter by the
         # CI pipeline actually generating the documentation.
         "version_match": release,

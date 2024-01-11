@@ -12,7 +12,7 @@ Level-0, Level-1 and Level-2 processors for the instruments on-board of the Cope
 * A generic product representation EOProduct compatible with the UNIDATA CDM model with utilities library allowing:
   - Writing an EOProduct to different external representations, formats and file systems.
   - Reading an EOProduct from different external representations including the legacy file format (mostly SAFE).
-* Distributed and parallel computing based on dask.
+* Distributed and parallel computing based on Dask.
 * Logging and tracing tools.
 * Processors triggering and workflows definition.
 
@@ -28,55 +28,108 @@ To better understand how EOPF-CPM works, let's look at the following schematic d
     EOPF CPM global architecture
 
 On this diagram, we can see that CPM is structured in different parts:
-   * **EOPF store/accessors:** Stores and accessors are Python object allowing to read data from specific type of products. 
-     For instance the EOSafeStore and EOSafeAccessor Python classes allow to read SAFE products (which corresponds to the legacy 
-     data format for Earth Observation products).
-   * **EOPF product (EOProduct):** Python class representing the new format for Earth Observation products. The aim of this class is
-     to create a common  format for all types of sentinel 1, 2 and 3 products.
-   * **EOPF computing:** This part of the CPM allows to create and launch a processor with an EOProduct as input. An EO
-   * **Conveniences features:** different features that are used for the implementation of the processors. It includes:
+  
+* :py:mod:`eopf.product`: Provides a homogeneous access interface to the legacy Copernicus products and
+    convenience functions for reading and writing of new structured :py:class:`~eopf.product.eo_product.EOProduct`.
 
-     - **Common utils:** Tool to provide a filesystem manager for different file formats with path management on the s3 bucket,...
-     - **EOPF logging:** Allows to configure in one file a log format for specific functionalities of the cpm (e.g one log format 
-       for Dask processes, one for the processors, etc). EOPF logging also allows to easily manage log levels.
-     - **EOPF configuration:**
-     - **Quality control:**
-     - **Parallelization with Dask:**
+.. figure:: _static/eoproduct_module.png
+  :width: 700
+  :align: center
+  :alt: eopf.product module
 
-There are two main types of cpm user: **developpers** and **scientists**.
-To better understand the CPM workflow, let's present two main scenario examples linked linled to both kinds of users.
+  eopf.product module
+
+* :py:mod:`eopf.store`: and :py:mod:`eopf.accessor`: Stores and accessors are Python object allowing to read data from specific type of products. 
+  For instance, the EOSafeStore and EOSafeAccessor Python classes allow to read a legacy product with a SAFE format.
+
+* :py:mod:`eopf.computing`: This part of the CPM allows to build a processor with its different components (:py:class:`~eopf.computing.abstract.EOProcessingUnit`, 
+  :py:class:`~eopf.computing.abstract.EOProcessingStep`) and to run it with an EOProduct as input.
+
+* :py:mod:`eopf.triggering`:
+  Allows the definition of the processor workflow, set of processing units to be processed,
+  as well as its triggering and the configurations needed by the processing units.
+
+  .. figure:: _static/eopf_triggering_module.png
+      :width: 700
+      :align: center
+      :alt: eopf.triggering module
+
+      eopf.triggering module
+
+* **Conveniences features:** different features that are used for the implementation of the processors. It includes:
+  - :py:mod:`eopf.config`: allows to define configuration parameters to use eopf-cpm
+  - :py:mod:`eopf.common`: Tool to provide a filesystem manager for different file formats with path management on the s3 bucket,...
+  - :py:mod:`eopf.logging`: Allows to configure in one file a log format for specific functionalities of the cpm (e.g one 
+    log format for Dask processes, one for the processors, etc). EOPF logging also allows to easily manage log levels.
+  - :py:mod:`eopf.tracing`: the tracing functionnality provides the progress of a task by displaying its percentage of completion.
+    It also provides entry points for Prometheus which is a monitoring tool that provides metrics for monitoring the progress of a Dask
+    process.
+  - :py:mod:`eopf.numerical`: Provides a set of helper functions for the image and signal processing.
+  - :py:mod:`eopf.qualitycontrol`: Provides a generic EOQCProcessor that allows applying a series of quality control checks on the 
+    re-engineered processor’s output products.
+
+  .. figure:: _static/eopf_qc_module.png
+    :width: 700
+    :align: center
+    :alt: eopf.qualitycontrol module
+
+  - **Parallelization with Dask:** TODO
+
+There are three main types of cpm user: **scientists**, **developpers** and **production service users for process orchestration**
+To better understand the CPM workflow, let's present three main scenario examples linked to the different kinds of users.
 
 
 Examples of scenarios
 =====================
 
-* 1 - Example of a scenario for a developer
-   As a developper, let's imagine that you want to implement a processor for a Sentinel-3 Earth Obseration product. 
-   In this case the developer can proceed with the following steps:
-   
-   - First you have to convert the legacy product to the new format 'EOProduct'. To do this, you have to generate a 
-     mapping (json) file. This mapping allows to create the bound between the attributes of the legacy product  
-     and those of the new EOProduct you wish to create.
-   
-   - Once the mapping file has been created, the developper can create a 'Store' object (linked to an accessor) in order to read
-     data from the legacy product. The store uses the accessor in order to access the data thanks to the mapping file.
-   
-   - Then, the developper creates an EOProduct and fill it with the data coming from the legacy input product thanks to the 
-     Store object (for example a given attribute of a Sentinel-3 olci product will be put in an EOvariable of the 
-     'measurement' EOGroup in the new EOProduct). 
-   
-   - Once the EOProduct is created and filled, the developper creates a processor in order to generate an L1-level product 
-     from the input L0-level product. The EOProcessor is composed of several EOProcessingUnits which are themselves structured into several 
-     EOProcessingStep which contain a specific processing (for instance cross-talk or dark signal correction radiometric corrections).
-     
-   - Finally, he can use the triggering functionality by creating a json file which defines how to orchestrate the EOProcessingUnit to call.
-     This file is then used to launch the processor.
 
-
-* 2 - Example of a scenario for a scientist
+* 1 - Scenario example for a scientist 
    EOPF-CPM platform allows scientist to launch existing or to test customized processors on different kinds of products.
    Let's imagine you want to change an existing processor and to test different kinds of radiometric corrections on a Sentinel-2 MSI
    optical image for example. In this case, the scientist can proceed with the following steps:
+
+
+   - As a scientist, you want to create his own EOProduct and fill it with various sensor data that you need.
+     First create an EOProduct:
+
+     .. jupyter-execute::
+
+       # The first thing to do is to import the EOProduct module from eopf.product
+       from eopf.product import EOProduct 
+       import numpy as np
+
+       # Create an EOProduct and give a name to the EOProduct to be created::
+       name = "eoproduct.zarr"
+       new_eoproduct = EOProduct(name = name)
+   
+   - Add some groups, subgroups and variables to your EOProduct:
+     
+     .. jupyter-execute::
+
+      # Add mandatory groups to this empty product (measurements and coordinates)
+      new_eoproduct.add_group('measurements')
+      new_eoproduct.add_group('coordinates')
+      new_eoproduct.add_group('measurements/orphans')
+
+      # Add variable to the different groups
+      new_eoproduct.add_variable('measurements/image/oa1_radiance',data = np.random.randint(0,65535,(1024,1024)))
+      new_eoproduct.add_variable('measurements/orphans/orphans_oa01_radiance',data = np.random.randint(0,65535,(1024,1024)))
+
+      # Check if your new product is valid (it should be the case if it contains the necessary groups)
+      new_eoproduct.is_valid()
+    
+    - Access the structure of your entire product:
+     
+     .. jupyter-execute::
+      
+      new_eoproduct
+   
+   - Plot the new created variables:
+     
+     .. jupyter-execute::
+
+      new_eoproduct['measurements/image/oa1_radiance'].plot()
+
 
    - First, he can manipulate some EOProducts, generate a subsets of this EOProduct if he only needs to work on a specific EOGroup or 
      EOVariable and apply some processings using standard libraries like numpy. 
@@ -89,10 +142,52 @@ Examples of scenarios
    - Once the EOProduct is created, he can use an existing processor and try to change/add/remove some processing units or processing steps.
 
 
+* 2 - Scenario example for a developer
+    As a developper, let's imagine that you want to implement a processor for a Sentinel-3 Earth Obseration product. 
+    In this case the developer can proceed with the following steps:
+   
+    - First you have to convert the legacy product to the new format 'EOProduct'. To do this, you have to generate a 
+      mapping (json) file. This mapping allows to create the bound between the attributes of the legacy product  
+      and those of the new EOProduct you wish to create.
+   
+    - Once the mapping file has been created, the developper can create a 'Store' object (linked to an accessor) in order to read
+      data from the legacy product. The store uses the accessor in order to access the data thanks to the mapping file.
+   
+    - Then, the developper creates an EOProduct and fill it with the data coming from the legacy input product thanks to the 
+      Store object (for example a given attribute of a Sentinel-3 olci product will be put in an EOvariable of the 
+      'measurement' EOGroup in the new EOProduct). 
+   
+    - Once the EOProduct is created and filled, the developper creates a processor in order to generate an L1-level product 
+      from the input L0-level product. The EOProcessor is composed of several EOProcessingUnits which are themselves structured into several 
+      EOProcessingStep which contain a specific processing (for instance cross-talk or dark signal correction radiometric corrections).
+     
+    - Finally, he can use the triggering functionality by creating a json file which defines how to orchestrate the EOProcessingUnit to call.
+      This file is then used to launch the processor.
+
+
+* 3 - Scenario example for a processor orchestration user
+    In thiis case, let's imagine that you want to create a whole processor and orchastrate its different components:
+
+    - Create the different Processing units of your processors
+    - Create or open an EOProduct
+    - Get the Auxiliary Data Files (ADF) linked to this EOProduct
+    - Create and fill the triggering json file
+    - Launch the the processor with the triggering file
+    - TODO 
+
+
+The :ref:`eoproduct-user-guide` aims to get you using eopf EOProducts productively as quickly as possible.
+It is designed as an entry point for new users, and it provided an introduction to eopf cpm main concepts.
+
+The :ref:`developer-guide` describe how to start and develop ``eopf`` processor or plugins.
+
+If you are a contributor to this project, please read :ref:`contributing-guide` before starting.
+
+
 For a concrete example of processor implementation, you can access and run the s2 MSI L1 and s3 OLCI L2 prototypes on the following links:
 
-- **S2-MSI-L1 processor prototype**: `S2-MSI-L1  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_ (compatible with eopf-cpm 1.4.0)
-- **S3-OLCI-L2 processor prototype**: `S3-OLCI-L2 <https://gitlab.eopf.copernicus.eu/proc-examples/s3-olci-l2-example/>`_ (compatible with eopf-cpm 1.4.0)
+- **S2-MSI-L1 processor prototype**: `S2-MSI-L1  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_ (**caution:** to launch with eopf-cpm 1.4.0)
+- **S3-OLCI-L2 processor prototype**: `S3-OLCI-L2 <https://gitlab.eopf.copernicus.eu/proc-examples/s3-olci-l2-example/>`_ (**caution:** to launch with eopf-cpm 1.4.0)
 
 
 Table of contents
@@ -102,15 +197,28 @@ Table of contents
    :caption: For users
    
    index_old <index_old>
-   Glossary <glossary>
    Quickstart <quickstart>
-   Installation <installation>
    Dask Configuration <dask>
    Exceptions/Warnings <exceptions>
    EOProduct User Guide <eoproduct-user-guide/index>
    Developer Guide <developer-guide/index>
-   Troubleshooting <troubleshooting>
+   Processor orchestration guide <processor-orchestration-guide/index>
    API Reference <api/eopf>
+   Product Structure and Format Definition <PSFDjan2024>
+   Troubleshooting <troubleshooting>
    Design Justification File <djf>
    Software Reuse File <srf>
    Software Release Note <srn>
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+   :caption: For EOPF CPM contributors
+
+   Contributing Guide <contributing>
+
+License
+-------
+
+EOPF CPM is available under the open source `Apache License`__.
+

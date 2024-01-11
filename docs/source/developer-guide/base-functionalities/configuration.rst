@@ -62,7 +62,7 @@ It will then be available by calling::
 
 
 Configuration module behaviour
------------------------------------
+------------------------------
 
 Parameter name policy
 ~~~~~~~~~~~~~~~~~~~~~~~

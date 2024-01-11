@@ -53,6 +53,7 @@ extensions = [
     "jupyter_sphinx",
     "nbsphinx",
     "sphinxcontrib.spelling",
+    "sphinx_copybutton",
 ]
 
 # Add any paths that contain templates here, relative to this directory.

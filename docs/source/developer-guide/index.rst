@@ -15,4 +15,3 @@ cpm framework.
    Base functionalities <base-functionalities/index>
    Store developer guide <store-developer-guide/index>
    Processor developer guide <processor-developer-guide/index>
-   Processor orchestration guide <orchestration-guide/index>

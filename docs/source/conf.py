@@ -70,30 +70,31 @@ exclude_patterns = ["versions.json", "_notebooks"]
 html_theme = "sphinx_book_theme"
 html_theme_options = {
     "article_footer_items": ["help-feedback.html", "prev-next.html"],
-    "repository_branch": "main",
-    "repository_provider": "gitlab",
-    "repository_url": "https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/",
-    "use_repository_button": True,
-    "use_edit_page_button": True,
-    # The 'open issue' button is not yet supported for GitLab
-    # "use_issues_button": True,
     "home_page_in_toc": False,
-    "path_to_docs": "docs/source",
     "logo": {
         # The logo image attributes must be register_requested_parameter directly in the
         # _templates/navbar-logo.html template
         "text": "EOPF CPM Documentation",
     },
+    "navigation_with_keys": False,
+    # The 'open issue' button is not yet supported for GitLab
+    # "use_issues_button": True,
+    "path_to_docs": "docs/source",
     "primary_sidebar_end": ["navbar-footer.html"],
+    "repository_branch": "main",
+    "repository_provider": "gitlab",
+    "repository_url": "https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/",
     "switcher": {
+        # If the documentation cannot be generated due to errors in a
+        # previously deployed versions file, disable the check of the file.
+        "check_switcher": False,
         "json_url": "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/versions.json",
         # The version match must be register_requested_parameter by the
         # CI pipeline actually generating the documentation.
         "version_match": release,
-        # If the documentation cannot be generated due to errors in a
-        # previously deployed versions file, disable the check of the file.
-        "check_switcher": False,
     },
+    "use_edit_page_button": True,
+    "use_repository_button": True,
 }
 
 # The logo image attributes must be register_requested_parameter directly in the

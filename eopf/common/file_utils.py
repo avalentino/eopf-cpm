@@ -1,6 +1,7 @@
 import json
+import re
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, List, Self
 
 import fsspec
 
@@ -86,19 +87,67 @@ class AnyPath:
     This class relies on fsspec to do most of the job.
     """
 
-    def __init__(self, url: Any, fs=None, **kwargs):
+    def __init__(self, url: Any, fs=None, trim_archive_component: bool = True, **kwargs):
         """
         Constructor, build the adequate fsspec filesystem. The keyword arguments are passed directly
         to fsspec.
 
         :param url: Input URL
         :param fs: Input filesystem to share (None by default)
+        :param trim_archive_component: Flag to skip the first component when opening archives. A lot
+            of archives are just a "folder" compressed to an archive "folder.zip". When listing, the
+            content of the archive, this flag allows to directly skip the first component in a path
+            like "folder/some_file.txt".
         """
-        self._path = url
+
+        self._path = str(url)
+
         if isinstance(fs, fsspec.spec.AbstractFileSystem):
             self._fs = fs
+        elif isinstance(url, str) and url.endswith(".zip"):
+            self._fs = fsspec.filesystem("zip", fo=url)
+            self._path = ""
+            if trim_archive_component:
+                archive_content = self._fs.ls("", detail=False)
+                if len(archive_content) != 1:
+                    raise RuntimeError(
+                        f"The archive ({url}) contains more than 1 folders at root level, "
+                        "can't trim the first component",
+                    )
+                self._path = archive_content[0].rstrip("/")
         else:
             self._fs = fsspec.filesystem("file")
+
+    def __str__(self) -> str:
+        """
+        Extract full path
+        """
+        return self._path
+
+    def _join(self, *args) -> str:
+        """
+        Join the given arguments using the filesystem separator. Takes care of trailing separators
+        in the arguments.
+
+        :return: Joined path
+        """
+
+        if len(args) == 0:
+            raise RuntimeError("No arguments to join")
+        output = args[0]
+        sep = self.sep
+        for item in args[1:]:
+            if not output.endswith(sep):
+                output += sep
+            output += item
+        return output
+
+    @property
+    def sep(self) -> str:
+        """
+        Get separator for this filesystem
+        """
+        return self._fs.sep
 
     def exists(self) -> bool:
         """
@@ -124,6 +173,12 @@ class AnyPath:
         """
         return self._fs.isdir(self._path)
 
+    def iscompressed(self) -> bool:
+        """
+        Check if this filesystem is compressed
+        """
+        return self._fs.protocol in fsspec.available_compressions()
+
     def __len__(self) -> int:
         """
         Get number of paths under me (directory entries or archive content)
@@ -132,11 +187,64 @@ class AnyPath:
             return len(self._fs.ls(self._path, details=False))
         return 0
 
-    def ls(self) -> list:
+    def ls(self) -> List[Self]:
         """
         List any file under this path
         """
         if self.isdir():
-            return [AnyPath(path, fs=self._fs) for path in self._fs.ls(self._path, details=False)]
+            return [AnyPath(path, fs=self._fs) for path in self._fs.ls(self._path, detail=False)]
 
         return []
+
+    def __truediv__(self, other: Any) -> Self:
+        """
+        Join the current path with an other path
+        """
+        if isinstance(other, str):
+            return AnyPath(self._join(self._path, other), fs=self._fs)
+        return NotImplemented
+
+    def mkdir(self, exist_ok=False) -> Self:
+        """
+        Create the directory where I am pointing
+        """
+        self._fs.makedirs(self._path, exist_ok=exist_ok)
+        return self
+
+    def find(self, regex: str | None = None) -> List[Self]:
+        """
+        Find all files under me
+
+        :param regex: Regular expression to filter results. This expression is joined after the current path
+        :return: List of paths under me
+        """
+        all_files = self._fs.find(self._path)
+        if isinstance(regex, str):
+            path_regex = re.compile(self._join(self._path, regex))
+            return [AnyPath(item, fs=self._fs) for item in all_files if path_regex.fullmatch(item)]
+
+        return [AnyPath(item, fs=self._fs) for item in all_files]
+
+    def glob(self, pattern: str) -> List[Self]:
+        """
+        Find all files under me with a given pattern
+
+        :param pattern: Globbing pattern to find files
+        :return: List of matching paths
+        """
+        return [AnyPath(item, fs=self._fs) for item in self._fs.glob(self._join(self._path, pattern))]
+
+    def open(self, mode="rb"):
+        """
+        Open the given path
+
+        :param mode: Opening mode, like 'rb', 'w', ...
+        :return: file-like object, suitable for 'with' block
+        """
+        return self._fs.open(self._path, mode=mode)
+
+    def cat(self) -> bytes:
+        """
+        Read the file content to bytes
+        """
+        return self._fs.cat(self._path)

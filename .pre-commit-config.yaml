@@ -10,6 +10,12 @@ repos:
     -   id: trailing-whitespace
     -   id: check-toml
     -   id: check-json
+        exclude: |
+            (?x)^(
+              eopf/store/mapping/S1_L1_SLC_mapping.json|
+              eopf/store/mapping/S1_OCN_IW_mapping.json|
+              tests/data/malformed.json
+            )$
     -   id: pretty-format-json
         args:
         - '--no-sort-keys'

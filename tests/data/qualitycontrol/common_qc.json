@@ -6,18 +6,18 @@
                 "check_version": "0.0.1",
                 "thresholds": [
                     {
-                    "name": "K",
-                    "value": 10000
+                        "name": "K",
+                        "value": 10000
                     }
                 ],
                 "variables_or_attributes": [
                     {
-                    "name": "var1",
-                    "short_name" : "oa01_radiance"
+                        "name": "var1",
+                        "short_name": "oa01_radiance"
                     },
                     {
-                    "name": "var2",
-                    "short_name" : "oa02_radiance"
+                        "name": "var2",
+                        "short_name": "oa02_radiance"
                     }
                 ],
                 "formula": "(var1._data.max() * 2.03 + var2._data.max() ) < K",
@@ -29,7 +29,7 @@
             {
                 "check_id": "commun_radiance_check",
                 "check_version": "0.0.6",
-                "short_name" : "oa01_radiance",
+                "short_name": "oa01_radiance",
                 "valid_min": 0,
                 "valid_max": 1000,
                 "message_if_passed": "Message if the check is passed",
@@ -48,12 +48,12 @@
                 },
                 "aux_data": [
                     {
-                    "path": "path_to_the_needed_aux_data",
-                    "format": "json"
+                        "path": "path_to_the_needed_aux_data",
+                        "format": "json"
                     },
                     {
-                    "path": "path_to_the_needed_aux_data",
-                    "format": "json"
+                        "path": "path_to_the_needed_aux_data",
+                        "format": "json"
                     }
                 ],
                 "message_if_passed": "Message if the check is passed",

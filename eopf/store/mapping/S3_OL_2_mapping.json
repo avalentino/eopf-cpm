@@ -1047,7 +1047,6 @@
                 "short_name": "relative_spectral_covariance",
                 "dimensions": "bands bands",
                 "dtype": "<f4"
-
             }
         },
         {
@@ -1062,7 +1061,6 @@
                 ]
             },
             "attributes": {
-
                 "fill_value": -1.0,
                 "long_name": "in-band solar irradiance, seasonally corrected",
                 "short_name": "solar_flux",

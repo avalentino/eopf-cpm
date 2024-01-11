@@ -221,7 +221,9 @@ def convert(
 
 @contextlib.contextmanager
 def open_store(
-    store_or_product: Union[EOProduct, EOProductStore], mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any
+    store_or_product: Union[EOProduct, EOProductStore],
+    mode: OpeningMode = OpeningMode.OPEN,
+    **kwargs: Any,
 ) -> Iterator[Union[EOProduct, EOProductStore]]:
     """Open an EOProductStore in the given mode.
 

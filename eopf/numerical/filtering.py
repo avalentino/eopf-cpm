@@ -6,7 +6,9 @@ import scipy.signal
 
 
 def low_pass_filter(
-    order: int, signal: Union[dask.array.Array, numpy.ndarray[Any, Any], List[Any]], **kwargs: Any
+    order: int,
+    signal: Union[dask.array.Array, numpy.ndarray[Any, Any], List[Any]],
+    **kwargs: Any,
 ) -> Any:
     """
     This function is used for creating a Nth-order lowpass filtering kernel (analog or digital).
@@ -39,7 +41,9 @@ def low_pass_filter(
 
 
 def high_pass_filter(
-    order: int, signal: Union[dask.array.Array, numpy.ndarray[Any, Any], List[Any]], **kwargs: Any
+    order: int,
+    signal: Union[dask.array.Array, numpy.ndarray[Any, Any], List[Any]],
+    **kwargs: Any,
 ) -> Any:
     """
     This function is used for creating a Nth-order highpass filtering kernel (analog or digital).
@@ -106,7 +110,9 @@ def fir_filter(taps: int, bands: List[Any], desired: List[Any], **kwargs: Any) -
 
 
 def iir_filter(
-    order: int, signal: Union[dask.array.Array, numpy.ndarray[Any, Any]], **kwargs: Any
+    order: int,
+    signal: Union[dask.array.Array, numpy.ndarray[Any, Any]],
+    **kwargs: Any,
 ) -> numpy.ndarray[Any, Any]:
     """
     This function is used in order to calculate the infinite impulse response filter (analog or digital).

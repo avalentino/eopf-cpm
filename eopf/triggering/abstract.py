@@ -71,7 +71,10 @@ class EOTrigger(ABC):
                 store_params = parse_store_params(output_store["parameters"])
                 stack.enter_context(
                     output.open(
-                        mode=OpeningMode.CREATE, storage_driver=store, url=output_store["path"], **store_params
+                        mode=OpeningMode.CREATE,
+                        storage_driver=store,
+                        url=output_store["path"],
+                        **store_params,
                     ),
                 )
             if modif_mode in [ModificationMode.INPLACE, ModificationMode.NEWPRODUCT]:

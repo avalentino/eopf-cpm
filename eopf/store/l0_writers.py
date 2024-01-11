@@ -398,7 +398,6 @@ class L0Writers:
         polarisation: str,
         source: EOProduct,
     ) -> None:
-
         packet_data_length = source[f"/conditions/{polarisation}/packet_data_length_{polarisation}"]
         if not isinstance(packet_data_length, EOVariable):
             raise EOProductError("missing variable for l0 writer")
@@ -508,7 +507,6 @@ class L0Writers:
 
     @staticmethod
     def s1_l0_handle_isp_index(file_name_pattern: str, out_dir: Path, polarisation: str, source: EOProduct) -> None:
-
         date_time = source[f"/conditions/index/{polarisation}/date_time"]
         if not isinstance(date_time, EOVariable):
             raise EOProductError("missing variable for l0 writer")

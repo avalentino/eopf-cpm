@@ -7,7 +7,6 @@
             "datefmt": "%Y-%m-%d %H:%M:%S"
         }
     },
-
     "handlers": {
         "file": {
             "class": "logging.handlers.TimedRotatingFileHandler",
@@ -18,9 +17,10 @@
             "filename": "cpm.log"
         }
     },
-
     "root": {
         "level": "DEBUG",
-        "handlers": ["file"]
+        "handlers": [
+            "file"
+        ]
     }
 }

@@ -70,15 +70,13 @@ def test_load_toml(FOLDER_WITH_CONFIGS, TOML_CONF_FILE):
 
 @pytest.mark.unit
 def test_load_environ(FOLDER_WITH_CONFIGS):
-    with (
-        mock.patch.dict(
-            os.environ,
-            {
-                "EOPF_CONFIGURATION_FOLDER": "environ_parsed_value",
-                "EOPF_INVALID_KEY": "environ_false_value",
-                "OTHERS": "not_parsed",
-            },
-        )
+    with mock.patch.dict(
+        os.environ,
+        {
+            "EOPF_CONFIGURATION_FOLDER": "environ_parsed_value",
+            "EOPF_INVALID_KEY": "environ_false_value",
+            "OTHERS": "not_parsed",
+        },
     ):
         config = EOConfiguration()
         config._load_environ()

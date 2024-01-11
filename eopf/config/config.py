@@ -96,7 +96,6 @@ class EOConfiguration:
         return cls._instance
 
     def __getattr__(self, item: str) -> Any:
-
         try:
             # Refresh from environ if updated
             self._load_environ()

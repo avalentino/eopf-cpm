@@ -191,7 +191,6 @@ def test_memmap_to_attr_properties(EMBEDED_TEST_DATA_FOLDER: str):
 
 @pytest.mark.unit
 def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
-
     # File not found
     with pytest.raises(IOError):
         memmap_to_att_accessor = MemMapToAttrAccessor("/tmp/nothing/")
@@ -311,7 +310,6 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
 
     # Missing invalid open mode w
     with pytest.raises(AccessorInvalidMode):
-
         memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
 
         memmap_kwargs = {
@@ -330,7 +328,6 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
 
     # Mapping is missing params, i.e. dtype
     with pytest.raises(AccessorInvalidMappingParameters):
-
         memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
 
         memmap_kwargs = {

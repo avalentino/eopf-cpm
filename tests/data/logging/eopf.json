@@ -2,9 +2,11 @@
     "version": 1,
     "loggers": {
         "eopf": {
-            "handlers": ["console"],
-            "level" : "INFO",
-            "propagate" : 0
+            "handlers": [
+                "console"
+            ],
+            "level": "INFO",
+            "propagate": 0
         }
     },
     "formatters": {

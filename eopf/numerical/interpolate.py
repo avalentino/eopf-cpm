@@ -107,7 +107,10 @@ def linear1d(data_x: dask.array.Array, data_y: dask.array.Array, **kwargs: Any) 
 
 
 def linear2d(
-    data_x: dask.array.Array, data_y: dask.array.Array, data_z: dask.array.Array, **kwargs: Any
+    data_x: dask.array.Array,
+    data_y: dask.array.Array,
+    data_z: dask.array.Array,
+    **kwargs: Any,
 ) -> interpolate._interpolate.interp2d:
     """
     Used to compute linear interpolation over a 2-D grid.
@@ -188,7 +191,10 @@ def cubic1d(data_x: dask.array.Array, data_y: dask.array.Array, **kwargs: Any) -
 
 
 def cubic2d(
-    data_x: dask.array.Array, data_y: dask.array.Array, data_z: dask.array.Array, **kwargs: Any
+    data_x: dask.array.Array,
+    data_y: dask.array.Array,
+    data_z: dask.array.Array,
+    **kwargs: Any,
 ) -> interpolate._interpolate.interp2d:
     """
     Used to compute cubic interpolation over a 2-D grid.

@@ -34,7 +34,6 @@ from eopf.store.netcdf import EONetCDFStore
 from eopf.store.store_factory import EOStoreFactory
 
 if TYPE_CHECKING:  # pragma: no cover
-
     from eopf.product import EOVariable
     from eopf.product.eo_object import EOObject
 
@@ -45,7 +44,6 @@ warnings.filterwarnings("ignore", category=rasterio.errors.NotGeoreferencedWarni
 
 @EOStoreFactory.register_store("cogs")
 class EOCogStore(EOProductStore):
-
     URL_VALIDITY_DESCRIPTION = "filename with .cog or .cog.zip extension"
     PRODUCT_VALIDITY_DESCRIPTION = "Folder with .cog extension of file with .cog.zip extension"
 
@@ -184,7 +182,6 @@ class EOCogStore(EOProductStore):
 
 
 class EOCogStoreCloud(EOProductStore):
-
     URL_VALIDITY_DESCRIPTION = "filename with .cog or .cog.zip extension"
     PRODUCT_VALIDITY_DESCRIPTION = "Folder with .cog extension of file with .cog.zip extension"
 
@@ -244,7 +241,10 @@ class EOCogStoreCloud(EOProductStore):
         else:
             # For standard storage, opened with a hasable dict.
             self._fsspec_handle = fsspec.open(
-                self.url, mode.value.file_opening_mode, **self._storage_options, use_ssl=False
+                self.url,
+                mode.value.file_opening_mode,
+                **self._storage_options,
+                use_ssl=False,
             )
         # Get mapper
         self._mapper = self._fsspec_handle.fs.get_mapper(self._fsspec_handle.path)

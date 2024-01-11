@@ -44,7 +44,6 @@ class FromAttributesToVariableAccessor(EOAccessor):
 
     @property
     def status(self) -> AccessorStatus:
-
         return (
             (AccessorStatus.CLOSE if self.store.status == StorageStatus.CLOSE else AccessorStatus.OPEN)
             if self.store is not None

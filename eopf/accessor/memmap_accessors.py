@@ -393,7 +393,6 @@ class FixedMemMapAccessor(EOAccessor):
 
 
 class DatAttr:
-
     MAPPING_PATH_DELIMITER = ":"
 
     def __init__(
@@ -403,7 +402,6 @@ class DatAttr:
         types_mapping: Dict[str, Any],
         product_path: str,
     ) -> None:
-
         from ast import literal_eval
 
         self._formatters: list[EOAbstractFormatter] = []
@@ -460,7 +458,6 @@ class DatAttr:
 
 @EOAccessorFactory.register_accessor("MemMapToAttrAccessor")
 class MemMapToAttrAccessor(EOAccessor):
-
     DAT_FILE_IDENTIFIER = ".dat"
     ATTR_PATH_DELIMITER = "/"
     MANDATORY_CONFIG_PARAMS = [
@@ -478,7 +475,6 @@ class MemMapToAttrAccessor(EOAccessor):
         self._log = EOLogging().get_logger()
 
     def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
-
         # check mandatory config parameterss
         for p in self.MANDATORY_CONFIG_PARAMS:
             if p not in kwargs.keys():

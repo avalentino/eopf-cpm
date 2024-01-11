@@ -47,7 +47,7 @@ class EOAbstract(ABC):  # pragma: no cover
     @abstractmethod
     def relative_path(self) -> Iterable[str]:
         """Iterable[str]: Relative path of this object.
-        It's the set of the names of this object parents (Product name as '/')."""
+        It's the register_requested_parameter of the names of this object parents (Product name as '/')."""
 
     @property
     @abstractmethod
@@ -60,6 +60,10 @@ class EOAbstract(ABC):  # pragma: no cover
         InvalidProductError
             If this object doesn't have a (valid) product.
         """
+
+    @abstractmethod
+    def update_attrs(self, attrs: dict[str, Any]) -> None:
+        """Update self.attrs"""
 
     @abstractmethod
     def write(self) -> None:
@@ -82,5 +86,5 @@ class EOAbstract(ABC):  # pragma: no cover
         See Also
         --------
         EOProduct.open
-        EOProduct.load
+        EOProduct.load_file
         """

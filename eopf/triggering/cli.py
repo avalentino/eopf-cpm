@@ -12,12 +12,12 @@ from eopf.triggering.abstract import EOTrigger
 
 @click_callback
 def load_json_file(file_name: str) -> dict[str, Any]:
-    """Wrap json load to automatically load from a filename in click.Command
+    """Wrap json load_file to automatically load_file from a filename in click.Command
 
     Parameters
     ----------
     file_name: str
-        name of the file to load the json content
+        name of the file to load_file the json content
 
     Returns
     -------

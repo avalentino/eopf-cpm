@@ -34,7 +34,7 @@ This interfaces is in charge of taking one/multiple EOProduct in input and gener
 
 To do so it can use one or many EOProcessingStep implementing specific algorithms.
 
-The EOProcessingUnit can make use of Dask to orchestrator the computation but it is not mandatory, it is up to the
+The EOProcessingUnit can make use of Dask to orchestrate the computation but it is not mandatory, it is up to the
 developer choices and aims.
 But please note that the input EOProduct will contains Dask Arrays as variables and a compute call is needed to get it
 in numpy array.

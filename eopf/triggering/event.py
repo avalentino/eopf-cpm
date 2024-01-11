@@ -32,7 +32,7 @@ class EOEventTrigger(EOTrigger, EOPFPluginCommandCLI):
         ),
         click.Option(["--kafka-topic"], default="run", help="Kafka topic (default 'run')"),
     ]
-    help = "Get and load messages from kafka an execute EOTrigger"
+    help = "Get and load_file messages from kafka an execute EOTrigger"
 
     @staticmethod
     @async_cmd

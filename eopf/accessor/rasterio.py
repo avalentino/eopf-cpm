@@ -13,6 +13,7 @@ import rioxarray
 import xarray
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
+from eopf.accessor.abstract import AccessorStatus
 from eopf.common import xml_utils
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import AccessorNotOpenError
@@ -89,11 +90,9 @@ class EORasterIOAccessor(EOAccessor):
         if isinstance(value, EOVariable) and len(value.dims) == 2:
             import xarray
 
-            from eopf.product.utils import unscale_and_fill
-
             # unscale values if they were scaled
             if self._scale_and_mask:
-                value = unscale_and_fill(value, default_scaled=False, trim_private=True)
+                value.unscale()
 
             da = xarray.DataArray(value)
             da.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0])
@@ -237,6 +236,12 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
             store.open(mode)
         super().open()
         return self
+
+    def close(self) -> None:
+        if self.status == AccessorStatus.OPEN:
+            for store in self._stores:
+                store.close()
+        super().close()
 
     def _get_ndarray_from_stores(self) -> np.typing.NDArray[Any]:
         ndarray_list = [store["value"] for store in self._stores]

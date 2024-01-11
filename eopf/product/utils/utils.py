@@ -10,6 +10,8 @@ from eopf.common import date_utils
 from eopf.product.eo_object import EOObject
 from eopf.product.eo_variable import EOVariable
 
+RESTRICTED_ATTRS = ["_ARRAY_DIMENSIONS"]
+
 
 def convert_to_native(obj: Any) -> Any:
     """Convert an object to native python data types if possible,
@@ -33,7 +35,7 @@ def convert_to_native(obj: Any) -> Any:
             res[k] = convert_to_native(v)
         return res
 
-    # check if list or tuple or set
+    # check if list or tuple or register_requested_parameter
     if isinstance(obj, (list, tuple, set)):
         return type(obj)(map(convert_to_native, obj))
 
@@ -143,14 +145,10 @@ def encode_all_attrs(attrs_map: Mapping[str, Any], data_type: Any) -> dict[str, 
         either the attributes as json or the attributes as received
     """
     conv_attr = dict()
-    from eopf.product.utils import EOVarScaleMaskConfig
-
     for attr, attr_value in attrs_map.items():
-        if attr not in EOVarScaleMaskConfig.restricted_attributes():
-            attr_value = encode_attr(attr_value)
-        elif attr == EOVarScaleMaskConfig.FILL_ATTR and type(attr_value) is not data_type:
-            attr_value = reverse_conv(data_type, attr_value)
-        conv_attr[attr] = attr_value
+        attr_value = encode_attr(attr_value)
+        if attr not in RESTRICTED_ATTRS:
+            conv_attr[attr] = attr_value
     return conv_attr
 
 
@@ -231,7 +229,7 @@ def bbox_block(
 
     Returns
     -------
-    3-D array of shape (4,1,1) with min_x, min_y, max_x, max_y, to be mosaicked by map_blocks
+    3-D array of shape (4,1,1) with min_x, min_y, max_x, max_y, to be put in a mosaic by map_blocks
     """
     x_pos = np.tile(
         np.arange(x_block.data.shape[1]) + block_id[-1] * chunksize[1],  # type: ignore
@@ -376,7 +374,7 @@ def transformation_dimensions(eo_obj: EOObject, parameter: Any) -> EOObject:
 
 def transformation_attributes(eo_obj: EOObject, parameter: Any) -> EOObject:
     """Update the object attributes with the dictionary of attribute parameter"""
-    eo_obj.attrs.update(parameter)
+    eo_obj.update_attrs(parameter)
     return eo_obj
 
 
@@ -393,7 +391,7 @@ def _block_pack_bit(array: np.ndarray[Any, Any], *args: Any, **kwargs: Any) -> n
 
 
 def transformation_pack_bits(eo_obj: EOObject, parameter: Any) -> EOObject:
-    """Pack bit the parmater dimension of eo_obj."""
+    """Pack bit the parameter dimension of eo_obj."""
 
     if not isinstance(eo_obj, EOVariable):
         raise TypeError("Only eovariable accepted")

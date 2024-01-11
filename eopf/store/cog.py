@@ -46,6 +46,9 @@ warnings.filterwarnings("ignore", category=rasterio.errors.NotGeoreferencedWarni
 @EOStoreFactory.register_store("cogs")
 class EOCogStore(EOProductStore):
 
+    URL_VALIDITY_DESCRIPTION = "filename with .cog or .cog.zip extension"
+    PRODUCT_VALIDITY_DESCRIPTION = "Folder with .cog extension of file with .cog.zip extension"
+
     # Wrapper class
     ATTRIBUTES_FILE_NAME = "attrs.json"
 
@@ -61,6 +64,12 @@ class EOCogStore(EOProductStore):
             self._sub_store = self._open_local(mode, **kwargs)
         super().open(mode)
         return self
+
+    def close(self) -> None:
+        """Close the store"""
+        if self._status != StorageStatus.CLOSE and self._sub_store is not None:
+            self._sub_store.close()
+        super().close()
 
     def _open_local(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOCogStoreLOCAL":
         sub_store = EOCogStoreLOCAL(self.url)
@@ -99,7 +108,7 @@ class EOCogStore(EOProductStore):
     def iter(self, path: str) -> Iterator[str]:
         if self.status == StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
-        # Return sub_accessor iter if it's set
+        # Return sub_accessor iter if it's register_requested_parameter
         if self._sub_store is not None:
             yield from self._sub_store.iter(path)
             return
@@ -137,9 +146,29 @@ class EOCogStore(EOProductStore):
 
     # docstr-coverage: inherited
     @staticmethod
-    def guess_can_read(file_path: str) -> bool:
-        # To be added .ZIP
-        return pathlib.Path(file_path).suffix in [".cogs"]
+    def guess_can_read(file_path: str, storage_options: Optional[dict[str, Any]] = None) -> bool:
+        tmp_path: Path = pathlib.Path(file_path)
+        if EOCogStore.is_valid_url(file_path):
+            dict_storage = dict()
+            if storage_options:
+                dict_storage = storage_options
+            if not file_utils.exists(file_path, **dict_storage):
+                return False
+            if tmp_path.suffix == ".zip":
+                if not file_utils.is_file(file_path, **dict_storage):
+                    return False
+            else:
+                if not file_utils.is_dir(file_path, **dict_storage):
+                    return False
+        else:
+            return False
+        # No reason found not to be able to read it
+        return True
+
+    @staticmethod
+    def is_valid_url(file_path: str) -> bool:
+        tmp_path: Path = pathlib.Path(file_path)
+        return tmp_path.suffixes is not None and ".cog" in tmp_path.suffixes and tmp_path.suffix in [".cog", ".zip"]
 
     @staticmethod
     def _guess_can_read_files(file_path: str) -> bool:
@@ -155,6 +184,9 @@ class EOCogStore(EOProductStore):
 
 
 class EOCogStoreCloud(EOProductStore):
+
+    URL_VALIDITY_DESCRIPTION = "filename with .cog or .cog.zip extension"
+    PRODUCT_VALIDITY_DESCRIPTION = "Folder with .cog extension of file with .cog.zip extension"
 
     # Wrapper class
     ATTRIBUTES_FILE_NAME = "attrs.json"
@@ -172,7 +204,7 @@ class EOCogStoreCloud(EOProductStore):
     def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> EOProductStore:
         # Use wrapper-class if target path is an S3, otherwise, use normal CogStore
         self._storage_options = kwargs.pop("storage_options", dict())
-        # To be fixed, bypass to eop.load() error when endpoint does not contain https
+        # To be fixed, bypass to eop.load_file() error when endpoint does not contain https
         new_endpoint = self._storage_options["client_kwargs"]["endpoint_url"].replace("https://", "")
         local_cfg = dict(
             key=self._storage_options["key"],
@@ -202,15 +234,38 @@ class EOCogStoreCloud(EOProductStore):
         if self.url.startswith("zip"):
             # for ZIP, opened with a dict(s3=credentials)
             self._url_stripped = self.url.replace("zip::", "")
-            self._fsspec_handle = fsspec.open(self.url, mode.value, s3=self._storage_options, use_ssl=False)
+            self._fsspec_handle = fsspec.open(
+                self.url,
+                mode.value.file_opening_mode,
+                s3=self._storage_options,
+                use_ssl=False,
+            )
             self._is_zip = True
         else:
             # For standard storage, opened with a hasable dict.
-            self._fsspec_handle = fsspec.open(self.url, mode.value, **self._storage_options, use_ssl=False)
+            self._fsspec_handle = fsspec.open(
+                self.url, mode.value.file_opening_mode, **self._storage_options, use_ssl=False
+            )
         # Get mapper
         self._mapper = self._fsspec_handle.fs.get_mapper(self._fsspec_handle.path)
         super().open(mode)
         return self
+
+    def close(self) -> None:
+        if self.status == StorageStatus.OPEN:
+            if self._fsspec_handle is not None and self._mapper is not None:
+                self._mapper.clear()
+                self._mapper.fs = None
+                self._mapper = None
+                self._fsspec_handle.close()
+                del self._fsspec_handle
+                self._fsspec_handle = None
+            self._mapper = None
+            self._fsspec_handle = None
+            self._raster_env = None
+            self._session = None
+
+        super().close()
 
     def is_group(self, path: str) -> bool:
         if self.status == StorageStatus.CLOSE:
@@ -340,9 +395,29 @@ class EOCogStoreCloud(EOProductStore):
 
     # docstr-coverage: inherited
     @staticmethod
-    def guess_can_read(file_path: str) -> bool:
-        # To be added .ZIP
-        return pathlib.Path(file_path).suffix in [".cogs"]
+    def guess_can_read(file_path: str, storage_options: Optional[dict[str, Any]] = None) -> bool:
+        tmp_path: Path = pathlib.Path(file_path)
+        if EOCogStoreCloud.is_valid_url(file_path):
+            dict_storage = dict()
+            if storage_options:
+                dict_storage = storage_options
+            if not file_utils.exists(file_path, **dict_storage):
+                return False
+            if tmp_path.suffix == ".zip":
+                if not file_utils.is_file(file_path, **dict_storage):
+                    return False
+            else:
+                if not file_utils.is_dir(file_path, **dict_storage):
+                    return False
+        else:
+            return False
+        # No reason found not to be able to read it
+        return True
+
+    @staticmethod
+    def is_valid_url(file_path: str) -> bool:
+        tmp_path = pathlib.Path(file_path)
+        return tmp_path.suffixes is not None and ".cog" in tmp_path.suffixes and tmp_path.suffix in [".cog", ".zip"]
 
     @staticmethod
     def _guess_can_read_files(file_path: str) -> bool:
@@ -408,6 +483,9 @@ class EOCogStoreLOCAL(EOProductStore):
     url: str
         path or url to access
     """
+
+    URL_VALIDITY_DESCRIPTION = "Local filename with .cog or .cog.zip extension"
+    PRODUCT_VALIDITY_DESCRIPTION = "Local folder with .cog extension of file with .cog.zip extension"
 
     sep = "/"
     attributes_file_name = "attrs.json"
@@ -511,7 +589,7 @@ class EOCogStoreLOCAL(EOProductStore):
 
         if self.status == StorageStatus.CLOSE:
             raise StoreNotOpenError("Store must be open before access to it")
-        if self._mode != OpeningMode.CREATE:
+        if self._mode != OpeningMode.CREATE and self._mode != OpeningMode.CREATE_OVERWRITE:
             raise NotImplementedError("Only available in writing mode")
         if isinstance(value, EOVariable) or isinstance(value, xarray.DataArray):
             self._write_eov(value, init_path, key)
@@ -584,11 +662,11 @@ class EOCogStoreLOCAL(EOProductStore):
     def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":
         super().open(mode=mode)
 
-        if self._mode == OpeningMode.CREATE:
+        if self._mode == OpeningMode.CREATE or self._mode == OpeningMode.CREATE_OVERWRITE:
             self._cog_kwargs = kwargs.pop("cog_kwargs", self._cog_kwargs)
             self._netCDF4_kwargs = kwargs.pop("_netCDF4_kwargs", self._netCDF4_kwargs)
 
-        if mode in [OpeningMode.OPEN, OpeningMode.CREATE]:
+        if mode in [OpeningMode.OPEN, OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
             self._opened = True
         else:
             raise ValueError("Unsuported mode, only OPEN or CREATE")
@@ -597,7 +675,7 @@ class EOCogStoreLOCAL(EOProductStore):
             raise FileNotFoundError(f"File {self.url} not found")
 
         # Create output folder hierarchy if it doesn't exist (Only on write mode)
-        if mode == OpeningMode.CREATE and not os.path.isdir(self.url):
+        if (mode == OpeningMode.CREATE or mode == OpeningMode.CREATE_OVERWRITE) and not os.path.isdir(self.url):
             os.makedirs(self.url, exist_ok=True)
 
         return self
@@ -608,7 +686,7 @@ class EOCogStoreLOCAL(EOProductStore):
 
         if self.status != StorageStatus.OPEN:
             raise StoreNotOpenError()
-        if self._mode != OpeningMode.CREATE:
+        if self._mode != OpeningMode.CREATE and self._mode != OpeningMode.CREATE_OVERWRITE:
             raise NotImplementedError("Only available in writing mode")
 
         # if there are group attributes write then as json file inside the group
@@ -679,7 +757,7 @@ class EOCogStoreLOCAL(EOProductStore):
         # add tif suffix and make sure the path is absolute
         abs_file_path = file_path.with_suffix(".tif").resolve()
 
-        # set spatial coordinates of the subtracted raster
+        # register_requested_parameter spatial coordinates of the subtracted raster
         raster.rio.set_spatial_dims(x_dim=x_dim, y_dim=y_dim, inplace=True)
 
         # break eovariable internals like dims.
@@ -785,7 +863,7 @@ class EOCogStoreLOCAL(EOProductStore):
             )
         else:
             # more than 2 dimensions
-            # iterate over each cartesian prod sub-set
+            # iterate over each cartesian prod sub-register_requested_parameter
             from ast import literal_eval
 
             for cur_combination in dims_cp:
@@ -837,13 +915,15 @@ class EOCogStoreLOCAL(EOProductStore):
         var_name: str
             Name of EOVariable
         """
-        # set suffix .nc and transfrom to absolute path (path-like string)
+        # register_requested_parameter suffix .nc and transfrom to absolute path (path-like string)
         nc_path = file_path.with_suffix(".nc")
         abs_nc_path = str(nc_path.resolve())
 
         # write the netCDF4 file
         nc = EONetCDFStore(abs_nc_path)
-        nc.open(mode=OpeningMode.CREATE, **self._netCDF4_kwargs)
+        if self.mode is None:
+            raise StoreNotOpenError()
+        nc.open(mode=self.mode, **self._netCDF4_kwargs)
         nc[var_name] = value
         nc.close()
 
@@ -893,6 +973,9 @@ class EOCogStoreLOCAL(EOProductStore):
         """
         var_name = var_name.removeprefix(self.sep)
         file_path: pathlib.Path = output_dir / var_name
+
+        # unscale EOVar and keep the attrs, as they need to written to disk
+        value.unscale(remove_scale_attrs=False)
 
         # determine if an EOVariable can be written as cog
         if self._is_cogable(value):
@@ -994,8 +1077,29 @@ class EOCogStoreLOCAL(EOProductStore):
 
     # docstr-coverage: inherited
     @staticmethod
-    def guess_can_read(file_path: str) -> bool:
-        return pathlib.Path(file_path).suffix in [".cogs"]
+    def guess_can_read(file_path: str, storage_options: Optional[dict[str, Any]] = None) -> bool:
+        tmp_path: Path = pathlib.Path(file_path)
+        if EOCogStoreLOCAL.is_valid_url(file_path):
+            dict_storage = dict()
+            if storage_options:
+                dict_storage = storage_options
+            if not file_utils.exists(file_path, **dict_storage):
+                return False
+            if tmp_path.suffix == ".zip":
+                if not file_utils.is_file(file_path, **dict_storage):
+                    return False
+            else:
+                if not file_utils.is_dir(file_path, **dict_storage):
+                    return False
+        else:
+            return False
+        # No reason found not to be able to read it
+        return True
+
+    @staticmethod
+    def is_valid_url(file_path: str) -> bool:
+        tmp_path = pathlib.Path(file_path)
+        return tmp_path.suffixes is not None and ".cog" in tmp_path.suffixes and tmp_path.suffix in [".cog", ".zip"]
 
     @staticmethod
     def _guess_can_read_subfile(file_path: str) -> bool:

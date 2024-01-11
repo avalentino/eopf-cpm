@@ -19,6 +19,10 @@ file = "/path/to/logfile.txt"
 [accessors.memmap]
 packet_cache_size = 20000
 
+[product]
+mask_apply=true
+scale_apply=true
+
 [users]
 [[users.admin]]
 name = "Alice"

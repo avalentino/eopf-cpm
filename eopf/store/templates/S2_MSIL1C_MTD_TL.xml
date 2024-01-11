@@ -8,7 +8,7 @@
   </ns0:General_Info>
 
   <ns0:Geometric_Info>Not Available<Tile_Geocoding metadataLevel="Brief">Not Available<HORIZONTAL_CS_NAME>{{ PRODUCT['horizontal_CRS_name'] }}</HORIZONTAL_CS_NAME>
-      <HORIZONTAL_CS_CODE>{{ PRODUCT['horizonatl_CRS_code'] }}</HORIZONTAL_CS_CODE>
+      <HORIZONTAL_CS_CODE>{{ PRODUCT['horizontal_CRS_code'] }}</HORIZONTAL_CS_CODE>
       <Size resolution="10">Not Available<NROWS>Not Available</NROWS>
         <NCOLS>Not Available</NCOLS>
       </Size>

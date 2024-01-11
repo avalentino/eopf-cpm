@@ -7,14 +7,14 @@ from pathlib import Path
 
 # -- Project information -----------------------------------------------------
 from eopf import __version__  # noqa
-from eopf.config.conf import EOPFConfiguration
+from eopf.config import EOConfiguration
 
 test_data_folder = (Path(__file__).parent.parent.parent / "tests" / "data").absolute()
 
-conf = EOPFConfiguration()
-conf.set_default_configuration_folder(str(test_data_folder / "config"))
-conf.register_requested_param("logging_folder", str(test_data_folder / "logging"))
-conf.register_requested_param("qualitycontrol_folder", str(test_data_folder / "qualitycontrol"))
+conf = EOConfiguration()
+conf.load_file(str(test_data_folder / "config" / "eopf.toml"))
+conf.register_requested_parameter("logging_folder", str(test_data_folder / "logging"))
+conf.register_requested_parameter("qualitycontrol_folder", str(test_data_folder / "qualitycontrol"))
 
 # -- Path setup --------------------------------------------------------------
 
@@ -34,7 +34,7 @@ author = "CS GROUP"
 # The full version, including alpha/beta/rc tags
 #
 # The value is patched by the CI pipeline when generating the documentation.
-# The value is set to the name of the branch or the tag of the pipeline.
+# The value is register_requested_parameter to the name of the branch or the tag of the pipeline.
 # The 'release' value is used by the version selector.
 # Sphinx does not seem to support overriding theme configuration parameters
 # with multiple levels, so the value must be patched before the generation.
@@ -70,33 +70,34 @@ exclude_patterns = ["versions.json"]
 html_theme = "sphinx_book_theme"
 html_theme_options = {
     "article_footer_items": ["help-feedback.html", "prev-next.html"],
-    "repository_branch": "main",
-    "repository_provider": "gitlab",
-    "repository_url": "https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/",
-    "use_repository_button": True,
-    "use_edit_page_button": True,
-    # The 'open issue' button is not yet supported for GitLab
-    # "use_issues_button": True,
     "home_page_in_toc": False,
-    "path_to_docs": "docs/source",
     "logo": {
-        # The logo image attributes must be set directly in the
+        # The logo image attributes must be register_requested_parameter directly in the
         # _templates/navbar-logo.html template
         "text": "EOPF CPM Documentation",
     },
+    "navigation_with_keys": False,
+    # The 'open issue' button is not yet supported for GitLab
+    # "use_issues_button": True,
+    "path_to_docs": "docs/source",
     "primary_sidebar_end": ["navbar-footer.html"],
+    "repository_branch": "main",
+    "repository_provider": "gitlab",
+    "repository_url": "https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/",
     "switcher": {
-        "json_url": "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/versions.json",
-        # The version match must be set by the
-        # CI pipeline actually generating the documentation.
-        "version_match": release,
         # If the documentation cannot be generated due to errors in a
         # previously deployed versions file, disable the check of the file.
         "check_switcher": False,
+        "json_url": "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/versions.json",
+        # The version match must be register_requested_parameter by the
+        # CI pipeline actually generating the documentation.
+        "version_match": release,
     },
+    "use_edit_page_button": True,
+    "use_repository_button": True,
 }
 
-# The logo image attributes must be set directly in the
+# The logo image attributes must be register_requested_parameter directly in the
 # _static/navbar-logo.html template
 # html_logo = "_static/EOPF_CPM_logo.png"
 html_favicon = "_static/EOPF_CPM_icon.png"

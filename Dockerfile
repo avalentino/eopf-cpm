@@ -26,7 +26,7 @@
 #   docker build -t cpm:multi-stage --cache-from cpm:multi-stage --build-arg BUILDKIT_INLINE_CACHE=1 .
 
 # Build stage
-FROM python:3.10.9-bullseye as build
+FROM python:3.11.7-bullseye as build
 
 # Install the EOPF CPM from source.
 #
@@ -36,7 +36,7 @@ FROM python:3.10.9-bullseye as build
 # thus simplifying the testing of the "main" branch.
 COPY . /opt/eopf-cpm
 # Skip the "bin not on PATH" warning: This is only a build container.
-RUN pip install --user --no-cache-dir --no-warn-script-location /opt/eopf-cpm
+RUN pip install --user --no-cache-dir --no-warn-script-location /opt/eopf-cpm[cluster-plugin]
 
 # Final stage
 #

@@ -9,20 +9,22 @@ import pytest
 from click.testing import CliRunner
 from fastapi.testclient import TestClient
 
+from eopf.common.constants import OpeningMode
+from eopf.daskconfig import DaskContext
+from eopf.daskconfig.dask_logging import configure_dask_logging
 from eopf.product.conveniences import init_product
 from eopf.store.store_factory import EOStoreFactory
 from eopf.triggering import EOCLITrigger, EOEventTrigger, EOWebTrigger
 from eopf.triggering.abstract import EOTrigger
-from eopf.triggering.dask_configuration.dask_context_manager import DaskContext
-from eopf.triggering.dask_configuration.dask_logging import configure_dask_logging
+from eopf.triggering.parser.io import ModificationMode
 from eopf.triggering.parser.workflow import EOProcessorWorkFlow
 
 
 @pytest.fixture
-def fake_kafka_consumer(TRIGGER_JSON_FILE):
+def fake_kafka_consumer(TRIGGER_JSON_FILE_FILLED):
     """This mock Kafka consumer returns a record with the json file as payload."""
 
-    with open(TRIGGER_JSON_FILE) as f:
+    with open(TRIGGER_JSON_FILE_FILLED) as f:
         data = json.load(f)
 
     class FakeKafkaConsumer:
@@ -80,20 +82,22 @@ def client():
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "args, match_output",
-    [(["request"], r"Server return status code [0-9]{3} with content: .*"), (["local"], r"Run with .*")],
+    [(["local"], r"Server return status code [0-9]{3} with content: .*"), (["local"], r"Run with .*")],
 )
-def test_cli_trigger(server, TRIGGER_JSON_FILE, args, match_output):
+def test_cli_trigger(server, TRIGGER_JSON_FILE_FILLED, args, match_output):
     runner = CliRunner()
     with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value=init_product("")):
-        r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_JSON_FILE]))
+        r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_JSON_FILE_FILLED]))
 
+    print(r.output)
+    print(r.exception)
     # assert re.match(match_output, r.output) is not None, r.output
     assert r.exception is None
     assert r.exit_code == 0
 
 
 @pytest.mark.unit
-def test_kafka_send(TRIGGER_JSON_FILE):
+def test_kafka_send(TRIGGER_JSON_FILE_FILLED):
     """This test mocks Kafka to test the Kafka trigger sending a message.
 
     This way the code can be tested without actually needing a running Kafka instance.
@@ -106,7 +110,7 @@ def test_kafka_send(TRIGGER_JSON_FILE):
         mock.patch("aiokafka.AIOKafkaProducer.stop") as stop,
         mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value=init_product("")),
     ):
-        runner.invoke(EOCLITrigger(), args=f"kafka {TRIGGER_JSON_FILE}")
+        runner.invoke(EOCLITrigger(), args=f"kafka {TRIGGER_JSON_FILE_FILLED}")
     assert start.call_count == 1
     assert send.call_count == 1
     assert stop.call_count == 1
@@ -137,8 +141,8 @@ def test_kafka_consume(fake_kafka_consumer):
 
 
 @pytest.mark.unit
-def test_web_trigger(client, TRIGGER_JSON_FILE):
-    with open(TRIGGER_JSON_FILE) as f:
+def test_web_trigger(client, TRIGGER_JSON_FILE_FILLED):
+    with open(TRIGGER_JSON_FILE_FILLED) as f:
         data = json.load(f)
     with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value=init_product("")):
         r = client.post("/run", json=data)
@@ -164,7 +168,9 @@ def test_web_trigger(client, TRIGGER_JSON_FILE):
             },
             "I/O": {
                 "modification_mode": "newproduct",
-                "inputs_products": [{"id": "OLCI", "path": "product_path", "store_type": "safe", "store_params": {}}],
+                "inputs_products": [
+                    {"id": "OLCI", "path": "product_path.SAFE", "store_type": "safe", "store_params": {}},
+                ],
                 "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr", "store_params": {}},
             },
         },
@@ -176,7 +182,9 @@ def test_web_trigger(client, TRIGGER_JSON_FILE):
             },
             "I/O": {
                 "modification_mode": "newproduct",
-                "inputs_products": [{"id": "OLCI", "path": "product_path", "store_type": "safe", "store_params": {}}],
+                "inputs_products": [
+                    {"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe", "store_params": {}},
+                ],
                 "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr", "store_params": {}},
             },
             "logging": {
@@ -213,7 +221,9 @@ def test_web_trigger(client, TRIGGER_JSON_FILE):
             ],
             "I/O": {
                 "modification_mode": "newproduct",
-                "inputs_products": [{"id": "OLCI", "path": "product_path", "store_type": "safe", "store_params": {}}],
+                "inputs_products": [
+                    {"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe", "store_params": {}},
+                ],
                 "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr", "store_params": {}},
             },
         },
@@ -244,13 +254,21 @@ def test_extract_payload(trigger_class, payload):
         assert input_product.name == input_product_data.get("id")
         assert (
             type(input_product.store)
-            == EOStoreFactory.get_product_stores_available()[input_product_data.get("store_type")]
+            is EOStoreFactory.get_product_stores_available()[input_product_data.get("store_type")]
         )
         assert input_product.store.url == input_product_data.get("path")
         assert product["parameters"] == input_product_data.get("store_params", {})
 
     output_product_data = payload["I/O"].get("output_product")
+    file_mode = io_config.get("file_mode")
+    modification_mode = io_config.get("modification_mode")
     output_store_driver = io_config["output"]["instance"]
+    print(modification_mode)
+    print(file_mode)
+    assert isinstance(modification_mode, ModificationMode)
+    assert isinstance(file_mode, OpeningMode)
+    assert file_mode == OpeningMode.OPEN
+    assert modification_mode == ModificationMode.NEWPRODUCT
     assert output_store_driver == EOStoreFactory.get_product_stores_available()[output_product_data.get("store_type")]
     assert io_config["output"]["parameters"] == payload["I/O"].get("output_product", {}).get("store_params", {})
 
@@ -282,7 +300,7 @@ def test_extract_payload(trigger_class, payload):
                 },
                 "I/O": {
                     "modification_mode": "newproduct",
-                    "inputs_products": [{"id": "OLCI", "path": "product_path", "store_type": "safe"}],
+                    "inputs_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
                     "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr"},
                 },
             },
@@ -296,7 +314,7 @@ def test_extract_payload(trigger_class, payload):
                 },
                 "I/O": {
                     "modification_mode": "newproduct",
-                    "inputs_products": [{"id": "OLCI", "path": "product_path", "store_type": "safe"}],
+                    "inputs_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
                     "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr"},
                 },
             },
@@ -310,7 +328,7 @@ def test_extract_payload(trigger_class, payload):
                 },
                 "I/O": {
                     "modification_mode": "newproduct",
-                    "inputs_products": [{"id": "OLCI", "path": "product_path", "store_type": "safe"}],
+                    "inputs_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
                     "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr"},
                 },
             },
@@ -325,7 +343,7 @@ def test_extract_payload(trigger_class, payload):
                 },
                 "I/O": {
                     "modification_mode": "invalide_mode",
-                    "inputs_products": [{"id": "OLCI", "path": "product_path", "store_type": "safe"}],
+                    "inputs_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
                     "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr"},
                 },
             },

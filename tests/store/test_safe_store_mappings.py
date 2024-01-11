@@ -56,6 +56,7 @@ def test_convert_test_mapping(
 ):
     mapping_factory = EOMappingFactory(False)
     mapping_factory.register_mapping(mapping_filename)
+    print(input_path)
     impl_test_convert_safe_mapping(
         input_path,
         mapping_filename,
@@ -392,6 +393,7 @@ def impl_test_convert_safe_mapping(
     output_name, _ = os.path.splitext(output_name)
     output_name += output_extension
     target_store = output_store(os.path.join(OUTPUT_DIR, output_name))
+    print(os.path.join(OUTPUT_DIR, output_name))
     convert(source_store, target_store, target_kwargs=target_kwargs)
     source_product = EOProduct("", storage_driver=EOSafeStore, url=input_path, mapping_factory=mapping_factory)
     target_product = EOProduct(
@@ -416,7 +418,7 @@ def compare_values_in_stores(
     # TODO call EOMappingFactory direclty with file type instead of json file
     with open(mapping_filename) as f:
         mappin_data = json.load(f)
-        mappin_data = EOMappingFactory.unroll_mapping(mappin_data)
+        mappin_data = EOMappingFactory._unroll_mapping(mappin_data)
     optional_miss = 0
     with open_store(source_product), open_store(target_product):
         for item in mappin_data["data_mapping"]:
@@ -436,7 +438,7 @@ def compare_values_in_stores(
             else:
                 source_object = source_product
                 target_object = target_product
-            assert type(source_object) == type(target_object)
+            assert type(source_object) is type(target_object)
 
             if target_product != EOSafeStore or item["item_format"] not in read_only_format:
                 # 1.Not testing top level attributes
@@ -572,6 +574,7 @@ def test_eop_write(
     source_product.open()
     source_product.load()
     source_product.compute()
+    source_product.close()
     with source_product.open(storage_driver=output_store, url=output_name, mode=OpeningMode.CREATE) as eop:
         eop.write()
 
@@ -1087,9 +1090,10 @@ def test_cog(
     EMBEDED_TEST_DATA_FOLDER,
 ):
     source_store = store(input_path)
-    cog_name = os.path.basename(input_path).replace("zip", "cog")
-    cog_name = os.path.basename(input_path).replace("SAFE", "cog")
-    cog_name = os.path.basename(input_path).replace("SEN3", "cog")
+    cog_name = os.path.basename(input_path)
+    cog_name = cog_name.replace("zip", "cogs")
+    cog_name = cog_name.replace("SAFE", "cogs")
+    cog_name = cog_name.replace("SEN3", "cogs")
     target_path = os.path.join(EMBEDED_TEST_DATA_FOLDER, "tmp", cog_name)
     target_store = EOCogStore(target_path)
 

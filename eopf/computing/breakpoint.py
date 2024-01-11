@@ -10,7 +10,7 @@ from eopf.common.constants import OpeningMode
 from eopf.product import EOProduct
 from eopf.store.zarr import EOZarrStore
 
-__all__ = ["BreakMode", "eopf_breakpoint", "eopf_class_breakpoint"]
+__all__ = ["BreakMode", "eopf_breakpoint_decorator", "eopf_class_breakpoint_decorator"]
 
 
 logger = logging.getLogger("eopf")
@@ -73,7 +73,7 @@ def _write_product(product: EOProduct, path: str, **store_params: Any) -> EOProd
     return EOProduct(product.name, url=path, storage_driver=store_driver).open(mode=OpeningMode.OPEN, **store_params)
 
 
-def eopf_breakpoint(
+def eopf_breakpoint_decorator(
     func: Optional[Callable[..., Any]] = None,
     allowed_mode: list[BreakMode] = [BreakMode.FORCE_WRITE, BreakMode.RETRIEVE, BreakMode.SKIP],
     retrieve: Callable[..., Any] = _retrieve_product,
@@ -108,10 +108,10 @@ def eopf_breakpoint(
 
     Examples
     --------
-    >>> from eopf.computing.breakpoint import eopf_breakpoint
+    >>> from eopf.computing.breakpoint import eopf_breakpoint_decorator
     >>> from eopf.product import EOGroup, EOProduct
     >>> from eopf.product.conveniences import init_product
-    >>> @eopf_breakpoint
+    >>> @eopf_breakpoint_decorator
     ... def my_function(groups: list[EOGroup]) -> EOProduct:
     ...    product = init_product("new_product")
     ...    for group in groups:
@@ -163,7 +163,7 @@ def eopf_breakpoint(
     return decorator
 
 
-def eopf_class_breakpoint(
+def eopf_class_breakpoint_decorator(
     klass: Optional[type] = None,
     allowed_mode: list[BreakMode] = [BreakMode.FORCE_WRITE, BreakMode.RETRIEVE, BreakMode.SKIP],
     methods: list[str] = [],
@@ -202,10 +202,10 @@ def eopf_class_breakpoint(
     Examples
     --------
     >>> from eopf.computing import EOProcessingUnit
-    >>> from eopf.computing.breakpoint import eopf_breakpoint
+    >>> from eopf.computing.breakpoint import eopf_breakpoint_decorator
     >>> from eopf.product import EOGroup, EOProduct
     >>> from eopf.product.conveniences import init_product
-    >>> @eopf_class_breakpoint
+    >>> @eopf_class_breakpoint_decorator
     ... class MyProcessingUnit(EOProcessingUnit):
     ...    def run(input_product: EOProduct, **kwargs: Any) -> EOProduct:
     ...        product = init_product("new_product")
@@ -224,7 +224,7 @@ def eopf_class_breakpoint(
                     setattr(
                         instance,
                         method_name,
-                        eopf_breakpoint(elm, allowed_mode=allowed_mode, retrieve=retrieve, write=write),
+                        eopf_breakpoint_decorator(elm, allowed_mode=allowed_mode, retrieve=retrieve, write=write),
                     )
             return instance
 

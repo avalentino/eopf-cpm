@@ -3,11 +3,11 @@ from abc import ABC
 from typing import Any
 
 from eopf.computing.abstract import EOProcessingUnit
+from eopf.daskconfig.dask_context_manager import DaskContext
 from eopf.logging import EOLogging
 from eopf.product.eo_product import EOProduct
 
 from ..common.constants import OpeningMode
-from .dask_configuration.dask_context_manager import DaskContext
 from .parser.dask_context_parser import EODaskContextParser
 from .parser.general import EOProcessParser, parse_store_params
 from .parser.io import EOIOParser, ModificationMode

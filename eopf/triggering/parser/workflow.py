@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from typing import Any, List, Sequence, Union
 
 from eopf.computing import EOProcessingUnit
-from eopf.computing.breakpoint import BreakMode, eopf_class_breakpoint
+from eopf.computing.breakpoint import BreakMode, eopf_class_breakpoint_decorator
 from eopf.logging import EOLogging
 from eopf.product import EOProduct
 
@@ -118,7 +118,7 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
         inputs = data_to_parse.get("inputs", [])
         unit_class = getattr(importlib.import_module(module_name), class_name)
         if breakpoint_config := breakpoints.get(processing_name, {}):
-            unit_class = eopf_class_breakpoint(unit_class)
+            unit_class = eopf_class_breakpoint_decorator(unit_class)
             parameters |= breakpoint_config
 
         unit = unit_class(processing_name)

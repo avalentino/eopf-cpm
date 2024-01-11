@@ -3,8 +3,11 @@ import os
 from abc import ABC, abstractmethod
 from typing import Any, Iterator, Sequence
 
-from eopf.config.conf import conf_loader
-from eopf.exceptions import MissingConfigurationParameter, TriggeringConfigurationError
+from eopf.config.config import EOConfiguration
+from eopf.exceptions import (
+    MissingConfigurationParameterError,
+    TriggeringConfigurationError,
+)
 from eopf.logging import EOLogging
 
 
@@ -21,7 +24,7 @@ class ParseLoader(ABC):
         Parameters
         ----------
         data_to_parse: str or dict or list
-            if is a string, the data is load with json.load
+            if is a string, the data is load_file with json.load_file
 
         Returns
         -------
@@ -185,12 +188,11 @@ def parse_store_params(store_params: dict[str, Any]) -> dict[str, Any]:
 
     if secrets_type:
         if secrets_type == "config":
-            conf = conf_loader()
             if "s3_alias" not in store_params:
-                raise MissingConfigurationParameter
+                raise MissingConfigurationParameterError
 
             s3_alias = store_params.pop("s3_alias", "")
-            s3_cloud = conf.secrets[s3_alias]
+            s3_cloud = EOConfiguration().secrets(s3_alias)
 
             if (
                 ("key" not in s3_cloud)
@@ -198,7 +200,7 @@ def parse_store_params(store_params: dict[str, Any]) -> dict[str, Any]:
                 or ("endpoint_url" not in s3_cloud)
                 or ("region_name" not in s3_cloud)
             ):
-                raise MissingConfigurationParameter
+                raise MissingConfigurationParameterError
 
             return {
                 "storage_options": {

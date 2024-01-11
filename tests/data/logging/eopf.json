@@ -3,7 +3,7 @@
     "loggers": {
         "eopf": {
             "handlers": ["console"],
-            "level" : "DEBUG",
+            "level" : "INFO",
             "propagate" : 0
         }
     },
@@ -18,12 +18,12 @@
     "handlers": {
         "file": {
             "class": "logging.NullHandler",
-            "level": "DEBUG",
+            "level": "INFO",
             "formatter": "file"
         },
         "console": {
             "class": "logging.StreamHandler",
-            "level": "DEBUG",
+            "level": "INFO",
             "formatter": "console"
         }
     }

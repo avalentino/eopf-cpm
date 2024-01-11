@@ -23,7 +23,7 @@ Operating Systems
 -----------------
 
 The only OS officially supported is Debian 11.
-For those of you not whishing to install Debian 11, we also provide an official Docker image.
+For those of you not wanting to install Debian 11, we also provide an official Docker image.
 
 Debian based OSes (like Ubuntu) are likely to work out of the box (no guarantee).
 Moreover, MacOS installations may also work, as part of the development process was carried on MacOS Ventura.

@@ -3,7 +3,7 @@ default_language_version:
 default_stages: [commit]
 repos:
 -   repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.3.0
+    rev: v4.5.0
     hooks:
     -   id: check-merge-conflict
     -   id: end-of-file-fixer
@@ -12,15 +12,19 @@ repos:
     -   id: check-json
         exclude: |
             (?x)^(
+              tests/data/malformed.json|
               eopf/store/mapping/S1_L1_SLC_mapping.json|
               eopf/store/mapping/S1_OCN_IW_mapping.json|
-              tests/data/malformed.json
             )$
     -   id: pretty-format-json
         args:
         - '--no-sort-keys'
         - "--indent=4"
         - "--autofix"
+        exclude: |
+            (?x)^(
+              tests/data/malformed.json
+            )$
 -   repo: https://github.com/psf/black
     rev: 23.12.1
     hooks:

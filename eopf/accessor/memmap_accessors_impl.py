@@ -173,7 +173,9 @@ class MultipleFileMemMap:
                 offset_buffer += int(self._packet_length_per_file_bytes[url][p + sl.start])
         elif mask is None:
             for p in range(nb_packets):
+                # fmt: off
                 parameter[p,] = buffer[offset_buffer : (offset_buffer + count_byte)]
+                # fmt: on
                 offset_buffer += int(self._packet_length_per_file_bytes[url][p + sl.start])
         elif shift is not None:
             for p in range(nb_packets):

@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Self
 
 import fsspec
+import s3fs
 
 from eopf.exceptions import JSONParsingError
 
@@ -87,25 +88,48 @@ class AnyPath:
     This class relies on fsspec to do most of the job.
     """
 
-    def __init__(self, url: Any, fs=None, trim_archive_component: bool = True, **kwargs):
+    def __init__(
+        self,
+        url: str,
+        parent: Self | fsspec.spec.AbstractFileSystem = None,
+        trim_archive_component: bool = True,
+        auto_open_archives: bool = True,
+        **kwargs,
+    ):
         """
         Constructor, build the adequate fsspec filesystem. The keyword arguments are passed directly
         to fsspec.
 
         :param url: Input URL
-        :param fs: Input filesystem to share (None by default)
+        :param parent: Parent object to share its filesystem (None by default)
         :param trim_archive_component: Flag to skip the first component when opening archives. A lot
             of archives are just a "folder" compressed to an archive "folder.zip". When listing, the
             content of the archive, this flag allows to directly skip the first component in a path
             like "folder/some_file.txt".
         """
 
-        self._path = str(url)
+        self._path = url
+        self._root = None
 
-        if isinstance(fs, fsspec.spec.AbstractFileSystem):
-            self._fs = fs
-        elif isinstance(url, str) and url.endswith(".zip"):
-            self._fs = fsspec.filesystem("zip", fo=url)
+        if isinstance(parent, AnyPath):
+            self._fs = parent._fs
+            self._root = parent._root
+        elif isinstance(parent, fsspec.spec.AbstractFileSystem):
+            self._fs = parent
+        elif url.startswith("s3://"):
+            self._fs = s3fs.S3FileSystem(**kwargs)
+            # skip leading protocol
+            self._path = self._path[5:]
+        else:
+            self._fs = fsspec.filesystem("file")
+
+        # automatically detect compression
+        if auto_open_archives and self._path.endswith(".zip") and self._fs.isfile(self._path):
+            # store root instance (the archive as a file)
+            self._root = AnyPath(self._path, parent=self._fs, auto_open_archives=False)
+
+            # Open archive
+            self._fs = fsspec.filesystem("zip", fo=self._root.open())
             self._path = ""
             if trim_archive_component:
                 archive_content = self._fs.ls("", detail=False)
@@ -115,14 +139,26 @@ class AnyPath:
                         "can't trim the first component",
                     )
                 self._path = archive_content[0].rstrip("/")
-        else:
-            self._fs = fsspec.filesystem("file")
 
     def __str__(self) -> str:
         """
         Extract full path
         """
         return self._path
+
+    @property
+    def path(self):
+        """
+        Get path
+        """
+        return self._path
+
+    @property
+    def root(self):
+        """
+        Get root instance (can be None)
+        """
+        return self._root
 
     def _join(self, *args) -> str:
         """
@@ -184,7 +220,7 @@ class AnyPath:
         Get number of paths under me (directory entries or archive content)
         """
         if self.isdir():
-            return len(self._fs.ls(self._path, details=False))
+            return len(self._fs.ls(self._path, detail=False))
         return 0
 
     def ls(self) -> List[Self]:
@@ -192,7 +228,7 @@ class AnyPath:
         List any file under this path
         """
         if self.isdir():
-            return [AnyPath(path, fs=self._fs) for path in self._fs.ls(self._path, detail=False)]
+            return [AnyPath(path, parent=self) for path in self._fs.ls(self._path, detail=False)]
 
         return []
 
@@ -201,7 +237,7 @@ class AnyPath:
         Join the current path with an other path
         """
         if isinstance(other, str):
-            return AnyPath(self._join(self._path, other), fs=self._fs)
+            return AnyPath(self._join(self._path, other), parent=self)
         return NotImplemented
 
     def mkdir(self, exist_ok=False) -> Self:
@@ -221,9 +257,9 @@ class AnyPath:
         all_files = self._fs.find(self._path)
         if isinstance(regex, str):
             path_regex = re.compile(self._join(self._path, regex))
-            return [AnyPath(item, fs=self._fs) for item in all_files if path_regex.fullmatch(item)]
+            return [AnyPath(item, parent=self) for item in all_files if path_regex.fullmatch(item)]
 
-        return [AnyPath(item, fs=self._fs) for item in all_files]
+        return [AnyPath(item, parent=self) for item in all_files]
 
     def glob(self, pattern: str) -> List[Self]:
         """
@@ -232,7 +268,7 @@ class AnyPath:
         :param pattern: Globbing pattern to find files
         :return: List of matching paths
         """
-        return [AnyPath(item, fs=self._fs) for item in self._fs.glob(self._join(self._path, pattern))]
+        return [AnyPath(item, parent=self) for item in self._fs.glob(self._join(self._path, pattern))]
 
     def open(self, mode="rb"):
         """

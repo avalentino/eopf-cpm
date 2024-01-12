@@ -40,7 +40,10 @@ class ProductStoreParser(EOTriggeringKeyParser):
         return data_parsed, errors
 
     def instanciate_store_driver(
-        self, path: Optional[str] = None, store_type: Optional[str] = None, **kwargs: Any
+        self,
+        path: Optional[str] = None,
+        store_type: Optional[str] = None,
+        **kwargs: Any,
     ) -> Type[EOProductStore]:
         """Instantiate an EOProductStore from the given inputs
 

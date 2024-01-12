@@ -3,31 +3,47 @@ default_language_version:
 default_stages: [commit]
 repos:
 -   repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.3.0
+    rev: v4.5.0
     hooks:
     -   id: check-merge-conflict
     -   id: end-of-file-fixer
     -   id: trailing-whitespace
     -   id: check-toml
+    -   id: check-json
+        exclude: |
+            (?x)^(
+              tests/data/malformed.json|
+              eopf/store/mapping/S1_L1_SLC_mapping.json|
+              eopf/store/mapping/S1_OCN_IW_mapping.json|
+            )$
+    -   id: pretty-format-json
+        args:
+        - '--no-sort-keys'
+        - "--indent=4"
+        - "--autofix"
+        exclude: |
+            (?x)^(
+              tests/data/malformed.json
+            )$
 -   repo: https://github.com/psf/black
-    rev: 22.12.0
+    rev: 23.12.1
     hooks:
     -   id: black
         args: ['--line-length', '120', '--target-version', 'py310']
 -   repo: https://github.com/PyCQA/bandit
-    rev: 1.7.4
+    rev: 1.7.6
     hooks:
     -   id: bandit
         args: ['-c', 'bandit.yml']
 -   repo: https://github.com/PyCQA/flake8
-    rev: 6.0.0
+    rev: 7.0.0
     hooks:
     -   id: flake8
 -   repo: https://github.com/PyCQA/isort
-    rev: 5.12.0
+    rev: 5.13.2
     hooks:
     -   id: isort
 -   repo: https://github.com/asottile/add-trailing-comma
-    rev: v2.2.3
+    rev: v3.1.0
     hooks:
     -   id: add-trailing-comma

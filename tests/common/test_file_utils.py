@@ -33,14 +33,16 @@ def test_file_exists(EMBEDED_TEST_DATA_FOLDER):
 @pytest.mark.real_s3
 def test_file_exists_s3():
     assert file_utils.exists(
-        url=f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip", **dict(S3_CONFIG_REAL)
+        url=f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip",
+        **dict(S3_CONFIG_REAL),
     )
     assert not file_utils.exists(
         url=f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test_not_found.zip",
         **dict(S3_CONFIG_REAL),
     )
     assert file_utils.exists(
-        url=f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr", **dict(S3_CONFIG_REAL)
+        url=f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr",
+        **dict(S3_CONFIG_REAL),
     )
 
 

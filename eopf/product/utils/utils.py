@@ -191,7 +191,10 @@ def get_managed_numpy_dtype(type_: Optional[str] = None) -> tuple[type, ...]:
 
 
 def xarray_to_data_map_block(
-    func: Callable[[Any], Any], data_array: xarray.DataArray, *args: Any, **kwargs: Any
+    func: Callable[[Any], Any],
+    data_array: xarray.DataArray,
+    *args: Any,
+    **kwargs: Any,
 ) -> da.Array:
     array = data_array.data
     if isinstance(array, da.Array):

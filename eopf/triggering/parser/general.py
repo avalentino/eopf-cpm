@@ -176,7 +176,8 @@ class EOProcessParser(ParseLoader):
                         result=result,
                     )
                 result[parse_name] = parser().parse(
-                    data_to_parse, **{key: res for key, res in result.items() if key in parser.NEEDS}
+                    data_to_parse,
+                    **{key: res for key, res in result.items() if key in parser.NEEDS},
                 )
         return result
 

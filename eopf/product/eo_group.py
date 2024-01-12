@@ -81,7 +81,6 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         return self._get_item(key)
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
-
         if key == "":
             raise KeyError("Invalid key")
         # register_requested_parameter as dirty to overwrite output when writing
@@ -386,7 +385,11 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         variable._repath(name, self)
 
     def _add_local_variable(
-        self, name: str = "", data: Optional[Any] = None, new_eo: bool = True, **kwargs: Any
+        self,
+        name: str = "",
+        data: Optional[Any] = None,
+        new_eo: bool = True,
+        **kwargs: Any,
     ) -> "EOVariable":  # pragma: no cover
         """Add a variable local to the EOVariable. Does not support paths and recursively adding subgroups.
 

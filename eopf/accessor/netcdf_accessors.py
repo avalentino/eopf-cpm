@@ -144,7 +144,6 @@ class EONetCDFAccessor(EOAccessor):
         return pathlib.Path(file_path).suffix in [".nc"]
 
     def _open_with_netcdf4py(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
-
         url = self.url
 
         sub_store: EOAccessor = EONetCDFAccessorNCpy(url)
@@ -632,7 +631,11 @@ class EONetCDFAccessorNCpy(EOAccessor):
 
     # docstr-coverage: inherited
     def open(
-        self, mode: OpeningMode = OpeningMode.OPEN, mask_apply: bool = True, scale_apply: bool = True, **kwargs: Any
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        mask_apply: bool = True,
+        scale_apply: bool = True,
+        **kwargs: Any,
     ) -> "EOAccessor":
         super().open()
         if self.url.startswith("s3:"):

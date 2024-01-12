@@ -173,9 +173,9 @@ class MultipleFileMemMap:
                 offset_buffer += int(self._packet_length_per_file_bytes[url][p + sl.start])
         elif mask is None:
             for p in range(nb_packets):
-                parameter[
-                    p,
-                ] = buffer[offset_buffer : (offset_buffer + count_byte)]
+                # fmt: off
+                parameter[p,] = buffer[offset_buffer : (offset_buffer + count_byte)]
+                # fmt: on
                 offset_buffer += int(self._packet_length_per_file_bytes[url][p + sl.start])
         elif shift is not None:
             for p in range(nb_packets):
@@ -199,7 +199,6 @@ class MultipleFileMemMap:
         loader = dask.delayed(self._load_chunk)
         nb_packet_cache: int = EOConfiguration().__getattr__(PACKET_CACHE_SIZE_PARAM_NAME)
         if output_type == "var_bytearray":
-
             start_byte = int(offset_in_bits // 8)
             # compute max packet size for output size
             max_packet_length = 0

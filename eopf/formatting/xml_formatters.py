@@ -150,7 +150,6 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
         # determine the product level based on the url of the product
         level = ""
         if url is not None:
-
             # Sentinels 1, 2, 3 regexes to retrieve the level
             sentinels_rex = [
                 r"S1[ABCD]_.{2}_.{4}_(\d).{3}_.*",
@@ -185,7 +184,6 @@ class ToBoolInt(EOAbstractXMLFormatter):
     name = "to_bool_int"
 
     def format(self, xpath_input: Any) -> int:
-
         low_input = xpath_input[0].lower()
         if low_input in ["true"]:
             return 1

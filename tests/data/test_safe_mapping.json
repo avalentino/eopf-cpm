@@ -1,17 +1,19 @@
 {
-  "recognition": {
-    "filename_pattern": "test.*SAFE",
-    "product_type": "test_type",
-    "product_type_pattern": "test"
-  },
-  "data_mapping": [
+    "recognition": {
+        "filename_pattern": "test.*SAFE",
+        "product_type": "test_type",
+        "product_type_pattern": "test"
+    },
+    "data_mapping": [
         {
             "short_name": "x_10m",
             "source_path": "GRANULE/[^/]*/IMG_DATA/.*B02.jp2:coordinates/x",
             "target_path": "/coordinates/image_grid_10m/x_10m",
             "item_format": "jp2",
             "parameters": {
-                "dimensions": [ "x_10m" ]
+                "dimensions": [
+                    "x_10m"
+                ]
             }
         },
         {
@@ -26,10 +28,13 @@
             "target_path": "/measurements/reflectances_10m/b02",
             "item_format": "jp2",
             "parameters": {
-                "sub_array" : {
+                "sub_array": {
                     "dim_0": 0
                 },
-                "dimensions": [ "y_10m", "x_10m" ]
+                "dimensions": [
+                    "y_10m",
+                    "x_10m"
+                ]
             }
         },
         {
@@ -39,11 +44,32 @@
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "source_bands": [ 1, 2, 3, 4, 5, 6, 7, 8 ],
-                    "flag_masks": [ 1, 2, 4, 8, 16, 32, 64, 128 ],
+                    "source_bands": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8
+                    ],
+                    "flag_masks": [
+                        1,
+                        2,
+                        4,
+                        8,
+                        16,
+                        32,
+                        64,
+                        128
+                    ],
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A"
                 },
-                "dimensions": [ "y_10m", "x_10m" ],
+                "dimensions": [
+                    "y_10m",
+                    "x_10m"
+                ],
                 "pack_bits": 0
             }
         },
@@ -54,11 +80,27 @@
             "item_format": "jp2",
             "parameters": {
                 "attributes": {
-                    "flag_values": [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 ],
+                    "flag_values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12"
                 },
-                "dimensions": [ "y_10m", "x_10m" ],
-                "sub_array" : {
+                "dimensions": [
+                    "y_10m",
+                    "x_10m"
+                ],
+                "sub_array": {
                     "dim_0": 0
                 }
             }
@@ -75,7 +117,9 @@
                 "values_path": "xml_mapping/xmltp/values"
             },
             "parameters": {
-                "dimensions": [ "y_tp" ]
+                "dimensions": [
+                    "y_tp"
+                ]
             }
         },
         {
@@ -90,7 +134,9 @@
                 "values_path": "xml_mapping/xmltp/values"
             },
             "parameters": {
-                "dimensions": [ "x_tp" ]
+                "dimensions": [
+                    "x_tp"
+                ]
             }
         },
         {
@@ -103,7 +149,11 @@
                 "namespace": "xml_mapping/namespace"
             },
             "parameters": {
-                "dimensions": [ "y_tp", "x_tp" ] }
+                "dimensions": [
+                    "y_tp",
+                    "x_tp"
+                ]
+            }
         },
         {
             "short_name": "total_column_ozone",
@@ -114,7 +164,10 @@
                 "attributes": {
                     "long_name": "total column ozone"
                 },
-                "dimensions": [ "latitude_meteo", "longitude_meteo" ]
+                "dimensions": [
+                    "latitude_meteo",
+                    "longitude_meteo"
+                ]
             }
         },
         {
@@ -127,7 +180,9 @@
                     "standard_name": "latitude",
                     "units": "degrees_north"
                 },
-                "dimensions": [ "latitude_meteo" ]
+                "dimensions": [
+                    "latitude_meteo"
+                ]
             }
         },
         {
@@ -161,38 +216,37 @@
             "target_path": "/misc/manifest.safe",
             "item_format": "misc"
         },
-
-    {
-        "short_name": "metadata",
-        "source_path": "manifest.safe",
-        "target_path": "",
-        "item_format": "xmlmetadata",
-        "accessor_config": {
-            "mapping": "metadata_mapping/manifest",
-            "namespaces": "metadata_mapping/namespaces"
+        {
+            "short_name": "metadata",
+            "source_path": "manifest.safe",
+            "target_path": "",
+            "item_format": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "metadata_mapping/manifest",
+                "namespaces": "metadata_mapping/namespaces"
+            }
+        },
+        {
+            "short_name": "metadata",
+            "source_path": "MTD_MSIL1C.xml",
+            "target_path": "",
+            "item_format": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "metadata_mapping/MTD_MSIL1C",
+                "namespaces": "metadata_mapping/namespaces"
+            }
+        },
+        {
+            "short_name": "metadata",
+            "source_path": "/GRANULE/[^/]*/MTD_TL.xml",
+            "target_path": "",
+            "item_format": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "metadata_mapping/MTD_TL",
+                "namespaces": "metadata_mapping/namespaces"
+            }
         }
-    },
-    {
-        "short_name": "metadata",
-        "source_path": "MTD_MSIL1C.xml",
-        "target_path": "",
-        "item_format": "xmlmetadata",
-        "accessor_config": {
-            "mapping": "metadata_mapping/MTD_MSIL1C",
-            "namespaces": "metadata_mapping/namespaces"
-        }
-    },
-    {
-        "short_name": "metadata",
-        "source_path": "/GRANULE/[^/]*/MTD_TL.xml",
-        "target_path": "",
-        "item_format": "xmlmetadata",
-        "accessor_config": {
-            "mapping": "metadata_mapping/MTD_TL",
-            "namespaces": "metadata_mapping/namespaces"
-        }
-    }
-  ],
+    ],
     "metadata_mapping": {
         "manifest": {
             "CF": {
@@ -345,7 +399,7 @@
         }
     },
     "xml_mapping": {
-        "namespace":{
+        "namespace": {
             "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1C_Tile_Metadata.xsd"
         },
         "xmltp": {

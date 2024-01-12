@@ -28,7 +28,6 @@ if TYPE_CHECKING:  # pragma: no cover
 
 @EOAccessorFactory.register_accessor("grib")
 class EOGribAccessor(EOReadOnlyAccessor):
-
     _DATA_KEY = "values"
     _COORDINATE_0_KEY = "distinctLatitudes"
     _COORDINATE_1_KEY = "distinctLongitudes"
@@ -78,7 +77,6 @@ class EOGribAccessor(EOReadOnlyAccessor):
         return iter(keys)
 
     def __getitem__(self, key: str) -> "EOObject":
-
         if self._ds is None:
             raise AccessorNotOpenError("Store must be open before access to it")
 

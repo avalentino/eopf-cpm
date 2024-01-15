@@ -1,3 +1,5 @@
+.. _product_description:
+
 
 WHAT IS AN EOPRODUCT
 =======================

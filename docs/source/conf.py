@@ -50,6 +50,7 @@ extensions = [
     "sphinx.ext.napoleon",
     "sphinx.ext.intersphinx",
     "sphinx_togglebutton",
+    "sphinx_inline_tabs",
     "jupyter_sphinx",
     "nbsphinx",
     "sphinxcontrib.spelling",

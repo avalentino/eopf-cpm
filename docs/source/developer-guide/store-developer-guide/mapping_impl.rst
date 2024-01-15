@@ -1,3 +1,6 @@
+.. _mapping_impl:
+
+
 How to write a safe mapping
 ===========================
 

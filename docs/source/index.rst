@@ -1,4 +1,4 @@
-.. _cpm-homepage:
+.. _index:
 
 ####################################################################
 EOPF CPM: Earth Observation Platform framework for python developers
@@ -29,8 +29,9 @@ To better understand how EOPF-CPM works, let's look at the following schematic d
 
 On this diagram, we can see that CPM is structured in different parts:
   
-* :py:mod:`eopf.product`: Provides a homogeneous access interface to the legacy Copernicus products and
-    convenience functions for reading and writing of new structured :py:class:`~eopf.product.eo_product.EOProduct`.
+* :py:mod:`eopf.product`: An EOPF product (EOProduct) is a class that defines a common and standardized architecture for all legacy 
+   Copernicus products. An EOProduct is composed of metadata, EOGroups and EOVariables which contain the various product data. 
+   These data can be read or written with EOStore objects.
 
 .. figure:: _static/eoproduct_module.png
   :width: 700
@@ -39,8 +40,9 @@ On this diagram, we can see that CPM is structured in different parts:
 
   eopf.product module
 
-* :py:mod:`eopf.store`: and :py:mod:`eopf.accessor`: Stores and accessors are Python object allowing to read data from specific type of products. 
-  For instance, the EOSafeStore and EOSafeAccessor Python classes allow to read a legacy product with a SAFE format.
+* :py:mod:`eopf.store`: and :py:mod:`eopf.accessor`: Provides convenience functions for reading and writing of new structured
+:py:class:`~eopf.product.eo_product.EOProduct`. For example, an accessor object can be used to read a variable from a specific 
+file, and it is then used by an EOStore that will collect all necessary attributes/variables to write an EOProduct.
 
 * :py:mod:`eopf.computing`: This part of the CPM allows to build a processor with its different components (:py:class:`~eopf.computing.abstract.EOProcessingUnit`, 
   :py:class:`~eopf.computing.abstract.EOProcessingStep`) and to run it with an EOProduct as input.
@@ -89,8 +91,9 @@ Examples of scenarios
    optical image for example. In this case, the scientist can proceed with the following steps:
 
 
-   - As a scientist, you want to create his own EOProduct and fill it with various sensor data that you need.
-     First create an EOProduct:
+   As a scientist, you want to create his own EOProduct and fill it with various sensor data that you need.
+   
+   - First create an EOProduct:
 
      .. jupyter-execute::
 
@@ -98,7 +101,7 @@ Examples of scenarios
        from eopf.product import EOProduct 
        import numpy as np
 
-       # Create an EOProduct and give a name to the EOProduct to be created::
+       # Create an EOProduct and give it a name
        name = "eoproduct.zarr"
        new_eoproduct = EOProduct(name = name)
    
@@ -129,6 +132,42 @@ Examples of scenarios
      .. jupyter-execute::
 
       new_eoproduct['measurements/image/oa1_radiance'].plot()
+
+   |
+
+   Now, the scientist wants to open an existing SAFE legacy product and to visualize its data:
+
+   - First read a SAFE legacy product:
+   
+     .. code-block:: python
+
+      from eopf.product import EOProduct
+      from eopf.store.safe import EOSafeStore
+      
+      # Define the path to your product
+      olci_path = "/home/jovyan/shared/data_legacy/S3A_OL_2_LFR____20220513T003547_20220513T003847_20220513T023845_0179_085_159_2520_PS1_O_NR_002.SEN3"
+      olci_eop = EOProduct("olci_product", storage_driver=EOSafeStore, url=olci_path)
+
+      with olci_eop.open():
+        olci_eop.load()
+        olci_eop.tree()
+  
+   - Choose a variable in the EOProduct and plot it:
+    
+     .. code-block:: python
+
+      # choose a variable in the EOProduct
+        total_columnar_water_vapour = olci_eop.conditions.meteo['total_columnar_water_vapour']
+
+      # plot the chosen variable
+      total_columnar_water_vapour.plot(levels=10, cmap="YlGnBu")
+      plt.title("Up left area of total atmospheric water vapour")
+      plt.ylabel("y (along track axis)")
+      plt.xlabel("x (across track axis)")
+      plt.xlim(0, 50)
+      plt.ylim(0, 1000)
+      plt.draw()
+
 
 
    - First, he can manipulate some EOProducts, generate a subsets of this EOProduct if he only needs to work on a specific EOGroup or 

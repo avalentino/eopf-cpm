@@ -167,6 +167,8 @@ The group coordinates is so called because all its variables can be associated t
     print(f"oa02_radiance.coordinates :\n\t {oa02_radiance.coordinates}" )
 
 | **Adding/Retrieving EOVariables using short_names**
+.. _product_use:
+
 
 The EOPF-CPM framework has a mechanism based on short names that makes it easy to retrieve and write EOProduct variables.
 This mechanism works thanks to the system of configuration files defining the EOProducts structures,

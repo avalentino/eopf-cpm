@@ -1,3 +1,6 @@
+.. _computing_impl:
+
+
 How to develop new processor based on CPM
 =========================================
 

@@ -1,3 +1,5 @@
+.. _variable:
+
 Using EOVariable
 ================
 

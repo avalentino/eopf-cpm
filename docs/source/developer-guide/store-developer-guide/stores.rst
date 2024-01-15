@@ -1,4 +1,7 @@
 
+.. _stores:
+
+
 How to use Store and Accessors
 ==============================
 

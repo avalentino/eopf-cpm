@@ -1,3 +1,6 @@
+.. _extend_cli:
+
+
 How to provide new cli command
 ==============================
 

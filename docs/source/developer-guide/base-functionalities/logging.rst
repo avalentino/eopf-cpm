@@ -1,3 +1,6 @@
+.. _logging:
+
+
 Logging
 ========
 

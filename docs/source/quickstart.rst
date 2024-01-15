@@ -44,13 +44,68 @@ You will need the following os packages to be able to install eopf-cpm. Type the
   * libgdal-dev
 
 
+
+Get Docker image
+----------------
+
+If you want to install eopf-cpm with a Docker image, you can download it from the following Docker registry:
+
+`Docker registry  <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/container_registry/28>`_ 
+
+TODO changer le lien
+
 Create a virtual environment
 ----------------------------
 To install eopf-cpm, you can use a virtual environment or create a Docker container. Below, we install eopf-cpm with a virtual environment.
 
+
 The first step is to create a virtual environment in which to install the CPM library. 
 
 You can use any tools you want to manage your virtual environment (ex: poetry, pipenv, pyenv, conda, etc ...).
+
+.. tab:: Conda
+   
+   |
+   **Create a virtual environment with conda:**
+
+   #. Install conda or Miniconda
+   #. Create your environment with the command::
+
+        conda create --name cpm_environment python=3.11.0
+      
+      (here the environment is named 'cpm_env' but you can change the name)
+   #. Once created, activate your environment::
+
+     conda activate cpm_env
+
+   (when you want to deactivate your environment, type 'conda deactivate')
+
+.. tab:: Venv
+
+   **Create a virtual environment with venv:**
+
+   #. Go to the folder where you want to save your environment::
+
+        $ cd path/to/folder
+
+   #. Install virtualenv::
+
+        $ pip install virtualenv
+
+    #. Create a virtual environment::
+
+        $ python3.11.0 -m venv cpm_env
+
+   #. Once created, activate your environment::
+        
+        $ source env/bin/activate
+
+      (if you want to deactivate your environment, type 'deactivate')
+
+.. tab:: Pyenv
+   
+   Test
+
 
 **Create a virtual environment with conda:**
 
@@ -89,9 +144,16 @@ You can use any tools you want to manage your virtual environment (ex: poetry, p
    (if you want to deactivate your environment, type 'deactivate')
 
 
-Install CPM
-------------
+Install EOFP-CPM
+----------------
 
+There are two ways to install eopf-cpm: 
+
+- Install the eopf-cpm package using Pypi 
+- Clone the eopf-cpm gitlab repository. 
+
+Installation with pip package:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Once your virtual environment is created and activated, you can now install the CPM library with all required dependencies using pip. 
 
 #. First go to the eopf-cpm folder::
@@ -100,41 +162,81 @@ Once your virtual environment is created and activated, you can now install the 
 
 #. If you want to install eopf-cpm without any extra dependencies, type the following::
 
-     $ pip install -e . --no-cache-dir --extra-index-url https://__token__:<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple
+     $ pip install eopf --no-cache-dir --extra-index-url https://__token__:<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple
 
    The ``--extra-index-url`` option allows to help pip retrieving necessary dependencies. In order to generate your access tokens, read 
    the following tutorial:  `Generate your personal API token  <https://sde.pages.eopf.copernicus.eu/sde/main/user-manual/gitlab-setup.html>`_
 
-   However, depending on your use of eopf-cpm, you can select a given tag (that are available in pyproject.toml file in the 
-   ``[project.optional-dependencies]`` section in order to install additional libraries. If you need to use a tag, type::
-
-      $ pip install -e ".[YOUR_TAG]" --no-cache-dir --extra-index-url https://__token__:<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple
+      $ pip install eopf --no-cache-dir --extra-index-url https://__token__:<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple
    
-   For example:
+   
+Installation by cloning the gitlab repository:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-   - If you are a developper, use::
+- Clone the gitlab repository::
+  
+    $ git clone https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm
+
+  (to clone the project, you need the login and password for the EOPF Copernicus platform. If you do not have access to the platform, 
+  please contact the development team.)
+
+- Go to the path of the cloned repo::
+
+    $ cd path/to/the/cloned/eopf-cpm/repo
+
+- To install eopf-cpm with the minimum dependencies, use the following command ::
+
+    $ pip install -e . --no-cache-dir
     
-       $ pip install -e ".[dev]" --no-cache-dir --extra-index-url https://__token__:<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple
+  Depending on your use of eopf-cpm, you can select a given tag (that are available in pyproject.toml file in the 
+  ``[project.optional-dependencies]`` section) in order to install additional libraries ::
 
-   - If you want to use the notebooks to discover eopf-cpm::
+    $ pip install -e ".[YOUR_TAG]" --no-cache-dir
+    
+  For example:
+
+  - If you are a developper, use::
+    
+    $ pip install -e ".[dev]" --no-cache-dir --extra-index-url https://__token__:<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple
+
+  - If you want to use the notebooks to discover eopf-cpm::
      
-       $ pip install -e ".[notebook]" --no-cache-dir --extra-index-url https://__token__:<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple
+    $ pip install -e ".[notebook]" --no-cache-dir --extra-index-url https://__token__:<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple
 
-   - Others tags are used for development environment:
-       * **tests**: install test dependencies to run pytest test
-       * **linter**: install linter to check code style
-       * **typing**: install typing tool and library to check code typing
-       * **formatter**: install formatter tool to be check code formatting
-       * **security**: install tool to analyse security issue
-       * **doc**: install library to build the documentation
-       * **complexity**: install tool to analyse cyclomatic complexity
-       * **doc-cov**: install tool to analyse documentation coverage
-       * **cluster-plugin**: install packages for managed dask cluster to run test
+  Others tags are used for development environment:
+
+  * **tests**: install test dependencies to run pytest test
+  * **linter**: install linter to check code style
+  * **typing**: install typing tool and library to check code typing
+  * **formatter**: install formatter tool to be check code formatting
+  * **security**: install tool to analyse security issue
+  * **doc**: install library to build the documentation
+  * **complexity**: install tool to analyse cyclomatic complexity
+  * **doc-cov**: install tool to analyse documentation coverage
+  * **cluster-plugin**: install packages for managed dask cluster to run test
 
 
-    You can combine several tags, as on the example below:
+  You can combine several tags, as on the example below::
+    
     pip install eopf[doc,notebook] --extra-index-url --no-cache-dir --extra-index-url https://__token__:<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple
-    You can find all the other tags in the pyproject.toml file.
+  
+  You can find all the other tags in the pyproject.toml file.
+
+
+Check your installation:
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+To check that your installation was successful, let's try an eopf-cpm import:
+  - Launch a Python console by typing the following in your cmd::
+
+    $ python
+
+  - Try to import the :py:class:`~eopf.product.eo_product.EOProduct` class::
+
+      from eopf.product import EOProduct
+    
+    If this line doesn't generate any error, the library should be well installed.
+
 
 Uninstall
 ---------

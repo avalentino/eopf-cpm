@@ -1,3 +1,6 @@
+.. _scale_mask:
+
+
 How to handle scaling and masking on an EOProduct
 ==================================================
 

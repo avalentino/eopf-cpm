@@ -1,3 +1,5 @@
+.. _supproted_formats:
+
 
 Supported products formats
 ==============================

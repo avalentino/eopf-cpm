@@ -1,3 +1,6 @@
+.. _filtering:
+
+
 ######################
 Indexing and Filtering
 ######################

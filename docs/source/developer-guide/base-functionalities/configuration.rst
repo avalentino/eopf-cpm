@@ -14,13 +14,13 @@ The main steps are:
 #. A full code example
 
 Set your EOPF-CPM configuration files
------------------------------
+------------------------------------
 
 Default configuration file
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 When developing a new processor using eopf-cpm features, you'll need to define a number of input parameters required to launch 
-the processor (for example all requested information to launch a remote Dask cluster). All these parameters must be entered in 
+the latter (for example all requested information to launch a remote Dask cluster). All these parameters must be entered in 
 a configuration file .
 EOPF-CPM provides a default configuration file located in path ``<eopf_cpm_install_folder>/config/default/eopf.toml``. This is what the file looks like::
 
@@ -76,7 +76,7 @@ There are several ways to do it:
 
    To create an additional configuration file: 
 
-   * Create a new ``TOML``, ``INI`` or ``JSON`` file inside your configuration folder (by default <eopf_cpm_folder>/config)
+   * Create a new ``TOML``, ``INI`` or ``JSON`` file inside your configuration folder (by default <eopf_cpm_install_folder>/config)
      You can find below an example of how to set a parameter in such files:
      
      - ``INI`` file
@@ -138,17 +138,13 @@ There are several ways to do it:
 Set your secret file
 ~~~~~~~~~~~~~~~~~~~~
 
-TODO (à vérifier): You can use the secrets.json file (in the <eopf-cpm_folder>/tests/data/config folder) to store some secret data such as 
+TODO (à vérifier): You can use the secrets.json file (in the <eopf_cpm_install_folder>/tests/data/config folder) to store some secret data such as 
 your access information to the s3 bucket 
 
-Secrets ( for example S3 access information ) can be loaded from json files.
-
-To load a secret file in the configuration you have to launch the following command ::
-
-    EOConfiguration().load_secret_file(filename)
+Secrets (for example S3 access information) can be loaded from json files.
 
 Here is an example of an S3 store configuration for the common s3 alias in the file ``secrets.json``:
-
+TODO: common = alias -> permet de recup le secrets
 .. code-block:: json
 
     {
@@ -160,6 +156,10 @@ Here is an example of an S3 store configuration for the common s3 alias in the f
     }
     }
 
+To load a secret file in the configuration you have to launch the following command ::
+
+    EOConfiguration().load_secret_file(filename)
+
 You can then retrieve this configuration parameters by calling the following in your Python code::
 
     EOConfiguration().secrets("common")
@@ -169,7 +169,7 @@ You can then retrieve this configuration parameters by calling the following in 
 Load your EOPF-CPM configuration
 --------------------------------
 
-To configure your eopf-cpm application, first use the following line::
+To configure your eopf-cpm application, first use the following line in your Python code::
 
     from eopf.config.config import EOConfiguration
 
@@ -204,7 +204,7 @@ Additionally you can check if a parameter is available in the configuration with
 Registering requested parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-In order to validate that all needed parameters are available in the configuration files you can register, at the beginning of your module 
+In order to validate that all needed parameters are available in the configuration files, you can register, at the beginning of your module 
 file at import level, the parameters that need to be defined in the configuration file. For example, with the following lines in your Python code,
 you request parameters ``logging_level``, ``logging_conf_folder`` and ``mapping_folder`` to be defined in the configuation file ::
 
@@ -212,7 +212,7 @@ you request parameters ``logging_level``, ``logging_conf_folder`` and ``mapping_
     EOConfiguration().register_requested_param(param_name = "logging_conf_folder") # will be mandatory
     EOConfiguration().register_requested_param(param_name = "mapping_folder", param_is_optional = True) # will be optional, handling of missing to be done by caller
 
-Thus before executing the critical code (the part of the processor that needs this specific parameter) you can verify that all mandatory parameters 
+Thus before executing the critical code (for example the part of the processor that needs this specific parameter) you can verify that all requested parameters 
 have been provided by the configuration files::
     
     # Validate that all the mandatory parameters with "prefix" have a value in the configuration
@@ -263,7 +263,7 @@ A full code example
 --------------------
 
 You can find below a code example from  `S2-MSI-L1 prototype  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_ that sum up
-all previous steps:
+the main previous steps:
 
 
 .. code-block:: python

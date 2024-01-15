@@ -41,8 +41,8 @@ On this diagram, we can see that CPM is structured in different parts:
   eopf.product module
 
 * :py:mod:`eopf.store`: and :py:mod:`eopf.accessor`: Provides convenience functions for reading and writing of new structured
-:py:class:`~eopf.product.eo_product.EOProduct`. For example, an accessor object can be used to read a variable from a specific 
-file, and it is then used by an EOStore that will collect all necessary attributes/variables to write an EOProduct.
+  :py:class:`~eopf.product.eo_product.EOProduct`. For example, an accessor object can be used to read a variable from a specific 
+  file, and it is then used by an EOStore that will collect all necessary attributes/variables to write an EOProduct.
 
 * :py:mod:`eopf.computing`: This part of the CPM allows to build a processor with its different components (:py:class:`~eopf.computing.abstract.EOProcessingUnit`, 
   :py:class:`~eopf.computing.abstract.EOProcessingStep`) and to run it with an EOProduct as input.

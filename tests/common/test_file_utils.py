@@ -18,8 +18,8 @@ EOPF_COMMON_CONFIG = {
         "region_name": "sbg",
     },
     "config_kwargs": {"signature_version": "s3v4"},
-    "key": os.environ["S3_EOPF_COMMON_KEY"],
-    "secret": os.environ["S3_EOPF_COMMON_SECRET"],
+    "key": os.environ.get("S3_EOPF_COMMON_KEY"),
+    "secret": os.environ.get("S3_EOPF_COMMON_SECRET"),
 }
 EOPF_COMMON_BUCKET = "common"
 

@@ -124,12 +124,12 @@ def test_load_product_from_zarr(dask_context, zarr_file: str):
         assert product.attrs["top_level"]
         assert_contain(product, "coordinates", EOGroup)
         assert product["coordinates"].attrs["description"] == "coordinates Data Group"
-        assert_contain(product.coordinates.get("/"), "grid", EOGroup, "/coordinates/")
-        assert_contain(product.coordinates.get("/").grid, "radiance", EOVariable, "/coordinates/grid/")
-        assert_contain(product.coordinates.get("/").grid, "orphan", EOVariable, "/coordinates/grid/")
-        assert_contain(product.coordinates.get("/"), "tie_point", EOGroup, "/coordinates/")
-        assert_contain(product.coordinates.get("/").tie_point, "radiance", EOVariable, "/coordinates/tie_point/")
-        assert_contain(product.coordinates.get("/").tie_point, "orphan", EOVariable, "/coordinates/tie_point/")
+        assert_contain(product.coordinates, "grid", EOGroup, "/coordinates/")
+        assert_contain(product.coordinates.grid, "radiance", EOVariable, "/coordinates/grid/")
+        assert_contain(product.coordinates.grid, "orphan", EOVariable, "/coordinates/grid/")
+        assert_contain(product.coordinates, "tie_point", EOGroup, "/coordinates/")
+        assert_contain(product.coordinates.tie_point, "radiance", EOVariable, "/coordinates/tie_point/")
+        assert_contain(product.coordinates.tie_point, "orphan", EOVariable, "/coordinates/tie_point/")
 
         assert_contain(product, "measurements", EOGroup)
         assert product["measurements"].attrs["description"] == "measurements Data Group"

@@ -18,8 +18,8 @@ if TYPE_CHECKING:  # pragma: no cover
 
 def assert_has_coords(obj: "EOObject", coords: list[Union[str, "EOObject"]]):
     """Assert that"""
-    assert len(obj.coordinates) == len(coords)
-    for c in obj.coordinates:
+    assert len(obj.coordinates_dict) == len(coords)
+    for c in obj.coordinates_dict:
         assert c in coords
 
 

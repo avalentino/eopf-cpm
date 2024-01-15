@@ -235,8 +235,7 @@ Table of contents
    :maxdepth: 3
    :caption: For users
    
-   index_old <index_old>
-   Quickstart <quickstart>
+   Quickstart <quickstart/index>
    Dask Configuration <dask>
    Exceptions/Warnings <exceptions>
    EOProduct User Guide <eoproduct-user-guide/index>

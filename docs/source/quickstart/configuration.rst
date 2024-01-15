@@ -145,6 +145,7 @@ Secrets (for example S3 access information) can be loaded from json files.
 
 Here is an example of an S3 store configuration for the common s3 alias in the file ``secrets.json``:
 TODO: common = alias -> permet de recup le secrets
+
 .. code-block:: json
 
     {

@@ -1,7 +1,7 @@
 import json
 import re
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Self
+from typing import Any, Optional, Self
 
 import fsspec
 import s3fs
@@ -21,7 +21,7 @@ def load_json_file(json_path: str) -> Any:
             raise JSONParsingError(f"Error parsing json file {json_path} : {e}")
 
 
-def exists(url: Any, **storage_options: Dict[str, Any]) -> bool:
+def exists(url: Any, **storage_options: dict[str, Any]) -> bool:
     # If the url is not an str or a Path it is most likely a memory mapper like zapp.memory
     if not isinstance(url, str) or isinstance(url, Path):
         return True
@@ -41,7 +41,7 @@ def exists(url: Any, **storage_options: Dict[str, Any]) -> bool:
             return False
 
 
-def is_dir(url: Any, **storage_options: Dict[str, Any]) -> bool:
+def is_dir(url: Any, **storage_options: dict[str, Any]) -> bool:
     # If the url is not an str or a Path it is most likely a memory mapper like zapp.memory
     if not isinstance(url, str) or isinstance(url, Path):
         return True
@@ -61,7 +61,7 @@ def is_dir(url: Any, **storage_options: Dict[str, Any]) -> bool:
             return False
 
 
-def is_file(url: Any, **storage_options: Dict[str, Any]) -> bool:
+def is_file(url: Any, **storage_options: dict[str, Any]) -> bool:
     # If the url is not an str or a Path it is most likely a memory mapper like zapp.memory
     if not isinstance(url, str) or isinstance(url, Path):
         return True
@@ -94,7 +94,7 @@ class AnyPath:
         parent: Self | fsspec.spec.AbstractFileSystem = None,
         trim_archive_component: bool = True,
         auto_open_archives: bool = True,
-        **kwargs: Dict[str, Any],
+        **kwargs: dict[str, Any],
     ):
         """
         Constructor, build the adequate fsspec filesystem. The keyword arguments are passed directly
@@ -109,10 +109,10 @@ class AnyPath:
         """
 
         self._path: str = url
-        self._root: Optional["AnyPath"] = None
+        self._root: Optional[Self] = None
         self._fs: fsspec.spec.AbstractFileSystem = fsspec.filesystem("file")
 
-        if isinstance(parent, AnyPath):
+        if isinstance(parent, type(self)):
             self._fs = parent._fs
             self._root = parent._root
         elif isinstance(parent, fsspec.spec.AbstractFileSystem):
@@ -125,7 +125,7 @@ class AnyPath:
         # automatically detect compression
         if auto_open_archives and self._path.endswith(".zip") and self._fs.isfile(self._path):
             # store root instance (the archive as a file)
-            self._root = AnyPath(self._path, parent=self._fs, auto_open_archives=False)
+            self._root = type(self)(self._path, parent=self._fs, auto_open_archives=False)
 
             # Open archive
             self._fs = fsspec.filesystem("zip", fo=self._root.open())
@@ -153,7 +153,7 @@ class AnyPath:
         return self._path
 
     @property
-    def root(self) -> Optional["AnyPath"]:
+    def root(self) -> Optional[Self]:
         """
         Get root instance (can be None)
         """
@@ -222,7 +222,7 @@ class AnyPath:
             return len(self._fs.ls(self._path, detail=False))
         return 0
 
-    def ls(self) -> List[Self]:
+    def ls(self) -> list[Self]:
         """
         List any file under this path
         """
@@ -231,12 +231,12 @@ class AnyPath:
 
         return []
 
-    def __truediv__(self, other: Any) -> "AnyPath":
+    def __truediv__(self, other: Any) -> Self:
         """
         Join the current path with an other path
         """
         if isinstance(other, str):
-            return AnyPath(self._join(self._path, other), parent=self)
+            return type(self)(self._join(self._path, other), parent=self)
         return NotImplemented
 
     def mkdir(self, exist_ok: bool = False) -> Self:
@@ -246,7 +246,7 @@ class AnyPath:
         self._fs.makedirs(self._path, exist_ok=exist_ok)
         return self
 
-    def find(self, regex: str | None = None) -> List[Self]:
+    def find(self, regex: str | None = None) -> list[Self]:
         """
         Find all files under me
 
@@ -260,7 +260,7 @@ class AnyPath:
 
         return [AnyPath(item, parent=self) for item in all_files]
 
-    def glob(self, pattern: str) -> List[Self]:
+    def glob(self, pattern: str) -> list[Self]:
         """
         Find all files under me with a given pattern
 

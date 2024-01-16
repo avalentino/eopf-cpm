@@ -1,7 +1,7 @@
 import json
 import re
 from pathlib import Path
-from typing import Any, Dict, List, Self
+from typing import Any, Dict, List, Optional, Self
 
 import fsspec
 import s3fs
@@ -94,7 +94,7 @@ class AnyPath:
         parent: Self | fsspec.spec.AbstractFileSystem = None,
         trim_archive_component: bool = True,
         auto_open_archives: bool = True,
-        **kwargs,
+        **kwargs: Dict[str, Any],
     ):
         """
         Constructor, build the adequate fsspec filesystem. The keyword arguments are passed directly
@@ -108,8 +108,9 @@ class AnyPath:
             like "folder/some_file.txt".
         """
 
-        self._path = url
-        self._root = None
+        self._path: str = url
+        self._root: Optional["AnyPath"] = None
+        self._fs: fsspec.spec.AbstractFileSystem = fsspec.filesystem("file")
 
         if isinstance(parent, AnyPath):
             self._fs = parent._fs
@@ -120,8 +121,6 @@ class AnyPath:
             self._fs = s3fs.S3FileSystem(**kwargs)
             # skip leading protocol
             self._path = self._path[5:]
-        else:
-            self._fs = fsspec.filesystem("file")
 
         # automatically detect compression
         if auto_open_archives and self._path.endswith(".zip") and self._fs.isfile(self._path):
@@ -147,20 +146,20 @@ class AnyPath:
         return self._path
 
     @property
-    def path(self):
+    def path(self) -> str:
         """
         Get path
         """
         return self._path
 
     @property
-    def root(self):
+    def root(self) -> Optional["AnyPath"]:
         """
         Get root instance (can be None)
         """
         return self._root
 
-    def _join(self, *args) -> str:
+    def _join(self, *args: str) -> str:
         """
         Join the given arguments using the filesystem separator. Takes care of trailing separators
         in the arguments.
@@ -232,7 +231,7 @@ class AnyPath:
 
         return []
 
-    def __truediv__(self, other: Any) -> Self:
+    def __truediv__(self, other: Any) -> "AnyPath":
         """
         Join the current path with an other path
         """
@@ -240,7 +239,7 @@ class AnyPath:
             return AnyPath(self._join(self._path, other), parent=self)
         return NotImplemented
 
-    def mkdir(self, exist_ok=False) -> Self:
+    def mkdir(self, exist_ok: bool = False) -> Self:
         """
         Create the directory where I am pointing
         """
@@ -270,7 +269,7 @@ class AnyPath:
         """
         return [AnyPath(item, parent=self) for item in self._fs.glob(self._join(self._path, pattern))]
 
-    def open(self, mode="rb"):
+    def open(self, mode: str = "rb") -> Any:
         """
         Open the given path
 

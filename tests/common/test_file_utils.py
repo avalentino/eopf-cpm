@@ -351,3 +351,46 @@ def test_any_path_glob_remote():
         "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.SEN3/"
         "Oa12_radiance.nc"
     )
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "path, basename",
+    [
+        ("foo/bar", "bar"),
+        ("foo/bar/", "bar"),
+        ("foo/some_archive.zip", "some_archive.zip"),
+        ("/", "/"),
+        (".", "."),
+        ("s3://foo/bar", "bar"),
+    ],
+    ids=["dir", "trailing_slash", "zip", "root", "dot", "s3_dir"],
+)
+def test_any_path_basename(path, basename):
+    """
+    Unit test for AnyPath.basename()
+    """
+    path_obj = file_utils.AnyPath(path)
+    assert path_obj.basename() == basename
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "base, path, relpath",
+    [
+        ("foo/bar", "foo/bar/file.txt", "file.txt"),
+        ("foo", "foo/bar/file.txt", "bar/file.txt"),
+        ("/foo/bar", "/foo/bar/file.txt", "file.txt"),
+        ("/foo", "/foo/bar/file.txt", "bar/file.txt"),
+        ("foo/bar", "foo/other/file.txt", "../other/file.txt"),
+    ],
+    ids=["ex1", "ex2", "ex3", "ex4", "parent"],
+)
+def test_any_path_relpath(base, path, relpath):
+    """
+    Unit test for AnyPath.relpath()
+    """
+    root = file_utils.AnyPath(base)
+    current = file_utils.AnyPath(path)
+
+    assert current.relpath(root) == relpath

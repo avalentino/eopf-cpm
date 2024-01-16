@@ -1,10 +1,12 @@
 import json
+import os
 import re
 from pathlib import Path
 from typing import Any, Optional, Self
 
 import fsspec
 import s3fs
+from fsspec.implementations.local import make_path_posix
 
 from eopf.exceptions import JSONParsingError
 
@@ -108,28 +110,45 @@ class AnyPath:
             like "folder/some_file.txt".
         """
 
-        self._path: str = url
-        self._root: Optional[Self] = None
-        self._fs: fsspec.spec.AbstractFileSystem = fsspec.filesystem("file")
+        path = url
+        self._root = None
+
+        # remove any "zip::" prefix
+        open_archive = auto_open_archives
+        if path.startswith("zip::"):
+            open_archive = True
+            path = path[5:]
 
         if isinstance(parent, type(self)):
             self._fs = parent._fs
             self._root = parent._root
         elif isinstance(parent, fsspec.spec.AbstractFileSystem):
             self._fs = parent
-        elif url.startswith("s3://"):
+        elif path.startswith("s3://"):
             self._fs = s3fs.S3FileSystem(**kwargs)
             # skip leading protocol
-            self._path = self._path[5:]
+            path = path[5:]
+        else:
+            self._fs = fsspec.filesystem("file")
+            start_pos = 0
+            if path.startswith("file://"):
+                start_pos = 7
+            elif path.startswith("file:"):
+                start_pos = 5
+            elif path.startswith("local://"):
+                start_pos = 8
+            elif path.startswith("local:"):
+                start_pos = 6
+            path = make_path_posix(path[start_pos:])
 
         # automatically detect compression
-        if auto_open_archives and self._path.endswith(".zip") and self._fs.isfile(self._path):
+        if open_archive and path.endswith(".zip") and self._fs.isfile(path):
             # store root instance (the archive as a file)
-            self._root = type(self)(self._path, parent=self._fs, auto_open_archives=False)
+            self._root = type(self)(path, parent=self._fs, auto_open_archives=False)
 
             # Open archive
             self._fs = fsspec.filesystem("zip", fo=self._root.open())
-            self._path = ""
+            path = ""
             if trim_archive_component:
                 archive_content = self._fs.ls("", detail=False)
                 if len(archive_content) != 1:
@@ -137,7 +156,9 @@ class AnyPath:
                         f"The archive ({url}) contains more than 1 folders at root level, "
                         "can't trim the first component",
                     )
-                self._path = archive_content[0].rstrip("/")
+                path = archive_content[0]
+
+        self._path = path.rstrip(self._fs.sep) or self._fs.root_marker
 
     def __str__(self) -> str:
         """
@@ -159,7 +180,15 @@ class AnyPath:
         """
         return self._root
 
-    def _join(self, *args: str) -> str:
+    def basename(self):
+        """
+        Return the path basename
+        """
+        if self._path == self._fs.root_marker:
+            return self._path
+        return self._path.split(self.sep)[-1]
+
+    def _join(self, *args) -> str:
         """
         Join the given arguments using the filesystem separator. Takes care of trailing separators
         in the arguments.
@@ -283,3 +312,12 @@ class AnyPath:
         Read the file content to bytes
         """
         return self._fs.cat(self._path)
+
+    def relpath(self, reference: Self) -> str:
+        """
+        Return the URL of the current object relative path to a reference
+
+        :param reference: Reference path
+        :return: relative path as string
+        """
+        return os.path.relpath(self._path, start=reference.path)

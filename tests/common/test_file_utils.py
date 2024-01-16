@@ -12,25 +12,7 @@ from tests.data_retrieval import (
     S3_TEST_DATA_PROTOCOL,
 )
 
-EOPF_COMMON_CONFIG = {
-    "endpoint_url": "https://s3.sbg.perf.cloud.ovh.net",
-    "client_kwargs": {
-        "region_name": "sbg",
-    },
-    "config_kwargs": {"signature_version": "s3v4"},
-    "key": os.environ.get("S3_EOPF_COMMON_KEY"),
-    "secret": os.environ.get("S3_EOPF_COMMON_SECRET"),
-}
-EOPF_COMMON_BUCKET = "common"
-
-SAMPLE_FRO = (
-    "S3AOLCIdataset/"
-    "S3A_AX___FRO_AX_20220510T000000_20220520T000000_20220513T065145___________________EUM_O_AL_001.SEN3.zip"
-)
-SAMPLE_OL_0_EFR = (
-    "S3AOLCIdataset/"
-    "S3A_OL_0_EFR____20220513T003504_20220513T003704_20220513T021703_0119_085_159______PS1_O_NR_002.SEN3.zip"
-)
+SAMPLE_OL_1_EFR = "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip"
 
 
 @pytest.mark.unit
@@ -321,11 +303,11 @@ def test_any_path_cat(EMBEDED_TEST_DATA_FOLDER):
 @pytest.mark.parametrize(
     "path, auto_zip, exists, isfile, isdir, size, iscompressed",
     [
-        (SAMPLE_FRO, False, True, True, False, 0, False),
-        ("S3AOLCIdataset/foo.txt", True, False, False, False, 0, False),
-        ("S3AOLCIdataset", True, True, False, True, 40, False),
-        ("S3000Bdataset", True, False, False, False, 0, False),
-        (SAMPLE_OL_0_EFR, True, True, False, True, 5, True),
+        ("test_product.SAFE.zip", False, True, True, False, 0, False),
+        ("dead_product.zip", True, False, False, False, 0, False),
+        ("test_product.SAFE", True, True, False, True, 6, False),
+        ("dead_product.SAFE", True, False, False, False, 0, False),
+        (SAMPLE_OL_1_EFR, True, True, False, True, 30, True),
     ],
     ids=["real_file", "fake_file", "real_dir", "fake_dir", "olci_zip"],
 )
@@ -335,8 +317,8 @@ def test_any_path_remote(path, auto_zip, exists, isfile, isdir, size, iscompress
     """
     protocol = "s3://"
 
-    full_path = os.path.join(protocol, EOPF_COMMON_BUCKET, path)
-    path_obj = file_utils.AnyPath(full_path, auto_open_archives=auto_zip, **EOPF_COMMON_CONFIG)
+    full_path = os.path.join(protocol, "cpm-input", "cpm", "unit_test_data", path)
+    path_obj = file_utils.AnyPath(full_path, auto_open_archives=auto_zip, **S3_CONFIG_REAL)
     assert path_obj.exists() == exists
     assert path_obj.isfile() == isfile
     assert path_obj.isdir() == isdir
@@ -359,13 +341,13 @@ def test_any_path_glob_remote():
 
     protocol = "s3://"
 
-    full_path = os.path.join(protocol, EOPF_COMMON_BUCKET, SAMPLE_FRO)
-    path_obj = file_utils.AnyPath(full_path, **EOPF_COMMON_CONFIG)
+    full_path = os.path.join(protocol, "cpm-input", "cpm", "unit_test_data", SAMPLE_OL_1_EFR)
+    path_obj = file_utils.AnyPath(full_path, **S3_CONFIG_REAL)
 
-    results = path_obj.glob("*ORBRES*.EOF")
+    results = path_obj.glob("Oa12_*.nc")
     assert len(results) == 1
     assert isinstance(results[0], file_utils.AnyPath)
     assert results[0].path == (
-        "S3A_AX___FRO_AX_20220510T000000_20220520T000000_20220513T065145___________________EUM_O_AL_001.SEN3/"
-        "S3A_OPER_MPL_ORBRES_20220510T000000_20220520T000000_0001.EOF"
+        "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.SEN3/"
+        "Oa12_radiance.nc"
     )

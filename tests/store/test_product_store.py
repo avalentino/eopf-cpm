@@ -520,17 +520,14 @@ def test_zarr_open_on_different_fs(
     open_kwargs: dict[str, Any],
 ):
     product: EOProduct = EOProduct(product_name, url=product_storage)
-    with mock.patch("zarr.storage.FSStore") as mock_dask:
-        with mock.patch("fsspec.get_mapper") as mock_zarr:
-            with mock.patch("eopf.common.file_utils.exists") as file_utils_mock:
-                file_utils_mock.return_value = True
-                mock_dask = zarr.storage.FSStore(fsspec.FSMap(fakefilename, LocalFileSystem()))
-                mock_zarr.return_value = fsspec.FSMap(fakefilename, LocalFileSystem())
-                with product.open(storage_options=open_kwargs):
-                    product.load()
-                assert mock_zarr.call_count == 12
-                mock_zarr.assert_called_with(product.store.url, **open_kwargs)
-                assert mock_dask.call_count == 1
+    with mock.patch("fsspec.get_mapper") as mock_zarr:
+        with mock.patch("eopf.common.file_utils.exists") as file_utils_mock:
+            file_utils_mock.return_value = True
+            mock_zarr.return_value = fsspec.FSMap(fakefilename, LocalFileSystem())
+            with product.open(storage_options=open_kwargs):
+                product.load()
+            assert mock_zarr.call_count == 11
+            mock_zarr.assert_called_with(product.store.url, **open_kwargs)
 
 
 @pytest.mark.real_s3

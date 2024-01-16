@@ -158,6 +158,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             # in some cases, e.g. S1 L1, the dims can be a list written as a string
             dims = ast.literal_eval(dims)
         self._data: xarray.DataArray = xda_data
+
         EOObject.__init__(self, name, parent, dims=tuple(dims))
 
         if do_mask:
@@ -782,17 +783,22 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         DataArray.sel
         EOVariable.isel
         """
-        if indexers is None:
-            indexers = {}
-        return self._init_similar(
-            self._data.sel(
-                indexers=indexers,
-                method=method,
-                tolerance=tolerance,
-                drop=drop,
-                **indexers_kwargs,
-            ),
+
+        coords_dict = {}
+        data = self._data.compute()
+        coordinates_names = tuple(self.coordinates)
+        for i in range(len(self.dims)):
+            coords_dict[self.dims[i]] = self.coordinates[coordinates_names[i]].data.compute()
+
+        sel_data: xarray.dataarray = data.assign_coords(coords_dict).sel(
+            indexers,
+            method,
+            tolerance,
+            drop,
+            **indexers_kwargs,
         )
+
+        return self._init_similar(sel_data)
 
     def plot(self, **kwargs: dict[Any, Any]) -> None:
         """Wrapper around the xarray plotting functionality.

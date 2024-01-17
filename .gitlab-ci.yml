@@ -44,7 +44,7 @@ workflow:
   - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     variables:
       BRANCH_NAME: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
-  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_BRANCH == "develop"
+  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
     variables:
       BRANCH_NAME: $CI_COMMIT_BRANCH
   - if: $CI_COMMIT_TAG
@@ -425,7 +425,7 @@ pages:
     paths:
     - public
   rules:
-  - if: ($CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_BRANCH == "develop") || $CI_COMMIT_TAG
+  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG
 
 #############################################
 ############### SONARQUBE ###################
@@ -466,7 +466,7 @@ sonar-job:
       -Dsonar.python.xunit.reportPath="${REPORTS}/TEST-*.xml"
       -Dsonar.python.coverage.reportPaths="${REPORTS}/coverage.xml"
   rules:
-  - if: ($CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_BRANCH == "develop") || $CI_COMMIT_TAG
+  - if: ($CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG
   allow_failure: true
 
 # Triggers

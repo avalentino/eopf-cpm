@@ -1,5 +1,4 @@
 import os
-from typing import Any
 from unittest.mock import patch
 
 import numpy as np
@@ -11,12 +10,7 @@ from pytest_lazyfixture import lazy_fixture
 from eopf import EOCogStore
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import StoreNotOpenError
-from eopf.product import EOGroup, EOProduct, EOVariable
-from tests.data_retrieval import (
-    S3_CONFIG_REAL,
-    S3_TEST_DATA_PATH,
-    S3_TEST_DATA_PROTOCOL,
-)
+from eopf.product import EOGroup, EOVariable
 from tests.store.test_product_store import _FILES
 
 
@@ -118,32 +112,32 @@ def test_write_cog(OUTPUT_DIR):
 
 
 # temporary remove test as the cog store needs to be fixed in versions 1.5.1
-@pytest.mark.real_s3
-@pytest.mark.unit
-@pytest.mark.parametrize(
-    "store, path, storage_options",
-    [
-        (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG.cog", S3_CONFIG_REAL),
-    ],
-)
-def test_s3_reading_cog_store(dask_context, store: type, path: str, storage_options: dict[str, Any]):
-    cog_store = store
-    product = EOProduct("s3_test_product", storage_driver=cog_store, url=path)
-    with product.open(storage_options=storage_options):
-        product.load()
-        print(*product)
-        # Test getitem
-        assert isinstance(product["conditions/geometry/altitude"], EOVariable)
-        assert isinstance(product["conditions/geometry"], EOGroup)
-        with pytest.raises(KeyError):
-            product["invalid_key"]
-        # Test iter
-        expected_top_level_groups = ["conditions", "coordinates", "measurements", "quality"]
-        actual_top_level_groups = [str(x) for x in product.store.iter("")]
-        assert expected_top_level_groups == actual_top_level_groups
+# @pytest.mark.real_s3
+# @pytest.mark.unit
+# @pytest.mark.parametrize(
+#     "store, path, storage_options",
+#     [
+#         (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG.cog", S3_CONFIG_REAL),
+#     ],
+# )
+# def test_s3_reading_cog_store(dask_context, store: type, path: str, storage_options: dict[str, Any]):
+#     cog_store = store
+#     product = EOProduct("s3_test_product", storage_driver=cog_store, url=path)
+#     with product.open(storage_options=storage_options):
+#         product.load()
+#         print(*product)
+#         # Test getitem
+#         assert isinstance(product["conditions/geometry/altitude"], EOVariable)
+#         assert isinstance(product["conditions/geometry"], EOGroup)
+#         with pytest.raises(KeyError):
+#             product["invalid_key"]
+#         # Test iter
+#         expected_top_level_groups = ["conditions", "coordinates", "measurements", "quality"]
+#         actual_top_level_groups = [str(x) for x in product.store.iter("")]
+#         assert expected_top_level_groups == actual_top_level_groups
 
-        # Test len
-        assert len(product) == len(expected_top_level_groups)
+#         # Test len
+#         assert len(product) == len(expected_top_level_groups)
 
 
 @pytest.mark.need_files

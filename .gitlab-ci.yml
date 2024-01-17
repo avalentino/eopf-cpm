@@ -466,7 +466,7 @@ sonar-job:
       -Dsonar.python.xunit.reportPath="${REPORTS}/TEST-*.xml"
       -Dsonar.python.coverage.reportPaths="${REPORTS}/coverage.xml"
   rules:
-  - if: ($CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG
+  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG
   allow_failure: true
 
 # Triggers

@@ -7,9 +7,9 @@ How to initiate new project
 
 
 After creating your project from the template `ProjectTemplate`,
-you have to add `eopf` as a dependency depending of the way you choose to manage them:
+you have to add `eopf` as a dependency depending on the way you choose to manage them:
 
-- **pyproject.toml**: depend of the tool you you choose to build it (`flit`_, `poetry`_, `setuptools`_, etc ...)
+- **pyproject.toml**: depend on the tool you choose to build it (`flit`_, `poetry`_, `setuptools`_, etc ...)
 - **setup.cfg**: following the `setuptools configuration using setup.cfg`_
 - **requirements.txt**: following `managing packages with pip`_
 - **Pipfile**: following `Pipenv usage documentation`_

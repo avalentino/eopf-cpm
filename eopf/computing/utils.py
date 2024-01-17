@@ -1,15 +1,13 @@
 from typing import Dict
 
 from eopf.product import EOProduct
-from eopf.product.eo_group import EOGroup
-
 from .abstract import EOProcessingUnit
 
 
 class EOExtractRoiUnit(EOProcessingUnit):
     """Processing unit responsible of extracting of the region of interest to be processed"""
 
-    def run(self, eoproduct: EOProduct, *, region: str, type: str, ref_variable: str = None) -> EOGroup:  # type: ignore # noqa
+    def run(self, eoproduct: EOProduct, *, region: str, type: str, ref_variable: str = None) -> EOProduct:  # type: ignore # noqa
         """
         Processing unit implementation method for ROI filtering.
 
@@ -31,7 +29,7 @@ class EOExtractRoiUnit(EOProcessingUnit):
 
         Returns
         -------
-        EOGroup
+        EOProduct
             containing the ROI to be processed
         """
         import ast
@@ -47,7 +45,7 @@ class EOExtractRoiUnit(EOProcessingUnit):
 class EORechunkingUnit(EOProcessingUnit):
     """Processing unit responsible of re-chunking all EOProduct variables"""
 
-    def run(self, eoproduct: EOProduct, *, chunks: Dict) -> EOGroup:  # type: ignore
+    def run(self, eoproduct: EOProduct, *, chunks: Dict) -> EOProduct:  # type: ignore
         """
         Processing unit implementation method for the rechunking.
 
@@ -62,15 +60,15 @@ class EORechunkingUnit(EOProcessingUnit):
 
         Returns
         -------
-        EOGroup
+        EOProduct
             rechunked using the provided dimensions sizes
         """
 
         return self.rechunk_all_variables(eoproduct, chunks)
 
-    def rechunk_all_variables(self, eocontainer: EOGroup, chunks: Dict) -> EOGroup:  # type: ignore
+    def rechunk_all_variables(self, eocontainer: EOProduct, chunks: Dict) -> EOProduct:  # type: ignore
         """
-        re-chunk all variables of a given EOProduct or EOGroup using the new dimensions provided within chunks dict.
+        re-chunk all variables of a given EOProduct using the new dimensions provided within chunks dict.
         """
         # loop over all groups of the eocontainer
         for _, group in eocontainer.groups:

@@ -14,7 +14,7 @@ The main steps are:
 #. A full code example
 
 Set your EOPF-CPM configuration files
-------------------------------------
+-------------------------------------
 
 Default configuration file
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -41,15 +41,11 @@ EOPF-CPM provides a default configuration file located in path ``<eopf_cpm_insta
     mask_apply = true
     scale_apply = true
 
-This default configuration file will always be loaded. The default file is ``<default_configuration_folder>/eopf.toml`` but the location of 
-the ``eopf.toml`` file can be changed using the environment variable EOPF_ROOT.
+You can change the default configuration folder by editing the ``EOPF_CONFIGURATION_FOLDER`` environment variable::
 
-TODO (TO REMOVE): Use the default ``eopf.toml`` file, located by default in the path ``<eopf_cpm_install_folder>/config/default/eopf.toml`` 
-  of your eopf-cpm project (you can change the folder where the configuration is stored by editing the ``EOPF_CONFIGURATION_FOLDER`` 
-  environment variable.
+  export EOPF_CONFIGURATION_FOLDER = '/path/to/your/default/configuration/folder'
 
-
-The basic configuration id composed of general information such as the name and the version of the project, but also other parameters such as the
+The basic configuration contains general information such as the name and the version of the project, but also other parameters such as the
 level of the logging and some parameters for the EOProduct.
 
 You can find here a few rules concerning the writing of input parameters in a new configuration file:
@@ -138,15 +134,16 @@ There are several ways to do it:
 Set your secret file
 ~~~~~~~~~~~~~~~~~~~~
 
-TODO (à vérifier): You can use the secrets.json file (in the <eopf_cpm_install_folder>/tests/data/config folder) to store some secret data such as 
-your access information to the s3 bucket 
+If you are using a S3 bucket to store your data (for instance your products), you can store and load your secret data such as 
+your access information to the s3 bucket. To do this, apply the following steps:
 
-Secrets (for example S3 access information) can be loaded from json files.
+- Create a secrets.json file (in the ``<eopf_cpm_install_folder>/config/default/`` folder) to store some secret data such as 
+  your access information to the s3 bucket.
 
-Here is an example of an S3 store configuration for the common s3 alias in the file ``secrets.json``:
-TODO: common = alias -> permet de recup le secrets
+- Below is an example of an S3 store configuration for the common s3 alias in the file ``secrets.json``:
+  you can paste the following in your json file and edit it with the information about your S3 bucket:
 
-.. code-block:: json
+  .. code-block:: json
 
     {
     "common" : {
@@ -157,14 +154,19 @@ TODO: common = alias -> permet de recup le secrets
     }
     }
 
-To load a secret file in the configuration you have to launch the following command ::
+  The ``common`` term is an alias that is used to identify this bucket and to recover the secret information (you can change the name of this alias): 
+  this alias will then be used later in the triggering functionality (:ref:`triggering-usage`) that allows to chain the different components of a processor.
+
+
+- In your Python code, load a secret file in the configuration you have to launch the following command ::
 
     EOConfiguration().load_secret_file(filename)
+  
+  Your secrets information are now loaded in EOPF-CPM configuration.
 
-You can then retrieve this configuration parameters by calling the following in your Python code::
+- You can then retrieve this configuration parameters by calling the following in your Python code::
 
     EOConfiguration().secrets("common")
-
 
 
 Load your EOPF-CPM configuration
@@ -196,7 +198,7 @@ by your software.
 You can also call ::
 
     get(param_name, throws=False) # will return the value or none
-    get(param_name, throws=True)  # same behaviour as the attribute python call will raise an exception
+    get(param_name, throws=True)  # same behaviour as the attribute Python call will raise an exception
 
 Additionally you can check if a parameter is available in the configuration with the following line ::
 

@@ -184,17 +184,17 @@ To use the logging configuration you previously created, apply the following ste
 - You can now use your logger: Since :py:class:`~eopf.logging.log.EOLogging` returns standard python loggers, you can use these
   loggers as any other python logger, as exemplified below:
 
-    .. code-block:: python
+  .. code-block:: python
 
-        logger.info("a random message")
+    logger.info("a random message")
 
-        a_parameter = "text of the parameter"
-        logger.error(f"a random message with a parameter: {a_parameter}")
+    a_parameter = "text of the parameter"
+    logger.error(f"a random message with a parameter: {a_parameter}")
 
-        try:
-            float("xxx")
-        except Exception as e:
-            log.exception(f"Exception {e} encountered when converting to float")
+    try:
+        float("xxx")
+    except Exception as e:
+        log.exception(f"Exception {e} encountered when converting to float")
 
 
 Reset your logging configuration

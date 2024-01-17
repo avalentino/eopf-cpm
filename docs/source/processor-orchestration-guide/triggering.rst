@@ -1,5 +1,13 @@
 .. _triggering-usage:
 
+
+TODO: orchestrer processeur distant: 
+préciser le payload utilisé, quelles inputs lui fournir,
+
+-> Dans cette section, préciser comment modifier la conf eopf, le logging, configuration Dask
+pour pouvoir configurer et utiliser un fichier de trigering -> Attendre évolutions Dask...
+
+
 What is triggering and how to use it
 ====================================
 
@@ -160,6 +168,7 @@ logging:
                         }
                     }
                 }
+
 
 
 CLI triggers

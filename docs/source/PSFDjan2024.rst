@@ -921,9 +921,10 @@ X auxiliary data consolidation level, T (forecasT) or S (analysiS),
 (S and T are used instead of A and F to distinguish them from the
 hexadecimal number and from the platform identifier); note that this
 field is based on the eopf:timeline metadata. 
- - eopf:timeline = NRT  <==>  X = T
- - eopf:timeline = STC  <==>  X = _
- - eopf:timeline = NTC  <==>  X = S
+- eopf:timeline = NRT  <==>  X = T
+- eopf:timeline = STC  <==>  X = _
+- eopf:timeline = NTC  <==>  X = S
+
 For product types where the auxiliary data quality level is not applicable, X is‘\_’.
 
 VVV quasi-unique hexadecimal number (0..9,A..F), like a CRC checksum 

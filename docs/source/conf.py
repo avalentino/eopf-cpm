@@ -17,7 +17,6 @@ conf.register_requested_parameter("logging_folder", str(test_data_folder / "logg
 conf.register_requested_parameter("qualitycontrol_folder", str(test_data_folder / "qualitycontrol"))
 
 # -- Path setup --------------------------------------------------------------
-
 # If extensions (or modules to document with autodoc) are in another directory,
 # add these directories to sys.path here. If the directory is relative to the
 # documentation root, use os.path.abspath to make it absolute, like shown here.
@@ -55,7 +54,7 @@ extensions = [
     "nbsphinx",
     "sphinxcontrib.spelling",
     "sphinx_copybutton",
-    "sphinx_inline_tabs"
+    "sphinx_inline_tabs",
 ]
 
 # Add any paths that contain templates here, relative to this directory.

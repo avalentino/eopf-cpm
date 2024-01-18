@@ -89,7 +89,7 @@ These :py:class:`~eopf.product.eo_variable.EOVariable` are 2-dimensional Dask ar
   .. note::
 
      - If you need more details on how to create and use your :py:class:`~eopf.product.eo_product.EOProduct`, please read the 
-       :ref:`quick-overview` section.
+       :ref:`start-with-code` section.
      - You can check if your :py:class:`~eopf.product.eo_product.EOProduct` is valid using method 
        :py:meth:`~eopf.product.eo_product.EOProduct.is_valid`
 

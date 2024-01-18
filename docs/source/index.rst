@@ -84,103 +84,6 @@ To better understand the CPM workflow, let's present three main scenario example
 Examples of scenarios
 =====================
 
-
-* 1 - Scenario example for a scientist 
-   EOPF-CPM platform allows scientist to launch existing or to test customized processors on different kinds of products.
-   Let's imagine you want to change an existing processor and to test different kinds of radiometric corrections on a Sentinel-2 MSI
-   optical image for example. In this case, the scientist can proceed with the following steps:
-
-
-   As a scientist, you want to create his own EOProduct and fill it with various sensor data that you need.
-   
-   - First create an EOProduct:
-
-     .. jupyter-execute::
-
-       # The first thing to do is to import the EOProduct module from eopf.product
-       from eopf.product import EOProduct 
-       import numpy as np
-
-       # Create an EOProduct and give it a name
-       name = "eoproduct.zarr"
-       new_eoproduct = EOProduct(name = name)
-   
-   - Add some groups, subgroups and variables to your EOProduct:
-     
-     .. jupyter-execute::
-
-      # Add mandatory groups to this empty product (measurements and coordinates)
-      new_eoproduct.add_group('measurements')
-      new_eoproduct.add_group('coordinates')
-      new_eoproduct.add_group('measurements/orphans')
-
-      # Add variable to the different groups
-      new_eoproduct.add_variable('measurements/image/oa1_radiance',data = np.random.randint(0,65535,(1024,1024)))
-      new_eoproduct.add_variable('measurements/orphans/orphans_oa01_radiance',data = np.random.randint(0,65535,(1024,1024)))
-
-      # Check if your new product is valid (it should be the case if it contains the necessary groups)
-      new_eoproduct.is_valid()
-    
-    - Access the structure of your entire product:
-     
-     .. jupyter-execute::
-      
-      new_eoproduct
-   
-   - Plot the new created variables:
-     
-     .. jupyter-execute::
-
-      new_eoproduct['measurements/image/oa1_radiance'].plot()
-
-   |
-
-   Now, the scientist wants to open an existing SAFE legacy product and to visualize its data:
-
-   - First read a SAFE legacy product:
-   
-     .. code-block:: python
-
-      from eopf.product import EOProduct
-      from eopf.store.safe import EOSafeStore
-      
-      # Define the path to your product
-      olci_path = "/home/jovyan/shared/data_legacy/S3A_OL_2_LFR____20220513T003547_20220513T003847_20220513T023845_0179_085_159_2520_PS1_O_NR_002.SEN3"
-      olci_eop = EOProduct("olci_product", storage_driver=EOSafeStore, url=olci_path)
-
-      with olci_eop.open():
-        olci_eop.load()
-        olci_eop.tree()
-  
-   - Choose a variable in the EOProduct and plot it:
-    
-     .. code-block:: python
-
-      # choose a variable in the EOProduct
-        total_columnar_water_vapour = olci_eop.conditions.meteo['total_columnar_water_vapour']
-
-      # plot the chosen variable
-      total_columnar_water_vapour.plot(levels=10, cmap="YlGnBu")
-      plt.title("Up left area of total atmospheric water vapour")
-      plt.ylabel("y (along track axis)")
-      plt.xlabel("x (across track axis)")
-      plt.xlim(0, 50)
-      plt.ylim(0, 1000)
-      plt.draw()
-
-
-
-   - First, he can manipulate some EOProducts, generate a subsets of this EOProduct if he only needs to work on a specific EOGroup or 
-     EOVariable and apply some processings using standard libraries like numpy. 
-   
-   - He can also launch the existing processors on his EOProduct using the triggering functionality.
-   
-   - The scientist now wants to create a custom s2 MSI EOproduct. He has to generate a mapping file configured to extract only measurements he needs from the 
-     legacy product. He can then create an EOProduct and fill it thanks to a Store object.
-  
-   - Once the EOProduct is created, he can use an existing processor and try to change/add/remove some processing units or processing steps.
-
-
 * 2 - Scenario example for a developer
     As a developper, let's imagine that you want to implement a processor for a Sentinel-3 Earth Obseration product. 
     In this case the developer can proceed with the following steps:
@@ -236,13 +139,12 @@ Table of contents
    :caption: For users
    
    Quickstart <quickstart/index>
-   Dask Configuration <dask>
-   Exceptions/Warnings <exceptions>
    EOProduct User Guide <eoproduct-user-guide/index>
    Developer Guide <developer-guide/index>
    Processor orchestration guide <processor-orchestration-guide/index>
    API Reference <api/eopf>
    Product Structure and Format Definition <PSFDjan2024>
+   Exceptions/Warnings <exceptions>
    Troubleshooting <troubleshooting>
    Design Justification File <djf>
    Software Reuse File <srf>

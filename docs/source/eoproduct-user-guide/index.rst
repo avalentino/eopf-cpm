@@ -11,10 +11,11 @@ examples that describe many common tasks that you can accomplish when using EOPr
    :maxdepth: 2
    :caption: EOProduct user guide summary
 
-   What is an EOProduct <product_description>
+   What is an EOProduct ? <product_description>
+   How to use an EOProduct ? <product_use>
+   How to use an EOVariable <variable>
+   Indexing and Filtering <filtering>
    Supported product formats <supported_formats>
    Converting products <convert>
-   Using EOProduct <product_use>
-   Using EOVariables <variable>
    Scaling and Masking EOVariables <scale_mask>
-   Indexing and Filtering <filtering>
+   How to use Dask with your EOProduct ? <dask>

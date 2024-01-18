@@ -71,7 +71,7 @@ exclude_patterns = ["versions.json", "_notebooks"]
 # a list of builtin themes.
 html_theme = "sphinx_book_theme"
 html_theme_options = {
-    "article_footer_items": ["help-feedback.html", "prev-next.html"],
+    "article_footer_items": ["help-feedback.html"], #"prev-next.html"
     "home_page_in_toc": False,
     "logo": {
         # The logo image attributes must be register_requested_parameter directly in the

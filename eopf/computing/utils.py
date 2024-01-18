@@ -1,13 +1,15 @@
 from typing import Dict
 
 from eopf.product import EOProduct
+from eopf.product.eo_group import EOGroup
+
 from .abstract import EOProcessingUnit
 
 
 class EOExtractRoiUnit(EOProcessingUnit):
     """Processing unit responsible of extracting of the region of interest to be processed"""
 
-    def run(self, eoproduct: EOProduct, *, region: str, type: str, ref_variable: str = None) -> EOProduct:  # type: ignore # noqa
+    def run(self, eoproduct: EOProduct, *, region: str, type: str, ref_variable: str = None) -> EOGroup:  # type: ignore # noqa
         """
         Processing unit implementation method for ROI filtering.
 
@@ -29,7 +31,7 @@ class EOExtractRoiUnit(EOProcessingUnit):
 
         Returns
         -------
-        EOProduct
+        EOGroup
             containing the ROI to be processed
         """
         import ast
@@ -73,7 +75,7 @@ class EORechunkingUnit(EOProcessingUnit):
         # loop over all groups of the eocontainer
         for _, group in eocontainer.groups:
             # do the same thing for all sub-groups
-            self.rechunk_all_variables(group, chunks)
+            self.rechunk_all_variables(group, chunks)  # type: ignore
             # re-chunk all concerned variables
             for _, var in group.variables:
                 new_chunks = {}

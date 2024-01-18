@@ -1,7 +1,18 @@
+import collections
 import datetime
 from numbers import Number
-from typing import TYPE_CHECKING, Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple, Union
-import collections
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Callable,
+    Dict,
+    List,
+    Mapping,
+    Optional,
+    Sequence,
+    Tuple,
+    Union,
+)
 
 import dask.array as da
 import numpy as np
@@ -15,6 +26,7 @@ RESTRICTED_ATTRS = ["_ARRAY_DIMENSIONS"]
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_group import EOGroup
+
 
 def convert_to_native(obj: Any) -> Any:
     """Convert an object to native python data types if possible,
@@ -414,6 +426,7 @@ def transformation_pack_bits(eo_obj: EOObject, parameter: Any) -> EOObject:
     dims.remove(dim_key)
     return EOVariable(data=data, dims=tuple(dims), attrs=attrs)
 
+
 def copy_variable(source: EOVariable, target: "EOGroup", name: Optional[str] = None) -> EOVariable:
     """
     Copies a variable into a group of a different product without duplicating data or attributes.
@@ -429,12 +442,13 @@ def copy_variable(source: EOVariable, target: "EOGroup", name: Optional[str] = N
     EOVariable
         the variable of the target product just added
     """
-    from eopf.product.eo_group import EOGroup
+
     return target.add_variable(
         name or source.name,
         EOVariable(name or source.name, source.data, attrs=source.attrs, dims=source.dims),  # avoids data dupli.
         new_eo=False,
     )
+
 
 def copy_group(source: "EOGroup", target: "EOGroup", name: Optional[str] = None) -> "EOGroup":
     """

@@ -511,7 +511,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         if self.is_group(key):
             return EOGroup(attrs=attrs)
         raw_eovar = EOVariable(data=obj[:], attrs=attrs, dims=obj.dimensions)
-        # manually apply msk and scalling
+        # manually apply msk and scaling
         # is equivalent to netcdf default mask_and_scale behaviour.
         return raw_eovar
 

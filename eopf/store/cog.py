@@ -567,7 +567,7 @@ class EOCogStoreLOCAL(EOProductStore):
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
         """
-        This metod is used to write an EOObject
+        This method is used to write an EOObject
 
         Parameters
         ----------
@@ -960,7 +960,7 @@ class EOCogStoreLOCAL(EOProductStore):
 
     def _write_eov(self, value: "EOVariable", output_dir: pathlib.Path, var_name: str) -> None:
         """
-        This metod is used to write an EOVariable to cog or netcdf format.
+        This method is used to write an EOVariable to cog or netcdf format.
 
         Parameters
         ----------
@@ -985,7 +985,7 @@ class EOCogStoreLOCAL(EOProductStore):
 
     def read_eov(self, file: Path, eov_name: str) -> Union[xarray.DataArray, "EOVariable"]:
         """
-        This metod is used to read a file and return it as rasterio dataset.
+        This method is used to read a file and return it as rasterio dataset.
 
         Parameters
         ----------
@@ -1040,7 +1040,7 @@ class EOCogStoreLOCAL(EOProductStore):
 
     def read_attrs(self, dir_path: Path) -> dict[str, Any]:
         """
-        This metod is used to read json attributes of an EOGroup.
+        This method is used to read json attributes of an EOGroup.
 
         Parameters
         ----------
@@ -1060,7 +1060,7 @@ class EOCogStoreLOCAL(EOProductStore):
 
     def _read_dir(self, dir_path: Path) -> "EOObject":
         """
-        This metod is used to create and EOGroup at a given path.
+        This method is used to create and EOGroup at a given path.
 
         Parameters
         ----------

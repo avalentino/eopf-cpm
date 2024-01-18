@@ -21,7 +21,6 @@ The main steps are:
 
 #. Use an existing processor 
 
-
 Create your first product
 -------------------------
 

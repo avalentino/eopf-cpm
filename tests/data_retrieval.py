@@ -19,6 +19,8 @@ S3_OUTPUT_TEST_DATA_PROTOCOL, S3_OUTPUT_TEST_DATA_PATH = fsspec.core.split_proto
     os.environ.get("S3_OUTPUT_TEST_DATA_FOLDER", ""),
 )
 S3_CONFIG_FAKE = dict(
+    check=False,
+    create=False,
     key="aaaa",
     secret="bbbbb",
     client_kwargs=dict(endpoint_url="https://localhost", region_name="local"),

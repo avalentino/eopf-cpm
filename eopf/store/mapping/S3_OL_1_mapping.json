@@ -172,7 +172,8 @@
                 "standard_name": "altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -1000
+                "valid_min": -1000,
+                "dtype": "<i2"
             }
         },
         {
@@ -192,7 +193,8 @@
                 "dimensions": "rows columns",
                 "long_name": "resampling along-track frame offset",
                 "valid_max": 15,
-                "valid_min": -15
+                "valid_min": -15,
+                "dtype": "<i1"
             }
         },
         {
@@ -235,23 +237,6 @@
                 "short_name": "row_time",
                 "dimensions": "rows",
                 "dtype": "<u4"
-            }
-        },
-        {
-            "short_name": "wind_vector_dim",
-            "target_path": "/coordinates/tiepoint_grid/wind_vector_dim",
-            "source_path": "tie_meteo.nc:wind_vectors",
-            "item_format": "netcdf-dimension",
-            "parameters": {
-                "dimensions": [
-                    "wind_vector_dim"
-                ]
-            },
-            "attributes": {
-                "long_name": "dimensions of horizontal wind vector",
-                "short_name": "wind_vector_dim",
-                "dimensions": "wind_vector_dim",
-                "dtype": "<u1"
             }
         },
         {
@@ -419,7 +404,8 @@
                 "standard_name": "altitude",
                 "units": "m",
                 "valid_max": 9000,
-                "valid_min": -1000
+                "valid_min": -1000,
+                "dtype": "<i2"
             }
         },
         {
@@ -439,7 +425,8 @@
                 "dimensions": "rows removed_pixels",
                 "long_name": "resampling along-track frame offset",
                 "valid_max": 15,
-                "valid_min": -15
+                "valid_min": -15,
+                "dtype": "<i2"
             }
         },
         {
@@ -2922,10 +2909,10 @@
             },
             "attributes": {
                 "fill_value": 999,
-                "coordinates": "wind_vector_dim tp_latitude tp_longitude",
+                "coordinates": "wind_vector tp_latitude tp_longitude",
                 "long_name": "horizontal wind vector at 10m altitude",
                 "short_name": "horizontal_wind",
-                "dimensions": "wind_vector_dim tp_rows tp_columns",
+                "dimensions": "wind_vector tp_rows tp_columns",
                 "units": "m.s-1",
                 "valid_max": 100.0,
                 "valid_min": -100.0,

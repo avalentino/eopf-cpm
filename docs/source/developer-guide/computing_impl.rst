@@ -10,7 +10,7 @@
     modularité
 
 How to develop a new processor based on CPM
-=========================================
+===========================================
 
 Here's a reminder of the structure of a processor:
 
@@ -24,16 +24,51 @@ Here's a reminder of the structure of a processor:
 
 The main steps to build a processor are:
 
-- Create a new :py:class:`~eopf.product.eo_product.EOProduct`
-- Create the structure of your processor
-- Create your processing units and processing steps
-- Instantiate and launch your processor
+#. Definition of the main components of a processor
+#. Create a new :py:class:`~eopf.product.eo_product.EOProduct`
+#. Create the structure of your processor
+#. Create your processing units and processing steps
+#. Launch your new processor
+#. Orchestrate your processor with the ``triggering`` functionnality
+
+.. note::
+    
+    You can access the complete code presented in this section in the notebook:
+    ``<eopf_cpm_install_folder>/docs/source/_notebooks/simple_processor_example.ipynb``
+
+Definition of the main components of a processor
+------------------------------------------------
+
+We introduce distinct concept, processing steps and processing units, that are used in different processing levels.
+
+* :py:class:`~eopf.computing.abstract.EOProcessingStep`: provide a simple interface to write low level algorithm to work with :py:class:`~numpy.ndarray`
+* :py:class:`~eopf.computing.abstract.EOProcessingUnit`: are related to product level to create partial and/or complete product
+  by using one or multiple :py:class:`~eopf.computing.abstract.EOProcessingStep`. Output product validity can also be performed at the same time.
+
+** Generic Abstract EOProcessingStep: **
+
+This interfaces is meant to be used to implement algorithms working on one or any numpy arrays in input and provide one output.
+These algorithm should not be tied to dask and should be able to be executed in standalone without any additional context.
+
+The apply signature is meant to be compatible with the map_block and map_overlap functions of dask for easier integration if needed
+but some algorithms might not be dask compatible by essence.
+
+If an overlap is needed it is the caller that is in charge of defining it and to provides the informations of the overlap in the arguments (kwargs)
+
+** Generic Abstract EOProcessingUnit: **
+
+This interfaces is in charge of taking one/multiple EOProduct in input and generate an updated version in output.
+
+To do so it can use one or many EOProcessingStep implementing specific algorithms.
+
+The EOProcessingUnit can make use of Dask to orchestrate the computation but it is not mandatory, it is up to the
+developer choices and aims.
+But please note that the input EOProduct will contains Dask Arrays as variables and a call of the Dask ``compute``methode is needed 
+to launch Dask computations and get get variables as numpy arrays.
 
 
-  .. note::
-     
-     You can access the complete code presented in this section in the notebook:
-     ``<eopf_cpm_install_folder>/docs/source/_notebooks/simple_processor_example.ipynb``
+Now that the main concepts are defined, let's start to implement our processor !
+
 
 Create a new :py:class:`~eopf.product.eo_product.EOProduct`
 -----------------------------------------------------------
@@ -287,46 +322,7 @@ Once the processor stopped, you can naviguate in the output product and check th
 Your first processor is now working !
 
 
-
-
-
-EOPF-CPM provide abstract classes to help users to write algorithm with EO Object
-(:py:class:`~eopf.product.eo_product.EOProduct`, :py:class:`~eopf.product.eo_group.EOGroup`, :py:class:`~eopf.product.eo_variable.EOVariable`).
-
-
-Concepts
---------
-
-We introduce distinct concept, step and unit, that are used in different processing level.
-
-* :py:class:`~eopf.computing.abstract.EOProcessingStep`: provide a simple interface to write low level algorithm to work with :py:class:`~numpy.ndarray`
-* :py:class:`~eopf.computing.abstract.EOProcessingUnit`: are related to product level to create partial and/or complete product
-  by using one or multiple :py:class:`~eopf.computing.abstract.EOProcessingStep`. Output product validity can also be performed at the same time.
-
-
-
-Generic Abstract EOProcessingStep
----------------------------------
-
-This interfaces is meant to be used to implement algorithms working on one or any numpy arrays in input and provide one output.
-These algorithm should not be tied to dask and should be able to be executed in standalone without any additional context.
-
-The apply signature is meant to be compatible with the map_block and map_overlap functions of dask for easier integration if needed
-but some algorithms might not be dask compatible by essence.
-
-If an overlap is needed it is the caller that is in charge of defining it and to provides the informations of the overlap in the arguments (kwargs)
-
-Generic Abstract EOProcessingUnit
----------------------------------
-
-This interfaces is in charge of taking one/multiple EOProduct in input and generate an updated version in output.
-
-To do so it can use one or many EOProcessingStep implementing specific algorithms.
-
-The EOProcessingUnit can make use of Dask to orchestrate the computation but it is not mandatory, it is up to the
-developer choices and aims.
-But please note that the input EOProduct will contains Dask Arrays as variables and a compute call is needed to get it
-in numpy array.
+Orchestrate your processor with the ``triggering`` functionnality
 
 
 Examples

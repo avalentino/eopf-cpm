@@ -1,10 +1,10 @@
 .. _start-with-code:
 
-##########################
+#########################
 Quick start with the code
 #########################
 
-We explain here how to use the basic functionalities of eopf-cpm:
+Let's now start to use the basic functionalities of eopf-cpm:
 
 The main steps are:
 
@@ -19,7 +19,8 @@ The main steps are:
 
 #. Open an existing product
 
-#. Use an existing processor 
+#. Use an existing processor with your product
+
 
 Create your first product
 -------------------------
@@ -122,56 +123,125 @@ Apply simple computations on your product variables
 
 
 Write your new product on disk (zarr format)
--------------------------------------------
+--------------------------------------------
 
-- To write your new product in zarr on disk, use the following:
+- To write your new product in zarr on disk, call the :py:meth:`~eopf.product.eo_product.EOProduct.open` and specify as parameters
+  the store you want to use (e.g. EOZarrStore to write the product on zarr format) and the path where you want to create your product
+  use the following:
 
   .. jupyter-execute::
 
-     # The first thing to do is importing the desired Store
-     from eopf.store.zarr import EOZarrStore
+    from eopf.store.zarr import EOZarrStore
+    import eopf.common.constants
 
-     # write an EOProduct in zarr format
+    # write an EOProduct in zarr format
     try:
-        # Associate a store to the eoproduct
-        with olci_l1.open(storage_driver=EOZarrStore, url="test.zarr", mode=eopf.common.constants.OpeningMode.CREATE):
+        # Edit url with an existing path to make it work 
+        with new_eoproduct.open(storage_driver=EOZarrStore, url= "/path/to/your/new_zarr_product.zarr", mode=eopf.common.constants.OpeningMode.CREATE):
             # Actually write the product to the store
-            olci_l1.write()
+            new_eoproduct.write()
             # the product will be automatically closed as it is a context manager
-            # but you can manually do olci_l1.close()
+            # but you can manually use new_eoproduct.close()
     except Exception as e:
         print(f"Can't write {e}")
-
 
 Open an existing product
 ------------------------
 
 TODO: changer morceaux de code
 
-- Let's now open an existing legacy (SAFE) product. To do this, you need to have access to a legacy SAFE product. Here we take an
-  s3 product as an exemple:
+- Let's now open the zarr product you have just written. Specify the right url (path to yout product) and the right store to use
+  (here EOZarrStore)
   
-  .. code-block:: python
+  .. jupyter-execute::
 
      from eopf.product import EOProduct
-     from eopf.store.safe import EOSafeStore
+     from eopf.store.zarr import EOZarrStore
+     import eopf.common.constants
       
-     # Define the path to your product
-     olci_path = "/home/jovyan/shared/data_legacy/S3A_OL_2_LFR____20220513T003547_20220513T003847_20220513T023845_0179_085_159_2520_PS1_O_NR_002.SEN3"
-     olci_eop = EOProduct("olci_product", storage_driver=EOSafeStore, url=olci_path)
+     # input is a product in zarr format on local disk
+     input_product_id = "new_product" # select a name for your product
+     input_dir = '/path/to/your/new_zarr_product.zarr'
 
-     with olci_eop.open():
-       olci_eop.load()
-       olci_eop.tree()
+     try: 
+         with EOProduct(name=input_product_id).open(storage_driver=EOZarrStore, url=input_dir, mode=eopf.common.constants.OpeningMode.OPEN) as new_eoproduct:
+             # You can now use you product
+            new_eoproduct
 
-       from eopf.product import EOProduct
-     from eopf.store.safe import EOSafeStore
-      # input is an MSI product in zarr format on local disk
-      with EOProduct(name=INPUT_ID).open(storage_driver=EOZarrStore, url=proto_s2_input, storage_options={}) as s2_l1a_product:
-
-      input_dir = 'path/to/your/zarr/product/S3A_OL_1_EFR____20220116T092821_ZARR'
-      
-      with EOProduct(name=input_product_id).open(storage_driver=EOZarrStore, url=input_dir, mode=OpeningMode.OPEN) as input_product:
+     except Exception as e:
+         print(f"Can't write {e}")
 
 
+Use an existing processor with your product
+-------------------------------------------
 
+To launch an existing processor, the easiest option is ta run a triggering file (that we will call a ``job order``): it is a ``json`` 
+file designed to chain the different part of the processors (:py:class:`~eopf.computing.abstract.EOProcessingUnit` and 
+:py:class:`~eopf.computing.abstract.EOProcessingStep`).
+
+Here we show how to launch the `S2-MSI-L1  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_ processor with 
+a triggering file. 
+You first need to download the input data of this prototype: to do this, read section 
+``Download input data`` of the 
+`S2 prototype user manual <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/-/blob/main/docs/user_manual_s2_proto.md?ref_type=heads>`_
+
+
+- First let's build our job order by editing a dictionary that we will use to launch the processor. This dictionary can be configured
+  with many parameters but for now we're just going to edit it with the essential parameters, i.e. input data and output 
+  paths. Once the paths are edited, you can run the snippet to generate a ``json`` file.
+
+  .. code-block:: python
+
+      import json
+
+      # Test triggering
+
+      job_order_dict = {
+          "workflow": {
+              "module": "s2_msi_l1",
+              "processing_unit": "MSIS2L1Processor",
+              "name": "MSIS2L1Processor",
+              "inputs": [
+                  "PDI_MSI_S2_L1A"
+              ],
+              "parameters": {
+                  "path_to_gipps" : "/PATH/TO/THE/DATA/FOLDER/GIPP/"
+              }
+          },
+          "I/O": {
+              "modification_mode": "newproduct",
+              "inputs_products": [
+                  {
+                      "id": "PDI_MSI_S2_L1A",
+                      "path": "/PATH/TO/PDI_MSI_S2_L1A.zarr",
+                      "store_type": "zarr",
+                      "store_params": {}
+                  }
+              ],
+              "output_product": {
+                  "id": "output",
+                  "path": "/PATH/TO/YOUR/output_product.zarr",
+                  "store_type": "zarr",
+                  "store_params": {}
+              }
+          }
+      }
+
+      with open("/path/to/write/your/joborder_s2_msi.json", "w") as outfile:
+          json.dump(job_order_dict, outfile)
+
+- Now go to the path where the json file was written :
+  
+  .. code-block:: bash
+
+     cd /folder/to/your/joborder
+
+- Use the following cli command to launch your job order locally:
+
+  .. code-block:: bash
+
+     eopf trigger local joborder_s2_msi.json
+
+  The S2-MSI-processor now runs for a few minutes. Once it has finished, you can retrieve the output product
+  on the path that you specified in the ``output_product`` field of the joborder.
+  Now you know how to launch an existing processor !

@@ -12,7 +12,7 @@ Dask is a Python library allowing to achieve parallel computation. Dask can run 
 |
 In the frame of eopf-cpm, Dask can be used in order to parallelize the different sub-units of a processor (EOProcessingSteps).
 
-.. figure:: _static/dask_eopf_cpm.png
+.. figure:: ../_static/dask_eopf_cpm.png
     :width: 400
     :height: 600
     :align: center

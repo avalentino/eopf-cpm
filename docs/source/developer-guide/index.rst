@@ -14,7 +14,7 @@ cpm framework with your own processors.
 
    How to initiate a new project ? <setup>
    How to develop a new processor based on EOPF-CPM ? <computing_impl>
-   How to orchestrae processing units ? <processing-unit-orchestration>
+   How to orchestrate processing units ? <processing-unit-orchestration>
    How to provide a new cli command ? <extend_cli>
    How to implement stores ? <store-developer-guide/index>
    Additional tools <base-functionalities/index>

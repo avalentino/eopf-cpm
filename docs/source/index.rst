@@ -4,6 +4,7 @@
 EOPF CPM: Earth Observation Platform framework for python developers
 ####################################################################
 
+
 The **EOPF Core Python Modules (EOPF-CPM)** is python package gathering the best-in-class open-source python modules in
 a harmonized framework intended for the development of image processors. Particularly the re-engineering of the operational 
 Level-0, Level-1 and Level-2 processors for the instruments on-board of the Copernicus Sentinel-1, Sentinel-2, Sentinel-3 
@@ -44,8 +45,9 @@ On this diagram, we can see that CPM is structured in different parts:
   :py:class:`~eopf.product.eo_product.EOProduct`. For example, an accessor object can be used to read a variable from a specific 
   file, and it is then used by an EOStore that will collect all necessary attributes/variables to write an EOProduct.
 
-* :py:mod:`eopf.computing`: This part of the CPM allows to build a processor with its different components (:py:class:`~eopf.computing.abstract.EOProcessingUnit`, 
-  :py:class:`~eopf.computing.abstract.EOProcessingStep`) and to run it with an EOProduct as input.
+* :py:mod:`eopf.computing`: homogeneous API allowing to build a processor with its different components (:py:class:`~eopf.computing.abstract.EOProcessingUnit`, 
+  :py:class:`~eopf.computing.abstract.EOProcessingStep`). Each processor takes one or several EOProduct in input and produces one or 
+  several EOProducts in output.
 
 * :py:mod:`eopf.triggering`:
   Allows the definition of the processor workflow, set of processing units to be processed,
@@ -81,41 +83,9 @@ There are three main types of cpm user: **scientists**, **developpers** and **pr
 To better understand the CPM workflow, let's present three main scenario examples linked to the different kinds of users.
 
 
-Examples of scenarios
-=====================
+EOPF-CPM provide abstract classes to help users to write algorithm with EO Object
+(:py:class:`~eopf.product.eo_product.EOProduct`, :py:class:`~eopf.product.eo_group.EOGroup`, :py:class:`~eopf.product.eo_variable.EOVariable`).
 
-* 2 - Scenario example for a developer
-    As a developper, let's imagine that you want to implement a processor for a Sentinel-3 Earth Obseration product. 
-    In this case the developer can proceed with the following steps:
-   
-    - First you have to convert the legacy product to the new format 'EOProduct'. To do this, you have to generate a 
-      mapping (json) file. This mapping allows to create the bound between the attributes of the legacy product  
-      and those of the new EOProduct you wish to create.
-   
-    - Once the mapping file has been created, the developper can create a 'Store' object (linked to an accessor) in order to read
-      data from the legacy product. The store uses the accessor in order to access the data thanks to the mapping file.
-   
-    - Then, the developper creates an EOProduct and fill it with the data coming from the legacy input product thanks to the 
-      Store object (for example a given attribute of a Sentinel-3 olci product will be put in an EOvariable of the 
-      'measurement' EOGroup in the new EOProduct). 
-   
-    - Once the EOProduct is created and filled, the developper creates a processor in order to generate an L1-level product 
-      from the input L0-level product. The EOProcessor is composed of several EOProcessingUnits which are themselves structured into several 
-      EOProcessingStep which contain a specific processing (for instance cross-talk or dark signal correction radiometric corrections).
-     
-    - Finally, he can use the triggering functionality by creating a json file which defines how to orchestrate the EOProcessingUnit to call.
-      This file is then used to launch the processor.
-
-
-* 3 - Scenario example for a processor orchestration user
-    In thiis case, let's imagine that you want to create a whole processor and orchastrate its different components:
-
-    - Create the different Processing units of your processors
-    - Create or open an EOProduct
-    - Get the Auxiliary Data Files (ADF) linked to this EOProduct
-    - Create and fill the triggering json file
-    - Launch the the processor with the triggering file
-    - TODO 
 
 
 The :ref:`eoproduct-user-guide` aims to get you using eopf EOProducts productively as quickly as possible.

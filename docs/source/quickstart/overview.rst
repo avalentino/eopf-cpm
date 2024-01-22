@@ -5,3 +5,98 @@
 What is EOPF-CPM ?
 ##################
 
+The **EOPF Core Python Modules (EOPF-CPM)** is python package gathering the best-in-class open-source python modules in
+a harmonized framework intended for the development of image processors. Particularly the re-engineering of the operational 
+Level-0, Level-1 and Level-2 processors for the instruments on-board of the Copernicus Sentinel-1, Sentinel-2, Sentinel-3 
+(Land) missions. It is providing features such as:
+
+* A generic product representation EOProduct compatible with the UNIDATA CDM model with utilities library allowing:
+  - Writing an EOProduct to different external representations, formats and file systems.
+  - Reading an EOProduct from different external representations including the legacy file format (mostly SAFE).
+* Distributed and parallel computing based on Dask.
+* Logging and tracing tools.
+* Processors triggering and workflows definition.
+
+
+To better understand how EOPF-CPM works, let's look at the following schematic diagram of the overall CPM architecture:
+
+.. figure:: ../_static/cpm_global_architecture.png
+    :width: 800
+    :height: 1000
+    :align: center
+    :alt: eopf.product module
+
+    EOPF CPM global architecture
+
+On this diagram, we can see that CPM is structured in different parts:
+  
+* :py:mod:`eopf.product`: An EOPF product (EOProduct) is a class that defines a common and standardized architecture for all legacy 
+   Copernicus products. An EOProduct is composed of metadata, EOGroups and EOVariables which contain the various product data. 
+   These data can be read or written with EOStore objects.
+
+.. figure:: ../_static/eoproduct_module.png
+  :width: 700
+  :align: center
+  :alt: eopf.product module
+
+  eopf.product module
+
+* :py:mod:`eopf.store`: and :py:mod:`eopf.accessor`: Provides convenience functions for reading and writing of new structured
+  :py:class:`~eopf.product.eo_product.EOProduct`. For example, an accessor object can be used to read a variable from a specific 
+  file, and it is then used by an EOStore that will collect all necessary attributes/variables to write an EOProduct.
+
+* :py:mod:`eopf.computing`: homogeneous API allowing to build a processor with its different components (:py:class:`~eopf.computing.abstract.EOProcessingUnit`, 
+  :py:class:`~eopf.computing.abstract.EOProcessingStep`). Each processor takes one or several EOProduct in input and produces one or 
+  several EOProducts in output.
+
+* :py:mod:`eopf.triggering`:
+  Allows the definition of the processor workflow, set of processing units to be processed,
+  as well as its triggering and the configurations needed by the processing units.
+
+  .. figure:: ../_static/eopf_triggering_module.png
+      :width: 700
+      :align: center
+      :alt: eopf.triggering module
+
+      eopf.triggering module
+
+* **Conveniences features:** different features that are used for the implementation of the processors. It includes:
+  - :py:mod:`eopf.config`: allows to define configuration parameters to use eopf-cpm
+  - :py:mod:`eopf.common`: Tool to provide a filesystem manager for different file formats with path management on the s3 bucket,...
+  - :py:mod:`eopf.logging`: Allows to configure in one file a log format for specific functionalities of the cpm (e.g one 
+    log format for Dask processes, one for the processors, etc). EOPF logging also allows to easily manage log levels.
+  - :py:mod:`eopf.tracing`: the tracing functionnality provides the progress of a task by displaying its percentage of completion.
+    It also provides entry points for Prometheus which is a monitoring tool that provides metrics for monitoring the progress of a Dask
+    process.
+  - :py:mod:`eopf.numerical`: Provides a set of helper functions for the image and signal processing.
+  - :py:mod:`eopf.qualitycontrol`: Provides a generic EOQCProcessor that allows applying a series of quality control checks on the 
+    re-engineered processor’s output products.
+
+  .. figure:: ../_static/eopf_qc_module.png
+    :width: 700
+    :align: center
+    :alt: eopf.qualitycontrol module
+
+  - **Parallelization with Dask:** TODO
+
+There are three main types of cpm user: **scientists**, **developpers** and **production service users for process orchestration**
+To better understand the CPM workflow, let's present three main scenario examples linked to the different kinds of users.
+
+
+EOPF-CPM provide abstract classes to help users to write algorithm with EO Object
+(:py:class:`~eopf.product.eo_product.EOProduct`, :py:class:`~eopf.product.eo_group.EOGroup`, :py:class:`~eopf.product.eo_variable.EOVariable`).
+
+
+
+The :ref:`eoproduct-user-guide` aims to get you using eopf EOProducts productively as quickly as possible.
+It is designed as an entry point for new users, and it provided an introduction to eopf cpm main concepts.
+
+The :ref:`developer-guide` describe how to start and develop ``eopf`` processor or plugins.
+
+If you are a contributor to this project, please read :ref:`contributing-guide` before starting.
+
+
+For a concrete example of processor implementation, you can access and run the s2 MSI L1 and s3 OLCI L2 prototypes on the following links:
+
+- **S2-MSI-L1 processor prototype**: `S2-MSI-L1  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_ (**caution:** to launch with eopf-cpm 1.4.0)
+- **S3-OLCI-L2 processor prototype**: `S3-OLCI-L2 <https://gitlab.eopf.copernicus.eu/proc-examples/s3-olci-l2-example/>`_ (**caution:** to launch with eopf-cpm 1.4.0)

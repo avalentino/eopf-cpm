@@ -1,11 +1,9 @@
 .. _installation:
 
-#####################
-How to use EOPF-CPM ?
-#####################
+#########################
+How to install EOPF-CPM ?
+#########################
 
-EOPF-CPM installation
-=====================
 
 Requirements
 ------------
@@ -29,12 +27,12 @@ Necessary OS packages
 ---------------------
 
 You will need the following os packages to be able to install eopf-cpm. Type the necessary commands on a shell if needed:
-
-  * apt-get update
-  * apt-get -y install pip git
-  * apt-get -y install libnetcdf-c++4-dev
-  * libgdal-dev
-
+.. code-block:: bash
+   
+   $ apt-get update
+   $ apt-get -y install pip git
+   $ apt-get -y install libnetcdf-c++4-dev
+   $ libgdal-dev
 
 
 Get Docker image
@@ -163,7 +161,7 @@ Once your virtual environment is created and activated, you can now install the 
 
 
 Installation by cloning the gitlab repository:
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 - Clone the gitlab repository:
 

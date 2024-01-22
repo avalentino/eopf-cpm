@@ -19,6 +19,14 @@ The main steps are:
 #. Reset your logging configuration
 #. A full code example
 #. Logging with Dask
+#. Use example
+
+
+Before starting, use the following import in your Python code to be able to use the eopf-cpm logging singleton:
+
+.. jupyter-execute::
+
+   from eopf.logging import EOLogging
 
 Generate your logging configuration file
 ---------------------------------------
@@ -35,13 +43,17 @@ By default, the EOLogging (singleton that you will instanciate in your code to s
 The default folder is ``<eopf_cpm_install_folder>/logging/conf/``. 
 
 - If you want to deactivate the use of the default configuration file (``<eopf_cpm_install_folder>/logging/conf/default.json``), 
-  use this line in your code::
+  use this line in your code:
    
-    EOLogging().disable_default_conf()
+  .. jupyter-execute::
 
-- To reactivate it use::
+     EOLogging().disable_default_conf()
 
-    EOLogging().enable_default_conf()
+- To reactivate it use:
+
+  .. jupyter-execute::
+
+     EOLogging().enable_default_conf()
 
 - If you want to change the default configuration folder, apply **one** of the following:
 
@@ -49,7 +61,14 @@ The default folder is ``<eopf_cpm_install_folder>/logging/conf/``.
     If your configuration contains the "logging_folder" parameter, this one will prevail on the default folder.
   * Use the following line in your Python code::
 
-        EOLogging().set_default_cfg_dir("/path/to/your/new/configuration/folder")
+    .. jupyter-execute::
+       :hide-output:
+       try:
+           # Use this line only
+          EOLogging().set_default_cfg_dir("/path/to/your/new/configuration/folder")
+
+       except Exception as e:
+           print(e)
 
   .. warning::
 
@@ -98,16 +117,32 @@ If you want to use an additional configuration file, apply the following steps:
 - You can now register/map your new logging configuration file(s). there is two ways to do it:
 
   * If you want to register one specific configuration file use the :py:meth:`~eopf.logging.log.EOLogging.register_cfg`::
-
-        EOLogging.register_cfg("log_cfg_name", "log_cfg_file_path.json")
+    
+    .. jupyter-execute::
+       
+       :hide-output:
+       try:
+           # Use this line only
+           EOLogging.register_cfg("log_cfg_name", "log_cfg_file_path.json")
+       except Exception as e:
+           print(e)
 
   * If you want to register all configurations files from your configuration folder, use :py:meth:`~eopf.logging.log.EOLogging.register_cfg_dir`::
             
-        EOLogging.register_cfg_dir("log_cfgs_directory_path")
-
+    .. jupyter-execute::
+       
+       :hide-output:
+       try:
+           # Use this line only
+           EOLogging.register_cfg_dir("log_cfgs_directory_path")
+       except Exception as e:
+           print(e)
+        
 - Check your mapped logging configurations by looking in the *config_dict* attribute of the  :py:class:`~eopf.logging.log.EOLogging`::
 
-        EOLogging().config_dict
+  .. jupyter-execute::    
+    
+     EOLogging().config_dict
 
 
 
@@ -117,11 +152,11 @@ Load and use your logging configuration in your code
 To use the logging configuration you previously created, apply the following steps:
 
 
-- First import the EOLogging object.
+- First import the EOLogging object (if not already done)
   **Remark:** :py:class:`~eopf.logging.log.EOLogging` is a singleton, no matter how many times one instantiates it you will get the same object.
 
   .. jupyter-execute::
-      :hide-output:
+     :hide-output:
 
       from eopf.logging import EOLogging
 
@@ -207,33 +242,6 @@ You can finally reset the logging configuration using:
     EOLogging().reset()
 
 
-A full code example
--------------------
-
-You can find below the code that sum up the main previous steps:
-
-.. code-block:: python
-
-    # Import EOLogging 
-    # Register your configuration file 
-    cfg_path = osp.join(PROTO_S2_PATH, "logging_conf", "logging_proto_s2_msi.json")
-    cfg_name = "proto_s2_msi"
-    
-    EOLogging().register_cfg(cfg_name, cfg_path)
-
-    # Get your logger when you need it
-    logger = EOLogging().get_logger(name="proto_s2_msi.radiometric")
-
-    # Use your logger
-    logger.info(f"img_curr_band {img_curr_band.shape}")
-    logger.error(f"Your error message")
-
-    # Reset your configuration
-    EOLogging().reset()
-
-You can also check `S2-MSI-L1 prototype  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_  for a concrete example of 
-logging is used.
-
 Logging with Dask
 -----------------
 
@@ -241,3 +249,10 @@ If you want to use Dask logging with EOPF-CPM, please use the dask.yaml logging 
 ``<eopf_cpm_install_folder>/logging/conf/dask.yaml``. 
 To use this logging configuration, you have to copy the latter to the ``*~/.config/dask*`` folder, or else where you store your Dask configuration
 files.
+
+
+Use example
+-----------
+
+You can also check `S2-MSI-L1 prototype  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_  for a concrete example of 
+eopf-cpm logging use.

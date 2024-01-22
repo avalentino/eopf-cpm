@@ -148,8 +148,6 @@ Write your new product on disk (zarr format)
 Open an existing product
 ------------------------
 
-TODO: changer morceaux de code
-
 - Let's now open the zarr product you have just written. Specify the right url (path to yout product) and the right store to use
   (here EOZarrStore)
   
@@ -165,7 +163,7 @@ TODO: changer morceaux de code
 
      try: 
          with EOProduct(name=input_product_id).open(storage_driver=EOZarrStore, url=input_dir, mode=eopf.common.constants.OpeningMode.OPEN) as new_eoproduct:
-             # You can now use you product
+            # You can now use you product
             new_eoproduct
 
      except Exception as e:
@@ -190,7 +188,7 @@ You first need to download the input data of this prototype: to do this, read se
   with many parameters but for now we're just going to edit it with the essential parameters, i.e. input data and output 
   paths. Once the paths are edited, you can run the snippet to generate a ``json`` file.
 
-  .. code-block:: python
+  .. <eopf_cpm_install_folder>/config/default/:: python
 
       import json
 
@@ -243,5 +241,6 @@ You first need to download the input data of this prototype: to do this, read se
      eopf trigger local joborder_s2_msi.json
 
   The S2-MSI-processor now runs for a few minutes. Once it has finished, you can retrieve the output product
-  on the path that you specified in the ``output_product`` field of the joborder.
+  on the path that you specified in the ``output_product`` field of the joborder. 
+  
   Now you know how to launch an existing processor !

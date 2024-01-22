@@ -11,5 +11,5 @@ examples that describe how to use orchestrate EOProcessor together using the Tri
    :maxdepth: 2
    :caption: EOProcessors orchestration guide summary
 
-   Triggering <triggering>
+   Triggering <triggering-usage>
    Intermediate Output - BreakPoint Object <breakpoint>

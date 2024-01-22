@@ -1,4 +1,4 @@
-.. _quickstart_index:
+.. _quickstart-index:
 
 ###########################
 Quickstart menu

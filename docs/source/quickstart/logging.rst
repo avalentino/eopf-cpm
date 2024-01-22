@@ -22,11 +22,18 @@ The main steps are:
 #. Use example
 
 
-Before starting, use the following import in your Python code to be able to use the eopf-cpm logging singleton:
+Before starting, define the necessary imports and variables:
 
 .. jupyter-execute::
-
+   
+   import os
+   from eopf.config.config import EOConfiguration
+   import os.path as osp
    from eopf.logging import EOLogging
+   
+   # Edit the following path
+   PATH_TO_EOPF  = osp.abspath(os.getcwd())
+   PATH_TO_CONFIG_FILES  = osp.abspath(os.path.join(os.getcwd(), 'docs','source','quickstart', 'demo'))
 
 Generate your logging configuration file
 ---------------------------------------
@@ -59,16 +66,14 @@ The default folder is ``<eopf_cpm_install_folder>/logging/conf/``.
 
   * Set the ``logging__folder`` variable in your EOPF-CPM configuration file (see :ref:`configuration` to create and edit EOPF configuration).
     If your configuration contains the "logging_folder" parameter, this one will prevail on the default folder.
-  * Use the following line in your Python code::
+  
+  * Use the following line in your Python code:
 
     .. jupyter-execute::
        :hide-output:
-       try:
-           # Use this line only
-          EOLogging().set_default_cfg_dir("/path/to/your/new/configuration/folder")
 
-       except Exception as e:
-           print(e)
+       # Use this line only
+       EOLogging().set_default_cfg_dir(osp.join(PATH_TO_EOPF, 'logging', 'conf'))
 
   .. warning::
 
@@ -78,23 +83,31 @@ The default folder is ``<eopf_cpm_install_folder>/logging/conf/``.
 Setup a basic configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-If you want to simply setup the root logger you can call :py:meth:`~eopf.logging.log.EOLogging.setup_basic_config`
+If you want to simply setup a basic logging configuration you can call :py:meth:`~eopf.logging.log.EOLogging.setup_basic_config` with the
+following:
 
-This doesn't deactivate the default configuration loading.
+.. jupyter-execute::
+
+   from logging import INFO
+   EOLogging().setup_basic_config(level=INFO, format=None, file="default_log_file.log")
+
+** Remark:** this doesn't prevent loading the default eopf-cpm configuration.
 
 Loading other log configurations
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 If you want to use an additional configuration file, apply the following steps:
 
-- First create a new *.json* (only supported format) logging file(s) in your logging folder (default folder is 
+- First create a new ``.json`` or ``.yml`` logging file(s) in your logging folder (default folder is 
   ``<eopf_cpm_install_folder>/logging/conf/default.json``, otherwise use the logging folder you previously configured).
   
-- Create your logging configuration in this new *.json* file. To do it, you have to respect the following rules:
+- Create your logging configuration in this new ``.json`` (or ``.yml``) file. To do it, you have to respect the following rules:
   
-  * The format of the messages written in log files should be as given below:
+  * The format of the messages written in log files should respect the 
+    :ref:`Python logging convention <https://docs.python.org/3/library/logging.config.html>`. 
+    An example of logging format is given below:
 
-    .. code-block:: python
+    .. code-block:: json
 
         format = "%(asctime)s : %(levelname)s : %(module)s : %(funcName)s : %(lineno)d : (Process Details : (%(process)d, %(processName)s), Thread Details : (%(thread)d, %(threadName)s))\nLog : %(message)s"
         datefmt = "%Y-%m-%d %H:%M:%S"
@@ -108,37 +121,29 @@ If you want to use an additional configuration file, apply the following steps:
         
   You can find an example of logging configuration in the file logging_conf/logging_proto_s2_msi.json 
   of the `S2-MSI-L1 prototype  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_
-  
-
-  If you need more information on how to create your own logging configurations, please visit
-  https://docs.python.org/3/library/logging.config.html. We remind that only *.json* format is supported.
-
 
 - You can now register/map your new logging configuration file(s). there is two ways to do it:
 
-  * If you want to register one specific configuration file use the :py:meth:`~eopf.logging.log.EOLogging.register_cfg`::
+  * If you want to register one specific configuration file use the :py:meth:`~eopf.logging.log.EOLogging.register_cfg`:
     
     .. jupyter-execute::
-       
        :hide-output:
-       try:
-           # Use this line only
-           EOLogging.register_cfg("log_cfg_name", "log_cfg_file_path.json")
-       except Exception as e:
-           print(e)
 
-  * If you want to register all configurations files from your configuration folder, use :py:meth:`~eopf.logging.log.EOLogging.register_cfg_dir`::
+        # Use this line only
+        EOLogging.register_cfg("log_cfg_name", "log_cfg_file_path.json")
+
+  * If you want to register all configurations files from your configuration folder, use :py:meth:`~eopf.logging.log.EOLogging.register_cfg_dir`:
             
     .. jupyter-execute::
-       
        :hide-output:
+
        try:
            # Use this line only
            EOLogging.register_cfg_dir("log_cfgs_directory_path")
        except Exception as e:
            print(e)
         
-- Check your mapped logging configurations by looking in the *config_dict* attribute of the  :py:class:`~eopf.logging.log.EOLogging`::
+- Check your mapped logging configurations by looking in the *config_dict* attribute of the  :py:class:`~eopf.logging.log.EOLogging`:
 
   .. jupyter-execute::    
     

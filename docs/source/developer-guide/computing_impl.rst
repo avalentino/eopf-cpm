@@ -297,7 +297,8 @@ Create your processing units and processing steps
             process_variable_unit = ProcessVariablesUnit()
             final_data = process_variable_unit.run(rechunked_data)
             return final_data
-    
+  
+  
   The structure of your processor is ready: let's now launch it !
 
 
@@ -321,8 +322,7 @@ Once the processor stopped, you can naviguate in the output product and check th
 
 Your first processor is now working !
 
-
-Orchestrate your processor with the ``triggering`` functionnality
+The next step is to orchestrate your new processor using the eopf-cpm :ref:`triggering <triggering-usage>` functionality.
 
 
 Examples

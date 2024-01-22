@@ -20,10 +20,9 @@ Before starting, define the necessary import and variables:
    import os
    from eopf.config.config import EOConfiguration
    import os.path as osp
-   from pathlib import Path
 
    # Edit the following path
-   PATH_TO_EOPF_CPM  = osp.abspath(os.path.join(os.getcwd(), 'docs','source','quickstart'))
+   PATH_TO_CONFIG_FILES  = osp.abspath(os.path.join(os.getcwd(), 'docs','source','quickstart', 'demo'))
 
 Create/edit your configuration files
 ------------------------------------
@@ -133,7 +132,7 @@ There are several ways to do it:
      .. jupyter-execute::
         
         # Edit the path to your configuration file
-        EOConfiguration().load_file(osp.join(PATH_TO_EOPF_CPM,"demo","conf_s2_msi_expert.toml"))
+        EOConfiguration().load_file(osp.join(PATH_TO_CONFIG_FILES,"conf_s2_msi_expert.toml"))
 
 #. **Use any dictionary with the load_dict method:** 
 
@@ -181,7 +180,7 @@ your access information to the s3 bucket. To do this, apply the following steps:
      }
 
   The ``common`` term is an alias that is used to identify this bucket and to recover the secret information (you can change the name of this alias): 
-  this alias will then be used later in the triggering functionality (:ref:`triggering-usage`) that allows to chain the different components of a processor.
+  this alias will then be used later in the triggering functionality (:ref:`triggering <triggering-usage>`) that allows to chain the different components of a processor.
 
 
 - In your Python code, load a secret file in the configuration you have to launch the following command:
@@ -189,7 +188,7 @@ your access information to the s3 bucket. To do this, apply the following steps:
   .. jupyter-execute::
      
      # Edit the path to your secret file
-     EOConfiguration().load_secret_file(osp.join(PATH_TO_EOPF_CPM, "demo", "secrets.json"))
+     EOConfiguration().load_secret_file(osp.join(PATH_TO_CONFIG_FILES, "secrets.json"))
   
   Your secrets information are now loaded in EOPF-CPM configuration.
 
@@ -211,7 +210,7 @@ configuration file, use the following:
 .. jupyter-execute::
    :hide-output:
 
-       EOConfiguration().load_file(osp.join(PATH_TO_EOPF_CPM,"demo","conf_s2_msi_expert.toml"))
+   EOConfiguration().load_file(osp.join(PATH_TO_CONFIG_FILES,"conf_s2_msi_expert.toml"))
 
 
 **Retrieving parameters:**

@@ -894,7 +894,6 @@ def test_eop_attrs(product_path: str, map_path: str, optional_attrs: List[str]):
     from typing import Any, Dict
 
     def recurse_over_dict(d: Dict[str, Any], cur_path: str = "", path_list=[]):
-
         if isinstance(d, list):
             for i, _ in enumerate(d):
                 sub_path = cur_path + "/" + str(i)

@@ -26,7 +26,6 @@ def renderer(template_name: str, **parameters: Any) -> str:
     """
 
     def human_readable_attrs(value: dict[str, Any]) -> str:
-
         # Create a copy of dictionary to be printed, but remove keys that should not be displayed.
         # Do not modify directly on <<value>> since it's used for eo_variable.attrs.
         printable_dict = copy.deepcopy(value)

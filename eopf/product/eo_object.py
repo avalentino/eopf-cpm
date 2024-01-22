@@ -27,7 +27,7 @@ DIMENSIONS_NAME = zarr.DIMENSION_KEY
 
 class EOObject(EOAbstract):
     """Abstract class implemented by EOGroup and EOVariable.
-    Provide local attributes, and both local and inherited coordinates.
+    Provide local attributes, and both local and inherited coordinates_dict.
     Implement product affiliation and path access.
 
     Parameters
@@ -99,16 +99,16 @@ class EOObject(EOAbstract):
         self._dirty = True
 
     @property
-    def coordinates(self) -> MappingProxyType[str, "EOObject"]:
+    def coordinates_dict(self) -> MappingProxyType[str, "EOObject"]:
         """MappingProxyType[str, "EOObject"]: Coordinates defined by this object"""
         if self.parent is None:
             warnings.warn("Coordinates can't be retrieved from an EOObject outside an EOProduct")
             return MappingProxyType({})
-        coords_group = self.product.coordinates.get("/")
+        coordinate_product_group = self.product["coordinates"]
         # Product has no coordinates group ?
-        if coords_group is None:
+        if coordinate_product_group is None:
             return MappingProxyType({})
-        coords_list = coords_group._find_by_dim(self.dims)
+        coords_list = coordinate_product_group._find_by_dim(self.dims)
         return MappingProxyType({coord.path: coord for coord in coords_list})
 
     @property

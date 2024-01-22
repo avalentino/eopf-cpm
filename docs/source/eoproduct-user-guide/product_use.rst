@@ -150,10 +150,10 @@ The group coordinates is so called because all its variables can be associated t
     olci_l1.add_variable('coordinates/image_grid/latitude',data=lat,dims=('rows','columns')) # dimensions names are the same as for oa01_radiance
     olci_l1.add_variable('coordinates/image_grid/longitude',data=lon,dims=('rows','columns'))
     # check if lat/lon coordinates are now linked to the oa01_radiance variable
-    print(f"oa01_radiance.coordinates :\n\t {oa01_radiance.coordinates}" )
+    print(f"oa01_radiance.coordinates :\n\t {oa01_radiance.coordinates_dict}" )
     # create a new variable with the same shape as oa01_radiance but with different dimensions names
     oa02_radiance = olci_l1.add_variable("measurements/image/oa02_radiance", data = data, attrs = attrs)
-    print(f"\noa02_radiance.coordinates :\n\t {oa02_radiance.coordinates}" )
+    print(f"\noa02_radiance.coordinates :\n\t {oa02_radiance.coordinates_dict}" )
     # check it by exploring the olci_l1 product tree
     olci_l1
 
@@ -164,7 +164,7 @@ The group coordinates is so called because all its variables can be associated t
     #let's assign the right dimensions names to the oa02_radiance variable
     oa02_radiance.assign_dims(('rows','columns'))
     #check if lat/lon are now becoming coordinates of oa02_radiance
-    print(f"oa02_radiance.coordinates :\n\t {oa02_radiance.coordinates}" )
+    print(f"oa02_radiance.coordinates :\n\t {oa02_radiance.coordinates_dict}" )
 
 | **Adding/Retrieving EOVariables using short_names**
 .. _product_use:

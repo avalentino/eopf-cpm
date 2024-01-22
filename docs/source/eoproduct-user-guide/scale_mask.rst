@@ -33,5 +33,5 @@ Default behaviour for EOVariable is to encode and mask data when such attributes
 Default behaviour for stores/accessors is to provide an encoded data upon reading and decoded upon writing.
 However the user has the capability to change the default behaviour in two ways:
 - via the "EOConfiguration", where one can globally turn on or off the scaling and masking via "product__mask_apply" and "product__scale_apply", on by default.
-- via mappings, where the user can individually add or remove scalling and masking attributes.
+- via mappings, where the user can individually add or remove scaling and masking attributes.
 - via the "scale_apply" and "mask_apply" parameter of scaling and masking functions, needs code changes.

@@ -24,7 +24,10 @@ class TestAbstractProcessStep(EOProcessingStep):
     __test__ = False
 
     def apply(
-        self, *inputs: np.ndarray[Any, np.dtype[Any]], dtype: DTypeLike = float, **kwargs: Any
+        self,
+        *inputs: np.ndarray[Any, np.dtype[Any]],
+        dtype: DTypeLike = float,
+        **kwargs: Any,
     ) -> np.ndarray[Any, np.dtype[Any]]:
         ...
 
@@ -159,7 +162,11 @@ def test_maps_processing_step(
     with mock.patch(f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply") as mock_func:
         mock_func.side_effect = lambda *x: sum(x)
         ret_val = da.map_blocks(
-            processing_step.apply, *dasks_arrays, dtype=float, meta=np.array((), dtype=float), **kwargs
+            processing_step.apply,
+            *dasks_arrays,
+            dtype=float,
+            meta=np.array((), dtype=float),
+            **kwargs,
         ).compute()
     assert isinstance(ret_val, np.ndarray)
     assert all(isinstance(i, np.ndarray) for i in mock_func.call_args.args)

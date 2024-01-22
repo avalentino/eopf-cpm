@@ -1,5 +1,5 @@
 import warnings
-from types import MappingProxyType, TracebackType
+from types import TracebackType
 from typing import (
     TYPE_CHECKING,
     Any,
@@ -339,19 +339,6 @@ class EOProduct(EOGroup):
                 self[node_path] = self[node_path].compute()  # type: ignore
 
         _recursive_load([""])
-
-    @property
-    def coordinates(self) -> MappingProxyType[str, "EOObject"]:
-        """EOGroup: Coordinates mandatory group"""
-        coords = self["coordinates"]
-
-        if not isinstance(coords, EOGroup):  # pragma: no cover (theorically impossible)
-            if self._strict:
-                raise InvalidProductError("coordinates must be defined at product level and must be an EOGroup")
-            else:
-                warnings.warn("No coordinate group in product. Returning a placeholder group.")
-                return MappingProxyType({"/": EOGroup()})
-        return MappingProxyType({"/": coords})
 
     def is_valid(self) -> bool:
         """Check if the product is a valid eopf product

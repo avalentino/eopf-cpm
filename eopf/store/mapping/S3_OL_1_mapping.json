@@ -165,7 +165,6 @@
             },
             "attributes": {
                 "fill_value": 9999,
-
                 "coordinates": "latitude longitude",
                 "long_name": "detector index for each pixel",
                 "short_name": "detector_index",
@@ -188,7 +187,6 @@
             "attributes": {
                 "fill_value": 9999,
                 "long_name": "elapsed time since 01 Jan 2000 00:00:00 as time stamp for each row",
-
                 "standard_name": "time",
                 "units": "microseconds",
                 "short_name": "row_time",
@@ -2818,7 +2816,6 @@
                 }
             },
             "attributes": {
-
                 "fill_value": -1.0,
                 "coordinates": "pressure_level tp_latitude tp_longitude",
                 "long_name": "air temperature vertical profile",
@@ -2865,7 +2862,6 @@
             "attributes": {
                 "fill_value": 999,
                 "coordinates": "wind_vector_dim tp_latitude tp_longitude",
-
                 "long_name": "horizontal wind vector at 10m altitude",
                 "short_name": "horizontal_wind",
                 "dimensions": "wind_vector_dim tp_rows tp_columns",
@@ -2921,7 +2917,6 @@
                 }
             },
             "attributes": {
-
                 "fill_value": -1.0,
                 "coordinates": "tp_latitude tp_longitude",
                 "long_name": "vector of reference pressure levels",
@@ -3036,7 +3031,6 @@
                 ]
             },
             "attributes": {
-
                 "fill_value": -1.0,
                 "long_name": "OLCI bandwidth (Full Width at Half Maximum)",
                 "short_name": "fwhm",
@@ -3058,7 +3052,6 @@
                 ]
             },
             "attributes": {
-
                 "fill_value": -32768,
                 "long_name": "resampling along-track frame offset",
                 "short_name": "frame_offset",
@@ -3106,7 +3099,6 @@
                 "short_name": "relative_spectral_covariance",
                 "dimensions": "bands bands",
                 "dtype": "<f4"
-
             }
         },
         {

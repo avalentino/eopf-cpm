@@ -194,7 +194,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     # docstr-coverage: inherited
     @property
     def coords(self) -> ValuesView[Any]:
-        return self.coordinates.values()
+        return self.coordinates_dict.values()
 
     @property
     def chunksizes(self) -> Mapping[Any, tuple[int, ...]]:
@@ -644,7 +644,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             carried out.
             One of indexers or indexers_kwargs must be provided.
         drop : bool, optional
-            If ``drop=True``, drop coordinates variables indexed by integers
+            If ``drop=True``, drop coordinates_dict variables indexed by integers
             instead of making them scalar.
         missing_dims : {"raise", "warn", "ignore"}, default: "raise"
             What to do if dimensions that should be selected from are not present in the
@@ -745,7 +745,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             matches. The values of the index at the matching locations must
             satisfy the equation ``abs(index[indexer] - target) <= tolerance``.
         drop : bool, optional
-            If ``drop=True``, drop coordinates variables in `indexers` instead
+            If ``drop=True``, drop coordinates_dict variables in `indexers` instead
             of making them scalar.
         **indexers_kwargs : {dim: indexer, ...}, optional
             The keyword arguments form of ``indexers``.
@@ -756,8 +756,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         obj : EOVariable
             A new EOVariable with the same contents as this EOVariable, except the
             data and each dimension is indexed by the appropriate indexers.
-            If indexer EOVariables have coordinates that do not conflict with
-            this object, then these coordinates will be attached.
+            If indexer EOVariables have coordinates_dict that do not conflict with
+            this object, then these coordinates_dict will be attached.
             In general, each array's data will be a view of the array's data
             in this EOVariable, unless vectorized indexing was triggered by using
             an array indexer, in which case the data will be a copy.
@@ -929,10 +929,10 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     def __str__(self) -> str:
         from .eo_object import DIMENSIONS_NAME
 
-        if self.coordinates:
-            coordinates = "\n".join(["Coordinates:", *map(lambda x: f"    {x}", self.coordinates.keys())])
+        if self.coordinates_dict:
+            coordinates_list = "\n".join(["Coordinates:", *map(lambda x: f"    {x}", self.coordinates_dict.keys())])
         else:
-            coordinates = ""
+            coordinates_list = ""
         attrs = [f"    {key}: {value}" for key, value in self.attrs.items() if key != DIMENSIONS_NAME]
         if attrs:
             attributes = "\n".join(["Attributes:", *attrs])
@@ -943,7 +943,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
                 f"<eopf.product.EOVariable {self.path}>",
                 "Data:",
                 f"    {self._data.data}",
-                *filter(lambda x: x != "", [coordinates, attributes]),
+                *filter(lambda x: x != "", [coordinates_list, attributes]),
             ],
         )
 

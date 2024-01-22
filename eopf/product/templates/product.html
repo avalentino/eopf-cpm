@@ -37,7 +37,7 @@
     {% endif %}
     {% if "coordinates" in product %}
         <li class="eopf-section-item">
-            {% with group=product.coordinates.get("/"), class_name="coords" %}
+            {% with group=product.coordinates, class_name="coords" %}
                 {% include "group.html" %}
             {% endwith %}
         </li>

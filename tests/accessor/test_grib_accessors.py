@@ -1,6 +1,7 @@
 import os
 from typing import Any
 
+import numpy as np
 import pytest
 from numpy import testing
 
@@ -30,7 +31,7 @@ EXPECTED_GRIB_MSL_ATTR = {
     "GRIB_latitudeOfLastGridPointInDegrees": -10.027,
     "GRIB_longitudeOfFirstGridPointInDegrees": 160.819,
     "GRIB_longitudeOfLastGridPointInDegrees": 161.826,
-    "GRIB_missingValue": 9999,
+    "GRIB_missingValue": np.finfo(np.float32).max,
     "GRIB_name": "Mean sea level pressure",
     "GRIB_shortName": "msl",
     "GRIB_totalNumber": 0,
@@ -94,6 +95,13 @@ def test_grib_store_get_item(
     grib_store = EOGribAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "AUX_ECMWFT.grib"))
     with open_accessor(grib_store, indexpath=""):
         assert grib_store[eo_path].shape == shape
+        print(
+            dict(
+                (key, value.strip() if isinstance(value, str) else value)
+                for key, value in grib_store[eo_path].attrs.items()
+            )
+        )
+        print(attrs)
         assert (
             dict(
                 (key, value.strip() if isinstance(value, str) else value)

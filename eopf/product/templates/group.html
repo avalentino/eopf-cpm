@@ -44,7 +44,7 @@
             </label>
             <div class='eopf-section-details'>
                 <dl class='eopf-attrs'>
-                    {% with coordinates=obj.coordinates %}
+                    {% with coordinates=obj.coordinates_dict %}
                         {% for name, value in coordinates.items() %}
                             <dt>
                                 <span>{{name}}</span>

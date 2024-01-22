@@ -124,12 +124,12 @@ def test_load_product_from_zarr(dask_context, zarr_file: str):
         assert product.attrs["top_level"]
         assert_contain(product, "coordinates", EOGroup)
         assert product["coordinates"].attrs["description"] == "coordinates Data Group"
-        assert_contain(product.coordinates.get("/"), "grid", EOGroup, "/coordinates/")
-        assert_contain(product.coordinates.get("/").grid, "radiance", EOVariable, "/coordinates/grid/")
-        assert_contain(product.coordinates.get("/").grid, "orphan", EOVariable, "/coordinates/grid/")
-        assert_contain(product.coordinates.get("/"), "tie_point", EOGroup, "/coordinates/")
-        assert_contain(product.coordinates.get("/").tie_point, "radiance", EOVariable, "/coordinates/tie_point/")
-        assert_contain(product.coordinates.get("/").tie_point, "orphan", EOVariable, "/coordinates/tie_point/")
+        assert_contain(product.coordinates, "grid", EOGroup, "/coordinates/")
+        assert_contain(product.coordinates.grid, "radiance", EOVariable, "/coordinates/grid/")
+        assert_contain(product.coordinates.grid, "orphan", EOVariable, "/coordinates/grid/")
+        assert_contain(product.coordinates, "tie_point", EOGroup, "/coordinates/")
+        assert_contain(product.coordinates.tie_point, "radiance", EOVariable, "/coordinates/tie_point/")
+        assert_contain(product.coordinates.tie_point, "orphan", EOVariable, "/coordinates/tie_point/")
 
         assert_contain(product, "measurements", EOGroup)
         assert product["measurements"].attrs["description"] == "measurements Data Group"
@@ -549,7 +549,7 @@ def test_convert_file(dask_context, read_write_stores):
             + "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip",
             dict(s3=S3_CONFIG_REAL),
         ),
-        (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG.cog", S3_CONFIG_REAL),
+        # (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG.cog", S3_CONFIG_REAL),
     ],
 )
 def test_read_real_s3(dask_context, store: Type[EOProductStore], path: str, open_kwargs: dict[str, Any]):

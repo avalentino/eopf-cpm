@@ -1578,7 +1578,7 @@
         },
         {
             "short_name": "ndvi",
-            "target_path": "/conditions/ancilliary/ndvi",
+            "target_path": "/conditions/auxiliary/ndvi",
             "source_path": "LST_ancillary_ds.nc:NDVI",
             "item_format": "netcdf",
             "parameters": {
@@ -1609,7 +1609,7 @@
         },
         {
             "short_name": "tcwv",
-            "target_path": "/conditions/ancilliary/tcwv",
+            "target_path": "/conditions/auxiliary/tcwv",
             "source_path": "LST_ancillary_ds.nc:TCWV",
             "item_format": "netcdf",
             "parameters": {
@@ -1641,7 +1641,7 @@
         },
         {
             "short_name": "biome",
-            "target_path": "/conditions/ancilliary/biome",
+            "target_path": "/conditions/auxiliary/biome",
             "source_path": "LST_ancillary_ds.nc:biome",
             "item_format": "netcdf",
             "parameters": {
@@ -1698,7 +1698,7 @@
         },
         {
             "short_name": "validation",
-            "target_path": "/conditions/ancilliary/validation",
+            "target_path": "/conditions/auxiliary/validation",
             "source_path": "LST_ancillary_ds.nc:validation",
             "item_format": "netcdf",
             "parameters": {
@@ -1722,7 +1722,7 @@
         },
         {
             "short_name": "fraction",
-            "target_path": "/conditions/ancilliary/fraction",
+            "target_path": "/conditions/auxiliary/fraction",
             "source_path": "LST_ancillary_ds.nc:fraction",
             "item_format": "netcdf",
             "parameters": {
@@ -3285,7 +3285,6 @@
                     "detector_temperature_max": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:temperatureSummary/slstr:temperature[@element='S9_Detector']/slstr:max)"
                 }
             },
-
             "absolute_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:passNumber)",
             "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
             "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",

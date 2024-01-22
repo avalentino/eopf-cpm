@@ -144,7 +144,6 @@ class EONetCDFAccessor(EOAccessor):
         return pathlib.Path(file_path).suffix in [".nc"]
 
     def _open_with_netcdf4py(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
-
         url = self.url
 
         sub_store: EOAccessor = EONetCDFAccessorNCpy(url)
@@ -512,7 +511,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         if self.is_group(key):
             return EOGroup(attrs=attrs)
         raw_eovar = EOVariable(data=obj[:], attrs=attrs, dims=obj.dimensions)
-        # manually apply msk and scalling
+        # manually apply msk and scaling
         # is equivalent to netcdf default mask_and_scale behaviour.
         return raw_eovar
 
@@ -632,7 +631,11 @@ class EONetCDFAccessorNCpy(EOAccessor):
 
     # docstr-coverage: inherited
     def open(
-        self, mode: OpeningMode = OpeningMode.OPEN, mask_apply: bool = True, scale_apply: bool = True, **kwargs: Any
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        mask_apply: bool = True,
+        scale_apply: bool = True,
+        **kwargs: Any,
     ) -> "EOAccessor":
         super().open()
         if self.url.startswith("s3:"):

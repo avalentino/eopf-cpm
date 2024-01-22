@@ -34,7 +34,6 @@ from eopf.store.netcdf import EONetCDFStore
 from eopf.store.store_factory import EOStoreFactory
 
 if TYPE_CHECKING:  # pragma: no cover
-
     from eopf.product import EOVariable
     from eopf.product.eo_object import EOObject
 
@@ -45,7 +44,6 @@ warnings.filterwarnings("ignore", category=rasterio.errors.NotGeoreferencedWarni
 
 @EOStoreFactory.register_store("cogs")
 class EOCogStore(EOProductStore):
-
     URL_VALIDITY_DESCRIPTION = "filename with .cog or .cog.zip extension"
     PRODUCT_VALIDITY_DESCRIPTION = "Folder with .cog extension of file with .cog.zip extension"
 
@@ -184,7 +182,6 @@ class EOCogStore(EOProductStore):
 
 
 class EOCogStoreCloud(EOProductStore):
-
     URL_VALIDITY_DESCRIPTION = "filename with .cog or .cog.zip extension"
     PRODUCT_VALIDITY_DESCRIPTION = "Folder with .cog extension of file with .cog.zip extension"
 
@@ -244,7 +241,10 @@ class EOCogStoreCloud(EOProductStore):
         else:
             # For standard storage, opened with a hasable dict.
             self._fsspec_handle = fsspec.open(
-                self.url, mode.value.file_opening_mode, **self._storage_options, use_ssl=False
+                self.url,
+                mode.value.file_opening_mode,
+                **self._storage_options,
+                use_ssl=False,
             )
         # Get mapper
         self._mapper = self._fsspec_handle.fs.get_mapper(self._fsspec_handle.path)
@@ -567,7 +567,7 @@ class EOCogStoreLOCAL(EOProductStore):
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
         """
-        This metod is used to write an EOObject
+        This method is used to write an EOObject
 
         Parameters
         ----------
@@ -960,7 +960,7 @@ class EOCogStoreLOCAL(EOProductStore):
 
     def _write_eov(self, value: "EOVariable", output_dir: pathlib.Path, var_name: str) -> None:
         """
-        This metod is used to write an EOVariable to cog or netcdf format.
+        This method is used to write an EOVariable to cog or netcdf format.
 
         Parameters
         ----------
@@ -985,7 +985,7 @@ class EOCogStoreLOCAL(EOProductStore):
 
     def read_eov(self, file: Path, eov_name: str) -> Union[xarray.DataArray, "EOVariable"]:
         """
-        This metod is used to read a file and return it as rasterio dataset.
+        This method is used to read a file and return it as rasterio dataset.
 
         Parameters
         ----------
@@ -1040,7 +1040,7 @@ class EOCogStoreLOCAL(EOProductStore):
 
     def read_attrs(self, dir_path: Path) -> dict[str, Any]:
         """
-        This metod is used to read json attributes of an EOGroup.
+        This method is used to read json attributes of an EOGroup.
 
         Parameters
         ----------
@@ -1060,7 +1060,7 @@ class EOCogStoreLOCAL(EOProductStore):
 
     def _read_dir(self, dir_path: Path) -> "EOObject":
         """
-        This metod is used to create and EOGroup at a given path.
+        This method is used to create and EOGroup at a given path.
 
         Parameters
         ----------

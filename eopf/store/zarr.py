@@ -197,7 +197,8 @@ class EOZarrStore(EOProductStore):
                     return False
             else:
                 if not file_utils.is_dir(file_path, **dict_storage) or not file_utils.exists(
-                    os.path.join(file_path, ".zattrs"), **dict_storage
+                    os.path.join(file_path, ".zattrs"),
+                    **dict_storage,
                 ):
                     return False
             # No reason found not to be able to read it

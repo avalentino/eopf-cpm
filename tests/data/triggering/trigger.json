@@ -1,13 +1,17 @@
 {
-    "breakpoints": [{
-        "related_unit": "test_abstract_processor",
-        "break_mode": "s"
-    }],
+    "breakpoints": [
+        {
+            "related_unit": "test_abstract_processor",
+            "break_mode": "s"
+        }
+    ],
     "workflow": {
         "module": "tests.computing.test_abstract",
         "processing_unit": "TestAbstractProcessor",
         "name": "test_abstract_processor",
-        "inputs": ["OLCI"],
+        "inputs": [
+            "OLCI"
+        ],
         "parameters": {
             "variables_paths": [
                 "/measurements/image/oa01_radiance",
@@ -26,12 +30,14 @@
     },
     "I/O": {
         "modification_mode": "newproduct",
-        "inputs_products": [{
-            "id": "OLCI",
-            "path": "input.SAFE",
-            "store_type": "safe",
-            "store_params": {}
-        }],
+        "inputs_products": [
+            {
+                "id": "OLCI",
+                "path": "input.SAFE",
+                "store_type": "safe",
+                "store_params": {}
+            }
+        ],
         "output_product": {
             "id": "output",
             "path": "output.zarr",
@@ -39,7 +45,7 @@
             "store_params": {}
         }
     },
-    "dask_context":{
+    "dask_context": {
         "cluster_type": "local",
         "cluster_config": {},
         "client_config": {}

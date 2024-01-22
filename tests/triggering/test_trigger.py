@@ -238,7 +238,7 @@ def test_extract_payload(trigger_class, payload):
     ) = trigger_class.extract_from_payload(payload)
     if isinstance(processing_unit, EOProcessorWorkFlow):
         units_classes, parameters = zip(
-            *[(unit["processing_unit"], unit.get("parameters", {})) for unit in payload["workflow"]]
+            *[(unit["processing_unit"], unit.get("parameters", {})) for unit in payload["workflow"]],
         )
         assert all(
             (unit.processing_unit.__class__.__name__ in units_classes and unit.parameters in parameters)

@@ -6,7 +6,6 @@ from eopf.logging.log import EOLogging
 
 
 class EOAccessorFactory:
-
     item_formats: dict[str, Type[EOAccessor]] = dict()
     accessor_types: set[Type[EOAccessor]] = set()
 

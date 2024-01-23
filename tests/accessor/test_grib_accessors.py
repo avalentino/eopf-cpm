@@ -99,7 +99,7 @@ def test_grib_store_get_item(
             dict(
                 (key, value.strip() if isinstance(value, str) else value)
                 for key, value in grib_store[eo_path].attrs.items()
-            )
+            ),
         )
         print(attrs)
         assert (

@@ -27,8 +27,9 @@ Necessary OS packages
 ---------------------
 
 You will need the following os packages to be able to install eopf-cpm. Type the necessary commands on a shell if needed:
+
 .. code-block:: bash
-   
+
    $ apt-get update
    $ apt-get -y install pip git
    $ apt-get -y install libnetcdf-c++4-dev

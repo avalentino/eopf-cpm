@@ -27,7 +27,7 @@ Scaling/unscaling and masking can also be applied manually by the user, via call
 
 
 Default behaviour
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
 
 Default behaviour for EOVariable is to encode and mask data when such attributes are present.
 Default behaviour for stores/accessors is to provide an encoded data upon reading and decoded upon writing.

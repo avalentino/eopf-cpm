@@ -16,13 +16,13 @@ The main steps are:
 Before starting, define the necessary import and variables:
 
 .. jupyter-execute::
-   
+
    import os
-   from eopf.config.config import EOConfiguration
    import os.path as osp
+   from eopf.config.config import EOConfiguration
 
    # Edit the following path
-   PATH_TO_CONFIG_FILES  = osp.abspath(os.path.join(os.getcwd(), 'docs','source','quickstart', 'demo'))
+   PATH_TO_YOUR_CONFIG_FILES  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'source', 'quickstart', 'demo'))
 
 Create/edit your configuration files
 ------------------------------------
@@ -40,7 +40,7 @@ Here are some examples of parameters you can find in a configuation file:
 - ...
 
 All these parameters must be entered in a configuration file (with the  ``TOML``, ``INI`` or ``JSON`` extension).
-EOPF-CPM provides a default configuration file located in path ``<eopf_cpm_install_folder>/config/default/eopf.toml``. 
+EOPF-CPM provides a default configuration file located in path ``<eopf_cpm_install_folder>/config/default/eopf.toml``.
 This is what the file looks like::
 
     # Example TOML Configuration File
@@ -80,23 +80,23 @@ You can find here a few rules on how to write input parameters in a new configur
 Set an additional configuration files
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The default configuration file ``eopf.toml`` will always be loaded, but you can choose to add your own configurations. 
+The default configuration file ``eopf.toml`` will always be loaded, but you can choose to add your own configurations.
 There are several ways to do it:
 
 #. **Use an additional configuration file**
-   
-   You can create a new  ``TOML``, ``INI`` or ``JSON`` configuration file and register it to the configuration module with the load_file 
-   method. For example in the  `S2-MSI-L1 prototype  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_, we defined a 
-   basic configuration file (``eopf_conf/conf_s2_msi_basic.toml``) to define all common parameters for an eopf-cpm application (e.g. general 
-   parameters on the application, logging,...) and an expert/technical configuration file (``eopf_conf/conf_s2_msi_expert.toml``) to define 
-   all technical parameters which are specific to the implemented processors or to the products you want to use (for example in the s2 prototype,
-   we defined technical spectral band parameters: ``band_name``, ``band_vertical_resolution``,``band_horizontal_resolution``,...). 
 
-   To create an additional configuration file: 
+   You can create a new  ``TOML``, ``INI`` or ``JSON`` configuration file and register it to the configuration module with the load_file
+   method. For example in the  `S2-MSI-L1 prototype  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_, we defined a
+   basic configuration file (``eopf_conf/conf_s2_msi_basic.toml``) to define all common parameters for an eopf-cpm application (e.g. general
+   parameters on the application, logging,...) and an expert/technical configuration file (``eopf_conf/conf_s2_msi_expert.toml``) to define
+   all technical parameters which are specific to the implemented processors or to the products you want to use (for example in the s2 prototype,
+   we defined technical spectral band parameters: ``band_name``, ``band_vertical_resolution``,``band_horizontal_resolution``,...).
+
+   To create an additional configuration file:
 
    * Create a new ``TOML``, ``INI`` or ``JSON`` file inside your configuration folder (by default ``<eopf_cpm_install_folder>/config``)
      You can find below an example of how to set a parameter in such files:
-     
+
      - ``INI`` file
 
        .. code-block:: ini
@@ -128,23 +128,23 @@ There are several ways to do it:
         band_horizontal_resolution = [20, 10, 10, 10, 20, 20, 20, 10, 20, 20, 20, 20, 20]
 
    * Register the configuration in the code with the following command:
-      
-     .. jupyter-execute::
-        
-        # Edit the path to your configuration file
-        EOConfiguration().load_file(osp.join(PATH_TO_CONFIG_FILES,"conf_s2_msi_expert.toml"))
 
-#. **Use any dictionary with the load_dict method:** 
+     .. jupyter-execute::
+
+        # Edit the path to your configuration file
+        EOConfiguration().load_file(osp.join(PATH_TO_YOUR_CONFIG_FILES,"conf_s2_msi_expert.toml"))
+
+#. **Use any dictionary with the load_dict method:**
 
    Any additional configuration dictionary can be registered like that:
 
    .. jupyter-execute::
-     
+
       EOConfiguration().load_dict({"logging" : {"level":"DEBUG"}}) # Use this line only
 
-#. **Use environment variable:** 
+#. **Use environment variable:**
 
-   You can also set a configuration parameter using an environment variable by setting the variable 
+   You can also set a configuration parameter using an environment variable by setting the variable
    name in upper case and prefixing it with ``EOPF_``. For example if you want to set a new variable ``logging_level``, set the following environment
    variable:
 
@@ -159,10 +159,10 @@ There are several ways to do it:
 Set your secret file
 ~~~~~~~~~~~~~~~~~~~~
 
-If you are using a S3 bucket to store your data (for instance your products), you can store and load your secret data such as 
+If you are using a S3 bucket to store your data (for instance your products), you can store and load your secret data such as
 your access information to the s3 bucket. To do this, apply the following steps:
 
-- Create a secrets.json file (in the ``<eopf_cpm_install_folder>/config/default/`` folder) to store some secret data such as 
+- Create a secrets.json file (in the ``<eopf_cpm_install_folder>/config/default/`` folder) to store some secret data such as
   your access information to the s3 bucket.
 
 - Below is an example of an S3 store configuration for the common s3 alias in the file ``secrets.json``:
@@ -179,21 +179,21 @@ your access information to the s3 bucket. To do this, apply the following steps:
       }
      }
 
-  The ``common`` term is an alias that is used to identify this bucket and to recover the secret information (you can change the name of this alias): 
+  The ``common`` term is an alias that is used to identify this bucket and to recover the secret information (you can change the name of this alias):
   this alias will then be used later in the triggering functionality (:ref:`triggering <triggering-usage>`) that allows to chain the different components of a processor.
 
 
 - In your Python code, load a secret file in the configuration you have to launch the following command:
 
   .. jupyter-execute::
-     
+
      # Edit the path to your secret file
-     EOConfiguration().load_secret_file(osp.join(PATH_TO_CONFIG_FILES, "secrets.json"))
-  
+     EOConfiguration().load_secret_file(osp.join(PATH_TO_YOUR_CONFIG_FILES, "secrets.json"))
+
   Your secrets information are now loaded in EOPF-CPM configuration.
 
 - You can then retrieve this configuration parameters by calling the following in your Python code:
-    
+
   .. jupyter-execute::
 
      EOConfiguration().secrets("common")
@@ -206,11 +206,11 @@ Load your EOPF-CPM configuration
 
 Once the singleton is imported, we need to initialize it with the configuration file(s) previously created. If we have an additional
 configuration file, use the following:
- 
+
 .. jupyter-execute::
    :hide-output:
 
-   EOConfiguration().load_file(osp.join(PATH_TO_CONFIG_FILES,"conf_s2_msi_expert.toml"))
+   EOConfiguration().load_file(osp.join(PATH_TO_YOUR_CONFIG_FILES,"conf_s2_msi_expert.toml"))
 
 
 **Retrieving parameters:**
@@ -222,7 +222,7 @@ Once the configuration is registered, you can load a parameter (for example ``lo
    EOConfiguration().logging__level
 
 
-Requesting a non existent parameter will trigger a :py:class:`~eopf.exceptions.errors.MissingConfigurationParameterError` that can be handled 
+Requesting a non existent parameter will trigger a :py:class:`~eopf.exceptions.errors.MissingConfigurationParameterError` that can be handled
 by your software.
 
 You can also call :
@@ -243,24 +243,24 @@ Additionally you can check if a parameter is available in the configuration with
 Registering requested parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-In order to validate that all needed parameters are available in the configuration files, you can register, at the beginning of your module 
+In order to validate that all needed parameters are available in the configuration files, you can register, at the beginning of your module
 file at import level, the parameters that need to be defined in the configuration file. For example, with the following lines in your Python code,
 you request parameters ``logging__level`` to be defined in the configuation file :
 
 .. jupyter-execute::
-   
+
    EOConfiguration().register_requested_parameter(name = "logging_folder", default_value = "your_logging_folder", param_is_optional = False) # will be optional with DEBUG default value
    EOConfiguration().register_requested_parameter(name = "logging__level", default_value = "DEBUG", param_is_optional = True) # will be optional with DEBUG default value
-   
-Thus before executing the critical code (for example the part of the processor that needs this specific parameter) you can verify that all requested parameters 
+
+Thus before executing the critical code (for example the part of the processor that needs this specific parameter) you can verify that all requested parameters
 have been provided by the configuration files:
 
 .. jupyter-execute::
- 
+
    # Validate that all the mandatory parameters with "prefix" have a value in the configuration
    EOConfiguration().validate_mandatory_parameters()
 
-This call will raise :py:class:`~eopf.exceptions.errors.MissingConfigurationParameterError` in case one mandatory parameter haven't been provided 
+This call will raise :py:class:`~eopf.exceptions.errors.MissingConfigurationParameterError` in case one mandatory parameter haven't been provided
 in the configuration.
 
 Listing the available/requested parameters
@@ -269,7 +269,7 @@ Listing the available/requested parameters
 In order to list the available parameters you can call :
 
 .. jupyter-execute::
-   
+
    EOConfiguration().param_list_available
 
 In order to list the mandatory or optional parameters for a given prefix, for example ``logging__``, you can call :
@@ -277,11 +277,11 @@ In order to list the mandatory or optional parameters for a given prefix, for ex
 .. jupyter-execute::
 
    EOConfiguration().mandatory_list(prefix="")
-  
+
 and :
-  
+
 .. jupyter-execute::
-   
+
    EOConfiguration().optional_list("logging__")
 
 
@@ -302,7 +302,7 @@ There are two different ways to clean the configuration:
 
 .. jupyter-execute::
 
-    # The following line will clear all the configuration and stats, 
+    # The following line will clear all the configuration and stats,
     # clear all registered parameters and default
     EOConfiguration.reset()
     # The following line will clear the loaded configurations, but will keep the registered parameters and default values
@@ -311,5 +311,5 @@ There are two different ways to clean the configuration:
 Use example
 -----------
 
-You can also check `S2-MSI-L1 prototype  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_  for a concrete example of 
+You can also check `S2-MSI-L1 prototype  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_  for a concrete example of
 eopf-cpm configuration use.

@@ -3485,7 +3485,7 @@ defined in [CF] and called “packed data” there. Example:
 
                 scale_factor = 0.00876539f
 
-                add_offset = 0.f
+                add_offset = 0.0f
 
                 fill_value = 65535US
 
@@ -3567,6 +3567,9 @@ Table 6‑4: Variable attributes for EOPF products, taken from CF
    * - flag_values
      - if applicable
      - list of flag values
+   * - flag_masks
+     - if applicable
+     - list of values matching unique bit fields
    * - flag_meanings
      - if applicable
      - list of descriptive words

@@ -112,6 +112,7 @@ class AnyPath:
 
         path = url
         self._root = None
+        self._fs = fsspec.filesystem("file")
 
         # remove any "zip::" prefix
         open_archive = auto_open_archives
@@ -129,7 +130,6 @@ class AnyPath:
             # skip leading protocol
             path = path[5:]
         else:
-            self._fs = fsspec.filesystem("file")
             start_pos = 0
             if path.startswith("file://"):
                 start_pos = 7
@@ -180,7 +180,7 @@ class AnyPath:
         """
         return self._root
 
-    def basename(self):
+    def basename(self) -> str:
         """
         Return the path basename
         """
@@ -188,7 +188,7 @@ class AnyPath:
             return self._path
         return self._path.split(self.sep)[-1]
 
-    def _join(self, *args) -> str:
+    def _join(self, *args: str) -> str:
         """
         Join the given arguments using the filesystem separator. Takes care of trailing separators
         in the arguments.

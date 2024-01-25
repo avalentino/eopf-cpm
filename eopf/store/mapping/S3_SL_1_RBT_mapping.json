@@ -10449,6 +10449,23 @@
             }
         },
         {
+            "short_name": "t_single",
+            "target_path": "/conditions/meteo/t_single",
+            "source_path": "met_tx.nc:t_single",
+            "item_format": "netcdf",
+            "parameters": {
+                "dimensions": [
+                    "t_single"
+                ]
+            },
+            "attributes": {
+                "fill_value": -32768,
+                "long_name": "synoptic time of single time fields",
+                "standard_name": "time",
+                "units": "hours since 2022-06-21T03:00:00.000000Z"
+            }
+        },
+        {
             "short_name": "temperature_profile_tp",
             "target_path": "/conditions/meteo/temperature_profile_tp",
             "source_path": "met_tx.nc:temperature_profile_tx",

@@ -1578,7 +1578,7 @@
         },
         {
             "short_name": "ndvi",
-            "target_path": "/conditions/auxiliary/ndvi",
+            "target_path": "/conditions/ancillary/ndvi",
             "source_path": "LST_ancillary_ds.nc:NDVI",
             "item_format": "netcdf",
             "parameters": {
@@ -1609,7 +1609,7 @@
         },
         {
             "short_name": "tcwv",
-            "target_path": "/conditions/auxiliary/tcwv",
+            "target_path": "/conditions/ancillary/tcwv",
             "source_path": "LST_ancillary_ds.nc:TCWV",
             "item_format": "netcdf",
             "parameters": {
@@ -1641,7 +1641,7 @@
         },
         {
             "short_name": "biome",
-            "target_path": "/conditions/auxiliary/biome",
+            "target_path": "/conditions/ancillary/biome",
             "source_path": "LST_ancillary_ds.nc:biome",
             "item_format": "netcdf",
             "parameters": {
@@ -1698,7 +1698,7 @@
         },
         {
             "short_name": "validation",
-            "target_path": "/conditions/auxiliary/validation",
+            "target_path": "/conditions/ancillary/validation",
             "source_path": "LST_ancillary_ds.nc:validation",
             "item_format": "netcdf",
             "parameters": {
@@ -1722,7 +1722,7 @@
         },
         {
             "short_name": "fraction",
-            "target_path": "/conditions/auxiliary/fraction",
+            "target_path": "/conditions/ancillary/fraction",
             "source_path": "LST_ancillary_ds.nc:fraction",
             "item_format": "netcdf",
             "parameters": {

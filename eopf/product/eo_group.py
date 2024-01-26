@@ -480,7 +480,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
     def tree(self, interactive: bool = True, detailed: bool = False) -> None:
         """Display the hierarchy of the product.
         Default to an interactive html representation  in interactive shell (ex : JupyterHub).
-        If unavailable will print to console (STDOUT).
+        If unavailable, print to console (STDOUT).
 
         Parameters
         ----------

@@ -183,14 +183,13 @@
             "item_format": "netcdf",
             "parameters": {
                 "dimensions": [
-                    "rows",
-                    "columns"
+                    "detectors"
                 ]
             },
             "attributes": {
                 "fill_value": -128,
                 "short_name": "frame_offset",
-                "dimensions": "rows columns",
+                "dimensions": "detectors",
                 "long_name": "resampling along-track frame offset",
                 "valid_max": 15,
                 "valid_min": -15,
@@ -413,6 +412,7 @@
             "target_path": "/coordinates/orphans/orphan_frame_offset",
             "source_path": "removed_pixels.nc:frame_offset",
             "item_format": "netcdf",
+            "is_optional": true,
             "parameters": {
                 "dimensions": [
                     "rows",

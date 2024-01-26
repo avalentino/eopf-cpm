@@ -424,7 +424,7 @@ class EOProduct(EOGroup):
     def store(self) -> Optional[EOProductStore]:
         return self._store
 
-    def tree(self, interactive: bool = True) -> None:
+    def tree(self, interactive: bool = True, detailed: bool = False) -> None:
         """Display the hierarchy of the product.
         Default to an interactive html representation  in interactive shell (ex : JupyterHub).
         If unavailable will print to console (STDOUT).
@@ -448,7 +448,10 @@ class EOProduct(EOGroup):
 
             warnings.warn("IPython not found")
         # Iterate and print EOProduct structure otherwise (CLI)
-        self._create_structure(self, level=0)
+        if detailed:
+            self._create_structure(self, level=0, detailed=True)
+        else:
+            self._create_structure(self, level=0, detailed=False)
         return
 
     def validate(self) -> None:
@@ -474,7 +477,7 @@ class EOProduct(EOGroup):
         else:
             return super()._add_local_variable(name, data, **kwargs)
 
-    def _create_structure(self, group: Union["EOGroup", tuple[str, "EOGroup"]], level: int) -> None:
+    def _create_structure(self, group: Union["EOGroup", tuple[str, "EOGroup"]], level: int, detailed: bool) -> None:
         if isinstance(group, tuple):
             group = group[1]
         if level > 0:
@@ -482,10 +485,23 @@ class EOProduct(EOGroup):
         else:
             indent = ""
         for v in group.variables:
-            print(f"{indent}└──{v[0]}")
+            print(f"{indent}└───Variable {v[0]}")
+            # display details about variables
+            if detailed:
+                print(f"{indent}     Attributes:")
+                for name, value in v[1].attrs.items():
+                    print(f"{indent}        {name}:{value}")
+                print(f"{indent}     Data:")
+                print(f"{indent}        {v[1].data}")
+                print(f"{indent}     Dimensions:")
+                print(f"{indent}        {v[1].dims}")
+                print(f"{indent}     Coordinates:")
+                for name, value in v[1].coordinates.items():
+                    print(f"{indent}        {name}")
+
         for g in group.groups:
-            print(f"{indent}├──{g[0]}")
-            self._create_structure(g, level + 2)
+            print(f"{indent}├───Group {g[0]}")
+            self._create_structure(g, level + 2, detailed)
 
     def _init_similar(self) -> "EOProduct":
         attrs = {k: v for (k, v) in self.attrs.items() if k != "_ARRAY_DIMENSIONS"}

@@ -424,36 +424,6 @@ class EOProduct(EOGroup):
     def store(self) -> Optional[EOProductStore]:
         return self._store
 
-    def tree(self, interactive: bool = True, detailed: bool = False) -> None:
-        """Display the hierarchy of the product.
-        Default to an interactive html representation  in interactive shell (ex : JupyterHub).
-        If unavailable will print to console (STDOUT).
-
-        Parameters
-        ----------
-        interactive: bool, optional
-            prefer an interactive html representation to a console print.
-        """
-        try:  # pragma: no cover
-            from IPython import display, get_ipython
-            from IPython.terminal.interactiveshell import TerminalInteractiveShell
-
-            py_type = get_ipython()  # Recover python environment from which this is used
-            if interactive and py_type and not isinstance(py_type, TerminalInteractiveShell):
-                # Return EOProduct if environment is interactive
-                display.display(display.HTML(self._repr_html_()))
-                return
-        except ModuleNotFoundError:  # pragma: no cover
-            import warnings
-
-            warnings.warn("IPython not found")
-        # Iterate and print EOProduct structure otherwise (CLI)
-        if detailed:
-            self._create_structure(self, level=0, detailed=True)
-        else:
-            self._create_structure(self, level=0, detailed=False)
-        return
-
     def validate(self) -> None:
         """check if the product is a valid eopf product, raise an error if is not a valid one
 
@@ -476,32 +446,6 @@ class EOProduct(EOGroup):
             raise InvalidProductError("Products can't directly store variables.")
         else:
             return super()._add_local_variable(name, data, **kwargs)
-
-    def _create_structure(self, group: Union["EOGroup", tuple[str, "EOGroup"]], level: int, detailed: bool) -> None:
-        if isinstance(group, tuple):
-            group = group[1]
-        if level > 0:
-            indent = "|" + " " * level
-        else:
-            indent = ""
-        for v in group.variables:
-            print(f"{indent}└───Variable {v[0]}")
-            # display details about variables
-            if detailed:
-                print(f"{indent}     Attributes:")
-                for name, value in v[1].attrs.items():
-                    print(f"{indent}        {name}:{value}")
-                print(f"{indent}     Data:")
-                print(f"{indent}        {v[1].data}")
-                print(f"{indent}     Dimensions:")
-                print(f"{indent}        {v[1].dims}")
-                print(f"{indent}     Coordinates:")
-                for name, value in v[1].coordinates.items():
-                    print(f"{indent}        {name}")
-
-        for g in group.groups:
-            print(f"{indent}├───Group {g[0]}")
-            self._create_structure(g, level + 2, detailed)
 
     def _init_similar(self) -> "EOProduct":
         attrs = {k: v for (k, v) in self.attrs.items() if k != "_ARRAY_DIMENSIONS"}

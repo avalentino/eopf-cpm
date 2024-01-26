@@ -47,6 +47,7 @@ SHORT_NAME = "short_name"
 COORDINATES = "coordinates"
 UNITS = "units"
 FLAG_VALUES = "flag_values"
+FLAG_MASKS = "flag_masks"
 FLAG_MEANINGS = "flag_meanings"
 DIMENSIONS = "dimensions"
 
@@ -64,6 +65,7 @@ VALID_ATTRS = [
     COORDINATES,
     UNITS,
     FLAG_VALUES,
+    FLAG_MASKS,
     FLAG_MEANINGS,
     DIMENSIONS,
     "_ARRAY_DIMENSIONS",  # this is a temporary fix, to be replaced with dimension attrs

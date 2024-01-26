@@ -502,41 +502,6 @@
             }
         },
         {
-            "short_name": "bayes_in",
-            "target_path": "/quality/inadir/bayes_in",
-            "source_path": "flags_in.nc:bayes_in",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_in",
-                        "columns_in"
-                    ],
-                    "safe": [
-                        "rows",
-                        "columns"
-                    ]
-                }
-            },
-            "attributes": {
-                "dimensions": "rows_in columns_in",
-                "dtype": "<u1",
-                "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_in",
-                "flag_masks": [
-                    1,
-                    2,
-                    4,
-                    8,
-                    16,
-                    32,
-                    64,
-                    128
-                ],
-                "flag_meanings": "single_low single_moderate dual_low dual_moderate spare spare spare spare"
-            }
-        },
-        {
             "short_name": "cloud_in",
             "target_path": "/quality/inadir/cloud_in",
             "source_path": "flags_in.nc:cloud_in",
@@ -713,41 +678,6 @@
                 "valid_min": -20100,
                 "dtype": "<f8",
                 "dimensions": "rows_in columns_in"
-            }
-        },
-        {
-            "short_name": "bayes_orphan_in",
-            "target_path": "/quality/orphan/bayes_orphan_in",
-            "source_path": "flags_in.nc:bayes_orphan_in",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
-                    ],
-                    "safe": [
-                        "rows",
-                        "orphan_pixels"
-                    ]
-                }
-            },
-            "attributes": {
-                "dimensions": "rows_in orphan_pixels_in",
-                "dtype": "<u1",
-                "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_orphan_in",
-                "flag_masks": [
-                    1,
-                    2,
-                    4,
-                    8,
-                    16,
-                    32,
-                    64,
-                    128
-                ],
-                "flag_meanings": "single_low single_moderate dual_low dual_moderate spare spare spare spare"
             }
         },
         {
@@ -1886,23 +1816,6 @@
                 "dimensions": "t_series",
                 "dtype": "<M4[h]",
                 "units": "hours UTC"
-            }
-        },
-        {
-            "short_name": "t_single",
-            "target_path": "/conditions/meteo/t_single",
-            "source_path": "met_tx.nc:t_single",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "t_single"
-                ]
-            },
-            "attributes": {
-                "fill_value": -32768,
-                "long_name": "synoptic time of single time fields",
-                "standard_name": "time",
-                "units": "hours since 2022-06-21T03:00:00.000000Z"
             }
         },
         {
@@ -3255,8 +3168,8 @@
         "other_metadata": {
             "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
             "L0_offset_between_scan_index_and_ISP_scan_count_in": "to_int(indices_in.nc:l0_scan_offset_in)",
-            "i_nadir_first_pixel_acquisition_time": "time_in.nc:NADIR_FIRST_PIXEL_i",
-            "i_oblique_first_pixel_acquisition_time": "time_in.nc:OBLIQUE_FIRST_PIXEL_i",
+            "i_nadir_first_pixel_acquisition": "time_in.nc:NADIR_FIRST_PIXEL_i",
+            "i_oblique_first_pixel_acquisition": "time_in.nc:OBLIQUE_FIRST_PIXEL_i",
             "pixel_time_sampling_interval_along_scan_i_in_microseconds": "time_in.nc:PIXSYNC_i",
             "in_scan_period_in_microseconds": "time_in.nc:SCANSYNC",
             "single_meteofield_synoptic_time_UTC_hours": "met_tx.nc:t_single",

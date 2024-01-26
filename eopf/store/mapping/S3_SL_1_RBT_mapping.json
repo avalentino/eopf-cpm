@@ -5010,41 +5010,6 @@
             }
         },
         {
-            "short_name": "bayes_an",
-            "target_path": "/quality/anadir/bayes_an",
-            "source_path": "flags_an.nc:bayes_an",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_an",
-                        "columns_an"
-                    ],
-                    "safe": [
-                        "rows",
-                        "columns"
-                    ]
-                }
-            },
-            "attributes": {
-                "dimensions": "rows_an columns_an",
-                "dtype": "<u1",
-                "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_an",
-                "flag_masks": [
-                    1,
-                    2,
-                    4,
-                    8,
-                    16,
-                    32,
-                    64,
-                    128
-                ],
-                "flag_meanings": "single_low single_moderate dual_low dual_moderate spare spare spare spare"
-            }
-        },
-        {
             "short_name": "cloud_an",
             "target_path": "/quality/anadir/cloud_an",
             "source_path": "flags_an.nc:cloud_an",
@@ -5166,41 +5131,6 @@
             }
         },
         {
-            "short_name": "bayes_bn",
-            "target_path": "/quality/bnadir/bayes_bn",
-            "source_path": "flags_bn.nc:bayes_bn",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_bn",
-                        "columns_bn"
-                    ],
-                    "safe": [
-                        "rows",
-                        "columns"
-                    ]
-                }
-            },
-            "attributes": {
-                "dimensions": "rows_bn columns_bn",
-                "dtype": "<u1",
-                "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_bn",
-                "flag_masks": [
-                    1,
-                    2,
-                    4,
-                    8,
-                    16,
-                    32,
-                    64,
-                    128
-                ],
-                "flag_meanings": "single_low single_moderate dual_low dual_moderate spare spare spare spare"
-            }
-        },
-        {
             "short_name": "cloud_bn",
             "target_path": "/quality/bnadir/cloud_bn",
             "source_path": "flags_bn.nc:cloud_bn",
@@ -5319,41 +5249,6 @@
                     128
                 ],
                 "flag_meanings": "FlipMirrorAbsoluteError FlipMirrorIntegratedError FlipMirrorRMSError ScanMirrorAbsoluteError ScanMirrorIntegratedError ScanMirrorRMSError ScanTimeError Platform_Mode"
-            }
-        },
-        {
-            "short_name": "bayes_in",
-            "target_path": "/quality/inadir/bayes_in",
-            "source_path": "flags_in.nc:bayes_in",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_in",
-                        "columns_in"
-                    ],
-                    "safe": [
-                        "rows",
-                        "columns"
-                    ]
-                }
-            },
-            "attributes": {
-                "dimensions": "rows_in columns_in",
-                "dtype": "<u1",
-                "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_in",
-                "flag_masks": [
-                    1,
-                    2,
-                    4,
-                    8,
-                    16,
-                    32,
-                    64,
-                    128
-                ],
-                "flag_meanings": "single_low single_moderate dual_low dual_moderate spare spare spare spare"
             }
         },
         {
@@ -5534,41 +5429,6 @@
             }
         },
         {
-            "short_name": "bayes_fn",
-            "target_path": "/quality/fnadir/bayes_fn",
-            "source_path": "flags_fn.nc:bayes_fn",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_fn",
-                        "columns_fn"
-                    ],
-                    "safe": [
-                        "rows",
-                        "columns"
-                    ]
-                }
-            },
-            "attributes": {
-                "dimensions": "rows_fn columns_fn",
-                "dtype": "<u1",
-                "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_fn",
-                "flag_masks": [
-                    1,
-                    2,
-                    4,
-                    8,
-                    16,
-                    32,
-                    64,
-                    128
-                ],
-                "flag_meanings": "single_low single_moderate dual_low dual_moderate spare spare spare spare"
-            }
-        },
-        {
             "short_name": "cloud_fn",
             "target_path": "/quality/fnadir/cloud_fn",
             "source_path": "flags_fn.nc:cloud_fn",
@@ -5687,41 +5547,6 @@
                     128
                 ],
                 "flag_meanings": "FlipMirrorAbsoluteError FlipMirrorIntegratedError FlipMirrorRMSError ScanMirrorAbsoluteError ScanMirrorIntegratedError ScanMirrorRMSError ScanTimeError Platform_Mode"
-            }
-        },
-        {
-            "short_name": "bayes_ao",
-            "target_path": "/quality/aoblique/bayes_ao",
-            "source_path": "flags_ao.nc:bayes_ao",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_ao",
-                        "columns_ao"
-                    ],
-                    "safe": [
-                        "rows",
-                        "columns"
-                    ]
-                }
-            },
-            "attributes": {
-                "dimensions": "rows_ao columns_ao",
-                "dtype": "<u1",
-                "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_ao",
-                "flag_masks": [
-                    1,
-                    2,
-                    4,
-                    8,
-                    16,
-                    32,
-                    64,
-                    128
-                ],
-                "flag_meanings": "single_low single_moderate dual_low dual_moderate spare spare spare spare"
             }
         },
         {
@@ -5846,41 +5671,6 @@
             }
         },
         {
-            "short_name": "bayes_bo",
-            "target_path": "/quality/boblique/bayes_bo",
-            "source_path": "flags_bo.nc:bayes_bo",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_bo",
-                        "columns_bo"
-                    ],
-                    "safe": [
-                        "rows",
-                        "columns"
-                    ]
-                }
-            },
-            "attributes": {
-                "dimensions": "rows_bo columns_bo",
-                "dtype": "<u1",
-                "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_bo",
-                "flag_masks": [
-                    1,
-                    2,
-                    4,
-                    8,
-                    16,
-                    32,
-                    64,
-                    128
-                ],
-                "flag_meanings": "single_low single_moderate dual_low dual_moderate spare spare spare spare"
-            }
-        },
-        {
             "short_name": "cloud_bo",
             "target_path": "/quality/boblique/cloud_bo",
             "source_path": "flags_bo.nc:cloud_bo",
@@ -5999,41 +5789,6 @@
                     128
                 ],
                 "flag_meanings": "FlipMirrorAbsoluteError FlipMirrorIntegratedError FlipMirrorRMSError ScanMirrorAbsoluteError ScanMirrorIntegratedError ScanMirrorRMSError ScanTimeError Platform_Mode"
-            }
-        },
-        {
-            "short_name": "bayes_io",
-            "target_path": "/quality/ioblique/bayes_io",
-            "source_path": "flags_io.nc:bayes_io",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_io",
-                        "columns_io"
-                    ],
-                    "safe": [
-                        "rows",
-                        "columns"
-                    ]
-                }
-            },
-            "attributes": {
-                "dimensions": "rows_io columns_io",
-                "dtype": "<u1",
-                "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_io",
-                "flag_masks": [
-                    1,
-                    2,
-                    4,
-                    8,
-                    16,
-                    32,
-                    64,
-                    128
-                ],
-                "flag_meanings": "single_low single_moderate dual_low dual_moderate spare spare spare spare"
             }
         },
         {
@@ -6211,41 +5966,6 @@
                 "valid_max": 19900,
                 "valid_min": -20100,
                 "dtype": "<f8"
-            }
-        },
-        {
-            "short_name": "bayes_fo",
-            "target_path": "/quality/foblique/bayes_fo",
-            "source_path": "flags_fo.nc:bayes_fo",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_fo",
-                        "columns_fo"
-                    ],
-                    "safe": [
-                        "rows",
-                        "columns"
-                    ]
-                }
-            },
-            "attributes": {
-                "dimensions": "rows_fo columns_fo",
-                "dtype": "<u1",
-                "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_fo",
-                "flag_masks": [
-                    1,
-                    2,
-                    4,
-                    8,
-                    16,
-                    32,
-                    64,
-                    128
-                ],
-                "flag_meanings": "single_low single_moderate dual_low dual_moderate spare spare spare spare"
             }
         },
         {
@@ -8339,41 +8059,6 @@
             }
         },
         {
-            "short_name": "bayes_orphan_an",
-            "target_path": "/quality/orphan/bayes_orphan_an",
-            "source_path": "flags_an.nc:bayes_orphan_an",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_an",
-                        "orphan_pixels_an"
-                    ],
-                    "safe": [
-                        "rows",
-                        "orphan_pixels"
-                    ]
-                }
-            },
-            "attributes": {
-                "dimensions": "rows_an orphan_pixels_an",
-                "dtype": "<u1",
-                "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_orphan_an",
-                "flag_masks": [
-                    1,
-                    2,
-                    4,
-                    8,
-                    16,
-                    32,
-                    64,
-                    128
-                ],
-                "flag_meanings": "single_low single_moderate dual_low dual_moderate spare spare spare spare"
-            }
-        },
-        {
             "short_name": "cloud_orphan_an",
             "target_path": "/quality/orphan/cloud_orphan_an",
             "source_path": "flags_an.nc:cloud_orphan_an",
@@ -8492,41 +8177,6 @@
                     128
                 ],
                 "flag_meanings": "FlipMirrorAbsoluteError FlipMirrorIntegratedError FlipMirrorRMSError ScanMirrorAbsoluteError ScanMirrorIntegratedError ScanMirrorRMSError ScanTimeError Platform_Mode"
-            }
-        },
-        {
-            "short_name": "bayes_orphan_bn",
-            "target_path": "/quality/orphan/bayes_orphan_bn",
-            "source_path": "flags_bn.nc:bayes_orphan_bn",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_bn",
-                        "orphan_pixels_bn"
-                    ],
-                    "safe": [
-                        "rows",
-                        "orphan_pixels"
-                    ]
-                }
-            },
-            "attributes": {
-                "dimensions": "rows_bn orphan_pixels_bn",
-                "dtype": "<u1",
-                "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_orphan_bn",
-                "flag_masks": [
-                    1,
-                    2,
-                    4,
-                    8,
-                    16,
-                    32,
-                    64,
-                    128
-                ],
-                "flag_meanings": "single_low single_moderate dual_low dual_moderate spare spare spare spare"
             }
         },
         {
@@ -8651,41 +8301,6 @@
             }
         },
         {
-            "short_name": "bayes_orphan_ao",
-            "target_path": "/quality/orphan/bayes_orphan_ao",
-            "source_path": "flags_ao.nc:bayes_orphan_ao",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_ao",
-                        "orphan_pixels_ao"
-                    ],
-                    "safe": [
-                        "rows",
-                        "orphan_pixels"
-                    ]
-                }
-            },
-            "attributes": {
-                "dimensions": "rows_ao orphan_pixels_ao",
-                "dtype": "<u1",
-                "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_orphan_ao",
-                "flag_masks": [
-                    1,
-                    2,
-                    4,
-                    8,
-                    16,
-                    32,
-                    64,
-                    128
-                ],
-                "flag_meanings": "single_low single_moderate dual_low dual_moderate spare spare spare spare"
-            }
-        },
-        {
             "short_name": "cloud_orphan_ao",
             "target_path": "/quality/orphan/cloud_orphan_ao",
             "source_path": "flags_ao.nc:cloud_orphan_ao",
@@ -8804,41 +8419,6 @@
                     128
                 ],
                 "flag_meanings": "FlipMirrorAbsoluteError FlipMirrorIntegratedError FlipMirrorRMSError ScanMirrorAbsoluteError ScanMirrorIntegratedError ScanMirrorRMSError ScanTimeError Platform_Mode"
-            }
-        },
-        {
-            "short_name": "bayes_orphan_bo",
-            "target_path": "/quality/orphan/bayes_orphan_bo",
-            "source_path": "flags_bo.nc:bayes_orphan_bo",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_bo",
-                        "orphan_pixels_bo"
-                    ],
-                    "safe": [
-                        "rows",
-                        "orphan_pixels"
-                    ]
-                }
-            },
-            "attributes": {
-                "dimensions": "rows_bo orphan_pixels_bo",
-                "dtype": "<u1",
-                "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_orphan_bo",
-                "flag_masks": [
-                    1,
-                    2,
-                    4,
-                    8,
-                    16,
-                    32,
-                    64,
-                    128
-                ],
-                "flag_meanings": "single_low single_moderate dual_low dual_moderate spare spare spare spare"
             }
         },
         {
@@ -8963,41 +8543,6 @@
             }
         },
         {
-            "short_name": "bayes_orphan_fn",
-            "target_path": "/quality/orphan/bayes_orphan_fn",
-            "source_path": "flags_fn.nc:bayes_orphan_fn",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_fn",
-                        "orphan_pixels_fn"
-                    ],
-                    "safe": [
-                        "rows",
-                        "orphan_pixels"
-                    ]
-                }
-            },
-            "attributes": {
-                "dimensions": "rows_fn orphan_pixels_fn",
-                "dtype": "<u1",
-                "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_orphan_fn",
-                "flag_masks": [
-                    1,
-                    2,
-                    4,
-                    8,
-                    16,
-                    32,
-                    64,
-                    128
-                ],
-                "flag_meanings": "single_low single_moderate dual_low dual_moderate spare spare spare spare"
-            }
-        },
-        {
             "short_name": "cloud_orphan_fn",
             "target_path": "/quality/orphan/cloud_orphan_fn",
             "source_path": "flags_fn.nc:cloud_orphan_fn",
@@ -9116,41 +8661,6 @@
                     128
                 ],
                 "flag_meanings": "FlipMirrorAbsoluteError FlipMirrorIntegratedError FlipMirrorRMSError ScanMirrorAbsoluteError ScanMirrorIntegratedError ScanMirrorRMSError ScanTimeError Platform_Mode"
-            }
-        },
-        {
-            "short_name": "bayes_orphan_in",
-            "target_path": "/quality/orphan/bayes_orphan_in",
-            "source_path": "flags_in.nc:bayes_orphan_in",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
-                    ],
-                    "safe": [
-                        "rows",
-                        "orphan_pixels"
-                    ]
-                }
-            },
-            "attributes": {
-                "dimensions": "rows_in orphan_pixels_in",
-                "dtype": "<u1",
-                "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_orphan_in",
-                "flag_masks": [
-                    1,
-                    2,
-                    4,
-                    8,
-                    16,
-                    32,
-                    64,
-                    128
-                ],
-                "flag_meanings": "single_low single_moderate dual_low dual_moderate spare spare spare spare"
             }
         },
         {
@@ -9275,41 +8785,6 @@
             }
         },
         {
-            "short_name": "bayes_orphan_fo",
-            "target_path": "/quality/orphan/bayes_orphan_fo",
-            "source_path": "flags_fo.nc:bayes_orphan_fo",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_fo",
-                        "orphan_pixels_fo"
-                    ],
-                    "safe": [
-                        "rows",
-                        "orphan_pixels"
-                    ]
-                }
-            },
-            "attributes": {
-                "dimensions": "rows_fo orphan_pixels_fo",
-                "dtype": "<u1",
-                "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_orphan_fo",
-                "flag_masks": [
-                    1,
-                    2,
-                    4,
-                    8,
-                    16,
-                    32,
-                    64,
-                    128
-                ],
-                "flag_meanings": "single_low single_moderate dual_low dual_moderate spare spare spare spare"
-            }
-        },
-        {
             "short_name": "cloud_orphan_fo",
             "target_path": "/quality/orphan/cloud_orphan_fo",
             "source_path": "flags_fo.nc:cloud_orphan_fo",
@@ -9428,41 +8903,6 @@
                     128
                 ],
                 "flag_meanings": "FlipMirrorAbsoluteError FlipMirrorIntegratedError FlipMirrorRMSError ScanMirrorAbsoluteError ScanMirrorIntegratedError ScanMirrorRMSError ScanTimeError Platform_Mode"
-            }
-        },
-        {
-            "short_name": "bayes_orphan_io",
-            "target_path": "/quality/orphan/bayes_orphan_io",
-            "source_path": "flags_io.nc:bayes_orphan_io",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_io",
-                        "orphan_pixels_io"
-                    ],
-                    "safe": [
-                        "rows",
-                        "orphan_pixels"
-                    ]
-                }
-            },
-            "attributes": {
-                "dimensions": "rows_io orphan_pixels_io",
-                "dtype": "<u1",
-                "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_orphan_io",
-                "flag_masks": [
-                    1,
-                    2,
-                    4,
-                    8,
-                    16,
-                    32,
-                    64,
-                    128
-                ],
-                "flag_meanings": "single_low single_moderate dual_low dual_moderate spare spare spare spare"
             }
         },
         {
@@ -10446,23 +9886,6 @@
                 "dimensions": "t_series",
                 "dtype": "<M4[h]",
                 "units": "hours UTC"
-            }
-        },
-        {
-            "short_name": "t_single",
-            "target_path": "/conditions/meteo/t_single",
-            "source_path": "met_tx.nc:t_single",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": [
-                    "t_single"
-                ]
-            },
-            "attributes": {
-                "fill_value": -32768,
-                "long_name": "synoptic time of single time fields",
-                "standard_name": "time",
-                "units": "hours since 2022-06-21T03:00:00.000000Z"
             }
         },
         {
@@ -26638,12 +26061,12 @@
             "calibration_time": "to_unix_time(viscal.nc:calibration_time)",
             "monitor_diode_noise_counts": "to_int(viscal.nc:monitor_SD)",
             "monitor_diode_average_counts": "to_int(viscal.nc:monitor_mean)",
-            "a_nadir_first_pixel_acquisition_time": "time_an.nc:NADIR_FIRST_PIXEL_a",
-            "b_nadir_first_pixel_acquisition_time": "time_bn.nc:NADIR_FIRST_PIXEL_b",
-            "i_nadir_first_pixel_acquisition_time": "time_in.nc:NADIR_FIRST_PIXEL_i",
-            "a_oblique_first_pixel_acquisition_time": "time_an.nc:OBLIQUE_FIRST_PIXEL_a",
-            "b_oblique_first_pixel_acquisition_time": "time_bn.nc:OBLIQUE_FIRST_PIXEL_b",
-            "i_oblique_first_pixel_acquisition_time": "time_in.nc:OBLIQUE_FIRST_PIXEL_i",
+            "a_nadir_first_pixel_acquisition": "time_an.nc:NADIR_FIRST_PIXEL_a",
+            "b_nadir_first_pixel_acquisition": "time_bn.nc:NADIR_FIRST_PIXEL_b",
+            "i_nadir_first_pixel_acquisition": "time_in.nc:NADIR_FIRST_PIXEL_i",
+            "a_oblique_first_pixel_acquisition": "time_an.nc:OBLIQUE_FIRST_PIXEL_a",
+            "b_oblique_first_pixel_acquisition": "time_bn.nc:OBLIQUE_FIRST_PIXEL_b",
+            "i_oblique_first_pixel_acquisition": "time_in.nc:OBLIQUE_FIRST_PIXEL_i",
             "pixel_time_sampling_interval_along_scan_a_in_microseconds": "time_an.nc:PIXSYNC_a",
             "pixel_time_sampling_interval_along_scan_b_in_microseconds": "time_bn.nc:PIXSYNC_b",
             "pixel_time_sampling_interval_along_scan_i_in_microseconds": "time_in.nc:PIXSYNC_i",

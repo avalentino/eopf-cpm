@@ -63,6 +63,7 @@ templates_path = ["_templates"]
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
 # exclude_patterns = []
+exclude_patterns = ["versions.json", "_notebooks"]
 
 # -- Options for HTML output -------------------------------------------------
 
@@ -158,6 +159,7 @@ python_supported_version = "3.11.0"
 python_name_and_supported_version = "python=" + python_supported_version
 python_tested_version = "3.11.4"
 pip_supported_version = "23.3.1"
+supported_cpm_version_for_prototypes = "1.5.0"
 
 rst_prolog = """
     .. |eopf_cpm_version| replace:: {0}
@@ -165,12 +167,14 @@ rst_prolog = """
     .. |python_name_and_supported_version| replace:: {2}
     .. |python_tested_version| replace:: {3}
     .. |pip_supported_version| replace:: {4}
+    .. |supported_cpm_version_for_prototypes| replace:: {5}
     """.format(
     eopf_cpm_version,
     python_supported_version,
     python_name_and_supported_version,
     python_tested_version,
     pip_supported_version,
+    supported_cpm_version_for_prototypes,
 )
 
 

@@ -30,7 +30,7 @@ If both source / target interact with S3 bucket, then the structure must be pass
 
 .. code-block:: python
 
-    S3_CONFIG = dict(key='public_key', secret='secret_key', client_kwargs=dict(endpoint_url='https://endpoint.com', region_name='ragion_name'))
+    S3_CONFIG = dict(key='public_key', secret='secret_key', client_kwargs=dict(endpoint_url='https://endpoint.com', region_name='region_name'))
     from eopf.store.safe import EOSafeStore
     from eopf.store.zarr import EOZarrStore
     from eopf.store.conveniences import convert
@@ -58,7 +58,7 @@ EOZarrStore
  =================== ========== ==================================================================
   Parameter           Default    Options
  =================== ========== ==================================================================
-  dask_compression    ZSTD       BLOSCLZ, LZ4, LZ4HC, ZLIB, SNAPPY
+  dask_compression    ZSTD       ZSTD, BLOSCLZ, LZ4, LZ4HC, ZLIB, SNAPPY
   dask_comp_level     3          1-9
   dask_shuffle        2          NOSHUFFLE (0), SHUFFLE (1), BITSHUFFLE (2) or AUTOSHUFFLE (-1)
  =================== ========== ==================================================================
@@ -82,7 +82,8 @@ EOCogStore
   cog_lock           False      True/False
   cog_driver         cog        cog
   cog_predictor      YES        YES/NO
-  cog_compression    DEFLATE    NONE/LZW/JPEG/DEFLATE/ZSTD/WEBP/LERC/LERC_DEFLATE/LERC_ZSTD/LZMA
+  cog_compression    DEFLATE    NONE/LZW/JPEG/DEFLATE/ZSTD/WEBP/LERC/LERC_DEFLATE/
+                                LERC_ZSTD/LZMA
   cog_num_threads    ALL_CPUS   VALUE/ALL_CPUS
  ================== ========== ===================================================================
 

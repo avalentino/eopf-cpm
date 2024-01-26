@@ -198,13 +198,13 @@ Installation by cloning the gitlab repository:
 
     .. code-block:: bash
 
-       $ pip install -e ".[dev]" --no-cache-dir --extra-index-url https://__token__:<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple
+       $ pip install -e ".[dev]" --no-cache-dir
 
   - If you want to use the notebooks to discover eopf-cpm:
 
     .. code-block:: bash
 
-       $ pip install -e ".[notebook]" --no-cache-dir --extra-index-url https://__token__:<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple
+       $ pip install -e ".[notebook]" --no-cache-dir
 
   Others tags are used for development environment:
 
@@ -223,7 +223,7 @@ Installation by cloning the gitlab repository:
 
   .. code-block:: bash
 
-     $ pip install eopf[doc,notebook] --extra-index-url --no-cache-dir --extra-index-url https://__token__:<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple
+     $ pip install eopf[doc,notebook] --extra-index-url --no-cache-dir
 
   You can find all the other tags in the ``pyproject.toml`` file.
 

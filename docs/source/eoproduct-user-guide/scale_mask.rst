@@ -1,6 +1,14 @@
 .. _scale_mask:
 
 
+------------------------ TODO METTRE AU PROPRE ------------------
+
+Masking: si on a une zone de l'image sans données, cette fonctionnalité va permettre de remplir ces zones avec des valeurs, ce qui va permettre le decoupage en chunkks (les chunks avec uniquement la fill_value ne sont pas utilisés pour le processing)
+
+Scaling: Chargement en mémoire d'integer pour les données, et dès qu'elles ne sont plus en mémoire elles redeviennent des float (car sinon ça prend trop de place mémoire)
+---------------------------- --------------------------------------------------------------------
+
+
 How to handle scaling and masking on an EOProduct
 ==================================================
 

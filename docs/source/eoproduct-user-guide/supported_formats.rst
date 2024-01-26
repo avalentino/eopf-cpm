@@ -1,8 +1,8 @@
-.. _supproted_formats:
+.. _supported_formats:
 
 
 Supported products formats
-==============================
+==========================
 
     EOPF-CPM currently supports reading (R) and writing (W) the following legacy products, via EOSafeStore.
 

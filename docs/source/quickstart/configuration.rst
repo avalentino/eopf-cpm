@@ -1,16 +1,18 @@
 .. _configuration:
 
+
+
 ###############################
 How to configure the EOPF CPM ?
 ###############################
 
-EOPF-CPM configuration allows you to set all the necessary configuration parameters to use eopf-cpm features.
+Before you can use EOPF-CPM's functionalities, it is important to set up the tool's configuration.
 
 The main steps are:
 
 #. Create/edit your configuration files
-#. Load your configuration
-#. Clear your configuration
+#. Use your EOPF-CPM configuration
+#. Clear your EOPF-CPM configuration
 #. Use example
 
 Before starting, define the necessary import and variables:
@@ -24,24 +26,26 @@ Before starting, define the necessary import and variables:
    # Edit the following path
    PATH_TO_YOUR_CONFIG_FILES  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'source', 'quickstart', 'demo'))
 
+**Remark:** :py:class:`~eopf.config.config.EOConfiguration` is called a **singleton**: it means that it can only be instanciated once
+during the entire application.
+
 Create/edit your configuration files
 ------------------------------------
 
 Default configuration file
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Before using the different features of eopf-cpm, you'll need to configure it by defining a several input parameters in a configuration file.
+Before using features of eopf-cpm, you'll need to define several parameters in a configuration file.
 Here are some examples of parameters you can find in a configuation file:
-- General information concerning your application
-- Logging folder and level
-- Masking and scaling parameters
-- Dask parameters to connect to a remote cluster
-- Technical parameters (specific to the used products and processors)
-- ...
 
-All these parameters must be entered in a configuration file (with the  ``TOML``, ``INI`` or ``JSON`` extension).
-EOPF-CPM provides a default configuration file located in path ``<eopf_cpm_install_folder>/config/default/eopf.toml``.
-This is what the file looks like::
+- General information concerning your application
+- Logging folder and level (:ref:`logging`)
+- Masking and scaling parameters (:ref:`scale_mask`)
+- Dask parameters to connect to a remote cluster (:ref:`dask`)
+- Technical parameters (specific to the product or processor)
+
+EOPF-CPM provides a default configuration file located in path ``<eopf_cpm_install_folder>/config/default/eopf.toml`` that will be
+automatically loaded. This is what the file looks like::
 
     # Example TOML Configuration File
 
@@ -63,10 +67,10 @@ This is what the file looks like::
 
 You can find here a few rules on how to write input parameters in a new configuration file:
 
-- ``-`` will be replaced by ``_`` (example: new parameter 'band-name' will become 'band_name')
-- ``.`` will be replaced by ``__`` (example: new parameter 'band.name' will become 'band__name')
+- ``-`` will be replaced by ``_`` (example: new parameter ``band-name`` will become ``band_name``)
+- ``.`` will be replaced by ``__`` (example: new parameter ``band.name`` will become ``band__name``)
 - Dictionaries (for configuration format allowing them ) will be flatten out and each key will become a prefix
-  with a double _ between levels, for example ``logging__level`` for {"logging" : {"level" = "DEBUG"} }
+  with a double ``_`` between levels, for example ``logging__level`` for {"logging" : {"level" = "DEBUG"} }
 
 .. note::
 
@@ -80,46 +84,38 @@ You can find here a few rules on how to write input parameters in a new configur
 Set an additional configuration files
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The default configuration file ``eopf.toml`` will always be loaded, but you can choose to add your own configurations.
-There are several ways to do it:
+In addition to the default configuration file ``eopf.toml`` which will always be loaded in eopf-cpm, you can choose to add
+your own configuration parameters. There are several ways to do it:
 
 #. **Use an additional configuration file**
 
-   You can create a new  ``TOML``, ``INI`` or ``JSON`` configuration file and register it to the configuration module with the load_file
-   method. For example in the  `S2-MSI-L1 prototype  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_, we defined a
-   basic configuration file (``eopf_conf/conf_s2_msi_basic.toml``) to define all common parameters for an eopf-cpm application (e.g. general
-   parameters on the application, logging,...) and an expert/technical configuration file (``eopf_conf/conf_s2_msi_expert.toml``) to define
-   all technical parameters which are specific to the implemented processors or to the products you want to use (for example in the s2 prototype,
-   we defined technical spectral band parameters: ``band_name``, ``band_vertical_resolution``,``band_horizontal_resolution``,...).
+   You can create one or several new configuration file(s) and register it/them to the configuration module with the
+   :py:meth:`~eopf.config.config.EOConfiguration.load_file` method.
+
+   For example in the  `S2-MSI-L1 prototype  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_, we defined a basic
+   configuration file (``eopf_conf/conf_s2_msi_basic.toml``, which is equivalent to the default configuration file) to define all common
+   parameters for an eopf-cpm application (e.g. general parameters on the application, logging, scaling and masking,...) and an expert/technical configuration file
+   (``eopf_conf/conf_s2_msi_expert.toml``) to define all technical parameters which are specific to the implemented processors or products
+   you want to use (for example in the s2 prototype, we defined technical spectral band parameters ``band_name``,
+   ``band_vertical_resolution``, ``band_horizontal_resolution``, ...).
 
    To create an additional configuration file:
 
-   * Create a new ``TOML``, ``INI`` or ``JSON`` file inside your configuration folder (by default ``<eopf_cpm_install_folder>/config``)
-     You can find below an example of how to set a parameter in such files:
-
-     - ``INI`` file
-
-       .. code-block:: ini
+   * Create a new ``.TOML``, ``.INI`` or ``.JSON`` file inside your configuration folder (by default ``<eopf_cpm_install_folder>/config``)
+     You can find below an example of how to set a parameter in such a file::
 
         [logging]
         level = "DEBUG"
 
-     - ``TOML`` file
-
-       .. code-block:: toml
-
-        [logging]
-        level = "DEBUG"
-
-
-   * Edit your configuration (as in the example above): for example, you can add your hard-coded variables which will
-     inputs of the processor you will be using. Please find below an exemple of the expert/technical configuration file used in additional
-     to the default configuration file in  the `S2-MSI-L1 prototype  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_ ::
+   * Edit your configuration (as in the example above): for example, you can add your hard-coded variables which will be used as
+     inputs of the processor you'll be using. Please find below an example of the expert/technical configuration file used in addition
+     to the default one in the `S2-MSI-L1 prototype  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_ ::
 
         # S2 msi expert configuration File
         [radiometric_correction]
 
-        band_name = ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B8A", "B09", "B10", "B11", "B12"]
+        band_name = ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08",
+        "B8A", "B09", "B10", "B11", "B12"]
 
         # HORIZONTAL and VERTICAL resolution should be in the same order than band name
         band_vertical_resolution = [60, 10, 10, 10, 20, 20, 20, 10, 20, 60, 60, 20, 20]
@@ -127,31 +123,40 @@ There are several ways to do it:
         # Note : 60m bands have 20m horizontal resolution
         band_horizontal_resolution = [20, 10, 10, 10, 20, 20, 20, 10, 20, 20, 20, 20, 20]
 
-   * Register the configuration in the code with the following command:
+   * Register the configuration in your Python code with the following command:
 
      .. jupyter-execute::
 
         # Edit the path to your configuration file
         EOConfiguration().load_file(osp.join(PATH_TO_YOUR_CONFIG_FILES,"conf_s2_msi_expert.toml"))
 
-#. **Use any dictionary with the load_dict method:**
+
+#. **Use any dictionary with the** :py:meth:`~eopf.config.config.EOConfiguration.load_dict` **method:**
 
    Any additional configuration dictionary can be registered like that:
 
    .. jupyter-execute::
 
-      EOConfiguration().load_dict({"logging" : {"level":"DEBUG"}}) # Use this line only
+      EOConfiguration().load_dict({"geometry" : {"sensor":[1,2,3]}})
 
 #. **Use environment variable:**
 
    You can also set a configuration parameter using an environment variable by setting the variable
-   name in upper case and prefixing it with ``EOPF_``. For example if you want to set a new variable ``logging_level``, set the following environment
-   variable:
+   name in upper case and prefixing it with ``EOPF_``. For example if you want to set a new variable ``band_resolution``,
+   set the following environment variable with:
 
-   .. code-block:: bash
+   .. tab:: Bash
 
-      EOPF_LOGGING_LEVEL="DEBUG"
+      .. code-block:: bash
 
+         $ export EOPF_BAND_RESOLUTION=60
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         import os
+         os.environ["EOPF_BAND_RESOLUTION"] = "60"
 
    **Remark:** Environment variable prevails on any other configuration as it is the most dynamic way to configure.
 
@@ -159,14 +164,11 @@ There are several ways to do it:
 Set your secret file
 ~~~~~~~~~~~~~~~~~~~~
 
-If you are using a S3 bucket to store your data (for instance your products), you can store and load your secret data such as
-your access information to the s3 bucket. To do this, apply the following steps:
+If you are using a S3 bucket to store your data (for instance your products), you can store and load your s3 bucket credentials in a
+specific file. To do this, apply the following steps:
 
-- Create a secrets.json file (in the ``<eopf_cpm_install_folder>/config/default/`` folder) to store some secret data such as
-  your access information to the s3 bucket.
-
-- Below is an example of an S3 store configuration for the common s3 alias in the file ``secrets.json``:
-  you can paste the following in your json file and edit it with the information about your S3 bucket:
+- Create a secrets.json file and fill it with your credentials: Below is an example of an S3 bucket configuration for the ``common`` s3 alias:
+  you can paste the following in your .json file and edit it with the credentials to your S3 bucket:
 
   .. code-block:: json
 
@@ -179,15 +181,16 @@ your access information to the s3 bucket. To do this, apply the following steps:
       }
      }
 
-  The ``common`` term is an alias that is used to identify this bucket and to recover the secret information (you can change the name of this alias):
-  this alias will then be used later in the triggering functionality (:ref:`triggering <triggering-usage>`) that allows to chain the different components of a processor.
+  The ``common`` term is an alias that is used to identify this bucket and to recover the secret information (you can change the name
+  of this alias): this alias will then be used later in the triggering functionality (:ref:`triggering <triggering-usage>`) that allows
+  to chain the different components of a processor.
 
 
-- In your Python code, load a secret file in the configuration you have to launch the following command:
+- In your Python code, load your secret file in the configuration :
 
   .. jupyter-execute::
 
-     # Edit the path to your secret file
+     # Edit with the path to your secret file
      EOConfiguration().load_secret_file(osp.join(PATH_TO_YOUR_CONFIG_FILES, "secrets.json"))
 
   Your secrets information are now loaded in EOPF-CPM configuration.
@@ -199,21 +202,14 @@ your access information to the s3 bucket. To do this, apply the following steps:
      EOConfiguration().secrets("common")
 
 
-Load your EOPF-CPM configuration
+Use your EOPF-CPM configuration
 --------------------------------
 
-**Remark:** EOConfiguration is called a **singleton**: it means that it can only be instanciated once duriny the entire application.
+Once you imported the py:class:`~eopf.config.config.EOConfiguration` singleton and loaded your new configuration file, let's use the
+new configuration.
 
-Once the singleton is imported, we need to initialize it with the configuration file(s) previously created. If we have an additional
-configuration file, use the following:
-
-.. jupyter-execute::
-   :hide-output:
-
-   EOConfiguration().load_file(osp.join(PATH_TO_YOUR_CONFIG_FILES,"conf_s2_msi_expert.toml"))
-
-
-**Retrieving parameters:**
+Indexing configuration parameters
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Once the configuration is registered, you can load a parameter (for example ``logging_level``) from your configuration singleton with :
 
@@ -222,8 +218,7 @@ Once the configuration is registered, you can load a parameter (for example ``lo
    EOConfiguration().logging__level
 
 
-Requesting a non existent parameter will trigger a :py:class:`~eopf.exceptions.errors.MissingConfigurationParameterError` that can be handled
-by your software.
+Requesting a non existent parameter will trigger a :py:class:`~eopf.exceptions.errors.MissingConfigurationParameterError`.
 
 You can also call :
 
@@ -243,25 +238,31 @@ Additionally you can check if a parameter is available in the configuration with
 Registering requested parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-In order to validate that all needed parameters are available in the configuration files, you can register, at the beginning of your module
-file at import level, the parameters that need to be defined in the configuration file. For example, with the following lines in your Python code,
-you request parameters ``logging__level`` to be defined in the configuation file :
+When you create or use a processor, you will need to input several parameters to be able to run the latter: in order to validate that
+all needed parameters are available in one of your configuration files, you can register, at the beginning of your code at import level,
+the parameters that need to be defined in the configuration file.
+
+For example, with the following lines in your Python code, you request parameter ``band_name`` to be defined in the configuation file :
 
 .. jupyter-execute::
 
-   EOConfiguration().register_requested_parameter(name = "logging_folder", default_value = "your_logging_folder", param_is_optional = False) # will be optional with DEBUG default value
-   EOConfiguration().register_requested_parameter(name = "logging__level", default_value = "DEBUG", param_is_optional = True) # will be optional with DEBUG default value
+   # Set param_is_optional = False if you want this parameter to be mandatory
+   EOConfiguration().register_requested_parameter(
+       name = "radiometric_correction__band_name",
+       default_value = None,
+       param_is_optional = False
+   )
 
-Thus before executing the critical code (for example the part of the processor that needs this specific parameter) you can verify that all requested parameters
-have been provided by the configuration files:
+Thus before executing the critical code (for example the part of the processor that needs this specific parameter) you can verify that
+all requested parameters have been provided by the configuration files:
 
 .. jupyter-execute::
 
    # Validate that all the mandatory parameters with "prefix" have a value in the configuration
    EOConfiguration().validate_mandatory_parameters()
 
-This call will raise :py:class:`~eopf.exceptions.errors.MissingConfigurationParameterError` in case one mandatory parameter haven't been provided
-in the configuration.
+This call will raise :py:class:`~eopf.exceptions.errors.MissingConfigurationParameterError` in case one mandatory parameter haven't been
+provided in the configuration.
 
 Listing the available/requested parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -272,11 +273,11 @@ In order to list the available parameters you can call :
 
    EOConfiguration().param_list_available
 
-In order to list the mandatory or optional parameters for a given prefix, for example ``logging__``, you can call :
+In order to list the mandatory or optional parameters for a given prefix, you can call :
 
 .. jupyter-execute::
 
-   EOConfiguration().mandatory_list(prefix="")
+   EOConfiguration().mandatory_list(prefix="radiometric_correction__")
 
 and :
 
@@ -285,8 +286,8 @@ and :
    EOConfiguration().optional_list("logging__")
 
 
-Exporting the list of requested
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Exporting the list of requested parameters
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The list of requested mandatory and optional configuration parameters can be exported to a ``.toml`` file :
 
@@ -295,8 +296,8 @@ The list of requested mandatory and optional configuration parameters can be exp
    EOConfiguration().export_list_of_requested("my_eopf_config_param_list.toml")
 
 
-Clear the configuration
------------------------
+Clear your EOPF-CPM configuration
+---------------------------------
 
 There are two different ways to clean the configuration:
 
@@ -308,8 +309,10 @@ There are two different ways to clean the configuration:
     # The following line will clear the loaded configurations, but will keep the registered parameters and default values
     EOConfiguration().clear_loaded_configurations()
 
+
 Use example
 -----------
 
-You can also check `S2-MSI-L1 prototype  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_  for a concrete example of
+You can also check `S2-MSI-L1 prototype  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_ and
+`S3-OLCI-L2 prototype <https://gitlab.eopf.copernicus.eu/proc-examples/s3-olci-l2-example/>`_ for a concrete example of
 eopf-cpm configuration use.

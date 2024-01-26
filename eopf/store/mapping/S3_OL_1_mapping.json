@@ -239,6 +239,22 @@
             }
         },
         {
+            "short_name": "wind_vector",
+            "target_path": "/coordinates/tiepoint_subgrid/wind_vector",
+            "source_path": "tie_meteo.nc:wind_vectors",
+            "item_format": "netcdf-dimension",
+            "parameters": {
+                "dimensions": [
+                    "wind_vector"
+                ]
+            },
+            "attributes": {
+                "long_name": "coordinates of wind vector",
+                "short_name": "wind_vector",
+                "dimensions": "wind_vector"
+            }
+        },
+        {
             "short_name": "tp_latitude",
             "target_path": "/coordinates/tiepoint_subgrid/tp_latitude",
             "source_path": "tie_geo_coordinates.nc:latitude",

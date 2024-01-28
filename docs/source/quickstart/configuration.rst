@@ -205,7 +205,7 @@ specific file. To do this, apply the following steps:
 Use your EOPF-CPM configuration
 --------------------------------
 
-Once you imported the py:class:`~eopf.config.config.EOConfiguration` singleton and loaded your new configuration file, let's use the
+Once you imported the :py:class:`~eopf.config.config.EOConfiguration` singleton and loaded your new configuration file, let's use the
 new configuration.
 
 Indexing configuration parameters

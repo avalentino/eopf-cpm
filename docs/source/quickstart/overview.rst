@@ -25,9 +25,7 @@ To better understand how EOPF-CPM works, let's look at the following diagram sho
 
 Let' look at the main parts of EOPF-CPM described in this diagram:
 
-**Input data:**
-
-We first have two elements to provide in input of EOPF CPM:
+**Input data:** We first have two elements to provide in input of EOPF CPM:
 
 * **The legacy (SAFE) data:** raw format of a product sent by one of the Sentinel-1, 2 or 3 satellite. Once provided in input of EOPF-CPM,
   this format will be converted to a new format called :py:class:`~eopf.product.eo_product.EOProduct`
@@ -111,24 +109,24 @@ Various features used for the implementation of the processors. It includes:
   computing several processing units in parallel).
 
 |
-Now that you know the main component's of eopf-cpm, let's present a typical workflow on this library (steps shown in red on the diagram):
+Now that you know the main component's of eopf-cpm, let's present a typical workflow on this library (steps shown in red on the first diagram):
 
-- The user first provide the input product he wants to manipulate (e.g. Sentinel 2 MSI product)
+- The user first provides the input product he wants to use (e.g. Sentinel 2 MSI product)
 
 - He then uses the right store to transform his legacy product into an EOProduct. The store will call the right accessors to
-  get the necessary variables from different file formats (zarr, cog, netcdf,...). The mapping file is then used to map the old variables
-  into new one that will be used by the new product format.
+  get all necessary variables from different file formats (``zarr``, ``cog``, ``netcdf``,...). The mapping file is then used to map old
+  variables into new ones that will be used in the new product format.
 
 - Once all necessary accessors have been called, the store generates a complete :py:class:`~eopf.product.eo_product.EOProduct` composed
-  of groups themselves composed of variables. The user can apply basic computation on his product with `numpy  <https://numpy.org/>`_ for
-  example, plot some variables,...
+  of groups themselves composed of variables. The user can then apply basic computation on his new product using for example
+  `numpy  <https://numpy.org/>`_, plot some variables,...
 
-- The user can then put his product in input of a processor, for example to obtain an l1- level from an l0-level product: the processor
-  chains many processing units which are thmselves decomposed in many processing steps. The processor can be launched with a triggering
-  file: it will achieve computations using Dask parallelization features and will output a processed
-  :py:class:`~eopf.product.eo_product.EOProduct`
+- The user can now put his product in input of a processor, for example to obtain an l1-level output prodcut from an l0-level input product:
+  the processor chains many processing units which are thmselves decomposed in many processing steps. The processor can be launched with a
+  triggering file. The processor will achieve computations on the input product using Dask parallelization features and will output a processed
+  :py:class:`~eopf.product.eo_product.EOProduct`.
 
-- Finally, the user can analyse/plot data of the new processed product and then save it in memory again using a store object.
+- Finally, the user can analyze/plot data from the new processed product and then save it in memory, again using a store object.
 
 |
-Now that you have an overview of eopf-cpm, let's install and then start using it !
+Now that you have an overview of what is eopf-cpm, let's install the tool and start to use it !

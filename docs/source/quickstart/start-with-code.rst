@@ -37,8 +37,8 @@ Create your first product
     new_eoproduct = EOProduct(name = name)
 
 
-- Now that your product is created, you can add some groups (`~eopf.product.eo_group.EOGroup`),
-  subgroups (same class (:py:class:`~eopf.product.eo_group.EOGroup`) and variables (:py:class:`~eopf.product.eo_variable.EOVariable`):
+- Now that your product is created, you can add some groups (:py:class:`~eopf.product.eo_group.EOGroup`),
+  subgroups (same class :py:class:`~eopf.product.eo_group.EOGroup`) and variables (:py:class:`~eopf.product.eo_variable.EOVariable`):
 
   .. jupyter-execute::
 
@@ -136,35 +136,40 @@ Apply simple computations on your product variables
 Write your new product on disk (zarr format)
 --------------------------------------------
 
-- To write your new product in zarr on disk, call the :py:meth:`~eopf.product.eo_product.EOProduct.open` and specify as parameters
-  the store you want to use (e.g. EOZarrStore to write the product on zarr format) and the path where you want to create your product
-  use the following:
+- To write your new product in ``zarr`` format on disk, call the method :py:meth:`~eopf.product.eo_product.EOProduct.open` and specify
+  as parameters the store you want to use (e.g. EOZarrStore to write the product on ``zarr`` format), the path where you want to create your
+  product and the writing mode (that you can select from :py:class:`~eopf.common.constants.OpeningMode`). Use the following snippet to write
+  your product:
 
   .. jupyter-execute::
 
+    import os
+    import os.path as osp
     from eopf.store.zarr import EOZarrStore
     import eopf.common.constants
 
-    # write an EOProduct in zarr format
-    try:
-        # Edit url with an existing path to make it work
-        with new_eoproduct.open(
-            storage_driver=EOZarrStore,
-            url= "/path/to/your/new_zarr_product.zarr",
-            mode=eopf.common.constants.OpeningMode.CREATE
-        ):
-            # Actually write the product to the store
-            new_eoproduct.write()
-            # the product will be automatically closed as it is a context manager
-            # but you can manually use new_eoproduct.close()
+    # Edit the following path
+    PATH_TO_WRITE_YOUR_PRODUCT  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'source', 'quickstart', 'demo'))
 
-    except Exception as e:
-        print(f"Can't write {e}")
+    # write an EOProduct in zarr format
+    # Edit url with an existing path to make it work
+    # Edit the opening mode
+    with new_eoproduct.open(
+        storage_driver=EOZarrStore,
+        url= osp.join(PATH_TO_WRITE_YOUR_PRODUCT, "new_zarr_product.zarr"),
+        mode=eopf.common.constants.OpeningMode.CREATE_OVERWRITE
+    ):
+        # Actually write the product to the store
+        new_eoproduct.write()
+        # the product will be automatically closed as it is a context manager
+        # but you can manually use new_eoproduct.close()
+
+
 
 Open an existing product
 ------------------------
 
-- Let's now open the zarr product you have just written. Specify the right url (path to yout product) and the right store to use
+- Let's now open the ``zarr`` product you have just written. Specify the right url (path to your product) and the right store to use
   (here EOZarrStore)
 
   .. jupyter-execute::
@@ -175,19 +180,16 @@ Open an existing product
 
      # input is a product in zarr format on local disk
      input_product_id = "new_product" # select a name for your product
-     input_dir = '/path/to/your/new_zarr_product.zarr'
+     input_dir = osp.join(PATH_TO_WRITE_YOUR_PRODUCT, 'new_zarr_product.zarr')
 
-     try:
-         with EOProduct(name=input_product_id).open(
-             storage_driver=EOZarrStore,
-             url=input_dir,
-             mode=eopf.common.constants.OpeningMode.OPEN
-         ) as new_eoproduct:
-             # You can now use you product
-             new_eoproduct
+     with EOProduct(name=input_product_id).open(
+         storage_driver=EOZarrStore,
+         url=input_dir,
+         mode=eopf.common.constants.OpeningMode.OPEN
+     ) as new_eoproduct:
 
-     except Exception as e:
-         print(f"Can't write {e}")
+         # You can now read and use you product
+         new_eoproduct.tree()
 
 
 Use an existing processor with your product
@@ -198,51 +200,49 @@ file designed to chain the different part of the processors (:py:class:`~eopf.co
 :py:class:`~eopf.computing.abstract.EOProcessingStep`).
 
 Here we show how to launch the `S2-MSI-L1  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_ processor with
-a triggering file.
-You first need to download the input data of this prototype: to do this, read section
-``Download input data`` of the
+a triggering file. You first need to install the prototype and download the input data : to do this, please read the
 `S2 prototype user manual <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/-/blob/main/docs/user_manual_s2_proto.md?ref_type=heads>`_
 
 
 - First let's build our job order by editing a dictionary that we will use to launch the processor. This dictionary can be configured
   with many parameters but for now we're just going to edit it with the essential parameters, i.e. input data and output
-  paths. Once the paths are edited, you can run the snippet to generate a ``json`` file.
+  paths. Once paths are edited, you can run the following snippet to generate a ``json`` triggering file.
 
-  .. <eopf_cpm_install_folder>/config/default/:: python
+  .. code-block:: python
 
-      import json
+        import json
 
-      # Test triggering
+        # Test triggering
 
-      job_order_dict = {
-          "workflow": {
-              "module": "s2_msi_l1",
-              "processing_unit": "MSIS2L1Processor",
-              "name": "MSIS2L1Processor",
-              "inputs": [
-                  "PDI_MSI_S2_L1A"
-              ],
-              "parameters": {
-                  "path_to_gipps" : "/PATH/TO/THE/DATA/FOLDER/GIPP/"
-              }
-          },
-          "I/O": {
-              "modification_mode": "newproduct",
-              "inputs_products": [
-                  {
-                      "id": "PDI_MSI_S2_L1A",
-                      "path": "/PATH/TO/PDI_MSI_S2_L1A.zarr",
-                      "store_type": "zarr",
-                      "store_params": {}
-                  }
-              ],
-              "output_product": {
-                  "id": "output",
-                  "path": "/PATH/TO/YOUR/output_product.zarr",
-                  "store_type": "zarr",
-                  "store_params": {}
-              }
-          }
+        job_order_dict = {
+            "workflow": {
+                "module": "s2_msi_l1",
+                "processing_unit": "MSIS2L1Processor",
+                "name": "MSIS2L1Processor",
+                "inputs": [
+                    "PDI_MSI_S2_L1A"
+                ],
+                "parameters": {
+                    "path_to_gipps" : "/PATH/TO/THE/DATA/FOLDER/GIPP/"
+                }
+            },
+            "I/O": {
+                "modification_mode": "newproduct",
+                "inputs_products": [
+                    {
+                        "id": "PDI_MSI_S2_L1A",
+                        "path": "/PATH/TO/PDI_MSI_S2_L1A.zarr",
+                        "store_type": "zarr",
+                        "store_params": {}
+                    }
+                ],
+                "output_product": {
+                    "id": "output",
+                    "path": "/PATH/TO/YOUR/output_product.zarr",
+                    "store_type": "zarr",
+                    "store_params": {}
+                }
+            }
       }
 
       with open("/path/to/write/your/joborder_s2_msi.json", "w") as outfile:

@@ -26,8 +26,10 @@
                 ]
             },
             "attributes": {
-                "long_name": ""
-            }
+                "long_name": "rows of image nadir view",
+                "short_name": "rows_fn",
+                "dimensions": "rows_fn" 
+            }           
         },
         {
             "short_name": "columns_fn",
@@ -40,7 +42,9 @@
                 ]
             },
             "attributes": {
-                "long_name": ""
+                "long_name": "columns of image nadir view",
+                "short_name": "columns_fn",
+                "dimensions": "columns_fn"
             }
         },
         {
@@ -54,8 +58,9 @@
                 ]
             },
             "attributes": {
-                "long_name": ""
-            }
+                "long_name": "columns of orphan nadir view",
+                "short_name": "orphan_pixels_fn",
+                "dimensions": "orphan_pixels_fn"            }
         },
         {
             "short_name": "rows_in",
@@ -68,8 +73,9 @@
                 ]
             },
             "attributes": {
-                "long_name": ""
-            }
+                "long_name": "rows of image nadir view",
+                "short_name": "rows_in",
+                "dimensions": "rows_in"             }
         },
         {
             "short_name": "columns_in",
@@ -82,7 +88,9 @@
                 ]
             },
             "attributes": {
-                "long_name": ""
+                "long_name": "columns of image nadir view",
+                "short_name": "columns_in",
+                "dimensions": "columns_in"
             }
         },
         {
@@ -96,7 +104,9 @@
                 ]
             },
             "attributes": {
-                "long_name": ""
+                "long_name": "columns of orphan nadir view",
+                "short_name": "orphan_pixels_in",
+                "dimensions": "orphan_pixels_in" 
             }
         },
         {
@@ -110,7 +120,9 @@
                 ]
             },
             "attributes": {
-                "long_name": ""
+                "long_name": "rows of meteo grid",
+                "short_name": "rows_tp",
+                "dimensions": "rows_tp"
             }
         },
         {
@@ -124,7 +136,9 @@
                 ]
             },
             "attributes": {
-                "long_name": ""
+                "long_name": "columns of meteo grid",
+                "short_name": "columns_tp",
+                "dimensions": "columns_tp"
             }
         },
         {
@@ -138,7 +152,9 @@
                 ]
             },
             "attributes": {
-                "long_name": ""
+                "long_name": "rows of solar nadir view",
+                "short_name": "rows_tn",
+                "dimensions": "rows_tn"
             }
         },
         {
@@ -152,7 +168,9 @@
                 ]
             },
             "attributes": {
-                "long_name": ""
+                "long_name": "columns of solar nadir view",
+                "short_name": "columns_tn",
+                "dimensions": "columns_tn"
             }
         },
         {
@@ -173,13 +191,16 @@
                 }
             },
             "attributes": {
-                "long_name": "Geolocated x (across track) coordinate of detector FOV centre",
+                "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "units": "m",
                 "valid_min": -500000,
                 "valid_max": 1000000,
-                "_FillValue": -1000000,
+                "fill_value": -1000000,
                 "scale_factor": 1.0,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "dtype": "<f4",
+                "short_name": "x_fn",
+                "dimensions": "rows_fn columns_fn"
             }
         },
         {
@@ -200,13 +221,16 @@
                 }
             },
             "attributes": {
-                "long_name": "Geolocated y (along track) coordinate of detector FOV centre",
+                "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "units": "m",
                 "valid_min": -1000000,
                 "valid_max": 50000000,
-                "_FillValue": -5000000,
+                "fill_value": -5000000,
                 "scale_factor": 1.0,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "dtype": "<f4",
+                "short_name": "y_fn",
+                "dimensions": "rows_fn columns_fn"
             }
         },
         {
@@ -227,13 +251,16 @@
                 }
             },
             "attributes": {
-                "long_name": "Geolocated x (across track) coordinate of detector FOV centre",
+                "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "units": "m",
                 "valid_min": -500000,
                 "valid_max": 1000000,
                 "_FillValue": -1000000,
                 "scale_factor": 1.0,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "x_orphan_fn",
+                "dimensions": "rows_fn orphan_pixels_fn",
+                "dtype": "<f4"
             }
         },
         {
@@ -254,13 +281,16 @@
                 }
             },
             "attributes": {
-                "long_name": "Geolocated y (along track) coordinate of detector FOV centre",
+                "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "units": "m",
                 "valid_min": -1000000,
                 "valid_max": 50000000,
                 "_FillValue": -5000000,
                 "scale_factor": 1.0,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "y_orphan_fn",
+                "dimensions": "rows_fn orphan_pixels_fn",
+                "dtype": "<f4"
             }
         },
         {
@@ -281,13 +311,16 @@
                 }
             },
             "attributes": {
-                "long_name": "Geolocated x (across track) coordinate of detector FOV centre",
+                "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "units": "m",
                 "valid_min": -500000,
                 "valid_max": 1000000,
                 "_FillValue": -1000000,
                 "scale_factor": 1.0,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "dtype": "<f8",
+                "short_name": "x_in",
+                "dimensions": "rows_in columns_in"                
             }
         },
         {
@@ -308,13 +341,16 @@
                 }
             },
             "attributes": {
-                "long_name": "Geolocated y (along track) coordinate of detector FOV centre",
+                "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "units": "m",
                 "valid_min": -1000000,
                 "valid_max": 50000000,
                 "_FillValue": -5000000,
                 "scale_factor": 1.0,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "dtype": "<f8",
+                "short_name": "y_in",
+                "dimensions": "rows_in columns_in"   
             }
         },
         {
@@ -335,13 +371,16 @@
                 }
             },
             "attributes": {
-                "long_name": "Geolocated x (across track) coordinate of detector FOV centre",
+                "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                 "units": "m",
                 "valid_min": -500000,
                 "valid_max": 1000000,
                 "_FillValue": -1000000,
                 "scale_factor": 1.0,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "dtype": "<f8",
+                "short_name": "x_orphan_in",
+                "dimensions": "rows_in orphan_pixels_in"   
             }
         },
         {
@@ -362,13 +401,16 @@
                 }
             },
             "attributes": {
-                "long_name": "Geolocated y (along track) coordinate of detector FOV centre",
+                "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                 "units": "m",
                 "valid_min": -1000000,
                 "valid_max": 50000000,
                 "_FillValue": -5000000,
                 "scale_factor": 1.0,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "dtype": "<f8",
+                "short_name": "y_orphan_in",
+                "dimensions": "rows_in orphan_pixels_in"                 
             }
         },
         {
@@ -389,9 +431,11 @@
                 }
             },
             "attributes": {
-                "long_name": "Geolocated x (across track) coordinate of detector FOV centre",
-                "units": "m",
-                "_FillValue": NaN
+                "long_name": "geolocated x (across track) coordinate of detector FOV centre",
+                "short_name": "x_tp",
+                "dimensions": "rows_tp columns_tp",
+                "dtype": "<f4",
+                "units": "m"            
             }
         },
         {
@@ -412,9 +456,11 @@
                 }
             },
             "attributes": {
-                "long_name": "Geolocated y (along track) coordinate of detector FOV centre",
-                "units": "m",
-                "_FillValue": NaN
+                "long_name": "geolocated y (along track) coordinate of detector FOV centre",
+                "short_name": "y_tp",
+                "dimensions": "rows_tp columns_tp",
+                "dtype": "<f4",
+                "units": "m" 
             }
         },
         {
@@ -435,6 +481,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_fn columns_fn",
+                "dtype": "<u2",
+                "long_name": "global cloud flag from various tests",
+                "short_name": "cloud_fn",
                 "flag_masks": [
                     1,
                     2,
@@ -453,7 +503,7 @@
                     16384,
                     32768
                 ],
-                "flag_meanings": "visible 1.37_threshold 1.6_small_histogram 1.6_large_histogram 2.25_small_histogram 2.25_large_histogram 11_spatial_coherence gross_cloud thin_cirrus medium_high fog_low_stratus 11_12_view_difference 3.7_11_view_difference thermal_histogram spare spare"
+                "flag_meanings": "visible 1.37_threshold 1.6_small_histogram 1.6_large_histogram 2.25_small_histogram 2.25_large_histogram 11_spatial_coherence 12_gross_cloud thin_cirrus medium_high fog_low_stratus 11_12_view_difference 3.7_11_view_difference thermal_histogram spare spare"
             }
         },
         {
@@ -474,6 +524,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_fn columns_fn",
+                "dtype": "<u1",
+                "long_name": "bayesian cloud flag from low or moderate probability threshold",
+                "short_name": "bayes_fn",                
                 "flag_masks": [
                     1,
                     2,
@@ -505,6 +559,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_fn columns_fn",
+                "dtype": "<u1",
+                "long_name": "global pointing flag from various tests",
+                "short_name": "pointing_fn",                
                 "flag_masks": [
                     1,
                     2,
@@ -536,6 +594,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_fn columns_fn",
+                "dtype": "<u2",
+                "long_name": "global confidence flag from various tests",
+                "short_name": "confidence_fn",                
                 "flag_masks": [
                     1,
                     2,
@@ -575,6 +637,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_fn orphan_pixels_fn",
+                "dtype": "<u2",
+                "long_name": "global cloud flag from various tests",
+                "short_name": "cloud_orphan_fn",                
                 "flag_masks": [
                     1,
                     2,
@@ -593,7 +659,7 @@
                     16384,
                     32768
                 ],
-                "flag_meanings": "visible 1.37_threshold 1.6_small_histogram 1.6_large_histogram 2.25_small_histogram 2.25_large_histogram 11_spatial_coherence gross_cloud thin_cirrus medium_high fog_low_stratus 11_12_view_difference 3.7_11_view_difference thermal_histogram spare spare"
+                "flag_meanings": "visible 1.37_threshold 1.6_small_histogram 1.6_large_histogram 2.25_small_histogram 2.25_large_histogram 11_spatial_coherence 12_gross_cloud thin_cirrus medium_high fog_low_stratus 11_12_view_difference 3.7_11_view_difference thermal_histogram spare spare"
             }
         },
         {
@@ -605,7 +671,7 @@
                 "dimensions": {
                     "eopf": [
                         "rows_fn",
-                        "columns_fn"
+                        ""
                     ],
                     "safe": [
                         "rows",
@@ -614,6 +680,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_fn orphan_pixels_fn",
+                "dtype": "<u1",
+                "long_name": "bayesian cloud flag from low or moderate probability threshold",
+                "short_name": "bayes_orphan_fn",                
                 "flag_masks": [
                     1,
                     2,
@@ -645,6 +715,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_fn orphan_pixels_fn",
+                "dtype": "<u1",
+                "long_name": "global pointing flag from various tests",
+                "short_name": "pointing_orphan_fn",                
                 "flag_masks": [
                     1,
                     2,
@@ -676,6 +750,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_fn orphan_pixels_fn",
+                "dtype": "<u2",
+                "long_name": "global confidence flag from various tests",
+                "short_name": "confidence_orphan_fn",                
                 "flag_masks": [
                     1,
                     2,
@@ -715,12 +793,15 @@
                 }
             },
             "attributes": {
-                "long_name": "Probability of cloud in pixel (single view)",
                 "valid_min": -20100,
                 "valid_max": 19900,
                 "_FillValue": -32768,
                 "scale_factor": 0.005,
-                "add_offset": 0.5
+                "add_offset": 0.5,
+                "long_name": "probability of cloud in pixel (single view)",
+                "short_name": "probability_cloud_single_in",
+                "dtype": "<f8",
+                "dimensions": "rows_in columns_in"
             }
         },
         {
@@ -741,12 +822,15 @@
                 }
             },
             "attributes": {
-                "long_name": "Probability of cloud in pixel (dual view)",
+                "long_name": "probability of cloud in pixel (dual view)",
+                "short_name": "probability_cloud_dual_in",
                 "valid_min": -20100,
                 "valid_max": 19900,
                 "_FillValue": -32768,
                 "scale_factor": 0.005,
-                "add_offset": 0.5
+                "add_offset": 0.5,
+                "dtype": "<f8",
+                "dimensions": "rows_in columns_in"
             }
         },
         {
@@ -767,6 +851,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_in columns_in",
+                "dtype": "<u2",
+                "long_name": "global cloud flag from various tests",
+                "short_name": "cloud_in",                
                 "flag_masks": [
                     1,
                     2,
@@ -785,7 +873,7 @@
                     16384,
                     32768
                 ],
-                "flag_meanings": "visible 1.37_threshold 1.6_small_histogram 1.6_large_histogram 2.25_small_histogram 2.25_large_histogram 11_spatial_coherence gross_cloud thin_cirrus medium_high fog_low_stratus 11_12_view_difference 3.7_11_view_difference thermal_histogram spare spare"
+                "flag_meanings": "visible 1.37_threshold 1.6_small_histogram 1.6_large_histogram 2.25_small_histogram 2.25_large_histogram 11_spatial_coherence 12_gross_cloud thin_cirrus medium_high fog_low_stratus 11_12_view_difference 3.7_11_view_difference thermal_histogram spare spare"
             }
         },
         {
@@ -806,6 +894,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_in columns_in",
+                "dtype": "<u1",
+                "long_name": "bayesian cloud flag from low or moderate probability threshold",
+                "short_name": "bayes_in",                
                 "flag_masks": [
                     1,
                     2,
@@ -837,6 +929,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_in columns_in",
+                "dtype": "<u1",
+                "long_name": "global pointing flag from various tests",
+                "short_name": "pointing_in",                
                 "flag_masks": [
                     1,
                     2,
@@ -868,6 +964,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_in columns_in",
+                "dtype": "<u2",
+                "long_name": "global confidence flag from various tests",
+                "short_name": "confidence_in",                
                 "flag_masks": [
                     1,
                     2,
@@ -907,6 +1007,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_in orphan_pixels_in",
+                "dtype": "<u2",
+                "long_name": "global cloud flag from various tests",
+                "short_name": "cloud_orphan_in",                
                 "flag_masks": [
                     1,
                     2,
@@ -925,7 +1029,7 @@
                     16384,
                     32768
                 ],
-                "flag_meanings": "visible 1.37_threshold 1.6_small_histogram 1.6_large_histogram 2.25_small_histogram 2.25_large_histogram 11_spatial_coherence gross_cloud thin_cirrus medium_high fog_low_stratus 11_12_view_difference 3.7_11_view_difference thermal_histogram spare spare"
+                "flag_meanings": "visible 1.37_threshold 1.6_small_histogram 1.6_large_histogram 2.25_small_histogram 2.25_large_histogram 11_spatial_coherence 12_gross_cloud thin_cirrus medium_high fog_low_stratus 11_12_view_difference 3.7_11_view_difference thermal_histogram spare spare"
             }
         },
         {
@@ -937,7 +1041,7 @@
                 "dimensions": {
                     "eopf": [
                         "rows_in",
-                        "columns_in"
+                        ""
                     ],
                     "safe": [
                         "rows",
@@ -946,6 +1050,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_in orphan_pixels_in",
+                "dtype": "<u1",
+                "long_name": "bayesian cloud flag from low or moderate probability threshold",
+                "short_name": "bayes_orphan_in",                
                 "flag_masks": [
                     1,
                     2,
@@ -977,6 +1085,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_in orphan_pixels_in",
+                "dtype": "<u1",
+                "long_name": "global pointing flag from various tests",
+                "short_name": "pointing_orphan_in",                
                 "flag_masks": [
                     1,
                     2,
@@ -1008,6 +1120,10 @@
                 }
             },
             "attributes": {
+                "dimensions": "rows_in orphan_pixels_in",
+                "dtype": "<u2",
+                "long_name": "global confidence flag from various tests",
+                "short_name": "confidence_orphan_in",                
                 "flag_masks": [
                     1,
                     2,
@@ -1048,13 +1164,16 @@
             },
             "attributes": {
                 "standard_name": "latitude",
-                "long_name": "Latitude of detector FOV centre on the earth's surface",
+                "long_name": "latitude of detector FOV centre on the earth's surface",
                 "units": "degrees_north",
                 "valid_min": -90000000,
                 "valid_max": 90000000,
                 "_FillValue": -2147483648,
                 "scale_factor": 1e-06,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "dtype": "<f8",
+                "short_name": "latitude_fn",
+                "dimensions": "rows_fn columns_fn"
             }
         },
         {
@@ -1076,13 +1195,16 @@
             },
             "attributes": {
                 "standard_name": "longitude",
-                "long_name": "Longitude of detector FOV centre on the earth's surface",
+                "long_name": "longitude of detector FOV centre on the earth's surface",
                 "units": "degrees_east",
                 "valid_min": -180000000,
                 "valid_max": 180000000,
                 "_FillValue": -2147483648,
                 "scale_factor": 1e-06,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "dtype": "<f8",
+                "short_name": "longitude_fn",
+                "dimensions": "rows_fn columns_fn"
             }
         },
         {
@@ -1104,13 +1226,16 @@
             },
             "attributes": {
                 "standard_name": "surface_altitude",
-                "long_name": "Surface elevation of detector FOV centre above reference ellipsoid",
+                "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                 "units": "m",
                 "valid_min": -450,
                 "valid_max": 9000,
                 "_FillValue": -32768,
                 "scale_factor": 1.0,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "dtype": "<f8",
+                "short_name": "elevation_fn",
+                "dimensions": "rows_fn columns_fn"
             }
         },
         {

@@ -423,8 +423,13 @@ class DatAttr:
 
             # determine the file matching the regex from the product
             # we only consider the first match, the regex should be specific enough
-            file_path_regex = str(Path(product_path).joinpath(self._file_regex))
-            self._file_path = next(glob.iglob(file_path_regex), "null")
+            from eopf.common.file_utils import AnyPath
+
+            possible_paths = AnyPath(url=product_path).find(self._file_regex)
+            if len(possible_paths) > 0:
+                self._file_path = possible_paths[0]._path
+            else:
+                self._file_path = "null"
 
             self._slice = slice(*literal_eval(slice_tuple))
             self._dtype = types_mapping[dtype]

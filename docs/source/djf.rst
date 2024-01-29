@@ -47,3 +47,11 @@ zarr.py accessor:
   if dask_array.name.startswith("concatenate") or dask_array.name.startswith("reshape"):
 
 - Wait text from Alexandru
+
+
+---- TODO weekly
+
+- High level choice
+- Keep it pragmatic
+- explain for example why use Dask for parallelization ?
+- explain pinned vs opened dependencies ?

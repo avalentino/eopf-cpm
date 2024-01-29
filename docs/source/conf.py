@@ -3,6 +3,7 @@
 # This file only contains a selection of the most common options. For a full
 # list see the documentation:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
+import sys
 from pathlib import Path
 
 # -- Project information -----------------------------------------------------
@@ -154,12 +155,12 @@ spelling_word_list_filename = ["spelling-wordlist.txt"]
 # CAUTION - You need to update these variables if EOPF-CPM is updated
 # Sphinx variables for .rst files
 
-eopf_cpm_version = "1.5.0"  # TODO: EOPF.version
-python_supported_version = "3.11.0"
+eopf_cpm_version = __version__  # TODO: EOPF.version
+python_supported_version = sys.version
 python_name_and_supported_version = "python=" + python_supported_version
 python_tested_version = "3.11.4"
 pip_supported_version = "23.3.1"
-supported_cpm_version_for_prototypes = "1.5.0"
+supported_cpm_version_for_prototypes = __version__
 
 rst_prolog = """
     .. |eopf_cpm_version| replace:: {0}

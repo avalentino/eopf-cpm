@@ -192,7 +192,7 @@
                 "long_name": "resampling along-track frame offset",
                 "short_name": "frame_offset",
                 "dimensions": "detectors",
-                "dtype": "<i1", 
+                "dtype": "<i1",
                 "valid_max": 15,
                 "valid_min": -15
             }
@@ -235,7 +235,7 @@
                 "standard_name": "time",
                 "short_name": "row_time",
                 "dimensions": "rows",
-                "dtype": "<u4",              
+                "dtype": "<u4",
                 "units": "microseconds"
             }
         },
@@ -280,7 +280,7 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "short_name": "tp_latitude",
-                "dimensions": "tp_rows tp_columns"
+                "dimensions": "tp_rows tp_columns",
                 "valid_max": 90000000,
                 "valid_min": -90000000,
                 "dtype": "<i8"
@@ -300,7 +300,8 @@
                 "long_name": "coordinates of the vertical temperature profile",
                 "short_name": "pressure_level",
                 "dimensions": "pressure_level",
-                "dtype": "<u1"            }
+                "dtype": "<u1"
+            }
         },
         {
             "short_name": "tp_longitude",
@@ -380,7 +381,6 @@
                 "valid_max": 65534,
                 "valid_min": 0,
                 "dtype": "<u2"
-
             }
         },
         {
@@ -890,7 +890,8 @@
                 "long_name": "classification and quality flags",
                 "short_name": "quality_flags",
                 "dimensions": "rows columns",
-                "dtype": "<u4"            }
+                "dtype": "<u4"
+            }
         },
         {
             "short_name": "oa01_radiance_unc",
@@ -937,7 +938,7 @@
                 "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 02",
                 "short_name": "oa02_radiance_unc",
                 "dimensions": "rows columns",
-                "dtype": "<u1",                
+                "dtype": "<u1",
                 "scale_factor": 0.005103,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -963,7 +964,7 @@
                 "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 03",
                 "short_name": "oa03_radiance_unc",
                 "dimensions": "rows columns",
-                "dtype": "<u1",                
+                "dtype": "<u1",
                 "scale_factor": 0.005387,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1015,7 +1016,7 @@
                 "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 05",
                 "short_name": "oa05_radiance_unc",
                 "dimensions": "rows columns",
-                "dtype": "<u1",                
+                "dtype": "<u1",
                 "scale_factor": 0.005743,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1093,7 +1094,7 @@
                 "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 08",
                 "short_name": "oa08_radiance_unc",
                 "dimensions": "rows columns",
-                "dtype": "<u1",                
+                "dtype": "<u1",
                 "scale_factor": 0.007137,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1119,7 +1120,7 @@
                 "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 09",
                 "short_name": "oa09_radiance_unc",
                 "dimensions": "rows columns",
-                "dtype": "<u1",                
+                "dtype": "<u1",
                 "scale_factor": 0.00655,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1145,7 +1146,7 @@
                 "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 10",
                 "short_name": "oa10_radiance_unc",
                 "dimensions": "rows columns",
-                "dtype": "<u1",                
+                "dtype": "<u1",
                 "scale_factor": 0.00678,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
@@ -1171,7 +1172,8 @@
                 "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 11",
                 "short_name": "oa11_radiance_unc",
                 "dimensions": "rows columns",
-                "dtype": "<u1",                "scale_factor": 0.007145,
+                "dtype": "<u1",
+                "scale_factor": 0.007145,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
                 "valid_min": 0
@@ -1196,7 +1198,8 @@
                 "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 12",
                 "short_name": "oa12_radiance_unc",
                 "dimensions": "rows columns",
-                "dtype": "<u1",                "scale_factor": 0.006775,
+                "dtype": "<u1",
+                "scale_factor": 0.006775,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
                 "valid_min": 0
@@ -1221,7 +1224,8 @@
                 "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 13",
                 "short_name": "oa13_radiance_unc",
                 "dimensions": "rows columns",
-                "dtype": "<u1",                "scale_factor": 0.005899,
+                "dtype": "<u1",
+                "scale_factor": 0.005899,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
                 "valid_min": 0
@@ -1246,7 +1250,8 @@
                 "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 14",
                 "short_name": "oa14_radiance_unc",
                 "dimensions": "rows columns",
-                "dtype": "<u1",                "scale_factor": 0.006148,
+                "dtype": "<u1",
+                "scale_factor": 0.006148,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
                 "valid_min": 0
@@ -1271,7 +1276,8 @@
                 "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 15",
                 "short_name": "oa15_radiance_unc",
                 "dimensions": "rows columns",
-                "dtype": "<u1",                "scale_factor": 0.006641,
+                "dtype": "<u1",
+                "scale_factor": 0.006641,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
                 "valid_min": 0
@@ -1296,7 +1302,8 @@
                 "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 16",
                 "short_name": "oa16_radiance_unc",
                 "dimensions": "rows columns",
-                "dtype": "<u1",                "scale_factor": 0.008099,
+                "dtype": "<u1",
+                "scale_factor": 0.008099,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
                 "valid_min": 0
@@ -1321,7 +1328,8 @@
                 "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 17",
                 "short_name": "oa17_radiance_unc",
                 "dimensions": "rows columns",
-                "dtype": "<u1",                "scale_factor": 0.00839,
+                "dtype": "<u1",
+                "scale_factor": 0.00839,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
                 "valid_min": 0
@@ -1346,7 +1354,8 @@
                 "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 18",
                 "short_name": "oa18_radiance_unc",
                 "dimensions": "rows columns",
-                "dtype": "<u1",                "scale_factor": 0.007825,
+                "dtype": "<u1",
+                "scale_factor": 0.007825,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
                 "valid_min": 0
@@ -1371,7 +1380,8 @@
                 "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 19",
                 "short_name": "oa19_radiance_unc",
                 "dimensions": "rows columns",
-                "dtype": "<u1",                "scale_factor": 0.007403,
+                "dtype": "<u1",
+                "scale_factor": 0.007403,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
                 "valid_min": 0
@@ -1396,7 +1406,8 @@
                 "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 20",
                 "short_name": "oa20_radiance_unc",
                 "dimensions": "rows columns",
-                "dtype": "<u1",                "scale_factor": 0.008166,
+                "dtype": "<u1",
+                "scale_factor": 0.008166,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
                 "valid_min": 0
@@ -1421,7 +1432,8 @@
                 "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 21",
                 "short_name": "oa21_radiance_unc",
                 "dimensions": "rows columns",
-                "dtype": "<u1",                "scale_factor": 0.005783,
+                "dtype": "<u1",
+                "scale_factor": 0.005783,
                 "units": "lg(re mW.m-2.sr-1.nm-1)",
                 "valid_max": 254,
                 "valid_min": 0
@@ -1539,7 +1551,7 @@
                 "coordinates": "tp_latitude tp_longitude",
                 "long_name": "Sun Zenith Angle",
                 "short_name": "sza",
-                "dimensions": "tp_rows tp_columns",                
+                "dimensions": "tp_rows tp_columns",
                 "scale_factor": 1e-06,
                 "units": "degrees",
                 "valid_max": 180000000,
@@ -2151,42 +2163,42 @@
                 "columns_per_tiepoint": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:columnsPerTiePoint)"
             }
         },
-            "absolute_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:passNumber)",
-            "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
-            "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
-            "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)",
-            "ephemeris": {
-                "start": {
-                    "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='TAI']",
-                    "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UTC']",
-                    "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UT1']",
-                    "position": {
-                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:x)",
-                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:y)",
-                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:z)"
-                    },
-                    "velocity": {
-                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:x)",
-                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:y)",
-                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:z)"
-                    }
+        "absolute_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:passNumber)",
+        "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
+        "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:cycleNumber)",
+        "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)",
+        "ephemeris": {
+            "start": {
+                "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='TAI']",
+                "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UTC']",
+                "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UT1']",
+                "position": {
+                    "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:x)",
+                    "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:y)",
+                    "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:position/sentinel-safe:z)"
                 },
-                "stop": {
-                    "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='TAI']",
-                    "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UTC']",
-                    "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UT1']",
-                    "position": {
-                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:x)",
-                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:y)",
-                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:z)"
-                    },
-                    "velocity": {
-                        "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:x)",
-                        "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:y)",
-                        "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:z)"
-                    }
+                "velocity": {
+                    "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:x)",
+                    "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:y)",
+                    "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:velocity/sentinel-safe:z)"
+                }
+            },
+            "stop": {
+                "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='TAI']",
+                "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UTC']",
+                "UT1": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:epoch[@type='UT1']",
+                "position": {
+                    "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:x)",
+                    "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:y)",
+                    "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:position/sentinel-safe:z)"
+                },
+                "velocity": {
+                    "x": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:x)",
+                    "y": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:y)",
+                    "z": "to_float(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[2]/sentinel-safe:velocity/sentinel-safe:z)"
                 }
             }
+        },
         "product_unit": {
             "type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:type",
             "duration": "to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productUnit/sentinel3:duration)",

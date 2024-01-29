@@ -127,3 +127,10 @@ On-going changes
     This section shall provide information on planned evolution of the software.
 
     Links shall be provided to the corresponding issues on the EOPF.
+
+
+
+------------------TODO----------------
+
+Ajouter le contenu du lien suivant:
+https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/releases

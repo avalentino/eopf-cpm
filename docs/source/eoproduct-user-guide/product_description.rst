@@ -4,23 +4,24 @@
 WHAT IS AN EOPRODUCT
 =======================
 
-The purpose of the EOProduct class is to provide a generic data interface.
+The purpose of the :py:class:`~eopf.product.eo_product.EOProduct` class is to provide a generic data interface.
 It has been particularly used for the homogeneity of the Copernicus Sentinel-1, Sentinel-2
-and Sentinel-3 (Land) missions products. It’s  allows, in combination with other CPM components, to load, update and
+and Sentinel-3 (Land) missions products. It  allows, in combination with other CPM components, to load, update and
 store in parallel products from/to multiple storage systems (S3, POSIX …) and using different storage formats
-(Zarr, NetCDF4/HDF5, Cloud Optimised GeoTIFF, SAFE).
+(``Zarr``, ``NetCDF4/HDF5``, Cloud Optimised ``GeoTIFF``, ``SAFE``).
 
 .. warning::
 
-   The main storage format supported by products is the Zarr format, however some products also support NetCDF/HDF5 and COG format:
+   The main storage format supported by products is the ``Zarr`` format, however some products also support ``NetCDF/HDF5`` and ``COG`` format:
    Please consult section  :ref:`supported_formats` to access the list of supported formats for each product.
 
 
+Structurre of an :py:class:`~eopf.product.eo_product.EOProduct`
+---------------------------------------------------------------
 
-EOGroups Top level structure
-----------------------------
-
-:py:class:`~eopf.product.eo_product.EOProduct` is the new harmonized data model; it is a container of EOVariables structured in a hierarchy of EOGroups and sub-groups.
+:py:class:`~eopf.product.eo_product.EOProduct` is the new harmonized data model; it is a container of
+:py:class:`~eopf.product.eo_variable.EOVariable` structured in a hierarchy of EOGroups and sub-groups
+(:py:class:`~eopf.product.eo_group.EOGroup`).
 
 The following UML diagram shows the relationships between the three main components forming this new structure.
 

@@ -1,14 +1,5 @@
 .. _computing_impl:
 
-
--> TODO à ajouter:
- Recommandation: processing step cloisonne algo précis -> comme ça peut petre utilisé dans d'autres processors -> interface générique
-
--> TODO: expliquer quand créer une EOProcessingUnit et une EOProcessingStep -> EOProcessingStep a deja des contraintes Dask imposées
-    (qui varie selon les spécifications des processeurs) ->  if the user wants to implement a specific algorithm which can be used
-    in several processors, he can create an EOProcessingStep object in which he can put his processing -> permet de compartimenter +
-    modularité
-
 How to develop a new processor based on CPM
 ===========================================
 

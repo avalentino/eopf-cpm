@@ -109,7 +109,7 @@ Various features used for the implementation of the processors. It includes:
   computing several processing units in parallel).
 
 |
-Now that you know the main component's of eopf-cpm, let's present a typical workflow on this library (steps shown in red on the first diagram):
+Let's now see a typical workflow using these components (steps shown in red on the first diagram):
 
 - The user first provides the input product he wants to use (e.g. Sentinel 2 MSI product)
 

@@ -90,10 +90,10 @@ EOCogStore
 EONetCDFStore
 ~~~~~~~~~~~~~
 
- ===================== ============= =============
-  Parameter             Default       Options
- ===================== ============= =============
-  netcdf_compression    zlib(True)    True/False
-  netcdf_comp_level     4             1-9
-  netcdf_shuffle        YES           YES/NO
- ===================== ============= =============
+ ===================== ======================= =============
+  Parameter             Default                 Options
+ ===================== ======================= =============
+  netcdf_compression    True (default: zlib)    True/False
+  netcdf_comp_level     4                         1-9
+  netcdf_shuffle        YES                       YES/NO
+ ===================== ======================= =============

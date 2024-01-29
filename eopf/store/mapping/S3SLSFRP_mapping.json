@@ -28,8 +28,8 @@
             "attributes": {
                 "long_name": "rows of image nadir view",
                 "short_name": "rows_fn",
-                "dimensions": "rows_fn" 
-            }           
+                "dimensions": "rows_fn"
+            }
         },
         {
             "short_name": "columns_fn",
@@ -60,7 +60,8 @@
             "attributes": {
                 "long_name": "columns of orphan nadir view",
                 "short_name": "orphan_pixels_fn",
-                "dimensions": "orphan_pixels_fn"            }
+                "dimensions": "orphan_pixels_fn"
+            }
         },
         {
             "short_name": "rows_in",
@@ -75,7 +76,8 @@
             "attributes": {
                 "long_name": "rows of image nadir view",
                 "short_name": "rows_in",
-                "dimensions": "rows_in"             }
+                "dimensions": "rows_in"
+            }
         },
         {
             "short_name": "columns_in",
@@ -106,7 +108,7 @@
             "attributes": {
                 "long_name": "columns of orphan nadir view",
                 "short_name": "orphan_pixels_in",
-                "dimensions": "orphan_pixels_in" 
+                "dimensions": "orphan_pixels_in"
             }
         },
         {
@@ -320,7 +322,7 @@
                 "add_offset": 0.0,
                 "dtype": "<f8",
                 "short_name": "x_in",
-                "dimensions": "rows_in columns_in"                
+                "dimensions": "rows_in columns_in"
             }
         },
         {
@@ -350,7 +352,7 @@
                 "add_offset": 0.0,
                 "dtype": "<f8",
                 "short_name": "y_in",
-                "dimensions": "rows_in columns_in"   
+                "dimensions": "rows_in columns_in"
             }
         },
         {
@@ -380,7 +382,7 @@
                 "add_offset": 0.0,
                 "dtype": "<f8",
                 "short_name": "x_orphan_in",
-                "dimensions": "rows_in orphan_pixels_in"   
+                "dimensions": "rows_in orphan_pixels_in"
             }
         },
         {
@@ -410,7 +412,7 @@
                 "add_offset": 0.0,
                 "dtype": "<f8",
                 "short_name": "y_orphan_in",
-                "dimensions": "rows_in orphan_pixels_in"                 
+                "dimensions": "rows_in orphan_pixels_in"
             }
         },
         {
@@ -435,7 +437,7 @@
                 "short_name": "x_tp",
                 "dimensions": "rows_tp columns_tp",
                 "dtype": "<f4",
-                "units": "m"            
+                "units": "m"
             }
         },
         {
@@ -460,7 +462,7 @@
                 "short_name": "y_tp",
                 "dimensions": "rows_tp columns_tp",
                 "dtype": "<f4",
-                "units": "m" 
+                "units": "m"
             }
         },
         {
@@ -527,7 +529,7 @@
                 "dimensions": "rows_fn columns_fn",
                 "dtype": "<u1",
                 "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_fn",                
+                "short_name": "bayes_fn",
                 "flag_masks": [
                     1,
                     2,
@@ -562,7 +564,7 @@
                 "dimensions": "rows_fn columns_fn",
                 "dtype": "<u1",
                 "long_name": "global pointing flag from various tests",
-                "short_name": "pointing_fn",                
+                "short_name": "pointing_fn",
                 "flag_masks": [
                     1,
                     2,
@@ -597,7 +599,7 @@
                 "dimensions": "rows_fn columns_fn",
                 "dtype": "<u2",
                 "long_name": "global confidence flag from various tests",
-                "short_name": "confidence_fn",                
+                "short_name": "confidence_fn",
                 "flag_masks": [
                     1,
                     2,
@@ -640,7 +642,7 @@
                 "dimensions": "rows_fn orphan_pixels_fn",
                 "dtype": "<u2",
                 "long_name": "global cloud flag from various tests",
-                "short_name": "cloud_orphan_fn",                
+                "short_name": "cloud_orphan_fn",
                 "flag_masks": [
                     1,
                     2,
@@ -683,7 +685,7 @@
                 "dimensions": "rows_fn orphan_pixels_fn",
                 "dtype": "<u1",
                 "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_orphan_fn",                
+                "short_name": "bayes_orphan_fn",
                 "flag_masks": [
                     1,
                     2,
@@ -718,7 +720,7 @@
                 "dimensions": "rows_fn orphan_pixels_fn",
                 "dtype": "<u1",
                 "long_name": "global pointing flag from various tests",
-                "short_name": "pointing_orphan_fn",                
+                "short_name": "pointing_orphan_fn",
                 "flag_masks": [
                     1,
                     2,
@@ -753,7 +755,7 @@
                 "dimensions": "rows_fn orphan_pixels_fn",
                 "dtype": "<u2",
                 "long_name": "global confidence flag from various tests",
-                "short_name": "confidence_orphan_fn",                
+                "short_name": "confidence_orphan_fn",
                 "flag_masks": [
                     1,
                     2,
@@ -854,7 +856,7 @@
                 "dimensions": "rows_in columns_in",
                 "dtype": "<u2",
                 "long_name": "global cloud flag from various tests",
-                "short_name": "cloud_in",                
+                "short_name": "cloud_in",
                 "flag_masks": [
                     1,
                     2,
@@ -897,7 +899,7 @@
                 "dimensions": "rows_in columns_in",
                 "dtype": "<u1",
                 "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_in",                
+                "short_name": "bayes_in",
                 "flag_masks": [
                     1,
                     2,
@@ -932,7 +934,7 @@
                 "dimensions": "rows_in columns_in",
                 "dtype": "<u1",
                 "long_name": "global pointing flag from various tests",
-                "short_name": "pointing_in",                
+                "short_name": "pointing_in",
                 "flag_masks": [
                     1,
                     2,
@@ -967,7 +969,7 @@
                 "dimensions": "rows_in columns_in",
                 "dtype": "<u2",
                 "long_name": "global confidence flag from various tests",
-                "short_name": "confidence_in",                
+                "short_name": "confidence_in",
                 "flag_masks": [
                     1,
                     2,
@@ -1010,7 +1012,7 @@
                 "dimensions": "rows_in orphan_pixels_in",
                 "dtype": "<u2",
                 "long_name": "global cloud flag from various tests",
-                "short_name": "cloud_orphan_in",                
+                "short_name": "cloud_orphan_in",
                 "flag_masks": [
                     1,
                     2,
@@ -1053,7 +1055,7 @@
                 "dimensions": "rows_in orphan_pixels_in",
                 "dtype": "<u1",
                 "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_orphan_in",                
+                "short_name": "bayes_orphan_in",
                 "flag_masks": [
                     1,
                     2,
@@ -1088,7 +1090,7 @@
                 "dimensions": "rows_in orphan_pixels_in",
                 "dtype": "<u1",
                 "long_name": "global pointing flag from various tests",
-                "short_name": "pointing_orphan_in",                
+                "short_name": "pointing_orphan_in",
                 "flag_masks": [
                     1,
                     2,
@@ -1123,7 +1125,7 @@
                 "dimensions": "rows_in orphan_pixels_in",
                 "dtype": "<u2",
                 "long_name": "global confidence flag from various tests",
-                "short_name": "confidence_orphan_in",                
+                "short_name": "confidence_orphan_in",
                 "flag_masks": [
                     1,
                     2,

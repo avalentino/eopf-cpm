@@ -15,6 +15,57 @@
 Software release note
 =====================
 
+
+----- TODO -----
+For Python:
+
+Regarding Python version; wait at least a year -> because: expect Python vrersion to be mature,
+depend on some libraries and release schedule -> all parts of the library
+
+Other libraries:
+- versions no later than one year
+
+----- CHANGELOG
+- more detailed
+
+SPR = issue
+
+----
+
+Take infomation on link:
+
+https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/releases
+
+with all versions and move it to the doc
+-> add links to the issues
+-> search
+
+- CHANGELOG
+- Meeting -> dev should update the changelog and then someone should write the release not
+
+---------
+
+Future releases:
+
+Currenly, we are working on release 1.5.x
+
+In longer term future, we plan to go on 2.0.0, we change the way coordinates are stroed in EOProducts:
+- Coordinates groups: will be accepted that coordinates of the variables are directly in the variable -> for the moment
+we except big changes on coordinates (mid-term coopkle of months).
+- Add more Sentinel-3 mappings/support more s3 products
+
+------ Limitations
+
+We don't support all sentinel products: just the following -> link
+- Link to supported products
+- OS: official Debian 11 and Python 3.11: all distributions: debian based os + python 3.11 with the latest release
+- Officially worked: 3.11.x
+
+- Windows: some issues with some parts
+
+-> 3.11.7 -> Dockerfile cpm -> see used image
+
+
 Introduction
 ------------
 

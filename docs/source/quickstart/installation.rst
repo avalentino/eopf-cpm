@@ -35,11 +35,13 @@ You will need the following os packages to be able to install eopf-cpm. Type the
    $ apt-get -y install libnetcdf-c++4-dev
    $ libgdal-dev
 
+|
+To install eopf-cpm, you can use a virtual environment or create a Docker container: if you want to use a Docker image, please follow
+the section below. However, if you want to install eopf-cpm with a virtual environment, use the next section.
+
 
 Get Docker image
 ----------------
-
-**EOPF-CPM Docker image**
 
 EOPF-CPM also provides docker images. You can download the the eopf-cpm image from the
 `Docker registry  <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/container_registry/28>`_
@@ -52,19 +54,18 @@ with the following steps:
 
   .. code-block:: bash
 
-    $ docker login registry.eopf.copernicus.eu
+     $ docker login registry.eopf.copernicus.eu
 
 - Pull the Docker image:
 
   .. code-block:: bash
 
-    $ docker image pull registry.eopf.copernicus.eu/cpm/eopf-cpm
+     $ docker image pull registry.eopf.copernicus.eu/cpm/eopf-cpm
+
 
 
 Create a virtual environment
 ----------------------------
-To install eopf-cpm, you can use a virtual environment or create a Docker container. Below, we install eopf-cpm with a virtual environment.
-
 
 You can use any tools you want to manage your virtual environment (ex: poetry, pipenv, pyenv, conda, etc ...).
 
@@ -137,6 +138,8 @@ There are two ways to install eopf-cpm:
 - Install the eopf-cpm package using Pypi
 - Clone the eopf-cpm gitlab repository.
 
+You can proceed with one of the following installations.
+
 Installation with pip package:
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Once your virtual environment is created and activated, you can now install the CPM library with all required dependencies using pip.
@@ -147,7 +150,7 @@ Once your virtual environment is created and activated, you can now install the 
 
       $ cd path/to/eopf-cpm/folder
 
-#. If you want to install eopf-cpm without any extra dependencies, type the following:
+#. To install eopf-cpm, type the following:
 
    .. code-block:: bash
 

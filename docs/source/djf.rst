@@ -33,3 +33,17 @@ Pinned dependency versions
 :code:`pip` can be used to create `repeatable installs  <https://pip.pypa.io/en/stable/topics/repeatable-installs/#repeatable-installs>`_.
 This approach have been chosen for the EOPF CPM to assure a common set of dependencies for the
 EO data processors developed in the scope of the Data Processors Re-engineering project.
+
+
+
+--------- Meeting Alexandru
+
+- Advantages of using CPMs
+
+- Define general ideas of the design
+
+- Exemple zarr accessor
+zarr.py accessor:
+  if dask_array.name.startswith("concatenate") or dask_array.name.startswith("reshape"):
+
+- Wait text from Alexandru

@@ -55,6 +55,12 @@ By default EOPF-CPM use the following configurations for writing stores:
 EOZarrStore
 ~~~~~~~~~~~
 
+TODO:
+dask_compression: algo used for compression
+dask_comp_level: how much to compression
+dask_shuffle: changes the way data are stored on disk
+
+
  =================== ========== ==================================================================
   Parameter           Default    Options
  =================== ========== ==================================================================
@@ -80,7 +86,6 @@ EOCogStore
   Parameter          Default    Options
  ================== ========== ===================================================================
   cog_lock           False      True/False
-  cog_driver         cog        cog
   cog_predictor      YES        YES/NO
   cog_compression    DEFLATE    NONE/LZW/JPEG/DEFLATE/ZSTD/WEBP/LERC/LERC_DEFLATE/
                                 LERC_ZSTD/LZMA

@@ -37,7 +37,7 @@ On the stdout multiple progress bars will be shown.
 
 
 EOProgress
-------------------------------------------
+----------
 
 The EOProgress should be used in a with context, as exemplified below:
 
@@ -52,7 +52,7 @@ In order to achieve an accurate progress bar we provide the user with a report o
 Thus, we recommend that the code should be run multiple times, and the report analyzed before setting up the step progresses.
 
 The EOProgress is configurable, such that developer can adjust it to its need:
-    
+
 * Each step completed progress is configurable, default is set to 1.
 * The sum of all completed progresses is configurable, default is set to 100.
 * The length in characters of the progress is configurable, defaults to 100.

@@ -154,7 +154,7 @@ spelling_word_list_filename = ["spelling-wordlist.txt"]
 # CAUTION - You need to update these variables if EOPF-CPM is updated
 # Sphinx variables for .rst files
 
-eopf_cpm_version = "1.5.0"
+eopf_cpm_version = "1.5.0"  # TODO: EOPF.version
 python_supported_version = "3.11.0"
 python_name_and_supported_version = "python=" + python_supported_version
 python_tested_version = "3.11.4"
@@ -176,6 +176,3 @@ rst_prolog = """
     pip_supported_version,
     supported_cpm_version_for_prototypes,
 )
-
-
-# rst_epilog = '.. |python_version_to_use| replace:: %s' % python_version_to_use

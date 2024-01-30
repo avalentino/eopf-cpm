@@ -57,14 +57,13 @@ we except big changes on coordinates (mid-term coopkle of months).
 ------ Limitations
 
 We don't support all sentinel products: just the following -> link
+
 - Link to supported products
 - OS: official Debian 11 and Python 3.11: all distributions: debian based os + python 3.11 with the latest release
 - Officially worked: 3.11.x
-
 - Windows: some issues with some parts
 
 -> 3.11.7 -> Dockerfile cpm -> see used image
-
 
 Introduction
 ------------

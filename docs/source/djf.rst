@@ -44,7 +44,7 @@ EO data processors developed in the scope of the Data Processors Re-engineering 
 
 - Exemple zarr accessor
 zarr.py accessor:
-  if dask_array.name.startswith("concatenate") or dask_array.name.startswith("reshape"):
+  if dask_array.name.startswith("concatenate") or dask_array.name.startswith("reshape"): (line 264)
 
 - Wait text from Alexandru
 

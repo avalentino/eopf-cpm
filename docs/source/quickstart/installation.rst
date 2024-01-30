@@ -20,8 +20,15 @@ Supported Operating Systems
 ---------------------------
 
 EOPF-CPM was developped and tested on the "Ubuntu 22.04" Operating System.
-You can install eopf-cpm on any Operating System that can install Python and pip packages. However, as the rasterio is the most restrictive library
+You can install eopf-cpm on any Debian based Operating System that can install Python and pip packages.
+However, as the rasterio is the most restrictive library
 used in eopf-cpm, it's important to check that your OS allows this library to be installed.
+
+.. warning::
+
+   For now, EOPF-CPM is not compatible with Windows Operating Systems because some Pypi Windows repositories do not contain
+   sufficient dependencies (e.g. ecmwflibs).
+
 
 Necessary OS packages
 ---------------------

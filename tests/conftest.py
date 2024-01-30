@@ -189,6 +189,12 @@ def S3_SR_0_MAPPING(MAPPING_FOLDER: str):
 
 
 @pytest.fixture(scope="session")
+def S3OLCERR_MAPPING(MAPPING_FOLDER: str):
+    """Path to a S3 OL LEVEL 1 ERR mapping"""
+    return os.path.join(MAPPING_FOLDER, "S3OLCERR_mapping.json")
+
+
+@pytest.fixture(scope="session")
 def S3_OL_1_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 OL LEVEL 1 mapping"""
     return os.path.join(MAPPING_FOLDER, "S3_OL_1_mapping.json")
@@ -513,13 +519,27 @@ def S2_MSIL2A_ZARR_ZIP(request):
 
 
 # ############# S3 ##############
-@glob_fixture("S3*_OL_1_E*R*[!.zarr][!.SAFE].zip", protocols=["zip"])
+
+
+@glob_fixture("S3*_OL_1_ERR*.SEN3")
+def S3OLCERR(request):
+    """Path to a S3 OL LEVEL 1 product"""
+    return request.param
+
+
+@glob_fixture("S3*_OL_1_ERR*[!.zarr][!.SAFE].zip", protocols=["zip"])
+def S3OLCERR_ZIP(request):
+    """Path to a S3 OL LEVEL 1 product"""
+    return request.param
+
+
+@glob_fixture("S3*_OL_1_EFR*[!.zarr][!.SAFE].zip", protocols=["zip"])
 def S3_OL_1_ZIP(request):
     """Path to a S3 OL LEVEL 1 product"""
     return request.param
 
 
-@glob_fixture("S3*_OL_1_E*R*.SEN3")
+@glob_fixture("S3*_OL_1_EFR*.SEN3")
 def S3_OL_1(request):
     """Path to a S3 OL LEVEL 1 product"""
     return request.param
@@ -660,7 +680,13 @@ def S3_OL_0_ZARR(request):
     return request.param
 
 
-@glob_fixture("S3*_OL_1_E*R*.zarr")
+@glob_fixture("S3*_OL_1_ERR*.zarr")
+def S3OLCERR_ZARR(request):
+    """Path to a S3 OL LEVEL 1 product"""
+    return request.param
+
+
+@glob_fixture("S3*_OL_1_EFR*.zarr")
 def S3_OL_1_ZARR(request):
     """Path to a S3 OL LEVEL 1 product"""
     return request.param

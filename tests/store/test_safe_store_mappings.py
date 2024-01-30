@@ -310,6 +310,11 @@ def test_load_product(dask_context, input_path):
         # ---> S3/Level 1/2 - tests
         # S3_OL_1 product type conversions
         (
+            lazy_fixture("S3OLCERR_ZIP"), lazy_fixture("S3OLCERR_MAPPING"), ".zarr", EOZarrStore, 23,
+            {"delayed_writing": False},
+        ),
+        (lazy_fixture("S3OLCERR_ZIP"), lazy_fixture("S3OLCERR_MAPPING"), ".nc", EONetCDFStore, 23, {}),
+        (
             lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), ".zarr", EOZarrStore, 70,
             {"delayed_writing": False},
         ),
@@ -666,6 +671,8 @@ def test_compare_products(
         (lazy_fixture("S2_MSIL2A_ZARR"), lazy_fixture("S2_MSIL2A_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 0, True, True),  # noqa
 
         (lazy_fixture("S3_OL_0_ZARR"), lazy_fixture("S3_L0_OL_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, True, False),  # noqa
+        (lazy_fixture("S3OLCERR_ZARR"), lazy_fixture("S3OLCERR_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 23, True, False),  # noqa
+        (lazy_fixture("S3OLCERR_ZARR"), lazy_fixture("S3OLCERR_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 23, True, True),  # noqa
         (lazy_fixture("S3_OL_1_ZARR"), lazy_fixture("S3_OL_1_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 70, True, False),  # noqa
         (lazy_fixture("S3_OL_1_ZARR"), lazy_fixture("S3_OL_1_MAPPING"), EOZarrStore, ".nc", EONetCDFStore, 70, True, True),  # noqa
         (lazy_fixture("S3_OL_2_ZARR"), lazy_fixture("S3_OL_2_MAPPING"), EOZarrStore, "_reconvert.SEN3", EOSafeStore, 0, True, False),  # noqa
@@ -1055,6 +1062,7 @@ def compare_values_in_cog_stores(
     "store, input_path, mapping_filename, max_optional_miss",
     [
         # fmt: off
+        (EOSafeStore, lazy_fixture("S3OLCERR_ZIP"), lazy_fixture("S3OLCERR_MAPPING"), 23),
         (EOSafeStore, lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), 70),
         (EOZarrStore, lazy_fixture("S3_OL_1_ZARR"), lazy_fixture("S3_OL_1_MAPPING"), 70),
         (EOSafeStore, lazy_fixture("S3_OL_2_ZIP"), lazy_fixture("S3_OL_2_MAPPING"), 72),

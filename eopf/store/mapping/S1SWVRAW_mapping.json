@@ -4198,7 +4198,7 @@
             "hv_receive_channel_id": "is_optional(s1.*-hv-.*(?<!annot)(?<!index)\\.dat:(172,176):scalar_uint8)",
             "vv_receive_channel_id": "is_optional(s1.*-vv-.*(?<!annot)(?<!index)\\.dat:(172,176):scalar_uint8)",
             "vh_receive_channel_id": "is_optional(s1.*-vh-.*(?<!annot)(?<!index)\\.dat:(172,176):scalar_uint8)",
-            "instrument_configuration_id": "ss1.*-??-.*(?<!annot)(?<!index)\\.dat:(176,208):scalar_uint32",
+            "instrument_configuration_id": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(176,208):scalar_uint32",
             "cycle_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:cycleNumber)",
             "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/s1-level0:orbitReference/s1-level0:phaseIdentifier)",
             "start_datetime_anx": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s1-level0:acquisitionPeriod/s1-level0:extension/s1:timeANX/s1:startTimeANX",

@@ -158,7 +158,6 @@ class MemMapAccessor(EOAccessor):
 class MultipleFilesMemMapAccessor(EOAccessor):
     def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__(url)
-        breakpoint()
         self._urls = sorted(glob.glob(url))
         try:
             self._primary_header_length_bytes = kwargs["primary_header_length_bytes"]

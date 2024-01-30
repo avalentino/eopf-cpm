@@ -7,7 +7,7 @@
     "data_mapping": [
         {
             "short_name": "packet_sequence_count_hh",
-            "source_path": "s1*-hh-*[!annot|index].dat:(18,32,14)",
+            "source_path": "s1.*-hh-.*(?<!annot)(?<!index).dat:(18,32,14)",
             "target_path": "/conditions/hh/packet_sequence_count_hh",
             "is_optional": true,
             "item_format": "MemMap",
@@ -32,7 +32,7 @@
         },
         {
             "short_name": "packet_data_length_hh",
-            "source_path": "s1*-hh-*[!annot|index].dat:(32,48,16)",
+            "source_path": "s1.*-hh-.*(?<!annot)(?<!index).dat:(32,48,16)",
             "target_path": "/conditions/hh/packet_data_length_hh",
             "is_optional": true,
             "item_format": "MemMap",
@@ -57,7 +57,7 @@
         },
         {
             "short_name": "packet_sequence_count_hv",
-            "source_path": "s1*-hv-*[!annot|index].dat:(18,32,14)",
+            "source_path": "s1.*-hv-.*(?<!annot)(?<!index).dat:(18,32,14)",
             "target_path": "/conditions/hv/packet_sequence_count_hv",
             "is_optional": true,
             "item_format": "MemMap",
@@ -82,7 +82,7 @@
         },
         {
             "short_name": "packet_data_length_hv",
-            "source_path": "s1*-hv-*[!annot|index].dat:(32,48,16)",
+            "source_path": "s1.*-hv-.*(?<!annot)(?<!index).dat:(32,48,16)",
             "target_path": "/conditions/hv/packet_data_length_hv",
             "is_optional": true,
             "item_format": "MemMap",
@@ -107,7 +107,7 @@
         },
         {
             "short_name": "packet_sequence_count_vv",
-            "source_path": "s1*-vv-*[!annot|index].dat:(18,32,14)",
+            "source_path": "s1.*-vv-.*(?<!annot)(?<!index).dat:(18,32,14)",
             "target_path": "/conditions/vv/packet_sequence_count_vv",
             "is_optional": true,
             "item_format": "MemMap",
@@ -132,7 +132,7 @@
         },
         {
             "short_name": "packet_data_length_vv",
-            "source_path": "s1*-vv-*[!annot|index].dat:(32,48,16)",
+            "source_path": "s1.*-vv-.*(?<!annot)(?<!index).dat:(32,48,16)",
             "target_path": "/conditions/vv/packet_data_length_vv",
             "is_optional": true,
             "item_format": "MemMap",
@@ -157,7 +157,7 @@
         },
         {
             "short_name": "packet_sequence_count_vh",
-            "source_path": "s1*-vh-*[!annot|index].dat:(18,32,14)",
+            "source_path": "s1.*-vh-.*(?<!annot)(?<!index).dat:(18,32,14)",
             "target_path": "/conditions/vh/packet_sequence_count_vh",
             "is_optional": true,
             "item_format": "MemMap",
@@ -182,7 +182,7 @@
         },
         {
             "short_name": "packet_data_length_vh",
-            "source_path": "s1*-vh-*[!annot|index].dat:(32,48,16)",
+            "source_path": "s1.*-vh-.*(?<!annot)(?<!index).dat:(32,48,16)",
             "target_path": "/conditions/vh/packet_data_length_vh",
             "is_optional": true,
             "item_format": "MemMap",
@@ -207,7 +207,7 @@
         },
         {
             "short_name": "coarse_time_hh",
-            "source_path": "s1*-hh-*[!annot|index].dat:(48,80,32)",
+            "source_path": "s1.*-hh-.*(?<!annot)(?<!index).dat:(48,80,32)",
             "target_path": "/coordinates/coarse_time_hh",
             "is_optional": true,
             "item_format": "MemMap",
@@ -232,7 +232,7 @@
         },
         {
             "short_name": "fine_time_hh",
-            "source_path": "s1*-hh-*[!annot|index].dat:(80,96,16)",
+            "source_path": "s1.*-hh-.*(?<!annot)(?<!index).dat:(80,96,16)",
             "target_path": "/coordinates/fine_time_hh",
             "is_optional": true,
             "item_format": "MemMap",
@@ -257,7 +257,7 @@
         },
         {
             "short_name": "coarse_time_hv",
-            "source_path": "s1*-hv-*[!annot|index].dat:(48,80,32)",
+            "source_path": "s1.*-hv-.*(?<!annot)(?<!index).dat:(48,80,32)",
             "target_path": "/coordinates/coarse_time_hv",
             "is_optional": true,
             "item_format": "MemMap",
@@ -282,7 +282,7 @@
         },
         {
             "short_name": "fine_time_hv",
-            "source_path": "s1*-hv-*[!annot|index].dat:(80,96,16)",
+            "source_path": "s1.*-hv-.*(?<!annot)(?<!index).dat:(80,96,16)",
             "target_path": "/coordinates/fine_time_hv",
             "is_optional": true,
             "item_format": "MemMap",
@@ -307,7 +307,7 @@
         },
         {
             "short_name": "coarse_time_vv",
-            "source_path": "s1*-vv-*[!annot|index].dat:(48,80,32)",
+            "source_path": "s1.*-vv-.*(?<!annot)(?<!index).dat:(48,80,32)",
             "target_path": "/coordinates/coarse_time_vv",
             "is_optional": true,
             "item_format": "MemMap",
@@ -332,7 +332,7 @@
         },
         {
             "short_name": "fine_time_vv",
-            "source_path": "s1*-vv-*[!annot|index].dat:(80,96,16)",
+            "source_path": "s1.*-vv-.*(?<!annot)(?<!index).dat:(80,96,16)",
             "target_path": "/coordinates/fine_time_vv",
             "is_optional": true,
             "item_format": "MemMap",
@@ -357,7 +357,7 @@
         },
         {
             "short_name": "coarse_time_vh",
-            "source_path": "s1*-vh-*[!annot|index].dat:(48,80,32)",
+            "source_path": "s1.*-vh-.*(?<!annot)(?<!index).dat:(48,80,32)",
             "target_path": "/coordinates/coarse_time_vh",
             "is_optional": true,
             "item_format": "MemMap",
@@ -382,7 +382,7 @@
         },
         {
             "short_name": "fine_time_vh",
-            "source_path": "s1*-vh-*[!annot|index].dat:(80,96,16)",
+            "source_path": "s1.*-vh-.*(?<!annot)(?<!index).dat:(80,96,16)",
             "target_path": "/coordinates/fine_time_vh",
             "is_optional": true,
             "item_format": "MemMap",
@@ -407,7 +407,7 @@
         },
         {
             "short_name": "dataword_index_hh",
-            "source_path": "s1*-hh-*[!annot|index].dat:(208,216,8)",
+            "source_path": "s1.*-hh-.*(?<!annot)(?<!index).dat:(208,216,8)",
             "target_path": "/coordinates/dataword_index_hh",
             "is_optional": true,
             "item_format": "MemMap",
@@ -432,7 +432,7 @@
         },
         {
             "short_name": "dataword_index_hv",
-            "source_path": "s1*-hv-*[!annot|index].dat:(208,216,8)",
+            "source_path": "s1.*-hv-.*(?<!annot)(?<!index).dat:(208,216,8)",
             "target_path": "/coordinates/dataword_index_hv",
             "is_optional": true,
             "item_format": "MemMap",
@@ -457,7 +457,7 @@
         },
         {
             "short_name": "dataword_index_vv",
-            "source_path": "s1*-vv-*[!annot|index].dat:(208,216,8)",
+            "source_path": "s1.*-vv-.*(?<!annot)(?<!index).dat:(208,216,8)",
             "target_path": "/coordinates/dataword_index_vv",
             "is_optional": true,
             "item_format": "MemMap",
@@ -482,7 +482,7 @@
         },
         {
             "short_name": "dataword_index_vh",
-            "source_path": "s1*-vh-*[!annot|index].dat:(208,216,8)",
+            "source_path": "s1.*-vh-.*(?<!annot)(?<!index).dat:(208,216,8)",
             "target_path": "/coordinates/dataword_index_vh",
             "is_optional": true,
             "item_format": "MemMap",
@@ -507,7 +507,7 @@
         },
         {
             "short_name": "dataword_hh",
-            "source_path": "s1*-hh-*[!annot|index].dat:(216,232,16)",
+            "source_path": "s1.*-hh-.*(?<!annot)(?<!index).dat:(216,232,16)",
             "target_path": "/coordinates/dataword_hh",
             "is_optional": true,
             "item_format": "MemMap",
@@ -532,7 +532,7 @@
         },
         {
             "short_name": "dataword_hv",
-            "source_path": "s1*-hv-*[!annot|index].dat:(216,232,16)",
+            "source_path": "s1.*-hv-.*(?<!annot)(?<!index).dat:(216,232,16)",
             "target_path": "/coordinates/dataword_hv",
             "is_optional": true,
             "item_format": "MemMap",
@@ -557,7 +557,7 @@
         },
         {
             "short_name": "dataword_vv",
-            "source_path": "s1*-vv-*[!annot|index].dat:(216,232,16)",
+            "source_path": "s1.*-vv-.*(?<!annot)(?<!index).dat:(216,232,16)",
             "target_path": "/coordinates/dataword_vv",
             "is_optional": true,
             "item_format": "MemMap",
@@ -582,7 +582,7 @@
         },
         {
             "short_name": "dataword_vh",
-            "source_path": "s1*-vh-*[!annot|index].dat:(216,232,16)",
+            "source_path": "s1.*-vh-.*(?<!annot)(?<!index).dat:(216,232,16)",
             "target_path": "/coordinates/dataword_vh",
             "is_optional": true,
             "item_format": "MemMap",
@@ -607,7 +607,7 @@
         },
         {
             "short_name": "space_packet_count_hh",
-            "source_path": "s1*-hh-*[!annot|index].dat:(232,264,32)",
+            "source_path": "s1.*-hh-.*(?<!annot)(?<!index).dat:(232,264,32)",
             "target_path": "/conditions/hh/space_packet_count_hh",
             "is_optional": true,
             "item_format": "MemMap",
@@ -632,7 +632,7 @@
         },
         {
             "short_name": "space_packet_count_hv",
-            "source_path": "s1*-hv-*[!annot|index].dat:(232,264,32)",
+            "source_path": "s1.*-hv-.*(?<!annot)(?<!index).dat:(232,264,32)",
             "target_path": "/conditions/hv/space_packet_count_hv",
             "is_optional": true,
             "item_format": "MemMap",
@@ -657,7 +657,7 @@
         },
         {
             "short_name": "space_packet_count_vv",
-            "source_path": "s1*-vv-*[!annot|index].dat:(232,264,32)",
+            "source_path": "s1.*-vv-.*(?<!annot)(?<!index).dat:(232,264,32)",
             "target_path": "/conditions/vv/space_packet_count_vv",
             "is_optional": true,
             "item_format": "MemMap",
@@ -682,7 +682,7 @@
         },
         {
             "short_name": "space_packet_count_vh",
-            "source_path": "s1*-vh-*[!annot|index].dat:(232,264,32)",
+            "source_path": "s1.*-vh-.*(?<!annot)(?<!index).dat:(232,264,32)",
             "target_path": "/conditions/vh/space_packet_count_vh",
             "is_optional": true,
             "item_format": "MemMap",
@@ -707,7 +707,7 @@
         },
         {
             "short_name": "pri_count_hh",
-            "source_path": "s1*-hh-*[!annot|index].dat:(264,296,32)",
+            "source_path": "s1.*-hh-.*(?<!annot)(?<!index).dat:(264,296,32)",
             "target_path": "/conditions/hh/pri_count_hh",
             "is_optional": true,
             "item_format": "MemMap",
@@ -732,7 +732,7 @@
         },
         {
             "short_name": "pri_count_hv",
-            "source_path": "s1*-hv-*[!annot|index].dat:(264,296,32)",
+            "source_path": "s1.*-hv-.*(?<!annot)(?<!index).dat:(264,296,32)",
             "target_path": "/conditions/hv/pri_count_hv",
             "is_optional": true,
             "item_format": "MemMap",
@@ -757,7 +757,7 @@
         },
         {
             "short_name": "pri_count_vv",
-            "source_path": "s1*-vv-*[!annot|index].dat:(264,296,32)",
+            "source_path": "s1.*-vv-.*(?<!annot)(?<!index).dat:(264,296,32)",
             "target_path": "/conditions/vv/pri_count_vv",
             "is_optional": true,
             "item_format": "MemMap",
@@ -782,7 +782,7 @@
         },
         {
             "short_name": "pri_count_vh",
-            "source_path": "s1*-vh-*[!annot|index].dat:(264,296,32)",
+            "source_path": "s1.*-vh-.*(?<!annot)(?<!index).dat:(264,296,32)",
             "target_path": "/conditions/vh/pri_count_vh",
             "is_optional": true,
             "item_format": "MemMap",
@@ -807,7 +807,7 @@
         },
         {
             "short_name": "error_flag_hh",
-            "source_path": "s1*-hh-*[!annot|index].dat:(296,297,1)",
+            "source_path": "s1.*-hh-.*(?<!annot)(?<!index).dat:(296,297,1)",
             "target_path": "/quality/error_flag_hh",
             "is_optional": true,
             "item_format": "MemMap",
@@ -832,7 +832,7 @@
         },
         {
             "short_name": "error_flag_hv",
-            "source_path": "s1*-hv-*[!annot|index].dat:(296,297,1)",
+            "source_path": "s1.*-hv-.*(?<!annot)(?<!index).dat:(296,297,1)",
             "target_path": "/quality/error_flag_hv",
             "is_optional": true,
             "item_format": "MemMap",
@@ -857,7 +857,7 @@
         },
         {
             "short_name": "error_flag_vv",
-            "source_path": "s1*-vv-*[!annot|index].dat:(296,297,1)",
+            "source_path": "s1.*-vv-.*(?<!annot)(?<!index).dat:(296,297,1)",
             "target_path": "/quality/error_flag_vv",
             "is_optional": true,
             "item_format": "MemMap",
@@ -882,7 +882,7 @@
         },
         {
             "short_name": "error_flag_vh",
-            "source_path": "s1*-vh-*[!annot|index].dat:(296,297,1)",
+            "source_path": "s1.*-vh-.*(?<!annot)(?<!index).dat:(296,297,1)",
             "target_path": "/quality/error_flag_vh",
             "is_optional": true,
             "item_format": "MemMap",
@@ -907,7 +907,7 @@
         },
         {
             "short_name": "baq_mode_hh",
-            "source_path": "s1*-hh-*[!annot|index].dat:(299,304,5)",
+            "source_path": "s1.*-hh-.*(?<!annot)(?<!index).dat:(299,304,5)",
             "target_path": "/conditions/hh/baq_mode",
             "is_optional": true,
             "item_format": "MemMap",
@@ -932,7 +932,7 @@
         },
         {
             "short_name": "baq_length_hh",
-            "source_path": "s1*-hh-*[!annot|index].dat:(304,312,8)",
+            "source_path": "s1.*-hh-.*(?<!annot)(?<!index).dat:(304,312,8)",
             "target_path": "/conditions/hh/baq_length",
             "is_optional": true,
             "item_format": "MemMap",
@@ -957,7 +957,7 @@
         },
         {
             "short_name": "baq_mode_hv",
-            "source_path": "s1*-hv-*[!annot|index].dat:(299,304,5)",
+            "source_path": "s1.*-hv-.*(?<!annot)(?<!index).dat:(299,304,5)",
             "target_path": "/conditions/hv/baq_mode",
             "is_optional": true,
             "item_format": "MemMap",
@@ -982,7 +982,7 @@
         },
         {
             "short_name": "baq_length_hv",
-            "source_path": "s1*-hv-*[!annot|index].dat:(304,312,8)",
+            "source_path": "s1.*-hv-.*(?<!annot)(?<!index).dat:(304,312,8)",
             "target_path": "/conditions/hv/baq_length",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1007,7 +1007,7 @@
         },
         {
             "short_name": "baq_mode_vv",
-            "source_path": "s1*-vv-*[!annot|index].dat:(299,304,5)",
+            "source_path": "s1.*-vv-.*(?<!annot)(?<!index).dat:(299,304,5)",
             "target_path": "/conditions/vv/baq_mode",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1032,7 +1032,7 @@
         },
         {
             "short_name": "baq_length_vv",
-            "source_path": "s1*-vv-*[!annot|index].dat:(304,312,8)",
+            "source_path": "s1.*-vv-.*(?<!annot)(?<!index).dat:(304,312,8)",
             "target_path": "/conditions/vv/baq_length",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1057,7 +1057,7 @@
         },
         {
             "short_name": "baq_mode_vh",
-            "source_path": "s1*-vh-*[!annot|index].dat:(299,304,5)",
+            "source_path": "s1.*-vh-.*(?<!annot)(?<!index).dat:(299,304,5)",
             "target_path": "/conditions/vh/baq_mode",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1082,7 +1082,7 @@
         },
         {
             "short_name": "baq_length_vh",
-            "source_path": "s1*-vh-*[!annot|index].dat:(304,312,8)",
+            "source_path": "s1.*-vh-.*(?<!annot)(?<!index).dat:(304,312,8)",
             "target_path": "/conditions/vh/baq_length",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1107,7 +1107,7 @@
         },
         {
             "short_name": "range_decimation_hh",
-            "source_path": "s1*-hh-*[!annot|index].dat:(320,328,8)",
+            "source_path": "s1.*-hh-.*(?<!annot)(?<!index).dat:(320,328,8)",
             "target_path": "/conditions/hh/range_decimation",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1132,7 +1132,7 @@
         },
         {
             "short_name": "range_decimation_hv",
-            "source_path": "s1*-hv-*[!annot|index].dat:(320,328,8)",
+            "source_path": "s1.*-hv-.*(?<!annot)(?<!index).dat:(320,328,8)",
             "target_path": "/conditions/hv/range_decimation",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1157,7 +1157,7 @@
         },
         {
             "short_name": "range_decimation_vv",
-            "source_path": "s1*-vv-*[!annot|index].dat:(320,328,8)",
+            "source_path": "s1.*-vv-.*(?<!annot)(?<!index).dat:(320,328,8)",
             "target_path": "/conditions/vv/range_decimation",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1182,7 +1182,7 @@
         },
         {
             "short_name": "range_decimation_vh",
-            "source_path": "s1*-vh-*[!annot|index].dat:(320,328,8)",
+            "source_path": "s1.*-vh-.*(?<!annot)(?<!index).dat:(320,328,8)",
             "target_path": "/conditions/vh/range_decimation",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1207,7 +1207,7 @@
         },
         {
             "short_name": "rx_gain_hh",
-            "source_path": "s1*-hh-*[!annot|index].dat:(328,336,8)",
+            "source_path": "s1.*-hh-.*(?<!annot)(?<!index).dat:(328,336,8)",
             "target_path": "/conditions/hh/rx_gain",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1232,7 +1232,7 @@
         },
         {
             "short_name": "rx_gain_hv",
-            "source_path": "s1*-hv-*[!annot|index].dat:(328,336,8)",
+            "source_path": "s1.*-hv-.*(?<!annot)(?<!index).dat:(328,336,8)",
             "target_path": "/conditions/hv/rx_gain",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1257,7 +1257,7 @@
         },
         {
             "short_name": "rx_gain_vv",
-            "source_path": "s1*-vv-*[!annot|index].dat:(328,336,8)",
+            "source_path": "s1.*-vv-.*(?<!annot)(?<!index).dat:(328,336,8)",
             "target_path": "/conditions/vv/rx_gain",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1282,7 +1282,7 @@
         },
         {
             "short_name": "rx_gain_vh",
-            "source_path": "s1*-vh-*[!annot|index].dat:(328,336,8)",
+            "source_path": "s1.*-vh-.*(?<!annot)(?<!index).dat:(328,336,8)",
             "target_path": "/conditions/vh/rx_gain",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1307,7 +1307,7 @@
         },
         {
             "short_name": "tx_ramp_rate_hh",
-            "source_path": "s1*-hh-*[!annot|index].dat:(336,352,16)",
+            "source_path": "s1.*-hh-.*(?<!annot)(?<!index).dat:(336,352,16)",
             "target_path": "/conditions/hh/tx_ramp_rate",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1332,7 +1332,7 @@
         },
         {
             "short_name": "tx_ramp_rate_hv",
-            "source_path": "s1*-hv-*[!annot|index].dat:(336,352,16)",
+            "source_path": "s1.*-hv-.*(?<!annot)(?<!index).dat:(336,352,16)",
             "target_path": "/conditions/hv/tx_ramp_rate",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1357,7 +1357,7 @@
         },
         {
             "short_name": "tx_ramp_rate_vv",
-            "source_path": "s1*-vv-*[!annot|index].dat:(336,352,16)",
+            "source_path": "s1.*-vv-.*(?<!annot)(?<!index).dat:(336,352,16)",
             "target_path": "/conditions/vv/tx_ramp_rate",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1382,7 +1382,7 @@
         },
         {
             "short_name": "tx_ramp_rate_vh",
-            "source_path": "s1*-vh-*[!annot|index].dat:(336,352,16)",
+            "source_path": "s1.*-vh-.*(?<!annot)(?<!index).dat:(336,352,16)",
             "target_path": "/conditions/vh/tx_ramp_rate",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1407,7 +1407,7 @@
         },
         {
             "short_name": "tx_pulse_start_freq_hh",
-            "source_path": "s1*-hh-*[!annot|index].dat:(352,368,16)",
+            "source_path": "s1.*-hh-.*(?<!annot)(?<!index).dat:(352,368,16)",
             "target_path": "/conditions/hh/tx_pulse_start_freq",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1432,7 +1432,7 @@
         },
         {
             "short_name": "tx_pulse_start_freq_hv",
-            "source_path": "s1*-hv-*[!annot|index].dat:(352,368,16)",
+            "source_path": "s1.*-hv-.*(?<!annot)(?<!index).dat:(352,368,16)",
             "target_path": "/conditions/hv/tx_pulse_start_freq",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1457,7 +1457,7 @@
         },
         {
             "short_name": "tx_pulse_start_freq_vv",
-            "source_path": "s1*-vv-*[!annot|index].dat:(352,368,16)",
+            "source_path": "s1.*-vv-.*(?<!annot)(?<!index).dat:(352,368,16)",
             "target_path": "/conditions/vv/tx_pulse_start_freq",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1482,7 +1482,7 @@
         },
         {
             "short_name": "tx_pulse_start_freq_vh",
-            "source_path": "s1*-vh-*[!annot|index].dat:(352,368,16)",
+            "source_path": "s1.*-vh-.*(?<!annot)(?<!index).dat:(352,368,16)",
             "target_path": "/conditions/vh/tx_pulse_start_freq",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1507,7 +1507,7 @@
         },
         {
             "short_name": "tx_pulse_length_hh",
-            "source_path": "s1*-hh-*[!annot|index].dat:(368,392,24)",
+            "source_path": "s1.*-hh-.*(?<!annot)(?<!index).dat:(368,392,24)",
             "target_path": "/conditions/hh/tx_pulse_length",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1532,7 +1532,7 @@
         },
         {
             "short_name": "tx_pulse_length_hv",
-            "source_path": "s1*-hv-*[!annot|index].dat:(368,392,24)",
+            "source_path": "s1.*-hv-.*(?<!annot)(?<!index).dat:(368,392,24)",
             "target_path": "/conditions/hv/tx_pulse_length",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1557,7 +1557,7 @@
         },
         {
             "short_name": "tx_pulse_length_vv",
-            "source_path": "s1*-vv-*[!annot|index].dat:(368,392,24)",
+            "source_path": "s1.*-vv-.*(?<!annot)(?<!index).dat:(368,392,24)",
             "target_path": "/conditions/vv/tx_pulse_length",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1582,7 +1582,7 @@
         },
         {
             "short_name": "tx_pulse_length_vh",
-            "source_path": "s1*-vh-*[!annot|index].dat:(368,392,24)",
+            "source_path": "s1.*-vh-.*(?<!annot)(?<!index).dat:(368,392,24)",
             "target_path": "/conditions/vh/tx_pulse_length",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1607,7 +1607,7 @@
         },
         {
             "short_name": "rank_hh",
-            "source_path": "s1*-hh-*[!annot|index].dat:(395,400,5)",
+            "source_path": "s1.*-hh-.*(?<!annot)(?<!index).dat:(395,400,5)",
             "target_path": "/conditions/hh/rank",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1632,7 +1632,7 @@
         },
         {
             "short_name": "rank_hv",
-            "source_path": "s1*-hv-*[!annot|index].dat:(395,400,5)",
+            "source_path": "s1.*-hv-.*(?<!annot)(?<!index).dat:(395,400,5)",
             "target_path": "/conditions/hv/rank",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1657,7 +1657,7 @@
         },
         {
             "short_name": "rank_vv",
-            "source_path": "s1*-vv-*[!annot|index].dat:(395,400,5)",
+            "source_path": "s1.*-vv-.*(?<!annot)(?<!index).dat:(395,400,5)",
             "target_path": "/conditions/vv/rank",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1682,7 +1682,7 @@
         },
         {
             "short_name": "rank_vh",
-            "source_path": "s1*-vh-*[!annot|index].dat:(395,400,5)",
+            "source_path": "s1.*-vh-.*(?<!annot)(?<!index).dat:(395,400,5)",
             "target_path": "/conditions/vh/rank",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1707,7 +1707,7 @@
         },
         {
             "short_name": "pri_hh",
-            "source_path": "s1*-hh-*[!annot|index].dat:(400,424,24)",
+            "source_path": "s1.*-hh-.*(?<!annot)(?<!index).dat:(400,424,24)",
             "target_path": "/conditions/hh/pri",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1732,7 +1732,7 @@
         },
         {
             "short_name": "pri_hv",
-            "source_path": "s1*-hv-*[!annot|index].dat:(400,424,24)",
+            "source_path": "s1.*-hv-.*(?<!annot)(?<!index).dat:(400,424,24)",
             "target_path": "/conditions/hv/pri",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1757,7 +1757,7 @@
         },
         {
             "short_name": "pri_vv",
-            "source_path": "s1*-vv-*[!annot|index].dat:(400,424,24)",
+            "source_path": "s1.*-vv-.*(?<!annot)(?<!index).dat:(400,424,24)",
             "target_path": "/conditions/vv/pri",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1782,7 +1782,7 @@
         },
         {
             "short_name": "pri_vh",
-            "source_path": "s1*-vh-*[!annot|index].dat:(400,424,24)",
+            "source_path": "s1.*-vh-.*(?<!annot)(?<!index).dat:(400,424,24)",
             "target_path": "/conditions/vh/pri",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1807,7 +1807,7 @@
         },
         {
             "short_name": "swst_hh",
-            "source_path": "s1*-hh-*[!annot|index].dat:(424,448,24)",
+            "source_path": "s1.*-hh-.*(?<!annot)(?<!index).dat:(424,448,24)",
             "target_path": "/conditions/hh/swst",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1832,7 +1832,7 @@
         },
         {
             "short_name": "swst_hv",
-            "source_path": "s1*-hv-*[!annot|index].dat:(424,448,24)",
+            "source_path": "s1.*-hv-.*(?<!annot)(?<!index).dat:(424,448,24)",
             "target_path": "/conditions/hv/swst",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1857,7 +1857,7 @@
         },
         {
             "short_name": "swst_vv",
-            "source_path": "s1*-vv-*[!annot|index].dat:(424,448,24)",
+            "source_path": "s1.*-vv-.*(?<!annot)(?<!index).dat:(424,448,24)",
             "target_path": "/conditions/vv/swst",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1882,7 +1882,7 @@
         },
         {
             "short_name": "swst_vh",
-            "source_path": "s1*-vh-*[!annot|index].dat:(424,448,24)",
+            "source_path": "s1.*-vh-.*(?<!annot)(?<!index).dat:(424,448,24)",
             "target_path": "/conditions/vh/swst",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1907,7 +1907,7 @@
         },
         {
             "short_name": "swl_hh",
-            "source_path": "s1*-hh-*[!annot|index].dat:(448,472,24)",
+            "source_path": "s1.*-hh-.*(?<!annot)(?<!index).dat:(448,472,24)",
             "target_path": "/conditions/hh/swl",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1932,7 +1932,7 @@
         },
         {
             "short_name": "swl_hv",
-            "source_path": "s1*-hv-*[!annot|index].dat:(448,472,24)",
+            "source_path": "s1.*-hv-.*(?<!annot)(?<!index).dat:(448,472,24)",
             "target_path": "/conditions/hv/swl",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1957,7 +1957,7 @@
         },
         {
             "short_name": "swl_vv",
-            "source_path": "s1*-vv-*[!annot|index].dat:(448,472,24)",
+            "source_path": "s1.*-vv-.*(?<!annot)(?<!index).dat:(448,472,24)",
             "target_path": "/conditions/vv/swl",
             "is_optional": true,
             "item_format": "MemMap",
@@ -1982,7 +1982,7 @@
         },
         {
             "short_name": "swl_vh",
-            "source_path": "s1*-vh-*[!annot|index].dat:(448,472,24)",
+            "source_path": "s1.*-vh-.*(?<!annot)(?<!index).dat:(448,472,24)",
             "target_path": "/conditions/vh/swl",
             "is_optional": true,
             "item_format": "MemMap",
@@ -2007,7 +2007,7 @@
         },
         {
             "short_name": "ssb_message_hh",
-            "source_path": "s1*-hh-*[!annot|index].dat:(472,520,48)",
+            "source_path": "s1.*-hh-.*(?<!annot)(?<!index).dat:(472,520,48)",
             "target_path": "/conditions/hh/ssb_message",
             "is_optional": true,
             "item_format": "MemMap",
@@ -2031,7 +2031,7 @@
         },
         {
             "short_name": "ssb_message_hv",
-            "source_path": "s1*-hv-*[!annot|index].dat:(472,520,48)",
+            "source_path": "s1.*-hv-.*(?<!annot)(?<!index).dat:(472,520,48)",
             "target_path": "/conditions/hv/ssb_message",
             "is_optional": true,
             "item_format": "MemMap",
@@ -2055,7 +2055,7 @@
         },
         {
             "short_name": "ssb_message_vv",
-            "source_path": "s1*-vv-*[!annot|index].dat:(472,520,48)",
+            "source_path": "s1.*-vv-.*(?<!annot)(?<!index).dat:(472,520,48)",
             "target_path": "/conditions/vv/ssb_message",
             "is_optional": true,
             "item_format": "MemMap",
@@ -2079,7 +2079,7 @@
         },
         {
             "short_name": "ssb_message_vh",
-            "source_path": "s1*-vh-*[!annot|index].dat:(472,520,48)",
+            "source_path": "s1.*-vh-.*(?<!annot)(?<!index).dat:(472,520,48)",
             "target_path": "/conditions/vh/ssb_message",
             "is_optional": true,
             "item_format": "MemMap",
@@ -2103,7 +2103,7 @@
         },
         {
             "short_name": "number_of_quads_hh",
-            "source_path": "s1*-hh-*[!annot|index].dat:(520,536,16)",
+            "source_path": "s1.*-hh-.*(?<!annot)(?<!index).dat:(520,536,16)",
             "target_path": "/conditions/hh/number_of_quads",
             "is_optional": true,
             "item_format": "MemMap",
@@ -2128,7 +2128,7 @@
         },
         {
             "short_name": "number_of_quads_hv",
-            "source_path": "s1*-hv-*[!annot|index].dat:(520,536,16)",
+            "source_path": "s1.*-hv-.*(?<!annot)(?<!index).dat:(520,536,16)",
             "target_path": "/conditions/hv/number_of_quads",
             "is_optional": true,
             "item_format": "MemMap",
@@ -2153,7 +2153,7 @@
         },
         {
             "short_name": "number_of_quads_vv",
-            "source_path": "s1*-vv-*[!annot|index].dat:(520,536,16)",
+            "source_path": "s1.*-vv-.*(?<!annot)(?<!index).dat:(520,536,16)",
             "target_path": "/conditions/vv/number_of_quads",
             "is_optional": true,
             "item_format": "MemMap",
@@ -2178,7 +2178,7 @@
         },
         {
             "short_name": "number_of_quads_vh",
-            "source_path": "s1*-vh-*[!annot|index].dat:(520,536,16)",
+            "source_path": "s1.*-vh-.*(?<!annot)(?<!index).dat:(520,536,16)",
             "target_path": "/conditions/vh/number_of_quads",
             "is_optional": true,
             "item_format": "MemMap",
@@ -2203,7 +2203,7 @@
         },
         {
             "short_name": "user_data_hh",
-            "source_path": "s1*-hh-*[!annot|index].dat:(544,None,-1)",
+            "source_path": "s1.*-hh-.*(?<!annot)(?<!index).dat:(544,None,-1)",
             "target_path": "/measurements/user_data_hh",
             "is_optional": true,
             "item_format": "MemMap",
@@ -2227,7 +2227,7 @@
         },
         {
             "short_name": "user_data_hv",
-            "source_path": "s1*-hv-*[!annot|index].dat:(544,None,-1)",
+            "source_path": "s1.*-hv-.*(?<!annot)(?<!index).dat:(544,None,-1)",
             "target_path": "/measurements/user_data_hv",
             "is_optional": true,
             "item_format": "MemMap",
@@ -2251,7 +2251,7 @@
         },
         {
             "short_name": "user_data_vv",
-            "source_path": "s1*-vv-*[!annot|index].dat:(544,None,-1)",
+            "source_path": "s1.*-vv-.*(?<!annot)(?<!index).dat:(544,None,-1)",
             "target_path": "/measurements/user_data_vv",
             "is_optional": true,
             "item_format": "MemMap",
@@ -2275,7 +2275,7 @@
         },
         {
             "short_name": "user_data_vh",
-            "source_path": "s1*-vh-*[!annot|index].dat:(544,None,-1)",
+            "source_path": "s1.*-vh-.*(?<!annot)(?<!index).dat:(544,None,-1)",
             "target_path": "/measurements/user_data_vh",
             "is_optional": true,
             "item_format": "MemMap",
@@ -2299,7 +2299,7 @@
         },
         {
             "short_name": "sensing_time_days_hh",
-            "source_path": "s1*-hh-*-annot.dat:(0,16)",
+            "source_path": "s1.*-hh-.*-annot.dat:(0,16)",
             "target_path": "/coordinates/sensing_time_days_hh",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2323,7 +2323,7 @@
         },
         {
             "short_name": "sensing_time_days_hv",
-            "source_path": "s1*-hv-*-annot.dat:(0,16)",
+            "source_path": "s1.*-hv-.*-annot.dat:(0,16)",
             "target_path": "/coordinates/sensing_time_days_hv",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2347,7 +2347,7 @@
         },
         {
             "short_name": "sensing_time_days_vv",
-            "source_path": "s1*-vv-*-annot.dat:(0,16)",
+            "source_path": "s1.*-vv-.*-annot.dat:(0,16)",
             "target_path": "/coordinates/sensing_time_days_vv",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2371,7 +2371,7 @@
         },
         {
             "short_name": "sensing_time_days_vh",
-            "source_path": "s1*-vh-*-annot.dat:(0,16)",
+            "source_path": "s1.*-vh-.*-annot.dat:(0,16)",
             "target_path": "/coordinates/sensing_time_days_vh",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2395,7 +2395,7 @@
         },
         {
             "short_name": "sensing_time_millisec_hh",
-            "source_path": "s1*-hh-*-annot.dat:(16,48)",
+            "source_path": "s1.*-hh-.*-annot.dat:(16,48)",
             "target_path": "/coordinates/sensing_time_millisec_hh",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2419,7 +2419,7 @@
         },
         {
             "short_name": "sensing_time_millisec_hv",
-            "source_path": "s1*-hv-*-annot.dat:(16,48)",
+            "source_path": "s1.*-hv-.*-annot.dat:(16,48)",
             "target_path": "/coordinates/sensing_time_millisec_hv",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2443,7 +2443,7 @@
         },
         {
             "short_name": "sensing_time_millisec_vv",
-            "source_path": "s1*-vv-*-annot.dat:(16,48)",
+            "source_path": "s1.*-vv-.*-annot.dat:(16,48)",
             "target_path": "/coordinates/sensing_time_millisec_vv",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2467,7 +2467,7 @@
         },
         {
             "short_name": "sensing_time_millisec_vh",
-            "source_path": "s1*-vh-*-annot.dat:(16,48)",
+            "source_path": "s1.*-vh-.*-annot.dat:(16,48)",
             "target_path": "/coordinates/sensing_time_millisec_vh",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2491,7 +2491,7 @@
         },
         {
             "short_name": "sensing_time_microsec_hh",
-            "source_path": "s1*-hh-*-annot.dat:(48,64)",
+            "source_path": "s1.*-hh-.*-annot.dat:(48,64)",
             "target_path": "/coordinates/sensing_time_microsec_hh",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2515,7 +2515,7 @@
         },
         {
             "short_name": "sensing_time_microsec_hv",
-            "source_path": "s1*-hv-*-annot.dat:(48,64)",
+            "source_path": "s1.*-hv-.*-annot.dat:(48,64)",
             "target_path": "/coordinates/sensing_time_microsec_hv",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2539,7 +2539,7 @@
         },
         {
             "short_name": "sensing_time_microsec_vv",
-            "source_path": "s1*-vv-*-annot.dat:(48,64)",
+            "source_path": "s1.*-vv-.*-annot.dat:(48,64)",
             "target_path": "/coordinates/sensing_time_microsec_vv",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2563,7 +2563,7 @@
         },
         {
             "short_name": "sensing_time_microsec_vh",
-            "source_path": "s1*-vh-*-annot.dat:(48,64)",
+            "source_path": "s1.*-vh-.*-annot.dat:(48,64)",
             "target_path": "/coordinates/sensing_time_microsec_vh",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2587,7 +2587,7 @@
         },
         {
             "short_name": "downlink_time_days_hh",
-            "source_path": "s1*-hh-*-annot.dat:(64,80)",
+            "source_path": "s1.*-hh-.*-annot.dat:(64,80)",
             "target_path": "/coordinates/downlink_time_days_hh",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2611,7 +2611,7 @@
         },
         {
             "short_name": "downlink_time_days_hv",
-            "source_path": "s1*-hv-*-annot.dat:(64,80)",
+            "source_path": "s1.*-hv-.*-annot.dat:(64,80)",
             "target_path": "/coordinates/downlink_time_days_hv",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2635,7 +2635,7 @@
         },
         {
             "short_name": "downlink_time_days_vv",
-            "source_path": "s1*-vv-*-annot.dat:(64,80)",
+            "source_path": "s1.*-vv-.*-annot.dat:(64,80)",
             "target_path": "/coordinates/downlink_time_days_vv",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2659,7 +2659,7 @@
         },
         {
             "short_name": "downlink_time_days_vh",
-            "source_path": "s1*-vh-*-annot.dat:(64,80)",
+            "source_path": "s1.*-vh-.*-annot.dat:(64,80)",
             "target_path": "/coordinates/downlink_time_days_vh",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2683,7 +2683,7 @@
         },
         {
             "short_name": "downlink_time_millisec_hh",
-            "source_path": "s1*-hh-*-annot.dat:(80,112)",
+            "source_path": "s1.*-hh-.*-annot.dat:(80,112)",
             "target_path": "/coordinates/downlink_time_millisec_hh",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2707,7 +2707,7 @@
         },
         {
             "short_name": "downlink_time_millisec_hv",
-            "source_path": "s1*-hv-*-annot.dat:(80,112)",
+            "source_path": "s1.*-hv-.*-annot.dat:(80,112)",
             "target_path": "/coordinates/downlink_time_millisec_hv",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2731,7 +2731,7 @@
         },
         {
             "short_name": "downlink_time_millisec_vv",
-            "source_path": "s1*-vv-*-annot.dat:(80,112)",
+            "source_path": "s1.*-vv-.*-annot.dat:(80,112)",
             "target_path": "/coordinates/downlink_time_millisec_vv",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2755,7 +2755,7 @@
         },
         {
             "short_name": "downlink_time_millisec_vh",
-            "source_path": "s1*-vh-*-annot.dat:(80,112)",
+            "source_path": "s1.*-vh-.*-annot.dat:(80,112)",
             "target_path": "/coordinates/downlink_time_millisec_vh",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2779,7 +2779,7 @@
         },
         {
             "short_name": "downlink_time_microsec_hh",
-            "source_path": "s1*-hh-*-annot.dat:(112,128)",
+            "source_path": "s1.*-hh-.*-annot.dat:(112,128)",
             "target_path": "/coordinates/downlink_time_microsec_hh",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2803,7 +2803,7 @@
         },
         {
             "short_name": "downlink_time_microsec_hv",
-            "source_path": "s1*-hv-*-annot.dat:(112,128)",
+            "source_path": "s1.*-hv-.*-annot.dat:(112,128)",
             "target_path": "/coordinates/downlink_time_microsec_hv",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2827,7 +2827,7 @@
         },
         {
             "short_name": "downlink_time_microsec_vv",
-            "source_path": "s1*-vv-*-annot.dat:(112,128)",
+            "source_path": "s1.*-vv-.*-annot.dat:(112,128)",
             "target_path": "/coordinates/downlink_time_microsec_vv",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2851,7 +2851,7 @@
         },
         {
             "short_name": "downlink_time_microsec_vh",
-            "source_path": "s1*-vh-*-annot.dat:(112,128)",
+            "source_path": "s1.*-vh-.*-annot.dat:(112,128)",
             "target_path": "/coordinates/downlink_time_microsec_vh",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2875,7 +2875,7 @@
         },
         {
             "short_name": "frames_hh",
-            "source_path": "s1*-hh-*-annot.dat:(144,160)",
+            "source_path": "s1.*-hh-.*-annot.dat:(144,160)",
             "target_path": "/conditions/hh/frames",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2899,7 +2899,7 @@
         },
         {
             "short_name": "frames_hv",
-            "source_path": "s1*-hv-*-annot.dat:(144,160)",
+            "source_path": "s1.*-hv-.*-annot.dat:(144,160)",
             "target_path": "/conditions/hv/frames",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2923,7 +2923,7 @@
         },
         {
             "short_name": "frames_vv",
-            "source_path": "s1*-vv-*-annot.dat:(144,160)",
+            "source_path": "s1.*-vv-.*-annot.dat:(144,160)",
             "target_path": "/conditions/vv/frames",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2947,7 +2947,7 @@
         },
         {
             "short_name": "frames_vh",
-            "source_path": "s1*-vh-*-annot.dat:(144,160)",
+            "source_path": "s1.*-vh-.*-annot.dat:(144,160)",
             "target_path": "/conditions/vh/frames",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2971,7 +2971,7 @@
         },
         {
             "short_name": "missing_frames_hh",
-            "source_path": "s1*-hh-*-annot.dat:(160,176)",
+            "source_path": "s1.*-hh-.*-annot.dat:(160,176)",
             "target_path": "/conditions/hh/missing_frames",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -2995,7 +2995,7 @@
         },
         {
             "short_name": "missing_frames_hv",
-            "source_path": "s1*-hv-*-annot.dat:(160,176)",
+            "source_path": "s1.*-hv-.*-annot.dat:(160,176)",
             "target_path": "/conditions/hv/missing_frames",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3019,7 +3019,7 @@
         },
         {
             "short_name": "missing_frames_vv",
-            "source_path": "s1*-vv-*-annot.dat:(160,176)",
+            "source_path": "s1.*-vv-.*-annot.dat:(160,176)",
             "target_path": "/conditions/vv/missing_frames",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3043,7 +3043,7 @@
         },
         {
             "short_name": "missing_frames_vh",
-            "source_path": "s1*-vh-*-annot.dat:(160,176)",
+            "source_path": "s1.*-vh-.*-annot.dat:(160,176)",
             "target_path": "/conditions/vh/missing_frames",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3063,7 +3063,7 @@
         },
         {
             "short_name": "crc_flag_hh",
-            "source_path": "s1*-hh-*-annot.dat:(176,184)",
+            "source_path": "s1.*-hh-.*-annot.dat:(176,184)",
             "target_path": "/quality/crc_flag_hh",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3087,7 +3087,7 @@
         },
         {
             "short_name": "crc_flag_hv",
-            "source_path": "s1*-hv-*-annot.dat:(176,184)",
+            "source_path": "s1.*-hv-.*-annot.dat:(176,184)",
             "target_path": "/quality/crc_flag_hv",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3111,7 +3111,7 @@
         },
         {
             "short_name": "crc_flag_vv",
-            "source_path": "s1*-vv-*-annot.dat:(176,184)",
+            "source_path": "s1.*-vv-.*-annot.dat:(176,184)",
             "target_path": "/quality/crc_flag_vv",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3135,7 +3135,7 @@
         },
         {
             "short_name": "crc_flag_vh",
-            "source_path": "s1*-vh-*-annot.dat:(176,184)",
+            "source_path": "s1.*-vh-.*-annot.dat:(176,184)",
             "target_path": "/quality/crc_flag_vh",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3155,7 +3155,7 @@
         },
         {
             "short_name": "vcid_flag_hh",
-            "source_path": "s1*-hh-*-annot.dat:(184,185)",
+            "source_path": "s1.*-hh-.*-annot.dat:(184,185)",
             "target_path": "/conditions/hh/vcid_present_flag",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3180,7 +3180,7 @@
         },
         {
             "short_name": "vcid_flag_hv",
-            "source_path": "s1*-hv-*-annot.dat:(184,185)",
+            "source_path": "s1.*-hv-.*-annot.dat:(184,185)",
             "target_path": "/conditions/hv/vcid_present_flag",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3205,7 +3205,7 @@
         },
         {
             "short_name": "vcid_flag_vv",
-            "source_path": "s1*-vv-*-annot.dat:(184,185)",
+            "source_path": "s1.*-vv-.*-annot.dat:(184,185)",
             "target_path": "/conditions/vv/vcid_present_flag",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3230,7 +3230,7 @@
         },
         {
             "short_name": "vcid_flag_vh",
-            "source_path": "s1*-vh-*-annot.dat:(184,185)",
+            "source_path": "s1.*-vh-.*-annot.dat:(184,185)",
             "target_path": "/conditions/vh/vcid_present_flag",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3255,7 +3255,7 @@
         },
         {
             "short_name": "vcid_hh",
-            "source_path": "s1*-hh-*-annot.dat:(186,192)",
+            "source_path": "s1.*-hh-.*-annot.dat:(186,192)",
             "target_path": "/conditions/hh/vcid",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3280,7 +3280,7 @@
         },
         {
             "short_name": "vcid_hv",
-            "source_path": "s1*-hv-*-annot.dat:(186,192)",
+            "source_path": "s1.*-hv-.*-annot.dat:(186,192)",
             "target_path": "/conditions/hv/vcid",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3305,7 +3305,7 @@
         },
         {
             "short_name": "vcid_vv",
-            "source_path": "s1*-vv-*-annot.dat:(186,192)",
+            "source_path": "s1.*-vv-.*-annot.dat:(186,192)",
             "target_path": "/conditions/vv/vcid",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3330,7 +3330,7 @@
         },
         {
             "short_name": "vcid_vh",
-            "source_path": "s1*-vh-*-annot.dat:(186,192)",
+            "source_path": "s1.*-vh-.*-annot.dat:(186,192)",
             "target_path": "/conditions/vh/vcid",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3355,7 +3355,7 @@
         },
         {
             "short_name": "channel_hh",
-            "source_path": "s1*-hh-*-annot.dat:(192,194)",
+            "source_path": "s1.*-hh-.*-annot.dat:(192,194)",
             "target_path": "/conditions/hh/channel",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3380,7 +3380,7 @@
         },
         {
             "short_name": "channel_hv",
-            "source_path": "s1*-hv-*-annot.dat:(192,194)",
+            "source_path": "s1.*-hv-.*-annot.dat:(192,194)",
             "target_path": "/conditions/hv/channel",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3405,7 +3405,7 @@
         },
         {
             "short_name": "channel_vv",
-            "source_path": "s1*-vv-*-annot.dat:(192,194)",
+            "source_path": "s1.*-vv-.*-annot.dat:(192,194)",
             "target_path": "/conditions/vv/channel",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3430,7 +3430,7 @@
         },
         {
             "short_name": "channel_vh",
-            "source_path": "s1*-vh-*-annot.dat:(192,194)",
+            "source_path": "s1.*-vh-.*-annot.dat:(192,194)",
             "target_path": "/conditions/vh/channel",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3455,7 +3455,7 @@
         },
         {
             "short_name": "index_date_time_hh",
-            "source_path": "s1*-hh-*-index.dat:(0,64)",
+            "source_path": "s1.*-hh-.*-index.dat:(0,64)",
             "target_path": "/conditions/index/hh/date_time",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3479,7 +3479,7 @@
         },
         {
             "short_name": "index_delta_time_hh",
-            "source_path": "s1*-hh-*-index.dat:(64,128)",
+            "source_path": "s1.*-hh-.*-index.dat:(64,128)",
             "target_path": "/conditions/index/hh/delta_time",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3503,7 +3503,7 @@
         },
         {
             "short_name": "index_delta_size_hh",
-            "source_path": "s1*-hh-*-index.dat:(128,160)",
+            "source_path": "s1.*-hh-.*-index.dat:(128,160)",
             "target_path": "/conditions/index/hh/delta_size",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3527,7 +3527,7 @@
         },
         {
             "short_name": "index_data_offset_hh",
-            "source_path": "s1*-hh-*-index.dat:(160,192)",
+            "source_path": "s1.*-hh-.*-index.dat:(160,192)",
             "target_path": "/conditions/index/hh/data_offset",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3551,7 +3551,7 @@
         },
         {
             "short_name": "index_byte_offset_hh",
-            "source_path": "s1*-hh-*-index.dat:(192,256)",
+            "source_path": "s1.*-hh-.*-index.dat:(192,256)",
             "target_path": "/conditions/index/hh/byte_offset",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3575,7 +3575,7 @@
         },
         {
             "short_name": "index_var_size_flag_hh",
-            "source_path": "s1*-hh-*-index.dat:(256,264)",
+            "source_path": "s1.*-hh-.*-index.dat:(256,264)",
             "target_path": "/conditions/index/hh/var_size_flag",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3599,7 +3599,7 @@
         },
         {
             "short_name": "index_date_time_vh",
-            "source_path": "s1*-vh-*-index.dat:(0,64)",
+            "source_path": "s1.*-vh-.*-index.dat:(0,64)",
             "target_path": "/conditions/index/vh/date_time",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3623,7 +3623,7 @@
         },
         {
             "short_name": "index_delta_time_vh",
-            "source_path": "s1*-vh-*-index.dat:(64,128)",
+            "source_path": "s1.*-vh-.*-index.dat:(64,128)",
             "target_path": "/conditions/index/vh/delta_time",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3647,7 +3647,7 @@
         },
         {
             "short_name": "index_delta_size_vh",
-            "source_path": "s1*-vh-*-index.dat:(128,160)",
+            "source_path": "s1.*-vh-.*-index.dat:(128,160)",
             "target_path": "/conditions/index/vh/delta_size",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3671,7 +3671,7 @@
         },
         {
             "short_name": "index_data_offset_vh",
-            "source_path": "s1*-vh-*-index.dat:(160,192)",
+            "source_path": "s1.*-vh-.*-index.dat:(160,192)",
             "target_path": "/conditions/index/vh/data_offset",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3695,7 +3695,7 @@
         },
         {
             "short_name": "index_byte_offset_vh",
-            "source_path": "s1*-vh-*-index.dat:(192,256)",
+            "source_path": "s1.*-vh-.*-index.dat:(192,256)",
             "target_path": "/conditions/index/vh/byte_offset",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3719,7 +3719,7 @@
         },
         {
             "short_name": "index_var_size_flag_vh",
-            "source_path": "s1*-vh-*-index.dat:(256,264)",
+            "source_path": "s1.*-vh-.*-index.dat:(256,264)",
             "target_path": "/conditions/index/vh/var_size_flag",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3743,7 +3743,7 @@
         },
         {
             "short_name": "index_date_time_vv",
-            "source_path": "s1*-vv-*-index.dat:(0,64)",
+            "source_path": "s1.*-vv-.*-index.dat:(0,64)",
             "target_path": "/conditions/index/vv/date_time",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3767,7 +3767,7 @@
         },
         {
             "short_name": "index_delta_time_vv",
-            "source_path": "s1*-vv-*-index.dat:(64,128)",
+            "source_path": "s1.*-vv-.*-index.dat:(64,128)",
             "target_path": "/conditions/index/vv/delta_time",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3791,7 +3791,7 @@
         },
         {
             "short_name": "index_delta_size_vv",
-            "source_path": "s1*-vv-*-index.dat:(128,160)",
+            "source_path": "s1.*-vv-.*-index.dat:(128,160)",
             "target_path": "/conditions/index/vv/delta_size",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3815,7 +3815,7 @@
         },
         {
             "short_name": "index_data_offset_vv",
-            "source_path": "s1*-vv-*-index.dat:(160,192)",
+            "source_path": "s1.*-vv-.*-index.dat:(160,192)",
             "target_path": "/conditions/index/vv/data_offset",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3839,7 +3839,7 @@
         },
         {
             "short_name": "index_byte_offset_vv",
-            "source_path": "s1*-vv-*-index.dat:(192,256)",
+            "source_path": "s1.*-vv-.*-index.dat:(192,256)",
             "target_path": "/conditions/index/vv/byte_offset",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3863,7 +3863,7 @@
         },
         {
             "short_name": "index_var_size_flag_vv",
-            "source_path": "s1*-vv-*-index.dat:(256,264)",
+            "source_path": "s1.*-vv-.*-index.dat:(256,264)",
             "target_path": "/conditions/index/vv/var_size_flag",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3887,7 +3887,7 @@
         },
         {
             "short_name": "index_date_time_hv",
-            "source_path": "s1*-hv-*-index.dat:(0,64)",
+            "source_path": "s1.*-hv-.*-index.dat:(0,64)",
             "target_path": "/conditions/index/hv/date_time",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3911,7 +3911,7 @@
         },
         {
             "short_name": "index_delta_time_hv",
-            "source_path": "s1*-hv-*-index.dat:(64,128)",
+            "source_path": "s1.*-hv-.*-index.dat:(64,128)",
             "target_path": "/conditions/index/hv/delta_time",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3935,7 +3935,7 @@
         },
         {
             "short_name": "index_delta_size_hv",
-            "source_path": "s1*-hv-*-index.dat:(128,160)",
+            "source_path": "s1.*-hv-.*-index.dat:(128,160)",
             "target_path": "/conditions/index/hv/delta_size",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3959,7 +3959,7 @@
         },
         {
             "short_name": "index_data_offset_hv",
-            "source_path": "s1*-hv-*-index.dat:(160,192)",
+            "source_path": "s1.*-hv-.*-index.dat:(160,192)",
             "target_path": "/conditions/index/hv/data_offset",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -3983,7 +3983,7 @@
         },
         {
             "short_name": "index_byte_offset_hv",
-            "source_path": "s1*-hv-*-index.dat:(192,256)",
+            "source_path": "s1.*-hv-.*-index.dat:(192,256)",
             "target_path": "/conditions/index/hv/byte_offset",
             "is_optional": true,
             "item_format": "FixedMemMap",
@@ -4007,7 +4007,7 @@
         },
         {
             "short_name": "index_var_size_flag_hv",
-            "source_path": "s1*-hv-*-index.dat:(256,264)",
+            "source_path": "s1.*-hv-.*-index.dat:(256,264)",
             "target_path": "/conditions/index/hv/var_size_flag",
             "is_optional": true,
             "item_format": "FixedMemMap",

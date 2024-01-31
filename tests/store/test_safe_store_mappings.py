@@ -532,6 +532,8 @@ def test_compare_l0_products(
         (lazy_fixture("S2_MSIL1C_ZIP"), lazy_fixture("S2_MSIL1C_MAPPING"), ".nc", EONetCDFStore, 156),
         (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S2_MSIL2A_MAPPING"), ".nc", EONetCDFStore, 0),
+        (lazy_fixture("S3OLCERR_ZIP"), lazy_fixture("S3OLCERR_MAPPING"), ".zarr", EOZarrStore, 23),
+        (lazy_fixture("S3OLCERR_ZIP"), lazy_fixture("S3OLCERR_MAPPING"), ".nc", EONetCDFStore, 23),
         (lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), ".zarr", EOZarrStore, 70),
         (lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("S3_OL_1_MAPPING"), ".nc", EONetCDFStore, 70),
         (lazy_fixture("S3_SL_1_RBT_ZIP"), lazy_fixture("S3_SL_1_RBT_MAPPING"), ".zarr", EOZarrStore, 0),

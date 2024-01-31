@@ -252,12 +252,12 @@
                     "long_name": "user data packet",
                     "short_name": "user_data",
                     "dimensions": "packet_number max_data_length"
-                }
-            },
-            "dimensions": [
-                "packet_number",
-                "max_data_length"
-            ]
+                },
+                "dimensions": [
+                    "packet_number",
+                    "max_data_length"
+                ]
+            }
         },
         {
             "short_name": "fep",

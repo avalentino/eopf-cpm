@@ -636,8 +636,8 @@ def indexable_geo_eoproduct():
     image = product.add_group("measurements/image")
     for i in map(lambda x: f"{x:02d}", range(20)):
         image.add_variable(i, data=np.random.sample(size=(20, 20)))
-    product.coordinates.get("/").add_variable("lat", data=range(20))
-    product.coordinates.get("/").add_variable("lon", data=range(20))
+    product.coordinates.add_variable("lat", data=range(20))
+    product.coordinates.add_variable("lon", data=range(20))
     return product
 
 
@@ -732,8 +732,8 @@ def test_determine_pixel_region(testdata_lat, testdata_lon, geo_region, expected
     product = EOProduct("dummy")
     product.add_group("measurements")
     product.add_group("coordinates")
-    product.coordinates.get("/").add_variable("lat", testdata_lat, dims=testdata_lat.shape)
-    product.coordinates.get("/").add_variable("lon", testdata_lon, dims=testdata_lon.shape)
+    product.coordinates.add_variable("lat", testdata_lat, dims=testdata_lat.shape)
+    product.coordinates.add_variable("lon", testdata_lon, dims=testdata_lon.shape)
     ref = product.measurements.add_variable(
         "refl_1",
         np.arange(6 * 5).reshape((6, 5)),

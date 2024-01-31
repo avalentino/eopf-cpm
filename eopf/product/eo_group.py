@@ -542,7 +542,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         else:
             y_varname, x_varname = "lat", "lon"
 
-        coord_group: Optional[EOObject] = self.product.coordinates.get("/")
+        coord_group: Optional[EOObject] = self.product["coordinates"]
         if not isinstance(coord_group, EOGroup):
             raise EOProductError("No coordinate found on product !!")
         x_var = coord_group._find_coordinate(x_varname, reference)

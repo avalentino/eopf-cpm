@@ -35,14 +35,14 @@ class TestAbstractProcessStep(EOProcessingStep):
 class TestAbstractProcessingUnit(EOProcessingUnit):
     __test__ = False
 
-    def run(self, product: EOProduct, **kwargs: Any) -> EOProduct:
+    def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]:
         ...
 
 
 class TestAbstractProcessor(EOProcessingUnit):
     __test__ = False
 
-    def run(self, product: EOProduct, **kwargs: Any) -> EOProduct:
+    def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]:
         ...
 
 
@@ -204,9 +204,11 @@ def test_abstract_processing_unit(product, kwargs, processing_unit_type: Type[EO
     )
     assert processing_unit.identifier == expected_id
     with mock.patch(f"{processing_unit.__class__.__module__}.{processing_unit.__class__.__name__}.run") as mock_run:
-        processing_unit.run(product, **kwargs)
-    mock_run.assert_called_once_with(product, **kwargs)
-    assert all(isinstance(p, EOProduct) for p in mock_run.call_args.args)
+        processing_unit.run({"in": product}, **kwargs)
+    mock_run.assert_called_once_with({"in": product}, **kwargs)
+    assert all(
+        (isinstance(p, dict) and all((isinstance(i, EOProduct) for i in p.values()))) for p in mock_run.call_args.args
+    )
     assert kwargs == mock_run.call_args.kwargs
 
 
@@ -253,13 +255,15 @@ def test_abstract_processor(
     with (
         mock.patch(
             f"{processing_unit.__class__.__module__}.{processing_unit.__class__.__name__}.run",
-            return_value=expected_product,
+            return_value={"out": expected_product},
         ) as mock_run,
     ):
-        p = processing_unit.run_validating(product, **kwargs)
-    mock_run.assert_called_once_with(product, **kwargs)
-    assert all(isinstance(p, EOProduct) for p in mock_run.call_args.args)
+        p = processing_unit.run_validating({"in": product}, **kwargs)
+    mock_run.assert_called_once_with({"in": product}, **kwargs)
+    print(mock_run.call_args.args)
+    assert all(
+        (isinstance(p, dict) and all((isinstance(i, EOProduct) for i in p.values()))) for p in mock_run.call_args.args
+    )
     assert kwargs == mock_run.call_args.kwargs
-
-    assert_is_subeocontainer(p, expected_product)
-    assert_is_subeocontainer(expected_product, p)
+    all(assert_is_subeocontainer(i, expected_product) for i in p.values())
+    all(assert_is_subeocontainer(expected_product, i) for i in p.values())

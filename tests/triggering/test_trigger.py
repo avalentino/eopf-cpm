@@ -12,12 +12,12 @@ from fastapi.testclient import TestClient
 from eopf.common.constants import OpeningMode
 from eopf.daskconfig import DaskContext
 from eopf.daskconfig.dask_logging import configure_dask_logging
+from eopf.exceptions import TriggeringConfigurationError
 from eopf.product.conveniences import init_product
 from eopf.store.store_factory import EOStoreFactory
-from eopf.triggering import EOCLITrigger, EOEventTrigger, EOWebTrigger
-from eopf.triggering.abstract import EOTrigger
-from eopf.triggering.parser.io import ModificationMode
-from eopf.triggering.parser.workflow import EOProcessorWorkFlow
+from eopf.triggering import EOCLITrigger, EOKafkaServer, EOWebServer
+from eopf.triggering.parsers.workflow import EOProcessorWorkFlow
+from eopf.triggering.runner import EORunner
 
 
 @pytest.fixture
@@ -66,9 +66,9 @@ def fake_kafka_consumer(TRIGGER_JSON_FILE_FILLED):
 @pytest.fixture
 def server():
     runner = CliRunner()
-    proc = Process(target=runner.invoke, args=(EOWebTrigger(),), daemon=True)
+    proc = Process(target=runner.invoke, args=(EOWebServer(),), daemon=True)
     proc.start()
-    # Wait 1 sec that the server is up
+    # Wait 1 sec that the services is up
     time.sleep(1)
     yield
     proc.terminate()
@@ -76,7 +76,7 @@ def server():
 
 @pytest.fixture
 def client():
-    return TestClient(EOWebTrigger())
+    return TestClient(EOWebServer())
 
 
 @pytest.mark.unit
@@ -84,12 +84,13 @@ def client():
     "args, match_output",
     [(["local"], r"Server return status code [0-9]{3} with content: .*"), (["local"], r"Run with .*")],
 )
-def test_cli_trigger(server, TRIGGER_JSON_FILE_FILLED, args, match_output):
+def test_cli_trigger(TRIGGER_JSON_FILE_FILLED, args, match_output):
     runner = CliRunner()
-    with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value=init_product("")):
+    with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value={"out": init_product("")}):
         r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_JSON_FILE_FILLED]))
 
     print(r.output)
+    print(r.stdout)
     print(r.exception)
     # assert re.match(match_output, r.output) is not None, r.output
     assert r.exception is None
@@ -98,7 +99,7 @@ def test_cli_trigger(server, TRIGGER_JSON_FILE_FILLED, args, match_output):
 
 @pytest.mark.unit
 def test_kafka_send(TRIGGER_JSON_FILE_FILLED):
-    """This test mocks Kafka to test the Kafka trigger sending a message.
+    """This test mocks Kafka to test the Kafka triggers sending a message.
 
     This way the code can be tested without actually needing a running Kafka instance.
     """
@@ -108,7 +109,7 @@ def test_kafka_send(TRIGGER_JSON_FILE_FILLED):
         mock.patch("aiokafka.AIOKafkaProducer.start") as start,
         mock.patch("aiokafka.AIOKafkaProducer.send_and_wait") as send,
         mock.patch("aiokafka.AIOKafkaProducer.stop") as stop,
-        mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value=init_product("")),
+        mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value={"out": init_product("")}),
     ):
         runner.invoke(EOCLITrigger(), args=f"kafka {TRIGGER_JSON_FILE_FILLED}")
     assert start.call_count == 1
@@ -118,7 +119,7 @@ def test_kafka_send(TRIGGER_JSON_FILE_FILLED):
 
 @pytest.mark.unit
 def test_kafka_consume(fake_kafka_consumer):
-    """This test mocks Kafka to test the Kafka trigger consuming a message.
+    """This test mocks Kafka to test the Kafka triggers consuming a message.
 
     This way the code can be tested without actually needing a running Kafka instance.
     """
@@ -129,9 +130,9 @@ def test_kafka_consume(fake_kafka_consumer):
         mock.patch("aiokafka.AIOKafkaConsumer.__aiter__", return_value=fake_kafka_consumer) as retrieve,
         mock.patch("aiokafka.AIOKafkaConsumer.stop") as stop,
         mock.patch("aiokafka.AIOKafkaConsumer._closed", return_value=True),
-        mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value=init_product("")),
+        mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value={"out": init_product("")}),
     ):
-        r = runner.invoke(EOEventTrigger(), args=())
+        r = runner.invoke(EOKafkaServer(), args=())
         assert r.exception is None
         assert r.exit_code == 0
 
@@ -144,7 +145,7 @@ def test_kafka_consume(fake_kafka_consumer):
 def test_web_trigger(client, TRIGGER_JSON_FILE_FILLED):
     with open(TRIGGER_JSON_FILE_FILLED) as f:
         data = json.load(f)
-    with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value=init_product("")):
+    with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value={"out": init_product("")}):
         r = client.post("/run", json=data)
         print(r.json())
         assert r.status_code == 200
@@ -156,7 +157,7 @@ def test_web_trigger(client, TRIGGER_JSON_FILE_FILLED):
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("trigger_class", [EOTrigger, EOCLITrigger, EOEventTrigger, EOWebTrigger])
+@pytest.mark.parametrize("trigger_class", [EORunner])
 @pytest.mark.parametrize(
     "payload",
     [
@@ -165,13 +166,15 @@ def test_web_trigger(client, TRIGGER_JSON_FILE_FILLED):
                 "module": "tests.computing.test_abstract",
                 "processing_unit": "TestAbstractProcessor",
                 "parameters": {"key": "value"},
+                "name": "unit_1",
             },
             "I/O": {
-                "modification_mode": "newproduct",
-                "inputs_products": [
+                "input_products": [
                     {"id": "OLCI", "path": "product_path.SAFE", "store_type": "safe", "store_params": {}},
                 ],
-                "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr", "store_params": {}},
+                "output_products": [
+                    {"id": "output", "path": "output.zarr", "store_type": "zarr", "store_params": {}},
+                ],
             },
         },
         {
@@ -179,28 +182,15 @@ def test_web_trigger(client, TRIGGER_JSON_FILE_FILLED):
                 "module": "tests.computing.test_abstract",
                 "processing_unit": "TestAbstractProcessor",
                 "parameters": {"key": "value"},
+                "name": "unit_1",
             },
             "I/O": {
-                "modification_mode": "newproduct",
-                "inputs_products": [
+                "input_products": [
                     {"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe", "store_params": {}},
                 ],
-                "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr", "store_params": {}},
+                "output_products": [{"id": "output", "path": "output.zarr", "store_type": "zarr", "store_params": {}}],
             },
-            "logging": {
-                "version": 1,
-                "loggers": {
-                    "eopf": {
-                        "level": "DEBUG",
-                        "handlers": ["console"],
-                    },
-                },
-                "handlers": {
-                    "console": {
-                        "class": "logging.StreamHandler",
-                    },
-                },
-            },
+            "logging": "machin.json",
         },
         {
             "workflow": [
@@ -209,34 +199,28 @@ def test_web_trigger(client, TRIGGER_JSON_FILE_FILLED):
                     "processing_unit": "TestAbstractProcessor",
                     "parameters": {"key": "value"},
                     "name": "unit_1",
-                    "inputs": ["OLCI"],
+                    "inputs": {"in1": "OLCI"},
                 },
                 {
                     "module": "tests.computing.test_abstract",
                     "processing_unit": "TestAbstractProcessor",
                     "parameters": {"key": "value"},
-                    "inputs": ["unit_1"],
+                    "inputs": {"in1": "unit_1"},
                     "name": "unit_1",
                 },
             ],
             "I/O": {
-                "modification_mode": "newproduct",
-                "inputs_products": [
+                "input_products": [
                     {"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe", "store_params": {}},
                 ],
-                "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr", "store_params": {}},
+                "output_products": [{"id": "output", "path": "output.zarr", "store_type": "zarr"}],
             },
         },
     ],
 )
 def test_extract_payload(trigger_class, payload):
-    (
-        processing_unit,
-        io_config,
-        ctx,
-        log_conf,
-    ) = trigger_class.extract_from_payload(payload)
-    if isinstance(processing_unit, EOProcessorWorkFlow):
+    (general_config, processing_unit, io_config, ctx, log_conf, config) = trigger_class.extract_from_payload(payload)
+    if isinstance(payload["workflow"], list):
         units_classes, parameters = zip(
             *[(unit["processing_unit"], unit.get("parameters", {})) for unit in payload["workflow"]],
         )
@@ -245,10 +229,12 @@ def test_extract_payload(trigger_class, payload):
             for unit in processing_unit.workflow
         )
     else:
-        assert processing_unit.processing_unit.__class__.__name__ == payload["workflow"].get("processing_unit")
-        assert processing_unit.parameters == payload["workflow"].get("parameters", {})
-    inputs_products_data = payload["I/O"].get("inputs_products")
-    inputs_products = io_config["inputs"]
+        assert processing_unit.workflow[0].processing_unit.__class__.__name__ == payload["workflow"].get(
+            "processing_unit"
+        )
+        assert processing_unit.workflow[0].parameters == payload["workflow"].get("parameters", {})
+    inputs_products_data = payload["I/O"].get("input_products")
+    inputs_products = io_config["input_products"]
     for product, input_product_data in zip(inputs_products, inputs_products_data):
         input_product = product["instance"]
         assert input_product.name == input_product_data.get("id")
@@ -257,38 +243,25 @@ def test_extract_payload(trigger_class, payload):
             is EOStoreFactory.get_product_stores_available()[input_product_data.get("store_type")]
         )
         assert input_product.store.url == input_product_data.get("path")
-        assert product["parameters"] == input_product_data.get("store_params", {})
+        assert product["store_params"] == input_product_data.get("store_params", {})
 
-    output_product_data = payload["I/O"].get("output_product")
-    file_mode = io_config.get("file_mode")
-    modification_mode = io_config.get("modification_mode")
-    output_store_driver = io_config["output"]["instance"]
-    print(modification_mode)
-    print(file_mode)
-    assert isinstance(modification_mode, ModificationMode)
-    assert isinstance(file_mode, OpeningMode)
-    assert file_mode == OpeningMode.OPEN
-    assert modification_mode == ModificationMode.NEWPRODUCT
-    assert output_store_driver == EOStoreFactory.get_product_stores_available()[output_product_data.get("store_type")]
-    assert io_config["output"]["parameters"] == payload["I/O"].get("output_product", {}).get("store_params", {})
+    output_product_data = payload["I/O"].get("output_products")
+
+    print(io_config["output_products"])
+    output_store_driver = io_config["output_products"][0]["instance"]
+
+    assert (
+        output_store_driver == EOStoreFactory.get_product_stores_available()[output_product_data[0].get("store_type")]
+    )
+    assert io_config["output_products"][0]["store_params"] == payload["I/O"].get("output_products", {})[0].get(
+        "store_params", {}
+    )
 
     assert isinstance(ctx, DaskContext)
 
-    configure_dask_logging(ctx.cluster, log_conf)
-    if "version" in log_conf:
-        for logger_name, logger_config in log_conf.get("loggers", {}).items():
-            tested_logger = logging.getLogger(logger_name)
-            if "level" in logger_config:
-                assert logging.getLevelName(tested_logger.level) == logger_config["level"].upper()
-                assert all(handler.name in logger_config["handlers"] for handler in tested_logger.handlers)
-    else:
-        for logger_name, level in log_conf.items():
-            tested_logger = logging.getLogger(logger_name)
-            assert logging.getLevelName(tested_logger.level) == level.upper()
-
 
 @pytest.mark.unit
-@pytest.mark.parametrize("trigger_class", [EOTrigger, EOCLITrigger, EOEventTrigger, EOWebTrigger])
+@pytest.mark.parametrize("trigger_class", [EORunner])
 @pytest.mark.parametrize(
     "payload, exception",
     [
@@ -297,25 +270,25 @@ def test_extract_payload(trigger_class, payload):
                 "workflow": {
                     "module": "tests.computing.test_abstract",
                     "processing_unit": "",
+                    "name": "truc",
                 },
                 "I/O": {
-                    "modification_mode": "newproduct",
-                    "inputs_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
-                    "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr"},
+                    "input_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
+                    "output_products": [{"id": "output", "path": "output.zarr", "store_type": "zarr"}],
                 },
             },
-            AttributeError,
+            TriggeringConfigurationError,
         ),
         (
             {
                 "workflow": {
                     "module": "",
                     "processing_unit": "TestAbstractProcessor",
+                    "name": "truc",
                 },
                 "I/O": {
-                    "modification_mode": "newproduct",
-                    "inputs_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
-                    "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr"},
+                    "input_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
+                    "output_products": [{"id": "output", "path": "output.zarr", "store_type": "zarr"}],
                 },
             },
             ValueError,
@@ -325,14 +298,14 @@ def test_extract_payload(trigger_class, payload):
                 "workflow": {
                     "module": "aaaa",
                     "processing_unit": "TestAbstractProcessor",
+                    "name": "truc",
                 },
                 "I/O": {
-                    "modification_mode": "newproduct",
-                    "inputs_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
-                    "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr"},
+                    "input_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
+                    "output_products": [{"id": "output", "path": "output.zarr", "store_type": "zarr"}],
                 },
             },
-            ModuleNotFoundError,
+            TriggeringConfigurationError,
         ),
         (
             {
@@ -343,11 +316,11 @@ def test_extract_payload(trigger_class, payload):
                 },
                 "I/O": {
                     "modification_mode": "invalide_mode",
-                    "inputs_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
-                    "output_product": {"id": "output", "path": "output.zarr", "store_type": "zarr"},
+                    "input_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
+                    "output_products": [{"id": "output", "path": "output.zarr", "store_type": "zarr"}],
                 },
             },
-            ValueError,
+            TriggeringConfigurationError,
         ),
     ],
 )

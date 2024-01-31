@@ -156,7 +156,6 @@ class DaskContext:
 
     def __enter__(self) -> "DaskContext":
         self._logger.debug("Starting dask client")
-        print("Starting dask client")
         if self._cluster is not None:
             self._cluster.__enter__()
             self._client = Client(self._cluster, **self._client_config)
@@ -166,7 +165,6 @@ class DaskContext:
 
     def __exit__(self, *args: Any, **kwargs: Any) -> None:
         self._logger.debug("Stopping dask client")
-        print("Stopping dask client")
         if self._client is not None:
             self._client.__exit__(*args, **kwargs)
             self._client = None

@@ -1,0 +1,204 @@
+import contextlib
+import os.path
+from abc import ABC
+from typing import Any
+
+from eopf import EOConfiguration
+from eopf.common.constants import OpeningMode
+from eopf.daskconfig.dask_context_manager import DaskContext
+from eopf.exceptions.errors import TriggerInvalidWorkflow
+from eopf.logging import EOLogging
+from eopf.product.eo_product import EOProduct
+from eopf.triggering.parsers.breakpoint import EOBreakPointParser
+from eopf.triggering.parsers.config import EOConfigConfParser
+from eopf.triggering.parsers.dask_context_parser import EODaskContextParser
+from eopf.triggering.parsers.general import EOProcessParser, parse_store_params
+from eopf.triggering.parsers.general_configuration import EOGeneralConfigurationParser
+from eopf.triggering.parsers.io import EOIOParser, PathType
+from eopf.triggering.parsers.logging import EOLoggingConfParser
+from eopf.triggering.parsers.workflow import (
+    EOProcessorWorkFlow,
+    EOTriggerWorkflowParser,
+)
+
+EOConfiguration().register_requested_parameter("triggering__validate_run", True)
+EOConfiguration().register_requested_parameter("triggering__use_default_filename", True)
+EOConfiguration().register_requested_parameter("triggering__use_basic_logging", False)
+EOConfiguration().register_requested_parameter("triggering__load_default_logging", False)
+
+
+class EORunner(ABC):
+    """EORunner class implement workflow execution from a given payload"""
+
+    PARSERS = (
+        EOIOParser,
+        EODaskContextParser,
+        EOBreakPointParser,
+        EOTriggerWorkflowParser,
+    )
+
+    @staticmethod
+    def run(
+        payload: dict[str, Any],
+    ) -> None:
+        """Generic method that apply the algorithm of the processing unit
+        from the payload and write the result product.
+
+        Parameters
+        ----------
+        payload: dict[str, Any]
+            dict of metadata to find and run the processing unit, create the output product
+            and write it.
+        """
+        logger = EOLogging().get_logger("eopf.triggering")
+        logger.debug(f" >> {EORunner.run.__qualname__}")
+        # first load the config
+        result = EOProcessParser(EOConfigConfParser).parse(payload)
+        config = result["config"]
+        # register the provided configuration files
+        for conf in config:
+            EOConfiguration().load_file(conf)
+        # load the general config that will overload any configuration files
+        result = EOProcessParser(EOGeneralConfigurationParser).parse(payload)
+        general_config = result["general_configuration"]
+        for d in general_config:
+            # register the dict
+            EOConfiguration().load_dict(d)
+        # basic config ?
+        if EOConfiguration().triggering__use_basic_logging:
+            EOLogging.setup_basic_config()
+        # then load the logging
+        result = EOProcessParser(EOLoggingConfParser).parse(payload)
+        logging_config = result["logging"]
+        if EOConfiguration().triggering__load_default_logging:
+            EOLogging().enable_default_conf()
+        # register the provided logging_config
+        for log_conf in logging_config:
+            EOLogging().register_cfg(os.path.splitext(os.path.basename(log_conf))[0], log_conf)
+        result = EOProcessParser(*EORunner.PARSERS).parse(payload)
+        # Worflow stuff
+        dask_context = result["dask_context"]
+        io_config = result["I/O"]
+        processing_workflow = result["workflow"]
+        # i/o config
+        inputs_io_products = {p["id"]: p for p in io_config["input_products"]}
+        output_io_products = {p["id"]: p for p in io_config["output_products"]}
+        # Do some verification
+        for requested_input, units_requesting in processing_workflow.requested_io_inputs.items():
+            if requested_input not in inputs_io_products:
+                raise TriggerInvalidWorkflow(
+                    f"{requested_input} input is requested for {units_requesting}"
+                    f" but is not available in I/O configuration"
+                )
+        for requested_output, units_requesting in processing_workflow.requested_io_outputs.items():
+            if requested_output not in output_io_products:
+                raise TriggerInvalidWorkflow(
+                    f"{requested_output} output is requested for {units_requesting}"
+                    f" but is not available in I/O configuration"
+                )
+            if len(units_requesting) > 1 and output_io_products[requested_output]["type"] != PathType.Folder:
+                raise TriggerInvalidWorkflow(
+                    f"{requested_output} output is requested multiple times for {units_requesting}"
+                    f" but is not a folder type"
+                )
+
+        with dask_context, contextlib.ExitStack() as stack:
+            if (
+                dask_context is not None
+                and hasattr(dask_context, "client")
+                and hasattr(dask_context.client, "dashboard_link")
+            ):
+                logger.info(f"Dask dashboard : {dask_context.client.dashboard_link}")
+            io_input_products: dict[str, EOProduct] = {}
+            for input_product in inputs_io_products.values():
+                store_params = parse_store_params(input_product["store_params"])
+                product = input_product["instance"].open(mode=OpeningMode.OPEN, **store_params)
+                stack.enter_context(product)
+                io_input_products[input_product["id"]] = product
+
+            if EOConfiguration().triggering__validate_run:
+                logger.info("Starting workflow run_validating")
+                outputs = processing_workflow.run_validating(inputs=io_input_products)
+            else:
+                logger.info("Starting workflow run")
+                outputs = processing_workflow.run(inputs=io_input_products)
+            # output = processing_workflow.run(*io_input_products)
+            logger.info("Starting outputs gathering")
+            for output_unit_id, eoproduct in outputs.items():
+                # setting the right name for the output product by updating the store url
+                output_id: str = output_unit_id.split(".")[1]
+                try:
+                    output_io_param = output_io_products[output_id]
+                except KeyError as e:
+                    raise TriggerInvalidWorkflow(f"Missing output : {e} in I/O definitions")
+                store = output_io_param["instance"]
+                store_params = parse_store_params(output_io_param["store_params"])
+                path: str = output_io_param["path"]
+                if output_io_param["type"] == PathType.Folder:
+                    if EOConfiguration().triggering__use_default_filename:
+                        path = os.path.join(
+                            output_io_param["path"], eoproduct.get_default_file_name_no_extension() + store.EXTENSION
+                        )
+                    else:
+                        path = os.path.join(output_io_param["path"], eoproduct.name)
+                stack.enter_context(
+                    eoproduct.open(
+                        mode=OpeningMode.CREATE,
+                        storage_driver=store,
+                        url=path,
+                        **store_params,
+                    ),
+                )
+                logger.info(f"Writing eoproduct {eoproduct.name} to {path} with params {store_params}")
+                eoproduct.write()
+        logger.info("Computation finished and output products written! ")
+
+    @staticmethod
+    def extract_from_payload(
+        payload: dict[str, Any],
+    ) -> tuple[dict[str, Any], EOProcessorWorkFlow, dict[str, Any], DaskContext, list[str], list[str]]:
+        """Retrieve all the information from the given payload
+
+        the payload should have this keys:
+
+            * 'workflow': describe the processing workflow to run
+            * 'breakpoints': configure workflow element as breakpoint
+            * 'I/O': configure Input/Output element
+            * 'dask_context': configure dask scheduler and execution
+            * 'logging': configure logging ( optional)
+            * 'config' : configure all (optional)
+
+        See :ref:`triggering-usage`
+
+        Parameters
+        ----------
+        payload: dict[str, Any]
+
+        Returns
+        -------
+        tuple:
+            All component corresponding to the metadata
+        """
+        # first load the config
+        result = EOProcessParser(EOConfigConfParser).parse(payload)
+        config = result["config"]
+        # first load the config
+        result = EOProcessParser(EOGeneralConfigurationParser).parse(payload)
+        general_config = result["general_configuration"]
+        # then load the logging
+        result = EOProcessParser(EOLoggingConfParser).parse(payload)
+        logging_config = result["logging"]
+        result = EOProcessParser(*EORunner.PARSERS).parse(payload)
+        # Worflow stuff
+        dask_context = result["dask_context"]
+        io_config = result["I/O"]
+        processing_workflow = result["workflow"]
+
+        return (
+            general_config,
+            processing_workflow,
+            io_config,
+            dask_context,
+            logging_config,
+            config,
+        )

@@ -42,7 +42,7 @@ class EONetCDFStore(EOProductStore):
 
     URL_VALIDITY_DESCRIPTION = "filename with .nc or .nc.zip extension"
     PRODUCT_VALIDITY_DESCRIPTION = "File with .nc extension of file with .nc.zip extension"
-
+    EXTENSION = ".nc"
     # docstr-coverage: inherited
     def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
         super().__init__(url=url, *args, **kwargs)

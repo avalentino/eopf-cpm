@@ -7,7 +7,7 @@ import requests
 
 from eopf.cli import EOPFPluginCommandCLI, EOPFPluginGroupCLI, async_cmd, click_callback
 from eopf.logging import EOLogging
-from eopf.triggering.abstract import EOTrigger
+from eopf.triggering.runner import EORunner
 
 
 @click_callback
@@ -50,7 +50,7 @@ def format_server_info(value: Any) -> str:
     return url.geturl()
 
 
-class EOLocalCLITrigger(EOTrigger, EOPFPluginCommandCLI):
+class EOLocalCLITrigger(EOPFPluginCommandCLI):
     """EOTrigger cli command to run locally an EOProcessingUnit from a specific
     json file.
 
@@ -83,18 +83,15 @@ class EOLocalCLITrigger(EOTrigger, EOPFPluginCommandCLI):
         json_data_file: dict
             json data used as payload
         """
-        # setting the logging configuration in the starting point of the triggering
-        if "logging" in json_data_file and json_data_file["logging"]:
-            EOLogging().register_cfg("cli", json_data_file["logging"])
 
         logging = EOLogging().get_logger()
         logging.debug(f"RUN with {json_data_file}")
 
-        EOLocalCLITrigger.run(json_data_file)
+        EORunner.run(json_data_file)
 
 
-class EORequestCLITrigger(EOTrigger, EOPFPluginCommandCLI):
-    """EOTrigger cli command to trigger web server from a json file
+class EORequestCLITrigger(EOPFPluginCommandCLI):
+    """EOTrigger cli command to trigger web services from a json file
 
     Parameters
     ----------
@@ -137,8 +134,8 @@ class EORequestCLITrigger(EOTrigger, EOPFPluginCommandCLI):
         click.echo(f"Server return status code {r.status_code} with content: {r.content}")
 
 
-class EOKafkaCLITrigger(EOTrigger, EOPFPluginCommandCLI):
-    """EOTrigger cli command to send data from a json file to kafka server
+class EOKafkaCLITrigger(EOPFPluginCommandCLI):
+    """EOTrigger cli command to send data from a json file to kafka services
 
     Parameters
     ----------
@@ -169,14 +166,14 @@ class EOKafkaCLITrigger(EOTrigger, EOPFPluginCommandCLI):
     @staticmethod
     @async_cmd
     async def callback_function(json_data_file: dict[str, Any], kafka_server: str, kafka_topic: str) -> None:
-        """Send the request to kafka service to trigger EOTrigger.run
+        """Send the request to kafka service to triggers EOTrigger.run
 
         Parameters
         ----------
         json_data_file: dict
             json data used as payload
         kafka_server: str
-            target server information
+            target services information
         kafka_topic: str
             target topic
         """
@@ -191,8 +188,8 @@ class EOKafkaCLITrigger(EOTrigger, EOPFPluginCommandCLI):
         click.echo(f"{msg}")
 
 
-class EOCLITrigger(EOTrigger, EOPFPluginGroupCLI):
-    """EOTrigger cli command aggregator to trigger other services
+class EOCLITrigger(EOPFPluginGroupCLI):
+    """EOTrigger cli command aggregator to triggers other services
 
     Parameters
     ----------

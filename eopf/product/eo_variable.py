@@ -227,7 +227,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         return self._data.chunks
 
     def compute(self, **kwargs: Any) -> "EOVariable":
-        """Manually trigger loading of this array's data from disk or a
+        """Manually triggers loading of this array's data from disk or a
         remote source into memory and return a new array. The original is
         left unaltered.
 

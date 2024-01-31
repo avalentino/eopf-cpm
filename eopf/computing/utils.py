@@ -1,15 +1,25 @@
-from typing import Dict
+from typing import Any, Dict, Literal, Mapping, Optional, Tuple, Union
 
+import dask.array as da
+import numpy as np
+
+from eopf.computing.abstract import EOProcessingUnit
 from eopf.product import EOProduct
 from eopf.product.eo_group import EOGroup
-
-from .abstract import EOProcessingUnit
+from eopf.product.eo_variable import EOVariable
 
 
 class EOExtractRoiUnit(EOProcessingUnit):
     """Processing unit responsible of extracting of the region of interest to be processed"""
 
-    def run(self, eoproduct: EOProduct, *, region: str, type: str, ref_variable: str = None) -> EOGroup:  # type: ignore # noqa
+    def run(
+        self,
+        inputs: dict[str, EOProduct],
+        region: str,
+        type: str,
+        ref_variable: Optional[str] = None,
+        **kwargs: Any,
+    ) -> dict[str, EOProduct]:
         """
         Processing unit implementation method for ROI filtering.
 
@@ -39,21 +49,28 @@ class EOExtractRoiUnit(EOProcessingUnit):
         # return the ROI
 
         if type == "slice":
-            return eoproduct.subset(region=ast.literal_eval(region), reference=ref_variable)
+            return {
+                key: eoproduct.subset(region=ast.literal_eval(region), reference=ref_variable)
+                for key, eoproduct in inputs.items()
+            }
         else:
-            return eoproduct.subset(geo_region=ast.literal_eval(region), reference=ref_variable)
+            return {
+                key: eoproduct.subset(geo_region=ast.literal_eval(region), reference=ref_variable)
+                for key, eoproduct in inputs.items()
+            }
 
 
 class EORechunkingUnit(EOProcessingUnit):
     """Processing unit responsible of re-chunking all EOProduct variables"""
 
-    def run(self, eoproduct: EOProduct, *, chunks: Dict) -> EOGroup:  # type: ignore
+    def run(self, inputs: dict[str, EOProduct], chunks: Dict[str, int], **kwargs: Any) -> dict[str, EOProduct]:
         """
         Processing unit implementation method for the rechunking.
+        Works inplace and modifies the input eoproducts
 
         Parameters
         ----------
-        eoproduct: EOProduct
+        inputs: dict[str, EOProduct]
             The product that is going to be re-chunked.
 
         chunks: Dict
@@ -62,18 +79,31 @@ class EORechunkingUnit(EOProcessingUnit):
 
         Returns
         -------
-        EOGroup
-            rechunked using the provided dimensions sizes
+        dict[str, EOProduct]
+            rechunked inputs using the provided dimensions sizes
         """
 
-        return self.rechunk_all_variables(eoproduct, chunks)
+        for key, eoproduct in inputs.items():
+            self.rechunk_all_variables(eoproduct, chunks)
+        return inputs
 
-    def rechunk_all_variables(self, eocontainer: EOGroup, chunks: Dict) -> EOGroup:  # type: ignore
+    def rechunk_all_variables(
+        self,
+        eogroup: EOGroup,
+        chunks: Union[
+            int,
+            Literal["auto"],
+            tuple[int, ...],
+            tuple[tuple[int, ...], ...],
+            Mapping[Any, Union[None, int, tuple[int, ...]]],
+        ],
+    ) -> None:
         """
         re-chunk all variables of a given EOProduct or EOGroup using the new dimensions provided within chunks dict.
+        In-place modifier
         """
         # loop over all groups of the eocontainer
-        for _, group in eocontainer.groups:
+        for _, group in eogroup.groups:
             # do the same thing for all sub-groups
             self.rechunk_all_variables(group, chunks)
             # re-chunk all concerned variables
@@ -86,4 +116,45 @@ class EORechunkingUnit(EOProcessingUnit):
                 if len(new_chunks) > 0:
                     var.chunk(new_chunks)
 
-        return eocontainer
+
+class EOConstantUnit(EOProcessingUnit):
+
+    """Add a constant variable in the product"""
+
+    def run(
+        self,
+        inputs: dict[str, EOProduct],
+        value: np.float64,
+        variable_name: str,
+        variable_path: str,
+        shape: Tuple[int, ...],
+        **kwargs: Any,
+    ) -> dict[str, EOProduct]:
+        """
+        Add a new variable with the given name
+        Parameters
+        ----------
+        inputs: dict[str, EOProduct]
+            The product that is going to be modified.
+
+        value: np.float64
+            constant value of the new variable to add.
+
+        variable_path: str
+            path to the variable in the eoproduct
+
+        variable_name: str
+            name of he variable
+
+        shape: Tuple[int,...]
+            shape of the new variable
+
+        Returns
+        -------
+        dict[str, EOProduct]
+            input with the new variable added
+        """
+
+        for key, eoproduct in inputs.items():
+            eoproduct.add_variable(name=variable_path, data=da.full(shape, value, dtype=np.float64))
+        return inputs

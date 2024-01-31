@@ -272,6 +272,10 @@ class TriggeringInternalError(TriggeringError):
     """Raised when an internal error occurs in triggering"""
 
 
+class TriggerInvalidWorkflow(TriggeringError):
+    """Raised when an error occurs in the workflow"""
+
+
 """
 Tracing Exceptions
 """

@@ -82,36 +82,41 @@ class EOProcessingUnit(EOProcessingBase):
         super().__init__(identifier)
 
     @abstractmethod
-    def run(self, *inputs: EOProduct, **kwargs: Any) -> EOProduct:  # pragma: no cover
+    def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]:  # pragma: no cover
         """Abstract method to provide an interface for algorithm implementation
 
         Parameters
         ----------
-        *inputs: EOProduct
+        inputs: dict[str,EOProduct]
             all the product to process in this processing unit
         **kwargs: any
-            any needed kwargs
+            any needed kwargs ( parameters etc)
+
+        Returns
+        -------
+        dict[str, EOProduct]
         """
 
-    def run_validating(self, *inputs: EOProduct, **kwargs: Any) -> EOProduct:
+    def run_validating(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]:
         """Transforms input products into a new valid EOProduct with new variables.
 
         Parameters
         ----------
-        *inputs: EOProduct
-            inputs products to combine
+        inputs: dict[str,EOProduct]
+            all the product to process in this processing unit
+
         **kwargs: any
             any needed kwargs
 
         Returns
         -------
-        EOProduct
+        dict[str, EOProduct]
         """
-        result_product = self.run(*inputs, **kwargs)
-        self.validate_product(result_product)
+        result_product = self.run(inputs, **kwargs)
+        self.validate_products(result_product)
         return result_product
 
-    def validate_product(self, product: EOProduct) -> None:
+    def validate_products(self, products: dict[str, EOProduct]) -> None:
         """verify that the given product is valid.
 
         If the product is invalid, raise an exception
@@ -120,4 +125,5 @@ class EOProcessingUnit(EOProcessingBase):
         --------
         eopf.product.EOProduct.validate
         """
-        product.validate()
+        for p in products.items():
+            p[1].validate()

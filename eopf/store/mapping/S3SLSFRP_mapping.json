@@ -257,7 +257,7 @@
                 "units": "m",
                 "valid_min": -500000,
                 "valid_max": 1000000,
-                "_FillValue": -1000000,
+                "fill_value": -1000000,
                 "scale_factor": 1.0,
                 "add_offset": 0.0,
                 "short_name": "x_orphan_fn",
@@ -287,7 +287,7 @@
                 "units": "m",
                 "valid_min": -1000000,
                 "valid_max": 50000000,
-                "_FillValue": -5000000,
+                "fill_value": -5000000,
                 "scale_factor": 1.0,
                 "add_offset": 0.0,
                 "short_name": "y_orphan_fn",
@@ -317,7 +317,7 @@
                 "units": "m",
                 "valid_min": -500000,
                 "valid_max": 1000000,
-                "_FillValue": -1000000,
+                "fill_value": -1000000,
                 "scale_factor": 1.0,
                 "add_offset": 0.0,
                 "dtype": "<f8",
@@ -347,7 +347,7 @@
                 "units": "m",
                 "valid_min": -1000000,
                 "valid_max": 50000000,
-                "_FillValue": -5000000,
+                "fill_value": -5000000,
                 "scale_factor": 1.0,
                 "add_offset": 0.0,
                 "dtype": "<f8",
@@ -377,7 +377,7 @@
                 "units": "m",
                 "valid_min": -500000,
                 "valid_max": 1000000,
-                "_FillValue": -1000000,
+                "fill_value": -1000000,
                 "scale_factor": 1.0,
                 "add_offset": 0.0,
                 "dtype": "<f8",
@@ -407,7 +407,7 @@
                 "units": "m",
                 "valid_min": -1000000,
                 "valid_max": 50000000,
-                "_FillValue": -5000000,
+                "fill_value": -5000000,
                 "scale_factor": 1.0,
                 "add_offset": 0.0,
                 "dtype": "<f8",
@@ -797,7 +797,7 @@
             "attributes": {
                 "valid_min": -20100,
                 "valid_max": 19900,
-                "_FillValue": -32768,
+                "fill_value": -32768,
                 "scale_factor": 0.005,
                 "add_offset": 0.5,
                 "long_name": "probability of cloud in pixel (single view)",
@@ -828,7 +828,7 @@
                 "short_name": "probability_cloud_dual_in",
                 "valid_min": -20100,
                 "valid_max": 19900,
-                "_FillValue": -32768,
+                "fill_value": -32768,
                 "scale_factor": 0.005,
                 "add_offset": 0.5,
                 "dtype": "<f8",
@@ -1170,7 +1170,7 @@
                 "units": "degrees_north",
                 "valid_min": -90000000,
                 "valid_max": 90000000,
-                "_FillValue": -2147483648,
+                "fill_value": -2147483648,
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "dtype": "<f8",
@@ -1201,7 +1201,7 @@
                 "units": "degrees_east",
                 "valid_min": -180000000,
                 "valid_max": 180000000,
-                "_FillValue": -2147483648,
+                "fill_value": -2147483648,
                 "scale_factor": 1e-06,
                 "add_offset": 0.0,
                 "dtype": "<f8",
@@ -1232,7 +1232,7 @@
                 "units": "m",
                 "valid_min": -450,
                 "valid_max": 9000,
-                "_FillValue": -32768,
+                "fill_value": -32768,
                 "scale_factor": 1.0,
                 "add_offset": 0.0,
                 "dtype": "<f8",
@@ -1263,9 +1263,11 @@
                 "units": "degrees_north",
                 "valid_min": -90000000,
                 "valid_max": 90000000,
-                "_FillValue": -2147483648,
+                "fill_value": -2147483648,
                 "scale_factor": 9.999999974752427e-07,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "latitude_orphan_fn",
+                "dimensions": "rows_fn orphan_pixels_fn"
             }
         },
         {
@@ -1291,9 +1293,11 @@
                 "units": "degrees_east",
                 "valid_min": -180000000,
                 "valid_max": 180000000,
-                "_FillValue": -2147483648,
+                "fill_value": -2147483648,
                 "scale_factor": 9.999999974752427e-07,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "dimensions": "rows_fn orphan_pixels_fn",
+                "short_name": "longitude_orphan_fn"
             }
         },
         {
@@ -1319,9 +1323,12 @@
                 "units": "m",
                 "valid_min": -450,
                 "valid_max": 9000,
-                "_FillValue": -32768,
+                "fill_value": -32768,
                 "scale_factor": 1.0,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "dtype": "<f8",
+                "dimensions": "rows_fn orphan_pixels_fn",
+                "short_name": "elevation_orphan_fn"
             }
         },
         {
@@ -1347,9 +1354,12 @@
                 "units": "degrees_north",
                 "valid_min": -90000000,
                 "valid_max": 90000000,
-                "_FillValue": -2147483648,
+                "fill_value": -2147483648,
                 "scale_factor": 1e-06,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "dtype": "<f8",
+                "dimensions": "rows_in columns_in",
+                "short_name": "latitude_in"
             }
         },
         {
@@ -1375,9 +1385,12 @@
                 "units": "degrees_east",
                 "valid_min": -180000000,
                 "valid_max": 180000000,
-                "_FillValue": -2147483648,
+                "fill_value": -2147483648,
                 "scale_factor": 1e-06,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "dtype": "<f8",
+                "dimensions": "rows_in columns_in",
+                "short_name": "longitude_in"
             }
         },
         {
@@ -1403,9 +1416,12 @@
                 "units": "m",
                 "valid_min": -450,
                 "valid_max": 9000,
-                "_FillValue": -32768,
+                "fill_value": -32768,
                 "scale_factor": 1.0,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "dtype": "<f8",
+                "dimensions": "rows_in columns_in",
+                "short_name": "elevation_in"
             }
         },
         {
@@ -1431,9 +1447,11 @@
                 "units": "degrees_north",
                 "valid_min": -90000000,
                 "valid_max": 90000000,
-                "_FillValue": -2147483648,
+                "fill_value": -2147483648,
                 "scale_factor": 9.999999974752427e-07,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "dimensions": "rows_in orphan_pixels_in",
+                "short_name": "latitude_orphan_in"
             }
         },
         {
@@ -1459,9 +1477,11 @@
                 "units": "degrees_east",
                 "valid_min": -180000000,
                 "valid_max": 180000000,
-                "_FillValue": -2147483648,
+                "fill_value": -2147483648,
                 "scale_factor": 9.999999974752427e-07,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "dimensions": "rows_in orphan_pixels_in",
+                "short_name": "longitude_orphan_in"
             }
         },
         {
@@ -1487,9 +1507,12 @@
                 "units": "m",
                 "valid_min": -450,
                 "valid_max": 9000,
-                "_FillValue": -32768,
+                "fill_value": -32768,
                 "scale_factor": 1.0,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "dtype": "<f8",
+                "dimensions": "rows_in orphan_pixels_in",
+                "short_name": "elevation_orphan_in"
             }
         },
         {
@@ -1515,7 +1538,8 @@
                 "units": "degrees_north",
                 "valid_min": -90.0,
                 "valid_max": 90.0,
-                "_FillValue": NaN
+                "dimensions": "rows_tp columns_tp",
+                "short_name": "latitude_tp"
             }
         },
         {
@@ -1541,7 +1565,8 @@
                 "units": "degrees_east",
                 "valid_min": -180.0,
                 "valid_max": 180.0,
-                "_FillValue": NaN
+                "dimensions": "rows_tp columns_tp",
+                "short_name": "longitude_tp"
             }
         },
         {
@@ -1565,7 +1590,8 @@
                 "long_name": "Solar zenith angle",
                 "standard_name": "solar_zenith_angle",
                 "units": "degrees",
-                "_FillValue": NaN
+                "dimensions": "rows_tn columns_tn",
+                "short_name": "solar_zenith_tn"
             }
         },
         {
@@ -1589,7 +1615,8 @@
                 "long_name": "Solar azimuth angle",
                 "standard_name": "solar_azimuth_angle",
                 "units": "degrees",
-                "_FillValue": NaN
+                "dimensions": "rows_tn columns_tn",
+                "short_name": "solar_azimuth_tn"
             }
         },
         {
@@ -1612,7 +1639,8 @@
             "attributes": {
                 "long_name": "Distance from sun to surface",
                 "units": "m",
-                "_FillValue": NaN
+                "dimensions": "rows_tn columns_tn",
+                "short_name": "solar_path_tn"
             }
         },
         {
@@ -1636,7 +1664,8 @@
                 "long_name": "Satellite zenith angle",
                 "standard_name": "satellite_zenith_angle",
                 "units": "degrees",
-                "_FillValue": NaN
+                "dimensions": "rows_tn columns_tn",
+                "short_name": "sat_zenith_tn"
             }
         },
         {
@@ -1660,7 +1689,8 @@
                 "long_name": "Satellite azimuth angle",
                 "standard_name": "satellite_azimuth_angle",
                 "units": "degrees",
-                "_FillValue": NaN
+                "dimensions": "rows_tn columns_tn",
+                "short_name": "sat_azimuth_tn"
             }
         },
         {
@@ -1683,7 +1713,8 @@
             "attributes": {
                 "long_name": "Distance from satellite to surface",
                 "units": "m",
-                "_FillValue": NaN
+                "dimensions": "rows_tn columns_tn",
+                "short_name": "sat_path_tn"
             }
         },
         {
@@ -1703,7 +1734,9 @@
             },
             "attributes": {
                 "long_name": "Offset between scan index and corresponding ISP scan count",
-                "_FillValue": -2147483648
+                "fill_value": -2147483648,
+                "dimensions": "one_fn",
+                "short_name": "l0_scan_offset_fn"
             }
         },
         {
@@ -1725,7 +1758,9 @@
             },
             "attributes": {
                 "long_name": "Pixel scan number",
-                "_FillValue": 65535
+                "fill_value": 65535,
+                "dimensions": "rows_fn columns_fn",
+                "short_name": "scan_fn"
             }
         },
         {
@@ -1747,7 +1782,9 @@
             },
             "attributes": {
                 "long_name": "Gridded pixel number",
-                "_FillValue": 65535
+                "fill_value": 65535,
+                "dimensions": "rows_fn columns_fn",
+                "short_name": "pixel_fn"
             }
         },
         {
@@ -1769,7 +1806,9 @@
             },
             "attributes": {
                 "long_name": "Gridded pixel detector number",
-                "_FillValue": 255
+                "fill_value": 255,
+                "dimensions": "rows_fn columns_fn",
+                "short_name": "detector_fn"
             }
         },
         {
@@ -1791,7 +1830,9 @@
             },
             "attributes": {
                 "long_name": "Pixel scan number",
-                "_FillValue": 65535
+                "fill_value": 65535,
+                "dimensions": "rows_fn orphan_pixels_fn",
+                "short_name": "scan_orphan_fn"
             }
         },
         {
@@ -1813,7 +1854,9 @@
             },
             "attributes": {
                 "long_name": "Gridded pixel number",
-                "_FillValue": 65535
+                "fill_value": 65535,
+                "dimensions": "rows_fn orphan_pixels_fn",
+                "short_name": "pixel_orphan_fn"
             }
         },
         {
@@ -1835,7 +1878,9 @@
             },
             "attributes": {
                 "long_name": "Gridded pixel detector number",
-                "_FillValue": 255
+                "fill_value": 255,
+                "dimensions": "rows_fn orphan_pixels_fn",
+                "short_name": "detector_orphan_fn"
             }
         },
         {
@@ -1855,7 +1900,9 @@
             },
             "attributes": {
                 "long_name": "Offset between scan index and corresponding ISP scan count",
-                "_FillValue": -2147483648
+                "fill_value": -2147483648,
+                "dimensions": "one_in",
+                "short_name": "l0_scan_offset_in"
             }
         },
         {
@@ -1877,7 +1924,9 @@
             },
             "attributes": {
                 "long_name": "Pixel scan number",
-                "_FillValue": 65535
+                "fill_value": 65535,
+                "dimensions": "rows_in columns_in",
+                "short_name": "scan_in"
             }
         },
         {
@@ -1899,7 +1948,9 @@
             },
             "attributes": {
                 "long_name": "Gridded pixel number",
-                "_FillValue": 65535
+                "fill_value": 65535,
+                "dimensions": "rows_in columns_in",
+                "short_name": "pixel_in"
             }
         },
         {
@@ -1921,7 +1972,9 @@
             },
             "attributes": {
                 "long_name": "Gridded pixel detector number",
-                "_FillValue": 255
+                "fill_value": 255,
+                "dimensions": "rows_in columns_in",
+                "short_name": "detector_in"
             }
         },
         {
@@ -1943,7 +1996,9 @@
             },
             "attributes": {
                 "long_name": "Pixel scan number",
-                "_FillValue": 65535
+                "fill_value": 65535,
+                "dimensions": "rows_in orphan_pixels_in",
+                "short_name": "scan_orphan_in"
             }
         },
         {
@@ -1965,7 +2020,9 @@
             },
             "attributes": {
                 "long_name": "Gridded pixel number",
-                "_FillValue": 65535
+                "fill_value": 65535,
+                "dimensions": "rows_in orphan_pixels_in",
+                "short_name": "pixel_orphan_in"
             }
         },
         {
@@ -1987,48 +2044,9 @@
             },
             "attributes": {
                 "long_name": "Gridded pixel detector number",
-                "_FillValue": 255
-            }
-        },
-        {
-            "short_name": "t_forecast",
-            "target_path": "/conditions/meteo/t_forecast",
-            "source_path": "met_tx.nc:t_forecast",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [],
-                    "safe": []
-                }
-            },
-            "attributes": {
-                "long_name": "For forecast parameters, the time of the analysis from which the forecast was made",
-                "standard_name": "time",
-                "units": "hours since 2019-12-27T15:00:00.000000Z",
-                "_FillValue": -32768
-            }
-        },
-        {
-            "short_name": "t_single",
-            "target_path": "/conditions/meteo/t_single",
-            "source_path": "met_tx.nc:t_single",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "t_single_tp"
-                    ],
-                    "safe": [
-                        "t_single"
-                    ]
-                }
-            },
-            "attributes": {
-                "long_name": "Synoptic time of single time fields",
-                "standard_name": "time",
-                "axis": "T",
-                "units": "hours since 2019-12-27T15:00:00.000000Z",
-                "_FillValue": -32768
+                "fill_value": 255,
+                "dimensions": "rows_in orphan_pixels_in",
+                "short_name": "detector_orphan_in"
             }
         },
         {
@@ -2036,6 +2054,7 @@
             "target_path": "/conditions/meteo/t_series",
             "source_path": "met_tx.nc:t_series",
             "item_format": "netcdf",
+            "is_optional": true,
             "parameters": {
                 "dimensions": {
                     "eopf": [
@@ -2049,134 +2068,10 @@
             "attributes": {
                 "long_name": "Synoptic times of time series fields",
                 "standard_name": "time",
-                "axis": "T",
-                "bounds": "t_bound",
                 "units": "hours since 2019-12-27T15:00:00.000000Z",
-                "_FillValue": -32768
-            }
-        },
-        {
-            "short_name": "t_bound",
-            "target_path": "/conditions/meteo/t_bound",
-            "source_path": "met_tx.nc:t_bound",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "t_series_tp",
-                        "n_bound_tp"
-                    ],
-                    "safe": [
-                        "t_series",
-                        "n_bound"
-                    ]
-                }
-            },
-            "attributes": {
-                "long_name": "Start and stop times for integrated products",
-                "standard_name": "time",
-                "units": "hours since",
-                "axis": "T",
-                "_FillValue": -32768
-            }
-        },
-        {
-            "short_name": "z_wind",
-            "target_path": "/conditions/meteo/z_wind",
-            "source_path": "met_tx.nc:z_wind",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "z_wind_tp"
-                    ],
-                    "safe": [
-                        "z_wind"
-                    ]
-                }
-            },
-            "attributes": {
-                "long_name": "Height of wind field above surface",
-                "standard_name": "height",
-                "units": "metre",
-                "axis": "Z",
-                "positive": "up",
-                "_FillValue": -32768
-            }
-        },
-        {
-            "short_name": "z_atmos",
-            "target_path": "/conditions/meteo/z_atmos",
-            "source_path": "met_tx.nc:z_atmos",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "z_atmos_tp"
-                    ],
-                    "safe": [
-                        "z_atmos"
-                    ]
-                }
-            },
-            "attributes": {
-                "long_name": "Height of atmospheric field above surface",
-                "standard_name": "height",
-                "units": "metre",
-                "axis": "Z",
-                "positive": "up",
-                "_FillValue": -32768
-            }
-        },
-        {
-            "short_name": "z_soil",
-            "target_path": "/conditions/meteo/z_soil",
-            "source_path": "met_tx.nc:z_soil",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "z_soil_tp"
-                    ],
-                    "safe": [
-                        "z_soil"
-                    ]
-                }
-            },
-            "attributes": {
-                "long_name": "Depth of soil wetness level",
-                "standard_name": "height",
-                "units": "metre",
-                "axis": "Z",
-                "positive": "down",
-                "bounds": "z_bound",
-                "_FillValue": NaN
-            }
-        },
-        {
-            "short_name": "z_bound",
-            "target_path": "/conditions/meteo/z_bound",
-            "source_path": "met_tx.nc:z_bound",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "n_bound_tp",
-                        "z_soil_tp"
-                    ],
-                    "safe": [
-                        "n_bound",
-                        "z_soil"
-                    ]
-                }
-            },
-            "attributes": {
-                "long_name": "Soil wetness level depth bounds",
-                "standard_name": "height",
-                "units": "metre",
-                "axis": "Z",
-                "positive": "down",
-                "_FillValue": NaN
+                "fill_value": -32768,
+                "dimensions": "t_series_tp",
+                "short_name": "t_series"
             }
         },
         {
@@ -2184,6 +2079,7 @@
             "target_path": "/conditions/meteo/p_atmos",
             "source_path": "met_tx.nc:p_atmos",
             "item_format": "netcdf",
+            "is_optional": true,
             "parameters": {
                 "dimensions": {
                     "eopf": [
@@ -2195,11 +2091,13 @@
                 }
             },
             "attributes": {
-                "long_name": "Pressure level coordinates",
+                "fill_value": -32768,
+                "long_name": "atmospheric pressure level coordinates",
                 "standard_name": "air_pressure",
-                "units": "hPa",
-                "axis": "Z",
-                "_FillValue": -32768
+                "short_name": "p_atmos",
+                "dimensions": "p_atmos_tp",
+                "dtype": "<u2",
+                "units": "hPa"
             }
         },
         {
@@ -2207,14 +2105,22 @@
             "target_path": "/conditions/meteo/sea_surface_temperature_tp",
             "source_path": "met_tx.nc:sea_surface_temperature_tx",
             "item_format": "netcdf",
+            "is_optional": true,
             "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "t_single_tp",
+                "squeeze": {
+                    "axis": [
+                        0
+                    ],
+                    "dimensions": [
                         "rows_tp",
                         "columns_tp"
+                    ]
+                },
+                "expand_dims": {
+                    "axis": [
+                        0
                     ],
-                    "safe": [
+                    "dimensions": [
                         "t_single",
                         "rows",
                         "columns"
@@ -2222,12 +2128,13 @@
                 }
             },
             "attributes": {
-                "long_name": "Sea surface temperature",
+                "long_name": "sea surface temperature from ECMWF parameter 34 at synoptic time",
                 "standard_name": "sea_surface_temperature",
-                "units": "K",
-                "model": "ECMWF_F",
-                "parameter": "34",
-                "_FillValue": NaN
+                "short_name": "sea_surface_temperature_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
+                "units": "K"
             }
         },
         {
@@ -2235,14 +2142,22 @@
             "target_path": "/conditions/meteo/sea_ice_fraction_tp",
             "source_path": "met_tx.nc:sea_ice_fraction_tx",
             "item_format": "netcdf",
+            "is_optional": true,
             "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "t_single_tp",
+                "squeeze": {
+                    "axis": [
+                        0
+                    ],
+                    "dimensions": [
                         "rows_tp",
                         "columns_tp"
+                    ]
+                },
+                "expand_dims": {
+                    "axis": [
+                        0
                     ],
-                    "safe": [
+                    "dimensions": [
                         "t_single",
                         "rows",
                         "columns"
@@ -2250,11 +2165,12 @@
                 }
             },
             "attributes": {
-                "long_name": "Sea ice fraction",
-                "standard_name": "sea_ice_fraction",
-                "model": "ECMWF_F",
-                "parameter": "31",
-                "_FillValue": NaN
+                "long_name": "sea ice fraction from ECMWF parameter 31 at synoptic time",
+                "standard_name": "sea_ice_area_fraction",
+                "short_name": "sea_ice_fraction_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4"
             }
         },
         {
@@ -2263,14 +2179,21 @@
             "source_path": "met_tx.nc:u_wind_tx",
             "item_format": "netcdf",
             "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "t_series_tp",
-                        "z_wind_tp",
+                "squeeze": {
+                    "axis": [
+                        1
+                    ],
+                    "dimensions": [
+                        "t_series",
                         "rows_tp",
                         "columns_tp"
+                    ]
+                },
+                "expand_dims": {
+                    "axis": [
+                        1
                     ],
-                    "safe": [
+                    "dimensions": [
                         "t_series",
                         "z_wind",
                         "rows",
@@ -2279,12 +2202,13 @@
                 }
             },
             "attributes": {
-                "long_name": "10m U wind component",
+                "long_name": "10m U wind component from ECMWF parameter 165 at synoptic times",
                 "standard_name": "eastward_wind",
-                "units": "m s-2",
-                "model": "ECMWF_F",
-                "parameter": "165",
-                "_FillValue": NaN
+                "short_name": "u_wind_tp",
+                "dimensions": "t_series rows_tp columns_tp",
+                "coordinates": "t_series latitude_tp longitude_tp",
+                "dtype": "<f4",
+                "units": "m s-1"
             }
         },
         {
@@ -2292,15 +2216,23 @@
             "target_path": "/conditions/meteo/v_wind_tp",
             "source_path": "met_tx.nc:v_wind_tx",
             "item_format": "netcdf",
+            "is_optional": true,
             "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "t_series_tp",
-                        "z_wind_tp",
+                "squeeze": {
+                    "axis": [
+                        1
+                    ],
+                    "dimensions": [
+                        "t_series",
                         "rows_tp",
                         "columns_tp"
+                    ]
+                },
+                "expand_dims": {
+                    "axis": [
+                        1
                     ],
-                    "safe": [
+                    "dimensions": [
                         "t_series",
                         "z_wind",
                         "rows",
@@ -2309,12 +2241,13 @@
                 }
             },
             "attributes": {
-                "long_name": "10m V wind component",
+                "long_name": "10m V wind component from ECMWF parameter 166 at synoptic times",
                 "standard_name": "northward_wind",
-                "units": "m s-2",
-                "model": "ECMWF_F",
-                "parameter": "166",
-                "_FillValue": NaN
+                "short_name": "v_wind_tp",
+                "dimensions": "t_series rows_tp columns_tp",
+                "coordinates": "t_series latitude_tp longitude_tp",
+                "dtype": "<f4",
+                "units": "m s-1"
             }
         },
         {
@@ -2322,10 +2255,11 @@
             "target_path": "/conditions/meteo/sensible_heat_tp",
             "source_path": "met_tx.nc:sensible_heat_tx",
             "item_format": "netcdf",
+            "is_optional": true,
             "parameters": {
                 "dimensions": {
                     "eopf": [
-                        "t_series_tp",
+                        "t_series",
                         "rows_tp",
                         "columns_tp"
                     ],
@@ -2337,12 +2271,12 @@
                 }
             },
             "attributes": {
-                "long_name": "Integrated surface sensible heat flux",
-                "standard_name": "integral_of_surface_downward_sensible_heat_flux_wrt_time",
-                "units": "W m-2 s",
-                "model": "ECMWF_F",
-                "parameter": "146",
-                "_FillValue": NaN
+                "long_name": "integrated surface sensible heat flux from ECMWF parameter 146 at synoptic times",
+                "short_name": "sensible_heat_tp",
+                "dimensions": "t_series rows_tp columns_tp",
+                "coordinates": "t_series latitude_tp longitude_tp",
+                "dtype": "<f4",
+                "units": "W m-2 s"
             }
         },
         {
@@ -2350,10 +2284,11 @@
             "target_path": "/conditions/meteo/latent_heat_tp",
             "source_path": "met_tx.nc:latent_heat_tx",
             "item_format": "netcdf",
+            "is_optional": true,
             "parameters": {
                 "dimensions": {
                     "eopf": [
-                        "t_series_tp",
+                        "t_series",
                         "rows_tp",
                         "columns_tp"
                     ],
@@ -2365,12 +2300,12 @@
                 }
             },
             "attributes": {
-                "long_name": "Integrated surface latent heat flux",
-                "standard_name": "integral_of_surface_downward_latent_heat_flux_wrt_time",
-                "units": "W m-2 s",
-                "model": "ECMWF_F",
-                "parameter": "147",
-                "_FillValue": NaN
+                "long_name": "integrated surface latent heat flux from ECMWF parameter 147 at synoptic times",
+                "short_name": "latent_heat_tp",
+                "dimensions": "t_series rows_tp columns_tp",
+                "coordinates": "t_series latitude_tp longitude_tp",
+                "dtype": "<f4",
+                "units": "W m-2 s"
             }
         },
         {
@@ -2381,7 +2316,7 @@
             "parameters": {
                 "dimensions": {
                     "eopf": [
-                        "t_series_tp",
+                        "t_series",
                         "rows_tp",
                         "columns_tp"
                     ],
@@ -2393,12 +2328,12 @@
                 }
             },
             "attributes": {
-                "long_name": "Integrated surface solar radiation",
-                "standard_name": "integral_of_surface_net_downward_shortwave_flux_wrt_time",
-                "units": "W m-2 s",
-                "model": "ECMWF_F",
-                "parameter": "176",
-                "_FillValue": NaN
+                "long_name": "integrated surface solar radiation from ECMWF parameter 176 at synoptic times",
+                "short_name": "solar_radiation_tp",
+                "dimensions": "t_series rows_tp columns_tp",
+                "coordinates": "t_series latitude_tp longitude_tp",
+                "dtype": "<f4",
+                "units": "W m-2 s"
             }
         },
         {
@@ -2406,10 +2341,11 @@
             "target_path": "/conditions/meteo/thermal_radiation_tp",
             "source_path": "met_tx.nc:thermal_radiation_tx",
             "item_format": "netcdf",
+            "is_optional": true,
             "parameters": {
                 "dimensions": {
                     "eopf": [
-                        "t_series_tp",
+                        "t_series",
                         "rows_tp",
                         "columns_tp"
                     ],
@@ -2421,12 +2357,12 @@
                 }
             },
             "attributes": {
-                "long_name": "Integrated surface solar radiation",
-                "standard_name": "integral_of_surface_net_downward_longwave_flux_wrt_time",
-                "units": "W m-2 s",
-                "model": "ECMWF_F",
-                "parameter": "177",
-                "_FillValue": NaN
+                "long_name": "integrated surface thermal radiation from ECMWF parameter 177 at synoptic times",
+                "short_name": "thermal_radiation_tp",
+                "dimensions": "t_series rows_tp columns_tp",
+                "coordinates": "t_series latitude_tp longitude_tp",
+                "dtype": "<f4",
+                "units": "W m-2 s"
             }
         },
         {
@@ -2434,15 +2370,23 @@
             "target_path": "/conditions/meteo/temperature_profile_tp",
             "source_path": "met_tx.nc:temperature_profile_tx",
             "item_format": "netcdf",
+            "is_optional": true,
             "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "t_single_tp",
-                        "p_atmos_tp",
+                "squeeze": {
+                    "axis": [
+                        0
+                    ],
+                    "dimensions": [
+                        "p_atmos",
                         "rows_tp",
                         "columns_tp"
+                    ]
+                },
+                "expand_dims": {
+                    "axis": [
+                        0
                     ],
-                    "safe": [
+                    "dimensions": [
                         "t_single",
                         "p_atmos",
                         "rows",
@@ -2451,12 +2395,13 @@
                 }
             },
             "attributes": {
-                "long_name": "Atmospheric temperature profile",
+                "long_name": "atmospheric temperature vertical profile from ECMWF parameter 130 at synoptic time",
                 "standard_name": "air_temperature",
-                "units": "K",
-                "model": "ECMWF_F",
-                "parameter": "130",
-                "_FillValue": NaN
+                "short_name": "temperature_profile_tp",
+                "dimensions": "p_atmos rows_tp columns_tp",
+                "coordinates": "p_atmos latitude_tp longitude_tp",
+                "dtype": "<f4",
+                "units": "K"
             }
         },
         {
@@ -2464,15 +2409,23 @@
             "target_path": "/conditions/meteo/specific_humidity_tp",
             "source_path": "met_tx.nc:specific_humidity_tx",
             "item_format": "netcdf",
+            "is_optional": true,
             "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "t_single_tp",
-                        "p_atmos_tp",
+                "squeeze": {
+                    "axis": [
+                        0
+                    ],
+                    "dimensions": [
+                        "p_atmos",
                         "rows_tp",
                         "columns_tp"
+                    ]
+                },
+                "expand_dims": {
+                    "axis": [
+                        0
                     ],
-                    "safe": [
+                    "dimensions": [
                         "t_single",
                         "p_atmos",
                         "rows",
@@ -2481,12 +2434,13 @@
                 }
             },
             "attributes": {
-                "long_name": "Specific humidity profile (kg/kg)",
+                "long_name": "specific humidity vertical profile from ECMWF parameter 133 at synoptic time",
                 "standard_name": "specific_humidity",
-                "units": "kg/kg",
-                "model": "ECMWF_F",
-                "parameter": "133",
-                "_FillValue": NaN
+                "short_name": "specific_humidity_tp",
+                "dimensions": "p_atmos rows_tp columns_tp",
+                "coordinates": "p_atmos latitude_tp longitude_tp",
+                "dtype": "<f4",
+                "units": "kg/kg"
             }
         },
         {
@@ -2494,14 +2448,22 @@
             "target_path": "/conditions/meteo/total_column_water_vapour_tp",
             "source_path": "met_tx.nc:total_column_water_vapour_tx",
             "item_format": "netcdf",
+            "is_optional": true,
             "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "t_single_tp",
+                "squeeze": {
+                    "axis": [
+                        0
+                    ],
+                    "dimensions": [
                         "rows_tp",
                         "columns_tp"
+                    ]
+                },
+                "expand_dims": {
+                    "axis": [
+                        0
                     ],
-                    "safe": [
+                    "dimensions": [
                         "t_single",
                         "rows",
                         "columns"
@@ -2509,12 +2471,13 @@
                 }
             },
             "attributes": {
-                "long_name": "Total column water vapour",
+                "long_name": "total column water vapour from ECMWF parameter 137 at synoptic time",
                 "standard_name": "atmosphere_water_vapor_content",
-                "units": "kg m-2",
-                "model": "ECMWF_F",
-                "parameter": "137",
-                "_FillValue": NaN
+                "short_name": "total_column_water_vapour_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
+                "units": "kg m-2"
             }
         },
         {
@@ -2522,14 +2485,22 @@
             "target_path": "/conditions/meteo/surface_pressure_tp",
             "source_path": "met_tx.nc:surface_pressure_tx",
             "item_format": "netcdf",
+            "is_optional": true,
             "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "t_single_tp",
+                "squeeze": {
+                    "axis": [
+                        0
+                    ],
+                    "dimensions": [
                         "rows_tp",
                         "columns_tp"
+                    ]
+                },
+                "expand_dims": {
+                    "axis": [
+                        0
                     ],
-                    "safe": [
+                    "dimensions": [
                         "t_single",
                         "rows",
                         "columns"
@@ -2537,12 +2508,13 @@
                 }
             },
             "attributes": {
-                "long_name": "Surface pressure",
+                "long_name": "surface atmospheric pressure from ECMWF parameter 134 at synoptic time",
                 "standard_name": "surface_air_pressure",
-                "units": "hPa",
-                "model": "ECMWF_F",
-                "parameter": "134",
-                "_FillValue": NaN
+                "short_name": "surface_pressure_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
+                "units": "hPa"
             }
         },
         {
@@ -2550,10 +2522,11 @@
             "target_path": "/conditions/meteo/east_west_stress_tp",
             "source_path": "met_tx.nc:east_west_stress_tx",
             "item_format": "netcdf",
+            "is_optional": true,
             "parameters": {
                 "dimensions": {
                     "eopf": [
-                        "t_series_tp",
+                        "t_series",
                         "rows_tp",
                         "columns_tp"
                     ],
@@ -2565,12 +2538,12 @@
                 }
             },
             "attributes": {
-                "long_name": "East-west integrated surface wind stress",
-                "standard_name": "integral_of_surface_downward_eastward_stress_wrt_time",
-                "units": "N m-2 s",
-                "model": "ECMWF_F",
-                "parameter": "180",
-                "_FillValue": NaN
+                "long_name": "east-west integrated surface wind stress from ECMWF parameter 180 at synoptic times",
+                "short_name": "east_west_stress_tp",
+                "dimensions": "t_series rows_tp columns_tp",
+                "coordinates": "t_series latitude_tp longitude_tp",
+                "dtype": "<f4",
+                "units": "N m-2 s"
             }
         },
         {
@@ -2578,10 +2551,11 @@
             "target_path": "/conditions/meteo/north_south_stress_tp",
             "source_path": "met_tx.nc:north_south_stress_tx",
             "item_format": "netcdf",
+            "is_optional": true,
             "parameters": {
                 "dimensions": {
                     "eopf": [
-                        "t_series_tp",
+                        "t_series",
                         "rows_tp",
                         "columns_tp"
                     ],
@@ -2593,12 +2567,12 @@
                 }
             },
             "attributes": {
-                "long_name": "North-south integrated surface wind stress",
-                "standard_name": "integral_of_surface_downward_northward_stress_wrt_time",
-                "units": "N m-2 s",
-                "model": "ECMWF_F",
-                "parameter": "181",
-                "_FillValue": NaN
+                "long_name": "north-south integrated surface wind stress from ECMWF parameter 181 at synoptic times",
+                "short_name": "north_south_stress_tp",
+                "dimensions": "t_series rows_tp columns_tp",
+                "coordinates": "t_series latitude_tp longitude_tp",
+                "dtype": "<f4",
+                "units": "N m-2 s"
             }
         },
         {
@@ -2606,14 +2580,22 @@
             "target_path": "/conditions/meteo/cloud_fraction_tp",
             "source_path": "met_tx.nc:cloud_fraction_tx",
             "item_format": "netcdf",
+            "is_optional": true,
             "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "t_single_tp",
+                "squeeze": {
+                    "axis": [
+                        0
+                    ],
+                    "dimensions": [
                         "rows_tp",
                         "columns_tp"
+                    ]
+                },
+                "expand_dims": {
+                    "axis": [
+                        0
                     ],
-                    "safe": [
+                    "dimensions": [
                         "t_single",
                         "rows",
                         "columns"
@@ -2621,11 +2603,12 @@
                 }
             },
             "attributes": {
-                "long_name": "Fractional cloud cover",
+                "long_name": "fractional cloud cover from ECMWF parameter 164 at synoptic time",
                 "standard_name": "cloud_area_fraction",
-                "model": "ECMWF_F",
-                "parameter": "164",
-                "_FillValue": NaN
+                "short_name": "cloud_fraction_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4"
             }
         },
         {
@@ -2633,14 +2616,22 @@
             "target_path": "/conditions/meteo/soil_wetness_tp",
             "source_path": "met_tx.nc:soil_wetness_tx",
             "item_format": "netcdf",
+            "is_optional": true,
             "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "t_single_tp",
+                "squeeze": {
+                    "axis": [
+                        0
+                    ],
+                    "dimensions": [
                         "rows_tp",
                         "columns_tp"
+                    ]
+                },
+                "expand_dims": {
+                    "axis": [
+                        0
                     ],
-                    "safe": [
+                    "dimensions": [
                         "t_single",
                         "rows",
                         "columns"
@@ -2648,12 +2639,13 @@
                 }
             },
             "attributes": {
-                "long_name": "Volumetric Soil Water Layer 1",
-                "standard_name": "moisture_content_of_soil_layer",
-                "units": "m",
-                "model": "ECMWF_F",
-                "parameter": "39",
-                "_FillValue": NaN
+                "long_name": "volumetric soil water layer 1 from ECMWF parameter 39 at synoptic time",
+                "standard_name": "lwe_thickness_of_moisture_content_of_soil_layer",
+                "short_name": "soil_wetness_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
+                "units": "m"
             }
         },
         {
@@ -2661,15 +2653,24 @@
             "target_path": "/conditions/meteo/temperature_tp",
             "source_path": "met_tx.nc:temperature_tx",
             "item_format": "netcdf",
+            "is_optional": true,
             "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "t_single_tp",
-                        "z_atmos_tp",
+                "squeeze": {
+                    "axis": [
+                        0,
+                        1
+                    ],
+                    "dimensions": [
                         "rows_tp",
                         "columns_tp"
+                    ]
+                },
+                "expand_dims": {
+                    "axis": [
+                        0,
+                        1
                     ],
-                    "safe": [
+                    "dimensions": [
                         "t_single",
                         "z_atmos",
                         "rows",
@@ -2678,12 +2679,13 @@
                 }
             },
             "attributes": {
-                "long_name": "2m air temperature",
+                "long_name": "2m air temperature from ECMWF parameter 167 at synoptic time",
                 "standard_name": "air_temperature",
-                "units": "K",
-                "model": "ECMWF_F",
-                "parameter": "167",
-                "_FillValue": NaN
+                "short_name": "temperature_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
+                "units": "K"
             }
         },
         {
@@ -2691,15 +2693,24 @@
             "target_path": "/conditions/meteo/dew_point_tp",
             "source_path": "met_tx.nc:dew_point_tx",
             "item_format": "netcdf",
+            "is_optional": true,
             "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "t_single_tp",
-                        "z_atmos_tp",
+                "squeeze": {
+                    "axis": [
+                        0,
+                        1
+                    ],
+                    "dimensions": [
                         "rows_tp",
                         "columns_tp"
+                    ]
+                },
+                "expand_dims": {
+                    "axis": [
+                        0,
+                        1
                     ],
-                    "safe": [
+                    "dimensions": [
                         "t_single",
                         "z_atmos",
                         "rows",
@@ -2708,12 +2719,13 @@
                 }
             },
             "attributes": {
-                "long_name": "2m dew point",
+                "long_name": "2m dew point from ECMWF parameter 168 at synoptic time",
                 "standard_name": "dew_point_temperature",
-                "units": "K",
-                "model": "ECMWF_F",
-                "parameter": "168",
-                "_FillValue": NaN
+                "short_name": "dew_point_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
+                "units": "K"
             }
         },
         {
@@ -2721,14 +2733,22 @@
             "target_path": "/conditions/meteo/skin_temperature_tp",
             "source_path": "met_tx.nc:skin_temperature_tx",
             "item_format": "netcdf",
+            "is_optional": true,
             "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "t_single_tp",
+                "squeeze": {
+                    "axis": [
+                        0
+                    ],
+                    "dimensions": [
                         "rows_tp",
                         "columns_tp"
+                    ]
+                },
+                "expand_dims": {
+                    "axis": [
+                        0
                     ],
-                    "safe": [
+                    "dimensions": [
                         "t_single",
                         "rows",
                         "columns"
@@ -2736,12 +2756,13 @@
                 }
             },
             "attributes": {
-                "long_name": "Skin temperature",
+                "long_name": "skin temperature from ECMWF parameter 235 at synoptic time",
                 "standard_name": "surface_temperature",
-                "units": "K",
-                "model": "ECMWF_F",
-                "parameter": "235",
-                "_FillValue": NaN
+                "short_name": "skin_temperature_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
+                "units": "K"
             }
         },
         {
@@ -2749,14 +2770,22 @@
             "target_path": "/conditions/meteo/snow_depth_tp",
             "source_path": "met_tx.nc:snow_depth_tx",
             "item_format": "netcdf",
+            "is_optional": "true",
             "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "t_single_tp",
+                "squeeze": {
+                    "axis": [
+                        0
+                    ],
+                    "dimensions": [
                         "rows_tp",
                         "columns_tp"
+                    ]
+                },
+                "expand_dims": {
+                    "axis": [
+                        0
                     ],
-                    "safe": [
+                    "dimensions": [
                         "t_single",
                         "rows",
                         "columns"
@@ -2764,12 +2793,13 @@
                 }
             },
             "attributes": {
-                "long_name": "Snow liquid water equivalent depth",
+                "long_name": "snow liquid water equivalent thickness from ECMWF parameter 141 at synoptic time",
                 "standard_name": "lwe_thickness_of_surface_snow_amount",
-                "units": "metre",
-                "model": "ECMWF_F",
-                "parameter": "141",
-                "_FillValue": NaN
+                "short_name": "snow_depth_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
+                "units": "m"
             }
         },
         {
@@ -2777,14 +2807,22 @@
             "target_path": "/conditions/meteo/total_column_ozone_tp",
             "source_path": "met_tx.nc:total_column_ozone_tx",
             "item_format": "netcdf",
+            "is_optional": "true",
             "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "t_single_tp",
+                "squeeze": {
+                    "axis": [
+                        0
+                    ],
+                    "dimensions": [
                         "rows_tp",
                         "columns_tp"
+                    ]
+                },
+                "expand_dims": {
+                    "axis": [
+                        0
                     ],
-                    "safe": [
+                    "dimensions": [
                         "t_single",
                         "rows",
                         "columns"
@@ -2792,12 +2830,13 @@
                 }
             },
             "attributes": {
-                "long_name": "Total column ozone",
+                "long_name": "total atmospheric column ozone from ECMWF parameter 206 at synoptic time",
                 "standard_name": "atmosphere_mass_content_of_ozone",
-                "units": "kg m-2",
-                "model": "ECMWF_F",
-                "parameter": "206",
-                "_FillValue": NaN
+                "short_name": "total_column_ozone_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4",
+                "units": "kg m-2"
             }
         },
         {
@@ -2805,14 +2844,22 @@
             "target_path": "/conditions/meteo/snow_albedo_tp",
             "source_path": "met_tx.nc:snow_albedo_tx",
             "item_format": "netcdf",
+            "is_optional": "true",
             "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "t_single_tp",
+                "squeeze": {
+                    "axis": [
+                        0
+                    ],
+                    "dimensions": [
                         "rows_tp",
                         "columns_tp"
+                    ]
+                },
+                "expand_dims": {
+                    "axis": [
+                        0
                     ],
-                    "safe": [
+                    "dimensions": [
                         "t_single",
                         "rows",
                         "columns"
@@ -2820,11 +2867,12 @@
                 }
             },
             "attributes": {
-                "long_name": "Snow albedo",
-                "standard_name": "snow_albedo",
-                "model": "ECMWF_F",
-                "parameter": "32",
-                "_FillValue": NaN
+                "long_name": "snow albedo from ECMWF parameter 32 at synoptic time",
+                "standard_name": "surface_albedo_assuming_deep_snow",
+                "short_name": "snow_albedo_tp",
+                "dimensions": "rows_tp columns_tp",
+                "coordinates": "latitude_tp longitude_tp",
+                "dtype": "<f4"
             }
         },
         {
@@ -2846,7 +2894,10 @@
                 "standard_name": "time",
                 "long_name": "Time at which the sub-satellite point crosses the image row",
                 "units": "microseconds since 2000-01-01T00:00:00Z",
-                "_FillValue": -9223372036854775808
+                "fill_value": -9223372036854775808,
+                "dtype": "<i8",
+                "short_name": "time_stamp_a",
+                "dimensions": "rows_an"
             }
         },
         {
@@ -2867,7 +2918,7 @@
             "attributes": {
                 "long_name": "Scan period, defined as a complete rotation of the scan mirrors consisting of exactly 3670 1km (or 7340 500m) pixel acquisitions",
                 "units": "us",
-                "_FillValue": -2147483648
+                "fill_value": -2147483648
             }
         },
         {
@@ -2887,8 +2938,7 @@
             },
             "attributes": {
                 "long_name": "Time sampling interval for pixels along each scan",
-                "units": "us",
-                "_FillValue": NaN
+                "units": "us"
             }
         },
         {
@@ -2908,7 +2958,7 @@
             },
             "attributes": {
                 "long_name": "First pixel acquisition in nadir view relative to SCANSYNC",
-                "_FillValue": -2147483648
+                "fill_value": -2147483648
             }
         },
         {
@@ -2928,7 +2978,7 @@
             },
             "attributes": {
                 "long_name": "First pixel acquisition in oblique view relative to SCANSYNC",
-                "_FillValue": -2147483648
+                "fill_value": -2147483648
             }
         },
         {
@@ -2950,7 +3000,7 @@
                 "long_name": "Scan number of the first nadir scan contributing to each line",
                 "valid_min": 0,
                 "valid_max": 19353,
-                "_FillValue": 65535
+                "fill_value": 65535
             }
         },
         {
@@ -2972,7 +3022,7 @@
                 "long_name": "Scan number of the first oblique scan contributing to each line",
                 "valid_min": 0,
                 "valid_max": 19353,
-                "_FillValue": 65535
+                "fill_value": 65535
             }
         },
         {
@@ -2994,7 +3044,7 @@
                 "long_name": "Scan number of the last nadir scan contributing to each line",
                 "valid_min": 0,
                 "valid_max": 19353,
-                "_FillValue": 65535
+                "fill_value": 65535
             }
         },
         {
@@ -3016,7 +3066,7 @@
                 "long_name": "Scan number of the last oblique scan contributing to each line",
                 "valid_min": 0,
                 "valid_max": 19353,
-                "_FillValue": 65535
+                "fill_value": 65535
             }
         },
         {
@@ -3038,7 +3088,7 @@
                 "standard_name": "time",
                 "long_name": "Time at SCANSYNC of the first scan contributing to each nadir image row",
                 "units": "microseconds since 2000-01-01T00:00:00Z",
-                "_FillValue": -9223372036854775808
+                "fill_value": -9223372036854775808
             }
         },
         {
@@ -3060,7 +3110,7 @@
                 "standard_name": "time",
                 "long_name": "Time at SCANSYNC of the first scan contributing to each oblique image row",
                 "units": "microseconds since 2000-01-01T00:00:00Z",
-                "_FillValue": -9223372036854775808
+                "fill_value": -9223372036854775808
             }
         },
         {
@@ -3082,7 +3132,7 @@
                 "standard_name": "time",
                 "long_name": "Time at SCANSYNC of the last scan contributing to each nadir image row",
                 "units": "microseconds since 2000-01-01T00:00:00Z",
-                "_FillValue": -9223372036854775808
+                "fill_value": -9223372036854775808
             }
         },
         {
@@ -3104,7 +3154,7 @@
                 "standard_name": "time",
                 "long_name": "Time at SCANSYNC of the last scan contributing to each oblique image row",
                 "units": "microseconds since 2000-01-01T00:00:00Z",
-                "_FillValue": -9223372036854775808
+                "fill_value": -9223372036854775808
             }
         },
         {
@@ -3126,7 +3176,7 @@
                 "standard_name": "time",
                 "long_name": "Time at which the sub-satellite point crosses the image row",
                 "units": "microseconds since 2000-01-01T00:00:00Z",
-                "_FillValue": -9223372036854775808
+                "fill_value": -9223372036854775808
             }
         },
         {
@@ -3147,7 +3197,7 @@
             "attributes": {
                 "long_name": "Scan period, defined as a complete rotation of the scan mirrors consisting of exactly 3670 1km (or 7340 500m) pixel acquisitions",
                 "units": "us",
-                "_FillValue": -2147483648
+                "fill_value": -2147483648
             }
         },
         {
@@ -3167,8 +3217,7 @@
             },
             "attributes": {
                 "long_name": "Time sampling interval for pixels along each scan",
-                "units": "us",
-                "_FillValue": NaN
+                "units": "us"
             }
         },
         {
@@ -3188,7 +3237,7 @@
             },
             "attributes": {
                 "long_name": "First pixel acquisition in nadir view relative to SCANSYNC",
-                "_FillValue": -2147483648
+                "fill_value": -2147483648
             }
         },
         {
@@ -3208,7 +3257,7 @@
             },
             "attributes": {
                 "long_name": "First pixel acquisition in oblique view relative to SCANSYNC",
-                "_FillValue": -2147483648
+                "fill_value": -2147483648
             }
         },
         {
@@ -3230,7 +3279,7 @@
                 "long_name": "Scan number of the first nadir scan contributing to each line",
                 "valid_min": 0,
                 "valid_max": 19353,
-                "_FillValue": 65535
+                "fill_value": 65535
             }
         },
         {
@@ -3252,7 +3301,7 @@
                 "long_name": "Scan number of the first oblique scan contributing to each line",
                 "valid_min": 0,
                 "valid_max": 19353,
-                "_FillValue": 65535
+                "fill_value": 65535
             }
         },
         {
@@ -3274,7 +3323,7 @@
                 "long_name": "Scan number of the last nadir scan contributing to each line",
                 "valid_min": 0,
                 "valid_max": 19353,
-                "_FillValue": 65535
+                "fill_value": 65535
             }
         },
         {
@@ -3296,7 +3345,7 @@
                 "long_name": "Scan number of the last oblique scan contributing to each line",
                 "valid_min": 0,
                 "valid_max": 19353,
-                "_FillValue": 65535
+                "fill_value": 65535
             }
         },
         {
@@ -3318,7 +3367,7 @@
                 "standard_name": "time",
                 "long_name": "Time at SCANSYNC of the first scan contributing to each nadir image row",
                 "units": "microseconds since 2000-01-01T00:00:00Z",
-                "_FillValue": -9223372036854775808
+                "fill_value": -9223372036854775808
             }
         },
         {
@@ -3340,7 +3389,7 @@
                 "standard_name": "time",
                 "long_name": "Time at SCANSYNC of the first scan contributing to each oblique image row",
                 "units": "microseconds since 2000-01-01T00:00:00Z",
-                "_FillValue": -9223372036854775808
+                "fill_value": -9223372036854775808
             }
         },
         {
@@ -3362,7 +3411,7 @@
                 "standard_name": "time",
                 "long_name": "Time at SCANSYNC of the last scan contributing to each nadir image row",
                 "units": "microseconds since 2000-01-01T00:00:00Z",
-                "_FillValue": -9223372036854775808
+                "fill_value": -9223372036854775808
             }
         },
         {
@@ -3384,7 +3433,7 @@
                 "standard_name": "time",
                 "long_name": "Time at SCANSYNC of the last scan contributing to each oblique image row",
                 "units": "microseconds since 2000-01-01T00:00:00Z",
-                "_FillValue": -9223372036854775808
+                "fill_value": -9223372036854775808
             }
         },
         {
@@ -3406,89 +3455,7 @@
                 "standard_name": "time",
                 "long_name": "Time at which the sub-satellite point crosses the image row",
                 "units": "microseconds since 2000-01-01T00:00:00Z",
-                "_FillValue": -9223372036854775808
-            }
-        },
-        {
-            "short_name": "scansync",
-            "target_path": "/conditions/time_in/scansync",
-            "source_path": "time_in.nc:SCANSYNC",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "one_in"
-                    ],
-                    "safe": [
-                        "one"
-                    ]
-                }
-            },
-            "attributes": {
-                "long_name": "Scan period, defined as a complete rotation of the scan mirrors consisting of exactly 3670 1km (or 7340 500m) pixel acquisitions",
-                "units": "us",
-                "_FillValue": -2147483648
-            }
-        },
-        {
-            "short_name": "pixsync_i",
-            "target_path": "/conditions/time_in/pixsync_i",
-            "source_path": "time_in.nc:PIXSYNC_i",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "one_in"
-                    ],
-                    "safe": [
-                        "one"
-                    ]
-                }
-            },
-            "attributes": {
-                "long_name": "Time sampling interval for pixels along each scan",
-                "units": "us",
-                "_FillValue": NaN
-            }
-        },
-        {
-            "short_name": "nadir_first_pixel_i",
-            "target_path": "/conditions/time_in/nadir_first_pixel_i",
-            "source_path": "time_in.nc:NADIR_FIRST_PIXEL_i",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "one_in"
-                    ],
-                    "safe": [
-                        "one"
-                    ]
-                }
-            },
-            "attributes": {
-                "long_name": "First pixel acquisition in nadir view relative to SCANSYNC",
-                "_FillValue": -2147483648
-            }
-        },
-        {
-            "short_name": "oblique_first_pixel_i",
-            "target_path": "/conditions/time_in/oblique_first_pixel_i",
-            "source_path": "time_in.nc:OBLIQUE_FIRST_PIXEL_i",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "one_in"
-                    ],
-                    "safe": [
-                        "one"
-                    ]
-                }
-            },
-            "attributes": {
-                "long_name": "First pixel acquisition in oblique view relative to SCANSYNC",
-                "_FillValue": -2147483648
+                "fill_value": -9223372036854775808
             }
         },
         {
@@ -3510,7 +3477,10 @@
                 "long_name": "Scan number of the first nadir scan contributing to each line",
                 "valid_min": 0,
                 "valid_max": 19353,
-                "_FillValue": 65535
+                "fill_value": 65535,
+                "short_name": "nadir_first_scan_i",
+                "dimensions": "rows_in",
+                "dtype": "<u2"
             }
         },
         {
@@ -3521,7 +3491,7 @@
             "parameters": {
                 "dimensions": {
                     "eopf": [
-                        "rows_in"
+                        "rows_io"
                     ],
                     "safe": [
                         "rows"
@@ -3529,10 +3499,13 @@
                 }
             },
             "attributes": {
-                "long_name": "Scan number of the first oblique scan contributing to each line",
-                "valid_min": 0,
+                "fill_value": 65535,
+                "long_name": "scan number of the first oblique scan contributing to each line",
+                "short_name": "oblique_first_scan_i",
+                "dimensions": "rows_io",
+                "dtype": "<u2",
                 "valid_max": 19353,
-                "_FillValue": 65535
+                "valid_min": 0
             }
         },
         {
@@ -3554,7 +3527,10 @@
                 "long_name": "Scan number of the last nadir scan contributing to each line",
                 "valid_min": 0,
                 "valid_max": 19353,
-                "_FillValue": 65535
+                "fill_value": 65535,
+                "short_name": "nadir_last_scan_i",
+                "dimensions": "rows_in",
+                "dtype": "<u2"
             }
         },
         {
@@ -3576,7 +3552,10 @@
                 "long_name": "Scan number of the last oblique scan contributing to each line",
                 "valid_min": 0,
                 "valid_max": 19353,
-                "_FillValue": 65535
+                "fill_value": 65535,
+                "short_name": "oblique_last_scan_i",
+                "dimensions": "rows_io",
+                "dtype": "<u2"
             }
         },
         {
@@ -3598,7 +3577,10 @@
                 "standard_name": "time",
                 "long_name": "Time at SCANSYNC of the first scan contributing to each nadir image row",
                 "units": "microseconds since 2000-01-01T00:00:00Z",
-                "_FillValue": -9223372036854775808
+                "fill_value": -9223372036854775808,
+                "short_name": "nadir_minimal_ts_i",
+                "dimensions": "rows_in",
+                "dtype": "<M8[us]"
             }
         },
         {
@@ -3620,7 +3602,10 @@
                 "standard_name": "time",
                 "long_name": "Time at SCANSYNC of the first scan contributing to each oblique image row",
                 "units": "microseconds since 2000-01-01T00:00:00Z",
-                "_FillValue": -9223372036854775808
+                "fill_value": -9223372036854775808,
+                "short_name": "oblique_minimal_ts_i",
+                "dimensions": "rows_io",
+                "dtype": "<M8[us]"
             }
         },
         {
@@ -3642,7 +3627,10 @@
                 "standard_name": "time",
                 "long_name": "Time at SCANSYNC of the last scan contributing to each nadir image row",
                 "units": "microseconds since 2000-01-01T00:00:00Z",
-                "_FillValue": -9223372036854775808
+                "fill_value": -9223372036854775808,
+                "short_name": "nadir_maximal_ts_i",
+                "dimensions": "rows_in",
+                "dtype": "<M8[us]"
             }
         },
         {
@@ -3662,13 +3650,16 @@
             },
             "attributes": {
                 "standard_name": "time",
-                "long_name": "Time at SCANSYNC of the last scan contributing to each oblique image row",
+                "long_name": "time at SCANSYNC of the last scan contributing to each oblique image row",
                 "units": "microseconds since 2000-01-01T00:00:00Z",
-                "_FillValue": -9223372036854775808
+                "fill_value": -9223372036854775808,
+                "short_name": "oblique_maximal_ts_i",
+                "dimensions": "rows_io",
+                "dtype": "<M8[us]"
             }
         },
         {
-            "short_name": "i",
+            "short_name": "i_an",
             "target_path": "/measurements/an/i",
             "source_path": "FRP_an.nc:i",
             "item_format": "netcdf",
@@ -3683,11 +3674,14 @@
                 }
             },
             "attributes": {
-                "long_name": "Fire pixel across-track image grid index"
+                "long_name": "fire pixel across-track image grid index",
+                "dimensions": "fires_an",
+                "short_name": "i_an",
+                "dtype": "<i4"
             }
         },
         {
-            "short_name": "j",
+            "short_name": "j_an",
             "target_path": "/measurements/an/j",
             "source_path": "FRP_an.nc:j",
             "item_format": "netcdf",
@@ -3702,11 +3696,14 @@
                 }
             },
             "attributes": {
-                "long_name": "Fire pixel along-track image grid index"
+                "long_name": "fire pixel along-track image grid index",
+                "short_name": "j_an",
+                "dimensions": "fires_an",
+                "dtype": "<i2"
             }
         },
         {
-            "short_name": "time",
+            "short_name": "time_an",
             "target_path": "/measurements/an/time",
             "source_path": "FRP_an.nc:time",
             "item_format": "netcdf",
@@ -3721,13 +3718,16 @@
                 }
             },
             "attributes": {
-                "long_name": "Time",
+                "long_name": "time",
                 "standard_name": "time",
-                "units": "microseconds since 2000-01-01T00:00:00Z"
+                "units": "microseconds since 2000-01-01T00:00:00Z",
+                "short_name": "time_an",
+                "dimensions": "fires_an",
+                "dtype": "<i8"
             }
         },
         {
-            "short_name": "latitude",
+            "short_name": "latitude_an",
             "target_path": "/measurements/an/latitude",
             "source_path": "FRP_an.nc:latitude",
             "item_format": "netcdf",
@@ -3746,11 +3746,14 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_min": -90.0,
-                "valid_max": 90.0
+                "valid_max": 90.0,
+                "dtype": "<f8",
+                "short_name": "latitude_an",
+                "dimensions": "fires_an"
             }
         },
         {
-            "short_name": "longitude",
+            "short_name": "longitude_an",
             "target_path": "/measurements/an/longitude",
             "source_path": "FRP_an.nc:longitude",
             "item_format": "netcdf",
@@ -3769,11 +3772,14 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_min": -180.0,
-                "valid_max": 180.0
+                "valid_max": 180.0,
+                "dtype": "<f8",
+                "short_name": "longitude_an",
+                "dimensions": "fires_an"
             }
         },
         {
-            "short_name": "frp_mwir",
+            "short_name": "frp_mwir_an",
             "target_path": "/measurements/an/frp_mwir",
             "source_path": "FRP_an.nc:FRP_MWIR",
             "item_format": "netcdf",
@@ -3788,12 +3794,14 @@
                 }
             },
             "attributes": {
-                "long_name": "Fire radiative power computed from MWIR channels (S7 and F1, depending on the used_channel) and associated with detected SWIR fires",
-                "units": "MW"
+                "long_name": "fire radiative power computed from MWIR channels (S7 and F1, depending on the used_channel) and associated with detected SWIR fires",
+                "units": "MW",
+                "short_name": "frp_mwir_an",
+                "dimensions": "fires_an"
             }
         },
         {
-            "short_name": "frp_swir",
+            "short_name": "frp_swir_an",
             "target_path": "/measurements/an/frp_swir",
             "source_path": "FRP_an.nc:FRP_SWIR",
             "item_format": "netcdf",
@@ -3808,12 +3816,14 @@
                 }
             },
             "attributes": {
-                "long_name": "Fire radiative power computed from SWIR channels (S6 channel)",
-                "units": "MW"
+                "long_name": "fire radiative power computed from SWIR channels (S6 channel)",
+                "units": "MW",
+                "short_name": "frp_swir_an",
+                "dimensions": "fires_an"
             }
         },
         {
-            "short_name": "frp_uncertainty_swir",
+            "short_name": "frp_uncertainty_swir_an",
             "target_path": "/measurements/an/frp_uncertainty_swir",
             "source_path": "FRP_an.nc:FRP_uncertainty_SWIR",
             "item_format": "netcdf",
@@ -3829,11 +3839,13 @@
             },
             "attributes": {
                 "long_name": "Fire radiative power total uncertainty computed from SWIR channels",
-                "units": "MW"
+                "units": "MW",
+                "short_name": "frp_uncertainty_swir_an",
+                "dimensions": "fires_an"
             }
         },
         {
-            "short_name": "transmittance_swir",
+            "short_name": "transmittance_swir_an",
             "target_path": "/measurements/an/transmittance_swir",
             "source_path": "FRP_an.nc:transmittance_SWIR",
             "item_format": "netcdf",
@@ -3848,11 +3860,13 @@
                 }
             },
             "attributes": {
-                "long_name": "Transmittance of path to fire computed from SWIR channels (S6 channel)"
+                "long_name": "Transmittance of path to fire computed from SWIR channels (S6 channel)",
+                "short_name": "transmittance_swir_an",
+                "dimensions": "fires_an"
             }
         },
         {
-            "short_name": "ratio_s56",
+            "short_name": "ratio_s56_an",
             "target_path": "/measurements/an/ratio_s56",
             "source_path": "FRP_an.nc:Ratio_S56",
             "item_format": "netcdf",
@@ -3867,11 +3881,13 @@
                 }
             },
             "attributes": {
-                "long_name": "Ratio of the radiances measured in S5 and S6 indicating whether the AF pixel detection is likely to be from a vegetation fire or a gas flare (Values sup. or equal to to 0.9)"
+                "long_name": "ratio of the radiances measured in S5 and S6 indicating whether the AF pixel detection is likely to be from a vegetation fire or a gas flare (Values sup. or equal to to 0.9)",
+                "short_name": "ratio_s56_an",
+                "dimensions": "fires_an"
             }
         },
         {
-            "short_name": "s5_confirm",
+            "short_name": "s5_confirm_an",
             "target_path": "/measurements/an/s5_confirm",
             "source_path": "FRP_an.nc:S5_confirm",
             "item_format": "netcdf",
@@ -3888,11 +3904,13 @@
             "attributes": {
                 "long_name": "This flag indicates if this fire has been detected using both S6 and S5 radiances (equal to 1) or only using S6 (value = 0)",
                 "valid_min": 0,
-                "valid_max": 1
+                "valid_max": 1,
+                "short_name": "s5_confirm_an",
+                "dimensions": "fires_an"
             }
         },
         {
-            "short_name": "classification",
+            "short_name": "classification_an",
             "target_path": "/measurements/an/classification",
             "source_path": "FRP_an.nc:classification",
             "item_format": "netcdf",
@@ -3928,11 +3946,14 @@
                     64,
                     128
                 ],
-                "flag_meanings": "vegetation_fire onshore_gas_flare offshore_gas_flare volcanic industrial spare spare spare"
+                "flag_meanings": "vegetation_fire onshore_gas_flare offshore_gas_flare volcanic industrial spare spare spare",
+                "short_name": "classification_an",
+                "dimensions": "fires_an",
+                "dtype": "<u8"
             }
         },
         {
-            "short_name": "s6_fire_pixel_radiance",
+            "short_name": "s6_fire_pixel_radiance_an",
             "target_path": "/measurements/an/s6_fire_pixel_radiance",
             "source_path": "FRP_an.nc:S6_Fire_pixel_radiance",
             "item_format": "netcdf",
@@ -3949,11 +3970,13 @@
             "attributes": {
                 "long_name": "S6 Fire pixel radiance",
                 "standard_name": "toa_radiance",
-                "units": "W.m-2.sr-1.\u00b5m-1"
+                "units": "W.m-2.sr-1.\u00b5m-1",
+                "dimensions": "fires_an",
+                "short_name": "s6_fire_pixel_radiance_an"
             }
         },
         {
-            "short_name": "s5_fire_pixel_radiance",
+            "short_name": "s5_fire_pixel_radiance_an",
             "target_path": "/measurements/an/s5_fire_pixel_radiance",
             "source_path": "FRP_an.nc:S5_Fire_pixel_radiance",
             "item_format": "netcdf",
@@ -3970,11 +3993,13 @@
             "attributes": {
                 "long_name": "S5 Fire pixel radiance",
                 "standard_name": "toa_radiance",
-                "units": "W.m-2.sr-1.\u00b5m-1"
+                "units": "W.m-2.sr-1.\u00b5m-1",
+                "dimensions": "fires_an",
+                "short_name": "s5_fire_pixel_radiance_an"
             }
         },
         {
-            "short_name": "used_channel",
+            "short_name": "used_channel_an",
             "target_path": "/measurements/an/used_channel",
             "source_path": "FRP_an.nc:used_channel",
             "item_format": "netcdf",
@@ -3991,11 +4016,13 @@
             "attributes": {
                 "long_name": "Boolean flag indicating which channel was used in the FRP calculation, with 0 referring to S7 channel and 1 to F1 channel",
                 "valid_min": 0,
-                "valid_max": 1
+                "valid_max": 1,
+                "dimensions": "fires_an",
+                "short_name": "used_channel_an"
             }
         },
         {
-            "short_name": "radiance_window_s6",
+            "short_name": "radiance_window_s6_an",
             "target_path": "/measurements/an/radiance_window_s6",
             "source_path": "FRP_an.nc:Radiance_window_S6",
             "item_format": "netcdf",
@@ -4012,11 +4039,13 @@
             "attributes": {
                 "long_name": "Average S6 background window radiance used in the FRP equation.",
                 "standard_name": "toa_radiance",
-                "units": "W.m-2.sr-1.\u00b5m-1"
+                "units": "W.m-2.sr-1.\u00b5m-1",
+                "dimensions": "fires_an",
+                "short_name": "radiance_window_s6_an"
             }
         },
         {
-            "short_name": "ifov_area",
+            "short_name": "ifov_area_an",
             "target_path": "/measurements/an/ifov_area",
             "source_path": "FRP_an.nc:IFOV_area",
             "item_format": "netcdf",
@@ -4032,11 +4061,14 @@
             },
             "attributes": {
                 "long_name": "Projected area of detector IFOV on surface",
-                "units": "m2"
+                "units": "m2",
+                "dtype": "<f8",
+                "short_name": "ifov_area_an",
+                "dimensions": "fires_an"
             }
         },
         {
-            "short_name": "tcwv",
+            "short_name": "tcwv_an",
             "target_path": "/measurements/an/tcwv",
             "source_path": "FRP_an.nc:TCWV",
             "item_format": "netcdf",
@@ -4051,14 +4083,16 @@
                 }
             },
             "attributes": {
-                "long_name": "Total column water vapour above fire",
+                "long_name": "total column water vapour above fire",
                 "standard_name": "atmosphere_water_vapor_content",
-                "source": "ECMWF files",
-                "units": "kg m-2"
+                "units": "kg m-2",
+                "dtype": "<f8",
+                "short_name": "tcwv_an",
+                "dimensions": "fires_an"
             }
         },
         {
-            "short_name": "flags",
+            "short_name": "flags_an",
             "target_path": "/measurements/an/flags",
             "source_path": "FRP_an.nc:flags",
             "item_format": "netcdf",
@@ -4104,11 +4138,13 @@
                     256,
                     512
                 ],
-                "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day not_fire_pixel fire_pixel S6_absolute S5_absolute"
+                "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day not_fire_pixel fire_pixel S6_absolute S5_absolute",
+                "short_name": "flags_an",
+                "dimensions": "rows_an columns_an"
             }
         },
         {
-            "short_name": "i",
+            "short_name": "i_bn",
             "target_path": "/measurements/bn/i",
             "source_path": "FRP_bn.nc:i",
             "item_format": "netcdf",
@@ -4123,11 +4159,14 @@
                 }
             },
             "attributes": {
-                "long_name": "Fire pixel across-track image grid index"
+                "long_name": "fire pixel across-track image grid index",
+                "dtype": "<i4",
+                "dimensions": "fires_bn",
+                "short_name": "i_bn"
             }
         },
         {
-            "short_name": "j",
+            "short_name": "j_bn",
             "target_path": "/measurements/bn/j",
             "source_path": "FRP_bn.nc:j",
             "item_format": "netcdf",
@@ -4142,11 +4181,14 @@
                 }
             },
             "attributes": {
-                "long_name": "Fire pixel along-track image grid index"
+                "long_name": "Fire pixel along-track image grid index",
+                "short_name": "j_bn",
+                "dimensions": "fires_bn",
+                "dtype": "<i2"
             }
         },
         {
-            "short_name": "time",
+            "short_name": "time_bn",
             "target_path": "/measurements/bn/time",
             "source_path": "FRP_bn.nc:time",
             "item_format": "netcdf",
@@ -4161,13 +4203,16 @@
                 }
             },
             "attributes": {
-                "long_name": "Time",
+                "long_name": "time",
                 "standard_name": "time",
-                "units": "microseconds since 2000-01-01T00:00:00Z"
+                "units": "microseconds since 2000-01-01T00:00:00Z",
+                "short_name": "time_bn",
+                "dimensions": "fires_bn",
+                "dtype": "<i8"
             }
         },
         {
-            "short_name": "latitude",
+            "short_name": "latitude_bn",
             "target_path": "/measurements/bn/latitude",
             "source_path": "FRP_bn.nc:latitude",
             "item_format": "netcdf",
@@ -4186,11 +4231,14 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_min": -90.0,
-                "valid_max": 90.0
+                "valid_max": 90.0,
+                "short_name": "latitude_bn",
+                "dimensions": "fires_bn",
+                "dtype": "<f8"
             }
         },
         {
-            "short_name": "longitude",
+            "short_name": "longitude_bn",
             "target_path": "/measurements/bn/longitude",
             "source_path": "FRP_bn.nc:longitude",
             "item_format": "netcdf",
@@ -4209,11 +4257,14 @@
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_min": -180.0,
-                "valid_max": 180.0
+                "valid_max": 180.0,
+                "short_name": "longitude_bn",
+                "dimensions": "fires_bn",
+                "dtype": "<f8"
             }
         },
         {
-            "short_name": "frp_mwir",
+            "short_name": "frp_mwir_bn",
             "target_path": "/measurements/bn/frp_mwir",
             "source_path": "FRP_bn.nc:FRP_MWIR",
             "item_format": "netcdf",
@@ -4228,12 +4279,14 @@
                 }
             },
             "attributes": {
-                "long_name": "Fire radiative power computed from MWIR channels (S7 and F1, depending on the used_channel) and associated with detected SWIR fires",
-                "units": "MW"
+                "long_name": "fire radiative power computed from MWIR channels (S7 and F1, depending on the used_channel) and associated with detected SWIR fires",
+                "units": "MW",
+                "short_name": "frp_mwir_bn",
+                "dimensions": "fires_bn"
             }
         },
         {
-            "short_name": "frp_swir",
+            "short_name": "frp_swir_bn",
             "target_path": "/measurements/bn/frp_swir",
             "source_path": "FRP_bn.nc:FRP_SWIR",
             "item_format": "netcdf",
@@ -4249,11 +4302,13 @@
             },
             "attributes": {
                 "long_name": "Fire radiative power computed from SWIR channels (S6 channel)",
-                "units": "MW"
+                "units": "MW",
+                "short_name": "frp_swir_bn",
+                "dimensions": "fires_bn"
             }
         },
         {
-            "short_name": "frp_uncertainty_swir",
+            "short_name": "frp_uncertainty_swir_bn",
             "target_path": "/measurements/bn/frp_uncertainty_swir",
             "source_path": "FRP_bn.nc:FRP_uncertainty_SWIR",
             "item_format": "netcdf",
@@ -4269,11 +4324,13 @@
             },
             "attributes": {
                 "long_name": "Fire radiative power total uncertainty computed from SWIR channels (S6)",
-                "units": "MW"
+                "units": "MW",
+                "short_name": "frp_uncertainty_swir_bn",
+                "dimensions": "fires_bn"
             }
         },
         {
-            "short_name": "transmittance_swir",
+            "short_name": "transmittance_swir_bn",
             "target_path": "/measurements/bn/transmittance_swir",
             "source_path": "FRP_bn.nc:transmittance_SWIR",
             "item_format": "netcdf",
@@ -4288,11 +4345,13 @@
                 }
             },
             "attributes": {
-                "long_name": "Transmittance of path to fire computed from SWIR channels (S6 channel)"
+                "long_name": "Transmittance of path to fire computed from SWIR channels (S6 channel)",
+                "short_name": "transmittance_swir_bn",
+                "dimensions": "fires_bn"
             }
         },
         {
-            "short_name": "ratio_s56",
+            "short_name": "ratio_s56_bn",
             "target_path": "/measurements/bn/ratio_s56",
             "source_path": "FRP_bn.nc:Ratio_S56",
             "item_format": "netcdf",
@@ -4307,11 +4366,13 @@
                 }
             },
             "attributes": {
-                "long_name": "Ratio of the radiances measured in S5 and S6 indicating whether the AF pixel detection is likely to be from a vegetation fire or a gas flare (Values sup. or equal to to 0.9)"
+                "long_name": "ratio of the radiances measured in S5 and S6 indicating whether the AF pixel detection is likely to be from a vegetation fire or a gas flare (Values sup. or equal to to 0.9)",
+                "short_name": "ratio_s56_bn",
+                "dimensions": "fires_bn"
             }
         },
         {
-            "short_name": "s5_confirm",
+            "short_name": "s5_confirm_bn",
             "target_path": "/measurements/bn/s5_confirm",
             "source_path": "FRP_bn.nc:S5_confirm",
             "item_format": "netcdf",
@@ -4328,11 +4389,13 @@
             "attributes": {
                 "long_name": "This flag indicates if this fire has been detected using both S6 and S5 radiances (equal to 1) or only using S6 (value = 0)",
                 "valid_min": 0,
-                "valid_max": 1
+                "valid_max": 1,
+                "short_name": "s5_confirm_bn",
+                "dimensions": "fires_bn"
             }
         },
         {
-            "short_name": "classification",
+            "short_name": "classification_bn",
             "target_path": "/measurements/bn/classification",
             "source_path": "FRP_bn.nc:classification",
             "item_format": "netcdf",
@@ -4368,11 +4431,13 @@
                     64,
                     128
                 ],
-                "flag_meanings": "vegetation_fire onshore_gas_flare offshore_gas_flare volcanic industrial spare spare spare"
+                "flag_meanings": "vegetation_fire onshore_gas_flare offshore_gas_flare volcanic industrial spare spare spare",
+                "short_name": "classification_bn",
+                "dimensions": "fires_bn"
             }
         },
         {
-            "short_name": "s6_fire_pixel_radiance",
+            "short_name": "s6_fire_pixel_radiance_bn",
             "target_path": "/measurements/bn/s6_fire_pixel_radiance",
             "source_path": "FRP_bn.nc:S6_Fire_pixel_radiance",
             "item_format": "netcdf",
@@ -4389,11 +4454,13 @@
             "attributes": {
                 "long_name": "S6 Fire pixel radiance",
                 "standard_name": "toa_radiance",
-                "units": "W.m-2.sr-1.\u00b5m-1"
+                "units": "W.m-2.sr-1.\u00b5m-1",
+                "short_name": "s6_fire_pixel_radiance_bn",
+                "dimensions": "fires_bn"
             }
         },
         {
-            "short_name": "s5_fire_pixel_radiance",
+            "short_name": "s5_fire_pixel_radiance_bn",
             "target_path": "/measurements/bn/s5_fire_pixel_radiance",
             "source_path": "FRP_bn.nc:S5_Fire_pixel_radiance",
             "item_format": "netcdf",
@@ -4410,11 +4477,13 @@
             "attributes": {
                 "long_name": "S5 Fire pixel radiance",
                 "standard_name": "toa_radiance",
-                "units": "W.m-2.sr-1.\u00b5m-1"
+                "units": "W.m-2.sr-1.\u00b5m-1",
+                "short_name": "s5_fire_pixel_radiance_bn",
+                "dimensions": "fires_bn"
             }
         },
         {
-            "short_name": "used_channel",
+            "short_name": "used_channel_bn",
             "target_path": "/measurements/bn/used_channel",
             "source_path": "FRP_bn.nc:used_channel",
             "item_format": "netcdf",
@@ -4429,13 +4498,15 @@
                 }
             },
             "attributes": {
-                "long_name": "Boolean flag indicating which channel was used in the FRP calculation, with 0 referring to S7 channel and 1 to F1 channel",
+                "long_name": "boolean flag indicating which channel was used in the FRP calculation, with 0 referring to S7 channel and 1 to F1 channel",
                 "valid_min": 0,
-                "valid_max": 1
+                "valid_max": 1,
+                "short_name": "used_channel_bn",
+                "dimensions": "fires_bn"
             }
         },
         {
-            "short_name": "radiance_window_s6",
+            "short_name": "radiance_window_s6_bn",
             "target_path": "/measurements/bn/radiance_window_s6",
             "source_path": "FRP_bn.nc:Radiance_window_S6",
             "item_format": "netcdf",
@@ -4452,11 +4523,13 @@
             "attributes": {
                 "long_name": "Average S6 background window radiance used in the FRP equation.",
                 "standard_name": "toa_radiance",
-                "units": "W.m-2.sr-1.\u00b5m-1"
+                "units": "W.m-2.sr-1.\u00b5m-1",
+                "short_name": "radiance_window_s6_bn",
+                "dimensions": "fires_bn"
             }
         },
         {
-            "short_name": "ifov_area",
+            "short_name": "ifov_area_bn",
             "target_path": "/measurements/bn/ifov_area",
             "source_path": "FRP_bn.nc:IFOV_area",
             "item_format": "netcdf",
@@ -4472,11 +4545,13 @@
             },
             "attributes": {
                 "long_name": "Projected area of detector IFOV on surface",
-                "units": "m2"
+                "units": "m2",
+                "short_name": "ifov_area_bn",
+                "dimensions": "fires_bn"
             }
         },
         {
-            "short_name": "tcwv",
+            "short_name": "tcwv_bn",
             "target_path": "/measurements/bn/tcwv",
             "source_path": "FRP_bn.nc:TCWV",
             "item_format": "netcdf",
@@ -4494,11 +4569,13 @@
                 "long_name": "Total column water vapour above fire",
                 "standard_name": "atmosphere_water_vapor_content",
                 "source": "ECMWF files",
-                "units": "kg m-2"
+                "units": "kg m-2",
+                "short_name": "tcwv_bn",
+                "dimensions": "fires_bn"
             }
         },
         {
-            "short_name": "flags",
+            "short_name": "flags_bn",
             "target_path": "/measurements/bn/flags",
             "source_path": "FRP_bn.nc:flags",
             "item_format": "netcdf",
@@ -4544,11 +4621,13 @@
                     256,
                     512
                 ],
-                "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day not_fire_pixel fire_pixel S6_absolute S5_absolute"
+                "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day not_fire_pixel fire_pixel S6_absolute S5_absolute",
+                "short_name": "flags_bn",
+                "dimensions": "rows_bn columns_bn"
             }
         },
         {
-            "short_name": "i",
+            "short_name": "i_in",
             "target_path": "/measurements/in/i",
             "source_path": "FRP_in.nc:i",
             "item_format": "netcdf",
@@ -4563,11 +4642,14 @@
                 }
             },
             "attributes": {
-                "long_name": "Fire pixel across-track image grid index"
+                "long_name": "Fire pixel across-track image grid index",
+                "short_name": "i_in",
+                "dimensions": "fires_in",
+                "dtype": "<i4"
             }
         },
         {
-            "short_name": "j",
+            "short_name": "j_in",
             "target_path": "/measurements/in/j",
             "source_path": "FRP_in.nc:j",
             "item_format": "netcdf",
@@ -4582,11 +4664,14 @@
                 }
             },
             "attributes": {
-                "long_name": "Fire pixel along-track image grid index"
+                "long_name": "Fire pixel along-track image grid index",
+                "short_name": "j_in",
+                "dimensions": "fires_in",
+                "dtype": "<i2"
             }
         },
         {
-            "short_name": "time",
+            "short_name": "time_in",
             "target_path": "/measurements/in/time",
             "source_path": "FRP_in.nc:time",
             "item_format": "netcdf",
@@ -4603,11 +4688,14 @@
             "attributes": {
                 "long_name": "Time",
                 "standard_name": "time",
-                "units": "microseconds since 2000-01-01T00:00:00Z"
+                "units": "microseconds since 2000-01-01T00:00:00Z",
+                "dimensions": "fires_in",
+                "short_name": "time_in",
+                "dtype": "<i8"
             }
         },
         {
-            "short_name": "latitude",
+            "short_name": "latitude_in",
             "target_path": "/measurements/in/latitude",
             "source_path": "FRP_in.nc:latitude",
             "item_format": "netcdf",
@@ -4626,11 +4714,13 @@
                 "standard_name": "latitude",
                 "units": "degrees_north",
                 "valid_min": -90.0,
-                "valid_max": 90.0
+                "valid_max": 90.0,
+                "short_name": "latitude_in",
+                "dimensions": "fires_in"
             }
         },
         {
-            "short_name": "longitude",
+            "short_name": "longitude_in",
             "target_path": "/measurements/in/longitude",
             "source_path": "FRP_in.nc:longitude",
             "item_format": "netcdf",
@@ -4645,15 +4735,17 @@
                 }
             },
             "attributes": {
-                "long_name": "Longitude",
+                "long_name": "longitude",
                 "standard_name": "longitude",
                 "units": "degrees_east",
                 "valid_min": -180.0,
-                "valid_max": 180.0
+                "valid_max": 180.0,
+                "short_name": "longitude_in",
+                "dimensions": "fires_in"
             }
         },
         {
-            "short_name": "frp_mwir",
+            "short_name": "frp_mwir_in",
             "target_path": "/measurements/in/frp_mwir",
             "source_path": "FRP_in.nc:FRP_MWIR",
             "item_format": "netcdf",
@@ -4669,11 +4761,13 @@
             },
             "attributes": {
                 "long_name": "Fire radiative power computed from MWIR channels (S7 and F1)",
-                "units": "MW"
+                "units": "MW",
+                "short_name": "frp_mwir_in",
+                "dimensions": "fires_in"
             }
         },
         {
-            "short_name": "frp_uncertainty_mwir",
+            "short_name": "frp_uncertainty_mwir_in",
             "target_path": "/measurements/in/frp_uncertainty_mwir",
             "source_path": "FRP_in.nc:FRP_uncertainty_MWIR",
             "item_format": "netcdf",
@@ -4689,11 +4783,13 @@
             },
             "attributes": {
                 "long_name": "Fire radiative power total uncertainty computed from MWIR channels (S7 and F1)",
-                "units": "MW"
+                "units": "MW",
+                "short_name": "frp_uncertainty_mwir_in",
+                "dimensions": "fires_in"
             }
         },
         {
-            "short_name": "transmittance_mwir",
+            "short_name": "transmittance_mwir_in",
             "target_path": "/measurements/in/transmittance_mwir",
             "source_path": "FRP_in.nc:transmittance_MWIR",
             "item_format": "netcdf",
@@ -4708,11 +4804,13 @@
                 }
             },
             "attributes": {
-                "long_name": "Transmittance of path to fire computed from MWIR channels (S7 and F1)"
+                "long_name": "Transmittance of path to fire computed from MWIR channels (S7 and F1)",
+                "short_name": "transmittance_mwir_in",
+                "dimensions": "fires_in"
             }
         },
         {
-            "short_name": "classification",
+            "short_name": "classification_in",
             "target_path": "/measurements/in/classification",
             "source_path": "FRP_in.nc:classification",
             "item_format": "netcdf",
@@ -4748,7 +4846,9 @@
                     64,
                     128
                 ],
-                "flag_meanings": "vegetation_fire onshore_gas_flare offshore_gas_flare volcanic industrial spare spare spare"
+                "flag_meanings": "vegetation_fire onshore_gas_flare offshore_gas_flare volcanic industrial spare spare spare",
+                "short_name": "classification_in",
+                "dimensions": "fires_in"
             }
         },
         {
@@ -4769,7 +4869,9 @@
             "attributes": {
                 "long_name": "Fire pixel radiance computed from S7 brightness Temperature",
                 "standard_name": "toa_radiance",
-                "units": "W.m-2.sr-1.\u00b5m-1"
+                "units": "W.m-2.sr-1.\u00b5m-1",
+                "short_name": "s7_fire_pixel_radiance",
+                "dimensions": "fires_in"
             }
         },
         {
@@ -4790,11 +4892,13 @@
             "attributes": {
                 "long_name": "Fire pixel radiance computed from F1 brightness Temperature",
                 "standard_name": "toa_radiance",
-                "units": "W.m-2.sr-1.\u00b5m-1"
+                "units": "W.m-2.sr-1.\u00b5m-1",
+                "short_name": "f1_fire_pixel_radiance",
+                "dimensions": "fires_in"
             }
         },
         {
-            "short_name": "used_channel",
+            "short_name": "used_channel_in",
             "target_path": "/measurements/in/used_channel",
             "source_path": "FRP_in.nc:used_channel",
             "item_format": "netcdf",
@@ -4811,11 +4915,13 @@
             "attributes": {
                 "long_name": "Boolean flag indicating which channel was used in the FRP calculation, with 0 referring to S7 channel and 1 to F1 channel",
                 "valid_min": 0,
-                "valid_max": 1
+                "valid_max": 1,
+                "short_name": "used_channel_in",
+                "dimensions": "fires_in"
             }
         },
         {
-            "short_name": "radiance_window",
+            "short_name": "radiance_window_in",
             "target_path": "/measurements/in/radiance_window",
             "source_path": "FRP_in.nc:Radiance_window",
             "item_format": "netcdf",
@@ -4832,7 +4938,9 @@
             "attributes": {
                 "long_name": "Average background window radiance used in the FRP equation. This radiance is associated with the channel defined by the used_channel parameter",
                 "standard_name": "toa_radiance",
-                "units": "W.m-2.sr-1.\u00b5m-1"
+                "units": "W.m-2.sr-1.\u00b5m-1",
+                "dimensions": "fires_in",
+                "short_name": "radiance_window_in"
             }
         },
         {
@@ -4852,7 +4960,9 @@
             },
             "attributes": {
                 "long_name": "Angle between SLSTR viewing direction and the direction of the sun rays specifically reflected from the horizontal surface",
-                "units": "degrees"
+                "units": "degrees",
+                "short_name": "glint_angle",
+                "dimensions": "fires_in"
             }
         },
         {
@@ -4873,7 +4983,9 @@
             "attributes": {
                 "long_name": "MIR Brightness Temperature from the fire",
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "short_name": "bt_mir",
+                "dimensions": "fires_in"
             }
         },
         {
@@ -4894,7 +5006,9 @@
             "attributes": {
                 "long_name": "Mean Brightness Temperature of the valid pixels in the background window",
                 "standard_name": "toa_brightness_temperature",
-                "units": "K"
+                "units": "K",
+                "short_name": "bt_window",
+                "dimensions": "fires_in"
             }
         },
         {
@@ -4914,7 +5028,9 @@
             },
             "attributes": {
                 "long_name": "Solar Zenith angle",
-                "units": "degrees"
+                "units": "degrees",
+                "short_name": "sun_zenith_angle",
+                "dimensions": "fires_in"
             }
         },
         {
@@ -4934,7 +5050,9 @@
             },
             "attributes": {
                 "long_name": "Satellite View Zenith angle",
-                "units": "degrees"
+                "units": "degrees",
+                "short_name": "satellite_zenith_angle",
+                "dimensions": "fires_in"
             }
         },
         {
@@ -4955,11 +5073,13 @@
             "attributes": {
                 "long_name": "Daytime or nighttime fire flag set to 1 in case of daytime(i.e. solar zenith angle .lt. 85 degree)",
                 "valid_min": 0,
-                "valid_max": 1
+                "valid_max": 1,
+                "short_name": "day_night",
+                "dimensions": "fires_in"
             }
         },
         {
-            "short_name": "ifov_area",
+            "short_name": "ifov_area_in",
             "target_path": "/measurements/in/ifov_area",
             "source_path": "FRP_in.nc:IFOV_area",
             "item_format": "netcdf",
@@ -4975,11 +5095,13 @@
             },
             "attributes": {
                 "long_name": "Projected area of detector IFOV on surface",
-                "units": "m2"
+                "units": "m2",
+                "short_name": "ifov_area_in",
+                "dimensions": "fires_in"
             }
         },
         {
-            "short_name": "tcwv",
+            "short_name": "tcwv_in",
             "target_path": "/measurements/in/tcwv",
             "source_path": "FRP_in.nc:TCWV",
             "item_format": "netcdf",
@@ -4997,7 +5119,9 @@
                 "long_name": "Total column water vapour above fire",
                 "standard_name": "atmosphere_water_vapor_content",
                 "source": "ECMWF files",
-                "units": "kg m-2"
+                "units": "kg m-2",
+                "short_name": "tcwv_in",
+                "dimensions": "fires_in"
             }
         },
         {
@@ -5016,7 +5140,9 @@
                 }
             },
             "attributes": {
-                "long_name": "Background window size"
+                "long_name": "Background window size",
+                "short_name": "n_window",
+                "dimensions": "fires_in"
             }
         },
         {
@@ -5035,7 +5161,9 @@
                 }
             },
             "attributes": {
-                "long_name": "Number of water pixels in background window"
+                "long_name": "Number of water pixels in background window",
+                "short_name": "n_water",
+                "dimensions": "fires_in"
             }
         },
         {
@@ -5054,11 +5182,13 @@
                 }
             },
             "attributes": {
-                "long_name": "Number of cloudy pixels in background window"
+                "long_name": "Number of cloudy pixels in background window",
+                "short_name": "n_cloud",
+                "dimensions": "fires_in"
             }
         },
         {
-            "short_name": "flags",
+            "short_name": "flags_in",
             "target_path": "/measurements/in/flags",
             "source_path": "FRP_in.nc:flags",
             "item_format": "netcdf",
@@ -5130,7 +5260,9 @@
                     1048576,
                     2097152
                 ],
-                "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day sun_glint spectral_filter spatial_filter absolute_threshold background_characterisation contextual_threshold desert_boundary normal_F1_BT saturated_F1_BT not_fire_pixel fire_pixel abs_bckg_invalid saturated_area cloud_edge land-water_edge F1_downscan BT4_cosmetic"
+                "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day sun_glint spectral_filter spatial_filter absolute_threshold background_characterisation contextual_threshold desert_boundary normal_F1_BT saturated_F1_BT not_fire_pixel fire_pixel abs_bckg_invalid saturated_area cloud_edge land-water_edge F1_downscan BT4_cosmetic",
+                "short_name": "flags_in",
+                "dimensions": "rows_in columns_in"
             }
         },
         {
@@ -5282,10 +5414,13 @@
     "other_metadata": {
         "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
         "L0_offset_between_scan_index_and_ISP_scan_count_in": "to_int(indices_in.nc:l0_scan_offset_in)",
-        "i_nadir_first_pixel_acquisition_time": "time_in.nc:NADIR_FIRST_PIXEL_i",
-        "i_oblique_first_pixel_acquisition_time": "time_in.nc:OBLIQUE_FIRST_PIXEL_i",
+        "i_nadir_first_pixel_acquisition": "time_in.nc:NADIR_FIRST_PIXEL_i",
+        "i_oblique_first_pixel_acquisition": "time_in.nc:OBLIQUE_FIRST_PIXEL_i",
         "pixel_time_sampling_interval_along_scan_i_in_microseconds": "time_in.nc:PIXSYNC_i",
+        "single_meteofield_synoptic_time_UTC_hours": "is_optional(nc:t_single)",
+        "meteo_analysis_time_UTC_hours": "is_optional(nc:t_forecast)",
         "in_scan_period_in_microseconds": "time_in.nc:SCANSYNC",
+        "an_scan_period_in_microseconds": "time_an.nc:SCANSYNC",
         "data_information": {
             "measurement_accuracy": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:measurementAccuracy",
             "accuracy_reference": "metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:accuracyReference"

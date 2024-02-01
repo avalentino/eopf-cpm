@@ -12,74 +12,33 @@
    See the License for the specific language governing permissions and
    limitations under the License.
 
+
+
+------ TODO
+
+- Ajouter aussi les infos sur les anciennes releases
+
+-----
+
+
 Software release note
 =====================
-
-
------ TODO -----
-For Python:
-
-Regarding Python version; wait at least a year -> because: expect Python vrersion to be mature,
-depend on some libraries and release schedule -> all parts of the library
-
-Other libraries:
-- versions no later than one year
-
------ CHANGELOG
-- more detailed
-
-SPR = issue
-
-----
-
-Take infomation on link:
-
-https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/releases
-
-with all versions and move it to the doc
--> add links to the issues
--> search
-
-- CHANGELOG
-- Meeting -> dev should update the changelog and then someone should write the release not
-
----------
-
-Future releases:
-
-Currenly, we are working on release 1.5.x
-
-In longer term future, we plan to go on 2.0.0, we change the way coordinates are stroed in EOProducts:
-- Coordinates groups: will be accepted that coordinates of the variables are directly in the variable -> for the moment
-we except big changes on coordinates (mid-term coopkle of months).
-- Add more Sentinel-3 mappings/support more s3 products
-
------- Limitations
-
-We don't support all sentinel products: just the following -> link
-
-- Link to supported products
-- OS: official Debian 11 and Python 3.11: all distributions: debian based os + python 3.11 with the latest release
-- Officially worked: 3.11.x
-- Windows: some issues with some parts
-
--> 3.11.7 -> Dockerfile cpm -> see used image
 
 Introduction
 ------------
 
 This section constitutes the Software release note (SRN) for the EOPF CPM, release
-`1.3.0 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/1.3.0>`_.
+`1.5.0 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/1.5.0>`_,
+
 
 Software release overview
 -------------------------
 
-This Software release note contains release information for the EOPF CPM, providing:
+EOPF-CPM last release: `1.5.0 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/1.5.0>`_,
 
-- version of the release: `1.3.0 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/1.3.0>`_,
-- an overview of the contents of the release,
-- status of SPRs, SCRs and SW&D related to the release, and
-- advice for use of the release.
+If you want to access information on previous releases, please visit the
+`release page <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/releases>`_
+
 
 Status of the software
 ----------------------
@@ -87,49 +46,60 @@ Status of the software
 Evolution since previous version
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. note::
+**Content of the release:**
 
-    This section shall
+- Upgrade to Python 3.11, i.e. Python 3.11.7
+- Upgrade of dependecies to recent versions
+- Masking and scaling mechanism has been re-written, now under EOVariable
+- Documentation corections/updates
+- Added warning for defining multiple mappings for the same product type
+- S2 MSIL1C, S2 MSIL2A, S3 L0, S3 OL 1, S3 SL 1, S3 SL 2, S3 OL 2 and S3 SY 2 mappings were updated:
 
-    1. summarise the main information on the software configuration item, and
-    2. describe the changes implemented since previous version.
+- Corrected long_name
+- Fill_Value corrections
+- Add dtype attributes
+- Add short_name attributes
+- Add dimensions attributes
+- Target_path corrections
 
-    This section can link to the corresponding section in the CHANGELOG if such a file is used.
+- Reduced complexity for L0 writers
+- Refactoring of EOConfiguration
+
+
+Please find the technical changes since the previous version in the :ref:`changelog` file.
 
 
 Known problems or limitations
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. note::
+**Remaining issues:**
 
-    The SRelD shall list all the unsolved SPR and approved SW&D related to the version of the software configuration item.
+- Conversions to EOCog format via EOCogStore need corrections (issue `341 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/341>`_)
+- S3 L2 OL conversion to zarr takes a long time ~2400s (issue `343 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/343>`_)
+- S3 L1 SL conversion to zarr takes a long time ~2500s (issue `343 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/343>`_)
 
-    This section shall provide links to the corresponding issues on the EOPF.
+
+**General limitations:**
+
+In its current state, eopf-cpm has a few limitations:
+
+- It doesn't support all kinds of products. You can find the list of suppported products in the section
+  :ref:`supported_formats`
+- EOPF-CPM is successfully executed on Debian based system (Ubuntu,Debian...). Other OS might not be compatible.
+  We tested on Windows and the pip repository doesn't offer all the required dependencies, some manual install
+  of the modules might be needed.
 
 
 Advice for use of the software configuration item
 -------------------------------------------------
 
-.. note::
-
-    This section shall provide advice for the use of this version of the
-    software in case of any restrictions and problems.
-
-    For example: Potential problems, and compatibility with other components.
+No particular advices for the latest release.
 
 
 On-going changes
 ----------------
 
-.. note::
-
-    This section shall provide information on planned evolution of the software.
-
-    Links shall be provided to the corresponding issues on the EOPF.
-
-
-
-------------------TODO----------------
-
-Ajouter le contenu du lien suivant:
-https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/releases
+- One important on-going change is to make more products compatible with eopf-cpm (new mapping files)
+- On-going updates on the triggering functionnality (modification in progress on the triggering file structure)
+- Refactor processing units to generate multiple output products
+- Standardize file management functionalities (such as opening or indexing a product) for all types of products

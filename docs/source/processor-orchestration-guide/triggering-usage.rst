@@ -1,13 +1,14 @@
 .. _triggering-usage:
 
 
+TODO: Attendre les modifs de Benjamin
 TODO: orchestrer processeur distant:
 préciser le payload utilisé, quelles inputs lui fournir,
-
 -> Dans cette section, préciser comment modifier la conf eopf, le logging, configuration Dask
 pour pouvoir configurer et utiliser un fichier de trigering -> Attendre évolutions Dask...
-
 TODO: faire le lien avec l'alias du secrets.json defini dans configuration.rst
+TODO: ajouter qu le user doit consulter la doc du processeur à utiliser pour savoir quoi configurer
+
 
 
 What is triggering and how to use it

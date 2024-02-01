@@ -10,7 +10,7 @@ Requirements
 
 .. warning::
 
-    To install the last version of eopf (cpm |eopf_cpm_version| or bigger), you have to use:
+    To install the last version of eopf (cpm |version| or bigger), you have to use:
 
     * python |python_supported_version| supported (python |python_tested_version| tested)
     * pip |pip_supported_version| or higher (``$ pip install -U pip`` to update `pip <https://pypi.org/project/pip/>`_)

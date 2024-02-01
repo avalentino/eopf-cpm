@@ -1,7 +1,7 @@
 .. _computing_impl:
 
-How to develop a new processor based on CPM
-===========================================
+How to develop a new processor based on EOPF-CPM
+================================================
 
 Here's a reminder of the structure of a processor:
 
@@ -36,7 +36,7 @@ We introduce distinct concept, processing steps and processing units, that are u
 * :py:class:`~eopf.computing.abstract.EOProcessingUnit`: are related to product level to create partial and/or complete product
   by using one or multiple :py:class:`~eopf.computing.abstract.EOProcessingStep`. Output product validity can also be performed at the same time.
 
-** Generic Abstract EOProcessingStep: **
+**Generic Abstract EOProcessingStep:**
 
 This interfaces is meant to be used to implement algorithms working on one or any numpy arrays in input and provide one output.
 These algorithm should not be tied to dask and should be able to be executed in standalone without any additional context.
@@ -46,7 +46,7 @@ but some algorithms might not be Dask compatible by essence.
 
 If an overlap is needed it is the caller that is in charge of defining it and to provide the overlap informations as arguments (kwargs)
 
-** Generic Abstract EOProcessingUnit: **
+**Generic Abstract EOProcessingUnit:**
 
 This interfaces is in charge of taking one/multiple EOProduct in input and generate an updated version in output.
 

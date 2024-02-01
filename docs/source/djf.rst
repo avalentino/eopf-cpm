@@ -34,6 +34,17 @@ Pinned dependency versions
 This approach have been chosen for the EOPF CPM to assure a common set of dependencies for the
 EO data processors developed in the scope of the Data Processors Re-engineering project.
 
+A REDIGER
+----------------
+
+- Section Dask: avantage: est directement intégré dans Python,
+  sans Dask: a nous de couper la donnée, l'envoyer....
+
+- Pourquoi utilisation de kerchunk pour ouvrir Netcdf en mode zarr (au lieu de xarray)
+ticket:
+https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/252
+
+
 
 
 --------- Meeting Alexandru

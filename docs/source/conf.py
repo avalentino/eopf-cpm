@@ -166,12 +166,12 @@ pip_supported_version = "23.3.1"
 supported_cpm_version_for_prototypes = __version__
 
 rst_prolog = """
-    .. |python_supported_version| replace:: {0}
-    .. |python_name_and_supported_version| replace:: {1}
-    .. |python_tested_version| replace:: {2}
-    .. |pip_supported_version| replace:: {3}
-    .. |supported_cpm_version_for_prototypes| replace:: {4}
-    """.format(
+.. |python_supported_version| replace:: {0}
+.. |python_name_and_supported_version| replace:: {1}
+.. |python_tested_version| replace:: {2}
+.. |pip_supported_version| replace:: {3}
+.. |supported_cpm_version_for_prototypes| replace:: {4}
+""".format(
     python_supported_version,
     python_name_and_supported_version,
     python_tested_version,

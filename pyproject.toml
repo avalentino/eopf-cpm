@@ -24,6 +24,7 @@ dependencies = [
     "cryptography >= 41.0.5", # deps-sec
     "aiohttp >= 3.8.6", # deps-sec
     "certifi >= 2023.07.22", # deps-sec
+    "pydantic >=2.5.0", # deps-sec
     "future ==0.18.3",
     "setuptools ==68.2.2",
     "dask ==2023.11.0",
@@ -45,7 +46,6 @@ dependencies = [
     "bokeh ==3.3.1",
     "click ==8.1.7",
     "starlette[full] ==0.27.0",
-    "pydantic >=2.5.0",
     "fastapi ==0.104.1",
     "uvicorn[standard] ==0.24.0",
     "requests ==2.31.0",
@@ -57,7 +57,6 @@ dependencies = [
     "rio-cogeo == 5.0.0",
     "toml ==0.10.2",
     "configparser ==6.0.0",
-    "cloudpickle ==3.0.0",
 ]
 license = {file = "LICENSE"}
 

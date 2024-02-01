@@ -5,6 +5,7 @@ from datetime import timedelta
 
 import dask.distributed
 import pytest
+import yaml
 
 # import required dask fixtures :
 # dask_solomulti require client.
@@ -21,7 +22,6 @@ from eopf import EOLogging
 from eopf.common.xml_utils import parse_xml
 from eopf.daskconfig import init_from_eo_configuration
 
-from .config.test_configuration import TOML_CONF_FILE
 from .data_retrieval import EMBEDED_TEST_DATA_PATH, MAPPING_PATH, TEST_DATA_PATH
 from .utils import glob_fixture
 
@@ -787,10 +787,10 @@ settings.load_profile("function_fixture_fast")
 def TRIGGER_JSON_FILE_FILLED(
     dask_client_all, EMBEDED_TEST_DATA_FOLDER, FOLDER_WITH_LOGGING_CONFIGS, FOLDER_WITH_CONFIGS, OUTPUT_DIR, S3_OL_1
 ):
-    trigger_filename = "trigger.json"
+    trigger_filename = "trigger.yaml"
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
     with open(filepath) as f:
-        data = json.load(f)
+        data = yaml.safe_load(f)
     data["I/O"]["input_products"][0]["path"] = S3_OL_1
     data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
     if dask_client_all:

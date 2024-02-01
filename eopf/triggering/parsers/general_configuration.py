@@ -1,6 +1,5 @@
 from typing import Any
 
-from eopf.config import EOConfiguration
 from eopf.triggering.parsers.general import EOTriggeringKeyParser
 
 

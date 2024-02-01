@@ -1,7 +1,4 @@
-import os
 from typing import Any
-
-from eopf.logging.log import EOLogging
 
 from .general import EOTriggeringKeyParser
 
@@ -9,7 +6,7 @@ from .general import EOTriggeringKeyParser
 class EOLoggingConfParser(EOTriggeringKeyParser):
     KEY: str = "logging"
     OPTIONAL: bool = True
-    DEFAULT: dict[str, Any] = []
+    DEFAULT: dict[str, Any] = {}
     LOAD_JSON: bool = False
 
     def _parse(self, data_to_parse: Any, **kwargs: Any) -> tuple[Any, list[str]]:

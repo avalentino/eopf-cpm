@@ -6,7 +6,6 @@ import numpy as np
 from eopf.computing.abstract import EOProcessingUnit
 from eopf.product import EOProduct
 from eopf.product.eo_group import EOGroup
-from eopf.product.eo_variable import EOVariable
 
 
 class EOExtractRoiUnit(EOProcessingUnit):
@@ -15,9 +14,6 @@ class EOExtractRoiUnit(EOProcessingUnit):
     def run(
         self,
         inputs: dict[str, EOProduct],
-        region: str,
-        type: str,
-        ref_variable: Optional[str] = None,
         **kwargs: Any,
     ) -> dict[str, EOProduct]:
         """
@@ -25,8 +21,8 @@ class EOExtractRoiUnit(EOProcessingUnit):
 
         Parameters
         ----------
-        eoproduct: EOProduct
-            The product from which we want to extract the region of interest.
+        inputs: dict[str, EOProduct]
+            The products from which we want to extract the region of interest.
 
         region: Str
             region of interest to be extracted as string "(x,y,w,h)", w,h positive
@@ -41,9 +37,12 @@ class EOExtractRoiUnit(EOProcessingUnit):
 
         Returns
         -------
-        EOGroup
-            containing the ROI to be processed
+        dict[str, EOProduct]
+            containing the ROI processed
         """
+        region: str = kwargs["region"]
+        type: str = kwargs["type"]
+        ref_variable: Optional[str] = kwargs.get("ref_variable", None)
         import ast
 
         # return the ROI
@@ -63,7 +62,7 @@ class EOExtractRoiUnit(EOProcessingUnit):
 class EORechunkingUnit(EOProcessingUnit):
     """Processing unit responsible of re-chunking all EOProduct variables"""
 
-    def run(self, inputs: dict[str, EOProduct], chunks: Dict[str, int], **kwargs: Any) -> dict[str, EOProduct]:
+    def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]:
         """
         Processing unit implementation method for the rechunking.
         Works inplace and modifies the input eoproducts
@@ -82,7 +81,7 @@ class EORechunkingUnit(EOProcessingUnit):
         dict[str, EOProduct]
             rechunked inputs using the provided dimensions sizes
         """
-
+        chunks: Dict[str, int] = kwargs["chunks"]
         for key, eoproduct in inputs.items():
             self.rechunk_all_variables(eoproduct, chunks)
         return inputs
@@ -90,13 +89,7 @@ class EORechunkingUnit(EOProcessingUnit):
     def rechunk_all_variables(
         self,
         eogroup: EOGroup,
-        chunks: Union[
-            int,
-            Literal["auto"],
-            tuple[int, ...],
-            tuple[tuple[int, ...], ...],
-            Mapping[Any, Union[None, int, tuple[int, ...]]],
-        ],
+        chunks: Dict[str, int],
     ) -> None:
         """
         re-chunk all variables of a given EOProduct or EOGroup using the new dimensions provided within chunks dict.
@@ -124,10 +117,6 @@ class EOConstantUnit(EOProcessingUnit):
     def run(
         self,
         inputs: dict[str, EOProduct],
-        value: np.float64,
-        variable_name: str,
-        variable_path: str,
-        shape: Tuple[int, ...],
         **kwargs: Any,
     ) -> dict[str, EOProduct]:
         """
@@ -154,7 +143,9 @@ class EOConstantUnit(EOProcessingUnit):
         dict[str, EOProduct]
             input with the new variable added
         """
-
+        value: np.float64 = kwargs["value"]
+        variable_path: str = kwargs["variable_path"]
+        shape: Tuple[int, ...] = kwargs["shape"]
         for key, eoproduct in inputs.items():
             eoproduct.add_variable(name=variable_path, data=da.full(shape, value, dtype=np.float64))
         return inputs

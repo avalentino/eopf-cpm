@@ -71,6 +71,7 @@ class EOZarrStore(EOProductStore):
     URL_VALIDITY_DESCRIPTION = "Filename with .zarr or .zarr.zip"
     PRODUCT_VALIDITY_DESCRIPTION = "Folder with .zarr extension or zip file with .zarr.zip extension"
     EXTENSION = ".zarr"
+
     # docstr-coverage: inherited
     def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
         super().__init__(url, *args, **kwargs)

@@ -17,117 +17,87 @@ the processing unit from the payload.
 Payload definition
 ------------------
 
-The payload data is a dictionary that follows the below pattern::
+The payload data is a yaml file that follows the below pattern::
 
-    {
-        "general_configuration" : {
-            "logging" : {"level" :  "DEBUG"},
-            "triggering__validate_run" : true,
-            "triggering__use_default_filename" : true,
-            "triggering__use_basic_logging" : true,
-            "triggering__load_default_logging" : False
-        },
-        "breakpoints": [
-            {
-                "related_unit": "preprocessing_unit",
-                "break_mode": "WRITE",
-                "storage_dict" : {
-                    "out" : {
-                            "storage": "preprocessing_unit.zarr",
-                            "store_params": {
-                                        "secret_type" : "config",
-                                        "s3_alias" : "common"
-                            }
-                    }
-            },
-            {
-                "related_unit": "preprocessing_unit_bis",
-                "break_mode": "FORCE_WRITE",
-                "storage_dict" : {
-                    "out" : {
-                            "storage": "preprocessing_unit.zarr",
-                            "store_params": {
-                                        "secret_type" : "env_vars",
-                                        "storage_option" : {
-                                                            "key" : "S3_COMMON_KEY",
-                                                            "secret" : "S3_COMMON_SECRET",
-                                                            "client_kwargs" : { "endpoint_url" : "S3_COMMON_URL",
-                                                                                "region_name" :  "S3_COMMON_REGION"
-                                                                              }
-                                                            }
-                                             }
-                            }
-                    }
-            }
-        ],
-        "workflow": [
-            {
-                "step" : 1,
-                "active" : true,
-                "module": "eopf.qualitycontrol.eo_qc_processor",
-                "processing_unit": "EOQCProcessor",
-                "name": "preprocessing_unit",
-                "inputs": {
-                    "in1" : "OLCI"
-                },
-                "outputs": {
-                    "out" : "outputs"
-                },
-                "parameters": {
-                    "threshold" : 0.1152
-                }
-            },
-            {
-                "step" : 2,
-                "active" : true,
-                "module": "eopf.qualitycontrol.eo_qc_processor",
-                "processing_unit": "EOQCProcessor",
-                "name": "preprocessing_unit_bis",
-                "inputs": {
-                    "in1" : "preprocessing_unit.out"
-                },
-                "outputs": {
-                    "out" : "output"
-                },
-                "parameters": {
-                    "threshold" : 0.44152
-                }
-            }
-        ],
-        "I/O": {
-            "inputs_products": [
-                {
-                    "id": "OLCI",
-                    "path": "data/S3B_OL_1_EFR____20220119T092920_20220119T093220_20220120T142503_0179_061_321_3240_LN1_O_NT_002.zarr",
-                    "store_type": "zarr",
-                    "store_params": {}
-                }
-            ],
-            "output_products": [
-            {
-                "id": "output",
-                "path": "output.zarr",
-                "type": "filename",
-                "store_type": "zarr",
-                "store_params": {},
-            },
-            {
-                "id": "outputs",
-                "path": "finals/",
-                "type": "folder",
-                "store_type": "zarr",
-                "store_params": {},
-            }
-            ]
-        },
-        "dask_context": {
-            "cluster_type": "local",
-            "cluster_config": {},
-            "client_config": {}
-        },
-        "logging": ["my_home/eopf_logging/eopf.json"]
-        "config": ["my_home/eopf_confing/eopf.toml"]
-    }
+    ---
+    general_configuration:
+      logging:
+        level: DEBUG
+      triggering__validate_run: true
+      triggering__use_default_filename: true
+      triggering__use_basic_logging: true
+      triggering__load_default_logging: false
+    breakpoints:
+    - related_unit: preprocessing_unit
+      break_mode: WRITE
+      storage_dict:
+        out:
+          storage: preprocessing_unit.zarr
+          store_params:
+            secret_type: config
+            s3_alias: common
+    - related_unit: preprocessing_unit_bis
+      break_mode: FORCE_WRITE
+      storage_dict:
+        out:
+          storage: preprocessing_unit.zarr
+          store_params:
+            secret_type: env_vars
+            storage_option:
+              key: S3_COMMON_KEY
+              secret: S3_COMMON_SECRET
+              client_kwargs:
+                endpoint_url: S3_COMMON_URL
+                region_name: S3_COMMON_REGION
+    workflow:
+    - step: 1
+      active: true
+      module: eopf.qualitycontrol.eo_qc_processor
+      processing_unit: EOQCProcessor
+      name: preprocessing_unit
+      inputs:
+        in1: OLCI
+      outputs:
+        out: outputs
+      parameters:
+        threshold: 0.1152
+    - step: 2
+      active: true
+      module: eopf.qualitycontrol.eo_qc_processor
+      processing_unit: EOQCProcessor
+      name: preprocessing_unit_bis
+      inputs:
+        in1: preprocessing_unit.out
+      outputs:
+        out: output
+      parameters:
+        threshold: 0.44152
+    I/O:
+      inputs_products:
+      - id: OLCI
+        path: data/S3B_OL_1_EFR____20220119T092920_20220119T093220_20220120T142503_0179_061_321_3240_LN1_O_NT_002.zarr
+        store_type: zarr
+        store_params: {}
+      output_products:
+      - id: output
+        path: output.zarr
+        type: filename
+        store_type: zarr
+        store_params: {}
+      - id: outputs
+        path: finals/
+        type: folder
+        store_type: zarr
+        store_params: {}
+    dask_context:
+      cluster_type: local
+      cluster_config: {}
+      client_config: {}
+    logging:
+    - my_home/eopf_logging/eopf.json
+    config:
+    - my_home/eopf_confing/eopf.toml
+
 
 
 and the component respects the following rules:
@@ -135,21 +105,17 @@ and the component respects the following rules:
 store_params:
     Any "store_params" tag will allow those parameters :
 
-    .. code-block:: json
-    {
-       "store_params":{
-          "secret_type[Optional]":"config/env_vars/flat",
-          "s3_alias[if secret_type == config]":"<alias to find in secrets.json>",
-          "storage_option[ if secret_type != config ]":{
-             "key":"<env_var_key if env_vars>/<key_value>",
-             "secret":"<env_var_secret if env_vars>/<secret_value>",
-             "client_kwargs":{
-                "endpoint_url":"<env_var_endpointurl if env_vars>/<endpoint_url_value>",
-                "region_name":"<env_var_region_name if env_vars>/<region_name_value>"
-             }
-          }
-       }
-    }
+    .. code-block:: yaml
+    ---
+    store_params:
+    secret_type[Optional]: config/env_vars/flat
+    s3_alias[if secret_type == config]: "<alias to find in secrets.json>"
+    storage_option[ if secret_type != config ]:
+        key: "<env_var_key if env_vars>/<key_value>"
+        secret: "<env_var_secret if env_vars>/<secret_value>"
+        client_kwargs:
+            endpoint_url: "<env_var_endpointurl if env_vars>/<endpoint_url_value>"
+            region_name: "<env_var_region_name if env_vars>/<region_name_value>"
 
 
 general_configuration:

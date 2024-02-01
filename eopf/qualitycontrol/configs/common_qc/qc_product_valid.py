@@ -5,13 +5,13 @@ from eopf.product import EOProduct
 
 
 class QC_Product_Valid(EOProcessingUnit):
-    def run(self, *eoproduct: EOProduct, **kwargs: Any) -> EOProduct:
+    def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]:
         ret = False
 
-        if eoproduct[0].is_valid():
+        if inputs["in"].is_valid():
             ret = True
 
         output = EOProduct(QC_Product_Valid.__name__)
         output.attrs[QC_Product_Valid.__name__] = {"status": ret}
 
-        return output
+        return {"out": output}

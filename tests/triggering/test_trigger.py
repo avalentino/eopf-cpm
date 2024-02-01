@@ -9,14 +9,12 @@ import pytest
 from click.testing import CliRunner
 from fastapi.testclient import TestClient
 
-from eopf.common.constants import OpeningMode
 from eopf.daskconfig import DaskContext
 from eopf.daskconfig.dask_logging import configure_dask_logging
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.product.conveniences import init_product
 from eopf.store.store_factory import EOStoreFactory
 from eopf.triggering import EOCLITrigger, EOKafkaServer, EOWebServer
-from eopf.triggering.parsers.workflow import EOProcessorWorkFlow
 from eopf.triggering.runner import EORunner
 
 

@@ -2,6 +2,7 @@ import logging
 
 import click
 import uvicorn
+import yaml
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from starlette.types import Receive, Scope, Send
@@ -53,7 +54,8 @@ class EOWebServer(FastAPI, EOPFPluginCommandCLI):
             if "err" is provide, an error as occur
         """
         try:
-            payload = await request.json()
+            payload_json = await request.json()
+            payload = yaml.dump(payload_json, default_flow_style=False)
             logger.info(f"Triggered with {payload}")
             EORunner.run(payload)
         except Exception as e:

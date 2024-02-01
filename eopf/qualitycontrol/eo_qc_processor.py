@@ -46,19 +46,19 @@ class EOQCProcessor(EOProcessingUnit):
 
     def run(  # type: ignore[override]
         self,
-        eoproduct: EOProduct,
+        eoproducts: dict[str, EOProduct],
         update_attrs: bool = True,
         write_report: bool = False,
         report_path: Optional[str] = None,
         config_path: Optional[str] = None,
         **kwargs: Any,
-    ) -> EOProduct:
+    ) -> dict[str, EOProduct]:
         """Execute all checks of the default configuration for a EOProduct.
 
         Parameters
         ----------
-        eoproduct: EOProduct
-            EOProduct to check
+        eoproducts: dict[str, EOProduct]
+            EOProducts to check
         update_attrs: bool = True
             To write the result of the checks in quality attribute group of the EOProduct. By default it's True.
         write_report: bool = False
@@ -72,32 +72,33 @@ class EOQCProcessor(EOProcessingUnit):
 
         Returns
         -------
-        EOProduct
-            The controlled product.
+        dict[str, EOProduct]
+            The controlled products.
         """
-        # If no given configuration in Processor, it get the default one.
-        if not eoproduct.product_type:
-            raise InvalidProductError(f"Missing product type for {eoproduct.name} in {self}")
-        qc_config = EOQCConfig(config_path) if config_path else self.qc_config
-        if qc_config is None:
-            qc_config = EOPQCConfigFactory().get_default(eoproduct.product_type)
-        # Run check(s) of the configuration
-        for qc in qc_config.qclist.values():
-            try:
-                qc.check(eoproduct)
-            except Exception as e:
-                logger.exception(f"An erreur ocurred in : {qc.id}", e)
-                raise e
-        # If true it update the quality attribute of the product.
-        if update_attrs:
-            self.update_attributs(eoproduct, qc_config)
-        # If the it write the quality control report in a .json file.
-        if write_report:
-            if report_path is not None:
-                self.write_report(eoproduct, report_path, qc_config)
-            else:
-                raise ValueError("Can't write report no path given")
-        return eoproduct
+        for name, eoproduct in eoproducts.items():
+            # If no given configuration in Processor, it get the default one.
+            if not eoproduct.product_type:
+                raise InvalidProductError(f"Missing product type for {eoproduct.name} in {self}")
+            qc_config = EOQCConfig(config_path) if config_path else self.qc_config
+            if qc_config is None:
+                qc_config = EOPQCConfigFactory().get_default(eoproduct.product_type)
+            # Run check(s) of the configuration
+            for qc in qc_config.qclist.values():
+                try:
+                    qc.check(eoproduct)
+                except Exception as e:
+                    logger.exception(f"An erreur ocurred in : {qc.id}", e)
+                    raise e
+            # If true it update the quality attribute of the product.
+            if update_attrs:
+                self.update_attributs(eoproduct, qc_config)
+            # If the it write the quality control report in a .json file.
+            if write_report:
+                if report_path is not None:
+                    self.write_report(eoproduct, report_path, qc_config)
+                else:
+                    raise ValueError("Can't write report no path given")
+        return eoproducts
 
     def update_attributs(self, eoproduct: EOProduct, qc_config: EOQCConfig) -> None:
         """This method update the EOProduct quality group attributes with the result of quality control.

@@ -1,7 +1,7 @@
-import json
 import logging
 
 import click
+import yaml
 from aiokafka import AIOKafkaConsumer
 
 from eopf.cli import EOPFPluginCommandCLI, async_cmd
@@ -44,7 +44,7 @@ class EOKafkaServer(EOPFPluginCommandCLI):
             async for msg in consumer:
                 logger.info(f"Consume message {msg} for {kafka_server}/{kafka_topic}")
                 try:
-                    EORunner.run(json.loads(msg.value))
+                    EORunner.run(yaml.safe_load(msg.value))
                 except Exception as e:
                     logger.exception(e)
         finally:

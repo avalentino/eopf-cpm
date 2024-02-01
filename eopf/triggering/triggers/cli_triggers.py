@@ -4,6 +4,7 @@ from typing import Any
 
 import click
 import requests
+import yaml
 
 from eopf.cli import EOPFPluginCommandCLI, EOPFPluginGroupCLI, async_cmd, click_callback
 from eopf.logging import EOLogging
@@ -11,23 +12,23 @@ from eopf.triggering.runner import EORunner
 
 
 @click_callback
-def load_json_file(file_name: str) -> dict[str, Any]:
-    """Wrap json load_file to automatically load_file from a filename in click.Command
+def load_yaml_file(file_name: str) -> dict[str, Any]:
+    """Wrap yaml load_file to automatically load_file from a filename in click.Command
 
     Parameters
     ----------
     file_name: str
-        name of the file to load_file the json content
+        name of the file to load_file the yaml content
 
     Returns
     -------
     dict[str, Any]
     """
     with open(file_name) as f:
-        data = json.load(f)
+        data = yaml.safe_load(f)
     for key in ["workflow", "breakpoints", "I/O", "dask_context"]:
         if isinstance(data.get(key), str):
-            data[key] = load_json_file(data[key])
+            data[key] = load_yaml_file(data[key])
     return data
 
 
@@ -67,27 +68,27 @@ class EOLocalCLITrigger(EOPFPluginCommandCLI):
     name = "local"
     cli_params: list[click.Parameter] = [
         click.Argument(
-            ["json-data-file"],
+            ["yaml-data-file"],
             type=click.Path(exists=True, file_okay=True, dir_okay=False),
-            callback=load_json_file,
+            callback=load_yaml_file,
         ),
     ]
     help = "Trigger a specific EOProcessingUnit locally from the given json data"
 
     @staticmethod
-    def callback_function(json_data_file: dict[str, Any]) -> None:
+    def callback_function(yaml_data_file: dict[str, Any]) -> None:
         """Run the EOTrigger.run with the json data
 
         Parameters
         ----------
-        json_data_file: dict
+        yaml_data_file: dict
             json data used as payload
         """
 
         logging = EOLogging().get_logger()
-        logging.debug(f"RUN with {json_data_file}")
+        logging.debug(f"RUN with {yaml_data_file}")
 
-        EORunner.run(json_data_file)
+        EORunner.run(yaml_data_file)
 
 
 class EORequestCLITrigger(EOPFPluginCommandCLI):
@@ -106,9 +107,9 @@ class EORequestCLITrigger(EOPFPluginCommandCLI):
     name = "request"
     cli_params: list[click.Parameter] = [
         click.Argument(
-            ["json-data-file"],
+            ["yaml-data-file"],
             type=click.Path(exists=True, file_okay=True, dir_okay=False),
-            callback=load_json_file,
+            callback=load_yaml_file,
         ),
         click.Option(
             ["--server-info"],
@@ -120,17 +121,17 @@ class EORequestCLITrigger(EOPFPluginCommandCLI):
     help = "Trigger a specific EOProcessingUnit on the target web server from the given json data"
 
     @staticmethod
-    def callback_function(json_data_file: dict[str, Any], server_info: str) -> None:
+    def callback_function(yaml_data_file: dict[str, Any], server_info: str) -> None:
         """Send the request to the web service to trigger EOTrigger.run*
 
         Parameters
         ----------
-        json_data_file: dict
-            json data used as payload
+        yaml_data_file: dict
+            yaml data used as payload
         server_info: str
             target server information, must start with scheme
         """
-        r = requests.post(url=server_info, json=json_data_file, timeout=60)
+        r = requests.post(url=server_info, json=json.dumps(yaml_data_file), timeout=60)
         click.echo(f"Server return status code {r.status_code} with content: {r.content}")
 
 
@@ -150,9 +151,9 @@ class EOKafkaCLITrigger(EOPFPluginCommandCLI):
     name = "kafka"
     cli_params: list[click.Parameter] = [
         click.Argument(
-            ["json-data-file"],
+            ["yaml-data-file"],
             type=click.Path(exists=True, file_okay=True, dir_okay=False),
-            callback=load_json_file,
+            callback=load_yaml_file,
         ),
         click.Option(
             ["--kafka-server"],
@@ -165,13 +166,13 @@ class EOKafkaCLITrigger(EOPFPluginCommandCLI):
 
     @staticmethod
     @async_cmd
-    async def callback_function(json_data_file: dict[str, Any], kafka_server: str, kafka_topic: str) -> None:
+    async def callback_function(yaml_data_file: dict[str, Any], kafka_server: str, kafka_topic: str) -> None:
         """Send the request to kafka service to triggers EOTrigger.run
 
         Parameters
         ----------
-        json_data_file: dict
-            json data used as payload
+        yaml_data_file: dict
+            yaml data used as payload
         kafka_server: str
             target services information
         kafka_topic: str
@@ -182,7 +183,7 @@ class EOKafkaCLITrigger(EOPFPluginCommandCLI):
         producer = AIOKafkaProducer(bootstrap_servers=kafka_server)
         await producer.start()
         try:
-            msg = await producer.send_and_wait(kafka_topic, json.dumps(json_data_file).encode())
+            msg = await producer.send_and_wait(kafka_topic, yaml.dump(yaml_data_file).encode())
         finally:
             await producer.stop()
         click.echo(f"{msg}")

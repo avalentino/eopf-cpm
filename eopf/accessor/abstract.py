@@ -243,7 +243,7 @@ class EOAccessor(MutableMapping[str, Any]):
     def strip_config(conf: dict[str, Any]) -> dict[str, Any]:
         """
         Remove from this config any elements that can be handled at access time
-        for exemple the target_type in meme_map can be modified at access time
+        for example the target_type in meme_map can be modified at access time
 
         """
         return conf

@@ -114,7 +114,7 @@ class XMLAnglesAccessor(EOAccessor):
             detectors_set = set()
             bands_set = set()
             max_shape: Any = (-1, -1)
-            # Recover informations about each element in xpath's output (bandId, detectorId, data)
+            # Recover information about each element in xpath's output (bandId, detectorId, data)
             for element in xpath_result:
                 # Get bandId and detectorID from parentID (i.e azimuth / zenith)
                 parent_node = element.getparent().getparent().attrib

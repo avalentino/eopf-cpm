@@ -1,7 +1,7 @@
 import errno
 import glob
 import os
-from pathlib import Path, PurePath
+from pathlib import PurePath
 from typing import TYPE_CHECKING, Any, Dict, Iterator, MutableMapping
 
 import numpy as np
@@ -10,6 +10,7 @@ from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus, EOAccessor
 from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap, MultipleFileMemMap
 from eopf.common.constants import OpeningMode
+from eopf.common.file_utils import AnyPath, exists, is_file
 from eopf.exceptions.errors import (
     AccessorError,
     AccessorInvalidMappingParameters,
@@ -30,7 +31,14 @@ if TYPE_CHECKING:  # pragma: no cover
 class MemMapAccessor(EOAccessor):
     def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__(url)
-        url = next(glob.iglob(url), url)
+
+        sep_splitted_url = url.split("/")
+
+        file_regex = sep_splitted_url[-1]
+        product_path = "/".join(sep_splitted_url[:-1])
+        possible_path = AnyPath(product_path).find(file_regex)
+        if len(possible_path) > 0:
+            url = possible_path[0].path
 
         try:
             self._primary_header_length_bytes = kwargs["primary_header_length_bytes"]
@@ -59,7 +67,7 @@ class MemMapAccessor(EOAccessor):
         if self._status == AccessorStatus.OPEN:
             return self
 
-        if mode == OpeningMode.OPEN and not os.path.isfile(self.url):
+        if mode == OpeningMode.OPEN and not is_file(self.url):
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
         super().open(mode=mode)
@@ -188,7 +196,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
         for url in self._urls:
-            if mode == OpeningMode.OPEN and not os.path.isfile(url):
+            if mode == OpeningMode.OPEN and not is_file(url):
                 raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), url)
         super().open(mode=mode)
         if mode == OpeningMode.OPEN:
@@ -302,7 +310,7 @@ class FixedMemMapAccessor(EOAccessor):
         if self._status == AccessorStatus.OPEN:
             return self
 
-        if mode == OpeningMode.OPEN and not os.path.isfile(self.url):
+        if mode == OpeningMode.OPEN and not is_file(self.url):
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
         super().open(mode=mode)
@@ -423,8 +431,13 @@ class DatAttr:
 
             # determine the file matching the regex from the product
             # we only consider the first match, the regex should be specific enough
-            file_path_regex = str(Path(product_path).joinpath(self._file_regex))
-            self._file_path = next(glob.iglob(file_path_regex), "null")
+            from eopf.common.file_utils import AnyPath
+
+            possible_paths = AnyPath(url=product_path).find(self._file_regex)
+            if len(possible_paths) > 0:
+                self._file_path = possible_paths[0].path
+            else:
+                self._file_path = "null"
 
             self._slice = slice(*literal_eval(slice_tuple))
             self._dtype = types_mapping[dtype]
@@ -459,7 +472,6 @@ class DatAttr:
 @EOAccessorFactory.register_accessor("MemMapToAttrAccessor")
 class MemMapToAttrAccessor(EOAccessor):
     DAT_FILE_IDENTIFIER = ".dat"
-    ATTR_PATH_DELIMITER = "/"
     MANDATORY_CONFIG_PARAMS = [
         "mapping",
         "types_mapping",
@@ -485,7 +497,7 @@ class MemMapToAttrAccessor(EOAccessor):
 
         # check the existence of the product when reading
         if mode == OpeningMode.OPEN:
-            if not Path(self.url).exists():
+            if not exists(self.url):
                 raise IOError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
             else:
                 super().open(mode=mode)

@@ -25,7 +25,7 @@ These algorithm should not be tied to dask and should be able to be executed in 
 The apply signature is meant to be compatible with the map_block and map_overlap functions of dask for easier integration if needed
 but some algorithms might not be dask compatible by essence.
 
-If an overlap is needed it is the caller that is in charge of defining it and to provides the informations of the overlap in the arguments (kwargs)
+If an overlap is needed it is the caller that is in charge of defining it and to provides the information of the overlap in the arguments (kwargs)
 
 Generic Abstract EOProcessingUnit
 ---------------------------------

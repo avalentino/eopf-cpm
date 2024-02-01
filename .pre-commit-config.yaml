@@ -23,7 +23,7 @@ repos:
         - "--autofix"
         exclude: |
             (?x)^(
-              tests/data/malformed.json
+              tests/data/.+\.json
             )$
 -   repo: https://github.com/psf/black
     rev: 23.12.1

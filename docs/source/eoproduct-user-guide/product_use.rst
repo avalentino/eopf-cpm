@@ -165,6 +165,7 @@ The group coordinates is so called because all its variables can be associated t
     #check if lat/lon are now becoming coordinates of oa02_radiance
     print(f"oa02_radiance.coordinates_dict :\n\t {oa02_radiance.coordinates_dict}" )
 
+
 | **Adding/Retrieving EOVariables using short_names**
 
 The EOPF-CPM framework has a mechanism based on short names that makes it easy to retrieve and write EOProduct variables.

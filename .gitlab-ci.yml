@@ -436,7 +436,7 @@ pages:
     - JSON_VERSIONS=`jq --compact-output '[ .[].version ]' packages.json`
     # The pipe operator eases defining the json string below
     - |
-      jq --null-input --argjson jqversions "${JSON_VERSIONS}" --from-file <(echo '[$jqversions[] as $version | {"version":$version,"url": ("https://sde.pages.eopf.copernicus.eu/sde/" + $version + "/")}]') > public/versions.json
+      jq --null-input --argjson jqversions "${JSON_VERSIONS}" --from-file <(echo '[$jqversions[] as $version | {"version":$version,"url": ("https://cpm.pages.eopf.copernicus.eu/eopf-cpm/" + $version + "/")}]') > public/versions.json
   artifacts:
     paths:
       - public

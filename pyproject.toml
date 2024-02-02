@@ -121,6 +121,8 @@ doc = [
     "nbsphinx == 0.9.1",
     "eopf[notebook]",
     "eopf[cluster-plugin]",
+    "mdutils == 1.6.0",
+    "tomark == 0.1.4",
 ]
 complexity = [
     "xenon ==0.9.1"

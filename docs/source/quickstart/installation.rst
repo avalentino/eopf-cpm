@@ -148,7 +148,7 @@ Once your virtual environment is created and activated, you can now install the 
 Installation by cloning the EOPF-CPM GitLab repository
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-- Clone the gitlab repository:
+- Clone the GitLab repository:
 
   .. code-block:: bash
 

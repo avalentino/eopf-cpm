@@ -216,8 +216,8 @@ Installation by cloning the EOPF-CPM GitLab repository
   You can find all the other tags in the ``pyproject.toml`` file.
 
 
-Check your installation:
-^^^^^^^^^^^^^^^^^^^^^^^^
+Check your installation
+^^^^^^^^^^^^^^^^^^^^^^^
 
 To check that your installation was successful, let's try an eopf-cpm import:
   - Launch a Python console by typing the following in your cmd:

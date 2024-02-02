@@ -31,8 +31,8 @@ If both source / target interact with S3 bucket, than the structure must be pass
     from eopf.store.safe import EOSafeStore
     from eopf.store.zarr import EOZarrStore
     from eopf.store.conveniences import convert
-    safe_store = EOSafeStore('s3::path/to/safe')
-    zarr_store = EOZarrStore('s3::path/to/zarr')
+    safe_store = EOSafeStore('s3:path/to/safe')
+    zarr_store = EOZarrStore('s3:path/to/zarr')
     convert(safe_store, zarr_store, source_kwargs=S3_CONFIG, target_kwargs=S3_CONFIG)
 
 Aside from connection credentials, user can define custom parameters for stores that write product.
@@ -43,8 +43,8 @@ Aside from connection credentials, user can define custom parameters for stores 
     from eopf.store.safe import EOSafeStore
     from eopf.store.zarr import EOZarrStore
     from eopf.store.conveniences import convert
-    safe_store = EOSafeStore('s3::path/to/safe')
-    zarr_store = EOZarrStore('s3::path/to/zarr')
+    safe_store = EOSafeStore('s3:path/to/safe')
+    zarr_store = EOZarrStore('s3:path/to/zarr')
     convert(safe_store, zarr_store, target_kwargs=S3_CONFIG)
 
 By default EOPF-CPM use the following configurations for writing stores:

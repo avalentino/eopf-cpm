@@ -85,9 +85,10 @@ def eopf_breakpoint_decorator(
 
     * break_mode: BreakMode
         indicate the current break mode (the data should be write or retrieve ?)
-    * storage_dict: dict[ id, ( uri, stor_params)] for each output id provides the uri (where to read / write)
+    * storage_dict: dict[ id, dict[ "storage": uri, "store_params" : stor_params]]
+        for each output id provides the uri (where to read / write)
         and store_params parameters to open the target file.
-        for example { "l1a" : ("/data/l1a.zarr",{}) }
+        for example { "l1a" : {"uri" : "/data/l1a.zarr"} }
 
     Parameters
     ----------
@@ -111,11 +112,11 @@ def eopf_breakpoint_decorator(
     >>> from eopf.product import EOGroup, EOProduct
     >>> from eopf.product.conveniences import init_product
     >>> @eopf_breakpoint_decorator
-    ... def my_function(groups: list[EOGroup]) -> EOProduct:
+    ... def my_function(groups: list[EOGroup]) -> dict[str,EOProduct]:
     ...    product = init_product("new_product")
     ...    for group in groups:
     ...        product[group.name] = group
-    ...    return product
+    ...    return {"out": product}
     """
 
     def decorator(func_in: Callable[..., Any]) -> Callable[..., Any]:
@@ -206,15 +207,16 @@ def eopf_class_breakpoint_decorator(
     retrieve: Callable[..., Any] = __retrieve_product,
     write: Callable[..., Any] = __write_product,
 ) -> Callable[..., Any]:
-    """A decorator use to wrap the run method of a processing unit with break point mechanism
+    """
+    A decorator use to wrap the run method of a processing unit with break point mechanism
 
     After applying this decorator, the run wrapped method will take 3 additional named parameters:
 
     * break_mode: BreakMode
         indicate the current break mode (the data should be write or retrieve ?)
-    * storage_dict: dict[ id, ( uri, stor_params)] for each output id provides the uri (where to read / write)
-        and store_params parameters to open the target file.
-        for example { "l1a" : ("/data/l1a.zarr",{}) }
+    * storage_dict: dict[ id, dict[ "storage": uri, "store_params" : stor_params]] for each output id provides the uri
+      (where to read / write) and store_params parameters to open the target file.
+      for example { "l1a" : {"uri" : "/data/l1a.zarr"}
 
     Parameters
     ----------
@@ -223,7 +225,7 @@ def eopf_class_breakpoint_decorator(
     allowed_mode: list
         list of BreakMode that are allowed for this breakpoint (default: all)
     methods: Optional[list[str]]
-        list of methods name to wrap, if empty, all public methods and/or ``__call__`` method are wrapped
+        list of methods name to wrap, if empty, no methods are wrapped
     retrieve: callable
         callable used to retrieve the desire object, should return same object type as the wrapped method
         or None if object can't be retrieve

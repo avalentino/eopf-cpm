@@ -145,8 +145,8 @@ Once your virtual environment is created and activated, you can now install the 
    the following tutorial:  `Generate your personal API token  <https://sde.pages.eopf.copernicus.eu/sde/main/user-manual/gitlab-setup.html>`_
 
 
-Installation by cloning the gitlab repository:
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Installation by cloning the EOPF-CPM GitLab repository
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 - Clone the gitlab repository:
 

@@ -29,7 +29,6 @@ used in eopf-cpm, it's important to check that your OS allows this library to be
    For now, EOPF-CPM is not compatible with Windows Operating Systems because some Pypi Windows repositories do not contain
    sufficient dependencies (e.g. ecmwflibs).
 
-
 Necessary OS packages
 ---------------------
 
@@ -150,12 +149,6 @@ You can proceed with one of the following installations.
 Installation with pip package:
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Once your virtual environment is created and activated, you can now install the CPM library with all required dependencies using pip.
-
-#. First go to the eopf-cpm folder:
-
-   .. code-block:: bash
-
-      $ cd path/to/eopf-cpm/folder
 
 #. To install eopf-cpm, type the following:
 

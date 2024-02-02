@@ -1,0 +1,96 @@
+import json
+import os
+import os.path as osp
+
+import gitlab
+from dateutil import parser
+from mdutils.mdutils import MdUtils
+
+# Libraries to generate markdown content
+from tomark import Tomark
+
+
+def gitlab_issue_to_json(your_gitlab_token: str, json_path: str):
+    """
+    Retrieve information on the different releases of cpm to build the changelog file
+
+    Parameters
+    ----------
+
+    Returns
+    ---------
+    """
+    # Dictionary with all issues per milestone
+    all_issues = {}
+
+    # Connection
+    # private token or personal token authentication (self-hosted GitLab instance)
+    gl = gitlab.Gitlab(url="https://gitlab.eopf.copernicus.eu", private_token=your_gitlab_token)
+
+    # Get the right project from the list of eopf projects
+    project = gl.projects.get(14)
+
+    # Get all possible milestones from the project
+    datetime_list = [
+        parser.parse(milestone.attributes["released_at"]).strftime("%d/%m/%Y")
+        for milestone in project.releases.list(get_all=True)
+    ]
+
+    milestone_list = zip(
+        [milestone.attributes["name"] for milestone in project.releases.list(get_all=True)],
+        datetime_list,
+    )
+
+    # Fill the json file with the information of each milestone
+    for milestone_info in list(milestone_list):
+        milestone_name, milestone_date = milestone_info[0], milestone_info[1]
+        closed_issues = project.issues.list(state="closed", milestone=milestone_name)
+        open_issues = project.issues.list(state="opened", milestone=milestone_name)
+        all_issues[milestone_name] = {
+            "release_date": milestone_date,
+            "issues": [
+                {
+                    "id": x.attributes["iid"],
+                    "state": x.attributes["state"],
+                    "title": x.attributes["title"],
+                }
+                for x in closed_issues + open_issues
+            ],
+        }
+
+    # Write the final dirctionary to a Python file
+    with open(json_path, "w") as fp:
+        json.dump(all_issues, fp)
+
+
+def generate_markdown_from_json(json_input_path: str, markdown_path: str) -> Tomark.table:
+    # Genrerate the markdown file from the json data
+    with open(json_input_path) as json_file:
+        issue_dict = json.load(json_file)
+
+        # Generate the structure of our markdown file
+        mdFile = MdUtils(file_name=markdown_path, title="Markdown File Example")
+        mdFile.new_paragraph("All notable changes to the EOPF-CPM are documented in this file. \n\n")
+
+        for milestone, content in issue_dict.items():
+            mdFile.new_header(level=1, title="Milestone " + milestone + " - " + content["release_date"])
+            if len(content["issues"]) != 0:
+                mdFile.new_paragraph(Tomark.table(content["issues"]))
+            mdFile.write("\n\n")
+
+        mdFile.create_md_file()
+
+
+if __name__ == "__main__":
+    # Input variables
+    your_gitlab_token = os.getenv("your_eopf_gitlab_token")  # Replace this string with your gitlab token
+    cpm_project_id = 14
+    PATH_TO_CHANGELOG_DATA = "/home/mcolinde/Documents/DPR/CPM/eopf-cpm/docs/source/changelog_files"
+    # osp.abspath(os.path.join(os.getcwd()))
+    json_path = osp.join(PATH_TO_CHANGELOG_DATA, "changelog_content.json")
+    markdown_path = osp.join(PATH_TO_CHANGELOG_DATA, "changelog.md")
+    # Generate json data from the gitlab cpm project
+    gitlab_issue_to_json(your_gitlab_token, json_path)
+
+    # Generate markdown file from json data
+    generate_markdown_from_json(json_path, markdown_path)

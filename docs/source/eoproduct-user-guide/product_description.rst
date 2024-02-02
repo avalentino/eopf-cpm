@@ -10,7 +10,7 @@ and Sentinel-3 (Land) missions products. It  allows, in combination with other C
 store in parallel products from/to multiple storage systems (S3, POSIX …) and using different storage formats
 (``Zarr``, ``NetCDF4/HDF5``, Cloud Optimised ``GeoTIFF``, ``SAFE``).
 
-.. warning::
+.. note::
 
    The main storage format supported by products is the ``Zarr`` format, however some products also support ``NetCDF/HDF5`` and ``COG`` format:
    Please consult section  :ref:`supported_formats` to access the list of supported formats for each product.

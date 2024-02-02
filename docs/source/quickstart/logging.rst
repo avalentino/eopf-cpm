@@ -86,7 +86,7 @@ The default folder is ``<eopf_cpm_install_folder>/logging/conf/``.
     (see :ref:`configuration` to create and edit EOPF configuration).
     If your configuration contains the "logging_folder" parameter, this one will prevail on the default folder.
 
-  .. warning::
+  .. note::
 
     The default logging folder can be overriden to any folder you want but it has to contain at least one configuration file.
 

@@ -207,7 +207,7 @@ Installation by cloning the EOPF-CPM GitLab repository
   * **cluster-plugin**: install packages for managed dask cluster to run test
 
 
-  You can combine several tags, as on the example below:
+  You can combine several tags, as in the example below:
 
   .. code-block:: bash
 

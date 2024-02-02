@@ -344,7 +344,7 @@ def test_load_product(dask_context, input_path):
             lazy_fixture("S3SLSFRP_ZIP"), lazy_fixture("S3SLSFRP_MAPPING"), ".zarr", EOZarrStore, 0,
             {"delayed_writing": True},
         ),
-        (lazy_fixture("S3SLSFRPZIP"), lazy_fixture("S3SLSFRP_MAPPING"), ".nc", EONetCDFStore, 0, {}),
+        (lazy_fixture("S3SLSFRP_ZIP"), lazy_fixture("S3SLSFRP_MAPPING"), ".nc", EONetCDFStore, 0, {}),
         # S3_SL_2_LST product type conversions
         (
             lazy_fixture("S3_SL_2_LST_ZIP"), lazy_fixture("S3_SL_2_LST_MAPPING"), ".zarr", EOZarrStore, 0,

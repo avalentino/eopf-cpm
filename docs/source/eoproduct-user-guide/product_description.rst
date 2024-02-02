@@ -6,7 +6,7 @@ WHAT IS AN EOPRODUCT
 
 The purpose of the :py:class:`~eopf.product.eo_product.EOProduct` class is to provide a generic data interface.
 It has been particularly used for the homogeneity of the Copernicus Sentinel-1, Sentinel-2
-and Sentinel-3 (Land) missions products. It  allows, in combination with other CPM components, to load, update and
+and Sentinel-3 (Land) missions products. It  allows, in combination with other eopf-cpm components, to load, update and
 store in parallel products from/to multiple storage systems (S3, POSIX …) and using different storage formats
 (``Zarr``, ``NetCDF4/HDF5``, Cloud Optimised ``GeoTIFF``, ``SAFE``).
 

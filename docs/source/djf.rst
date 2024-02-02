@@ -17,12 +17,12 @@ Design justification file
 =========================
 
 The Design justification file (DJF) includes analysis and trade-offs performed during the design
-and implementation of the EOPF CPM.
+and implementation of the eopf-cpm.
 
 Usage of :code:`pip`
 --------------------
 
-`pip <https://docs.python.org/3/installing/index.html>`_ has been chosen for the EOPF CPM
+`pip <https://docs.python.org/3/installing/index.html>`_ has been chosen for the eopf-cpm
 as it is the default Python package manager.
 
 It is also compatible with most other Python ecosystems.
@@ -31,7 +31,7 @@ Pinned dependency versions
 --------------------------
 
 :code:`pip` can be used to create `repeatable installs  <https://pip.pypa.io/en/stable/topics/repeatable-installs/#repeatable-installs>`_.
-This approach have been chosen for the EOPF CPM to assure a common set of dependencies for the
+This approach have been chosen for the eopf-cpm to assure a common set of dependencies for the
 EO data processors developed in the scope of the Data Processors Re-engineering project.
 
 A REDIGER
@@ -49,7 +49,7 @@ https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/252
 
 --------- Meeting Alexandru
 
-- Advantages of using CPMs
+- Advantages of using eopf-cpms
 
 - Define general ideas of the design
 

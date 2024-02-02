@@ -1,7 +1,7 @@
 .. _dask:
 
 ######################
-Use Dask with EOPF-CPM
+Use Dask with eopf-cpm
 ######################
 
 

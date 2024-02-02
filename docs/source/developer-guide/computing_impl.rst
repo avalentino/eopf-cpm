@@ -1,6 +1,6 @@
 .. _computing_impl:
 
-How to develop a new processor based on EOPF-CPM
+How to develop a new processor based on eopf-cpm
 ================================================
 
 Here's a reminder of the structure of a processor:
@@ -11,7 +11,7 @@ Here's a reminder of the structure of a processor:
     :align: center
     :alt: eopf.product module
 
-    Architecture of an EOPF-CPM processor
+    Architecture of an eopf-cpm processor
 
 The main steps to build a processor are:
 

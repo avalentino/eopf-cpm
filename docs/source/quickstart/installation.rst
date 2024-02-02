@@ -1,7 +1,7 @@
 .. _installation:
 
 #########################
-How to install EOPF-CPM ?
+How to install eopf-cpm ?
 #########################
 
 
@@ -10,7 +10,7 @@ Requirements
 
 .. note::
 
-    To install the last version of eopf (cpm |version| or bigger), you have to use:
+    To install the last version of eopf-cpm (|version| or bigger), you have to use:
 
     * python |python_supported_version| supported (python |python_tested_version| tested)
     * pip |pip_supported_version| or higher (``$ pip install -U pip`` to update `pip <https://pypi.org/project/pip/>`_)
@@ -19,14 +19,14 @@ Requirements
 Supported Operating Systems
 ---------------------------
 
-EOPF-CPM was developped and tested on the "Ubuntu 22.04" Operating System.
+eopf-cpm was developped and tested on the "Ubuntu 22.04" Operating System.
 You can install eopf-cpm on any Debian based Operating System that can install Python and pip packages.
 However, as the rasterio is the most restrictive library
 used in eopf-cpm, it's important to check that your OS allows this library to be installed.
 
 .. note::
 
-   For now, EOPF-CPM is not compatible with Windows Operating Systems because some Pypi Windows repositories do not contain
+   For now, eopf-cpm is not compatible with Windows Operating Systems because some Pypi Windows repositories do not contain
    sufficient dependencies (e.g. ecmwflibs).
 
 Necessary OS packages
@@ -49,7 +49,7 @@ the section below. However, if you want to install eopf-cpm with a virtual envir
 Get Docker image
 ----------------
 
-EOPF-CPM also provides docker images with the eopf-cpm library already installed. You can download the the eopf-cpm image from the
+eopf-cpm also provides docker images with the eopf-cpm library already installed. You can download the the eopf-cpm image from the
 `Docker registry  <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/container_registry/28>`_
 
 with the following steps:
@@ -114,14 +114,12 @@ Let's now create a virtual environment using venv.
 
    .. code-block:: bash
 
-      $ source env/bin/activate
+      $ source cpm_env/bin/activate
 
    (if you want to deactivate your environment, type 'deactivate')
 
--------------------------------
 
-
-Install EOFP-CPM
+Install eopf-cpm
 ----------------
 
 There are two ways to install eopf-cpm:
@@ -131,9 +129,9 @@ There are two ways to install eopf-cpm:
 
 You can proceed with one of the following installations.
 
-Installation with the pip package:
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Once your virtual environment is created and activated, you can now install the CPM library with all required dependencies using pip.
+Installation with the pip package
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Once your virtual environment is created and activated, you can now install the eopf-cpm library with all required dependencies using pip.
 
 #. To install eopf-cpm, type the following:
 
@@ -145,7 +143,7 @@ Once your virtual environment is created and activated, you can now install the 
    the following tutorial:  `Generate your personal API token  <https://sde.pages.eopf.copernicus.eu/sde/main/user-manual/gitlab-setup.html>`_
 
 
-Installation by cloning the EOPF-CPM GitLab repository
+Installation by cloning the eopf-cpm GitLab repository
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 - Clone the GitLab repository:
@@ -166,6 +164,12 @@ Installation by cloning the EOPF-CPM GitLab repository
   .. code-block:: bash
 
       $ cd path/to/the/cloned/eopf-cpm/repo
+
+- Activate your previously created virtual environment:
+  
+  .. code-block:: bash
+
+      $ source cpm_env/bin/activate
 
 - To install eopf-cpm with the minimum dependencies, use the following command :
 

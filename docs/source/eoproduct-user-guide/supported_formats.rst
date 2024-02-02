@@ -4,7 +4,7 @@
 Supported products formats
 ==========================
 
-    EOPF-CPM currently supports reading (R) and writing (W) the following legacy products, via EOSafeStore.
+    eopf-cpm currently supports reading (R) and writing (W) the following legacy products, via EOSafeStore.
 
     Moreover, reading and writing capabilities are also available for the other EOStores from/to their respective formats.
 
@@ -99,4 +99,4 @@ Supported products formats
     ========================  ===============  =============  ===============  ============
 
 
-    EOPF-CPM does not support EOCogStore and EONetCDFStore conversion to any other EOStores.
+    eopf-cpm does not support EOCogStore and EONetCDFStore conversion to any other EOStores.

@@ -159,7 +159,7 @@ version = __version__  # eop-cpm version
 release = "1.5.1"
 
 # More variables
-python_supported_version = sys.version
+python_supported_version = sys.version.split(' ')[0]
 python_name_and_supported_version = "python=" + python_supported_version
 python_tested_version = "3.11.4"
 pip_supported_version = "23.3.1"

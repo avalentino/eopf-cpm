@@ -11,8 +11,8 @@ examples that describe how to use the basic functionalities of the eopf-cpm fram
    :maxdepth: 1
    :caption: Quickstart
 
-   What is EOPF-CPM ? <overview>
-   How to install EOPF-CPM ? <installation>
-   How to configure EOPF-CPM  ?  <configuration>
-   How to configure logging for EOPF-CPM ? <logging>
+   What is eopf-cpm ? <overview>
+   How to install eopf-cpm ? <installation>
+   How to configure eopf-cpm  ?  <configuration>
+   How to configure logging for eopf-cpm ? <logging>
    Quick start with the code <start-with-code>

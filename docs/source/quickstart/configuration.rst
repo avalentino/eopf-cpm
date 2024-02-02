@@ -3,16 +3,16 @@
 
 
 ###############################
-How to configure the EOPF CPM ?
+How to configure the eopf-cpm ?
 ###############################
 
-Before you can use EOPF-CPM's functionalities, it is important to set up the tool's configuration.
+Before you can use eopf-cpm's functionalities, it is important to set up the tool's configuration.
 
 The main steps are:
 
 #. Create/edit your configuration files
-#. Use your EOPF-CPM configuration
-#. Clear your EOPF-CPM configuration
+#. Use your eopf-cpm configuration
+#. Clear your eopf-cpm configuration
 #. Use example
 
 Before starting, define the necessary import and variables:
@@ -44,7 +44,7 @@ Here are some examples of parameters you can find in a configuation file:
 - Dask parameters to connect to a remote cluster (:ref:`dask`)
 - Technical parameters (specific to the product or processor)
 
-EOPF-CPM provides a default configuration file located in path ``<eopf_cpm_install_folder>/config/default/eopf.toml`` that will be
+eopf-cpm provides a default configuration file located in path ``<eopf_cpm_install_folder>/config/default/eopf.toml`` that will be
 automatically loaded. This is what the file looks like::
 
     # Example TOML Configuration File
@@ -193,7 +193,7 @@ specific file. To do this, apply the following steps:
      # Edit with the path to your secret file
      EOConfiguration().load_secret_file(osp.join(PATH_TO_YOUR_CONFIG_FILES, "secrets.json"))
 
-  Your secrets information are now loaded in EOPF-CPM configuration.
+  Your secrets information are now loaded in eopf-cpm configuration.
 
 - You can then retrieve this configuration parameters by calling the following in your Python code:
 
@@ -202,7 +202,7 @@ specific file. To do this, apply the following steps:
      EOConfiguration().secrets("common")
 
 
-Use your EOPF-CPM configuration
+Use your eopf-cpm configuration
 --------------------------------
 
 Once you imported the :py:class:`~eopf.config.config.EOConfiguration` singleton and loaded your new configuration file, let's use the
@@ -296,7 +296,7 @@ The list of requested mandatory and optional configuration parameters can be exp
    EOConfiguration().export_list_of_requested("my_eopf_config_param_list.toml")
 
 
-Clear your EOPF-CPM configuration
+Clear your eopf-cpm configuration
 ---------------------------------
 
 There are two different ways to clean the configuration:

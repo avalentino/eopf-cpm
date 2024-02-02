@@ -12,7 +12,7 @@ Scaling: Chargement en mémoire d'integer pour les données, et dès qu'elles ne
 How to handle scaling and masking on an EOProduct
 ==================================================
 
-EOPF-CPM provide a mechanism that allow users to apply a scaling (i.e., scaling and offsetting) and masking on a EOVariable.
+eopf-cpm provide a mechanism that allow users to apply a scaling (i.e., scaling and offsetting) and masking on a EOVariable.
 
 * :py:func:`~eopf.product.EOVariable.scale ` function that performs scaling
 * :py:func:`~eopf.product.EOVariable.unscale` function that perform un-scaling

@@ -13,7 +13,7 @@ The :py:class:`~eopf.product.eo_variable.EOVariable` is designed to be compliant
 EOVariables and Dask arrays
 ---------------------------
 
-EOPF-CPM uses Dask_, a flexible library for parallel computing in Python.
+eopf-cpm uses Dask_, a flexible library for parallel computing in Python.
 :py:class:`~eopf.product.eo_variable.EOVariable` data container is also a
 Dask array which is organised in chunks, smaller data blocks.
 These chunks are key to Dask parallel and distributed computing.

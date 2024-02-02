@@ -170,7 +170,7 @@ The group coordinates is so called because all its variables can be associated t
 .. _product_use:
 
 
-The EOPF-CPM framework has a mechanism based on short names that makes it easy to retrieve and write EOProduct variables.
+The eopf-cpm framework has a mechanism based on short names that makes it easy to retrieve and write EOProduct variables.
 This mechanism works thanks to the system of configuration files defining the EOProducts structures,
 each EOProduct tagged with its STAC attribute "eopf:type" has its own structure with groups, subgroups and the variables definitions,
 so the short names are introduced like keywords to facilitate referencing paths towards these variables.
@@ -178,7 +178,7 @@ so the short names are introduced like keywords to facilitate referencing paths 
 .. jupyter-execute::
 
     from eopf.product import EOVariable
-    # The OLCI L1 product is supported by EOPF-CPM,
+    # The OLCI L1 product is supported by eopf-cpm,
     # so we can provide a product type and start using the short name facility.
     olci_l1.attrs["eopf:type"] = "S3_OL_1_EFR"
     # adding a new variable using short_names
@@ -193,7 +193,7 @@ defined in a similar way as the "eopf:type" attribute defined before via the att
 .. jupyter-execute::
 
     from eopf.product import EOVariable
-    # The OLCI L1 product is supported by EOPF-CPM,
+    # The OLCI L1 product is supported by eopf-cpm,
     olci_l1.attrs["eopf:type"] = "S3_OL_1_EFR"
     olci_l1.attrs["bbox"] = [52.455, 3.16201, 39.5462, 23.1664]
     olci_l1.attrs["id"] = olci_l1.name.split('.zarr')[0]

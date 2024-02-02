@@ -2,17 +2,17 @@
 
 
 ##################
-What is EOPF-CPM ?
+What is eopf-cpm ?
 ##################
 
-The **EOPF Core Python Modules (EOPF-CPM)** is a Python library that provides all necessary tools to build satellite image
+The **EOPF Core Python Modules (eopf-cpm)** is a Python library that provides all necessary tools to build satellite image
 processors, and more particularly Level-0, Level-1 and Level-2 processors for instruments on-board of the Copernicus Sentinel-1,
 Sentinel-2, Sentinel-3 (Land) missions. More particularly, this library makes it possible to implement the various processors in
 a homogeneous way, using generic structures (classes) that are used to represent products (data from satellites) and to build the
 various blocks of a processor. Thus, this tool allows the user to easily manipulate products and implement and launch processors for
 these products.
 
-To better understand how EOPF-CPM works, let's look at the following diagram showing the overall CPM architecture:
+To better understand how eopf-cpm works, let's look at the following diagram showing the overall eopf-cpm architecture:
 
 .. figure:: ../_static/cpm_global_architecture.png
     :width: 600
@@ -20,14 +20,14 @@ To better understand how EOPF-CPM works, let's look at the following diagram sho
     :align: center
     :alt: eopf.product module
 
-    EOPF CPM global architecture
+    eopf-cpm global architecture
 
 
-Let' look at the main parts of EOPF-CPM described in this diagram:
+Let' look at the main parts of eopf-cpm described in this diagram:
 
-**Input data:** We first have two elements to provide in input of EOPF CPM:
+**Input data:** We first have two elements to provide in input of eopf-cpm:
 
-* **The legacy (SAFE) data:** raw format of a product sent by one of the Sentinel-1, 2 or 3 satellite. Once provided in input of EOPF-CPM,
+* **The legacy (SAFE) data:** raw format of a product sent by one of the Sentinel-1, 2 or 3 satellite. Once provided in input of eopf-cpm,
   this format will be converted to a new format called :py:class:`~eopf.product.eo_product.EOProduct`
 * **Mapping files:** these files are the link between the old format and the new one for our product: it mainly allows to do the mapping between
   variables of the old product and variables of the new one.
@@ -89,7 +89,7 @@ Various features used for the implementation of the processors. It includes:
   bucket,...
 
 - **Logging** (:py:mod:`eopf.logging`): allows to configure in one file a log format for specific functionalities of the cpm (e.g you can define
-  one log format for Dask processes, one for the processors, etc). EOPF-CPM logging also allows to easily manage log levels.
+  one log format for Dask processes, one for the processors, etc). eopf-cpm logging also allows to easily manage log levels.
 
 - **Tracing** (:py:mod:`eopf.tracing`): the tracing functionnality provides the progress of a task by displaying its percentage of completion.
   It also provides entry points for Prometheus which is a tool for monitoring the progress of a Dask process.

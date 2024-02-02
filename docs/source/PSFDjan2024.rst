@@ -214,7 +214,7 @@ CF Climate and Forecast
 
 COG Cloud Optimized GeoTIFF
 
-CPM Core Python Modules
+eopf-cpm Core Python Modules
 
 EOPF Earth Observation Processor Framework
 
@@ -888,7 +888,7 @@ The product type is the initial part of each Sentinel product file name
 as defined in the next section.
 
 The product type in the file name is linked to the corresponding json
-mapping data structure in the CPM.
+mapping data structure in the eopf-cpm.
 
 The product type is also available in the STAC discovery metadata eopf:type.
 
@@ -1239,7 +1239,7 @@ regarding what can be reproduced when converting from SAFE to EOPF and
 back to SAFE as not all details of the former metadata files are
 preserved.
 
-The supported conversions by the EOPF-CPM are:
+The supported conversions by the eopf-cpm are:
  - EOProduct to ZARR
  - EOProduct to SAFE
  - EOProduct to NCDF
@@ -1255,7 +1255,7 @@ The supported conversions by the EOPF-CPM are:
 
 Level-0 products in SAFE format are convertible to ZARR format only.
 
-Their conversion to any other format is not supported by the EOPF-CPM.
+Their conversion to any other format is not supported by the eopf-cpm.
 
  
 
@@ -1417,7 +1417,7 @@ For two-dimensional (n rows, m columns) arrays, the files are named
 
 The zarr format can store any EOProduct structure.
 
-The default compressor for zarr format used in EOPF-CPM is 
+The default compressor for zarr format used in eopf-cpm is 
 
 DEFAULT_COMPRESSOR = Blosc(cname='zstd', clevel=3, shuffle=BITSHUFFLE, blocksize=0)
 
@@ -1781,7 +1781,7 @@ above, converted from SAFE and preserved, is also preserved when
 converting back to SAFE.
 
 Note that the conversion of COG and NCDF formatted products back
-to SAFE or ZARR formats is not guaranteed by the EOPF CPM.
+to SAFE or ZARR formats is not guaranteed by the eopf-cpm.
 
 The conversion from SAFE to an external format of EOProduct like ZARR
 always uses an in-memory representation of EOProduct as intermediate
@@ -1866,13 +1866,13 @@ This is to be confirmed in the coming months.
 ##############################
 
 In the current data model, quicklooks are dropped in favour of functions
-within the EOPF-CPM software that can generate quicklooks easily from the 
+within the eopf-cpm software that can generate quicklooks easily from the 
 main data of an EOPF product. On the other hand, there currently is no
 product type-specific configuration for the generation of “good”
 quicklooks for each type as it partially is contained in the existing
 IPFs. There are two options to improve this:
 
-·       Either add product type-specific configurations to the EOPF-CPM
+·       Either add product type-specific configurations to the eopf-cpm
 software to generate “good” quicklooks, e.g. by selecting suitable band
 combinations.
 
@@ -1957,7 +1957,7 @@ metadata of EOProduct define a STAC [STAC] extension. Details
 are described in section 7.
 
 The details of each product type structure is also accessible in the
-gitlab documentation of the EOPF CPM.
+gitlab documentation of the eopf-cpm.
 
 5.1.1     Top-level structure and groups of EO products
 *******************************************************

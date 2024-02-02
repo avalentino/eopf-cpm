@@ -1,7 +1,7 @@
 .. _index:
 
 ####################################################################
-EOPF CPM: Earth Observation Platform framework for python developers
+eopf-cpm: Earth Observation Platform framework for python developers
 ####################################################################
 
 
@@ -45,11 +45,11 @@ Table of contents
 .. toctree::
    :maxdepth: 2
    :hidden:
-   :caption: For EOPF CPM contributors
+   :caption: For eopf-cpm contributors
 
    Contributing Guide <contributing>
 
 License
 -------
 
-EOPF CPM is available under the open source `Apache License`__.
+eopf-cpm is available under the open source `Apache License`__.

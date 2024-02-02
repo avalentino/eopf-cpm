@@ -1,10 +1,10 @@
 .. _convert:
 
 
-How to convert products using CPM
+How to convert products using eopf-cpm
 =================================
 
-EOPF-CPM provide a mechanism that allow users to convert legacy products to other accepted stores.
+eopf-cpm provide a mechanism that allow users to convert legacy products to other accepted stores.
 
 * :py:class:`~eopf.store.convert` Function that perform product conversion
 * :py:class:`~eopf.store.safe.EOSafeStore` Class that can read legacy SAFE products.
@@ -50,7 +50,7 @@ Aside from connection credentials, user can define custom parameters for stores 
     zarr_store = EOZarrStore('s3::path/to/zarr')
     convert(safe_store, zarr_store, target_kwargs=target_store_config)
 
-By default EOPF-CPM use the following configurations for writing stores:
+By default eopf-cpm use the following configurations for writing stores:
 
 EOZarrStore
 ~~~~~~~~~~~

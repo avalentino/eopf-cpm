@@ -5,7 +5,7 @@ EOProcessors Orchestration Guide
 ##################################
 
 In this orchestration guide, you will find detailed descriptions and
-examples that describe how to use orchestrate EOProcessor together using the Triggering CPM capabilities.
+examples that describe how to use orchestrate EOProcessor together using the Triggering eopf-cpm capabilities.
 
 .. toctree::
    :maxdepth: 2

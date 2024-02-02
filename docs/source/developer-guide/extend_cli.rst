@@ -4,7 +4,7 @@
 How to provide new cli command
 ==============================
 
-EOPF-CPM command is based on `click`_ and provide a simple way to extend it.
+eopf-cpm command is based on `click`_ and provide a simple way to extend it.
 
 Plugins Command or Group
 ------------------------

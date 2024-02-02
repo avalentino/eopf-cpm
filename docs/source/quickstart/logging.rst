@@ -2,12 +2,12 @@
 
 
 #######################################
-How to configure logging for EOPF-CPM ?
+How to configure logging for eopf-cpm ?
 #######################################
 
-EOPF-CPM users have the ability to dynamically define and map logging configurations through the
+eopf-cpm users have the ability to dynamically define and map logging configurations through the
 :py:class:`~eopf.logging.log.EOLogging`. Thus, a user can easily create loggers with particular options.
-EOPF-CPM provides 2 logging configurations *default.json* and *file.json*. Nevertheless, the user can provide
+eopf-cpm provides 2 logging configurations *default.json* and *file.json*. Nevertheless, the user can provide
 his own configuration. :py:class:`~eopf.logging.log.EOLogging` is available in the
 :py:mod:`eopf.logging` module.
 
@@ -51,7 +51,7 @@ Generate your logging configuration file
 Default logging configurations directory
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-EOPF-CPM provides a default logging configuration that you can find on path ``<eopf_cpm_install_folder>/logging/conf/default.json``.
+eopf-cpm provides a default logging configuration that you can find on path ``<eopf_cpm_install_folder>/logging/conf/default.json``.
 This default configuration is given as an example and can be used for developing purposes (you are free to modify and extend it as you please).
 However, it shall not be used in operational environment (as it just displays the log to *stdout*).
 
@@ -82,7 +82,7 @@ The default folder is ``<eopf_cpm_install_folder>/logging/conf/``.
        # Use this line only
        EOLogging().set_default_cfg_dir(osp.join(PATH_TO_EOPF_CPM, 'eopf', 'logging', 'conf'))
 
-  * Edit the ``logging__folder`` variable with the path that you want to use in your EOPF-CPM configuration file
+  * Edit the ``logging__folder`` variable with the path that you want to use in your eopf-cpm configuration file
     (see :ref:`configuration` to create and edit EOPF configuration).
     If your configuration contains the "logging_folder" parameter, this one will prevail on the default folder.
 
@@ -257,7 +257,7 @@ You can finally reset all registered logging configuration using:
 Logging with Dask
 -----------------
 
-If you want to use Dask logging with EOPF-CPM, please use the dask.yaml logging configuration file located on path
+If you want to use Dask logging with eopf-cpm, please use the dask.yaml logging configuration file located on path
 ``<eopf_cpm_install_folder>/logging/conf/dask.yaml``.
 To use this logging configuration, you have to copy the latter to the folder ``<eopf_cpm_install_folder>/config/daskconfig/``, or
 else where you store your Dask configuration files.

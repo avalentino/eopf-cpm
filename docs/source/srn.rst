@@ -27,14 +27,14 @@ Software release note
 Introduction
 ------------
 
-This section constitutes the Software release note (SRN) for the EOPF CPM, release
+This section constitutes the Software release note (SRN) for the eopf-cpm, release
 `1.5.0 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/1.5.0>`_,
 
 
 Software release overview
 -------------------------
 
-EOPF-CPM last release: `1.5.0 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/1.5.0>`_,
+eopf-cpm last release: `1.5.0 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/1.5.0>`_,
 
 If you want to access information on previous releases, please visit the
 `release page <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/releases>`_
@@ -85,7 +85,7 @@ In its current state, eopf-cpm has a few limitations:
 
 - It doesn't support all kinds of products. You can find the list of suppported products in the section
   :ref:`supported_formats`
-- EOPF-CPM is successfully executed on Debian based system (Ubuntu,Debian...). Other OS might not be compatible.
+- eopf-cpm is successfully executed on Debian based system (Ubuntu,Debian...). Other OS might not be compatible.
   We tested on Windows and the pip repository doesn't offer all the required dependencies, some manual install
   of the modules might be needed.
 

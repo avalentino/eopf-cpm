@@ -20,7 +20,9 @@
                 ]
             },
             "attributes": {
-                "long_name": "Pixel corners"
+                "long_name": "Pixel corners",
+                "short_name": "vertices",
+                "dimensions": "vertices"
             }
         },
         {
@@ -39,8 +41,10 @@
                 "long_name": "Aerosol optical thickness at 550 nm",
                 "valid_min": 0,
                 "valid_max": 254,
-                "_FillValue": 255,
-                "scale_factor": 0.004000000189989805
+                "fill_value": 255,
+                "scale_factor": 0.004000000189989805,
+                "short_name": "ag",
+                "dimensions": "latitude longitude"
             }
         },
         {
@@ -59,7 +63,9 @@
                 "units": "degrees_east",
                 "bounds": "lon_bnds",
                 "valid_min": -180.0,
-                "valid_max": 180.0
+                "valid_max": 180.0,
+                "short_name": "longitude_tp",
+                "dimensions": "longitude"
             }
         },
         {
@@ -78,7 +84,9 @@
                 "units": "degrees_north",
                 "bounds": "lat_bnds",
                 "valid_min": -56.0,
-                "valid_max": 75.0
+                "valid_max": 75.0,
+                "short_name": "latitude_tp",
+                "dimensions": "latitude"
             }
         },
         {
@@ -94,7 +102,9 @@
             },
             "attributes": {
                 "standard_name": "latitude_cell_boundaries",
-                "long_name": "latitude cell boundaries"
+                "long_name": "latitude cell boundaries",
+                "short_name": "lat_bnds_tp",
+                "dimensions": "latitude vertices"
             }
         },
         {
@@ -110,7 +120,9 @@
             },
             "attributes": {
                 "standard_name": "longitude_cell_boundaries",
-                "long_name": "longitude cell boundaries"
+                "long_name": "longitude cell boundaries",
+                "short_name": "lon_bnds_tp",
+                "dimensions": "longitude vertices"
             }
         },
         {
@@ -129,10 +141,10 @@
                 "long_name": "Surface reflectance for B0 channel",
                 "valid_min": 0,
                 "valid_max": 10000,
-                "wavelength": 450.0,
-                "bandwidth": 20.0,
-                "_FillValue": -10000,
-                "scale_factor": 9.999999747378752e-05
+                "fill_value": -10000,
+                "scale_factor": 9.999999747378752e-05,
+                "short_name": "b0",
+                "dimensions": "latitude longitude"
             }
         },
         {
@@ -151,7 +163,9 @@
                 "units": "degrees_east",
                 "bounds": "lon_bnds",
                 "valid_min": -180.0,
-                "valid_max": 180.0
+                "valid_max": 180.0,
+                "short_name": "longitude",
+                "dimensions": "longitude"
             }
         },
         {
@@ -170,7 +184,9 @@
                 "units": "degrees_north",
                 "bounds": "lat_bnds",
                 "valid_min": -56.0,
-                "valid_max": 75.0
+                "valid_max": 75.0,
+                "short_name": "latitude",
+                "dimensions": "latitude"
             }
         },
         {
@@ -186,7 +202,9 @@
             },
             "attributes": {
                 "standard_name": "latitude_cell_boundaries",
-                "long_name": "latitude cell boundaries"
+                "long_name": "latitude cell boundaries",
+                "short_name": "lat_bnds",
+                "dimensions": "latitude vertices"
             }
         },
         {
@@ -202,7 +220,9 @@
             },
             "attributes": {
                 "standard_name": "longitude_cell_boundaries",
-                "long_name": "longitude cell boundaries"
+                "long_name": "longitude cell boundaries",
+                "short_name": "lon_bnds",
+                "dimensions": "longitude vertices"
             }
         },
         {
@@ -221,10 +241,10 @@
                 "long_name": "Surface reflectance for B2 channel",
                 "valid_min": 0,
                 "valid_max": 10000,
-                "wavelength": 645.0,
-                "bandwidth": 35.0,
-                "_FillValue": -10000,
-                "scale_factor": 9.999999747378752e-05
+                "fill_value": -10000,
+                "scale_factor": 9.999999747378752e-05,
+                "short_name": "b2",
+                "dimensions": "latitude longitude"
             }
         },
         {
@@ -243,10 +263,10 @@
                 "long_name": "Surface reflectance for B3 channel",
                 "valid_min": 0,
                 "valid_max": 10000,
-                "wavelength": 835.0,
-                "bandwidth": 55.0,
-                "_FillValue": -10000,
-                "scale_factor": 9.999999747378752e-05
+                "fill_value": -10000,
+                "scale_factor": 9.999999747378752e-05,
+                "short_name": "b3",
+                "dimensions": "latitude longitude"
             }
         },
         {
@@ -265,10 +285,10 @@
                 "long_name": "Surface reflectance for MIR channel",
                 "valid_min": 0,
                 "valid_max": 10000,
-                "wavelength": 1665.0,
-                "bandwidth": 85.0,
-                "_FillValue": -10000,
-                "scale_factor": 9.999999747378752e-05
+                "fill_value": -10000,
+                "scale_factor": 9.999999747378752e-05,
+                "short_name": "mir",
+                "dimensions": "latitude longitude"
             }
         },
         {
@@ -288,8 +308,10 @@
                 "units": "atm.cm",
                 "valid_min": 0,
                 "valid_max": 254,
-                "_FillValue": 255,
-                "scale_factor": 0.004000000189989805
+                "fill_value": 255,
+                "scale_factor": 0.004000000189989805,
+                "short_name": "og",
+                "dimensions": "latitude longitude"
             }
         },
         {
@@ -309,8 +331,10 @@
                 "units": "degrees",
                 "valid_min": -120,
                 "valid_max": 120,
-                "_FillValue": -128,
-                "scale_factor": 1.5
+                "fill_value": -128,
+                "scale_factor": 1.5,
+                "short_name": "saa",
+                "dimensions": "latitude longitude"
             }
         },
         {
@@ -358,7 +382,9 @@
                     0
                 ],
                 "flag_meanings": "ag_saturated TOA_NDVI_saturated NDVI_saturated B0_good B2_good B3_good MIR_good land ice_or_snow cloud uncertain unfilled clear",
-                "_FillValue": 1
+                "fill_value": 1,
+                "short_name": "sm",
+                "dimensions": "latitude longitude"
             }
         },
         {
@@ -378,8 +404,10 @@
                 "units": "degrees",
                 "valid_min": 0,
                 "valid_max": 180,
-                "_FillValue": 255,
-                "scale_factor": 0.5
+                "fill_value": 255,
+                "scale_factor": 0.5,
+                "short_name": "sza",
+                "dimensions": "latitude longitude"
             }
         },
         {
@@ -399,8 +427,10 @@
                 "units": "degrees",
                 "valid_min": -120,
                 "valid_max": 120,
-                "_FillValue": -128,
-                "scale_factor": 1.5
+                "fill_value": -128,
+                "scale_factor": 1.5,
+                "short_name": "vaa",
+                "dimensions": "latitude longitude"
             }
         },
         {
@@ -420,8 +450,10 @@
                 "units": "degrees",
                 "valid_min": 0,
                 "valid_max": 180,
-                "_FillValue": 255,
-                "scale_factor": 0.5
+                "fill_value": 255,
+                "scale_factor": 0.5,
+                "short_name": "vza",
+                "dimensions": "latitude longitude"
             }
         },
         {
@@ -441,8 +473,10 @@
                 "units": "g cm-2",
                 "valid_min": 0,
                 "valid_max": 254,
-                "_FillValue": 255,
-                "scale_factor": 0.03999999910593033
+                "fill_value": 255,
+                "scale_factor": 0.03999999910593033,
+                "short_name": "wvg",
+                "dimensions": "latitude longitude"
             }
         },
         {
@@ -461,9 +495,11 @@
                 "long_name": "Normalized difference vegetation index, computed from surface reflectances",
                 "valid_min": 0,
                 "valid_max": 250,
-                "_FillValue": 255,
+                "fill_value": 255,
                 "scale_factor": 0.004000000189989805,
-                "add_offset": -0.07999999821186066
+                "add_offset": -0.07999999821186066,
+                "short_name": "ndvi",
+                "dimensions": "latitude longitude"
             }
         },
         {
@@ -482,9 +518,11 @@
                 "long_name": "Normalized difference vegetation index, computed from TOA reflectances",
                 "valid_min": 0,
                 "valid_max": 250,
-                "_FillValue": 255,
+                "fill_value": 255,
                 "scale_factor": 0.004000000189989805,
-                "add_offset": -0.07999999821186066
+                "add_offset": -0.07999999821186066,
+                "short_name": "toa_ndvi",
+                "dimensions": "latitude longitude"
             }
         },
         {
@@ -502,7 +540,9 @@
                 "standard_name": "time",
                 "long_name": "Synthesis time",
                 "units": "minutes since start_time",
-                "_FillValue": 4294967295
+                "fill_value": 4294967295,
+                "short_name": "tg",
+                "dimensions": "latitude longitude"
             }
         },
         {

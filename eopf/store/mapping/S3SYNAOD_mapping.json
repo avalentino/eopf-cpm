@@ -20,7 +20,9 @@
                 ]
             },
             "attributes": {
-                "long_name": ""
+                "long_name": "",
+                "short_name": "rows",
+                "dimensions": "rows"
             }
         },
         {
@@ -34,7 +36,9 @@
                 ]
             },
             "attributes": {
-                "long_name": ""
+                "long_name": "",
+                "short_name": "columns",
+                "dimensions": "columns"
             }
         },
         {
@@ -54,9 +58,11 @@
                 "valid_min": 0.0,
                 "valid_max": 4.0001,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "aod_440",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -75,9 +81,11 @@
                 "valid_min": 0.0,
                 "valid_max": 6.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "aod_440_uncertainty",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -97,9 +105,11 @@
                 "valid_min": 0.0,
                 "valid_max": 4.0001,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "aod_550",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -118,9 +128,11 @@
                 "valid_min": 0.0,
                 "valid_max": 6.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "aod_550_uncertainty",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -140,9 +152,11 @@
                 "valid_min": 0.0,
                 "valid_max": 4.0001,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "aod_670",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -161,9 +175,11 @@
                 "valid_min": 0.0,
                 "valid_max": 6.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "aod_670_uncertainty",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -183,9 +199,11 @@
                 "valid_min": 0.0,
                 "valid_max": 4.0001,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "aod_865",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -204,9 +222,11 @@
                 "valid_min": 0.0,
                 "valid_max": 6.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "aod_865_uncertainty",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -226,9 +246,11 @@
                 "valid_min": 0.0,
                 "valid_max": 4.0001,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "aod_1600",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -247,9 +269,11 @@
                 "valid_min": 0.0,
                 "valid_max": 6.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "aod_1600_uncertainty",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -269,9 +293,11 @@
                 "valid_min": 0.0,
                 "valid_max": 4.0001,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "aod_2250",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -290,9 +316,11 @@
                 "valid_min": 0.0,
                 "valid_max": 6.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "aod_2250_uncertainty",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -312,9 +340,11 @@
                 "valid_min": 0.0,
                 "valid_max": 4.0001,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "fm_aod550",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -334,9 +364,11 @@
                 "valid_min": -6.0,
                 "valid_max": 6.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": -32768,
+                "fill_value": -32768,
                 "scale_factor": 0.0002,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "ang550_865",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -356,9 +388,11 @@
                 "valid_min": 0.0,
                 "valid_max": 4.0001,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "d_aod550",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -378,9 +412,11 @@
                 "valid_min": 0.0,
                 "valid_max": 4.0001,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "aaod550",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -399,9 +435,11 @@
                 "valid_min": 0.0,
                 "valid_max": 1.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "ssa_440",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -419,12 +457,12 @@
                 "long_name": "Surface directional reflectance (BRF) at 440 nm",
                 "valid_min": 0.0,
                 "valid_max": 1.0,
-                "wavelength": 440.0,
-                "bandwidth": 10.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "surface_reflectance_440",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -443,9 +481,11 @@
                 "valid_min": 0.0,
                 "valid_max": 1.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "ssa_550",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -463,12 +503,12 @@
                 "long_name": "Surface directional reflectance (BRF) at 550 nm ",
                 "valid_min": 0.0,
                 "valid_max": 1.0,
-                "wavelength": 550.0,
-                "bandwidth": 20.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "surface_reflectance_550",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -487,9 +527,11 @@
                 "valid_min": 0.0,
                 "valid_max": 1.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "ssa_670",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -507,12 +549,12 @@
                 "long_name": "Surface directional reflectance (BRF) at 670 nm ",
                 "valid_min": 0.0,
                 "valid_max": 1.0,
-                "wavelength": 670.0,
-                "bandwidth": 20.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "surface_reflectance_670",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -531,9 +573,11 @@
                 "valid_min": 0.0,
                 "valid_max": 1.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "ssa_865",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -551,12 +595,12 @@
                 "long_name": "Surface directional reflectance (BRF) at 865 nm ",
                 "valid_min": 0.0,
                 "valid_max": 1.0,
-                "wavelength": 865.0,
-                "bandwidth": 20.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "surface_reflectance_865",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -575,9 +619,11 @@
                 "valid_min": 0.0,
                 "valid_max": 1.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "ssa_1600",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -595,12 +641,12 @@
                 "long_name": "Surface directional reflectance (BRF) at 1600 nm ",
                 "valid_min": 0.0,
                 "valid_max": 1.0,
-                "wavelength": 1600.0,
-                "bandwidth": 60.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "surface_reflectance_1600",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -619,9 +665,11 @@
                 "valid_min": 0.0,
                 "valid_max": 1.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "ssa_2250",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -639,12 +687,12 @@
                 "long_name": "Surface directional reflectance (BRF) at 2250 nm ",
                 "valid_min": 0.0,
                 "valid_max": 1.0,
-                "wavelength": 2250.0,
-                "bandwidth": 50.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "surface_reflectance_2250",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -661,7 +709,9 @@
                 "long_name": "Acquisition time of the sub-satellite point included in each line",
                 "standard_name": "time_reference_a",
                 "units": "microseconds since 2000-01-01T00:00:00Z",
-                "_FillValue": -9223372036854775808
+                "fill_value": -9223372036854775808,
+                "short_name": "time_reference_a",
+                "dimensions": "rows"
             }
         },
         {
@@ -681,7 +731,9 @@
                 "units": "degrees_north",
                 "valid_min": -90.0,
                 "valid_max": 90.0,
-                "_FillValue": -999.0
+                "fill_value": -999.0,
+                "short_name": "latitude",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -701,7 +753,9 @@
                 "units": "degrees_east",
                 "valid_min": -180.0,
                 "valid_max": 180.0,
-                "_FillValue": -999.0
+                "fill_value": -999.0,
+                "short_name": "longitude",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -721,7 +775,9 @@
                 "units": "degrees_north",
                 "valid_min": -90.0,
                 "valid_max": 90.0,
-                "_FillValue": -999.0
+                "fill_value": -999.0,
+                "short_name": "pixel_corner_latitude_corner_1",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -741,7 +797,9 @@
                 "units": "degrees_east",
                 "valid_min": -180.0,
                 "valid_max": 180.0,
-                "_FillValue": -999.0
+                "fill_value": -999.0,
+                "short_name": "pixel_corner_longitude_corner_1",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -761,7 +819,9 @@
                 "units": "degrees_north",
                 "valid_min": -90.0,
                 "valid_max": 90.0,
-                "_FillValue": -999.0
+                "fill_value": -999.0,
+                "short_name": "pixel_corner_latitude_corner_2",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -781,7 +841,9 @@
                 "units": "degrees_east",
                 "valid_min": -180.0,
                 "valid_max": 180.0,
-                "_FillValue": -999.0
+                "fill_value": -999.0,
+                "short_name": "pixel_corner_longitude_corner_2",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -801,7 +863,9 @@
                 "units": "degrees_north",
                 "valid_min": -90.0,
                 "valid_max": 90.0,
-                "_FillValue": -999.0
+                "fill_value": -999.0,
+                "short_name": "pixel_corner_latitude_corner_3",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -821,7 +885,9 @@
                 "units": "degrees_east",
                 "valid_min": -180.0,
                 "valid_max": 180.0,
-                "_FillValue": -999.0
+                "fill_value": -999.0,
+                "short_name": "pixel_corner_longitude_corner_3",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -841,7 +907,9 @@
                 "units": "degrees_north",
                 "valid_min": -90.0,
                 "valid_max": 90.0,
-                "_FillValue": -999.0
+                "fill_value": -999.0,
+                "short_name": "pixel_corner_latitude_corner_4",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -861,7 +929,9 @@
                 "units": "degrees_east",
                 "valid_min": -180.0,
                 "valid_max": 180.0,
-                "_FillValue": -999.0
+                "fill_value": -999.0,
+                "short_name": "pixel_corner_longitude_corner_4",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -882,9 +952,11 @@
                 "valid_min": 0.0,
                 "valid_max": 90.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.003,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "sun_zenith_nadir",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -905,9 +977,11 @@
                 "valid_min": 0.0,
                 "valid_max": 90.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.003,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "satellite_zenith_nadir",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -927,9 +1001,11 @@
                 "valid_min": 0.0,
                 "valid_max": 180.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.003,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "relative_azimuth_nadir",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -948,9 +1024,11 @@
                 "valid_min": 0.0,
                 "valid_max": 1.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "cloud_fraction_nadir",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -969,9 +1047,11 @@
                 "valid_min": 0.0,
                 "valid_max": 1.0,
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535,
+                "fill_value": 65535,
                 "scale_factor": 0.0001,
-                "add_offset": 0.0
+                "add_offset": 0.0,
+                "short_name": "cloud_fraction_oblique",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -1007,7 +1087,9 @@
                 ],
                 "flag_meanings": "land oblq_missing cloudy_n cloudy_o dual_view glint_n glint_o sdr_neg aod_zero fm_clim unc_failed invalid outlier low_ndvi clean_air_est high_sza",
                 "coordinates": "latitude, longitude",
-                "_FillValue": 65535
+                "fill_value": 65535,
+                "short_name": "aod_quality_flags",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -1036,7 +1118,9 @@
                     512
                 ],
                 "flag_meanings": "OLC_summary_saturated OLC_dubious OLC_sun_glint_risk OLC_cosmetic OLC_invalid OLC_bright OLC_tidal_region OLC_fresh_inland_water OLC_coastline OLC_land ",
-                "coordinates": "latitude, longitude"
+                "coordinates": "latitude, longitude",
+                "short_name": "ol_l1b_quality_flags",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -1075,7 +1159,9 @@
                     524288
                 ],
                 "flag_meanings": "SLN_summary_ISP_absent SLN_summary_pixel_absent SLN_summary_not_decompressed SLN_summary_no_signal SLN_summary_saturation SLN_summary_invalid_radiance SLN_summary_no_parameters SLN_summary_unfilled_pixel SLN_coastline SLN_ocean SLN_tidal SLN_land SLN_inland_water SLN_cosmetic SLN_day SLN_twilight SLN_sun_glint SLN_snow SLN_summary_cloud SLN_summary_pointing ",
-                "coordinates": "latitude, longitude"
+                "coordinates": "latitude, longitude",
+                "short_name": "sln_l1b_quality_flags",
+                "dimensions": "rows columns"
             }
         },
         {
@@ -1114,7 +1200,9 @@
                     524288
                 ],
                 "flag_meanings": "SLO_summary_ISP_absent SLO_summary_pixel_absent SLO_summary_not_decompressed SLO_summary_no_signal SLO_summary_saturation SLO_summary_invalid_radiance SLO_summary_no_parameters SLO_summary_unfilled_pixel SLO_coastline SLO_ocean SLO_tidal SLO_land SLO_inland_water SLO_cosmetic SLO_day SLO_twilight SLO_sun_glint SLO_snow SLO_summary_cloud SLO_summary_pointing ",
-                "coordinates": "latitude, longitude"
+                "coordinates": "latitude, longitude",
+                "short_name": "slo_l1b_quality_flags",
+                "dimensions": "rows columns"
             }
         },
         {

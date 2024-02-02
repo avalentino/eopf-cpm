@@ -33,7 +33,8 @@ product_types = {
     "S3_L2_SYN": "S3[A|B|C|D]_SY_2*",
     "S3_L0_SL": "S3[A|B|C|D]_SL_0*",
     "S3_L1_SL": "S3[A|B|C|D]_SL_1*",
-    "S3_L2_SL": "S3[A|B|C|D]_SL_2*",
+    "S3SLSFRP": "S3[A|B|C|D]_SL_2_FRP*",
+    "S3_L2_SL": "S3[A|B|C|D]_SL_2_LST*",
     "S3_L1_SR": "S3[A|B|C|D]_SR_1_SRA*",
     "S3_L2_SR": "S3[A|B|C|D]_SR_2_LAN*",
 }

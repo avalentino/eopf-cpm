@@ -1217,7 +1217,7 @@ preferred transfer format. The command to be used is :  
 
 .. code-block:: bash
 
-   zip -0 -R file.zarr.zip file.zarr
+   zip -0 -R product.zarr.zip product.zarr
 
 ·       An EOPF product item can be stored with all variables and the
 group hierarchy in a HDF5 file using the NetCDF4 convention. It is
@@ -1427,7 +1427,7 @@ S03OLCEFR_20200101T101517_0179_A053_T8F1.zarr.zip
 
 The zip file should be uncompressed for cloud access and contain the zarr files as shown below.
 
-Zip file store (beginning of the file listing) of a zarr-formatted Sentinel-3 OLCI L1B product:
+ZIP file store (beginning of the file listing) of a zarr-formatted Sentinel-3 OLCI L1B product:
 
 ::
 
@@ -1440,22 +1440,30 @@ Zip file store (beginning of the file listing) of a zarr-formatted Sentinel-3 OL
       154200  2022-01-19 11:00   .zattrs
            0  2022-01-19 11:00   coordinates/
           24  2022-01-19 11:00   coordinates/.zgroup
-           0  2022-01-19 11:00   coordinates/tiepoint_grid/
-          24  2022-01-19 11:00   coordinates/tiepoint_grid/.zgroup
-           0  2022-01-19 11:00   coordinates/tiepoint_grid/tp_longitude/
-      163744  2022-01-19 11:00   coordinates/tiepoint_grid/tp_longitude/1.1
-      162962  2022-01-19 11:00   coordinates/tiepoint_grid/tp_longitude/1.0
-         210  2022-01-19 11:00   coordinates/tiepoint_grid/tp_longitude/.zattrs
-         349  2022-01-19 11:00   coordinates/tiepoint_grid/tp_longitude/.zarray
-      164285  2022-01-19 11:00   coordinates/tiepoint_grid/tp_longitude/0.0
-      165459  2022-01-19 11:00   coordinates/tiepoint_grid/tp_longitude/0.1
-           0  2022-01-19 11:00   coordinates/tiepoint_grid/tp_latitude/
-      172051  2022-01-19 11:00   coordinates/tiepoint_grid/tp_latitude/1.1
+           0  2022-01-19 11:00   coordinates/tiepoint_subgrid/
+          24  2022-01-19 11:00   coordinates/tiepoint_subgrid/.zgroup
+           0  2022-01-19 11:00   coordinates/tiepoint_subgrid/tp_longitude/
+      163744  2022-01-19 11:00   coordinates/tiepoint_subgrid/tp_longitude/1.1
+      162962  2022-01-19 11:00   coordinates/tiepoint_subgrid/tp_longitude/1.0
+         210  2022-01-19 11:00   coordinates/tiepoint_subgrid/tp_longitude/.zattrs
+         349  2022-01-19 11:00   coordinates/tiepoint_subgrid/tp_longitude/.zarray
+      164285  2022-01-19 11:00   coordinates/tiepoint_subgrid/tp_longitude/0.0
+      165459  2022-01-19 11:00   coordinates/tiepoint_subgrid/tp_longitude/0.1
+           0  2022-01-19 11:00   coordinates/tiepoint_subgrid/tp_latitude/
+      172051  2022-01-19 11:00   coordinates/tiepoint_subgrid/tp_latitude/1.1
    ...
 
 
 The zip file store can be downloaded/transferred as a single file, and
-it can be read with the EOPF software without unpacking action.
+it can be read with the EOPF software without unpacking action. 
+However, for S3 storage, it is preferred to keep the zarr folder as it is. 
+Then the full zarr folder can be retrieved with the following command:
+
+.. code-block:: bash
+
+   s3cmd get –recursive product.zarr
+
+\ 
 
 4.5     NetCDF4/HDF5 file representation of an EOPF data product
 ################################################################

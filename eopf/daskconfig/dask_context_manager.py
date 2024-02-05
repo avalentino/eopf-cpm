@@ -220,5 +220,5 @@ class DaskContext:
     def client(self) -> Optional[Client]:
         return self._client
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"cluster : {self.cluster}, client : {self.client}"

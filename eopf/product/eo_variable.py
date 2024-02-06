@@ -796,7 +796,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         import warnings
 
         try:
-            self._data.plot(**kwargs)
+            plot_data = self._assign_coords()
+            plot_data.plot(**kwargs)
         except Exception as e:
             warnings.warn(f"Cannot display plot. Error {e}")
 

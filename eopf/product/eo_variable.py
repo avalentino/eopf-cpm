@@ -574,7 +574,9 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     @property
     def loc(self) -> "_LocIndexer":
-        return _LocIndexer(self)
+        loc_data = self._assign_coords()
+
+        return _LocIndexer(self._init_similar(loc_data))
 
     def map_chunk(
         self,
@@ -770,13 +772,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         EOVariable.isel
         """
 
-        coords_dict = {}
-        data = self._data.compute()
-        coordinates_names = tuple(self.coordinates)
-        for i in range(len(self.dims)):
-            coords_dict[self.dims[i]] = self.coordinates[coordinates_names[i]].data.compute()
-
-        sel_data: xarray.dataarray = data.assign_coords(coords_dict).sel(
+        sel_data = self._assign_coords().sel(
             indexers,
             method,
             tolerance,
@@ -807,6 +803,17 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     @property
     def shape(self) -> tuple[int, ...]:
         return self._data.shape
+
+    def _assign_coords(self) -> xarray.DataArray:
+        coords_dict = {}
+        data = self._data.compute()
+        coordinates_names = tuple(self.coordinates)
+        for i in range(len(self.dims)):
+            coords_dict[self.dims[i]] = self.coordinates[coordinates_names[i]].data.compute()
+
+        data_with_coords: xarray.dataarray = data.assign_coords(coords_dict)
+
+        return data_with_coords
 
     def _subset_one_dim(
         self,

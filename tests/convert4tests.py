@@ -10,7 +10,7 @@ from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
 
 
-def convert_to_store(input_product_type, source_store, target_store):
+def convert_to_other_store(input_product_type, source_store, target_store):
     test_data_folder = f'{os.getenv("TEST_DATA_FOLDER")}/'
     test_only_one_product = f'{os.getenv("TEST_ONLY_ONE_PRODUCT")}/'
     product_types = {
@@ -147,4 +147,4 @@ if __name__ == "__main__":
     input_product_type = sys.argv[1]
     source_store = sys.argv[2]
     target_store = sys.argv[3]
-    convert_to_store(input_product_type, source_store, target_store)
+    convert_to_other_store(input_product_type, source_store, target_store)

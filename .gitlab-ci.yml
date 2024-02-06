@@ -505,7 +505,9 @@ trigger-sde-cpm-build-env-pipeline:
 # when a new version of CPM is tagged
 update-eopf-public:
   stage: test
+  before_script:
+    - pip install .[tests]
   script:
-    python scripts/update_eopf_public.py nc zarr # need to convert in netcdf before zarr
+    python scripts/update_eopf_public.py nc zarr
   # rules:
   #   - if: $CI_COMMIT_TAG

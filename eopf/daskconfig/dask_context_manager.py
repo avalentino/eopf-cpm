@@ -2,6 +2,7 @@ import importlib
 from typing import Any, Optional
 
 from dask.distributed import Client
+from distributed import performance_report
 from importlib_metadata import PackageNotFoundError
 
 from eopf.daskconfig.dask_cluster_type import ClusterType
@@ -48,17 +49,27 @@ class DaskContext:
         addr: Optional[Any] = None,
         cluster_config: dict[str, Any] = {},
         client_config: dict[str, Any] = {},
+        performance_report_file: Optional[str] = None,
     ) -> None:
         self._cluster: Optional[Any] = None
         self._logger = EOLogging().get_logger("eopf.triggering.dask_context_manager")
         self._client: Optional[Client] = None
         self._client_config: dict[str, Any] = client_config
-        if cluster_type is None:
-            return
+        self._performance_report_file = performance_report_file
+        self._performance_report: Optional[performance_report] = None
+        if self._performance_report_file:
+            self._performance_report = performance_report(filename=self._performance_report_file)
+
         self._logger.info(
             f"Initialising an {cluster_type} cluster with client conf : {client_config} "
             f"and cluster config {cluster_config}",
         )
+        if self._performance_report_file:
+            self._logger.info(f"Performance report file requested : {self._performance_report_file}")
+
+        if cluster_type is None:
+            return
+
         if cluster_type == ClusterType.LOCAL:
             from dask.distributed import LocalCluster
 
@@ -159,8 +170,12 @@ class DaskContext:
         if self._cluster is not None:
             self._cluster.__enter__()
             self._client = Client(self._cluster, **self._client_config)
-            self._logger.info(f"DASK Client : {str(self._client)}")
-            self._client.__enter__()
+        else:
+            self._client = Client(**self._client_config)
+        self._logger.info(f"DASK Client : {str(self._client)}")
+        self._client.__enter__()
+        self._client.run(lambda dask_worker: dask_worker.transfer_outgoing_log)
+        self._client.run(lambda dask_worker: dask_worker.transfer_incoming_log)
         return self
 
     def __exit__(self, *args: Any, **kwargs: Any) -> None:

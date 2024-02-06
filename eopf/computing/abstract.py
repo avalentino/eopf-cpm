@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any
 
+from eopf.exceptions.errors import MissingArgumentError
 from eopf.product import EOProduct
 
 
@@ -81,9 +82,27 @@ class EOProcessingUnit(EOProcessingBase):
     def __init__(self, identifier: Any = "") -> None:
         super().__init__(identifier)
 
+    def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
+        """
+        Get the list of mandatory inputs name to provide for the run method.
+        In some cases this list might depend on parameters and ADFs.
+        If parameters are not provided default behaviour is to provide the minimal list
+        Note: This method doesn't verify the content of the product only provides the list
+
+        Parameters
+        ----------
+        kwargs : same parameters as for the run method if available
+
+        Returns
+        -------
+        the list of mandatory products to provide
+        """
+        return []
+
     @abstractmethod
     def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]:  # pragma: no cover
-        """Abstract method to provide an interface for algorithm implementation
+        """
+        Abstract method to provide an interface for algorithm implementation
 
         Parameters
         ----------
@@ -112,11 +131,17 @@ class EOProcessingUnit(EOProcessingBase):
         -------
         dict[str, EOProduct]
         """
+        # verify that the input list is complete
+        if not all(i in inputs.keys() for i in self.get_mandatory_input_list(**kwargs)):
+            raise MissingArgumentError(
+                f"Missing input, provided {inputs.keys()} while requested {self.get_mandatory_input_list(**kwargs)}"
+            )
+
         result_product = self.run(inputs, **kwargs)
-        self.validate_products(result_product)
+        self.validate_output_products(result_product)
         return result_product
 
-    def validate_products(self, products: dict[str, EOProduct]) -> None:
+    def validate_output_products(self, products: dict[str, EOProduct]) -> None:
         """verify that the given product is valid.
 
         If the product is invalid, raise an exception

@@ -45,6 +45,9 @@ class TestAbstractProcessor(EOProcessingUnit):
     def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]:
         ...
 
+    def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
+        ...
+
 
 class TestAbstractBlockProcessingStep(EOProcessingStep):
     __test__ = False

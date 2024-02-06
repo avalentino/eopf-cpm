@@ -5,6 +5,7 @@ from typing import Any
 
 from eopf import EOConfiguration
 from eopf.common.constants import OpeningMode
+from eopf.daskconfig import init_from_eo_configuration
 from eopf.daskconfig.dask_context_manager import DaskContext
 from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.logging import EOLogging
@@ -78,6 +79,9 @@ class EORunner(ABC):
         result = EOProcessParser(*EORunner.PARSERS).parse(payload)
         # Worflow stuff
         dask_context = result["dask_context"]
+        if dask_context is None:
+            logger.info("No Dask context provided in payload, using configuration")
+            dask_context = init_from_eo_configuration()
         io_config = result["I/O"]
         processing_workflow = result["workflow"]
         # i/o config

@@ -85,7 +85,10 @@ def client():
 def test_cli_trigger(TRIGGER_JSON_FILE_FILLED, args, match_output):
     runner = CliRunner()
     with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value={"out": init_product("")}):
-        r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_JSON_FILE_FILLED]))
+        with mock.patch(
+            "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list", return_value=["in1"]
+        ):
+            r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_JSON_FILE_FILLED]))
 
     print(r.output)
     print(r.stdout)

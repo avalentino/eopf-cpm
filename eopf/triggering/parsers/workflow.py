@@ -153,6 +153,7 @@ class EOProcessorWorkFlow(EOProcessingUnit):
         for workflow_unit in workflow_units:
             if not workflow_unit.active:
                 break
+
             # create the input/output dependency graph
             for unit_input_name, input_product_id in workflow_unit.inputs.items():
                 # input id is either an I/O Id or <source_process_uni>.<outputid>
@@ -250,11 +251,17 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
                     return None, [f"Class {class_name} not found in module {module_name} for workflow"]
             except ImportError:
                 return None, [f"Module {module_name} not found for workflow"]
+            # verify that the input list contains the mandatory elements
+            if not all(i in inputs.keys() for i in unit.get_mandatory_input_list(**parameters)):
+                raise TriggerInvalidWorkflow(
+                    f"Missing input for unit {module_name}.{class_name}:{processing_name}, provided {inputs.keys()} "
+                    f"while requested {unit.get_mandatory_input_list(**parameters)}"
+                )
         else:
             unit = None
-        processing_unit = WorkFlowUnitDescription(active, unit, inputs, outputs, parameters, step)
+        processing_unit_descr = WorkFlowUnitDescription(active, unit, inputs, outputs, parameters, step)
 
-        return processing_unit, errors
+        return processing_unit_descr, errors
 
     def parse(self, data_to_parse: Union[str, dict[str, Any]], **kwargs: Any) -> Any:
         self.LOGGER.debug(f" >> {EOTriggerWorkflowParser.parse.__qualname__}")

@@ -5,8 +5,8 @@ from pathlib import Path
 from typing import Any, Optional, Self
 
 import fsspec
-import yaml
 import s3fs
+import yaml
 from fsspec.implementations.local import make_path_posix
 
 from eopf.exceptions import JSONParsingError

@@ -506,7 +506,7 @@ trigger-sde-cpm-build-env-pipeline:
 update-eopf-public:
   stage: test
   before_script:
-    - pip install .[tests]
+    - pip install .[tests] .[notebook]
   script:
     python scripts/update_eopf_public.py nc zarr
   # rules:

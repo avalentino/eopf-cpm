@@ -214,7 +214,7 @@ def convert_product(conversion_types: dict, conversion_folder: str):
 
             if key != "nc":
                 # Zip the new product type converted
-                product_name = product_path[0].split("/")[-1]
+                product_name = product_path.split("/")[-1]
                 logging.info("Zipping file : %s", product_name)
                 shutil.make_archive(product_path, "zip", product_path)
 

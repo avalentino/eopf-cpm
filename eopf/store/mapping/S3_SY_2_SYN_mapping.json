@@ -979,8 +979,7 @@
                 "valid_max": 255,
                 "valid_min": 1,
                 "dtype": "<u1"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "aot550",
@@ -997,8 +996,7 @@
                 "valid_max": 32767,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa01_orphan",
@@ -1051,8 +1049,7 @@
                 "valid_max": 10000,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa04_orphan",
@@ -1069,8 +1066,7 @@
                 "valid_max": 10000,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa05_orphan",
@@ -1105,8 +1101,7 @@
                 "valid_max": 10000,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa07_orphan",
@@ -1123,8 +1118,7 @@
                 "valid_max": 10000,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa08_orphan",
@@ -1141,8 +1135,7 @@
                 "valid_max": 10000,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa09_orphan",
@@ -1159,8 +1152,7 @@
                 "valid_max": 10000,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa10_orphan",
@@ -1177,8 +1169,7 @@
                 "valid_max": 10000,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa11_orphan",
@@ -1195,8 +1186,7 @@
                 "valid_max": 10000,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa12_orphan",
@@ -1213,8 +1203,7 @@
                 "valid_max": 10000,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa16_orphan",
@@ -1231,8 +1220,7 @@
                 "valid_max": 10000,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa17_orphan",
@@ -1249,8 +1237,7 @@
                 "valid_max": 10000,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa18_orphan",
@@ -1267,8 +1254,7 @@
                 "valid_max": 10000,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa21_orphan",
@@ -1285,8 +1271,7 @@
                 "valid_max": 10000,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s1n_orphan",
@@ -1303,8 +1288,7 @@
                 "valid_max": 10000,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s1o_orphan",
@@ -1321,8 +1305,7 @@
                 "valid_max": 10000,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s2n_orphan",
@@ -1339,8 +1322,7 @@
                 "valid_max": 10000,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s2o_orphan",
@@ -1357,8 +1339,7 @@
                 "valid_max": 10000,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s3n_orphan",
@@ -1375,8 +1356,7 @@
                 "valid_max": 10000,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s3o_orphan",
@@ -1393,8 +1373,7 @@
                 "valid_max": 10000,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s5n_orphan",
@@ -1411,8 +1390,7 @@
                 "valid_max": 10000,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s5o_orphan",
@@ -1429,8 +1407,7 @@
                 "valid_max": 10000,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s6n_orphan",
@@ -1447,8 +1424,7 @@
                 "valid_max": 10000,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s6o_orphan",
@@ -1465,8 +1441,7 @@
                 "valid_max": 10000,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "aae550_orphan",
@@ -1484,8 +1459,7 @@
                 "valid_max": 255,
                 "valid_min": 1,
                 "dtype": "<u1"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "aot550_orphan",
@@ -1502,8 +1476,7 @@
                 "valid_max": 32767,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "cloud_flags",
@@ -1688,8 +1661,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa02_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa03_err",
@@ -1706,8 +1678,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa03_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa04_err",
@@ -1724,8 +1695,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa04_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa05_err",
@@ -1742,8 +1712,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa05_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa06_err",
@@ -1760,8 +1729,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa06_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa07_err",
@@ -1778,8 +1746,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa07_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa08_err",
@@ -1796,8 +1763,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa08_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa09_err",
@@ -1814,8 +1780,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa09_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa10_err",
@@ -1832,8 +1797,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa10_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa11_err",
@@ -1850,8 +1814,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa11_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa12_err",
@@ -1868,8 +1831,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa12_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa16_err",
@@ -1886,8 +1848,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa16_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa17_err",
@@ -1904,8 +1865,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa17_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa18_err",
@@ -1922,8 +1882,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa18_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa21_err",
@@ -1940,8 +1899,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa21_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s1n_err",
@@ -1958,8 +1916,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_s1n_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s1o_err",
@@ -1976,8 +1933,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_s1o_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s2n_err",
@@ -1994,8 +1950,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_s2n_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s2o_err",
@@ -2012,8 +1967,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_s2o_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s3n_err",
@@ -2030,8 +1984,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_s3n_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s3o_err",
@@ -2048,8 +2001,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_s3o_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s5n_err",
@@ -2066,8 +2018,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_s5n_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s5o_err",
@@ -2084,8 +2035,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_s5o_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s6n_err",
@@ -2102,8 +2052,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_s6n_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s6o_err",
@@ -2120,8 +2069,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_s6o_err",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "aot550_err",
@@ -2138,8 +2086,7 @@
                 "valid_max": 32767,
                 "valid_min": 0,
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "amin_orphan",
@@ -2314,8 +2261,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa01_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa02_err_orphan",
@@ -2330,8 +2276,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa02_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa03_err_orphan",
@@ -2346,8 +2291,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa03_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa04_err_orphan",
@@ -2362,8 +2306,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa04_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa05_err_orphan",
@@ -2378,8 +2321,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa05_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa06_err_orphan",
@@ -2394,8 +2336,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa06_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa07_err_orphan",
@@ -2410,8 +2351,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa07_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa08_err_orphan",
@@ -2426,8 +2366,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa08_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa09_err_orphan",
@@ -2442,8 +2381,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa09_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa10_err_orphan",
@@ -2458,8 +2396,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa10_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa11_err_orphan",
@@ -2474,8 +2411,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa11_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa12_err_orphan",
@@ -2490,8 +2426,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa12_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa16_err_orphan",
@@ -2506,8 +2441,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa16_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa17_err_orphan",
@@ -2522,8 +2456,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa17_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa18_err_orphan",
@@ -2538,8 +2471,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa18_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_oa21_err_orphan",
@@ -2554,8 +2486,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_oa21_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s1n_err_orphan",
@@ -2570,8 +2501,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_s1n_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s1o_err_orphan",
@@ -2586,8 +2516,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_s1o_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s2n_err_orphan",
@@ -2602,8 +2531,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_s2n_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s2o_err_orphan",
@@ -2618,8 +2546,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_s2o_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s3n_err_orphan",
@@ -2634,8 +2561,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_s3n_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s3o_err_orphan",
@@ -2650,8 +2576,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_s3o_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s5n_err_orphan",
@@ -2666,8 +2591,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_s5n_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s5o_err_orphan",
@@ -2682,8 +2606,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_s5o_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s6n_err_orphan",
@@ -2698,8 +2621,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_s6n_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sdr_s6o_err_orphan",
@@ -2714,8 +2636,7 @@
                 "valid_min": 0,
                 "short_name": "sdr_s6o_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "aot550_err_orphan",
@@ -2730,8 +2651,7 @@
                 "valid_min": 0,
                 "short_name": "aot550_err_orphan",
                 "dtype": "<u2"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "saa",
@@ -2750,8 +2670,7 @@
                 "valid_max": 180000000,
                 "valid_min": -180000000,
                 "dtype": "<i4"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "sza",
@@ -2770,8 +2689,7 @@
                 "valid_max": 90000000,
                 "valid_min": 0,
                 "dtype": "<i4"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "olci_vaa",
@@ -2790,8 +2708,7 @@
                 "valid_max": 180000000,
                 "valid_min": -180000000,
                 "dtype": "<i4"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "olci_vza",
@@ -2810,8 +2727,7 @@
                 "valid_max": 90000000,
                 "valid_min": 0,
                 "dtype": "<i4"
-            },
-            "parameters": {}
+            }
         },
         {
             "short_name": "slstr_n_vaa",

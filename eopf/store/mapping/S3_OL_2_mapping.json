@@ -685,19 +685,19 @@
             }
         },
         {
-            "short_name": "wind_vector_dim",
-            "target_path": "/coordinates/tiepoint_grid/wind_vector_dim",
+            "short_name": "wind_vector",
+            "target_path": "/coordinates/tiepoint_grid/wind_vector",
             "source_path": "tie_meteo.nc:wind_vectors",
             "item_format": "netcdf-dimension",
             "parameters": {
                 "dimensions": [
-                    "wind_vector_dim"
+                    "wind_vector"
                 ]
             },
             "attributes": {
                 "long_name": "dimensions of horizontal wind vector",
-                "short_name": "wind_vector_dim",
-                "dimensions": "wind_vector_dim",
+                "short_name": "wind_vector",
+                "dimensions": "wind_vector",
                 "dtype": "<u1"
             }
         },
@@ -753,7 +753,7 @@
             "parameters": {
                 "dimensions": {
                     "eopf": [
-                        "wind_vector_dim",
+                        "wind_vector",
                         "tp_rows",
                         "tp_columns"
                     ],
@@ -778,10 +778,10 @@
             },
             "attributes": {
                 "fill_value": 999,
-                "coordinates": "wind_vector_dim tp_latitude tp_longitude",
+                "coordinates": "wind_vector tp_latitude tp_longitude",
                 "long_name": "horizontal wind vector at 10m altitude",
                 "short_name": "horizontal_wind",
-                "dimensions": "wind_vector_dim tp_rows tp_columns",
+                "dimensions": "wind_vector tp_rows tp_columns",
                 "units": "m.s-1",
                 "valid_max": 100.0,
                 "valid_min": -100.0,

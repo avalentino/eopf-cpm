@@ -15,18 +15,36 @@ from eopf.store.conveniences import convert
 from eopf.store.netcdf import EONetCDFStore
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
-from tests.data_retrieval import (
-    S3_CONFIG_REAL,
-    S3_OUTPUT_CONFIG_REAL,
-    S3_OUTPUT_TEST_DATA_PATH,
-    S3_OUTPUT_TEST_DATA_PROTOCOL,
-    S3_TEST_DATA_PATH,
-    S3_TEST_DATA_PROTOCOL,
-    TEST_DATA_PATH,
-    load_file_from_s3,
+
+S3_CONFIG_REAL = dict(
+    key=os.environ.get("S3_KEY"),
+    secret=os.environ.get("S3_SECRET"),
+    client_kwargs=dict(endpoint_url=os.environ.get("S3_URL"), region_name=os.environ.get("S3_REGION")),
+)
+S3_OUTPUT_CONFIG_REAL = dict(
+    key=os.environ.get("S3_OUTPUT_KEY"),
+    secret=os.environ.get("S3_OUTPUT_SECRET"),
+    client_kwargs=dict(endpoint_url=os.environ.get("S3_OUTPUT_URL"), region_name=os.environ.get("S3_OUTPUT_REGION")),
 )
 
+S3_TEST_DATA_PROTOCOL, S3_TEST_DATA_PATH = fsspec.core.split_protocol(os.environ.get("S3_TEST_DATA_FOLDER", ""))
+S3_OUTPUT_TEST_DATA_PROTOCOL, S3_OUTPUT_TEST_DATA_PATH = fsspec.core.split_protocol(
+    os.environ.get("S3_OUTPUT_TEST_DATA_FOLDER", ""),
+)
+
+PARENT_DATA_PATH = os.path.abspath(os.path.join(os.path.abspath(os.path.dirname(__file__)), ".."))
+TEST_DATA_PATH = os.path.join(PARENT_DATA_PATH, os.path.abspath(os.environ.get("TEST_DATA_FOLDER", "data")))
+
 test_data_folder = f'{os.getenv("TEST_DATA_FOLDER")}'
+
+
+def load_file_from_s3(filename, data_mapper, dest_path):
+    real_path = os.path.join(data_mapper.root, filename)
+    real_dest_path = os.path.join(dest_path, filename)
+    dir_file_name = os.path.dirname(real_path)
+    if not os.path.isfile(real_dest_path):
+        os.makedirs(dir_file_name, exist_ok=True)
+        data_mapper.fs.get(real_path, real_dest_path)
 
 
 def convert_to_other_store(input_product_type: str, source_store: str, target_store: str):

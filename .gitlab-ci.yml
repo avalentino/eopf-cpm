@@ -506,8 +506,8 @@ trigger-sde-cpm-build-env-pipeline:
 update-eopf-public:
   stage: test
   before_script:
-    - pip install .[test]
+    - pip install .
   script:
-    python tests/update_eopf_public.py nc zarr
+    python scripts/update_eopf_public.py nc zarr
   # rules:
   #   - if: $CI_COMMIT_TAG

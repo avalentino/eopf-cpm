@@ -171,7 +171,7 @@ def convert_to_other_store(input_product_type: str, source_store: str, target_st
             os.makedirs(output_product_path, exist_ok=True)
         writing_store = supported_stores[target_store](output_product_path)
 
-        print("%s conversion to %s started!", product, writing_store)
+        logging.info("%s conversion to %s started!", product, writing_store)
         start = perf_counter()
         convert(reading_store, writing_store)
         logging.info("%s conversion to %s finished!, time: %s", product, writing_store, perf_counter() - start)
@@ -214,7 +214,7 @@ def convert_product(conversion_types: dict, conversion_folder: str):
 
             if key != "nc":
                 # Zip the new product type converted
-                product_name = product_path[0].split("/")[-1]
+                product_name = product_path.split("/")[-1]
                 logging.info("Zipping file : %s", product_name)
                 shutil.make_archive(product_path, "zip", product_path)
 

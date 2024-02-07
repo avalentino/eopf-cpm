@@ -91,6 +91,10 @@ class EOVariableInvalidDimensionsError(EOProductError):
     """Raised when an invalid dimension is detected"""
 
 
+class EOVariableAssignCoordsError(EOProductError):
+    """Raised when an coords could not be assign to ane EOVar"""
+
+
 class EOObjectMultipleParentError(EOProductError):
     """Raised by `EOObject` with already register_requested_parameter parent and
     manipulate them in context with an other one"""

@@ -16,6 +16,8 @@ from eopf.store.netcdf import EONetCDFStore
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
 
+logging.basicConfig(level=logging.INFO)
+
 S3_CONFIG_REAL = dict(
     key=os.environ.get("S3_KEY"),
     secret=os.environ.get("S3_SECRET"),
@@ -47,7 +49,7 @@ def load_file_from_s3(filename, data_mapper, dest_path):
         data_mapper.fs.get(real_path, real_dest_path)
 
 
-def convert_to_other_store(input_product_type: str, source_store: str, target_store: str):
+def convert_to_other_store(input_product_type: str, source_store: str, target_store: str, output_folder: str):
     """
     Convert a product using a pattern from an input store to another
     """
@@ -90,15 +92,15 @@ def convert_to_other_store(input_product_type: str, source_store: str, target_st
 
     # check command line arguments
     if input_product_type not in product_types:
-        print(f"Product type {input_product_type} is not among supported_product_type {product_types}")
+        logging.error(f"Product type {input_product_type} is not among supported_product_type {product_types}")
         os._exit(0)
 
     if source_store not in supported_stores:
-        print(f"Source store {source_store} is not among supported stores: {supported_stores.keys()}")
+        logging.error(f"Source store {source_store} is not among supported stores: {supported_stores.keys()}")
         os._exit(0)
 
     if target_store not in supported_stores:
-        print(f"Target store {target_store} is not among supported stores: {supported_stores.keys()}")
+        logging.error(f"Target store {target_store} is not among supported stores: {supported_stores.keys()}")
         os._exit(0)
 
     # check if the conversion is supported
@@ -111,25 +113,23 @@ def convert_to_other_store(input_product_type: str, source_store: str, target_st
         "S3_OL_0",
         "S2_L0",
     ] and target_store in ["nc", "cog"]:
-        print(f"{input_product_type} to {supported_stores[target_store]} not supported")
+        logging.error(f"{input_product_type} to {supported_stores[target_store]} not supported")
         os._exit(0)
 
     if input_product_type in ["S1_L1_SLC", "S1_L1_GRD"] and target_store == "nc":
-        print(f"{input_product_type} to {supported_stores[target_store]} not supported")
+        logging.error(f"{input_product_type} to {supported_stores[target_store]} not supported")
         os._exit(0)
 
     # compute the input product extension based on the source store
     if source_store == "safe":
         if input_product_type.startswith("S3"):
-            input_product_regex = product_types[input_product_type] + "[SEN3|zip]"
+            input_product_regex = product_types[input_product_type] + "SEN3"
         elif input_product_type == "S2_L0":
             input_product_regex = product_types[input_product_type]
         else:
-            input_product_regex = product_types[input_product_type] + "[SAFE|zip]"
-    elif source_store == "zarr":
-        input_product_regex = product_types[input_product_type] + "zarr"
+            input_product_regex = product_types[input_product_type] + "SAFE"
     else:
-        print("Source store can only be the EOSafeStore or EOZarrStore, others are not supported")
+        logging.error("Source store can only be the EOSafeStore others are not supported")
         os._exit(0)
 
     # remove trailing / to avoid problems when joining paths
@@ -140,26 +140,20 @@ def convert_to_other_store(input_product_type: str, source_store: str, target_st
     glob_path = os.path.join(test_data_folder, input_product_regex)
     input_products = glob.glob(glob_path)
     if len(input_products) == 0:
-        print(f"No {input_product_regex} was found in {test_data_folder}")
+        logging.error("No %s was found in %s", input_product_regex, test_data_folder)
     if test_only_one_product:
-        # print("Only one product will be tested as specifid by env var TEST_ONLY_ONE_PRODUCT")
         input_products = input_products[0:1]
 
     for product in input_products:
-        if ".zip" in product:
-            input_product_path = "zip::" + product
-        else:
-            input_product_path = product
+        input_product_path = product
         reading_store = supported_stores[source_store](input_product_path)
 
         # remove trailing separators
         if input_product_path[-1] == os.sep:
             input_product_path = input_product_path[:-1]
-        # remove zip extension
-        if input_product_path[-3:] == "zip":
-            output_product_path = input_product_path[5:-4]
-        else:
-            output_product_path = input_product_path
+        product_name = input_product_path.split("/")[-1]
+        output_product_path = os.path.join(input_product_path, output_folder, product_name)
+
         # determine output product extension
         if output_product_path[-4:] in ["SAFE", "SEN3"]:
             output_product_path = output_product_path[:-4] + target_store
@@ -177,10 +171,10 @@ def convert_to_other_store(input_product_type: str, source_store: str, target_st
             os.makedirs(output_product_path, exist_ok=True)
         writing_store = supported_stores[target_store](output_product_path)
 
-        print(f"{product} conversion to {writing_store} started!")
+        print("%s conversion to %s started!", product, writing_store)
         start = perf_counter()
         convert(reading_store, writing_store)
-        print(f"{product} conversion to {writing_store} finished!, time: {perf_counter() - start}")
+        logging.info("%s conversion to %s finished!, time: %s", product, writing_store, perf_counter() - start)
 
 
 def load_legacy_data():
@@ -190,7 +184,7 @@ def load_legacy_data():
     """
     data_mapper = fsspec.get_mapper(f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}", **S3_CONFIG_REAL)
 
-    print(f"Data folder configuration found for S3 storage: {S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}")
+    logging.info("Data folder configuration found for S3 storage: %s://%s", S3_TEST_DATA_PROTOCOL, S3_TEST_DATA_PATH)
 
     start = time.time()
     os.makedirs(TEST_DATA_PATH, exist_ok=True)
@@ -203,7 +197,7 @@ def load_legacy_data():
         concurrent.futures.wait(pool)
 
     end = time.time()
-    print(f"Finished S3 data retrieval for legacy_product in {end-start}")
+    logging.info("Finished S3 data retrieval for legacy_product in %s", end - start)
 
 
 def convert_product(conversion_types: dict, conversion_folder: str):
@@ -214,15 +208,15 @@ def convert_product(conversion_types: dict, conversion_folder: str):
     for key, product_pattern in conversion_types.items():
         for product in product_pattern:
             # Call convert_to_other_store() from convert4tests.py in order to convert
-            convert_to_other_store(product, "safe", key)
+            convert_to_other_store(product, "safe", key, conversion_folder)
 
-            product_path = glob.glob(os.path.join(test_data_folder, f"*.{key}"))
+            product_path = glob.glob(os.path.join(conversion_folder, f"*.{key}"))[0]
+
             if key != "nc":
                 # Zip the new product type converted
-
                 product_name = product_path[0].split("/")[-1]
                 logging.info("Zipping file : %s", product_name)
-                shutil.make_archive(os.path.join(conversion_folder, product_name), "zip", product_path[0])
+                shutil.make_archive(product_path, "zip", product_path)
 
                 # Delete the zarr/cog/nc file
                 try:
@@ -230,10 +224,6 @@ def convert_product(conversion_types: dict, conversion_folder: str):
                     logging.info(f"Successfully deleted {product_path}")
                 except Exception as e:
                     logging.error(f"Error deleting {product_name}: {e}")
-            else:
-                for product_nc in product_path:
-                    product_nc_name = product_nc.split("/")[-1]
-                    shutil.move(product_nc, os.path.join(conversion_folder, product_nc_name))
 
 
 def upload_zip_and_nc_files_to_s3(local_folder: str):
@@ -317,12 +307,12 @@ def main():
     logging.info("Conversion of legacy products to %s format", product_types)
     conversion_dict_filtered = {k: v for k, v in conversion_dict.items() if k in product_types}
 
-    conversion_folder_path = Path(os.path.join(TEST_DATA_PATH, "convert_folder"))
-    conversion_folder_path.mkdir(exist_ok=True)
-    convert_product(conversion_dict_filtered, conversion_folder_path)
+    output_folder = Path(os.path.join(TEST_DATA_PATH, "output_convert_folder"))
+    output_folder.mkdir(exist_ok=True)
+    convert_product(conversion_dict_filtered, output_folder)
 
     logging.info("Upload zipped converted product on output bucket at %s", S3_OUTPUT_TEST_DATA_PATH)
-    upload_zip_and_nc_files_to_s3(os.path.join(TEST_DATA_PATH, conversion_folder_path))
+    upload_zip_and_nc_files_to_s3(os.path.join(TEST_DATA_PATH, output_folder))
 
 
 if __name__ == "__main__":

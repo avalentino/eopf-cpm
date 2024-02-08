@@ -9,7 +9,11 @@ from pytest_lazyfixture import lazy_fixture
 from eopf.computing.abstract import EOProcessingUnit
 from eopf.exceptions import InvalidProductError
 from eopf.product.eo_product import EOProduct
-from eopf.qualitycontrol.eo_qc import EOQCFormula, EOQCProcessingUnitRunner, EOQCValidRange
+from eopf.qualitycontrol.eo_qc import (
+    EOQCFormula,
+    EOQCProcessingUnitRunner,
+    EOQCValidRange,
+)
 from eopf.qualitycontrol.eo_qc_config import EOPQCConfigFactory, EOQCConfig
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 from eopf.store.safe import EOSafeStore

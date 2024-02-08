@@ -167,7 +167,7 @@ class DaskContext:
                 module_name = self._cluster_config.pop("module")
                 cluster_class_name = self._cluster_config.pop("cluster")
                 self._cluster = getattr(importlib.import_module(module_name), cluster_class_name)(
-                    **self._cluster_config
+                    **self._cluster_config,
                 )
                 self._logger.info(f"DASK Cluster : {str(self._cluster)}")
             except ModuleNotFoundError:

@@ -226,7 +226,7 @@ def convert_product(conversion_types: dict, conversion_folder: str):
                     logging.error(f"Error deleting {product_name}: {e}")
 
 
-def upload_zip_and_nc_files_to_s3(local_folder: str):
+def upload_zip_and_nc_files_to_s3(local_folder: str, path_to_s3: str):
     """
     Upload zip files which are converted legacy product (in zarr/cog/nc)
     """
@@ -234,14 +234,14 @@ def upload_zip_and_nc_files_to_s3(local_folder: str):
     zip_nc_files = [file for file in os.listdir(local_folder) if file.endswith(tuple([".zip", ".nc"]))]
 
     # Create the S3 URL for the destination folder
-    s3_url = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}"
+    s3_url = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{os.path.join(S3_OUTPUT_TEST_DATA_PATH, path_to_s3)}"
 
     # Create a filesystem mapper for the S3 bucket
     s3_mapper = fsspec.get_mapper(s3_url, **S3_OUTPUT_CONFIG_REAL)
 
     # Upload each zip file to the S3 folder
     for zip_file in zip_nc_files:
-        logging.info("Uploading zip file %s on output bucket %s", zip_file, S3_OUTPUT_TEST_DATA_PATH)
+        logging.info("Uploading converted file %s on output bucket %s", zip_file, S3_OUTPUT_TEST_DATA_PATH)
         s3_path = os.path.join(s3_mapper.root, zip_file)
         local_file_path = os.path.join(local_folder, zip_file)
         s3_mapper.fs.upload(local_file_path, s3_path)
@@ -307,12 +307,15 @@ def main():
     logging.info("Conversion of legacy products to %s format", product_types)
     conversion_dict_filtered = {k: v for k, v in conversion_dict.items() if k in product_types}
 
-    output_folder = Path(os.path.join(TEST_DATA_PATH, "output_convert_folder"))
+    output_folder_name = "output_convert_folder"
+    output_folder = Path(os.path.join(TEST_DATA_PATH, output_folder_name))
     output_folder.mkdir(exist_ok=True)
     convert_product(conversion_dict_filtered, output_folder)
 
-    logging.info("Upload zipped converted product on output bucket at %s", S3_OUTPUT_TEST_DATA_PATH)
-    upload_zip_and_nc_files_to_s3(os.path.join(TEST_DATA_PATH, output_folder))
+    s3_output_folder_name = "eopf_public_temp"
+    path_to_s3 = os.path.join(S3_OUTPUT_TEST_DATA_PATH, s3_output_folder_name)
+    logging.info("Upload converted product on output bucket at %s", path_to_s3)
+    upload_zip_and_nc_files_to_s3(os.path.join(TEST_DATA_PATH, output_folder), s3_output_folder_name)
 
 
 if __name__ == "__main__":

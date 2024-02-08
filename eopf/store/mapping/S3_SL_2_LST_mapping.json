@@ -502,41 +502,6 @@
             }
         },
         {
-            "short_name": "bayes_in",
-            "target_path": "/quality/inadir/bayes_in",
-            "source_path": "flags_in.nc:bayes_in",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_in",
-                        "columns_in"
-                    ],
-                    "safe": [
-                        "rows",
-                        "columns"
-                    ]
-                }
-            },
-            "attributes": {
-                "dimensions": "rows_in columns_in",
-                "dtype": "<u1",
-                "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_in",
-                "flag_masks": [
-                    1,
-                    2,
-                    4,
-                    8,
-                    16,
-                    32,
-                    64,
-                    128
-                ],
-                "flag_meanings": "single_low single_moderate dual_low dual_moderate spare spare spare spare"
-            }
-        },
-        {
             "short_name": "cloud_in",
             "target_path": "/quality/inadir/cloud_in",
             "source_path": "flags_in.nc:cloud_in",
@@ -713,41 +678,6 @@
                 "valid_min": -20100,
                 "dtype": "<f8",
                 "dimensions": "rows_in columns_in"
-            }
-        },
-        {
-            "short_name": "bayes_orphan_in",
-            "target_path": "/quality/orphan/bayes_orphan_in",
-            "source_path": "flags_in.nc:bayes_orphan_in",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_in",
-                        "orphan_pixels_in"
-                    ],
-                    "safe": [
-                        "rows",
-                        "orphan_pixels"
-                    ]
-                }
-            },
-            "attributes": {
-                "dimensions": "rows_in orphan_pixels_in",
-                "dtype": "<u1",
-                "long_name": "bayesian cloud flag from low or moderate probability threshold",
-                "short_name": "bayes_orphan_in",
-                "flag_masks": [
-                    1,
-                    2,
-                    4,
-                    8,
-                    16,
-                    32,
-                    64,
-                    128
-                ],
-                "flag_meanings": "single_low single_moderate dual_low dual_moderate spare spare spare spare"
             }
         },
         {
@@ -1609,7 +1539,7 @@
         },
         {
             "short_name": "tcwv",
-            "target_path": "/conditions/auxiliary/tcwv",
+            "target_path": "/conditions/ancillary/tcwv",
             "source_path": "LST_ancillary_ds.nc:TCWV",
             "item_format": "netcdf",
             "parameters": {
@@ -1641,7 +1571,7 @@
         },
         {
             "short_name": "biome",
-            "target_path": "/conditions/auxiliary/biome",
+            "target_path": "/conditions/ancillary/biome",
             "source_path": "LST_ancillary_ds.nc:biome",
             "item_format": "netcdf",
             "parameters": {
@@ -1698,7 +1628,7 @@
         },
         {
             "short_name": "validation",
-            "target_path": "/conditions/auxiliary/validation",
+            "target_path": "/conditions/ancillary/validation",
             "source_path": "LST_ancillary_ds.nc:validation",
             "item_format": "netcdf",
             "parameters": {
@@ -1722,7 +1652,7 @@
         },
         {
             "short_name": "fraction",
-            "target_path": "/conditions/auxiliary/fraction",
+            "target_path": "/conditions/ancillary/fraction",
             "source_path": "LST_ancillary_ds.nc:fraction",
             "item_format": "netcdf",
             "parameters": {
@@ -3238,8 +3168,8 @@
         "other_metadata": {
             "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
             "L0_offset_between_scan_index_and_ISP_scan_count_in": "to_int(indices_in.nc:l0_scan_offset_in)",
-            "i_nadir_first_pixel_acquisition_time": "time_in.nc:NADIR_FIRST_PIXEL_i",
-            "i_oblique_first_pixel_acquisition_time": "time_in.nc:OBLIQUE_FIRST_PIXEL_i",
+            "i_nadir_first_acquired_pixel": "time_in.nc:NADIR_FIRST_PIXEL_i",
+            "i_oblique_first_acquired_pixel": "time_in.nc:OBLIQUE_FIRST_PIXEL_i",
             "pixel_time_sampling_interval_along_scan_i_in_microseconds": "time_in.nc:PIXSYNC_i",
             "in_scan_period_in_microseconds": "time_in.nc:SCANSYNC",
             "single_meteofield_synoptic_time_UTC_hours": "met_tx.nc:t_single",

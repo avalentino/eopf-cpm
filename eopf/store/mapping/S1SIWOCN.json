@@ -1554,6 +1554,6 @@
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
-        "template_name": "S1_OCN_IW_manifest.safe"
+        "template_name": "S1SIWOCN_manifest.safe"
     }
 }

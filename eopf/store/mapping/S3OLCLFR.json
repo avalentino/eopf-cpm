@@ -1283,7 +1283,7 @@
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
-        "template_name": "S3_OL_2_manifest.xml"
+        "template_name": "S3OLCLFR_manifest.xml"
     },
     "namespaces": {
         "xfdu": "urn:ccsds:schema:xfdu:1",

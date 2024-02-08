@@ -5305,7 +5305,7 @@
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
-        "template_name": "S3_SL_2_LST_manifest.xml"
+        "template_name": "S3SLSFRP_manifest.xml"
     },
     "namespaces": {
         "xfdu": "urn:ccsds:schema:xfdu:1",

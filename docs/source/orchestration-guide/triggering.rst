@@ -60,6 +60,8 @@ The payload data is a yaml file that follows the below pattern::
         in1: OLCI
       outputs:
         out: outputs
+      adfs:
+        dem: DEM
       parameters:
         threshold: 0.1152
     - step: 2
@@ -78,6 +80,10 @@ The payload data is a yaml file that follows the below pattern::
       - id: OLCI
         path: data/S3B_OL_1_EFR____20220119T092920_20220119T093220_20220120T142503_0179_061_321_3240_LN1_O_NT_002.zarr
         store_type: zarr
+        store_params: {}
+      adfs:
+      - id: DEM
+        path: data/DEM.zarr
         store_params: {}
       output_products:
       - id: output
@@ -146,6 +152,7 @@ workflow:
         * **"processing_unit"**: EOProcessingUnit class name (ex: "SumProcessor")
         * **"inputs"**: dict of product name or processing unit output identifier to use as inputs.
         * **"outputs"**: dict of output product with their I/O output tu use.
+        * **"adfs"**: dict of adfs identifier to use.
         * **"parameters"**: parameters to give to the processing unit at run time
 
 I/O:
@@ -159,6 +166,10 @@ I/O:
             - **"store_type"**: :py:class:`~eopf.store.store_factory.EOStoreFactory` identifier of the store for the given product
             - **"store_params"** : parameters of the store see the "store_params" section
             - **"type"** : (optional, default to filename ) only for outputs. "filename" for a single product output. "folder" to retain multiple products underneath, default is to use the get_default_filename of each products. To use the eoproduct.name set "triggering__use_default_filename" to false in the configuration.
+        * **"adfs"** : dictionary to identify the adfs to use
+            - **"id"**: name to give to the ADF
+            - **"path"**: uri or path (relative to the runner) to the product (ex: ``data/DEM.zarr``)
+            - **"store_params"** : parameters of the store see the "store_params" section
 
 
 dask_context

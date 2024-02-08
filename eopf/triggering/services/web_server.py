@@ -2,7 +2,6 @@ import logging
 
 import click
 import uvicorn
-import yaml
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from starlette.types import Receive, Scope, Send
@@ -55,9 +54,8 @@ class EOWebServer(FastAPI, EOPFPluginCommandCLI):
         """
         try:
             payload_json = await request.json()
-            payload = yaml.dump(payload_json, default_flow_style=False)
-            logger.info(f"Triggered with {payload}")
-            EORunner.run(payload)
+            logger.info(f"Triggered with {payload_json}")
+            EORunner.run(payload_json)
         except Exception as e:
             logger.exception(e)
             import sys

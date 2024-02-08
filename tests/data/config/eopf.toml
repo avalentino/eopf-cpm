@@ -4,6 +4,7 @@ validate_run = true
 use_default_filename = true
 use_basic_logging = false
 load_default_logging = false
+wait_before_exit = 0
 
 [general]
 title = "My Application"

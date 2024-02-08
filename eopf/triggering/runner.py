@@ -1,10 +1,12 @@
 import contextlib
 import os.path
+import time
 from abc import ABC
 from typing import Any
 
 from eopf import EOConfiguration
 from eopf.common.constants import OpeningMode
+from eopf.computing.abstract import ADF
 from eopf.daskconfig import init_from_eo_configuration
 from eopf.daskconfig.dask_context_manager import DaskContext
 from eopf.exceptions.errors import TriggerInvalidWorkflow
@@ -26,6 +28,7 @@ EOConfiguration().register_requested_parameter("triggering__validate_run", True)
 EOConfiguration().register_requested_parameter("triggering__use_default_filename", True)
 EOConfiguration().register_requested_parameter("triggering__use_basic_logging", False)
 EOConfiguration().register_requested_parameter("triggering__load_default_logging", False)
+EOConfiguration().register_requested_parameter("triggering__wait_before_exit", 0)
 
 
 class EORunner(ABC):
@@ -86,6 +89,7 @@ class EORunner(ABC):
         processing_workflow = result["workflow"]
         # i/o config
         inputs_io_products = {p["id"]: p for p in io_config["input_products"]}
+        inputs_io_adfs = {p["id"]: p for p in io_config["adfs"]}
         output_io_products = {p["id"]: p for p in io_config["output_products"]}
         # Do some verification
         for requested_input, units_requesting in processing_workflow.requested_io_inputs.items():
@@ -93,6 +97,12 @@ class EORunner(ABC):
                 raise TriggerInvalidWorkflow(
                     f"{requested_input} input is requested for {units_requesting}"
                     f" but is not available in I/O configuration"
+                )
+        for requested_adf, units_requesting in processing_workflow.requested_io_adfs.items():
+            if requested_adf not in inputs_io_adfs:
+                raise TriggerInvalidWorkflow(
+                    f"{requested_adf} adf input is requested for {units_requesting}"
+                    f" but is not available in I/O adf configuration"
                 )
         for requested_output, units_requesting in processing_workflow.requested_io_outputs.items():
             if requested_output not in output_io_products:
@@ -106,6 +116,9 @@ class EORunner(ABC):
                     f" but is not a folder type"
                 )
 
+        # verify conf
+        EOConfiguration().validate_mandatory_parameters(throws=True)
+
         with dask_context, contextlib.ExitStack() as stack:
             if (
                 dask_context is not None
@@ -113,19 +126,21 @@ class EORunner(ABC):
                 and hasattr(dask_context.client, "dashboard_link")
             ):
                 logger.info(f"Dask dashboard : {dask_context.client.dashboard_link}")
-            io_input_products: dict[str, EOProduct] = {}
+            io_opened_products: dict[str, EOProduct] = {}
             for input_product in inputs_io_products.values():
-                store_params = parse_store_params(input_product["store_params"])
-                product = input_product["instance"].open(mode=OpeningMode.OPEN, **store_params)
+                product = input_product["instance"].open(mode=OpeningMode.OPEN)
                 stack.enter_context(product)
-                io_input_products[input_product["id"]] = product
+                io_opened_products[input_product["id"]] = product
+            io_interpreted_adf: dict[str, ADF] = {}
+            for adf in inputs_io_adfs.values():
+                io_interpreted_adf[adf["id"]] = ADF(name=adf["id"], path=adf["path"], store_params=adf["store_params"])
 
             if EOConfiguration().triggering__validate_run:
                 logger.info("Starting workflow run_validating")
-                outputs = processing_workflow.run_validating(inputs=io_input_products)
+                outputs = processing_workflow.run_validating(inputs=io_opened_products, adfs=io_interpreted_adf)
             else:
                 logger.info("Starting workflow run")
-                outputs = processing_workflow.run(inputs=io_input_products)
+                outputs = processing_workflow.run(inputs=io_opened_products, adfs=io_interpreted_adf)
             # output = processing_workflow.run(*io_input_products)
             logger.info("Starting outputs gathering")
             for output_unit_id, eoproduct in outputs.items():
@@ -136,7 +151,7 @@ class EORunner(ABC):
                 except KeyError as e:
                     raise TriggerInvalidWorkflow(f"Missing output : {e} in I/O definitions")
                 store = output_io_param["instance"]
-                store_params = parse_store_params(output_io_param["store_params"])
+                storage_options = parse_store_params(output_io_param["store_params"])
                 path: str = output_io_param["path"]
                 if output_io_param["type"] == PathType.Folder:
                     if EOConfiguration().triggering__use_default_filename:
@@ -150,11 +165,13 @@ class EORunner(ABC):
                         mode=OpeningMode.CREATE,
                         storage_driver=store,
                         url=path,
-                        **store_params,
+                        **storage_options,
                     ),
                 )
-                logger.info(f"Writing eoproduct {eoproduct.name} to {path} with params {store_params}")
+                logger.info(f"Writing eoproduct {eoproduct.name} to {path} with params {storage_options}")
                 eoproduct.write()
+            # Wait to let the user check the local dask dashboard
+            time.sleep(EOConfiguration().triggering__wait_before_exit)
         logger.info("Computation finished and output products written! ")
 
     @staticmethod

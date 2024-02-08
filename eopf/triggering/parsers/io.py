@@ -6,7 +6,7 @@ from eopf.exceptions import TriggeringConfigurationError
 from eopf.product.eo_product import EOProduct
 from eopf.store.abstract import EOProductStore
 from eopf.store.store_factory import EOStoreFactory
-from eopf.triggering.parsers.general import EOTriggeringKeyParser
+from eopf.triggering.parsers.general import EOTriggeringKeyParser, parse_store_params
 
 
 class PathType(enum.Enum):
@@ -63,7 +63,7 @@ class ProductStoreParser(EOTriggeringKeyParser):
         eopf.product.store.EOProductStore
         eopf.product.store.store_factory.EOStoreFactory
         """
-        if store_type is not None and path is not None:
+        if store_type is not None:
             return EOStoreFactory.get_product_store_by_format(store_type)
         if path is not None:
             return EOStoreFactory.get_product_store_by_file(path)
@@ -88,10 +88,24 @@ class EOInputProductParser(ProductStoreParser):
 
     KEY = "input_products"
 
-    def instantiate(self, id: str = "", path: str = "", store_type: str = "", **kwargs: Any) -> Any:
-        return self.instantiate_product(id=id, path=path, store_type=store_type)
+    def instantiate(
+        self,
+        id: str = "",
+        path: str = "",
+        store_type: str = "",
+        store_params: Optional[dict[str, Any]] = None,
+        **kwargs: Any,
+    ) -> Any:
+        return self.instantiate_product(id=id, path=path, store_type=store_type, store_params=store_params)
 
-    def instantiate_product(self, id: str = "", path: str = "", store_type: str = "", **kwargs: Any) -> EOProduct:
+    def instantiate_product(
+        self,
+        id: str = "",
+        path: str = "",
+        store_type: str = "",
+        store_params: Optional[dict[str, Any]] = None,
+        **kwargs: Any,
+    ) -> EOProduct:
         """Instantiate an EOProduct from the given inputs
 
         Parameters
@@ -103,6 +117,8 @@ class EOInputProductParser(ProductStoreParser):
         store_type: str
             key for the EOStoreFactory to retrieve the correct type of
             store
+        store_params: Optional[dict[str, Any]]
+            store params for the underlying store to open the product
 
         Returns
         -------
@@ -113,7 +129,31 @@ class EOInputProductParser(ProductStoreParser):
         eopf.product.EOProduct
         """
         store_driver: Type[EOProductStore] = self.instantiate_store_driver(path, store_type=store_type)
-        return EOProduct(id, storage_driver=store_driver, url=path)
+        if store_params is not None:
+            storage_options = parse_store_params(store_params)
+        else:
+            storage_options = {}
+        return EOProduct(id, storage_driver=store_driver, url=path, **storage_options)
+
+
+class EOADFStoreParser(EOTriggeringKeyParser):
+    KEY = "adfs"
+    OPTIONAL = True
+    MANDATORY_KEYS = ("id", "path")
+    OPTIONAL_KEYS = ("store_params",)
+    DEFAULT: list[dict[str, Any]] = []
+
+    def _parse(self, data_to_parse: Any, **kwargs: Any) -> tuple[Any, list[str]]:
+        errors = self.check_mandatory(data_to_parse) + self.check_unknown(data_to_parse)
+
+        if errors:
+            return None, errors
+        data_parsed = {
+            "id": data_to_parse.get("id"),
+            "path": data_to_parse.get("path"),
+            "store_params": parse_store_params(data_to_parse.get("store_params", {})),
+        }
+        return data_parsed, errors
 
 
 class EOIOParser(EOTriggeringKeyParser):
@@ -121,15 +161,17 @@ class EOIOParser(EOTriggeringKeyParser):
 
     KEY = "I/O"
     MANDATORY_KEYS = ("input_products", "output_products")
-    OPTIONAL_KEYS = ()
+    OPTIONAL_KEYS = ("adfs",)
 
     def _parse(self, data_to_parse: Any, **kwargs: Any) -> Any:
         errors = self.check_mandatory(data_to_parse) + self.check_unknown(data_to_parse)
         if errors:
             return None, errors
+
         loaded_io_config: dict[str, Any] = {
             "output_products": EOOutputProductStoreParser().parse(data_to_parse),
             "input_products": EOInputProductParser().parse(data_to_parse),
+            "adfs": EOADFStoreParser().parse(data_to_parse),
         }
         return loaded_io_config, errors
 

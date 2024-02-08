@@ -1,8 +1,6 @@
 from functools import wraps
 from typing import Any, Callable
 
-from distributed import Client, LocalCluster
-
 from eopf.config.config import EOConfiguration
 from eopf.daskconfig.dask_cluster_type import ClusterType
 from eopf.daskconfig.dask_context_manager import DaskContext
@@ -12,11 +10,16 @@ from eopf.logging.log import EOLogging
 def init_from_eo_configuration() -> DaskContext:
     logger = EOLogging().get_logger("eopf.dask")
     conf = EOConfiguration()
+    # init defaults
+    cluster_config = {}
+    auth_config = {}
+    client_config = {}
+    cluster_type = None
+    performance_report_file = None
+
     if conf.has_value("dask_context__cluster_type"):
         cluster_type_str = conf.__getattr__("dask_context__cluster_type")
-        cluster_config = {}
-        auth_config = {}
-        client_config = {}
+
         if cluster_type_str == ClusterType.STR.value:
             if not conf.has_value("dask_context__addr"):
                 raise Exception("missing addr conf for STR cluster")
@@ -31,20 +34,27 @@ def init_from_eo_configuration() -> DaskContext:
                         cluster_config[c.replace("dask_context__cluster_config__", "")] = conf.__getattr__(c)
                 if c.startswith("dask_context__client_config__"):
                     client_config[c.replace("dask_context__client_config__", "")] = conf.__getattr__(c)
-            logger.debug(
-                f"Initialising an {cluster_type_str} cluster with client conf : {client_config} "
-                f"and cluster config {cluster_config}",
-            )
-            if len(auth_config) > 0:
-                cluster_config["auth"] = auth_config
-            return DaskContext(
-                cluster_type=ClusterType(cluster_type_str),
-                client_config=client_config,
-                cluster_config=cluster_config,
-            )
+        cluster_type = ClusterType(cluster_type_str)
+    for c in conf.param_list_available:
+        if c.startswith("dask_context__client_config__"):
+            client_config[c.replace("dask_context__client_config__", "")] = conf.__getattr__(c)
+        if c == "dask_context__performance_report_file":
+            performance_report_file = conf.__getattr__(c)
+
+    if len(client_config) != 0:
+        logger.debug(f"Initialising a client with conf : {client_config} ")
     else:
-        logger.debug("Default dask local cluster")
-        return DaskContext(cluster_type=ClusterType.LOCAL)
+        logger.debug("Initialising a client without conf")
+
+    if len(auth_config) > 0:
+        cluster_config["auth"] = auth_config
+
+    return DaskContext(
+        cluster_type=cluster_type,
+        client_config=client_config,
+        cluster_config=cluster_config,
+        performance_report_file=performance_report_file,
+    )
 
 
 def remote_dask_cluster_decorator(config: dict[Any, Any]) -> Any:
@@ -164,14 +174,16 @@ def local_dask_cluster_decorator(cluster_config: dict[Any, Any]) -> Any:
             n_workers = cluster_config.get("n_workers", 4)
             memory_limit = cluster_config.get("memory_limit", "8GB")
             worker_threads = cluster_config.get("threads_per_worker", 2)
-            with LocalCluster(
-                n_workers=n_workers,
-                threads_per_worker=worker_threads,
-                memory_limit=memory_limit,
-            ) as cluster, Client(
-                cluster,
-            ) as client:  # noqa
-                logger.info(f"Dask dashboard address: {client.dashboard_link}")
+            with DaskContext(
+                cluster_type=ClusterType.LOCAL,
+                cluster_config={
+                    "n_workers": n_workers,
+                    "threads_per_worker": worker_threads,
+                    "memory_limit": memory_limit,
+                },
+            ) as ctx:  # noqa
+                if ctx.client is not None:
+                    logger.info(f"Dask dashboard address: {ctx.client.dashboard_link}")
                 return fn(*args, **kwargs)
 
         return wrap_inner

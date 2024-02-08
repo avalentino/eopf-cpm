@@ -1,8 +1,16 @@
 from abc import ABC, abstractmethod
-from typing import Any
+from dataclasses import dataclass
+from typing import Any, Optional
 
 from eopf.exceptions.errors import MissingArgumentError
 from eopf.product import EOProduct
+
+
+@dataclass
+class ADF:
+    name: str
+    path: str
+    store_params: Optional[dict[str, Any]] = None
 
 
 class EOProcessingBase(ABC):
@@ -99,8 +107,28 @@ class EOProcessingUnit(EOProcessingBase):
         """
         return []
 
+    def get_mandatory_adf_list(self, **kwargs: Any) -> list[str]:
+        """
+        Get the list of mandatory adf input name to provide for the run method.
+        In some cases this list might depend on parameters.
+        If parameters are not provided default behaviour is to provide the minimal list
+        Note: This method doesn't verify the content of the products or ADF only provides the list
+        More verifications wil be done dynamicaly in the run methods with all the products etc
+
+        Parameters
+        ----------
+        kwargs : same parameters as for the run method if available
+
+        Returns
+        -------
+        the list of mandatory adfs to provide
+        """
+        return []
+
     @abstractmethod
-    def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]:  # pragma: no cover
+    def run(
+        self, inputs: dict[str, EOProduct], adfs: Optional[dict[str, ADF]] = None, **kwargs: Any
+    ) -> dict[str, EOProduct]:  # pragma: no cover
         """
         Abstract method to provide an interface for algorithm implementation
 
@@ -108,6 +136,9 @@ class EOProcessingUnit(EOProcessingBase):
         ----------
         inputs: dict[str,EOProduct]
             all the product to process in this processing unit
+        adfs: Optional[dict[str,ADF]]
+            all the ADFs needed to process
+
         **kwargs: any
             any needed kwargs ( parameters etc)
 
@@ -116,13 +147,17 @@ class EOProcessingUnit(EOProcessingBase):
         dict[str, EOProduct]
         """
 
-    def run_validating(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]:
+    def run_validating(
+        self, inputs: dict[str, EOProduct], adfs: Optional[dict[str, ADF]] = None, **kwargs: Any
+    ) -> dict[str, EOProduct]:
         """Transforms input products into a new valid EOProduct with new variables.
 
         Parameters
         ----------
         inputs: dict[str,EOProduct]
             all the product to process in this processing unit
+        adfs: Optional[dict[str,ADF]]
+            all the ADFs needed to process
 
         **kwargs: any
             any needed kwargs
@@ -136,8 +171,15 @@ class EOProcessingUnit(EOProcessingBase):
             raise MissingArgumentError(
                 f"Missing input, provided {inputs.keys()} while requested {self.get_mandatory_input_list(**kwargs)}"
             )
-
-        result_product = self.run(inputs, **kwargs)
+        # verify that the input list is complete
+        if adfs is not None and not all(i in adfs.keys() for i in self.get_mandatory_adf_list(**kwargs)):
+            raise MissingArgumentError(
+                f"Missing input, provided {inputs.keys()} while requested {self.get_mandatory_input_list(**kwargs)}"
+            )
+        if adfs is not None:
+            result_product = self.run(inputs, adfs, **kwargs)
+        else:
+            result_product = self.run(inputs, **kwargs)
         self.validate_output_products(result_product)
         return result_product
 

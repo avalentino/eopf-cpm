@@ -74,7 +74,7 @@ def test_file_exists_local(EMBEDED_TEST_DATA_FOLDER):
 @pytest.mark.parametrize(
     "path, exists, isfile, isdir, size, iscompressed",
     [
-        ("triggering/trigger.json", True, True, False, 0, False),
+        ("triggering/trigger.yaml", True, True, False, 0, False),
         ("trigger_not.json", False, False, False, 0, False),
         ("triggering", True, False, True, 1, False),
         ("triggggggggering", False, False, False, 0, False),

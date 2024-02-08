@@ -201,7 +201,7 @@ class EOQCFormula(EOQC):
         return self.status
 
 
-class EOQCProcessingUnit(EOQC):
+class EOQCProcessingUnitRunner(EOQC):
     """Quality processing unit check class.
 
     Parameters
@@ -267,6 +267,6 @@ class EOQCProcessingUnit(EOQC):
         module = importlib.import_module(self.module)
         punit_class = getattr(module, self.processing_unit)
         pu = punit_class()
-        output = pu.run({"in": eoproduct}, parameters=self.parameters, aux_data=self.aux_data)["out"]
+        output = pu.run(inputs={"in": eoproduct}, parameters=self.parameters, aux_data=self.aux_data)["out"]
         self._status = output.attrs[self.processing_unit]["status"]
         return self.status

@@ -46,7 +46,7 @@ class TestAbstractProcessor(EOProcessingUnit):
         ...
 
     def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
-        ...
+        return []
 
 
 class TestAbstractBlockProcessingStep(EOProcessingStep):

@@ -1,3 +1,4 @@
+import os
 from typing import (
     TYPE_CHECKING,
     Any,
@@ -249,6 +250,17 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         dask.compute
         """
         return self._init_similar(self._data.compute(**kwargs))
+
+    def write(self) -> None:
+        if EOConfiguration().has_value("dask__export_graphs"):
+            folder = EOConfiguration().dask_context__export_graphs
+            print(f"Exporting graph to {folder}")
+            self.data.visualize(
+                filename=os.path.join(
+                    folder, self.product.name + "_ " + self.path.replace(os.sep, "__") + "_" + self.name + ".svg"
+                )
+            )
+        super().write()
 
     @property
     def data(self) -> Any:

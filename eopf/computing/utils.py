@@ -1,9 +1,9 @@
-from typing import Any, Dict, Literal, Mapping, Optional, Tuple, Union
+from typing import Any, Dict, Optional, Tuple
 
 import dask.array as da
 import numpy as np
 
-from eopf.computing.abstract import EOProcessingUnit
+from eopf.computing.abstract import ADF, EOProcessingUnit
 from eopf.product import EOProduct
 from eopf.product.eo_group import EOGroup
 
@@ -14,6 +14,7 @@ class EOExtractRoiUnit(EOProcessingUnit):
     def run(
         self,
         inputs: dict[str, EOProduct],
+        adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
     ) -> dict[str, EOProduct]:
         """
@@ -23,6 +24,9 @@ class EOExtractRoiUnit(EOProcessingUnit):
         ----------
         inputs: dict[str, EOProduct]
             The products from which we want to extract the region of interest.
+
+        adfs: dict[str,ADF]
+            all the ADFs needed to process
 
         region: Str
             region of interest to be extracted as string "(x,y,w,h)", w,h positive
@@ -62,7 +66,9 @@ class EOExtractRoiUnit(EOProcessingUnit):
 class EORechunkingUnit(EOProcessingUnit):
     """Processing unit responsible of re-chunking all EOProduct variables"""
 
-    def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]:
+    def run(
+        self, inputs: dict[str, EOProduct], adfs: Optional[dict[str, ADF]] = None, **kwargs: Any
+    ) -> dict[str, EOProduct]:
         """
         Processing unit implementation method for the rechunking.
         Works inplace and modifies the input eoproducts
@@ -71,6 +77,9 @@ class EORechunkingUnit(EOProcessingUnit):
         ----------
         inputs: dict[str, EOProduct]
             The product that is going to be re-chunked.
+
+        adfs: dict[str,ADF]
+            all the ADFs needed to process
 
         chunks: Dict
             new chunks to be applied : {'rows':1000,'columns' : -1}
@@ -117,6 +126,7 @@ class EOConstantUnit(EOProcessingUnit):
     def run(
         self,
         inputs: dict[str, EOProduct],
+        adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
     ) -> dict[str, EOProduct]:
         """
@@ -125,6 +135,9 @@ class EOConstantUnit(EOProcessingUnit):
         ----------
         inputs: dict[str, EOProduct]
             The product that is going to be modified.
+
+        adfs: dict[str,ADF]
+            all the ADFs needed to process
 
         value: np.float64
             constant value of the new variable to add.

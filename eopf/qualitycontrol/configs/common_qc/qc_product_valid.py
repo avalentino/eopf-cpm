@@ -1,11 +1,14 @@
-from typing import Any
+from typing import Any, Optional
 
 from eopf.computing import EOProcessingUnit
+from eopf.computing.abstract import ADF
 from eopf.product import EOProduct
 
 
 class QC_Product_Valid(EOProcessingUnit):
-    def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]:
+    def run(
+        self, inputs: dict[str, EOProduct], adfs: Optional[dict[str, ADF]] = None, **kwargs: Any
+    ) -> dict[str, EOProduct]:
         ret = False
 
         if inputs["in"].is_valid():

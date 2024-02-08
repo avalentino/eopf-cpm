@@ -3,9 +3,10 @@ import importlib
 import re
 from collections import defaultdict
 from dataclasses import dataclass
-from typing import Any, List, Sequence, Union
+from typing import Any, List, Optional, Sequence, Union
 
 from eopf.computing import EOProcessingUnit
+from eopf.computing.abstract import ADF
 from eopf.computing.breakpoint import eopf_class_breakpoint_decorator
 from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.logging import EOLogging
@@ -102,7 +103,13 @@ class WorkFlowUnitDescription:
     inputs: dict[str, str]
     """ Description of the inputs to use
         "inputs": {
-                    "processing_unit_input_name" : "I/O id" | "source_processing_unit_name.outputname"
+                    "processing_unit_input_name" : "I/O input id" | "source_processing_unit_name.outputname"
+                   }
+    """
+    adfs: dict[str, str]
+    """ Description of the input adfs to use
+        "adfs": {
+                    "adf_input_name" : "I/O adf id"
                    }
     """
     outputs: dict[str, str]
@@ -137,6 +144,7 @@ class EOProcessorWorkFlow(EOProcessingUnit):
         self.logger = EOLogging().get_logger("eopf.triggering.workflow")
         self.requested_io_outputs: dict[str, list[str]] = {}
         self.requested_io_inputs: dict[str, list[str]] = {}
+        self.requested_io_adfs: dict[str, list[str]] = {}
         # reorder units
         processing_units_names = [workflow_unit.identifier for workflow_unit in workflow_units if workflow_unit.active]
 
@@ -165,19 +173,30 @@ class EOProcessorWorkFlow(EOProcessingUnit):
                     self.requested_io_inputs.get(input_product_id, []).append(
                         f"{workflow_unit.identifier}.{unit_input_name}"
                     )
+            # create the list of adfs that will be requested
+            for adf_name, adf_id in workflow_unit.adfs.items():
+                self.requested_io_adfs[adf_id] = self.requested_io_adfs.get(adf_id, [])
+                self.requested_io_adfs[adf_id].append(f"{workflow_unit.identifier}.{adf_name}")
             # create the list of outputs that will be provided
             for output_name, output_id in workflow_unit.outputs.items():
                 self.requested_io_outputs[output_id] = self.requested_io_outputs.get(output_id, [])
                 self.requested_io_outputs[output_id].append(f"{workflow_unit.identifier}.{output_name}")
+
         if processing_units_graph.has_cyclic_dependency():
             raise TriggerInvalidWorkflow("Workflow has cyclic dependencies, only acyclic allowed")
         order = processing_units_graph.topological_sort()
         self.logger.debug(f"Dependency graph : {processing_units_graph._graph}")
         self.workflow = [indexed_unit_workflow[o] for o in order]
 
-    def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]:
+    def run(
+        self, inputs: dict[str, EOProduct], adfs: Optional[dict[str, ADF]] = None, **kwargs: Any
+    ) -> dict[str, EOProduct]:
         prod: dict[str, EOProduct] = {}
         available_products: dict[str, EOProduct] = {product.name: product for product in inputs.values()}
+        if adfs is not None:
+            available_adfs: dict[str, ADF] = {adf.name: adf for adf in adfs.values()}
+        else:
+            available_adfs = {}
         for unit_description in self.workflow:
             if not unit_description.active:
                 self.logger.info(f"{unit_description.processing_unit.identifier} is not activated")
@@ -188,8 +207,18 @@ class EOProcessorWorkFlow(EOProcessingUnit):
                     prod_name: available_products[prod_id] for prod_name, prod_id in unit_description.inputs.items()
                 }
             except KeyError as e:
-                raise TriggerInvalidWorkflow(f"Missing input : {e} for ProcessingUnit {unit_description.identifier}")
-            unit_outputs = unit_description.processing_unit.run(inputs=unit_inputs, **unit_description.parameters)
+                raise TriggerInvalidWorkflow(
+                    f"Missing input in payload : {e} for ProcessingUnit {unit_description.identifier}"
+                )
+            try:
+                unit_adfs = {adf_name: available_adfs[adf_id] for adf_name, adf_id in unit_description.adfs.items()}
+            except KeyError as e:
+                raise TriggerInvalidWorkflow(
+                    f"Missing input adf in payload : {e} for ProcessingUnit {unit_description.identifier}"
+                )
+            unit_outputs = unit_description.processing_unit.run(
+                inputs=unit_inputs, adfs=unit_adfs, **unit_description.parameters
+            )
             if not isinstance(unit_outputs, dict):
                 raise TriggerInvalidWorkflow(f"ProcessingUnit {unit_description.identifier} is not outputing a dict")
             for output_regex, output_id in unit_description.outputs.items():
@@ -215,7 +244,7 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
     KEY: str = "workflow"
     NEEDS = ["breakpoints"]
     MANDATORY_KEYS = ("name", "module", "processing_unit")
-    OPTIONAL_KEYS = ("parameters", "inputs", "outputs", "step", "active")
+    OPTIONAL_KEYS = ("parameters", "inputs", "outputs", "adfs", "step", "active")
 
     def __init__(self) -> None:
         super().__init__()
@@ -236,6 +265,7 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
         parameters = data_to_parse.get("parameters", {})
         inputs = data_to_parse.get("inputs", {})
         outputs = data_to_parse.get("outputs", {})
+        adfs = data_to_parse.get("adfs", {})
         step: int = data_to_parse.get("step", 0)
         active = data_to_parse.get("active", True)
         if active:
@@ -257,9 +287,15 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
                     f"Missing input for unit {module_name}.{class_name}:{processing_name}, provided {inputs.keys()} "
                     f"while requested {unit.get_mandatory_input_list(**parameters)}"
                 )
+            # verify that the input list contains the mandatory elements
+            if not all(i in adfs.keys() for i in unit.get_mandatory_adf_list(**parameters)):
+                raise TriggerInvalidWorkflow(
+                    f"Missing input adf for unit {module_name}.{class_name}:{processing_name}, provided {adfs.keys()} "
+                    f"while requested {unit.get_mandatory_adf_list(**parameters)}"
+                )
         else:
             unit = None
-        processing_unit_descr = WorkFlowUnitDescription(active, unit, inputs, outputs, parameters, step)
+        processing_unit_descr = WorkFlowUnitDescription(active, unit, inputs, adfs, outputs, parameters, step)
 
         return processing_unit_descr, errors
 

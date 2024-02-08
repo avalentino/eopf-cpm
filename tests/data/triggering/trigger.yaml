@@ -15,6 +15,8 @@ workflow:
   name: test_abstract_processor
   inputs:
     in1: OLCI
+  adfs:
+    dem : DEM
   parameters:
     variables_paths:
     - "/measurements/image/oa01_radiance"
@@ -66,6 +68,10 @@ I/O:
     type: folder
     store_type: zarr
     store_params: {}
+  adfs:
+    - id: DEM
+      path: DEM.zar
+      store_params: {}
 dask_context:
   cluster_type: local
   cluster_config: {}

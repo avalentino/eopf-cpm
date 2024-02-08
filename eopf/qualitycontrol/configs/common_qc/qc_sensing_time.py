@@ -1,6 +1,7 @@
-from typing import Any
+from typing import Any, Optional
 
 from eopf.computing import EOProcessingUnit
+from eopf.computing.abstract import ADF
 from eopf.logging import EOLogging
 from eopf.product import EOProduct
 
@@ -8,7 +9,9 @@ logger = EOLogging().get_logger()
 
 
 class QC_Sensing_Time(EOProcessingUnit):
-    def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]:
+    def run(
+        self, inputs: dict[str, EOProduct], adfs: Optional[dict[str, ADF]] = None, **kwargs: Any
+    ) -> dict[str, EOProduct]:
         ret = False
         try:
             t_start = inputs["in"].attrs["properties"]["start_datetime"]

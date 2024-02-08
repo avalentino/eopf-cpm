@@ -27,6 +27,7 @@ The payload data is a yaml file that follows the below pattern::
       triggering__use_default_filename: true
       triggering__use_basic_logging: true
       triggering__load_default_logging: false
+      triggering__wait_before_exit : 30
     breakpoints:
     - related_unit: preprocessing_unit
       break_mode: WRITE
@@ -110,7 +111,7 @@ store_params:
     store_params:
     secret_type[Optional]: config/env_vars/flat
     s3_alias[if secret_type == config]: "<alias to find in secrets.json>"
-    storage_option[ if secret_type != config ]:
+    storage_options[ if secret_type != config ]:
         key: "<env_var_key if env_vars>/<key_value>"
         secret: "<env_var_secret if env_vars>/<secret_value>"
         client_kwargs:
@@ -122,9 +123,10 @@ general_configuration:
     (``optional``) Add configuration elements to the EOConfiguration to configure the software behaviour.
     Some triggering parameters are also available:
     * **"triggering__use_basic_logging"** : setup a basic logging configuration, usefull if you don't have logging configuration files
-    * **"triggering__validate_run"** : Activate the product validation on the run outputs
+    * **"triggering__validate_run"** : Activate the validation around the run method
     * **"triggering__use_default_filename"** : Use get_default_filename on eoproduct to construct the path in case of "folder" output, else use eoproduct.name
     * **"triggering__load_default_logging"** : Load the default EOPF logging configuration files installed allong the software
+    * **"triggering__wait_before_exit"** : Wait this time before exit dask context etc, in order to access the dask dashboard in case of localCluster
 
 breakpoints:
     (``optional``) configure the breakpoint component :ref:`breakpoint-usage`
@@ -163,8 +165,9 @@ dask_context
     (``optional``) configuration for :py:class:`~eopf.triggering.conf.dask_configuration.DaskContext`
 
         * **"cluster_type"**: type of dask cluster the should be used
-        * **"cluster_config"**: configuration to five to the dask cluster
+        * **"cluster_config"**: configuration to give to the dask cluster
         * **"client_config"**: configuration for the :py:class:`~dask.distributed.Client`
+        * **"performance_report_file"**: Performance report file to write to for ex 'report.html'
 
 logging:
     (``optional``) list of configuration files for EOLogging.

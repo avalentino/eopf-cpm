@@ -823,14 +823,12 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     def _assign_coords(self) -> xarray.DataArray:
         try:
             coords_dict = {}
-            coordinates_names = tuple(self.coordinates)  # type: ignore[attr-defined]
+            coords_list = [c for c in self.coords.__iter__()]
+            if len(coords_list) != len(self.dims):
+                raise EOVariableAssignCoordsError("Dimension and coords have different lengts")
+
             for i in range(len(self.dims)):
-                cur_coordinate_name = coordinates_names[i]
-                cur_coordinate = self.coordinates[cur_coordinate_name]  # type: ignore[attr-defined]
-                if isinstance(cur_coordinate, EOVariable):
-                    coords_dict[self.dims[i]] = cur_coordinate
-                else:
-                    raise EOVariableAssignCoordsError("Can not assign coords due to dimension naming")
+                coords_dict[self.dims[i]] = coords_list[i]
 
             data_with_coords: xarray.DataArray = self._data.assign_coords(coords_dict)
         except Exception as e:

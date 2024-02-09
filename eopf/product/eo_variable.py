@@ -375,22 +375,22 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         if fill_value is None:
             fill_value = np.ma.default_fill_value(self.data)
         # fill_value min and max can not be NaN
-        if fill_value and np.isnan(fill_value):
+        if fill_value is not None and np.isnan(fill_value):
             fill_value = None
-        if valid_min and np.isnan(valid_min):
+        if valid_min is not None and np.isnan(valid_min):
             valid_min = None
-        if valid_max and np.isnan(valid_max):
+        if valid_max is not None and np.isnan(valid_max):
             valid_max = None
 
         # mask the data
         self._data.data = mask_array(self.data, valid_min=valid_min, valid_max=valid_max, fill_value=fill_value)
 
         # update masked attrs
-        if valid_min:
+        if valid_min is not None:
             self.attrs[VALID_MIN] = valid_min
-        if valid_max:
+        if valid_max is not None:
             self.attrs[VALID_MAX] = valid_max
-        if fill_value:
+        if fill_value is not None:
             self.attrs[FILL_VALUE] = fill_value
 
     @property
@@ -916,7 +916,6 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     def update_attrs(self, attrs: dict[str, Any]) -> None:
         """Update EOVar attrs and apply masking and scaling if necessary"""
-
         # keep only valid attrs
         attrs = self._parse_attrs(attrs)
 

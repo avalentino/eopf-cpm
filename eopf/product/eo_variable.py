@@ -823,10 +823,10 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     def _assign_coords(self) -> xarray.DataArray:
         try:
             coords_dict = {}
-            coordinates_names = tuple(self.coordinates)
+            coordinates_names = tuple(self.coordinates)  # type: ignore[attr-defined]
             for i in range(len(self.dims)):
                 cur_coordinate_name = coordinates_names[i]
-                cur_coordinate = self.coordinates[cur_coordinate_name]
+                cur_coordinate = self.coordinates[cur_coordinate_name]  # type: ignore[attr-defined]
                 if isinstance(cur_coordinate, EOVariable):
                     coords_dict[self.dims[i]] = cur_coordinate
                 else:

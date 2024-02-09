@@ -22,6 +22,7 @@ from numpy.typing import DTypeLike
 from xarray.core.types import ErrorOptionsWithWarn
 
 from eopf.exceptions.errors import (
+    EOVariableAssignCoordsError,
     EOVariableInvalidDimensionsError,
     EOVariableSubSetError,
 )
@@ -157,6 +158,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             # in some cases, e.g. S1 L1, the dims can be a list written as a string
             dims = ast.literal_eval(dims)
         self._data: xarray.DataArray = xda_data
+
         EOObject.__init__(self, name, parent, dims=tuple(dims))
 
         if do_mask:
@@ -575,7 +577,9 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     @property
     def loc(self) -> "_LocIndexer":
-        return _LocIndexer(self)
+        loc_data = self._assign_coords()
+
+        return _LocIndexer(self._init_similar(loc_data))
 
     def map_chunk(
         self,
@@ -770,17 +774,16 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         DataArray.sel
         EOVariable.isel
         """
-        if indexers is None:
-            indexers = {}
-        return self._init_similar(
-            self._data.sel(
-                indexers=indexers,
-                method=method,
-                tolerance=tolerance,
-                drop=drop,
-                **indexers_kwargs,
-            ),
+
+        sel_data = self._assign_coords().sel(
+            indexers,
+            method,
+            tolerance,
+            drop,
+            **indexers_kwargs,
         )
+
+        return self._init_similar(sel_data)
 
     def plot(self, **kwargs: dict[Any, Any]) -> None:
         """Wrapper around the xarray plotting functionality.
@@ -796,13 +799,32 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         import warnings
 
         try:
-            self._data.plot(**kwargs)
+            plot_data = self._assign_coords()
+            plot_data.plot(**kwargs)
         except Exception as e:
             warnings.warn(f"Cannot display plot. Error {e}")
 
     @property
     def shape(self) -> tuple[int, ...]:
         return self._data.shape
+
+    def _assign_coords(self) -> xarray.DataArray:
+        try:
+            coords_dict = {}
+            coordinates_names = tuple(self.coordinates)
+            for i in range(len(self.dims)):
+                cur_coordinate_name = coordinates_names[i]
+                cur_coordinate = self.coordinates[cur_coordinate_name]
+                if isinstance(cur_coordinate, EOVariable):
+                    coords_dict[self.dims[i]] = cur_coordinate
+                else:
+                    raise EOVariableAssignCoordsError("Can not assign coords due to dimension naming")
+
+            data_with_coords: xarray.DataArray = self._data.assign_coords(coords_dict)
+        except Exception as e:
+            raise EOVariableAssignCoordsError(f"Can not assign coords due to: {e}")
+
+        return data_with_coords
 
     def _subset_one_dim(
         self,

@@ -269,7 +269,7 @@ class EOZarrAccessor(EOAccessor):
 
                     out = value.data.compute()
                     zarr_path = self.url + key
-                    zarr_data = zarr.array(out, chunks=dask_array.chunksize)
+                    zarr_data = zarr.array(out, chunks=dask_array.chunksize, shape=dask_array.shape)
                     zarr_data.attrs.put(convert_to_native(value.attrs))
                     zarr.save(zarr_path, zarr_data, fill_value=fill_value)
                 else:

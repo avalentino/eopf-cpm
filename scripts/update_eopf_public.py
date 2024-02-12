@@ -1,10 +1,13 @@
 import concurrent.futures
 import glob
+import importlib
 import logging
 import os
+import re
 import shutil
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 from time import perf_counter
 
@@ -30,6 +33,9 @@ S3_OUTPUT_CONFIG_REAL = dict(
 )
 
 S3_TEST_DATA_PROTOCOL, S3_TEST_DATA_PATH = fsspec.core.split_protocol(os.environ.get("S3_TEST_DATA_FOLDER", ""))
+
+S3_PUBLIC_DATA_PROTOCOL, S3_PUBLIC_DATA_PATH = fsspec.core.split_protocol(os.environ.get("S3_PUBLIC_DATA_FOLDER", ""))
+
 S3_OUTPUT_TEST_DATA_PROTOCOL, S3_OUTPUT_TEST_DATA_PATH = fsspec.core.split_protocol(
     os.environ.get("S3_OUTPUT_TEST_DATA_FOLDER", ""),
 )
@@ -200,6 +206,49 @@ def load_legacy_data():
     logging.info("Finished S3 data retrieval for legacy_product in %s", end - start)
 
 
+def update_index():
+    """
+    Download index.html from eopf-public and update it with current CPM version and date of products conversion
+    """
+
+    data_mapper = fsspec.get_mapper(f"{S3_PUBLIC_DATA_PROTOCOL}://{S3_PUBLIC_DATA_PATH}", **S3_CONFIG_REAL)
+
+    logging.info(
+        "Data folder configuration found for S3 storage: %s://%s",
+        S3_PUBLIC_DATA_PROTOCOL,
+        S3_PUBLIC_DATA_PATH,
+    )
+
+    os.makedirs(TEST_DATA_PATH, exist_ok=True)
+    index_file = "index.html"
+    index_file_path = os.path.join(TEST_DATA_PATH, index_file)
+    # index_output_path = os.path.join(TEST_DATA_PATH, "index_out.html")
+    load_file_from_s3(index_file, data_mapper, TEST_DATA_PATH)
+    current_cpm_version = importlib.metadata.distribution("eopf").version
+    today_date = datetime.now().strftime("%d/%m/%Y")
+
+    # Read the content of the index.html file
+    with open(index_file_path, "r") as f:
+        html_content = f.read()
+
+    # Modify the CPM version line
+    html_content = re.sub(
+        r"CPM version: \d+\.\d+\.\d+",
+        f"CPM version: {current_cpm_version}",
+        html_content,
+    )  # Open the file for in-place editing
+
+    # Modify the updated date
+    html_content = re.sub(
+        r"Last files updated date: \d+/\d+/\d+",
+        f"Last files updated date: {today_date}",
+        html_content,
+    )  # Open the file for in-place editing
+
+    with open(index_file_path, "w") as f:
+        f.write(html_content)
+
+
 def convert_product(conversion_types: dict, conversion_folder: str):
     """
     Convert all products contained in dict, each key refers to a product type among zarr, nc and cog.
@@ -212,11 +261,14 @@ def convert_product(conversion_types: dict, conversion_folder: str):
 
             product_path = glob.glob(os.path.join(conversion_folder, f"*.{key}"))[0]
 
+            root_directory = os.path.dirname(product_path)
+            archive_to = os.path.basename(product_path.strip(os.sep))
+
             if key != "nc":
                 # Zip the new product type converted
                 product_name = product_path.split("/")[-1]
                 logging.info("Zipping file : %s", product_name)
-                shutil.make_archive(product_path, "zip", product_path)
+                shutil.make_archive(product_path, "zip", root_directory, archive_to)
 
                 # Delete the zarr/cog/nc file
                 try:
@@ -231,7 +283,7 @@ def upload_zip_and_nc_files_to_s3(local_folder: str, path_to_s3: str):
     Upload zip files which are converted legacy product (in zarr/cog/nc)
     """
     # Get a list of all zip files in the local folder
-    zip_nc_files = [file for file in os.listdir(local_folder) if file.endswith(tuple([".zip", ".nc"]))]
+    zip_nc_files = [file for file in os.listdir(local_folder) if file.endswith(tuple([".zip", ".nc", ".html"]))]
 
     # Create the S3 URL for the destination folder
     s3_url = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{os.path.join(S3_OUTPUT_TEST_DATA_PATH, path_to_s3)}"
@@ -245,6 +297,13 @@ def upload_zip_and_nc_files_to_s3(local_folder: str, path_to_s3: str):
         s3_path = os.path.join(s3_mapper.root, zip_file)
         local_file_path = os.path.join(local_folder, zip_file)
         s3_mapper.fs.upload(local_file_path, s3_path)
+
+    # Upload index.html file
+    logging.info("Uploading index.html file on bucket")
+    index_html_file = "/".join(local_folder.split("/")[:-1])
+    index_name = "index.html"
+    dest_path_s3 = os.path.join(s3_mapper.root, index_name)
+    s3_mapper.fs.upload(os.path.join(index_html_file, index_name), dest_path_s3)
 
 
 def main():
@@ -311,6 +370,9 @@ def main():
     output_folder = Path(os.path.join(TEST_DATA_PATH, output_folder_name))
     output_folder.mkdir(exist_ok=True)
     convert_product(conversion_dict_filtered, output_folder)
+
+    logging.info("Update of index.html")
+    update_index()
 
     s3_output_folder_name = "eopf_public_temp"
     path_to_s3 = os.path.join(S3_OUTPUT_TEST_DATA_PATH, s3_output_folder_name)

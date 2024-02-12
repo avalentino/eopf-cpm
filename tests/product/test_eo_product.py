@@ -75,7 +75,7 @@ def product() -> EOProduct:
             dims=("c1", "c2", "group2"),
         )
         product.add_group("group0")
-        product.set_type("S2MSIL1C")
+        product.set_type("S02MSIL1C")
         product.measurements["group1"].add_variable("variable_a")
 
         product["measurements/group1"].add_variable("group2/variable_b")
@@ -169,7 +169,7 @@ def test_get_getattr(product):
 @pytest.mark.unit
 def test_get_default_file_name_no_extension(product):
     print(product.get_default_file_name_no_extension())
-    assert product.get_default_file_name_no_extension().startswith("S2MSIL1C_20210101T010101_0000_B128_T")
+    assert product.get_default_file_name_no_extension().startswith("S02MSIL1C_20210101T010101_0000_B128_T")
 
 
 @pytest.mark.unit

@@ -257,6 +257,10 @@ class EOZarrAccessor(EOAccessor):
             # apply scale and offset, convert masked into filled array
             value.unscale(scale_apply=self._scale_appy, remove_scale_attrs=False)
             dask_array = da.asarray(value.data, dtype=value.dtype)  # .data is generally already a dask array.
+            if "fill_value" in value.attrs:
+                fill_value = value.attrs["fill_value"]
+            else:
+                fill_value = None
             if dask_array.size > 0:
                 # We must use to_zarr for writing on a distributed cluster,
                 # but to_zarr fail to write array with a 0 dim (divide by zero Exception)
@@ -267,10 +271,15 @@ class EOZarrAccessor(EOAccessor):
                     zarr_path = self.url + key
                     zarr_data = zarr.array(out, chunks=dask_array.chunksize)
                     zarr_data.attrs.put(convert_to_native(value.attrs))
-                    zarr.save(zarr_path, zarr_data)
+                    zarr.save(zarr_path, zarr_data, fill_value=fill_value)
                 else:
                     self.write_attrs(key, value.attrs)
-                    delayed_val = dask_array.to_zarr(self.url, component=key, **self._dask_kwargs)
+                    delayed_val = dask_array.to_zarr(
+                        self.url,
+                        component=key,
+                        fill_value=fill_value,
+                        **self._dask_kwargs,
+                    )
                     if delayed_val is not None:
                         self._delayed_list.append(delayed_val)
             else:

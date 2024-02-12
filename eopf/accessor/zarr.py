@@ -265,13 +265,16 @@ class EOZarrAccessor(EOAccessor):
                 # We must use to_zarr for writing on a distributed cluster,
                 # but to_zarr fail to write array with a 0 dim (divide by zero Exception)
                 if dask_array.name.startswith("concatenate") or dask_array.name.startswith("reshape"):
-                    import zarr
-
                     out = value.data.compute()
                     zarr_path = self.url + key
-                    zarr_data = zarr.array(out, chunks=dask_array.chunksize, shape=dask_array.shape)
+                    zarr_data = zarr.array(
+                        out,
+                        chunks=dask_array.chunksize,
+                        shape=dask_array.shape,
+                        fill_value=fill_value,
+                    )
                     zarr_data.attrs.put(convert_to_native(value.attrs))
-                    zarr.save(zarr_path, zarr_data, fill_value=fill_value)
+                    zarr.save(zarr_path, zarr_data)
                 else:
                     self.write_attrs(key, value.attrs)
                     delayed_val = dask_array.to_zarr(

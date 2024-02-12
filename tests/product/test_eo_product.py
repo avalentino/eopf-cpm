@@ -564,9 +564,22 @@ def test_hierarchy_html(product: EOProduct):
 
 
 @pytest.mark.unit
-def test_eovariable_plot(product):
+def test_eovariable_plot():
+    import numpy as np
+
+    from eopf import EOProduct
+
+    data = np.arange(0, 6).reshape(2, 3)
+    coord1 = [10, 20]
+    coord2 = [100, 200, 300]
+
+    prod = EOProduct("test")
+    prod.add_variable("coordinates/x", coord1, dims=("coord1",))
+    prod.add_variable("coordinates/y", coord2, dims=("coord2",))
+    prod.add_variable("measurements/var", data, dims=("coord1", "coord2"))
+
     with patch.object(xarray.DataArray, "plot", return_value=None) as mock_method:
-        variable = product["measurements/group1/group2/variable_d"]
+        variable = prod["measurements/var"]
         variable.plot(yincrease=False)
 
     mock_method.assert_called_once_with(yincrease=False)

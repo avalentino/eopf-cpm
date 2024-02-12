@@ -531,28 +531,28 @@
         </xmlData>
       </metadataWrap>
     </metadataObject>
-    <metadataObject ID="acquisitionPeriod" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Acquisition Period">Not Available<xmlData>Not Available<ns1:acquisitionPeriod>Not Available<ns1:startTime>{{ PRODUCT['properties']['start_datetime'] }}</ns1:startTime>
-            <ns1:stopTime>{{ PRODUCT['properties']['end_datetime'] }}</ns1:stopTime>
+    <metadataObject ID="acquisitionPeriod" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Acquisition Period">Not Available<xmlData>Not Available<ns1:acquisitionPeriod>Not Available<ns1:startTime>{{ PRODUCT['stac_discovery']['properties']['start_datetime'] }}</ns1:startTime>
+            <ns1:stopTime>{{ PRODUCT['stac_discovery']['properties']['end_datetime'] }}</ns1:stopTime>
           </ns1:acquisitionPeriod>
         </xmlData>
       </metadataWrap>
     </metadataObject>
-    <metadataObject ID="platform" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Platform Description">Not Available<xmlData>Not Available<ns1:platform>Not Available<ns1:nssdcIdentifier>{{ PRODUCT['properties']['platform'][:-1] }}</ns1:nssdcIdentifier>
+    <metadataObject ID="platform" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Platform Description">Not Available<xmlData>Not Available<ns1:platform>Not Available<ns1:nssdcIdentifier>{{ PRODUCT['stac_discovery']['properties']['platform'][:-1] }}</ns1:nssdcIdentifier>
             <ns1:familyName>Not Available</ns1:familyName>
             <ns1:number>Not Available</ns1:number>
-            <ns1:instrument>Not Available<ns1:familyName abbreviation="{{ PRODUCT['properties']['instrument'] }}">Not Available</ns1:familyName>
-              <ns1:mode identifier="EO">{{ PRODUCT['properties']['eopf:product']['instrument_mode'] }}</ns1:mode>
+            <ns1:instrument>Not Available<ns1:familyName abbreviation="{{ PRODUCT['stac_discovery']['properties']['instrument'] }}">Not Available</ns1:familyName>
+              <ns1:mode identifier="EO">{{ PRODUCT['stac_discovery']['properties']['eopf:product']['instrument_mode'] }}</ns1:mode>
             </ns1:instrument>
           </ns1:platform>
         </xmlData>
       </metadataWrap>
     </metadataObject>
-    <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="General Product Information">Not Available<xmlData>Not Available<ns2:generalProductInformation>Not Available<ns2:productName>{{ PRODUCT['properties']['eopf:product']['name'] }}</ns2:productName>
-            <ns2:productType>{{ PRODUCT['properties']['eopf:product']['type'] }}</ns2:productType>
-            <ns2:timeliness>{{ PRODUCT['properties']['eopf:product']['timeliness'] }}</ns2:timeliness>
-            <ns2:baselineCollection>{{ PRODUCT['properties']['eopf:product']['collection'] }}</ns2:baselineCollection>
-            <ns2:processingBaseline>{{ PRODUCT['properties']['eopf:product']['processing_baseline'] }}</ns2:processingBaseline>
-            <ns2:creationTime>{{ PRODUCT['properties']['created'][:-1].replace('-','').replace(':','') }}</ns2:creationTime>
+    <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="General Product Information">Not Available<xmlData>Not Available<ns2:generalProductInformation>Not Available<ns2:productName>{{ PRODUCT['stac_discovery']['properties']['eopf:product']['name'] }}</ns2:productName>
+            <ns2:productType>{{ PRODUCT['stac_discovery']['properties']['eopf:product']['type'] }}</ns2:productType>
+            <ns2:timeliness>{{ PRODUCT['stac_discovery']['properties']['eopf:product']['timeliness'] }}</ns2:timeliness>
+            <ns2:baselineCollection>{{ PRODUCT['stac_discovery']['properties']['eopf:product']['collection'] }}</ns2:baselineCollection>
+            <ns2:processingBaseline>{{ PRODUCT['stac_discovery']['properties']['eopf:product']['processing_baseline'] }}</ns2:processingBaseline>
+            <ns2:creationTime>{{ PRODUCT['stac_discovery']['properties']['created'][:-1].replace('-','').replace(':','') }}</ns2:creationTime>
             <ns2:productSize>Not Available</ns2:productSize>
             <ns2:dumpInformation>Not Available<ns2:granuleNumber>Not Available</ns2:granuleNumber>
               <ns2:granulePosition>Not Available</ns2:granulePosition>
@@ -569,10 +569,10 @@
         </xmlData>
       </metadataWrap>
     </metadataObject>
-    <metadataObject ID="measurementOrbitReference" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Orbit Reference">Not Available<xmlData>Not Available<ns1:orbitReference>Not Available<ns1:orbitNumber groundTrackDirection="{{ PRODUCT['properties']['eopf:product']['ground_track_direction'] }}" type="{{ PRODUCT['other_metadata']['orbit_reference']['type'] }}">{{ PRODUCT['properties']['eopf:product']['absolute_orbit_number'] }}</ns1:orbitNumber>
-            <ns1:orbitNumber groundTrackDirection="ascending" type="{{ PRODUCT['other_metadata']['orbit_reference']['type'] }}">{{ PRODUCT['properties']['eopf:product']['absolute_orbit_number'] }}</ns1:orbitNumber>
-            <ns1:relativeOrbitNumber groundTrackDirection="ascending" type="start">{{ PRODUCT['properties']['eopf:product']['relative_orbit_number'] }}</ns1:relativeOrbitNumber>
-            <ns1:relativeOrbitNumber groundTrackDirection="ascending" type="stop">{{ PRODUCT['properties']['eopf:product']['relative_orbit_number'] }}</ns1:relativeOrbitNumber>
+    <metadataObject ID="measurementOrbitReference" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Orbit Reference">Not Available<xmlData>Not Available<ns1:orbitReference>Not Available<ns1:orbitNumber groundTrackDirection="{{ PRODUCT['stac_discovery']['properties']['eopf:product']['ground_track_direction'] }}" type="{{ PRODUCT['other_metadata']['orbit_reference']['type'] }}">{{ PRODUCT['properties']['eopf:product']['absolute_orbit_number'] }}</ns1:orbitNumber>
+            <ns1:orbitNumber groundTrackDirection="ascending" type="{{ PRODUCT['other_metadata']['orbit_reference']['type'] }}">{{ PRODUCT['stac_discovery']['properties']['eopf:product']['absolute_orbit_number'] }}</ns1:orbitNumber>
+            <ns1:relativeOrbitNumber groundTrackDirection="ascending" type="start">{{ PRODUCT['stac_discovery']['properties']['eopf:product']['relative_orbit_number'] }}</ns1:relativeOrbitNumber>
+            <ns1:relativeOrbitNumber groundTrackDirection="ascending" type="stop">{{ PRODUCT['stac_discovery']['properties']['eopf:product']['relative_orbit_number'] }}</ns1:relativeOrbitNumber>
             <ns1:passNumber groundTrackDirection="ascending" type="start">{{ PRODUCT['other_metadata']['orbit_reference']['absolute_pass_number'] }}</ns1:passNumber>
             <ns1:passNumber groundTrackDirection="ascending" type="stop">{{ PRODUCT['other_metadata']['orbit_reference']['absolute_pass_number'] }}</ns1:passNumber>
             <ns1:relativePassNumber groundTrackDirection="ascending" type="start">{{ PRODUCT['other_metadata']['orbit_reference']['relative_pass_number'] }}</ns1:relativePassNumber>
@@ -616,7 +616,7 @@
         </xmlData>
       </metadataWrap>
     </metadataObject>
-    <metadataObject ID="measurementFrameSet" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Frame Set">Not Available<xmlData>Not Available<ns1:frameSet>Not Available<ns1:footPrint srsName="http://www.opengis.net/def/crs/EPSG/0/4326">Not Available<ns3:posList>{% for coord in PRODUCT['geometry']['coordinates'] %}{{ coord }} {% endfor %}</ns3:posList>
+    <metadataObject ID="measurementFrameSet" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Frame Set">Not Available<xmlData>Not Available<ns1:frameSet>Not Available<ns1:footPrint srsName="http://www.opengis.net/def/crs/EPSG/0/4326">Not Available<ns3:posList>{% for coord in PRODUCT['stac_discovery']['geometry']['coordinates'] %}{{ coord }} {% endfor %}</ns3:posList>
             </ns1:footPrint>
           </ns1:frameSet>
         </xmlData>

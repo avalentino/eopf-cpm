@@ -12,8 +12,8 @@
             </ns0:contentUnit>
          </ns0:contentUnit>
       </informationPackageMap>
-      <metadataSection>Not Available<metadataObject ID="acquisitionPeriod" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Acquisition Period">Not Available<xmlData>Not Available<ns1:acquisitionPeriod>Not Available<ns1:startTime>{{ PRODUCT['properties']['start_datetime'] }}</ns1:startTime>
-                     <ns1:stopTime>{{ PRODUCT['properties']['end_datetime'] }}</ns1:stopTime>
+      <metadataSection>Not Available<metadataObject ID="acquisitionPeriod" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Acquisition Period">Not Available<xmlData>Not Available<ns1:acquisitionPeriod>Not Available<ns1:startTime>{{ PRODUCT['stac_discovery']['properties']['start_datetime'] }}</ns1:startTime>
+                     <ns1:stopTime>{{ PRODUCT['stac_discovery']['properties']['end_datetime'] }}</ns1:stopTime>
                      <ns1:extension>
                            <ns2:timeANX>Not Available<ns2:startTimeANX>{{ PRODUCT["other_metadata"]['start_datetime_anx'] }}</ns2:startTimeANX>
                            <ns2:stopTimeANX>{{ PRODUCT["other_metadata"]['stop_datetime_anx'] }}</ns2:stopTimeANX>
@@ -27,13 +27,13 @@
              <metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Platform Description">
                <xmlData>
                  <ns1:platform>
-                     <ns1:nssdcIdentifier>{{ PRODUCT['properties']['sat:platform_international_designator'] }}</ns1:nssdcIdentifier>
-                     <ns1:familyName>{{ PRODUCT['properties']['platform'][:-1] }}</ns1:familyName>
-                     <ns1:number>{{ PRODUCT['properties']['platform'][-1] }}</ns1:number>
-                     <ns1:instrument>Not Available<ns1:familyName abbreviation="SAR">{{ PRODUCT['properties']['instrument'] }}</ns1:familyName>
+                     <ns1:nssdcIdentifier>{{ PRODUCT['stac_discovery']['properties']['sat:platform_international_designator'] }}</ns1:nssdcIdentifier>
+                     <ns1:familyName>{{ PRODUCT['stac_discovery']['properties']['platform'][:-1] }}</ns1:familyName>
+                     <ns1:number>{{ PRODUCT['stac_discovery']['properties']['platform'][-1] }}</ns1:number>
+                     <ns1:instrument>Not Available<ns1:familyName abbreviation="SAR">{{ PRODUCT['stac_discovery']['properties']['instrument'] }}</ns1:familyName>
                         <ns1:extension>
                            <ns3:instrumentMode>
-                             <ns3:mode>{{ PRODUCT['properties']['eopf:instrument_mode'] }}</ns3:mode>
+                             <ns3:mode>{{ PRODUCT['stac_discovery']['properties']['eopf:instrument_mode'] }}</ns3:mode>
                            </ns3:instrumentMode>
                         </ns1:extension>
                      </ns1:instrument>
@@ -41,13 +41,13 @@
                </xmlData>
             </metadataWrap>
          </metadataObject>
-         <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="General Product Information">Not Available<xmlData>Not Available<ns3:standAloneProductInformation>Not Available<ns3:productClass>{{ PRODUCT['id'] }}</ns3:productClass>
-                     <ns3:productClassDescription>{{ PRODUCT['id'] }}</ns3:productClassDescription>
+         <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="General Product Information">Not Available<xmlData>Not Available<ns3:standAloneProductInformation>Not Available<ns3:productClass>{{ PRODUCT['stac_discovery']['id'] }}</ns3:productClass>
+                     <ns3:productClassDescription>{{ PRODUCT['stac_discovery']['id'] }}</ns3:productClassDescription>
                      <ns3:productConsolidation>{{ PRODUCT["other_metadata"]['consolidation'] }}</ns3:productConsolidation>
                      <ns3:calISPPresent>{{ PRODUCT["other_metadata"]['cal_isp_present'] }}</ns3:calISPPresent>
                      <ns3:noiseISPPresent>{{ PRODUCT["other_metadata"]['noise_isp_present'] }}</ns3:noiseISPPresent>
-                     <ns3:instrumentConfigurationID>{{ PRODUCT['instrument_configuration_id'] }}</ns3:instrumentConfigurationID>
-                     <ns3:missionDataTakeID>{{ PRODUCT['properties']['eopf:data_take_id'] }}</ns3:missionDataTakeID>
+                     <ns3:instrumentConfigurationID>{{ PRODUCT['other_metadata']['instrument_configuration_id'] }}</ns3:instrumentConfigurationID>
+                     <ns3:missionDataTakeID>{{ PRODUCT['stac_discovery']['properties']['eopf:data_take_id'] }}</ns3:missionDataTakeID>
                      <ns3:circulationFlag>{{ PRODUCT["other_metadata"]['circulation_flag'] }}</ns3:circulationFlag>
                      <ns3:sliceProductFlag>{{ PRODUCT["other_metadata"]['slice_product_flag'] }}</ns3:sliceProductFlag>
                      <ns3:sliceNumber>{{ PRODUCT["other_metadata"]['slice_number'] }}</ns3:sliceNumber>
@@ -68,23 +68,23 @@
                </xmlData>
             </metadataWrap>
          </metadataObject>
-         <metadataObject ID="measurementOrbitReference" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Orbit Reference">Not Available<xmlData>Not Available<ns1:orbitReference>Not Available<ns1:orbitNumber type="start">{{ PRODUCT['properties']['sat:absolute_orbit'] }}</ns1:orbitNumber>
+         <metadataObject ID="measurementOrbitReference" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Orbit Reference">Not Available<xmlData>Not Available<ns1:orbitReference>Not Available<ns1:orbitNumber type="start">{{ PRODUCT['stac_discovery']['properties']['sat:absolute_orbit'] }}</ns1:orbitNumber>
                      <ns1:orbitNumber type="stop">Not Available</ns1:orbitNumber>
-                     <ns1:relativeOrbitNumber type="start">{{ PRODUCT['properties']['sat:relative_orbit'] }}</ns1:relativeOrbitNumber>
+                     <ns1:relativeOrbitNumber type="start">{{ PRODUCT['stac_discovery']['properties']['sat:relative_orbit'] }}</ns1:relativeOrbitNumber>
                      <ns1:relativeOrbitNumber type="stop">Not Available</ns1:relativeOrbitNumber>
                      <ns1:cycleNumber>{{ PRODUCT["other_metadata"]['cycle_number'] }}</ns1:cycleNumber>
                      <ns1:phaseIdentifier>{{ PRODUCT["other_metadata"]['phase_identifier'] }}</ns1:phaseIdentifier>
                      <ns1:extension>
                         <ns2:orbitProperties>
-                           <ns2:pass>{{ PRODUCT['properties']['sat:orbit_state'] }}</ns2:pass>
-                           <ns2:ascendingNodeTime>{{ PRODUCT['properties']['sat:anx_datetime'] }}</ns2:ascendingNodeTime>
+                           <ns2:pass>{{ PRODUCT['stac_discovery']['properties']['sat:orbit_state'] }}</ns2:pass>
+                           <ns2:ascendingNodeTime>{{ PRODUCT['stac_discovery']['properties']['sat:anx_datetime'] }}</ns2:ascendingNodeTime>
                         </ns2:orbitProperties>
                      </ns1:extension>
                   </ns1:orbitReference>
                </xmlData>
             </metadataWrap>
          </metadataObject>
-         <metadataObject ID="processing" classification="PROVENANCE" category="PDI">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Processing">Not Available<xmlData>Not Available<ns1:processing name="Generation of Sentinel-1 L0 SAR Product, dual polarisation" start="2022-04-06T14:21:56.622406" stop='{{ PRODUCT["other_metadata"]['history'][0]['processingTime'] }}'>Not Available<ns1:facility country="France" name="{{ PRODUCT["properties"]["processing:facility"]}}" organisation="ESA" site="{{ PRODUCT["properties"]["providers"][0]["name"] }}" />
+         <metadataObject ID="processing" classification="PROVENANCE" category="PDI">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Processing">Not Available<xmlData>Not Available<ns1:processing name="Generation of Sentinel-1 L0 SAR Product, dual polarisation" start="2022-04-06T14:21:56.622406" stop="{{ PRODUCT['other_metadata']['history'][0]['processingTime'] }}">Not Available<ns1:facility country="France" name="{{ PRODUCT['stac_discovery']['properties']['processing:facility']}}" organisation="ESA" site="{{ PRODUCT['stac_discovery']['properties']['providers'][0]['name'] }}" />
                      <ns1:resource name="S-1 Core PDGS S-1 Level-0 Product Format Specifications S1PD.SP.00110.ASTR" role="Applicable Document">Not Available</ns1:resource>
                      <ns1:resource name="Sentinel-1 SAR Space Packet Protocol Data Unit S1-IF-ASD-PL-0007" version="13.0" role="Applicable Document">Not Available</ns1:resource>
                      <ns1:resource name="Unknown" role="Raw Data">Not Available<ns1:processing name="Generation of Sentinel-1 SAR Slice L0 product single polarisation" start="2022-04-06T14:19:27.090161" stop="2022-04-06T14:19:28.522404">Not Available<ns1:resource name="S-1 Core PDGS S-1 Level-0 Product Format Specifications S1PD.SP.00110.ASTR" role="Applicable Document">Not Available</ns1:resource>
@@ -103,7 +103,7 @@
                </xmlData>
             </metadataWrap>
          </metadataObject>
-         <metadataObject ID="measurementFrameSet" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Frame Set">Not Available<xmlData>Not Available<ns1:frameSet>Not Available<ns1:frame>Not Available<ns1:footPrint srsName="http:/www.opengis.net/gml/srs/epsg.xml#4326">Not Available<ns4:coordinates>{% for coord in PRODUCT['geometry']['coordinates'] %}{{ coord }} {% endfor %}</ns4:coordinates>
+         <metadataObject ID="measurementFrameSet" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Frame Set">Not Available<xmlData>Not Available<ns1:frameSet>Not Available<ns1:frame>Not Available<ns1:footPrint srsName="http:/www.opengis.net/gml/srs/epsg.xml#4326">Not Available<ns4:coordinates>{% for coord in PRODUCT['stac_discovery']['geometry']['coordinates'] %}{{ coord }} {% endfor %}</ns4:coordinates>
                         </ns1:footPrint>
                      </ns1:frame>
                   </ns1:frameSet>

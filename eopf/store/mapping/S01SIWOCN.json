@@ -1,7 +1,7 @@
 {
     "recognition": {
         "filename_pattern": "S1._IW_OCN__2S.*SAFE",
-        "product_type": "S01SIWOCN",
+        "product_type": "S1SIWOCN",
         "version": "003.40"
     },
     "data_mapping": [
@@ -1464,63 +1464,65 @@
         }
     ],
     "stac_discovery": {
-        "type": "Text(Feature)",
-        "stac_version": "Text(1.0.0)",
-        "stac_extensions": [
-            "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
-            "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
-            "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
-            "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
-            "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
-            "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
-        ],
-        "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productClassDescription",
-        "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:frame/safe:footPrint/gml:coordinates)",
-        "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:frame/safe:footPrint/gml:coordinates)",
-        "properties": {
-            "datetime": "Text(null)",
-            "start_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:startTime",
-            "end_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:stopTime",
-            "created": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/@stop",
-            "platform": "to_str(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:number))",
-            "instrument": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:familyName/@abbreviation",
-            "mission": "Text(Sentinel-1)",
-            "sat:anx_datetime": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:ascendingNodeTime",
-            "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='start'])",
-            "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='start'])",
-            "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:pass",
-            "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier",
-            "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl2:instrumentMode/s1sarl2:mode",
-            "eopf:instrument_swath": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl2:instrumentMode/s1sarl2:swath",
-            "eopf:data_take_id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:missionDataTakeID",
-            "eopf:type": "Text(S01SIWOCN)",
-            "eopf:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productTimelinessCategory",
-            "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility",
-            "processing:sofware": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/safe:software",
-            "processing:level": "Text(L2)",
-            "providers": [
+        "stac_discovery": {
+            "type": "Text(Feature)",
+            "stac_version": "Text(1.0.0)",
+            "stac_extensions": [
+                "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
+                "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
+                "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
+                "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
+                "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
+                "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
+            ],
+            "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productClassDescription",
+            "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:frame/safe:footPrint/gml:coordinates)",
+            "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:frame/safe:footPrint/gml:coordinates)",
+            "properties": {
+                "datetime": "Text(null)",
+                "start_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:startTime",
+                "end_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:stopTime",
+                "created": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/@stop",
+                "platform": "to_str(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:number))",
+                "instrument": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:familyName/@abbreviation",
+                "mission": "Text(Sentinel-1)",
+                "sat:anx_datetime": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:ascendingNodeTime",
+                "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='start'])",
+                "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='start'])",
+                "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:pass",
+                "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier",
+                "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl2:instrumentMode/s1sarl2:mode",
+                "eopf:instrument_swath": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl2:instrumentMode/s1sarl2:swath",
+                "eopf:data_take_id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:missionDataTakeID",
+                "eopf:type": "Text(S1SIWOCN)",
+                "eopf:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productTimelinessCategory",
+                "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility",
+                "processing:sofware": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/safe:software",
+                "processing:level": "Text(L2)",
+                "providers": [
+                    {
+                        "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/@name",
+                        "roles": [
+                            "Text(processor)"
+                        ]
+                    },
+                    {
+                        "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/@organisation",
+                        "roles": [
+                            "Text(producer)"
+                        ]
+                    }
+                ]
+            },
+            "links": [
                 {
-                    "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/@name",
-                    "roles": [
-                        "Text(processor)"
-                    ]
-                },
-                {
-                    "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/@organisation",
-                    "roles": [
-                        "Text(producer)"
-                    ]
+                    "rel": "Text(self)",
+                    "href": "Text(./.zattrs.json)",
+                    "type": "Text(application/json)"
                 }
-            ]
-        },
-        "links": [
-            {
-                "rel": "Text(self)",
-                "href": "Text(./.zattrs.json)",
-                "type": "Text(application/json)"
-            }
-        ],
-        "assets": []
+            ],
+            "assets": []
+        }
     },
     "other_metadata": {
         "other_metadata": {
@@ -1554,6 +1556,6 @@
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
-        "template_name": "S01SIWOCN_manifest.safe"
+        "template_name": "S1_OCN_IW_manifest.safe"
     }
 }

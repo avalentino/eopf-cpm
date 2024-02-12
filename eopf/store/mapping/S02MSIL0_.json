@@ -1,7 +1,7 @@
 {
     "recognition": {
-        "filename_pattern": "S2[A-Z]_OPER_MSI_L0__DS_[0-9A-Z]{4}_[0-9]{8}T[0-9]{6}_S[0-9]{8}T[0-9]{6}_N[0-9]{2}\\.[0-9]{2}|S02MSIL0_*",
-        "product_type": "S02MSIL0_",
+        "filename_pattern": "S2[A-Z]_OPER_MSI_L0__DS_[0-9A-Z]{4}_[0-9]{8}T[0-9]{6}_S[0-9]{8}T[0-9]{6}_N[0-9]{2}\\.[0-9]{2}|S2MSIL0_*",
+        "product_type": "S2MSIL0_",
         "version": "TODO"
     },
     "data_mapping": [
@@ -713,60 +713,62 @@
         }
     },
     "stac_discovery": {
-        "type": "Text(Feature)",
-        "stac_version": "Text(1.0.0)",
-        "stac_extensions": [
-            "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
-            "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
-            "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
-            "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
-            "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
-            "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
-        ],
-        "id": "/xmlns:Inventory_Metadata/xmlns:File_ID",
-        "collection": "n1:General_Info/Processing_Info/PROCESSING_BASELINE",
-        "geometry": "to_geoJson(n1:Quality_Indicators_Info/Quicklook_Info/Footprint/EXT_POS_LIST)",
-        "bbox": "to_bbox(n1:Quality_Indicators_Info/Quicklook_Info/Footprint/EXT_POS_LIST)",
-        "properties": {
-            "datetime": "Text(null)",
-            "start_datetime": "n1:General_Info/Datastrip_Time_Info/DATASTRIP_SENSING_START",
-            "end_datetime": "n1:General_Info/Datastrip_Time_Info/DATASTRIP_SENSING_STOP",
-            "created": "n1:General_Info/Processing_Info/UTC_DATE_TIME",
-            "platform": "n1:General_Info/Datatake_Info/SPACECRAFT_NAME",
-            "instrument": "Text(Multi Spectral Imager MSI)",
-            "mission": "Text(Sentinel-2)",
-            "providers": [
+        "stac_discovery": {
+            "type": "Text(Feature)",
+            "stac_version": "Text(1.0.0)",
+            "stac_extensions": [
+                "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
+                "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
+                "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
+                "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
+                "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
+                "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
+            ],
+            "id": "/xmlns:Inventory_Metadata/xmlns:File_ID",
+            "collection": "n1:General_Info/Processing_Info/PROCESSING_BASELINE",
+            "geometry": "to_geoJson(n1:Quality_Indicators_Info/Quicklook_Info/Footprint/EXT_POS_LIST)",
+            "bbox": "to_bbox(n1:Quality_Indicators_Info/Quicklook_Info/Footprint/EXT_POS_LIST)",
+            "properties": {
+                "datetime": "Text(null)",
+                "start_datetime": "n1:General_Info/Datastrip_Time_Info/DATASTRIP_SENSING_START",
+                "end_datetime": "n1:General_Info/Datastrip_Time_Info/DATASTRIP_SENSING_STOP",
+                "created": "n1:General_Info/Processing_Info/UTC_DATE_TIME",
+                "platform": "n1:General_Info/Datatake_Info/SPACECRAFT_NAME",
+                "instrument": "Text(Multi Spectral Imager MSI)",
+                "mission": "Text(Sentinel-2)",
+                "providers": [
+                    {
+                        "name": "/xmlns:Inventory_Metadata/xmlns:Source",
+                        "roles": [
+                            "Text(processor)"
+                        ]
+                    },
+                    {
+                        "name": "/xmlns:Inventory_Metadata/xmlns:System",
+                        "roles": [
+                            "Text(producer)"
+                        ]
+                    }
+                ],
+                "eopf:type": "Text(S2MSIL0_)",
+                "eopf:instrument_mode": "n1:General_Info/Datatake_Info/DATATAKE_TYPE",
+                "eopf:data_take_id": "n1:General_Info/Datatake_Info/@datatakeIdentifier",
+                "eopf:baseline": "n1:General_Info/Processing_Info/PROCESSING_BASELINE",
+                "eopf:timeline": "Text(NRT)",
+                "sat:absolute_orbit": "/xmlns:Inventory_Metadata/xmlns:Start_Orbit_Number",
+                "sat:relative_orbit": "to_int(n1:General_Info/Datatake_Info/SENSING_ORBIT_NUMBER)",
+                "sat:orbit_state": "n1:General_Info/Datatake_Info/SENSING_ORBIT_DIRECTION",
+                "sat:platform_international_designator": "Text(2015-028A)"
+            },
+            "links": [
                 {
-                    "name": "/xmlns:Inventory_Metadata/xmlns:Source",
-                    "roles": [
-                        "Text(processor)"
-                    ]
-                },
-                {
-                    "name": "/xmlns:Inventory_Metadata/xmlns:System",
-                    "roles": [
-                        "Text(producer)"
-                    ]
+                    "rel": "Text(self)",
+                    "href": "Text(./.zattrs.json)",
+                    "type": "Text(application/json)"
                 }
             ],
-            "eopf:type": "Text(S02MSIL0_)",
-            "eopf:instrument_mode": "n1:General_Info/Datatake_Info/DATATAKE_TYPE",
-            "eopf:data_take_id": "n1:General_Info/Datatake_Info/@datatakeIdentifier",
-            "eopf:baseline": "n1:General_Info/Processing_Info/PROCESSING_BASELINE",
-            "eopf:timeline": "Text(NRT)",
-            "sat:absolute_orbit": "/xmlns:Inventory_Metadata/xmlns:Start_Orbit_Number",
-            "sat:relative_orbit": "to_int(n1:General_Info/Datatake_Info/SENSING_ORBIT_NUMBER)",
-            "sat:orbit_state": "n1:General_Info/Datatake_Info/SENSING_ORBIT_DIRECTION",
-            "sat:platform_international_designator": "Text(2015-028A)"
-        },
-        "links": [
-            {
-                "rel": "Text(self)",
-                "href": "Text(./.zattrs.json)",
-                "type": "Text(application/json)"
-            }
-        ],
-        "assets": []
+            "assets": []
+        }
     },
     "other_metadata": {
         "other_metadata": {
@@ -1766,10 +1768,10 @@
     },
     "MTD_DS_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
-        "template_name": "S02_MSIL0C_MTD_DS.xml"
+        "template_name": "S2_MSIL0C_MTD_DS.xml"
     },
     "MTD_Inventory_Metadata_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
-        "template_name": "S02_L0_manifest.xml"
+        "template_name": "S2_L0_manifest.xml"
     }
 }

@@ -1,14 +1,14 @@
-<ns0:Level-1C_Tile_ID xmlns:ns0="https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1C_Tile_Metadata.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1C_Tile_Metadata.xsd /gpfs/dpc/app/s2ipf/FORMAT_METADATA_TILE_L1C/05.00.01/scripts/../../../schemas/14.08.01/PSD/S2_PDI_Level-1C_Tile_Metadata.xsd">Not Available<ns0:General_Info>Not Available<TILE_ID metadataLevel="Brief">{{ PRODUCT['UTM_zone_identification'] }}</TILE_ID>
+<ns0:Level-1C_Tile_ID xmlns:ns0="https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1C_Tile_Metadata.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1C_Tile_Metadata.xsd /gpfs/dpc/app/s2ipf/FORMAT_METADATA_TILE_L1C/05.00.01/scripts/../../../schemas/14.08.01/PSD/S2_PDI_Level-1C_Tile_Metadata.xsd">Not Available<ns0:General_Info>Not Available<TILE_ID metadataLevel="Brief">{{ PRODUCT['other_metadata']['UTM_zone_identification'] }}</TILE_ID>
     <DATASTRIP_ID metadataLevel="Standard">Not Available</DATASTRIP_ID>
     <DOWNLINK_PRIORITY metadataLevel="Standard">Not Available</DOWNLINK_PRIORITY>
-    <SENSING_TIME metadataLevel="Standard">{{ PRODUCT['mean_sensing_time'] }}</SENSING_TIME>
+    <SENSING_TIME metadataLevel="Standard">{{ PRODUCT['other_metadata']['mean_sensing_time'] }}</SENSING_TIME>
     <Archiving_Info metadataLevel="Expertise">Not Available<ARCHIVING_CENTRE>Not Available</ARCHIVING_CENTRE>
       <ARCHIVING_TIME>Not Available</ARCHIVING_TIME>
     </Archiving_Info>
   </ns0:General_Info>
 
-  <ns0:Geometric_Info>Not Available<Tile_Geocoding metadataLevel="Brief">Not Available<HORIZONTAL_CS_NAME>{{ PRODUCT['horizontal_CRS_name'] }}</HORIZONTAL_CS_NAME>
-      <HORIZONTAL_CS_CODE>{{ PRODUCT['horizontal_CRS_code'] }}</HORIZONTAL_CS_CODE>
+  <ns0:Geometric_Info>Not Available<Tile_Geocoding metadataLevel="Brief">Not Available<HORIZONTAL_CS_NAME>{{ PRODUCT['other_metadata']['horizontal_CRS_name'] }}</HORIZONTAL_CS_NAME>
+      <HORIZONTAL_CS_CODE>{{ PRODUCT['other_metadata']['horizontal_CRS_code'] }}</HORIZONTAL_CS_CODE>
       <Size resolution="10">Not Available<NROWS>Not Available</NROWS>
         <NCOLS>Not Available</NCOLS>
       </Size>
@@ -89,8 +89,8 @@
           </Values_List>
         </Azimuth>
       </Sun_Angles_Grid>
-      <Mean_Sun_Angle>Not Available<ZENITH_ANGLE unit="deg">{{ PRODUCT['mean_sun_zenith_angle_in_deg_for_all_bands_all_detectors'] }}</ZENITH_ANGLE>
-        <AZIMUTH_ANGLE unit="deg">{{ PRODUCT['mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors'] }}</AZIMUTH_ANGLE>
+      <Mean_Sun_Angle>Not Available<ZENITH_ANGLE unit="deg">{{ PRODUCT['other_metadata']['mean_sun_zenith_angle_in_deg_for_all_bands_all_detectors'] }}</ZENITH_ANGLE>
+        <AZIMUTH_ANGLE unit="deg">{{ PRODUCT['other_metadata']['mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors'] }}</AZIMUTH_ANGLE>
       </Mean_Sun_Angle>
       <Viewing_Incidence_Angles_Grids bandId="0" detectorId="1">Not Available<Zenith>Not Available<COL_STEP unit="m">Nan</COL_STEP>
           <ROW_STEP unit="m">Nan</ROW_STEP>
@@ -2995,9 +2995,9 @@
     </Tile_Angles>
   </ns0:Geometric_Info>
 
-  <ns0:Quality_Indicators_Info metadataLevel="Standard">Not Available<Image_Content_QI>Not Available<CLOUDY_PIXEL_PERCENTAGE>{{ PRODUCT['percentage_of_cloud_coverage'] }}</CLOUDY_PIXEL_PERCENTAGE>
+  <ns0:Quality_Indicators_Info metadataLevel="Standard">Not Available<Image_Content_QI>Not Available<CLOUDY_PIXEL_PERCENTAGE>{{ PRODUCT['other_metadata']['percentage_of_cloud_coverage'] }}</CLOUDY_PIXEL_PERCENTAGE>
       <DEGRADED_MSI_DATA_PERCENTAGE>Not Available</DEGRADED_MSI_DATA_PERCENTAGE>
-      <SNOW_PIXEL_PERCENTAGE>{{ PRODUCT['percentage_of_snow_or_ice_coverage'] }}</SNOW_PIXEL_PERCENTAGE>
+      <SNOW_PIXEL_PERCENTAGE>{{ PRODUCT['other_metadata']['percentage_of_snow_or_ice_coverage'] }}</SNOW_PIXEL_PERCENTAGE>
     </Image_Content_QI>
     <Pixel_Level_QI geometry="FULL_RESOLUTION">Not Available<MASK_FILENAME bandId="0" type="MSK_DETFOO">Not Available</MASK_FILENAME>
       <MASK_FILENAME bandId="0" type="MSK_QUALIT">Not Available</MASK_FILENAME>

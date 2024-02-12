@@ -201,8 +201,12 @@ class EOProduct(EOGroup):
         if mode in [OpeningMode.OPEN, OpeningMode.UPDATE]:
             attributes = self.store[""].attrs
             self.attrs.update(attributes)
-            if "properties" in attributes.keys() and "eopf:type" in attributes["properties"].keys():
-                self.set_type(attributes["properties"]["eopf:type"])
+            if (
+                "stac_discovery" in attributes.keys()
+                and "properties" in attributes["stac_discovery"].keys()
+                and "eopf:type" in attributes["stac_discovery"]["properties"].keys()
+            ):
+                self.set_type(attributes["stac_discovery"]["properties"]["eopf:type"])
             else:
                 self.set_type("")
         if not self._strict and mode in [OpeningMode.OPEN, OpeningMode.UPDATE]:

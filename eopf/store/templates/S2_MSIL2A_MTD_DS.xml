@@ -240,9 +240,9 @@
     </Tiles_Information>
     <Sensor_Configuration>
       <Acquisition_Configuration>
-        <COMPRESS_MODE metadataLevel="Expertise">{{ PRODUCT['onboard_compression_flag'] }}</COMPRESS_MODE>
-        <EQUALIZATION_MODE metadataLevel="Expertise">{{ PRODUCT['onboard_equalization_flag'] }}</EQUALIZATION_MODE>
-        <NUC_TABLE_ID metadataLevel="Expertise">{{ PRODUCT['NUC_table_ID'] }}</NUC_TABLE_ID>
+        <COMPRESS_MODE metadataLevel="Expertise">{{ PRODUCT['other_metadata']['onboard_compression_flag'] }}</COMPRESS_MODE>
+        <EQUALIZATION_MODE metadataLevel="Expertise">{{ PRODUCT['other_metadata']['onboard_equalization_flag'] }}</EQUALIZATION_MODE>
+        <NUC_TABLE_ID metadataLevel="Expertise">{{ PRODUCT['other_metadata']['NUC_table_ID'] }}</NUC_TABLE_ID>
         <Active_Detectors_List metadataLevel="Expertise">Not Available<ACTIVE_DETECTOR>Not Available</ACTIVE_DETECTOR>
           <ACTIVE_DETECTOR>Not Available</ACTIVE_DETECTOR>
           <ACTIVE_DETECTOR>Not Available</ACTIVE_DETECTOR>
@@ -1469,7 +1469,7 @@
         <GPS_SYNC>Not Available</GPS_SYNC>
       </Time_Stamp>
     </Sensor_Configuration>
-    <Radiometric_Info metadataLevel="Standard">Not Available<SWIR_REARRANGEMENT_PROC>{{ PRODUCT['SWIR_rearrangement_flag'] }}</SWIR_REARRANGEMENT_PROC>
+    <Radiometric_Info metadataLevel="Standard">Not Available<SWIR_REARRANGEMENT_PROC>{{ PRODUCT['other_metadata']['SWIR_rearrangement_flag'] }}</SWIR_REARRANGEMENT_PROC>
       <SATURATED_PIXELS_PROC>Not Available</SATURATED_PIXELS_PROC>
       <Spectral_Information_List>Not Available<Spectral_Information bandId="0" physicalBand="B1">Not Available<RESOLUTION>Not Available</RESOLUTION>
           <Wavelength>Not Available<MIN unit="nm">Not Available</MIN>

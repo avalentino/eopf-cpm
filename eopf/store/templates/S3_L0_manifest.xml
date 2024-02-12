@@ -9,7 +9,7 @@
       <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Processing">
         <xmlData>
           <ns1:processing name="DataProcessing" outputLevel="0" start="2021-06-29T06:19:43.444112Z" stop="2021-06-29T06:19:53.845255Z">
-            <ns1:facility name="{{ PRODUCT["properties"]["providers"][0]["name"] }}" organisation="{{ PRODUCT["properties"]["providers"][1]["name"] }}" site="Cloud Service Provider" country="EU">
+            <ns1:facility name="{{ PRODUCT['stac_discovery']['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['stac_discovery']['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">
               <ns1:hardware name="OPE" />
               <ns1:software name="IPF-0" version="06.13" />
             </ns1:facility>
@@ -28,7 +28,7 @@
             <ns1:resource name="S3A_TM_0_NAT____20210629T042346_20210629T060559_20210629T061722_6132_073_247______LN1_O_AL_002.SEN3" role="Orbit File" />
             <ns1:resource name="S3A_TM_0_NAT____20210629T042346_20210629T060559_20210629T061722_6132_073_247______LN1_O_AL_002.SEN3" role="L0 Product">
                 <ns1:processing name="DataProcessing" outputLevel="0" start="2021-06-29T06:17:21.704741Z" stop="2021-06-29T06:17:30.769783Z">
-                <ns1:facility name="{{ PRODUCT['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">
+                <ns1:facility name="{{ PRODUCT['stac_discovery']['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['stac_discovery']['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">
                 <ns1:hardware name="OPE" />
                   <ns1:software name="IPF-0" version="06.13" />
                 </ns1:facility>
@@ -43,7 +43,7 @@
             </ns1:resource>
             <ns1:resource name="S3A_TM_0_NAT____20210629T042346_20210629T060557_20210629T060923_6130_073_247______LN1_O_AL_002.SEN3" role="L0 Product">
               <ns1:processing name="DataProcessing" outputLevel="0" start="2021-06-29T06:09:21.517380Z" stop="2021-06-29T06:09:33.604151Z">
-                <ns1:facility name="{{ PRODUCT['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">
+                <ns1:facility name="{{ PRODUCT['stac_discovery']['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['stac_discovery']['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">
                   <ns1:hardware name="OPE" />
                   <ns1:software name="IPF-0" version="06.13" />
                 </ns1:facility>
@@ -59,7 +59,7 @@
             <ns1:resource name="S3A_TM_0_NAT____20210629T042346_20210629T060559_20210629T061722_6132_073_247______LN1_O_AL_002.SEN3" role="Orbit File" />
             <ns1:resource name="S3A_TM_0_NAT____20210629T042346_20210629T060559_20210629T061722_6132_073_247______LN1_O_AL_002.SEN3" role="L0 Product">
               <ns1:processing name="DataProcessing" outputLevel="0" start="2021-06-29T06:17:21.704741Z" stop="2021-06-29T06:17:30.769783Z">
-                <ns1:facility name="{{ PRODUCT['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">
+                <ns1:facility name="{{ PRODUCT['stac_discovery']['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['stac_discovery']['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">
                   <ns1:hardware name="OPE" />
                   <ns1:software name="IPF-0" version="06.13" />
                 </ns1:facility>
@@ -74,7 +74,7 @@
             </ns1:resource>
             <ns1:resource name="S3A_TM_0_NAT____20210629T042346_20210629T060557_20210629T060923_6130_073_247______LN1_O_AL_002.SEN3" role="L0 Product">
               <ns1:processing name="DataProcessing" outputLevel="0" start="2021-06-29T06:09:21.517380Z" stop="2021-06-29T06:09:33.604151Z">
-                <ns1:facility name="{{ PRODUCT['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">
+                <ns1:facility name="{{ PRODUCT['stac_discovery']['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['stac_discovery']['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">
                   <ns1:hardware name="OPE" />
                   <ns1:software name="IPF-0" version="06.13" />
                 </ns1:facility>
@@ -95,8 +95,8 @@
     <metadataObject ID="acquisitionPeriod" classification="DESCRIPTION" category="DMD">
       <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Acquisition Period">
         <xmlData>
-          <ns1:acquisitionPeriod><ns1:startTime>{{ PRODUCT['properties']['start_datetime'] }}</ns1:startTime>
-            <ns1:stopTime>{{ PRODUCT['properties']['end_datetime'] }}</ns1:stopTime>
+          <ns1:acquisitionPeriod><ns1:startTime>{{ PRODUCT['stac_discovery']['properties']['start_datetime'] }}</ns1:startTime>
+            <ns1:stopTime>{{ PRODUCT['stac_discovery']['properties']['end_datetime'] }}</ns1:stopTime>
           </ns1:acquisitionPeriod>
         </xmlData>
       </metadataWrap>
@@ -105,12 +105,12 @@
       <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Platform Description">
         <xmlData>
           <ns1:platform>
-            <ns1:nssdcIdentifier>{{ PRODUCT['properties']['sat:platform_international_designator'] }}</ns1:nssdcIdentifier>
-            <ns1:familyName>{{ PRODUCT["properties"]["platform"][:-1] }}</ns1:familyName>
-            <ns1:number>{{ PRODUCT["properties"]["platform"][-1] }}</ns1:number>
+            <ns1:nssdcIdentifier>{{ PRODUCT['stac_discovery']['properties']['sat:platform_international_designator'] }}</ns1:nssdcIdentifier>
+            <ns1:familyName>{{ PRODUCT['stac_discovery']['properties']["platform"][:-1] }}</ns1:familyName>
+            <ns1:number>{{ PRODUCT['stac_discovery']['properties']["platform"][-1] }}</ns1:number>
             <ns1:instrument>
-              <ns1:familyName abbreviation="{{ PRODUCT['properties']['instrument'] }}">Not Available</ns1:familyName>
-              <ns1:mode identifier="EO">{{ PRODUCT['properties']['eopf:instrument_mode'] }}</ns1:mode>
+              <ns1:familyName abbreviation="{{ PRODUCT['stac_discovery']['properties']['instrument'] }}">Not Available</ns1:familyName>
+              <ns1:mode identifier="EO">{{ PRODUCT['stac_discovery']['properties']['eopf:instrument_mode'] }}</ns1:mode>
             </ns1:instrument>
           </ns1:platform>
         </xmlData>
@@ -120,11 +120,11 @@
       <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="General Product Information">
         <xmlData>
             <ns2:generalProductInformation>
-            <ns2:productName>{{ PRODUCT['id'] }}</ns2:productName>
-            <ns2:productType>{{ PRODUCT['properties']['eopf:type'] }}</ns2:productType>
-            <ns2:timeliness>{{ PRODUCT['properties']['eopf:timeline'] }}</ns2:timeliness>
-            <ns2:baselineCollection>{{ PRODUCT['collection'] }}</ns2:baselineCollection>
-            <ns2:creationTime>{{ PRODUCT['properties']['created'][:-1].replace('-','').replace(':','') }}</ns2:creationTime>
+            <ns2:productName>{{ PRODUCT['stac_discovery']['id'] }}</ns2:productName>
+            <ns2:productType>{{ PRODUCT['stac_discovery']['properties']['eopf:type'] }}</ns2:productType>
+            <ns2:timeliness>{{ PRODUCT['stac_discovery']['properties']['eopf:timeline'] }}</ns2:timeliness>
+            <ns2:baselineCollection>{{ PRODUCT['stac_discovery']['collection'] }}</ns2:baselineCollection>
+            <ns2:creationTime>{{ PRODUCT['stac_discovery']['properties']['created'][:-1].replace('-','').replace(':','') }}</ns2:creationTime>
             <ns2:productSize>Not Available</ns2:productSize>
             <ns2:dumpInformation>Not Available<ns2:granuleNumber>{{ PRODUCT["other_metadata"]['dump_granule_number'] }}</ns2:granuleNumber>
               <ns2:granulePosition>{{ PRODUCT["other_metadata"]['dump_granule_position'] }}</ns2:granulePosition>
@@ -147,8 +147,8 @@
       <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Orbit Reference">
         <xmlData>
           <ns1:orbitReference>
-            <ns1:orbitNumber groundTrackDirection="{{ PRODUCT['properties']['sat:orbit_state'] }}" type="start">{{ PRODUCT['properties']['sat:absolute_orbit'] }}</ns1:orbitNumber>
-            <ns1:relativeOrbitNumber groundTrackDirection="descending" type="start">{{ PRODUCT['properties']['sat:relative_orbit'] }}</ns1:relativeOrbitNumber>
+            <ns1:orbitNumber groundTrackDirection="{{ PRODUCT['stac_discovery']['properties']['sat:orbit_state'] }}" type="start">{{ PRODUCT['stac_discovery']['properties']['sat:absolute_orbit'] }}</ns1:orbitNumber>
+            <ns1:relativeOrbitNumber groundTrackDirection="descending" type="start">{{ PRODUCT['stac_discovery']['properties']['sat:relative_orbit'] }}</ns1:relativeOrbitNumber>
             <ns1:passNumber groundTrackDirection="descending" type="start">{{ PRODUCT['other_metadata']['absolute_pass_number'] }}</ns1:passNumber>
             <ns1:relativePassNumber groundTrackDirection="descending" type="start">{{ PRODUCT['other_metadata']['relative_pass_number'] }}</ns1:relativePassNumber>
             <ns1:cycleNumber>{{ PRODUCT['other_metadata']["cycle_number"] }}</ns1:cycleNumber>
@@ -213,7 +213,7 @@
         <xmlData>
           <ns1:frameSet>
             <ns1:footPrint srsName="http://www.opengis.net/def/crs/EPSG/0/4326">
-                <ns4:posList>{% for coord in PRODUCT['geometry']['coordinates'] %}{{ coord }} {% endfor %}</ns4:posList>
+                <ns4:posList>{% for coord in PRODUCT['stac_discovery']['geometry']['coordinates'] %}{{ coord }} {% endfor %}</ns4:posList>
             </ns1:footPrint>
           </ns1:frameSet>
         </xmlData>

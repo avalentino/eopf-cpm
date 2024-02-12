@@ -63,8 +63,8 @@
       <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Acquisition Period">
         <xmlData>
             <ns1:acquisitionPeriod>
-              <ns1:startTime>{{ PRODUCT['properties']['start_datetime'] }}</ns1:startTime>
-              <ns1:stopTime>{{ PRODUCT['properties']['end_datetime'] }}</ns1:stopTime>
+              <ns1:startTime>{{ PRODUCT['stac_discovery']['properties']['start_datetime'] }}</ns1:startTime>
+              <ns1:stopTime>{{ PRODUCT['stac_discovery']['properties']['end_datetime'] }}</ns1:stopTime>
             </ns1:acquisitionPeriod>
         </xmlData>
       </metadataWrap>
@@ -73,12 +73,12 @@
       <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Platform Description">
         <xmlData>
             <ns1:platform>
-            <ns1:nssdcIdentifier>{{ PRODUCT['properties']['platform'][:-1] }}</ns1:nssdcIdentifier>
+            <ns1:nssdcIdentifier>{{ PRODUCT['stac_discovery']['properties']['platform'][:-1] }}</ns1:nssdcIdentifier>
             <ns1:familyName>Not Available</ns1:familyName>
             <ns1:number>Not Available</ns1:number>
             <ns1:instrument>
-              <ns1:familyName abbreviation="{{ PRODUCT['properties']['instrument'] }}">Not Available</ns1:familyName>
-              <ns1:mode identifier="EO">{{ PRODUCT['properties']['eopf:instrument_mode'] }}</ns1:mode>
+              <ns1:familyName abbreviation="{{ PRODUCT['stac_discovery']['properties']['instrument'] }}">Not Available</ns1:familyName>
+              <ns1:mode identifier="EO">{{ PRODUCT['stac_discovery']['properties']['eopf:instrument_mode'] }}</ns1:mode>
             </ns1:instrument>
           </ns1:platform>
         </xmlData>
@@ -89,7 +89,7 @@
       <xmlData>
         <ns1:frameSet>
             <ns1:footPrint srsName="http://www.opengis.net/def/crs/EPSG/0/4326">
-              <ns2:posList>{% for coord in PRODUCT['geometry']['coordinates'] %}{{ coord }} {% endfor %}</ns2:posList>
+              <ns2:posList>{% for coord in PRODUCT['stac_discovery']['geometry']['coordinates'] %}{{ coord }} {% endfor %}</ns2:posList>
             </ns1:footPrint>
           </ns1:frameSet>
         </xmlData>
@@ -99,11 +99,11 @@
       <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="General Product Information">
         <xmlData>
           <ns3:generalProductInformation>
-            <ns3:productName>{{ PRODUCT['properties']['providers']['name'] }}</ns3:productName>
-            <ns3:productType>{{ PRODUCT['properties']['eopf:type'] }}</ns3:productType>
-            <ns3:timeliness>{{ PRODUCT['properties']['eopf:timeline'] }}</ns3:timeliness>
-            <ns3:baselineCollection>{{ PRODUCT['properties']['eopf:collection'] }}</ns3:baselineCollection>
-            <ns3:creationTime>{{ PRODUCT['properties']['created'][:-1].replace('-','').replace(':','') }}</ns3:creationTime>
+            <ns3:productName>{{ PRODUCT['stac_discovery']['properties']['providers']['name'] }}</ns3:productName>
+            <ns3:productType>{{ PRODUCT['stac_discovery']['properties']['eopf:type'] }}</ns3:productType>
+            <ns3:timeliness>{{ PRODUCT['stac_discovery']['properties']['eopf:timeline'] }}</ns3:timeliness>
+            <ns3:baselineCollection>{{ PRODUCT['stac_discovery']['properties']['eopf:collection'] }}</ns3:baselineCollection>
+            <ns3:creationTime>{{ PRODUCT['stac_discovery']['properties']['created'][:-1].replace('-','').replace(':','') }}</ns3:creationTime>
             <ns3:productSize>Not Available</ns3:productSize>
             <ns3:dumpInformation>
               <ns3:granuleNumber>Not Available</ns3:granuleNumber>
@@ -128,26 +128,26 @@
         <xmlData>
           <ns4:olciProductInformation>
             <ns4:classificationSummary>
-              <ns3:salineWaterPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][5]['percent'] }}" />
-              <ns3:coastalPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][7]['percent'] }}" />
-              <ns3:freshInlandWaterPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][8]['percent'] }}" />
-              <ns3:tidalRegionPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][9]['percent'] }}" />
-              <ns3:brightPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][6]['percent'] }}" />
+              <ns3:salineWaterPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][5]['percent'] }}" />
+              <ns3:coastalPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][7]['percent'] }}" />
+              <ns3:freshInlandWaterPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][8]['percent'] }}" />
+              <ns3:tidalRegionPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][9]['percent'] }}" />
+              <ns3:brightPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][6]['percent'] }}" />
             </ns4:classificationSummary>
             <ns4:measurementAccuracy>{{ PRODUCT["other_metadata"]['data_information']['measurement_accuracy'] }}</ns4:measurementAccuracy>
             <ns4:accuracyReference>{{ PRODUCT["other_metadata"]['data_information']['accuracy_reference'] }}</ns4:accuracyReference>
             <ns4:imageSize>
-              <ns3:rows>{{ PRODUCT['properties']['eopf:image_size'][0]['rows'] }}</ns3:rows>
-              <ns3:columns>{{ PRODUCT['properties']['eopf:image_size'][0]['columns'] }}</ns3:columns>
+              <ns3:rows>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][0]['rows'] }}</ns3:rows>
+              <ns3:columns>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][0]['columns'] }}</ns3:columns>
             </ns4:imageSize>
             <ns4:pixelQualitySummary>
-              <ns4:invalidPixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][0]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][0]['percent'] }}" />
-              <ns4:cosmeticPixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][1]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][1]['percent'] }}" />
-              <ns4:duplicatedPixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][2]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][2]['percent'] }}" />
-              <ns4:saturatedPixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][3]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][3]['percent'] }}" />
-              <ns4:dubiousSamples value="{{ PRODUCT['properties']['eopf:pixel_classification'][4]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][4]['percent'] }}" />
+              <ns4:invalidPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][0]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][0]['percent'] }}" />
+              <ns4:cosmeticPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][1]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][1]['percent'] }}" />
+              <ns4:duplicatedPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][2]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][2]['percent'] }}" />
+              <ns4:saturatedPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][3]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][3]['percent'] }}" />
+              <ns4:dubiousSamples value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][4]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][4]['percent'] }}" />
             </ns4:pixelQualitySummary>
-            <ns4:ecmwfType timeRelevance="{{ PRODUCT["other_metadata"]['meteo']['missing_time'] }}">{{ PRODUCT["other_metadata"]['meteo']['type'] }}</ns4:ecmwfType>
+            <ns4:ecmwfType timeRelevance="{{ PRODUCT['other_metadata']['meteo']['missing_time'] }}">{{ PRODUCT['other_metadata']['meteo']['type'] }}</ns4:ecmwfType>
             <ns4:earthSunDistance>{{ PRODUCT["other_metadata"]['data_information']['earth_sun_distance'] }}</ns4:earthSunDistance>
             <ns4:oclStatus>{{ PRODUCT["other_metadata"]['data_information']['ocl_status'] }}</ns4:oclStatus>
             <ns4:samplingParameters>
@@ -159,88 +159,88 @@
             </ns4:samplingParameters>
             <ns4:bandDescriptions bands="21">
               <ns3:band name="Oa01">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][0]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][0]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][0]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][0]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa02">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][1]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][1]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][1]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][1]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa03">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][2]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][2]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][2]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][2]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa04">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][3]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][3]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][3]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][3]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa05">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][4]['center_wavelength']  / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][4]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][4]['center_wavelength']  / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][4]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa06">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][5]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][5]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][5]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][5]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa07">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][6]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][6]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][6]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][6]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa08">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][7]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][7]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][7]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][7]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa09">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][8]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][8]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][8]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][8]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa10">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][9]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][9]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][9]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][9]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa11">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][10]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][10]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][10]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][10]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa12">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][11]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][11]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][11]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][11]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa13">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][12]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][12]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][12]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][12]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa14">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][13]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][13]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][13]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][13]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa15">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][14]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][14]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][14]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][14]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa16">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][15]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][15]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][15]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][15]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa17">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][16]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][16]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][16]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][16]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa18">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][17]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][17]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][17]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][17]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa19">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][18]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][18]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][18]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][18]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa20">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][19]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][19]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][19]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][19]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="Oa21">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][20]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][20]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][20]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][20]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
               </ns3:band>
             </ns4:bandDescriptions>
           </ns4:olciProductInformation>
@@ -251,8 +251,8 @@
       <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Orbit Reference">
         <xmlData>
           <ns1:orbitReference>
-            <ns1:orbitNumber type="start" groundTrackDirection="{{ PRODUCT['properties']['sat:orbit_state'] }}">{{ PRODUCT['properties']['sat:absolute_orbit'] }}</ns1:orbitNumber>
-            <ns1:relativeOrbitNumber type="start" groundTrackDirection="descending">{{ PRODUCT['properties']['sat:relative_orbit'] }}</ns1:relativeOrbitNumber>
+            <ns1:orbitNumber type="start" groundTrackDirection="{{ PRODUCT['stac_discovery']['properties']['sat:orbit_state'] }}">{{ PRODUCT['properties']['sat:absolute_orbit'] }}</ns1:orbitNumber>
+            <ns1:relativeOrbitNumber type="start" groundTrackDirection="descending">{{ PRODUCT['stac_discovery']['properties']['sat:relative_orbit'] }}</ns1:relativeOrbitNumber>
             <ns1:passNumber type="start" groundTrackDirection="descending">{{ PRODUCT["other_metadata"]['absolute_pass_number'] }}</ns1:passNumber>
             <ns1:relativePassNumber type="start" groundTrackDirection="descending">{{ PRODUCT["other_metadata"]['relative_pass_number'] }}</ns1:relativePassNumber>
             <ns1:cycleNumber>{{ PRODUCT["other_metadata"]['cycle_number'] }}</ns1:cycleNumber>
@@ -306,7 +306,7 @@
             </ns1:facility>
             <ns1:resource name="S3IPF PDS 004.1 - Product Data Format Specification - OLCI Level 1" role="Product Data Format Specification" version="2.4" />
             <ns1:resource name="Metadata Specification, Excel document S3IPF.PDS.008" role="Metadata Specification" version="3.7" />
-            <ns1:resource name="S3A_OL_1_EFR____20220116T092616_20220116T101009_20220117T100024_2633_081_036______LN1_O_NT_002.SEN3" role="L1 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="1" start="2022-01-17T10:00:13.478440" stop="2022-01-17T12:04:08.662465">Not Available<ns1:facility name="{{ PRODUCT['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
+            <ns1:resource name="S3A_OL_1_EFR____20220116T092616_20220116T101009_20220117T100024_2633_081_036______LN1_O_NT_002.SEN3" role="L1 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="1" start="2022-01-17T10:00:13.478440" stop="2022-01-17T12:04:08.662465">Not Available<ns1:facility name="{{ PRODUCT['stac_discovery']['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
                   <ns1:software name="IPF-OL-1-EO" version="06.11" />
                 </ns1:facility>
                 <ns1:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product;Orbit File">Not Available<ns1:processing name="DataProcessing" outputLevel="0" start="2022-01-16T11:01:11.702968" stop="2022-01-16T11:01:22.049029">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />

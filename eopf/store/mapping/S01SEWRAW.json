@@ -1,7 +1,7 @@
 {
     "recognition": {
-        "filename_pattern": "S1[A-D]_WV_RAW__0S.*SAFE|S1SWVRAW.*",
-        "product_type": "S1SWVRAW",
+        "filename_pattern": "S1[A-D]_EW_RAW__0S.*SAFE|S01SEWRAW.*",
+        "product_type": "S01SEWRAW",
         "version": "TODO"
     },
     "data_mapping": [
@@ -4035,12 +4035,26 @@
             "source_path": "",
             "item_format": "MemMapToAttrAccessor",
             "accessor_config": {
+                "mapping": "stac_discovery",
+                "types_mapping": "annotation_mapping/types",
                 "primary_header_length_bytes": 6,
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
-                "packet_length_stop_position_bytes": 6,
-                "mapping": "stac_discovery",
-                "types_mapping": "annotation_mapping/types"
+                "packet_length_stop_position_bytes": 6
+            }
+        },
+        {
+            "short_name": "other_metadata",
+            "target_path": "",
+            "source_path": "",
+            "item_format": "MemMapToAttrAccessor",
+            "accessor_config": {
+                "mapping": "other_metadata",
+                "types_mapping": "l0_mapping/types",
+                "primary_header_length_bytes": 6,
+                "ancillary_header_length_bytes": 0,
+                "packet_length_start_position_bytes": 4,
+                "packet_length_stop_position_bytes": 6
             }
         },
         {
@@ -4063,20 +4077,6 @@
                 "mapping": "other_metadata",
                 "namespaces": "namespaces",
                 "path_template": "manifest_template_path"
-            }
-        },
-        {
-            "short_name": "other_metadata",
-            "target_path": "",
-            "source_path": "",
-            "item_format": "MemMapToAttrAccessor",
-            "accessor_config": {
-                "primary_header_length_bytes": 6,
-                "ancillary_header_length_bytes": 0,
-                "packet_length_start_position_bytes": 4,
-                "packet_length_stop_position_bytes": 6,
-                "mapping": "other_metadata",
-                "types_mapping": "l0_mapping/types"
             }
         }
     ],
@@ -4143,7 +4143,7 @@
             "mission": "Text(Sentinel-1)",
             "eopf:timeline": "Text(NRT)",
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:instrument/s1-level0:extension/s1sar:instrumentMode/s1sar:mode",
-            "eopf:type": "Text(S1SWVRAW)",
+            "eopf:type": "Text(S01SEWRAW)",
             "eopf:data_take_id": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(128,160):scalar_uint32",
             "providers": [
                 {
@@ -4180,10 +4180,11 @@
             "total_number_of_slices": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:totalNumberOfSlices)",
             "theoretical_length_of_slice_in_seconds": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:theoreticalSliceLength)",
             "slice_overlap_in_seconds": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:sliceOverlap)",
-            "data_take_start_time": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:dataTakeStartTimei)",
+            "data_take_start_time": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:dataTakeStartTime)",
             "echo_compression_type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:echoCompressionType",
             "noise_compression_type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:noiseCompressionType",
             "cal_compression_type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:calCompressionType",
+            "first_burst_cycle_number": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:firstBurstCycleNumber)",
             "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing)",
             "packet_version": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(0,3):scalar_uint8",
             "packet_type": "to_bool(s1.*-??-.*(?<!annot)(?<!index)\\.dat:(3,4):scalar_bool)",
@@ -4207,7 +4208,7 @@
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/product/store/templates",
-        "template_name": "S1_L0_manifest.xml"
+        "template_name": "S01_L0_manifest.xml"
     },
     "namespaces": {
         "xfdu": "urn:ccsds:schema:xfdu:1",

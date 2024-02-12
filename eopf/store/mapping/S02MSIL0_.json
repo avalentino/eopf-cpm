@@ -1,7 +1,7 @@
 {
     "recognition": {
-        "filename_pattern": "S2[A-Z]_OPER_MSI_L0__DS_[0-9A-Z]{4}_[0-9]{8}T[0-9]{6}_S[0-9]{8}T[0-9]{6}_N[0-9]{2}\\.[0-9]{2}|S2MSIL0_*",
-        "product_type": "S2MSIL0_",
+        "filename_pattern": "S2[A-Z]_OPER_MSI_L0__DS_[0-9A-Z]{4}_[0-9]{8}T[0-9]{6}_S[0-9]{8}T[0-9]{6}_N[0-9]{2}\\.[0-9]{2}|S02MSIL0_*",
+        "product_type": "S02MSIL0_",
         "version": "TODO"
     },
     "data_mapping": [
@@ -749,7 +749,7 @@
                     ]
                 }
             ],
-            "eopf:type": "Text(S2MSIL0_)",
+            "eopf:type": "Text(S02MSIL0_)",
             "eopf:instrument_mode": "n1:General_Info/Datatake_Info/DATATAKE_TYPE",
             "eopf:data_take_id": "n1:General_Info/Datatake_Info/@datatakeIdentifier",
             "eopf:baseline": "n1:General_Info/Processing_Info/PROCESSING_BASELINE",
@@ -1766,10 +1766,10 @@
     },
     "MTD_DS_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
-        "template_name": "S2_MSIL0C_MTD_DS.xml"
+        "template_name": "S02_MSIL0C_MTD_DS.xml"
     },
     "MTD_Inventory_Metadata_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
-        "template_name": "S2_L0_manifest.xml"
+        "template_name": "S02_L0_manifest.xml"
     }
 }

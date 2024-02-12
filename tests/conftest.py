@@ -94,67 +94,67 @@ def EMBEDED_TEST_DATA_FOLDER():
 @pytest.fixture(scope="session")
 def S1_L1_GRD_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 LEVEL 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S1S__GRH.json")
+    return os.path.join(MAPPING_FOLDER, "S01S__GRH.json")
 
 
 @pytest.fixture(scope="session")
 def S1_L1_SLC_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 LEVEL 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S1S__SLC.json")
+    return os.path.join(MAPPING_FOLDER, "S01S__SLC.json")
 
 
 @pytest.fixture(scope="session")
 def S1_L0_IW_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 RAW IW Level 0 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S1SIWRAW.json")
+    return os.path.join(MAPPING_FOLDER, "S01SIWRAW.json")
 
 
 @pytest.fixture(scope="session")
 def S1_L0_SM_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 RAW SM Level 0 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S1SSMRAW.json")
+    return os.path.join(MAPPING_FOLDER, "S01SSMRAW.json")
 
 
 @pytest.fixture(scope="session")
 def S1_L0_EW_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 RAW EW Level 0 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S1SEWRAW.json")
+    return os.path.join(MAPPING_FOLDER, "S01SEWRAW.json")
 
 
 @pytest.fixture(scope="session")
 def S1_L0_WV_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 RAW WV Level 0 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S1SWVRAW.json")
+    return os.path.join(MAPPING_FOLDER, "S01SWVRAW.json")
 
 
 @pytest.fixture(scope="session")
 def S1_IW_OCN_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 OCN IW 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S1SIWOCN.json")
+    return os.path.join(MAPPING_FOLDER, "S01SIWOCN.json")
 
 
 @pytest.fixture(scope="session")
 def S1_SM_OCN_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 OCN SM 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S1SSMOCN.json")
+    return os.path.join(MAPPING_FOLDER, "S01SSMOCN.json")
 
 
 @pytest.fixture(scope="session")
 def S2_L0_MAPPING(MAPPING_FOLDER: str):
     """Path to a S2 Level 0 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S2MSIL0_.json")
+    return os.path.join(MAPPING_FOLDER, "S02MSIL0_.json")
 
 
 @pytest.fixture(scope="session")
 def S2_MSIL1C_MAPPING(MAPPING_FOLDER: str):
     """Path to a S2 MSIL1C mapping"""
-    return os.path.join(MAPPING_FOLDER, "S2MSIL1C.json")
+    return os.path.join(MAPPING_FOLDER, "S02MSIL1C.json")
 
 
 @pytest.fixture(scope="session")
 def S2_MSIL2A_MAPPING(MAPPING_FOLDER: str):
     """Path to a S2 MSIL1C mapping"""
-    return os.path.join(MAPPING_FOLDER, "S2MSIL2A.json")
+    return os.path.join(MAPPING_FOLDER, "S02MSIL2A.json")
 
 
 @pytest.fixture(scope="session")
@@ -162,7 +162,7 @@ def S3_L0_OL_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 LEVEL 0 mapping"""
     print("\nS3_L0_OLC__MAPPING = ")
 
-    return os.path.join(MAPPING_FOLDER, "S3OLCL0_.json")
+    return os.path.join(MAPPING_FOLDER, "S03OLCL0_.json")
 
 
 @pytest.fixture(scope="session")
@@ -170,7 +170,7 @@ def S3_L0_SL_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 LEVEL 0 mapping"""
     print("\nS3_L0_SLS_MAPPING = ")
 
-    return os.path.join(MAPPING_FOLDER, "S3SLSL0_.json")
+    return os.path.join(MAPPING_FOLDER, "S03SLSL0_.json")
 
 
 @pytest.fixture(scope="session")
@@ -178,7 +178,7 @@ def S3_L0_MW_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 LEVEL 0 mapping"""
     print("\nS3_L0_MW__MAPPING = ")
 
-    return os.path.join(MAPPING_FOLDER, "S3MWRL0_.json")
+    return os.path.join(MAPPING_FOLDER, "S03MWRL0_.json")
 
 
 @pytest.fixture(scope="session")
@@ -186,67 +186,67 @@ def S3_SR_0_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SR  0 mapping"""
     print("\nS3_L0_ALT_MAPPING = ")
 
-    return os.path.join(MAPPING_FOLDER, "S3ALTL0_.json")
+    return os.path.join(MAPPING_FOLDER, "S03ALTL0_.json")
 
 
 @pytest.fixture(scope="session")
 def S3OLCERR_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 OL LEVEL 1 ERR mapping"""
-    return os.path.join(MAPPING_FOLDER, "S3OLCERR.json")
+    return os.path.join(MAPPING_FOLDER, "S03OLCERR.json")
 
 
 @pytest.fixture(scope="session")
 def S3_OL_1_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 OL LEVEL 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S3OLCEFR.json")
+    return os.path.join(MAPPING_FOLDER, "S03OLCEFR.json")
 
 
 @pytest.fixture(scope="session")
 def S3_OL_2_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 OL LEVEL 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S3OLCLFR.json")
+    return os.path.join(MAPPING_FOLDER, "S03OLCLFR.json")
 
 
 @pytest.fixture(scope="session")
 def S3_SL_1_RBT_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SL 1 RBT mapping"""
-    return os.path.join(MAPPING_FOLDER, "S3SLSRBT.json")
+    return os.path.join(MAPPING_FOLDER, "S03SLSRBT.json")
 
 
 @pytest.fixture(scope="session")
 def S3SLSFRP_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SL 2 FRP mapping"""
-    return os.path.join(MAPPING_FOLDER, "S3SLSFRP.json")
+    return os.path.join(MAPPING_FOLDER, "S03SLSFRP.json")
 
 
 @pytest.fixture(scope="session")
 def S3_SL_2_LST_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SL 2 LST mapping"""
-    return os.path.join(MAPPING_FOLDER, "S3SLSLST.json")
+    return os.path.join(MAPPING_FOLDER, "S03SLSLST.json")
 
 
 @pytest.fixture(scope="session")
 def S3_SY_2_SYN_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SY 2 SYN mapping"""
-    return os.path.join(MAPPING_FOLDER, "S3SYNL2_.json")
+    return os.path.join(MAPPING_FOLDER, "S03SYNL2_.json")
 
 
 @pytest.fixture(scope="session")
 def S3_SR_1_SRA_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SR 1 SRA mapping"""
-    return os.path.join(MAPPING_FOLDER, "S3AHRL1B.json")
+    return os.path.join(MAPPING_FOLDER, "S03AHRL1B.json")
 
 
 @pytest.fixture(scope="session")
 def S3_SR_2_LAN_HY_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SR 2 LAN mapping"""
-    return os.path.join(MAPPING_FOLDER, "S3AHRL2H.json")
+    return os.path.join(MAPPING_FOLDER, "S03AHRL2H.json")
 
 
 @pytest.fixture
 def TEST_MAPPING(MAPPING_FOLDER: str):
     """Path to the S3 OL LEVEL 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S3OLCEFR.json")
+    return os.path.join(MAPPING_FOLDER, "S03OLCEFR.json")
 
 
 # ----------------------------------#

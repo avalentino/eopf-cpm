@@ -125,7 +125,7 @@ class L0Writers:
         cur_file_path = Path(__file__).absolute()
         templates_folder_path = cur_file_path.parent.joinpath("templates")
         env = Environment(loader=FileSystemLoader(templates_folder_path), autoescape=True)
-        templateS3L0 = env.get_template("S3_L0_manifest.xml")
+        templateS3L0 = env.get_template("S03_L0_manifest.xml")
         attrs = {"PRODUCT": source.attrs}
         output = templateS3L0.render(attrs)
 
@@ -173,9 +173,9 @@ class L0Writers:
         env = Environment(loader=FileSystemLoader(templates_folder_path), autoescape=True)
         attrs = {"PRODUCT": source.attrs, "conditions": source["conditions"].attrs}
         if attrs["PRODUCT"]["properties"]["eopf:instrument_mode"] == "SM":
-            templateS1L0 = env.get_template("S1SSMRAW_manifest.xml")
+            templateS1L0 = env.get_template("S01SSMRAW_manifest.xml")
         else:
-            templateS1L0 = env.get_template("S1_L0_manifest.xml")
+            templateS1L0 = env.get_template("S01_L0_manifest.xml")
         output = templateS1L0.render(attrs)
 
         with open(str(out_dir.joinpath("manifest.safe")), "w") as f:

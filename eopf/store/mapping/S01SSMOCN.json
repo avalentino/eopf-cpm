@@ -1,7 +1,7 @@
 {
     "recognition": {
         "filename_pattern": "S1._S[123456]_OCN__2S.*SAFE",
-        "product_type": "S1SSMOCN",
+        "product_type": "S01SSMOCN",
         "version": "003.40"
     },
     "data_mapping": [
@@ -1491,7 +1491,7 @@
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl2:instrumentMode/s1sarl2:mode",
             "eopf:instrument_swath": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl2:instrumentMode/s1sarl2:swath",
             "eopf:data_take_id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:missionDataTakeID",
-            "eopf:type": "Text(S1SSMOCN)",
+            "eopf:type": "Text(S01SSMOCN)",
             "eopf:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productTimelinessCategory",
             "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility",
             "processing:sofware": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/safe:software",
@@ -1552,6 +1552,6 @@
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
-        "template_name": "S1SSMOCN_manifest.safe"
+        "template_name": "S01SSMOCN_manifest.safe"
     }
 }

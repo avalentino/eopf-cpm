@@ -171,7 +171,7 @@ def test_eoqcConfig_len(eoqcConfig):
 
 @pytest.mark.need_files
 @pytest.mark.unit
-@pytest.mark.parametrize("product_type", [("S3OLCEFR")])
+@pytest.mark.parametrize("product_type", [("S03OLCEFR")])
 def test_eoqcConfigFactory_get_default(eoqcConfigFactory, product_type):
     default_config = eoqcConfigFactory.get_default(product_type)
     assert default_config.default is True
@@ -179,7 +179,7 @@ def test_eoqcConfigFactory_get_default(eoqcConfigFactory, product_type):
 
 @pytest.mark.need_files
 @pytest.mark.unit
-@pytest.mark.parametrize("product_type", [("S3OLCEFR")])
+@pytest.mark.parametrize("product_type", [("S03OLCEFR")])
 def test_eoqcConfigFactory_get_qc_configs(eoqcConfigFactory, product_type):
     configs = eoqcConfigFactory.get_qc_configs(product_type)
     assert all([config.product_type == product_type for config in configs]) is True
@@ -211,7 +211,7 @@ def test_EOQCProcessor_productType(eoqcProcessor):
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "store_type, sample_product_type",
-    [((lazy_fixture("S3_OL_1_ZIP")), "S3OLCEFR")],
+    [((lazy_fixture("S3_OL_1_ZIP")), "S03OLCEFR")],
 )
 def test_create_quality_group(store_type, sample_config_path, sample_product_type):
     eoqcProcessor = EOQCProcessor(config_path=sample_config_path)

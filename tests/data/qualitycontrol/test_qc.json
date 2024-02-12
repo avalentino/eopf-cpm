@@ -1,7 +1,7 @@
 {
     "id": "OL_1_EFR___01",
     "version": "01.00.00",
-    "product_type": "S3OLCEFR",
+    "product_type": "S03OLCEFR",
     "default": true,
     "common_qc": "common_qc.json",
     "quality_checks": {

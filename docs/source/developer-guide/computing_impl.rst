@@ -1,7 +1,7 @@
 .. _computing_impl:
 
-How to develop a new processor based on eopf-cpm
-================================================
+How to develop and orchestrate a new processor based on eopf-cpm ?
+==================================================================
 
 Here's a reminder of the structure of a processor:
 
@@ -30,33 +30,42 @@ The main steps to build a processor are:
 Definition of the main components of a processor
 ------------------------------------------------
 
-We introduce distinct concept, processing steps and processing units, that are used in different processing levels.
+We introduce distinct concepts, :py:class:`~eopf.computing.abstract.EOProcessingStep` and 
+:py:class:`~eopf.computing.abstract.EOProcessingUnit`, that are used in different processing levels:
 
-* :py:class:`~eopf.computing.abstract.EOProcessingStep`: provide a simple interface to write low level algorithm to work with :py:class:`~numpy.ndarray`
-* :py:class:`~eopf.computing.abstract.EOProcessingUnit`: are related to product level to create partial and/or complete product
-  by using one or multiple :py:class:`~eopf.computing.abstract.EOProcessingStep`. Output product validity can also be performed at the same time.
 
-**Generic Abstract EOProcessingStep:**
 
-This interfaces is meant to be used to implement algorithms working on one or any numpy arrays in input and provide one output.
-These algorithm should not be tied to dask and should be able to be executed in standalone without any additional context.
+* :py:class:`~eopf.computing.abstract.EOProcessingStep`: 
+  
+  class providing a simple interface to write low-level algorithm (working with 
+  :py:class:`~numpy.ndarray`) being part of a processor. A processing step can tak one or many numpy arrays in input and provide
+  one output. The content of the algorithm has to be define in  the ``apply`` method of the processing step. 
+  The ``apply`` method is meant to be compatible with the Dask ``map_block`` and ``map_overlap`` functions (that you can use in an 
+  :py:class:`~eopf.computing.abstract.EOProcessingUnit`) for easier integration  if needed but some algorithms might not be Dask 
+  compatible by essence. If an overlap is needed it is the caller that is in charge of defining it and to provide the overlap 
+  informations as arguments (kwargs)
 
-The apply signature is meant to be compatible with the map_block and map_overlap functions of Dask for easier integration if needed
-but some algorithms might not be Dask compatible by essence.
+  .. note::
 
-If an overlap is needed it is the caller that is in charge of defining it and to provide the overlap informations as arguments (kwargs)
+      Algorithms defined in a processing step should not be tied to Dask and should be executed in standalone without any additional 
+      context.
 
-**Generic Abstract EOProcessingUnit:**
 
-This interfaces is in charge of taking one/multiple EOProduct in input and generate an updated version in output.
+* :py:class:`~eopf.computing.abstract.EOProcessingUnit`: 
+  
+  this interfaces is in charge of taking one/multiple EOProduct in input and 
+  generate an updated version of this product in output. To do so, a processing unit can be composed with one or many 
+  :py:class:`~eopf.computing.abstract.EOProcessingStep` implementing specific algorithms.
+  The :py:class:`~eopf.computing.abstract.EOProcessingUnit` can make use of Dask to orchestrate the computation but it is not 
+  mandatory: using Dask is up to the developer choices and aims.
+  Please note that the input EOProduct will contain Dask Arrays as variables and a call of the Dask ``compute`` method is needed
+  to launch Dask computations and get get variables as numpy arrays.
 
-To do so it can use one or many EOProcessingStep implementing specific algorithms.
-
-The EOProcessingUnit can make use of Dask to orchestrate the computation but it is not mandatory, it is up to the
-developer choices and aims.
-But please note that the input EOProduct will contains Dask Arrays as variables and a call of the Dask ``compute``methode is needed
-to launch Dask computations and get get variables as numpy arrays.
-
+  An :py:class:`~eopf.computing.abstract.EOProcessingUnit` can also be used to check an output product validity: to do this,
+  you can use the :py:meth:`~eopf.computing.abstract.EOProcessingStep.run_validating` method which checks if the product
+  contains the required EOgroups: an exception is raised if it is not the case.
+  You can also overload the :py:meth:`~eopf.computing.abstract.EOProcessingStep.validate_product` if you want to perform specific
+  checks on your products (e.g. if you want to check that certain attributes are present in your product).
 
 Now that the main concepts are defined, let's start to implement our processor !
 
@@ -115,7 +124,7 @@ These :py:class:`~eopf.product.eo_variable.EOVariable` are 2-dimensional Dask ar
   .. note::
 
      - If you need more details on how to create and use your :py:class:`~eopf.product.eo_product.EOProduct`, please read the
-       :ref:`start-with-code` section.
+       :ref:`start-with-code` section and the EOProduct user guide.
      - You can check if your :py:class:`~eopf.product.eo_product.EOProduct` is valid using method
        :py:meth:`~eopf.product.eo_product.EOProduct.is_valid`
 
@@ -123,7 +132,7 @@ These :py:class:`~eopf.product.eo_variable.EOVariable` are 2-dimensional Dask ar
 Create the structure of your processor
 ---------------------------------------
 
-Let's imagine that we want to implement a very simple processor with the following structure:
+Let's imagine you want to implement a very simple processor with the following structure:
 
 .. figure:: ../_static/simple_processor_example.png
     :width: 500
@@ -155,9 +164,10 @@ corresponding to the sum of two input EOVariables.
 
       def run(self, new_eoproduct: EOProduct, chunks, context: Dict[str, Any] = {}) -> EOProduct:
         # Implement the content of your processor
+        self._log.info("Starting your new processor")
         pass
 
-  The ``run`` method will be responsible for calling both processing units.
+  The ``run`` method will be responsible for calling both processing units. 
 
   .. note::
 
@@ -171,7 +181,7 @@ Create your processing units and processing steps
 
 - You can now build your first processing unit to rechunk all EOVariables from our input EOProduct. In the same way as we created
   our processor, implement a new class that unherits from :py:class:`~eopf.computing.abstract.EOProcessingUnit` and containing a
-  run method ``run``. Inside this method we can call the function that will implement the rechunking:
+  method ``run``. Inside this method we can call the function that will implement the rechunking:
 
   .. jupyter-execute::
 
@@ -200,14 +210,16 @@ Create your processing units and processing steps
 
           return my_eoproduct
 
+|
+
 - Then, you can build the second processing unit that will be used to add two EOVariables.
 
   If you wish to implement an algorithm that you want to reuse in several processors, then you can implement
-  a class that inherits from the class :py:class:`~eopf.computing.abstract.EOProcessingStep`. This allows to compartmentalize a specific algorithm
-  from the rest of the processor and thus to provides modular building blocks for the various processing stages.
-  It will also allows to use of a specific Dask treatment for this algorithm.
+  a class that inherits from the class :py:class:`~eopf.computing.abstract.EOProcessingStep`. This allows to compartmentalize a 
+  specific algorithm from the rest of the processor and thus to provide modular building blocks for the various processing stages.
 
-  Let's implement an exemple of a simple processing step (inside our processing unit) that will add two EOVariables from our input EOProduct:
+  Let's implement an example of a simple processing step (inside our processing unit) that will add two EOVariables from our input 
+  EOProduct:
 
   .. jupyter-execute::
 
@@ -255,10 +267,12 @@ Create your processing units and processing steps
             result.measurements.image.add_variable('final_sensor',data = final_data)
 
             return result
+  
+  |
+  
+  Here are the main steps of this processing unit:
 
-  In this processing unit, we:
-
-  * Extract the variables we want to use for the computation
+  * Extract the variables you want to use for the computation
   * Instanciate your processing step
   * Use the Dask `map_blocks  <https://docs.dask.org/en/stable/generated/dask.array.map_blocks.html>`_ method which
     will allow to map the function accross all blocks of a Dask array and thus to parallelize the processing.
@@ -289,9 +303,7 @@ Create your processing units and processing steps
             final_data = process_variable_unit.run(rechunked_data)
             return final_data
 
-
   The structure of your processor is ready: let's now launch it !
-
 
 Launch your new processor
 -------------------------
@@ -307,6 +319,8 @@ All that's left to do is to instanciate your processsor and call the ``run`` met
    final_product = processor.run(new_eoproduct, chunks)
    final_product
 
+| 
+
 Once the processor stopped, you can naviguate in the output product and check that each
 :py:class:`~eopf.product.eo_variable.EOVariable` has been rechunked (click on the ``data`` section of each variable), and that a new variable
 ``final_sensor`` (being the sum of variables ``sensor1`` and ``sensor2``) has been created in the ``measurements`` group.
@@ -314,6 +328,67 @@ Once the processor stopped, you can naviguate in the output product and check th
 Your first processor is now working !
 
 The next step is to orchestrate your new processor using the eopf-cpm :ref:`triggering <triggering-usage>` functionality.
+
+
+
+Orchestrate your processing units
+---------------------------------
+
+There are two ways to launch your processor:
+
+- First you can launch your processor using Python code, as we have seen above. In this case, you have to create an encompassing
+  :py:class:`~eopf.computing.abstract.EOProcessingUnit` object that will call the different 
+  :py:class:`~eopf.computing.abstract.EOProcessingUnit` that we created before (the first processing unit to rechunk data and the 
+  second one to sum two variables from the input product). Please consult the previous section to launch the processor with this method.
+
+- The second way to launch your processor is by using a triggering file that allows to orchestrate the different processing units: 
+  in this file you have to specify information such as the path to your input and output data, and you can then define the workflow 
+  with the chaining of your :py:class:`~eopf.computing.abstract.EOProcessingUnit`. You can find below an example of a Python 
+  dictionary that is used to build the triggering file for the Sentinel-2 MSI prototype:
+
+  .. code-block:: python
+
+        import json
+
+        # Test triggering
+
+        job_order_dict = {
+            "workflow": {
+                "module": "s2_msi_l1",
+                "processing_unit": "MSIS2L1Processor",
+                "name": "MSIS2L1Processor",
+                "inputs": [
+                    "PDI_MSI_S2_L1A"
+                ],
+                "parameters": {
+                    "path_to_gipps" : "/path/to/folder/GIPP/"
+                }
+            },
+            "I/O": {
+                "modification_mode": "newproduct",
+                "inputs_products": [
+                    {
+                        "id": "PDI_MSI_S2_L1A",
+                        "path": "/path/to/PDI_MSI_S2_L1A.zarr",
+                        "store_type": "zarr",
+                        "store_params": {}
+                    }
+                ],
+                "output_product": {
+                    "id": "output",
+                    "path": "/path/to/your/output_product.zarr",
+                    "store_type": "zarr",
+                    "store_params": {}
+                }
+            }
+        }
+
+      with open("/path/to/write/your/joborder_s2_msi.json", "w") as outfile:
+          json.dump(job_order_dict, outfile)
+  
+  The use of the triggering functionality allows to simplify the chaining of the different
+  elements of your processor. If you want more details on how to use a triggering file, please consult section
+  :ref:`triggering <triggering-usage>`
 
 
 Examples

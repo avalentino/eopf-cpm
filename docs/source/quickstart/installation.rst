@@ -32,7 +32,8 @@ used in eopf-cpm, it's important to check that your OS allows this library to be
 Necessary OS packages
 ---------------------
 
-You will need the following os packages to be able to install eopf-cpm. Type the necessary commands on a shell if needed:
+You will first need to install os packages (e.g. `libnetcdf-c++4-dev <https://packages.debian.org/sid/libnetcdf-c++4-dev>`_ ) to be able to install 
+eopf-cpm. Type the necessary commands on a shell if needed:
 
 .. code-block:: bash
 
@@ -42,6 +43,7 @@ You will need the following os packages to be able to install eopf-cpm. Type the
    $ libgdal-dev
 
 |
+
 To install eopf-cpm, you can use a virtual environment or create a Docker container: if you want to use a Docker image, please follow
 the section below. However, if you want to install eopf-cpm with a virtual environment, use the next section.
 
@@ -133,14 +135,27 @@ Installation with the pip package
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Once your virtual environment is created and activated, you can now install the eopf-cpm library with all required dependencies using pip.
 
-#. To install eopf-cpm, type the following:
+To install the last version of eopf-cpm, type the following:
 
-   .. code-block:: bash
+.. code-block:: bash
+   $ pip install eopf --no-cache-dir --extra-index-url https://__token__:<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple
+   
+The ``--extra-index-url`` option allows to help pip retrieving necessary dependencies. In order to generate your access tokens, read
+the following tutorial:  `Generate your personal API token  <https://sde.pages.eopf.copernicus.eu/sde/main/user-manual/gitlab-setup.html>`_
 
-      $ pip install eopf --no-cache-dir --extra-index-url https://__token__:<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple
 
-   The ``--extra-index-url`` option allows to help pip retrieving necessary dependencies. In order to generate your access tokens, read
-   the following tutorial:  `Generate your personal API token  <https://sde.pages.eopf.copernicus.eu/sde/main/user-manual/gitlab-setup.html>`_
+If you want to install a specific version of eopf-cpm, first use the following command to get the list of available
+versions:
+
+.. code-block:: bash
+   
+   pip install eopf== --no-cache-dir --extra-index-url https://__token__:\<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple
+
+You can then select the version that you want to use (for example 1.5.1):
+
+.. code-block:: bash
+
+   pip install eopf==1.5.1 --no-cache-dir --extra-index-url https://__token__:\<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple
 
 
 Installation by cloning the eopf-cpm GitLab repository

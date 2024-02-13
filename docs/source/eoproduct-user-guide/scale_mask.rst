@@ -1,12 +1,18 @@
 .. _scale_mask:
 
 
------------------------- TODO METTRE AU PROPRE ------------------
+What are scaling and masking ?
+==============================
 
-Masking: si on a une zone de l'image sans données, cette fonctionnalité va permettre de remplir ces zones avec des valeurs, ce qui va permettre le decoupage en chunkks (les chunks avec uniquement la fill_value ne sont pas utilisés pour le processing)
+When reading and writting a product, we apply a ``scaling/descaling and masking`` process. Let's define theses features:
 
-Scaling: Chargement en mémoire d'integer pour les données, et dès qu'elles ne sont plus en mémoire elles redeviennent des float (car sinon ça prend trop de place mémoire)
----------------------------- --------------------------------------------------------------------
+- **Scaling/descaling:**  scaling consists in casting some variables of an :py:class:`~eopf.product.eo_product.EOProduct` into integers 
+  when it is written to disk storage , in order to limit the amount of memory consumed. When the product is loaded in memory,
+  a descaling process will be applied to recover the original data.
+
+- **Masking:** masking an array variable belonging to an :class:`~eopf.product.eo_product.EOProduct` consists in filling the no data
+  values of this array with a default value. This filling will allow to have a continuous data that can then be split into chunks 
+  for Dask computations. Masking is applied when you want to load a product written on disk in order to have a continuous data.
 
 
 How to handle scaling and masking on an EOProduct

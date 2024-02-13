@@ -13,14 +13,6 @@
    limitations under the License.
 
 
-
------- TODO
-
-- Ajouter aussi les infos sur les anciennes releases
-
------
-
-
 Software release note
 =====================
 

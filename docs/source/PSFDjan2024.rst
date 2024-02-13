@@ -1289,7 +1289,7 @@ The missing elements are detailed in further section.
 4.3     COG and ZARR Comparison
 ###############################
 
-.. image:: _static/TableFormatJustification.PNG
+.. image:: _static/TableFormatJustification.png
    :width: 700
    :alt: ZARR and COG justifications 
 

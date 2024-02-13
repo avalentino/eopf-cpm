@@ -2,11 +2,11 @@
 
 
 How to convert products using eopf-cpm
-=================================
+======================================
 
 eopf-cpm provide a mechanism that allow users to convert legacy products to other accepted stores.
 
-* :py:class:`~eopf.store.convert` Function that perform product conversion
+* :py:class:`~eopf.store.conveniences.convert` Function that perform product conversion
 * :py:class:`~eopf.store.safe.EOSafeStore` Class that can read legacy SAFE products.
 * :py:class:`~eopf.store.zarr.EOZarrStore` Class that can read / write Zarr products.
 * :py:class:`~eopf.store.cog.EOCogStore` Class that can read / write COG products.
@@ -23,10 +23,11 @@ Converting a legacy product (safe format) into new Zarr format
     zarr_store = EOZarrStore('path/to/zarr')
     convert(safe_store, zarr_store)
 
-Converting a legacy product stored in a s3 bucket (safe format) into new Zarr format.
-In order to establish connection to an S3 bucket, the user must provide credentials in python-like structure. (Dictionary)
+**Converting a legacy product stored in a s3 bucket (safe format) into new Zarr format:**
+
+In order to establish connection to an S3 bucket, you must provide credentials in python-like structure. (Dictionary)
 Passing the structure to convert method is performed by ``source_kwargs`` and ``target_kwargs`` parameters, depending on usage.
-If both source / target interact with S3 bucket, then the structure must be passed for both as in example below.
+If both source / target interact with S3 bucket, both parameters must be filled as in example below.
 
 .. code-block:: python
 
@@ -38,7 +39,10 @@ If both source / target interact with S3 bucket, then the structure must be pass
     zarr_store = EOZarrStore('s3::path/to/zarr')
     convert(safe_store, zarr_store, source_kwargs=S3_CONFIG, target_kwargs=S3_CONFIG)
 
-Aside from connection credentials, user can define custom parameters for stores that write product.
+
+**Use custom store parameters:**
+
+Aside from connection credentials, you can define custom parameters for stores that write product.
 
 .. code-block:: python
 
@@ -50,16 +54,10 @@ Aside from connection credentials, user can define custom parameters for stores 
     zarr_store = EOZarrStore('s3::path/to/zarr')
     convert(safe_store, zarr_store, target_kwargs=target_store_config)
 
-By default eopf-cpm use the following configurations for writing stores:
+By default, eopf-cpm use the following configurations for writing stores:
 
 EOZarrStore
 ~~~~~~~~~~~
-
-TODO:
-dask_compression: algo used for compression
-dask_comp_level: how much to compression
-dask_shuffle: changes the way data are stored on disk
-
 
  =================== ========== ==================================================================
   Parameter           Default    Options

@@ -31,7 +31,9 @@ Let' look at the main parts of eopf-cpm described in this diagram:
   this format will be converted to a new format called :py:class:`~eopf.product.eo_product.EOProduct`
 * **Mapping files:** these files are the link between the old format and the new one for our product: it mainly allows to do the mapping between
   variables of the old product and variables of the new one.
+
 |
+
 **EOPF product** (:py:class:`~eopf.product.eo_product.EOProduct`):
 
 Generic class that defines a common and standardized architecture for
@@ -41,7 +43,9 @@ is compatible with the UNIDATA CDM model. This class have many feaures including
 
 * Writing an EOProduct to different external representations, formats and file systems.
 * Reading an EOProduct from different external representations including the legacy file format (mostly SAFE).
+
 |
+
 **Stores** (:py:mod:`eopf.store`) **and accessors** (:py:mod:`eopf.accessor`) **:**
 
 Provides convenience functions for reading and writing of new structured :py:class:`~eopf.product.eo_product.EOProduct`. For example, an
@@ -66,6 +70,7 @@ algorithm that is used at a certain point in the processor).
 Each processor takes one or several EOProduct in input and produces one or several EOProducts in output.
 
 |
+
 **EOPF triggering** (:py:mod:`eopf.triggering`):
 
 The triggering feature is the entry point for the user to launch a processor: it allows you
@@ -109,6 +114,7 @@ Various features used for the implementation of the processors. It includes:
   computing several processing units in parallel).
 
 |
+
 Let's now see a typical workflow using these components (steps shown in red on the first diagram):
 
 - The user first provides the input product he wants to use (e.g. Sentinel 2 MSI product)
@@ -129,4 +135,5 @@ Let's now see a typical workflow using these components (steps shown in red on t
 - Finally, the user can analyze/plot data from the new processed product and then save it in memory, again using a store object.
 
 |
+
 Now that you have an overview of what is eopf-cpm, let's install the tool and start to use it !

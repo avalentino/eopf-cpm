@@ -145,6 +145,8 @@ Write your new product on disk (zarr format)
 
     import os
     import os.path as osp
+
+    # The first thing to do is importing the desired Store
     from eopf.store.zarr import EOZarrStore
     import eopf.common.constants
 

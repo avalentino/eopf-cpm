@@ -37,7 +37,7 @@ xml angles accesor tests
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("mapping", [lazy_fixture("S2_MSIL1C_MAPPING")])
+@pytest.mark.parametrize("mapping", [lazy_fixture("S02MSIL1C_MAPPING")])
 @pytest.mark.parametrize(
     "array_size, expected_data, xpath, is_group, is_var",
     [
@@ -126,7 +126,7 @@ def test_xml_angles_accessor(
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("mapping", [lazy_fixture("S2_MSIL1C_MAPPING")])
+@pytest.mark.parametrize("mapping", [lazy_fixture("S02MSIL1C_MAPPING")])
 def test_sub_xml_angle(EMBEDED_TEST_DATA_FOLDER, mapping):
     with open(mapping) as mapping_file:
         map_config = json.load(mapping_file)
@@ -161,7 +161,7 @@ xml tiepoints tests
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("mapping", [lazy_fixture("S2_MSIL1C_MAPPING")])
+@pytest.mark.parametrize("mapping", [lazy_fixture("S02MSIL1C_MAPPING")])
 @pytest.mark.parametrize("array_size", [(23,)])
 @pytest.mark.parametrize("ul, dummy_array_factor, kind, reversed", [(300000, 1, "x", "y"), (4800000, -1, "y", "x")])
 def test_xml_tiepoints_accessor(EMBEDED_TEST_DATA_FOLDER, mapping, ul, dummy_array_factor, kind, reversed, array_size):
@@ -224,7 +224,7 @@ xml manifest tests
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "mapping",
-    [(lazy_fixture("S3_OL_1_MAPPING"))],
+    [(lazy_fixture("S03OLCEFR_MAPPING"))],
 )
 def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
     manifest_filename = os.path.join(EMBEDED_TEST_DATA_FOLDER, "S3_OL_1_xfdumanifest.xml")

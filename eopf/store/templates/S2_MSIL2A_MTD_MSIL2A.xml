@@ -1,19 +1,19 @@
-<ns0:Level-2A_User_Product xmlns:ns0="https://psd-14.sentinel2.eo.esa.int/PSD/User_Product_Level-2A.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://psd-14.sentinel2.eo.esa.int/PSD/User_Product_Level-2A.xsd">Not Available<ns0:General_Info>Not Available<Product_Info>Not Available<PRODUCT_START_TIME>{{ PRODUCT['properties']['start_datetime'] }}</PRODUCT_START_TIME>
-            <PRODUCT_STOP_TIME>{{ PRODUCT['properties']['end_datetime'] }}</PRODUCT_STOP_TIME>
-            <PRODUCT_URI>{{ PRODUCT['id'] }}</PRODUCT_URI>
-            <PROCESSING_LEVEL>{{ PRODUCT['properties']['processing:level'] }}</PROCESSING_LEVEL>
+<ns0:Level-2A_User_Product xmlns:ns0="https://psd-14.sentinel2.eo.esa.int/PSD/User_Product_Level-2A.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://psd-14.sentinel2.eo.esa.int/PSD/User_Product_Level-2A.xsd">Not Available<ns0:General_Info>Not Available<Product_Info>Not Available<PRODUCT_START_TIME>{{ PRODUCT['stac_discovery']['properties']['start_datetime'] }}</PRODUCT_START_TIME>
+            <PRODUCT_STOP_TIME>{{ PRODUCT['stac_discovery']['properties']['end_datetime'] }}</PRODUCT_STOP_TIME>
+            <PRODUCT_URI>{{ PRODUCT['stac_discovery']['id'] }}</PRODUCT_URI>
+            <PROCESSING_LEVEL>{{ PRODUCT['stac_discovery']['properties']['processing:level'] }}</PROCESSING_LEVEL>
             <PRODUCT_TYPE>Not Available</PRODUCT_TYPE>
-            <PROCESSING_BASELINE>{{ PRODUCT['properties']['eopf:processing_baseline'] }}</PROCESSING_BASELINE>
+            <PROCESSING_BASELINE>{{ PRODUCT['stac_discovery']['properties']['eopf:processing_baseline'] }}</PROCESSING_BASELINE>
             <PRODUCT_DOI>Not Available</PRODUCT_DOI>
-            <GENERATION_TIME>{{ PRODUCT['properties']['created'] }}</GENERATION_TIME>
+            <GENERATION_TIME>{{ PRODUCT['stac_discovery']['properties']['created'] }}</GENERATION_TIME>
             <PREVIEW_IMAGE_URL>Not Available</PREVIEW_IMAGE_URL>
             <PREVIEW_GEO_INFO>Not Available</PREVIEW_GEO_INFO>
-            <Datatake datatakeIdentifier="{{ PRODUCT['properties']['eopf:data_take_id'] }}">
-            <SPACECRAFT_NAME>{{ PRODUCT['properties']['platform'] }}</SPACECRAFT_NAME>
-      <DATATAKE_TYPE>{{ PRODUCT['properties']['eopf:instrument_mode'] }}</DATATAKE_TYPE>
+            <Datatake datatakeIdentifier="{{ PRODUCT['stac_discovery']['properties']['eopf:data_take_id'] }}">
+            <SPACECRAFT_NAME>{{ PRODUCT['stac_discovery']['properties']['platform'] }}</SPACECRAFT_NAME>
+      <DATATAKE_TYPE>{{ PRODUCT['stac_discovery']['properties']['eopf:instrument_mode'] }}</DATATAKE_TYPE>
       <DATATAKE_SENSING_START>Not Available</DATATAKE_SENSING_START>
-      <SENSING_ORBIT_NUMBER>{{ PRODUCT['properties']['sat:relative_orbit'] }}</SENSING_ORBIT_NUMBER>
-      <SENSING_ORBIT_DIRECTION>{{ PRODUCT['properties']['sat:orbit_state'] }}</SENSING_ORBIT_DIRECTION>
+      <SENSING_ORBIT_NUMBER>{{ PRODUCT['stac_discovery']['properties']['sat:relative_orbit'] }}</SENSING_ORBIT_NUMBER>
+      <SENSING_ORBIT_DIRECTION>{{ PRODUCT['stac_discovery']['properties']['sat:orbit_state'] }}</SENSING_ORBIT_DIRECTION>
     </Datatake>
 <Query_Options completeSingleTile="true">Not Available<PRODUCT_FORMAT>Not Available</PRODUCT_FORMAT>
 </Query_Options>
@@ -86,26 +86,26 @@
         <BOA_ADD_OFFSET band_id="12">Not Available</BOA_ADD_OFFSET>
         </BOA_ADD_OFFSET_VALUES_LIST>
     <Reflectance_Conversion>
-        <U>{{ PRODUCT['reflectance_correction_factor_from_the_Sun-Earth_distance_variation_computed_using_the_acquisition_date'] }}</U>
+        <U>{{ PRODUCT['other_metadata']['reflectance_correction_factor_from_the_Sun-Earth_distance_variation_computed_using_the_acquisition_date'] }}</U>
         <Solar_Irradiance_List>
-          <SOLAR_IRRADIANCE bandId="0" unit="W/m&#178;/&#181;m">{{ PRODUCT['properties']['eo:bands'][0]['solar_illumination'] }}</SOLAR_IRRADIANCE>
-          <SOLAR_IRRADIANCE bandId="1" unit="W/m&#178;/&#181;m">{{ PRODUCT['properties']['eo:bands'][1]['solar_illumination'] }}</SOLAR_IRRADIANCE>
-          <SOLAR_IRRADIANCE bandId="2" unit="W/m&#178;/&#181;m">{{ PRODUCT['properties']['eo:bands'][2]['solar_illumination'] }}</SOLAR_IRRADIANCE>
-          <SOLAR_IRRADIANCE bandId="3" unit="W/m&#178;/&#181;m">{{ PRODUCT['properties']['eo:bands'][3]['solar_illumination'] }}</SOLAR_IRRADIANCE>
-          <SOLAR_IRRADIANCE bandId="4" unit="W/m&#178;/&#181;m">{{ PRODUCT['properties']['eo:bands'][4]['solar_illumination'] }}</SOLAR_IRRADIANCE>
-          <SOLAR_IRRADIANCE bandId="5" unit="W/m&#178;/&#181;m">{{ PRODUCT['properties']['eo:bands'][5]['solar_illumination'] }}</SOLAR_IRRADIANCE>
-          <SOLAR_IRRADIANCE bandId="6" unit="W/m&#178;/&#181;m">{{ PRODUCT['properties']['eo:bands'][6]['solar_illumination'] }}</SOLAR_IRRADIANCE>
-          <SOLAR_IRRADIANCE bandId="7" unit="W/m&#178;/&#181;m">{{ PRODUCT['properties']['eo:bands'][7]['solar_illumination'] }}</SOLAR_IRRADIANCE>
-          <SOLAR_IRRADIANCE bandId="8" unit="W/m&#178;/&#181;m">{{ PRODUCT['properties']['eo:bands'][8]['solar_illumination'] }}</SOLAR_IRRADIANCE>
-          <SOLAR_IRRADIANCE bandId="9" unit="W/m&#178;/&#181;m">{{ PRODUCT['properties']['eo:bands'][9]['solar_illumination'] }}</SOLAR_IRRADIANCE>
-          <SOLAR_IRRADIANCE bandId="10" unit="W/m&#178;/&#181;m">{{ PRODUCT['properties']['eo:bands'][10]['solar_illumination'] }}</SOLAR_IRRADIANCE>
-          <SOLAR_IRRADIANCE bandId="11" unit="W/m&#178;/&#181;m">{{ PRODUCT['properties']['eo:bands'][11]['solar_illumination'] }}</SOLAR_IRRADIANCE>
-          <SOLAR_IRRADIANCE bandId="12" unit="W/m&#178;/&#181;m">{{ PRODUCT['properties']['eo:bands'][12]['solar_illumination'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="0" unit="W/m&#178;/&#181;m">{{ PRODUCT['stac_discovery']['properties']['eo:bands'][0]['solar_illumination'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="1" unit="W/m&#178;/&#181;m">{{ PRODUCT['stac_discovery']['properties']['eo:bands'][1]['solar_illumination'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="2" unit="W/m&#178;/&#181;m">{{ PRODUCT['stac_discovery']['properties']['eo:bands'][2]['solar_illumination'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="3" unit="W/m&#178;/&#181;m">{{ PRODUCT['stac_discovery']['properties']['eo:bands'][3]['solar_illumination'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="4" unit="W/m&#178;/&#181;m">{{ PRODUCT['stac_discovery']['properties']['eo:bands'][4]['solar_illumination'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="5" unit="W/m&#178;/&#181;m">{{ PRODUCT['stac_discovery']['properties']['eo:bands'][5]['solar_illumination'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="6" unit="W/m&#178;/&#181;m">{{ PRODUCT['stac_discovery']['properties']['eo:bands'][6]['solar_illumination'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="7" unit="W/m&#178;/&#181;m">{{ PRODUCT['stac_discovery']['properties']['eo:bands'][7]['solar_illumination'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="8" unit="W/m&#178;/&#181;m">{{ PRODUCT['stac_discovery']['properties']['eo:bands'][8]['solar_illumination'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="9" unit="W/m&#178;/&#181;m">{{ PRODUCT['stac_discovery']['properties']['eo:bands'][9]['solar_illumination'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="10" unit="W/m&#178;/&#181;m">{{ PRODUCT['stac_discovery']['properties']['eo:bands'][10]['solar_illumination'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="11" unit="W/m&#178;/&#181;m">{{ PRODUCT['stac_discovery']['properties']['eo:bands'][11]['solar_illumination'] }}</SOLAR_IRRADIANCE>
+          <SOLAR_IRRADIANCE bandId="12" unit="W/m&#178;/&#181;m">{{ PRODUCT['stac_discovery']['properties']['eo:bands'][12]['solar_illumination'] }}</SOLAR_IRRADIANCE>
         </Solar_Irradiance_List>
       </Reflectance_Conversion>
         <Spectral_Information_List>
           <Spectral_Information bandId="0" physicalBand="B1">
-            <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 02, 03, 04, 08'] }}</RESOLUTION>
+            <RESOLUTION>{{ PRODUCT['stac_discovery']['properties']['eopf:resolutions']['bands 02, 03, 04, 08'] }}</RESOLUTION>
           <Wavelength>
             <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['01']['wavelength_min'] }}</MIN>
             <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['01']['wavelength_max'] }}</MAX>
@@ -117,7 +117,7 @@
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="1" physicalBand="B2">
-          <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 02, 03, 04, 08'] }}</RESOLUTION>
+          <RESOLUTION>{{ PRODUCT['stac_discovery']['properties']['eopf:resolutions']['bands 02, 03, 04, 08'] }}</RESOLUTION>
           <Wavelength>
             <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['02']['wavelength_min'] }}</MIN>
             <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['02']['wavelength_max'] }}</MAX>
@@ -129,7 +129,7 @@
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="2" physicalBand="B3">
-          <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 02, 03, 04, 08'] }}</RESOLUTION>
+          <RESOLUTION>{{ PRODUCT['stac_discovery']['properties']['eopf:resolutions']['bands 02, 03, 04, 08'] }}</RESOLUTION>
           <Wavelength>
             <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['03']['wavelength_min'] }}</MIN>
             <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['03']['wavelength_max'] }}</MAX>
@@ -141,7 +141,7 @@
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="3" physicalBand="B4">
-          <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 02, 03, 04, 08'] }}</RESOLUTION>
+          <RESOLUTION>{{ PRODUCT['stac_discovery']['properties']['eopf:resolutions']['bands 02, 03, 04, 08'] }}</RESOLUTION>
           <Wavelength>
             <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['04']['wavelength_min'] }}</MIN>
             <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['04']['wavelength_max'] }}</MAX>
@@ -153,7 +153,7 @@
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="4" physicalBand="B5">
-          <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 05, 06, 07, 8A, 11, 12'] }}</RESOLUTION>
+          <RESOLUTION>{{ PRODUCT['stac_discovery']['properties']['eopf:resolutions']['bands 05, 06, 07, 8A, 11, 12'] }}</RESOLUTION>
           <Wavelength>
             <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['05']['wavelength_min'] }}</MIN>
             <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['05']['wavelength_max'] }}</MAX>
@@ -165,7 +165,7 @@
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="5" physicalBand="B6">
-          <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 05, 06, 07, 8A, 11, 12'] }}</RESOLUTION>
+          <RESOLUTION>{{ PRODUCT['stac_discovery']['properties']['eopf:resolutions']['bands 05, 06, 07, 8A, 11, 12'] }}</RESOLUTION>
           <Wavelength>
             <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['06']['wavelength_min'] }}</MIN>
             <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['06']['wavelength_max'] }}</MAX>
@@ -177,7 +177,7 @@
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="6" physicalBand="B7">
-          <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 05, 06, 07, 8A, 11, 12'] }}</RESOLUTION>
+          <RESOLUTION>{{ PRODUCT['stac_discovery']['properties']['eopf:resolutions']['bands 05, 06, 07, 8A, 11, 12'] }}</RESOLUTION>
           <Wavelength>
             <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['07']['wavelength_min'] }}</MIN>
             <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['07']['wavelength_max'] }}</MAX>
@@ -189,7 +189,7 @@
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="7" physicalBand="B8">
-          <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 02, 03, 04, 08'] }}</RESOLUTION>
+          <RESOLUTION>{{ PRODUCT['stac_discovery']['properties']['eopf:resolutions']['bands 02, 03, 04, 08'] }}</RESOLUTION>
           <Wavelength>
             <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['08']['wavelength_min'] }}</MIN>
             <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['08']['wavelength_max'] }}</MAX>
@@ -201,7 +201,7 @@
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="8" physicalBand="B8A">
-          <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 05, 06, 07, 8A, 11, 12'] }}</RESOLUTION>
+          <RESOLUTION>{{ PRODUCT['stac_discovery']['properties']['eopf:resolutions']['bands 05, 06, 07, 8A, 11, 12'] }}</RESOLUTION>
           <Wavelength>
             <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['8A']['wavelength_min'] }}</MIN>
             <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['8A']['wavelength_max'] }}</MAX>
@@ -213,7 +213,7 @@
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="9" physicalBand="B9">
-          <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 01, 09, 10'] }}</RESOLUTION>
+          <RESOLUTION>{{ PRODUCT['stac_discovery']['properties']['eopf:resolutions']['bands 01, 09, 10'] }}</RESOLUTION>
           <Wavelength>
             <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['09']['wavelength_min'] }}</MIN>
             <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['09']['wavelength_max'] }}</MAX>
@@ -225,7 +225,7 @@
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="10" physicalBand="B10">
-          <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 01, 09, 10'] }}</RESOLUTION>
+          <RESOLUTION>{{ PRODUCT['stac_discovery']['properties']['eopf:resolutions']['bands 01, 09, 10'] }}</RESOLUTION>
           <Wavelength>
             <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['10']['wavelength_min'] }}</MIN>
             <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['10']['wavelength_max'] }}</MAX>
@@ -237,7 +237,7 @@
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="11" physicalBand="B11">
-          <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 05, 06, 07, 8A, 11, 12'] }}</RESOLUTION>
+          <RESOLUTION>{{ PRODUCT['stac_discovery']['properties']['eopf:resolutions']['bands 05, 06, 07, 8A, 11, 12'] }}</RESOLUTION>
           <Wavelength>
             <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['11']['wavelength_min'] }}</MIN>
             <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['11']['wavelength_max'] }}</MAX>
@@ -249,7 +249,7 @@
           </Spectral_Response>
         </Spectral_Information>
         <Spectral_Information bandId="12" physicalBand="B12">
-          <RESOLUTION>{{ PRODUCT['properties']['eopf:resolutions']['bands 05, 06, 07, 8A, 11, 12'] }}</RESOLUTION>
+          <RESOLUTION>{{ PRODUCT['stac_discovery']['properties']['eopf:resolutions']['bands 05, 06, 07, 8A, 11, 12'] }}</RESOLUTION>
           <Wavelength>
             <MIN unit="nm">{{ PRODUCT["other_metadata"]['band_description']['12']['wavelength_min'] }}</MIN>
             <MAX unit="nm">{{ PRODUCT["other_metadata"]['band_description']['12']['wavelength_max'] }}</MAX>

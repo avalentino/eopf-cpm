@@ -235,7 +235,7 @@ def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
     with open_accessor(manifest_accessor, **config):
         eog = manifest_accessor[""]
         assert isinstance(eog, EOGroup)
-        stac_discovery = eog.attrs
+        stac_discovery = eog.attrs["stac_discovery"]
         expected_type = "Feature"
         expected_instrument = "OLCI"
         expected_links = [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}]

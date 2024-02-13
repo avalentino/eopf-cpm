@@ -27,8 +27,8 @@
             <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Acquisition Period">
                 <xmlData>
                   <ns1:acquisitionPeriod>
-                     <ns1:startTime>{{ PRODUCT['properties']['start_datetime'] }}</ns1:startTime>
-                     <ns1:stopTime>{{ PRODUCT['properties']['end_datetime'] }}</ns1:stopTime>
+                     <ns1:startTime>{{ PRODUCT['stac_discovery']['properties']['start_datetime'] }}</ns1:startTime>
+                     <ns1:stopTime>{{ PRODUCT['stac_discovery']['properties']['end_datetime'] }}</ns1:stopTime>
                   </ns1:acquisitionPeriod>
                </xmlData>
             </metadataWrap>
@@ -37,12 +37,12 @@
             <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Platform Description">
                 <xmlData>
                   <ns1:platform>
-                     <ns1:nssdcIdentifier>{{ PRODUCT['properties']['platform'][:-1] }}</ns1:nssdcIdentifier>
+                     <ns1:nssdcIdentifier>{{ PRODUCT['stac_discovery']['properties']['platform'][:-1] }}</ns1:nssdcIdentifier>
                      <ns1:familyName>Not Available</ns1:familyName>
                      <ns1:number>Not Available</ns1:number>
                      <ns1:instrument>
-                        <ns1:familyName abbreviation="{{ PRODUCT['properties']['instrument'] }}">Not Available</ns1:familyName>
-                        <ns1:mode identifier="EO">{{ PRODUCT['properties']['eopf:instrument_mode'] }}</ns1:mode>
+                        <ns1:familyName abbreviation="{{ PRODUCT['stac_discovery']['properties']['instrument'] }}">Not Available</ns1:familyName>
+                        <ns1:mode identifier="EO">{{ PRODUCT['stac_discovery']['properties']['eopf:instrument_mode'] }}</ns1:mode>
                      </ns1:instrument>
                   </ns1:platform>
                </xmlData>
@@ -53,7 +53,7 @@
                 <xmlData>
                   <ns1:frameSet>
                      <ns1:footPrint srsName="http://www.opengis.net/def/crs/EPSG/0/4326">
-                        <ns2:posList>{% for coord in PRODUCT['geometry']['coordinates'] %}{{ coord }} {% endfor %}</ns2:posList>
+                        <ns2:posList>{% for coord in PRODUCT['stac_discovery']['geometry']['coordinates'] %}{{ coord }} {% endfor %}</ns2:posList>
                      </ns1:footPrint>
                   </ns1:frameSet>
                </xmlData>
@@ -63,12 +63,12 @@
             <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="General Product Information">
                 <xmlData>
                   <ns3:generalProductInformation>
-                     <ns3:productName>{{ PRODUCT['properties']['providers']['name'] }}</ns3:productName>
-                     <ns3:productType>{{ PRODUCT['properties']['eopf:type'] }}</ns3:productType>
-                     <ns3:timeliness>{{ PRODUCT['properties']['eopf:timeline'] }}</ns3:timeliness>
-                     <ns3:baselineCollection>{{ PRODUCT['properties']['eopf:collection'] }}</ns3:baselineCollection>
-                     <ns3:processingBaseline>{{ PRODUCT['properties']['processing_baseline'] }}</ns3:processingBaseline>
-                     <ns3:creationTime>{{ PRODUCT['properties']['created'][:-1].replace('-','').replace(':','') }}</ns3:creationTime>
+                     <ns3:productName>{{ PRODUCT['stac_discovery']['properties']['providers']['name'] }}</ns3:productName>
+                     <ns3:productType>{{ PRODUCT['stac_discovery']['properties']['eopf:type'] }}</ns3:productType>
+                     <ns3:timeliness>{{ PRODUCT['stac_discovery']['properties']['eopf:timeline'] }}</ns3:timeliness>
+                     <ns3:baselineCollection>{{ PRODUCT['stac_discovery']['properties']['eopf:collection'] }}</ns3:baselineCollection>
+                     <ns3:processingBaseline>{{ PRODUCT['stac_discovery']['properties']['processing_baseline'] }}</ns3:processingBaseline>
+                     <ns3:creationTime>{{ PRODUCT['stac_discovery']['properties']['created'][:-1].replace('-','').replace(':','') }}</ns3:creationTime>
                      <ns3:productSize>Not Available</ns3:productSize>
                      <ns3:dumpInformation>
                         <ns3:granuleNumber>Not Available</ns3:granuleNumber>
@@ -93,28 +93,28 @@
                 <xmlData>
                     <ns4:olciProductInformation>
                     <ns4:classificationSummary>
-                      <ns3:salineWaterPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][5]['percent'] }}" />
-                      <ns3:coastalPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][6]['percent'] }}" />
-                      <ns3:freshInlandWaterPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][7]['percent'] }}" />
-                      <ns3:tidalRegionPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][8]['percent'] }}" />
-                      <ns3:landPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][9]['percent'] }}" />
-                      <ns3:cloudyPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][10]['percent'] }}" />
+                      <ns3:salineWaterPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][5]['percent'] }}" />
+                      <ns3:coastalPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][6]['percent'] }}" />
+                      <ns3:freshInlandWaterPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][7]['percent'] }}" />
+                      <ns3:tidalRegionPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][8]['percent'] }}" />
+                      <ns3:landPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][9]['percent'] }}" />
+                      <ns3:cloudyPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][10]['percent'] }}" />
                      </ns4:classificationSummary>
                      <ns4:atmosphericCorrectionType>{{ PRODUCT["other_metadata"]['data_information']['atm_correction_type'] }}</ns4:atmosphericCorrectionType>
                      <ns4:measurementAccuracy>{{ PRODUCT["other_metadata"]['data_information']['measurement_accuracy'] }}</ns4:measurementAccuracy>
                      <ns4:accuracyReference>{{ PRODUCT["other_metadata"]['data_information']['accuracy_reference'] }}</ns4:accuracyReference>
                      <ns4:imageSize>
-                        <ns3:rows>{{ PRODUCT['properties']['eopf:image_size'][0]['rows'] }}</ns3:rows>
-                        <ns3:columns>{{ PRODUCT['properties']['eopf:image_size'][0]['columns'] }}</ns3:columns>
+                        <ns3:rows>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][0]['rows'] }}</ns3:rows>
+                        <ns3:columns>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][0]['columns'] }}</ns3:columns>
                      </ns4:imageSize>
                      <ns4:pixelQualitySummary>
-                        <ns4:invalidPixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][0]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][0]['percent'] }}" />
-                        <ns4:cosmeticPixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][1]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][1]['percent'] }}" />
-                        <ns4:duplicatedPixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][2]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][2]['percent'] }}" />
-                        <ns4:saturatedPixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][3]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][3]['percent'] }}" />
-                        <ns4:dubiousSamples value="{{ PRODUCT['properties']['eopf:pixel_classification'][4]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][4]['percent'] }}" />
+                        <ns4:invalidPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][0]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][0]['percent'] }}" />
+                        <ns4:cosmeticPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][1]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][1]['percent'] }}" />
+                        <ns4:duplicatedPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][2]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][2]['percent'] }}" />
+                        <ns4:saturatedPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][3]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][3]['percent'] }}" />
+                        <ns4:dubiousSamples value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][4]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][4]['percent'] }}" />
                      </ns4:pixelQualitySummary>
-                     <ns4:ecmwfType timeRelevance="{{ PRODUCT["other_metadata"]['meteo']['missing_time'] }}">{{ PRODUCT["other_metadata"]['meteo']['type'] }}</ns4:ecmwfType>
+                     <ns4:ecmwfType timeRelevance="{{ PRODUCT['other_metadata']['meteo']['missing_time'] }}">{{ PRODUCT['other_metadata']['meteo']['type'] }}</ns4:ecmwfType>
                      <ns4:earthSunDistance>{{ PRODUCT["other_metadata"]['data_information']['earth_sun_distance'] }}</ns4:earthSunDistance>
                      <ns4:oclStatus>{{ PRODUCT["other_metadata"]['data_information']['ocl_status'] }}</ns4:oclStatus>
                      <ns4:samplingParameters>
@@ -132,8 +132,8 @@
             <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Orbit Reference">
                 <xmlData>
                   <ns1:orbitReference>
-                     <ns1:orbitNumber type="start" groundTrackDirection="{{ PRODUCT['properties']['sat:orbit_state'] }}">{{ PRODUCT['properties']['sat:absolute_orbit'] }}</ns1:orbitNumber>
-                     <ns1:relativeOrbitNumber type="start" groundTrackDirection="descending">{{ PRODUCT['properties']['sat:relative_orbit'] }}</ns1:relativeOrbitNumber>
+                     <ns1:orbitNumber type="start" groundTrackDirection="{{ PRODUCT['stac_discovery']['properties']['sat:orbit_state'] }}">{{ PRODUCT['properties']['sat:absolute_orbit'] }}</ns1:orbitNumber>
+                     <ns1:relativeOrbitNumber type="start" groundTrackDirection="descending">{{ PRODUCT['stac_discovery']['properties']['sat:relative_orbit'] }}</ns1:relativeOrbitNumber>
                      <ns1:passNumber type="start" groundTrackDirection="descending">{{ PRODUCT["other_metadata"]['absolute_pass_number'] }}</ns1:passNumber>
                      <ns1:relativePassNumber type="start" groundTrackDirection="descending">{{ PRODUCT["other_metadata"]['relative_pass_number'] }}</ns1:relativePassNumber>
                      <ns1:cycleNumber>{{ PRODUCT["other_metadata"]['cycle_number'] }}</ns1:cycleNumber>
@@ -187,7 +187,7 @@
                      </ns1:facility>
                      <ns1:resource name="S3IPF PDS 004.2 - Product Data Format Specification - OLCI Level 2 Land" role="Product Data Format Specification" version="2.2" />
                      <ns1:resource name="Metadata Specification, Excel document S3IPF.PDS.008" role="Metadata Specification" version="3.7" />
-                     <ns1:resource name="S3A_OL_2_LFR____20220613T101544_20220613T110010_20220614T105814_2666_086_222______PS1_O_NT_002.SEN3" role="L2 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="2" start="2022-06-14T10:57:53.188280" stop="2022-06-14T13:40:51.510879">Not Available<ns1:facility name="{{ PRODUCT['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['properties']['providers'][1]['name'] }}" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE" />
+                     <ns1:resource name="S3A_OL_2_LFR____20220613T101544_20220613T110010_20220614T105814_2666_086_222______PS1_O_NT_002.SEN3" role="L2 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="2" start="2022-06-14T10:57:53.188280" stop="2022-06-14T13:40:51.510879">Not Available<ns1:facility name="{{ PRODUCT['stac_discovery']['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['properties']['providers'][1]['name'] }}" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE" />
                               <ns1:software name="IPF-OL-2" version="06.16" />
                            </ns1:facility>
                            <ns1:resource name="S3A_OL_1_EFR____20220613T101544_20220613T110010_20220614T093919_2666_086_222______PS1_O_NT_002.SEN3" role="input_product">Not Available<ns1:processing name="DataProcessing" outputLevel="1" start="2022-06-14T09:39:08.792288" stop="2022-06-14T10:51:41.037962">Not Available<ns1:facility name="S3A Processing Service [PS1]" organisation="ACRI-ST" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE" />

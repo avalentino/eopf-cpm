@@ -199,8 +199,8 @@
       <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Acquisition Period">
         <xmlData>
           <ns1:acquisitionPeriod>
-            <ns1:startTime>{{ PRODUCT['properties']['start_datetime'] }}</ns1:startTime>
-            <ns1:stopTime>{{ PRODUCT['properties']['end_datetime'] }}</ns1:stopTime>
+            <ns1:startTime>{{ PRODUCT['stac_discovery']['properties']['start_datetime'] }}</ns1:startTime>
+            <ns1:stopTime>{{ PRODUCT['stac_discovery']['properties']['end_datetime'] }}</ns1:stopTime>
           </ns1:acquisitionPeriod>
         </xmlData>
       </metadataWrap>
@@ -209,12 +209,12 @@
       <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Platform Description">
         <xmlData>
           <ns1:platform>
-            <ns1:nssdcIdentifier>{{ PRODUCT['properties']['platform'][:-1] }}</ns1:nssdcIdentifier>
+            <ns1:nssdcIdentifier>{{ PRODUCT['stac_discovery']['properties']['platform'][:-1] }}</ns1:nssdcIdentifier>
             <ns1:familyName>Not Available</ns1:familyName>
             <ns1:number>Not Available</ns1:number>
             <ns1:instrument>
-              <ns1:familyName abbreviation="{{ PRODUCT['properties']['instrument'] }}">Not Available</ns1:familyName>
-              <ns1:mode identifier="EO">{{ PRODUCT['properties']['eopf:instrument_mode'] }}</ns1:mode>
+              <ns1:familyName abbreviation="{{ PRODUCT['stac_discovery']['properties']['instrument'] }}">Not Available</ns1:familyName>
+              <ns1:mode identifier="EO">{{ PRODUCT['stac_discovery']['properties']['eopf:instrument_mode'] }}</ns1:mode>
             </ns1:instrument>
           </ns1:platform>
         </xmlData>
@@ -225,7 +225,7 @@
         <xmlData>
           <ns1:frameSet>
             <ns1:footPrint srsName="http://www.opengis.net/def/crs/EPSG/0/4326">
-              <ns2:posList>{% for coord in PRODUCT['geometry']['coordinates'] %}{{ coord }} {% endfor %}</ns2:posList>
+              <ns2:posList>{% for coord in PRODUCT['stac_discovery']['geometry']['coordinates'] %}{{ coord }} {% endfor %}</ns2:posList>
             </ns1:footPrint>
           </ns1:frameSet>
         </xmlData>
@@ -235,11 +235,11 @@
       <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="General Product Information">
         <xmlData>
           <ns3:generalProductInformation>
-            <ns3:productName>{{ PRODUCT['properties']['providers']['name'] }}</ns3:productName>
-            <ns3:productType>{{ PRODUCT['properties']['eopf:type'] }}</ns3:productType>
-            <ns3:timeliness>{{ PRODUCT['properties']['eopf:timeline'] }}</ns3:timeliness>
-            <ns3:baselineCollection>{{ PRODUCT['properties']['eopf:collection'] }}</ns3:baselineCollection>
-            <ns3:creationTime>{{ PRODUCT['properties']['created'][:-1].replace('-','').replace(':','') }}</ns3:creationTime>
+            <ns3:productName>{{ PRODUCT['stac_discovery']['properties']['providers']['name'] }}</ns3:productName>
+            <ns3:productType>{{ PRODUCT['stac_discovery']['properties']['eopf:type'] }}</ns3:productType>
+            <ns3:timeliness>{{ PRODUCT['stac_discovery']['properties']['eopf:timeline'] }}</ns3:timeliness>
+            <ns3:baselineCollection>{{ PRODUCT['stac_discovery']['properties']['eopf:collection'] }}</ns3:baselineCollection>
+            <ns3:creationTime>{{ PRODUCT['stac_discovery']['properties']['created'][:-1].replace('-','').replace(':','') }}</ns3:creationTime>
             <ns3:productSize>Not Available</ns3:productSize>
             <ns3:dumpInformation>
               <ns3:granuleNumber>Not Available</ns3:granuleNumber>
@@ -264,139 +264,139 @@
         <xmlData>
           <ns4:slstrProductInformation>
             <ns4:classificationSummary grid="1 km">
-              <ns3:salineWaterPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][24]['percent'] }}"/>
-              <ns3:landPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][25]['percent'] }}"/>
-              <ns3:coastalPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][26]['percent'] }}"/>
-              <ns3:freshInlandWaterPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][27]['percent'] }}"/>
-              <ns3:tidalRegionPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][28]['percent'] }}"/>
-              <ns3:cloudyPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][29]['percent'] }}"/>
+              <ns3:salineWaterPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][24]['percent'] }}"/>
+              <ns3:landPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][25]['percent'] }}"/>
+              <ns3:coastalPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][26]['percent'] }}"/>
+              <ns3:freshInlandWaterPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][27]['percent'] }}"/>
+              <ns3:tidalRegionPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][28]['percent'] }}"/>
+              <ns3:cloudyPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][29]['percent'] }}"/>
             </ns4:classificationSummary>
             <ns4:classificationSummary grid="0.5 km stripe A">
-              <ns3:salineWaterPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][4]['percent'] }}"/>
-              <ns3:landPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][5]['percent'] }}"/>
-              <ns3:coastalPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][6]['percent'] }}"/>
-              <ns3:freshInlandWaterPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][7]['percent'] }}"/>
-              <ns3:tidalRegionPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][8]['percent'] }}"/>
-              <ns3:cloudyPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][9]['percent'] }}"/>
+              <ns3:salineWaterPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][4]['percent'] }}"/>
+              <ns3:landPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][5]['percent'] }}"/>
+              <ns3:coastalPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][6]['percent'] }}"/>
+              <ns3:freshInlandWaterPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][7]['percent'] }}"/>
+              <ns3:tidalRegionPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][8]['percent'] }}"/>
+              <ns3:cloudyPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][9]['percent'] }}"/>
             </ns4:classificationSummary>
             <ns4:classificationSummary grid="0.5 km stripe B">
-              <ns3:salineWaterPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][14]['percent'] }}"/>
-              <ns3:landPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][15]['percent'] }}"/>
-              <ns3:coastalPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][16]['percent'] }}"/>
-              <ns3:freshInlandWaterPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][17]['percent'] }}"/>
-              <ns3:tidalRegionPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][18]['percent'] }}"/>
-              <ns3:cloudyPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][19]['percent'] }}"/>
+              <ns3:salineWaterPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][14]['percent'] }}"/>
+              <ns3:landPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][15]['percent'] }}"/>
+              <ns3:coastalPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][16]['percent'] }}"/>
+              <ns3:freshInlandWaterPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][17]['percent'] }}"/>
+              <ns3:tidalRegionPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][18]['percent'] }}"/>
+              <ns3:cloudyPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][19]['percent'] }}"/>
             </ns4:classificationSummary>
             <ns4:classificationSummary grid="F1">
-              <ns3:salineWaterPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][34]['percent'] }}"/>
-              <ns3:landPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][35]['percent'] }}"/>
-              <ns3:coastalPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][36]['percent'] }}"/>
-              <ns3:freshInlandWaterPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][37]['percent'] }}"/>
-              <ns3:tidalRegionPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][38]['percent'] }}"/>
-              <ns3:cloudyPixels percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][38]['percent'] }}"/>
+              <ns3:salineWaterPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][34]['percent'] }}"/>
+              <ns3:landPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][35]['percent'] }}"/>
+              <ns3:coastalPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][36]['percent'] }}"/>
+              <ns3:freshInlandWaterPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][37]['percent'] }}"/>
+              <ns3:tidalRegionPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][38]['percent'] }}"/>
+              <ns3:cloudyPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][38]['percent'] }}"/>
             </ns4:classificationSummary>
             <ns4:resolution grid="1 km">
-                <ns4:spatialResolution>{{ PRODUCT['properties']['eopf:resolutions']['1 km'] }}</ns4:spatialResolution>
+                <ns4:spatialResolution>{{ PRODUCT['stac_discovery']['properties']['eopf:resolutions']['1 km'] }}</ns4:spatialResolution>
             </ns4:resolution>
             <ns4:resolution grid="0.5 km stripe A">
-                <ns4:spatialResolution>{{ PRODUCT['properties']['eopf:resolutions']['0.5 km stripe A'] }}</ns4:spatialResolution>
+                <ns4:spatialResolution>{{ PRODUCT['stac_discovery']['properties']['eopf:resolutions']['0.5 km stripe A'] }}</ns4:spatialResolution>
             </ns4:resolution>
             <ns4:resolution grid="0.5 km stripe B">
-                <ns4:spatialResolution>{{ PRODUCT['properties']['eopf:resolutions']['0.5 km stripe B'] }}</ns4:spatialResolution>
+                <ns4:spatialResolution>{{ PRODUCT['stac_discovery']['properties']['eopf:resolutions']['0.5 km stripe B'] }}</ns4:spatialResolution>
             </ns4:resolution>
             <ns4:resolution grid="F1">
-                <ns4:spatialResolution>{{ PRODUCT['properties']['eopf:resolutions']['F1'] }}</ns4:spatialResolution>
+                <ns4:spatialResolution>{{ PRODUCT['stac_discovery']['properties']['eopf:resolutions']['F1'] }}</ns4:spatialResolution>
             </ns4:resolution>
             <ns4:resolution grid="Tie Points">
-            <ns4:spatialResolution>{{ PRODUCT['properties']['eopf:resolutions']['Tie Points'] }}</ns4:spatialResolution>
+            <ns4:spatialResolution>{{ PRODUCT['stac_discovery']['properties']['eopf:resolutions']['Tie Points'] }}</ns4:spatialResolution>
             </ns4:resolution>
             <ns4:nadirImageSize grid="1 km">
-              <ns3:startOffset>{{ PRODUCT['properties']['eopf:image_size'][2]['start_offset'] }}</ns3:startOffset>
-              <ns3:trackOffset>{{ PRODUCT['properties']['eopf:image_size'][2]['track_offset'] }}</ns3:trackOffset>
-              <ns3:rows>{{ PRODUCT['properties']['eopf:image_size'][2]['rows'] }}</ns3:rows>
-              <ns3:columns>{{ PRODUCT['properties']['eopf:image_size'][2]['columns'] }}</ns3:columns>
+              <ns3:startOffset>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][2]['start_offset'] }}</ns3:startOffset>
+              <ns3:trackOffset>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][2]['track_offset'] }}</ns3:trackOffset>
+              <ns3:rows>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][2]['rows'] }}</ns3:rows>
+              <ns3:columns>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][2]['columns'] }}</ns3:columns>
             </ns4:nadirImageSize>
             <ns4:nadirImageSize grid="0.5 km stripe A">
-              <ns3:startOffset>{{ PRODUCT['properties']['eopf:image_size'][0]['start_offset'] }}</ns3:startOffset>
-              <ns3:trackOffset>{{ PRODUCT['properties']['eopf:image_size'][0]['track_offset'] }}</ns3:trackOffset>
-              <ns3:rows>{{ PRODUCT['properties']['eopf:image_size'][0]['rows'] }}</ns3:rows>
-              <ns3:columns>{{ PRODUCT['properties']['eopf:image_size'][0]['columns'] }}</ns3:columns>
+              <ns3:startOffset>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][0]['start_offset'] }}</ns3:startOffset>
+              <ns3:trackOffset>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][0]['track_offset'] }}</ns3:trackOffset>
+              <ns3:rows>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][0]['rows'] }}</ns3:rows>
+              <ns3:columns>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][0]['columns'] }}</ns3:columns>
             </ns4:nadirImageSize>
             <ns4:nadirImageSize grid="0.5 km stripe B">
-              <ns3:startOffset>{{ PRODUCT['properties']['eopf:image_size'][1]['start_offset'] }}</ns3:startOffset>
-              <ns3:trackOffset>{{ PRODUCT['properties']['eopf:image_size'][1]['track_offset'] }}</ns3:trackOffset>
-              <ns3:rows>{{ PRODUCT['properties']['eopf:image_size'][1]['rows'] }}</ns3:rows>
-              <ns3:columns>{{ PRODUCT['properties']['eopf:image_size'][1]['columns'] }}</ns3:columns>
+              <ns3:startOffset>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][1]['start_offset'] }}</ns3:startOffset>
+              <ns3:trackOffset>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][1]['track_offset'] }}</ns3:trackOffset>
+              <ns3:rows>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][1]['rows'] }}</ns3:rows>
+              <ns3:columns>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][1]['columns'] }}</ns3:columns>
             </ns4:nadirImageSize>
             <ns4:nadirImageSize grid="F1">
-              <ns3:startOffset>{{ PRODUCT['properties']['eopf:image_size'][3]['start_offset'] }}</ns3:startOffset>
-              <ns3:trackOffset>{{ PRODUCT['properties']['eopf:image_size'][3]['track_offset'] }}</ns3:trackOffset>
-              <ns3:rows>{{ PRODUCT['properties']['eopf:image_size'][3]['rows'] }}</ns3:rows>
-              <ns3:columns>{{ PRODUCT['properties']['eopf:image_size'][3]['columns'] }}</ns3:columns>
+              <ns3:startOffset>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][3]['start_offset'] }}</ns3:startOffset>
+              <ns3:trackOffset>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][3]['track_offset'] }}</ns3:trackOffset>
+              <ns3:rows>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][3]['rows'] }}</ns3:rows>
+              <ns3:columns>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][3]['columns'] }}</ns3:columns>
             </ns4:nadirImageSize>
             <ns4:nadirImageSize grid="Tie Points">
-              <ns3:startOffset>{{ PRODUCT['properties']['eopf:image_size'][4]['start_offset'] }}</ns3:startOffset>
-              <ns3:trackOffset>{{ PRODUCT['properties']['eopf:image_size'][4]['track_offset'] }}</ns3:trackOffset>
-              <ns3:rows>{{ PRODUCT['properties']['eopf:image_size'][4]['rows'] }}</ns3:rows>
-              <ns3:columns>{{ PRODUCT['properties']['eopf:image_size'][4]['columns'] }}</ns3:columns>
+              <ns3:startOffset>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][4]['start_offset'] }}</ns3:startOffset>
+              <ns3:trackOffset>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][4]['track_offset'] }}</ns3:trackOffset>
+              <ns3:rows>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][4]['rows'] }}</ns3:rows>
+              <ns3:columns>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][4]['columns'] }}</ns3:columns>
             </ns4:nadirImageSize>
             <ns4:obliqueImageSize grid="1 km">
-              <ns3:startOffset>{{ PRODUCT['properties']['eopf:image_size'][5]['start_offset'] }}</ns3:startOffset>
-              <ns3:trackOffset>{{ PRODUCT['properties']['eopf:image_size'][5]['track_offset'] }}</ns3:trackOffset>
-              <ns3:rows>{{ PRODUCT['properties']['eopf:image_size'][5]['rows'] }}</ns3:rows>
-              <ns3:columns>{{ PRODUCT['properties']['eopf:image_size'][5]['columns'] }}</ns3:columns>
+              <ns3:startOffset>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][5]['start_offset'] }}</ns3:startOffset>
+              <ns3:trackOffset>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][5]['track_offset'] }}</ns3:trackOffset>
+              <ns3:rows>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][5]['rows'] }}</ns3:rows>
+              <ns3:columns>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][5]['columns'] }}</ns3:columns>
             </ns4:obliqueImageSize>
             <ns4:obliqueImageSize grid="0.5 km stripe A">
-              <ns3:startOffset>{{ PRODUCT['properties']['eopf:image_size'][6]['start_offset'] }}</ns3:startOffset>
-              <ns3:trackOffset>{{ PRODUCT['properties']['eopf:image_size'][6]['track_offset'] }}</ns3:trackOffset>
-              <ns3:rows>{{ PRODUCT['properties']['eopf:image_size'][6]['rows'] }}</ns3:rows>
-              <ns3:columns>{{ PRODUCT['properties']['eopf:image_size'][6]['columns'] }}</ns3:columns>
+              <ns3:startOffset>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][6]['start_offset'] }}</ns3:startOffset>
+              <ns3:trackOffset>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][6]['track_offset'] }}</ns3:trackOffset>
+              <ns3:rows>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][6]['rows'] }}</ns3:rows>
+              <ns3:columns>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][6]['columns'] }}</ns3:columns>
             </ns4:obliqueImageSize>
             <ns4:obliqueImageSize grid="0.5 km stripe B">
-              <ns3:startOffset>{{ PRODUCT['properties']['eopf:image_size'][7]['start_offset'] }}</ns3:startOffset>
-              <ns3:trackOffset>{{ PRODUCT['properties']['eopf:image_size'][7]['track_offset'] }}</ns3:trackOffset>
-              <ns3:rows>{{ PRODUCT['properties']['eopf:image_size'][7]['rows'] }}</ns3:rows>
-              <ns3:columns>{{ PRODUCT['properties']['eopf:image_size'][7]['columns'] }}</ns3:columns>
+              <ns3:startOffset>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][7]['start_offset'] }}</ns3:startOffset>
+              <ns3:trackOffset>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][7]['track_offset'] }}</ns3:trackOffset>
+              <ns3:rows>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][7]['rows'] }}</ns3:rows>
+              <ns3:columns>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][7]['columns'] }}</ns3:columns>
             </ns4:obliqueImageSize>
             <ns4:obliqueImageSize grid="F1">
-              <ns3:startOffset>{{ PRODUCT['properties']['eopf:image_size'][8]['start_offset'] }}</ns3:startOffset>
-              <ns3:trackOffset>{{ PRODUCT['properties']['eopf:image_size'][8]['track_offset'] }}</ns3:trackOffset>
-              <ns3:rows>{{ PRODUCT['properties']['eopf:image_size'][8]['rows'] }}</ns3:rows>
-              <ns3:columns>{{ PRODUCT['properties']['eopf:image_size'][8]['columns'] }}</ns3:columns>
+              <ns3:startOffset>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][8]['start_offset'] }}</ns3:startOffset>
+              <ns3:trackOffset>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][8]['track_offset'] }}</ns3:trackOffset>
+              <ns3:rows>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][8]['rows'] }}</ns3:rows>
+              <ns3:columns>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][8]['columns'] }}</ns3:columns>
             </ns4:obliqueImageSize>
             <ns4:obliqueImageSize grid="Tie Points">
-              <ns3:startOffset>{{ PRODUCT['properties']['eopf:image_size'][9]['start_offset'] }}</ns3:startOffset>
-              <ns3:trackOffset>{{ PRODUCT['properties']['eopf:image_size'][9]['track_offset'] }}</ns3:trackOffset>
-              <ns3:rows>{{ PRODUCT['properties']['eopf:image_size'][9]['rows'] }}</ns3:rows>
-              <ns3:columns>{{ PRODUCT['properties']['eopf:image_size'][9]['track_offset'] }}</ns3:columns>
+              <ns3:startOffset>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][9]['start_offset'] }}</ns3:startOffset>
+              <ns3:trackOffset>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][9]['track_offset'] }}</ns3:trackOffset>
+              <ns3:rows>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][9]['rows'] }}</ns3:rows>
+              <ns3:columns>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][9]['track_offset'] }}</ns3:columns>
             </ns4:obliqueImageSize>
             <ns4:measurementAccuracy>{{ PRODUCT["other_metadata"]['data_information']['measurement_accuracy'] }}</ns4:measurementAccuracy>
             <ns4:accuracyReference>{{ PRODUCT["other_metadata"]['data_information']['accuracy_reference'] }}</ns4:accuracyReference>
             <ns4:pixelQualitySummary grid="1 km">
-              <ns4:cosmeticPixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][20]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][20]['percent'] }}" />
-              <ns4:duplicatedPixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][21]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][21]['percent'] }}" />
-              <ns4:saturatedPixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][22]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][22]['percent'] }}" />
-              <ns4:outOfRangePixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][23]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][23]['percent'] }}" />
+              <ns4:cosmeticPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][20]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][20]['percent'] }}" />
+              <ns4:duplicatedPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][21]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][21]['percent'] }}" />
+              <ns4:saturatedPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][22]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][22]['percent'] }}" />
+              <ns4:outOfRangePixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][23]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][23]['percent'] }}" />
             </ns4:pixelQualitySummary>
             <ns4:pixelQualitySummary grid="0.5 km stripe A">
-              <ns4:cosmeticPixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][0]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][0]['percent'] }}" />
-              <ns4:duplicatedPixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][1]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][1]['percent'] }}" />
-              <ns4:saturatedPixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][2]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][2]['percent'] }}" />
-              <ns4:outOfRangePixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][3]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][3]['percent'] }}" />
+              <ns4:cosmeticPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][0]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][0]['percent'] }}" />
+              <ns4:duplicatedPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][1]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][1]['percent'] }}" />
+              <ns4:saturatedPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][2]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][2]['percent'] }}" />
+              <ns4:outOfRangePixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][3]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][3]['percent'] }}" />
             </ns4:pixelQualitySummary>
             <ns4:pixelQualitySummary grid="0.5 km stripe B">
-              <ns4:cosmeticPixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][10]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][10]['percent'] }}" />
-              <ns4:duplicatedPixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][11]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][11]['percent'] }}" />
-              <ns4:saturatedPixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][12]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][12]['percent'] }}" />
-              <ns4:outOfRangePixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][13]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][13]['percent'] }}" />
+              <ns4:cosmeticPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][10]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][10]['percent'] }}" />
+              <ns4:duplicatedPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][11]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][11]['percent'] }}" />
+              <ns4:saturatedPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][12]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][12]['percent'] }}" />
+              <ns4:outOfRangePixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][13]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][13]['percent'] }}" />
             </ns4:pixelQualitySummary>
             <ns4:pixelQualitySummary grid="F1">
-              <ns4:cosmeticPixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][30]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][30]['percent'] }}" />
-              <ns4:duplicatedPixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][31]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][31]['percent'] }}" />
-              <ns4:saturatedPixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][32]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][32]['percent'] }}" />
-              <ns4:outOfRangePixels value="{{ PRODUCT['properties']['eopf:pixel_classification'][33]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][33]['percent'] }}" />
+              <ns4:cosmeticPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][30]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][30]['percent'] }}" />
+              <ns4:duplicatedPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][31]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][31]['percent'] }}" />
+              <ns4:saturatedPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][32]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][32]['percent'] }}" />
+              <ns4:outOfRangePixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][33]['count'] }}" percentage="{{ PRODUCT['properties']['eopf:pixel_classification'][33]['percent'] }}" />
             </ns4:pixelQualitySummary>
-            <ns4:ecmwfType timeRelevance="{{ PRODUCT["other_metadata"]['meteo']['missing_time'] }}">{{ PRODUCT["other_metadata"]['meteo']['type'] }}</ns4:ecmwfType>
+            <ns4:ecmwfType timeRelevance="{{ PRODUCT['other_metadata']['meteo']['missing_time'] }}">{{ PRODUCT['other_metadata']['meteo']['type'] }}</ns4:ecmwfType>
             <ns4:temperatureSummary>
             <ns4:temperature element="S1_Detector">
                 <ns4:min>{{ PRODUCT["other_metadata"]['band_description']['s1']['detector_temperature_min'] }}</ns4:min>
@@ -437,48 +437,48 @@
             </ns4:temperatureSummary>
             <ns4:bandDescriptions bands="11">
             <ns3:band name="S1">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][0]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][0]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][0]['center_wavelength'] }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][0]['full_width_half_max'] }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="S2">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][1]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][1]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][1]['center_wavelength'] }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][1]['full_width_half_max'] }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="S3">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][2]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][2]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][2]['center_wavelength'] }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][2]['full_width_half_max'] }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="S4">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][3]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][3]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][3]['center_wavelength'] }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][3]['full_width_half_max'] }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="S5">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][4]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][4]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][4]['center_wavelength'] }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][4]['full_width_half_max'] }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="S6">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][5]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][5]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][5]['center_wavelength'] }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][5]['full_width_half_max'] }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="S7">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][6]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][6]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][6]['center_wavelength'] }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][6]['full_width_half_max'] }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="S8">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][7]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][7]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][7]['center_wavelength'] }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][7]['full_width_half_max'] }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="S9">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][8]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][8]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][8]['center_wavelength'] }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][8]['full_width_half_max'] }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="F1">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][9]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][9]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][9]['center_wavelength'] }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][9]['full_width_half_max'] }}</ns3:bandwidth>
               </ns3:band>
               <ns3:band name="F2">
-                <ns3:centralWavelength>{{ PRODUCT['properties']['eo:bands'][10]['center_wavelength'] }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['properties']['eo:bands'][10]['full_width_half_max'] }}</ns3:bandwidth>
+                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][10]['center_wavelength'] }}</ns3:centralWavelength>
+                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][10]['full_width_half_max'] }}</ns3:bandwidth>
               </ns3:band>
             </ns4:bandDescriptions>
           </ns4:slstrProductInformation>
@@ -489,8 +489,8 @@
       <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Orbit Reference">
         <xmlData>
           <ns1:orbitReference>
-            <ns1:orbitNumber type="start" groundTrackDirection="{{ PRODUCT['properties']['sat:orbit_state'] }}">{{ PRODUCT['properties']['sat:absolute_orbit'] }}</ns1:orbitNumber>
-            <ns1:relativeOrbitNumber type="start" groundTrackDirection="{{ PRODUCT['properties']['sat:orbit_state'] }}">{{ PRODUCT['properties']['sat:relative_orbit'] }}</ns1:relativeOrbitNumber>
+            <ns1:orbitNumber type="start" groundTrackDirection="{{ PRODUCT['stac_discovery']['properties']['sat:orbit_state'] }}">{{ PRODUCT['properties']['sat:absolute_orbit'] }}</ns1:orbitNumber>
+            <ns1:relativeOrbitNumber type="start" groundTrackDirection="{{ PRODUCT['stac_discovery']['properties']['sat:orbit_state'] }}">{{ PRODUCT['properties']['sat:relative_orbit'] }}</ns1:relativeOrbitNumber>
             <ns1:passNumber type="start" groundTrackDirection="descending">{{ PRODUCT["other_metadata"]['absolute_pass_number'] }}</ns1:passNumber>
             <ns1:relativePassNumber type="start" groundTrackDirection="descending">{{ PRODUCT["other_metadata"]['relative_pass_number'] }}</ns1:relativePassNumber>
             <ns1:cycleNumber>{{ PRODUCT["other_metadata"]['cycle_number'] }}</ns1:cycleNumber>
@@ -541,7 +541,7 @@
             </ns1:facility>
             <ns1:resource name="S3IPF.PDS.005.1 - Product Data Format Specification - SLSTR Level 1 Products" role="Product Data Format Specification" version="2.9" />
             <ns1:resource name="Metadata Specification, Excel document S3IPF.PDS.008" role="Metadata Specification" version="3.7" />
-            <ns1:resource name="S3A_SL_1_RBT____20220118T083500_20220118T084000_20220118T101958_0299_081_064______LN2_O_NR_004.SEN3" role="L1 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="1" start="2022-01-18T10:19:32.373328" stop="2022-01-18T11:00:36.660762">Not Available<ns1:facility name="{{ PRODUCT['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
+            <ns1:resource name="S3A_SL_1_RBT____20220118T083500_20220118T084000_20220118T101958_0299_081_064______LN2_O_NR_004.SEN3" role="L1 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="1" start="2022-01-18T10:19:32.373328" stop="2022-01-18T11:00:36.660762">Not Available<ns1:facility name="{{ PRODUCT['stac_discovery']['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
                   <ns1:software name="IPF-SL-1" version="06.18" />
                 </ns1:facility>
                 <ns1:resource name="S3__AX___CLM_AX_20000101T000000_20991231T235959_20151214T120000___________________MPC_O_AL_001.SEN3" role="Coastline Mask file">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE" />

@@ -595,12 +595,12 @@ def test_group_to_product(product):
 @pytest.mark.parametrize(
     "mapping_filename, expected_invalid",
     [
-        #    (lazy_fixture("S1_IW_OCN_MAPPING"),2),
+        #    (lazy_fixture("S01SIWOCN_MAPPING"),2),
         # todo: temporary : until S2 mapping fix
-        (lazy_fixture("S2_MSIL1C_MAPPING"), 8),
-        (lazy_fixture("S3_OL_1_MAPPING"), 2),  # invalid for other_metadata, processing_history and stac_discovery
-        (lazy_fixture("S3_SL_1_RBT_MAPPING"), 3),
-        (lazy_fixture("S3_SY_2_SYN_MAPPING"), 2),
+        (lazy_fixture("S02MSIL1C_MAPPING"), 8),
+        (lazy_fixture("S03OLCEFR_MAPPING"), 2),  # invalid for other_metadata, processing_history and stac_discovery
+        (lazy_fixture("S03SLSRBT_MAPPING"), 3),
+        (lazy_fixture("S03SYNL2__MAPPING"), 2),
     ],
 )
 def test_short_name(product, mapping_filename, expected_invalid):

@@ -7,10 +7,10 @@ What is eopf-cpm ?
 
 The **EOPF Core Python Modules (eopf-cpm)** is a Python library that provides all necessary tools to build satellite image
 processors, and more particularly Level-0, Level-1 and Level-2 processors for instruments on-board of the Copernicus Sentinel-1,
-Sentinel-2, Sentinel-3 (Land) missions. More particularly, this library makes it possible to implement the various processors in
-a homogeneous way, using generic structures (classes) that are used to represent products (data from satellites) and to build the
-various blocks of a processor. Thus, this tool allows the user to easily manipulate products and implement and launch processors for
-these products.
+Sentinel-2, Sentinel-3 (Land) missions. More particularly, this library makes it possible to implement the different processors in
+an homogeneous way, using generic structures (classes) that are used to represent products (data from satellites), to build the
+various blocks of a processor,.... Thus, this library allows the user to easily manipulate products and to implement and launch
+processors for these products.
 
 To better understand how eopf-cpm works, let's look at the following diagram showing the overall eopf-cpm architecture:
 
@@ -22,19 +22,21 @@ To better understand how eopf-cpm works, let's look at the following diagram sho
 
     eopf-cpm global architecture
 
-
 Let' look at the main parts of eopf-cpm described in this diagram:
 
-**Input data:** We first have two elements to provide in input of eopf-cpm:
+Input data
+""""""""""
+
+We first have two elements to provide in input of eopf-cpm:
 
 * **The legacy (SAFE) data:** raw format of a product sent by one of the Sentinel-1, 2 or 3 satellite. Once provided in input of eopf-cpm,
   this format will be converted to a new format called :py:class:`~eopf.product.eo_product.EOProduct`
-* **Mapping files:** these files are the link between the old format and the new one for our product: it mainly allows to do the mapping between
+* **Mapping files:** these files are the link between the legacy/old format and the new one for our product: it mainly allows to do the mapping between
   variables of the old product and variables of the new one.
 
-|
 
-**EOPF product** (:py:class:`~eopf.product.eo_product.EOProduct`):
+EOPF product (:py:class:`~eopf.product.eo_product.EOProduct`)
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 Generic class that defines a common and standardized architecture for
 all legacy Copernicus products. An EOProduct is composed of metadata, EOGroups (coordinates, measurements, conditions and quality) and
@@ -44,9 +46,9 @@ is compatible with the UNIDATA CDM model. This class have many feaures including
 * Writing an EOProduct to different external representations, formats and file systems.
 * Reading an EOProduct from different external representations including the legacy file format (mostly SAFE).
 
-|
 
-**Stores** (:py:mod:`eopf.store`) **and accessors** (:py:mod:`eopf.accessor`) **:**
+Stores (:py:mod:`eopf.store`) and accessors (:py:mod:`eopf.accessor`)
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 Provides convenience functions for reading and writing of new structured :py:class:`~eopf.product.eo_product.EOProduct`. For example, an
 `eopf.accessor` object can be used to read a variable from a specific file (on a legacy product), and it is then used by an EOStore that will
@@ -60,18 +62,18 @@ collect all necessary attributes/variables to write an EOProduct. You can see be
   eopf.product module
 
 
-**EOPF computing** (:py:mod:`eopf.computing`):
+EOPF computing (:py:mod:`eopf.computing`)
+"""""""""""""""""""""""""""""""""""""""""
 
 Homogeneous API allowing to build a processor with its different components: a processor can
 be composed of one or several processing units (:py:class:`~eopf.computing.abstract.EOProcessingUnit`, represents an entire part of a processor)
 which can themselves bebroken down into processing steps (:py:class:`~eopf.computing.abstract.EOProcessingStep`, represents a specific
 algorithm that is used at a certain point in the processor).
-
 Each processor takes one or several EOProduct in input and produces one or several EOProducts in output.
 
-|
 
-**EOPF triggering** (:py:mod:`eopf.triggering`):
+EOPF triggering (:py:mod:`eopf.triggering`)
+"""""""""""""""""""""""""""""""""""""""""""
 
 The triggering feature is the entry point for the user to launch a processor: it allows you
 to define the workflow to launch a porcessor such as defining your inputs, adding your eopf-cpm configuration (technical parameters, logging,
@@ -84,7 +86,8 @@ to define the workflow to launch a porcessor such as defining your inputs, addin
 
   eopf.triggering module
 
-**Conveniences features:**
+Conveniences features
+"""""""""""""""""""""
 
 Various features used for the implementation of the processors. It includes:
 
@@ -137,3 +140,8 @@ Let's now see a typical workflow using these components (steps shown in red on t
 |
 
 Now that you have an overview of what is eopf-cpm, let's install the tool and start to use it !
+
+
+.. |br| raw:: html
+
+      <br>

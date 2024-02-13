@@ -26,7 +26,7 @@ Before starting, define the necessary import and variables:
    # Edit the following path
    PATH_TO_YOUR_CONFIG_FILES  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'source', 'quickstart', 'demo'))
 
-**Remark:** :py:class:`~eopf.config.config.EOConfiguration` is called a **singleton**: it means that it can only be instanciated once
+|br| **Remark:** :py:class:`~eopf.config.config.EOConfiguration` is called a **singleton**: it means that it can only be instanciated once
 during the entire application.
 
 Create/edit your configuration files
@@ -316,3 +316,9 @@ Use example
 You can also check `S2-MSI-L1 prototype  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_ and
 `S3-OLCI-L2 prototype <https://gitlab.eopf.copernicus.eu/proc-examples/s3-olci-l2-example/>`_ for a concrete example of
 eopf-cpm configuration use.
+
+
+
+.. |br| raw:: html
+
+      <br>

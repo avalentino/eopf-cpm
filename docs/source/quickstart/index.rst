@@ -1,11 +1,11 @@
 .. _quickstart-index:
 
-###########################
+###############
 Quickstart menu
-###########################
+###############
 
-In this base functionalities guide, you will find detailed descriptions and
-examples that describe how to use the basic functionalities of the eopf-cpm framework.
+
+In this section, learn to quickly start using eopf-cpm !
 
 .. toctree::
    :maxdepth: 1

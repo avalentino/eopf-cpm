@@ -17,4 +17,4 @@ examples that describe many common tasks that you can accomplish when using EOPr
    Filtering an EOProduct <filtering>
    Supported product formats <supported_formats>
    Converting products <convert>
-   Scaling and Masking EOVariables <scale_mask>
+   Scaling and masking EOVariables <scale_mask>

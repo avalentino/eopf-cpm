@@ -30,33 +30,33 @@ The main steps to build a processor are:
 Definition of the main components of a processor
 ------------------------------------------------
 
-We introduce distinct concepts, :py:class:`~eopf.computing.abstract.EOProcessingStep` and 
+We introduce distinct concepts, :py:class:`~eopf.computing.abstract.EOProcessingStep` and
 :py:class:`~eopf.computing.abstract.EOProcessingUnit`, that are used in different processing levels:
 
 
 
-* :py:class:`~eopf.computing.abstract.EOProcessingStep`: 
-  
-  class providing a simple interface to write low-level algorithm (working with 
+* :py:class:`~eopf.computing.abstract.EOProcessingStep`:
+
+  class providing a simple interface to write low-level algorithm (working with
   :py:class:`~numpy.ndarray`) being part of a processor. A processing step can tak one or many numpy arrays in input and provide
-  one output. The content of the algorithm has to be define in  the ``apply`` method of the processing step. 
-  The ``apply`` method is meant to be compatible with the Dask ``map_block`` and ``map_overlap`` functions (that you can use in an 
-  :py:class:`~eopf.computing.abstract.EOProcessingUnit`) for easier integration  if needed but some algorithms might not be Dask 
-  compatible by essence. If an overlap is needed it is the caller that is in charge of defining it and to provide the overlap 
+  one output. The content of the algorithm has to be define in  the ``apply`` method of the processing step.
+  The ``apply`` method is meant to be compatible with the Dask ``map_block`` and ``map_overlap`` functions (that you can use in an
+  :py:class:`~eopf.computing.abstract.EOProcessingUnit`) for easier integration  if needed but some algorithms might not be Dask
+  compatible by essence. If an overlap is needed it is the caller that is in charge of defining it and to provide the overlap
   informations as arguments (kwargs)
 
   .. note::
 
-      Algorithms defined in a processing step should not be tied to Dask and should be executed in standalone without any additional 
+      Algorithms defined in a processing step should not be tied to Dask and should be executed in standalone without any additional
       context.
 
 
-* :py:class:`~eopf.computing.abstract.EOProcessingUnit`: 
-  
-  this interfaces is in charge of taking one/multiple EOProduct in input and 
-  generate an updated version of this product in output. To do so, a processing unit can be composed with one or many 
+* :py:class:`~eopf.computing.abstract.EOProcessingUnit`:
+
+  this interfaces is in charge of taking one/multiple EOProduct in input and
+  generate an updated version of this product in output. To do so, a processing unit can be composed with one or many
   :py:class:`~eopf.computing.abstract.EOProcessingStep` implementing specific algorithms.
-  The :py:class:`~eopf.computing.abstract.EOProcessingUnit` can make use of Dask to orchestrate the computation but it is not 
+  The :py:class:`~eopf.computing.abstract.EOProcessingUnit` can make use of Dask to orchestrate the computation but it is not
   mandatory: using Dask is up to the developer choices and aims.
   Please note that the input EOProduct will contain Dask Arrays as variables and a call of the Dask ``compute`` method is needed
   to launch Dask computations and get get variables as numpy arrays.
@@ -167,7 +167,7 @@ corresponding to the sum of two input EOVariables.
         self._log.info("Starting your new processor")
         pass
 
-  The ``run`` method will be responsible for calling both processing units. 
+  The ``run`` method will be responsible for calling both processing units.
 
   .. note::
 
@@ -215,10 +215,10 @@ Create your processing units and processing steps
 - Then, you can build the second processing unit that will be used to add two EOVariables.
 
   If you wish to implement an algorithm that you want to reuse in several processors, then you can implement
-  a class that inherits from the class :py:class:`~eopf.computing.abstract.EOProcessingStep`. This allows to compartmentalize a 
+  a class that inherits from the class :py:class:`~eopf.computing.abstract.EOProcessingStep`. This allows to compartmentalize a
   specific algorithm from the rest of the processor and thus to provide modular building blocks for the various processing stages.
 
-  Let's implement an example of a simple processing step (inside our processing unit) that will add two EOVariables from our input 
+  Let's implement an example of a simple processing step (inside our processing unit) that will add two EOVariables from our input
   EOProduct:
 
   .. jupyter-execute::
@@ -267,10 +267,8 @@ Create your processing units and processing steps
             result.measurements.image.add_variable('final_sensor',data = final_data)
 
             return result
-  
-  |
-  
-  Here are the main steps of this processing unit:
+
+  |br| Here are the main steps of this processing unit:
 
   * Extract the variables you want to use for the computation
   * Instanciate your processing step
@@ -319,7 +317,7 @@ All that's left to do is to instanciate your processsor and call the ``run`` met
    final_product = processor.run(new_eoproduct, chunks)
    final_product
 
-| 
+|
 
 Once the processor stopped, you can naviguate in the output product and check that each
 :py:class:`~eopf.product.eo_variable.EOVariable` has been rechunked (click on the ``data`` section of each variable), and that a new variable
@@ -337,13 +335,13 @@ Orchestrate your processing units
 There are two ways to launch your processor:
 
 - First you can launch your processor using Python code, as we have seen above. In this case, you have to create an encompassing
-  :py:class:`~eopf.computing.abstract.EOProcessingUnit` object that will call the different 
-  :py:class:`~eopf.computing.abstract.EOProcessingUnit` that we created before (the first processing unit to rechunk data and the 
+  :py:class:`~eopf.computing.abstract.EOProcessingUnit` object that will call the different
+  :py:class:`~eopf.computing.abstract.EOProcessingUnit` that we created before (the first processing unit to rechunk data and the
   second one to sum two variables from the input product). Please consult the previous section to launch the processor with this method.
 
-- The second way to launch your processor is by using a triggering file that allows to orchestrate the different processing units: 
-  in this file you have to specify information such as the path to your input and output data, and you can then define the workflow 
-  with the chaining of your :py:class:`~eopf.computing.abstract.EOProcessingUnit`. You can find below an example of a Python 
+- The second way to launch your processor is by using a triggering file that allows to orchestrate the different processing units:
+  in this file you have to specify information such as the path to your input and output data, and you can then define the workflow
+  with the chaining of your :py:class:`~eopf.computing.abstract.EOProcessingUnit`. You can find below an example of a Python
   dictionary that is used to build the triggering file for the Sentinel-2 MSI prototype:
 
   .. code-block:: python
@@ -385,7 +383,7 @@ There are two ways to launch your processor:
 
       with open("/path/to/write/your/joborder_s2_msi.json", "w") as outfile:
           json.dump(job_order_dict, outfile)
-  
+
   The use of the triggering functionality allows to simplify the chaining of the different
   elements of your processor. If you want more details on how to use a triggering file, please consult section
   :ref:`triggering <triggering-usage>`
@@ -394,10 +392,14 @@ There are two ways to launch your processor:
 Examples
 --------
 
-Examples of processors are available in those projects:
+Please find below two examples of processors:
 
 * `S2 MSI L1 processor example`_
 * `S3 OLCI L2 processor example`_
 
 .. _S2 MSI L1 processor example: https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example
 .. _S3 OLCI L2 processor example: https://proc-examples.pages.eopf.copernicus.eu/s3-olci-l2-example/
+
+.. |br| raw:: html
+
+      <br>

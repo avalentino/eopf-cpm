@@ -1,8 +1,8 @@
 .. _convert:
 
 
-How to convert products using eopf-cpm
-======================================
+How to convert products using eopf-cpm ?
+========================================
 
 eopf-cpm provide a mechanism that allow users to convert legacy products to other accepted stores.
 

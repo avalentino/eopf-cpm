@@ -1,5 +1,5 @@
-HOW TO USE AN EOPRODUCT
-=======================
+How to use an EOProduct ?
+=========================
 
 .. spelling:word-list::
 
@@ -25,7 +25,7 @@ HOW TO USE AN EOPRODUCT
 .. hint::
 
     You can have a first overview on how to use an EOProduct with the :ref:`start-with-code` section.
-    
+
     You can also learn how to use an EOProduct by running the notebook
     `EOProduct creation example  <https://gitlab.eopf.copernicus.eu/cpm/cpm-notebooks/-/blob/main/eoproduct_creation.ipynb?ref_type=heads>`_
 
@@ -38,7 +38,7 @@ Open an external product
 
 An external product is a product that is not in EOProduct format. For example it can be a SAFE product
 (e.g. S2 MSI L1C SAFE product). To open an external product, you need to use a store object that is used to extract data from
-the product and create an EOProduct with these data. For now, the store has to be manually selected and only 
+the product and create an EOProduct with these data. For now, the store has to be manually selected and only
 :py:class:`~eopf.store.safe.EOSafeStore` is available for external SAFE products.
 
 | **External product opening**
@@ -59,24 +59,25 @@ Open an EOProduct
 The use of the :py:meth:`~eopf.product.eo_product.EOProduct.open` function from EOProduct enables EOProduct functionalities.
 
 .. code-block:: python
-   
+
     # Set the name of the EOProduct
     input_product_id = 'S1A_S3_RAW__0SDV_20230103T171935_20230103T172005_046622_059673_0753'
 
     # Take a Safe product as example
     path_to_product = "/path/to/S1A_S3_RAW__0SDV_20230103T171935_20230103T172005_046622_059673_0753.SAFE"
 
-   # Open the Safe product 
+   # Open the Safe product
    with EOProduct(input_product_id).open(storage_driver=EOSafeStore, url=path_to_product, mode=OpeningMode.OPEN) as input_product:
     # Use your product inside the "with" statement
     input_product
 
-The method :py:meth:`~eopf.product.eo_product.EOProduct.open` from the EOProduct class calls the method ``open`` from the used EOStore and 
+The method :py:meth:`~eopf.product.eo_product.EOProduct.open` from the EOProduct class calls the method ``open`` from the used EOStore and
 then set up the attributes and the product type needed for the retrieval with the short_name.
 
 Create an OLCI L1 EOProduct from scratch
---------------------------------
-Creating an EOProduct is very simple, just instantiate the :py:class:`~eopf.product.eo_product.EOProduct` class and add the groups and 
+----------------------------------------
+
+Creating an EOProduct is very simple, just instantiate the :py:class:`~eopf.product.eo_product.EOProduct` class and add the groups and
 subgroups that form the structure of the product, then fill these groups with variables.
 
 Let's create an example of an OLCI L1 product with the same top-level structure shown before.
@@ -159,8 +160,8 @@ Dask uses chunks of data to split the workload among workers. The chunksize is t
 
 | **EOVariable coordinates**
 
-The group coordinates has a specificity:  all of its variables can be associated to the other EOProduct variables as coordinates, 
-which allows a fast indexing and alignment based on the labels. This link is done automatically by checking the names of the dimension 
+The group coordinates has a specificity:  all of its variables can be associated to the other EOProduct variables as coordinates,
+which allows a fast indexing and alignment based on the labels. This link is done automatically by checking the names of the dimension
 (dims) argument.
 
 .. jupyter-execute::
@@ -238,21 +239,25 @@ You can write an EOProduct in Zarr, NetCDF, CoG or in the SAFE original format. 
 | SAFE original        | Best effort back-conversion, some format are not possible, might have missing information            |
 +----------------------+------------------------------------------------------------------------------------------------------+
 
-| **EOProduct writing**
+|br| **EOProduct writing:**
 
 eopf-cpm provides the writing of your EOProduct on disk storage to a specific format (``netcdf``, ``cog``,...) by using the associated store
 (``EONetCDFStore``, ``EOCoGStore``,...). When an EOProduct is written on disk storage, it will be compressed  in a certain way in order to
 limit the amount of memory consumed (the compression can be different according to the format you want to use for writing your data): that's
 the scaling process.
 
-Then, when you want to open/load again your written product, the latter will be decompressed, and a ``descaling and masking`` process 
-will be applied to recover the original uncompressed data. Please consult the :ref:`scale_mask` section to have more details on how 
+Then, when you want to open/load again your written product, the latter will be decompressed, and a ``descaling and masking`` process
+will be applied to recover the original uncompressed data. Please consult the :ref:`scale_mask` section to have more details on how
 this process works.
 
 
-To have an example of how to write your EOProduct, please consult section ``Write your new product on disk (zarr format)`` of the 
+To have an example of how to write your EOProduct, please consult section ``Write your new product on disk (zarr format)`` of the
 :ref:`start-with-code` page.
 
 .. _Common data model: https://docs.unidata.ucar.edu/netcdf-c/current/netcdf_data_model.html
 .. _SDE JupyterHub environment: https://jhub.eopf.copernicus.eu/hub/user-redirect/lab/tree/shared/cpm/notebooks/eoproduct.ipynb
 .. _CDM: https://docs.unidata.ucar.edu/netcdf-java/5.3/userguide/common_data_model_overview.html
+
+.. |br| raw:: html
+
+      <br>

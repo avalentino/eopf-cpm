@@ -18,9 +18,9 @@ decorators, which are meant to give parallel processing feedback
 
 Both profilers are available in the :py:mod:`eopf.tracing` module.
 
-    .. code-block:: python
+.. code-block:: python
 
-        from eopf.tracing import dask_profiler, single_thread_profiler
+    from eopf.tracing import dask_profiler, single_thread_profiler
 
 dask_profiler
 ~~~~~~~~~~~~~
@@ -29,33 +29,31 @@ Any function can be decorated with the :py:func:`~eopf.tracing.profiler.dask_pro
 After the execution of the actual function, the user gets a `dask`_ generated report in html format.
 When executing the code in an interactive IPython console, the html report is automatically loaded.
 
+.. code-block:: python
 
-    .. code-block:: python
+    @dask_profiler(report_name="demo/default_cluster.html")
+    def s3_to_nc():
+        from eopf.store.netcdf import EONetCDFStore
+        from eopf.store.safe import EOSafeStore
+        from eopf.store.conveniences import convert
 
-        @dask_profiler(report_name="demo/default_cluster.html")
-        def s3_to_nc():
-            from eopf.store.netcdf import EONetCDFStore
-            from eopf.store.safe import EOSafeStore
-            from eopf.store.conveniences import convert
-
-            safe_store = EOSafeStore("data/S3A_OL_1_EFR.SEN3")
-            nc_store = EONetCDFStore("data/olci.nc")
-            convert(safe_store, nc_store)
+        safe_store = EOSafeStore("data/S3A_OL_1_EFR.SEN3")
+        nc_store = EONetCDFStore("data/olci.nc")
+        convert(safe_store, nc_store)
 
 By default, the :py:func:`~eopf.tracing.profiler.dask_profiler` runs on a predefined dask cluster.
 However the user can request a specific cluster configuration
 through the decorator's parameters: ``n_workers`` and ``threads_per_worker``.
 See the example below.
 
+.. code-block:: python
 
-    .. code-block:: python
-
-        @dask_profiler(
-            n_workers=4,
-            threads_per_worker=2,
-            report_name="user_defined_cluster.html")
-        def s3_to_nc():
-            ...
+    @dask_profiler(
+        n_workers=4,
+        threads_per_worker=2,
+        report_name="user_defined_cluster.html")
+    def s3_to_nc():
+        ...
 
 It is possible to disable the display of the html report, even in
 an IPython interactive console, by
@@ -76,39 +74,38 @@ statistics (*pstats.Stats*) of the decorated function.
 These statistics can be written at a specific path through the
 *report_name* parameter.
 
+.. code-block:: python
 
-    .. code-block:: python
+    @single_thread_profiler(report_name="report.dump")
+    def s3_to_nc():
+        from eopf.store.netcdf import EONetCDFStore
+        from eopf.store.safe import EOSafeStore
+        from eopf.store.conveniences import convert
 
-        @single_thread_profiler(report_name="report.dump")
-        def s3_to_nc():
-            from eopf.store.netcdf import EONetCDFStore
-            from eopf.store.safe import EOSafeStore
-            from eopf.store.conveniences import convert
+        safe_store = EOSafeStore("data/S3A_OL_1_EFR.SEN3")
+        nc_store = EONetCDFStore("data/olci.nc")
+        convert(safe_store, nc_store)
 
-            safe_store = EOSafeStore("data/S3A_OL_1_EFR.SEN3")
-            nc_store = EONetCDFStore("data/olci.nc")
-            convert(safe_store, nc_store)
-
-        stats = s3_to_nc()
+    stats = s3_to_nc()
 
 One can further manipulate the stats. For example, the code
 can strip the directory path from python functions, such that one can observe the functions more easily. Also, the statistics are ordered according to the total time spent in a function.
 
-    .. code-block:: python
+.. code-block:: python
 
-        stats.strip_dirs().sort_stats('tottime').print_stats()
+    stats.strip_dirs().sort_stats('tottime').print_stats()
 
 It is possible to use both profilers at the same time.
 The ``single_thread_profiler`` must be the first one.
 
-    .. code-block:: python
+.. code-block:: python
 
-        @single_thread_profiler(report_name="stats_report.dump")
-        @dask_profiler(report_name="dask_report.html")
-        def s3_to_nc():
-            ...
+    @single_thread_profiler(report_name="stats_report.dump")
+    @dask_profiler(report_name="dask_report.html")
+    def s3_to_nc():
+        ...
 
-        stats = s3_to_nc()
+    stats = s3_to_nc()
 
 
 Continuous Tracing

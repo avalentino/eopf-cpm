@@ -1,8 +1,10 @@
 .. _scale_mask:
 
+Scaling and masking EOVariables
+===============================
 
 What are scaling and masking ?
-==============================
+------------------------------
 
 When we write an EOProduct on disk, the data arrays will be packed/compressed (in a specific way according to the format you want to use)
 in order to limit disk space usage. Then, when you want to load your producty in memory (as an EOProduct), you have to
@@ -26,8 +28,8 @@ apply a ``scaling and masking`` process in order to recover the original unpacke
 The typical order of operations when unpacking data is scaling followed by masking. This ensures that the packed data are first converted back
 to their original values using scaling factors before applying any masking to handle missing or invalid values.
 
-How to handle scaling and masking on an EOProduct
-==================================================
+How to handle scaling and masking ?
+-----------------------------------
 
 eopf-cpm provide a mechanism that allow users to apply a scaling (i.e., scaling and offsetting) and masking on a EOVariable.
 

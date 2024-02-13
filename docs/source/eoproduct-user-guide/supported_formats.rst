@@ -5,7 +5,7 @@ Supported products formats
 ==========================
 
 
-eopf-cpm currently supports reading (R) and/or writing a range of legacy Copernicus products thanks to 
+eopf-cpm currently supports reading (R) and/or writing a range of legacy Copernicus products thanks to
 the different stores (EOSafeStore, EOZarrStore,...)
 
 As a reminder:
@@ -13,7 +13,7 @@ As a reminder:
 - Reading a legacy product means extract information from the legacy product and create a corresponding EOProduct
   that the user can read.
 
-- Writing means taking information of the current EOProduct and write it on disk or  on an S3 bucket with a specific format 
+- Writing means taking information of the current EOProduct and write it on disk or  on an S3 bucket with a specific format
   (Safe, Zarr, Cog,...)
 
 .. note::
@@ -47,8 +47,7 @@ S3._SR_2_LAN.*SEN3          R W             R W             R W
 S3._SY_2_SYN.*SEN3          R W             R W             R W             R W
 ========================  =============  =============  ===============  ============
 
-
-You can find below the supported product conversion from Safe (EOSafeStore) to other formats (EOZarrStore, EONetCDFStore, 
+|br| You can find below the supported product conversion from Safe (EOSafeStore) to other formats (EOZarrStore, EONetCDFStore,
 EOCogStore...), in other words products that can be read with an EOSafeStore and then written with an other EOstore.
 
 ========================  =============  ===============  ============
@@ -78,8 +77,7 @@ S3._SR_2_LAN.*SEN3          Yes             Yes             No
 S3._SY_2_SYN.*SEN3          Yes             Yes             Yes
 ========================  =============  ===============  ============
 
-
-You can find below the supported product conversion from Zarr (EOZarrStore) to other formats, 
+|br| You can find below the supported product conversion from Zarr (EOZarrStore) to other formats,
 in other words products that can be read with an EOZarrStore and then written with an other EOstore.
 
 ========================  ===============  =============  ===============  ============
@@ -112,3 +110,7 @@ S3._SY_2_SYN.*SEN3         S3SYNL2\_         Yes             Yes             Yes
 .. note::
 
    eopf-cpm does not support EOCogStore and EONetCDFStore conversion to any other EOStores.
+
+.. |br| raw:: html
+
+      <br>

@@ -1,10 +1,10 @@
 .. _index:
 
 ####################################################################
-eopf-cpm: Earth Observation Platform framework for python developers
+EOPF-CPM: Earth Observation Platform framework for python developers
 ####################################################################
 
-The EOPF Core Python Modules (EOPF-CPM) is a python package that provides an harmonized framework for the development of satellite image 
+The EOPF Core Python Modules (EOPF-CPM) is a python package that provides an harmonized framework for the development of satellite image
 processors for the Copernicus Sentinel-1, 2 and 3 missions.
 
 
@@ -18,7 +18,7 @@ Table of contents
    EOProduct User Guide <eoproduct-user-guide/index>
    Developer Guide <developer-guide/index>
    Processor orchestration guide <processor-orchestration-guide/index>
-   How to use Dask with your EOProduct ? <dask>
+   How to use Dask in eopf-cpm ? <dask>
    API Reference <api/eopf>
    Product Structure and Format Definition <PSFDjan2024>
    Exceptions/Warnings <exceptions>
@@ -26,7 +26,6 @@ Table of contents
    Design Justification File <djf>
    Software Reuse File <srf>
    Software Release Note <srn>
-   changelog
 
 .. toctree::
    :maxdepth: 2
@@ -35,7 +34,10 @@ Table of contents
 
    Contributing Guide <contributing>
 
+
 License
 -------
 
-eopf-cpm is available under the open source `Apache License`__.
+EOPF CPM is available under the open source `Apache License`__.
+
+__ https://www.apache.org/licenses/LICENSE-2.0.html

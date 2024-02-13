@@ -9,6 +9,7 @@ from mdutils.mdutils import MdUtils
 # Libraries to generate markdown content
 from tomark import Tomark
 
+
 def gitlab_issue_to_json(your_gitlab_token: str, json_path: str):
     """
     Retrieve information on the different releases of cpm to build the changelog file
@@ -63,7 +64,16 @@ def gitlab_issue_to_json(your_gitlab_token: str, json_path: str):
 
 
 def generate_markdown_from_json(json_input_path: str, markdown_path: str) -> Tomark.table:
-    # Genrerate the markdown file from the json data
+    """
+    Generate the changelog markdown file from the json data
+
+    Parameters
+    ----------
+
+    Returns
+    ---------
+    """
+
     with open(json_input_path) as json_file:
         issue_dict = json.load(json_file)
 
@@ -82,10 +92,10 @@ def generate_markdown_from_json(json_input_path: str, markdown_path: str) -> Tom
 
 if __name__ == "__main__":
     # Input variables
-    
+
     # You first have to set this environment variable with your Gitlab token
     # Use the following command in a command prompte: export your_eopf_gitlab_token="VALUE_OF_YOUR_TOKEN"
-    your_gitlab_token = os.getenv("your_eopf_gitlab_token") 
+    your_gitlab_token = os.getenv("your_eopf_gitlab_token")
     cpm_project_id = 14
     PATH_TO_CHANGELOG_DATA = os.path.dirname(__file__)
     # osp.abspath(os.path.join(os.getcwd()))

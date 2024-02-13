@@ -91,15 +91,15 @@ def EMBEDED_TEST_DATA_FOLDER():
 
 
 @pytest.fixture(scope="session")
-def S01S__GRH_MAPPING(MAPPING_FOLDER: str):
+def S01SIWGRH_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 LEVEL 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S01S__GRH.json")
+    return os.path.join(MAPPING_FOLDER, "S01SIWGRH.json")
 
 
 @pytest.fixture(scope="session")
-def S01S__SLC_MAPPING(MAPPING_FOLDER: str):
+def S01SIWSLC_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 LEVEL 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S01S__SLC.json")
+    return os.path.join(MAPPING_FOLDER, "S01SIWSLC.json")
 
 
 @pytest.fixture(scope="session")

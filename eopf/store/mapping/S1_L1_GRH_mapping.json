@@ -4986,6 +4986,7 @@
             "source_path": "annotation/s1*.xml:imageAnnotation/processingInformation/rfiMitigationPerformed",
             "target_path": "/quality/processing_information/rfi_mitigation_performed",
             "item_format": "xmlmultifiles",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/rfi_mitigation_performed_enum"
@@ -5017,6 +5018,7 @@
             "source_path": "annotation/s1*.xml:imageAnnotation/processingInformation/rfiMitigationDomain",
             "target_path": "/quality/processing_information/rfi_mitigation_domain",
             "item_format": "xmlmultifiles",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/rfi_mitigation_domain_enum"

@@ -565,6 +565,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
                 fill_value = value_conv.attrs[FILL_VALUE]
             else:
                 fill_value = None
+
             variable: Variable = self._root.createVariable(
                 key,
                 dtype,

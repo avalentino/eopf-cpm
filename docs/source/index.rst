@@ -18,6 +18,7 @@ Table of contents
    EOProduct User Guide <eoproduct-user-guide/index>
    Developer Guide <developer-guide/index>
    Processor orchestration guide <processor-orchestration-guide/index>
+   How to use Dask with your EOProduct ? <dask>
    API Reference <api/eopf>
    Product Structure and Format Definition <PSFDjan2024>
    Exceptions/Warnings <exceptions>

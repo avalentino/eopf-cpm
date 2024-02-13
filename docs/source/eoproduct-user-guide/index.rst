@@ -18,4 +18,3 @@ examples that describe many common tasks that you can accomplish when using EOPr
    Supported product formats <supported_formats>
    Converting products <convert>
    Scaling and Masking EOVariables <scale_mask>
-   How to use Dask with your EOProduct ? <dask>

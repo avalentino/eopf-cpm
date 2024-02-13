@@ -22,6 +22,7 @@ from numpy.typing import DTypeLike
 from xarray.core.types import ErrorOptionsWithWarn
 
 from eopf.exceptions.errors import (
+    EOVariableAssignCoordsError,
     EOVariableInvalidDimensionsError,
     EOVariableSubSetError,
 )
@@ -157,6 +158,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             # in some cases, e.g. S1 L1, the dims can be a list written as a string
             dims = ast.literal_eval(dims)
         self._data: xarray.DataArray = xda_data
+
         EOObject.__init__(self, name, parent, dims=tuple(dims))
 
         if do_mask:
@@ -361,22 +363,22 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         if fill_value is None:
             fill_value = np.ma.default_fill_value(self.data)
         # fill_value min and max can not be NaN
-        if fill_value and np.isnan(fill_value):
+        if fill_value is not None and np.isnan(fill_value):
             fill_value = None
-        if valid_min and np.isnan(valid_min):
+        if valid_min is not None and np.isnan(valid_min):
             valid_min = None
-        if valid_max and np.isnan(valid_max):
+        if valid_max is not None and np.isnan(valid_max):
             valid_max = None
 
         # mask the data
         self._data.data = mask_array(self.data, valid_min=valid_min, valid_max=valid_max, fill_value=fill_value)
 
         # update masked attrs
-        if valid_min:
+        if valid_min is not None:
             self.attrs[VALID_MIN] = valid_min
-        if valid_max:
+        if valid_max is not None:
             self.attrs[VALID_MAX] = valid_max
-        if fill_value:
+        if fill_value is not None:
             self.attrs[FILL_VALUE] = fill_value
 
     @property
@@ -575,7 +577,9 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     @property
     def loc(self) -> "_LocIndexer":
-        return _LocIndexer(self)
+        loc_data = self._assign_coords()
+
+        return _LocIndexer(self._init_similar(loc_data))
 
     def map_chunk(
         self,
@@ -770,17 +774,16 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         DataArray.sel
         EOVariable.isel
         """
-        if indexers is None:
-            indexers = {}
-        return self._init_similar(
-            self._data.sel(
-                indexers=indexers,
-                method=method,
-                tolerance=tolerance,
-                drop=drop,
-                **indexers_kwargs,
-            ),
+
+        sel_data = self._assign_coords().sel(
+            indexers,
+            method,
+            tolerance,
+            drop,
+            **indexers_kwargs,
         )
+
+        return self._init_similar(sel_data)
 
     def plot(self, **kwargs: dict[Any, Any]) -> None:
         """Wrapper around the xarray plotting functionality.
@@ -796,13 +799,30 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         import warnings
 
         try:
-            self._data.plot(**kwargs)
+            plot_data = self._assign_coords()
+            plot_data.plot(**kwargs)
         except Exception as e:
             warnings.warn(f"Cannot display plot. Error {e}")
 
     @property
     def shape(self) -> tuple[int, ...]:
         return self._data.shape
+
+    def _assign_coords(self) -> xarray.DataArray:
+        try:
+            coords_dict = {}
+            coords_list = [c for c in self.coords.__iter__()]
+            if len(coords_list) != len(self.dims):
+                raise EOVariableAssignCoordsError("Dimension and coords have different lengts")
+
+            for i in range(len(self.dims)):
+                coords_dict[self.dims[i]] = coords_list[i]
+
+            data_with_coords: xarray.DataArray = self._data.assign_coords(coords_dict)
+        except Exception as e:
+            raise EOVariableAssignCoordsError(f"Can not assign coords due to: {e}")
+
+        return data_with_coords
 
     def _subset_one_dim(
         self,
@@ -884,7 +904,6 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     def update_attrs(self, attrs: dict[str, Any]) -> None:
         """Update EOVar attrs and apply masking and scaling if necessary"""
-
         # keep only valid attrs
         attrs = self._parse_attrs(attrs)
 

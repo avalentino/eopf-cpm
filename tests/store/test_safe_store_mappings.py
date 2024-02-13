@@ -73,7 +73,7 @@ def test_convert_test_mapping(
 @pytest.mark.parametrize(
     "mapping_filename",
     [
-        lazy_fixture("S01S__GRH_MAPPING"),
+        lazy_fixture("S01SIWGRH_MAPPING"),
         lazy_fixture("S01SIWOCN_MAPPING"),
         lazy_fixture("S01SSMOCN_MAPPING"),
         lazy_fixture("S02MSIL1C_MAPPING"),
@@ -535,8 +535,8 @@ def test_compare_l0_products(
     [
         # fmt: off
 
-        (lazy_fixture("S1_L1_SLC_ZIP"), lazy_fixture("S01S__SLC_MAPPING"), ".zarr", EOZarrStore, 168),
-        (lazy_fixture("S1_L1_GRD_ZIP"), lazy_fixture("S01S__GRH_MAPPING"), ".zarr", EOZarrStore, 168),
+        (lazy_fixture("S1_L1_SLC_ZIP"), lazy_fixture("S01SIWSLC_MAPPING"), ".zarr", EOZarrStore, 168),
+        (lazy_fixture("S1_L1_GRD_ZIP"), lazy_fixture("S01SIWGRH_MAPPING"), ".zarr", EOZarrStore, 168),
         (lazy_fixture("S1_IW_OCN_ZIP"), lazy_fixture("S01SIWOCN_MAPPING"), ".zarr", EOZarrStore, 0),
         (lazy_fixture("S1_IW_OCN_ZIP"), lazy_fixture("S01SIWOCN_MAPPING"), ".nc", EONetCDFStore, 0),
         (lazy_fixture("S1_SM_OCN_ZIP"), lazy_fixture("S01SSMOCN_MAPPING"), ".zarr", EOZarrStore, 0),
@@ -626,8 +626,8 @@ def test_eop_write(
     "input_path, mapping_filename, output_extension, output_store, max_optional_miss",
     [
         # fmt: off
-        (lazy_fixture("S1_L1_GRD_ZIP"), lazy_fixture("S01S__GRH_MAPPING"), ".zarr", EOZarrStore, 168),
-        (lazy_fixture("S1_L1_SLC_ZIP"), lazy_fixture("S01S__SLC_MAPPING"), ".zarr", EOZarrStore, 168),
+        (lazy_fixture("S1_L1_GRD_ZIP"), lazy_fixture("S01SIWGRH_MAPPING"), ".zarr", EOZarrStore, 168),
+        (lazy_fixture("S1_L1_SLC_ZIP"), lazy_fixture("S01SIWSLC_MAPPING"), ".zarr", EOZarrStore, 168),
         (lazy_fixture("S1_SM_OCN_ZIP"), lazy_fixture("S01SSMOCN_MAPPING"), ".SAFE", EOSafeStore, 0),
         (lazy_fixture("S1_IW_OCN_ZIP"), lazy_fixture("S01SIWOCN_MAPPING"), ".SAFE", EOSafeStore, 0),
         (lazy_fixture("S3_SR_2_LAN_HY_ZIP"), lazy_fixture("S03AHRL2H_MAPPING"), ".zarr", EOZarrStore, 0),
@@ -893,12 +893,12 @@ def test_subset_of_product(
         ),
         (
             lazy_fixture("S1_L1_GRD_ZIP"),
-            lazy_fixture("S01S__GRH_MAPPING"),
+            lazy_fixture("S01SIWGRH_MAPPING"),
             [],
         ),
         (
             lazy_fixture("S1_L1_SLC_ZIP"),
-            lazy_fixture("S01S__SLC_MAPPING"),
+            lazy_fixture("S01SIWSLC_MAPPING"),
             [],
         ),
         (
@@ -1103,10 +1103,10 @@ def compare_values_in_cog_stores(
         (EOZarrStore, lazy_fixture("S2_MSIL1C_ZARR"), lazy_fixture("S02MSIL1C_MAPPING"), 156),
         (EOSafeStore, lazy_fixture("S2_MSIL2A_ZIP"), lazy_fixture("S02MSIL2A_MAPPING"), 156),
         (EOZarrStore, lazy_fixture("S2_MSIL2A_ZARR"), lazy_fixture("S02MSIL2A_MAPPING"), 156),
-        (EOSafeStore, lazy_fixture("S1_L1_GRD_ZIP"), lazy_fixture("S01S__GRH_MAPPING"), 168),
-        (EOZarrStore, lazy_fixture("S1_L1_GRD_ZARR"), lazy_fixture("S01S__GRH_MAPPING"), 168),
-        (EOSafeStore, lazy_fixture("S1_L1_SLC_ZIP"), lazy_fixture("S01S__SLC_MAPPING"), 168),
-        (EOZarrStore, lazy_fixture("S1_L1_SLC_ZARR"), lazy_fixture("S01S__SLC_MAPPING"), 168),
+        (EOSafeStore, lazy_fixture("S1_L1_GRD_ZIP"), lazy_fixture("S01SIWGRH_MAPPING"), 168),
+        (EOZarrStore, lazy_fixture("S1_L1_GRD_ZARR"), lazy_fixture("S01SIWGRH_MAPPING"), 168),
+        (EOSafeStore, lazy_fixture("S1_L1_SLC_ZIP"), lazy_fixture("S01SIWSLC_MAPPING"), 168),
+        (EOZarrStore, lazy_fixture("S1_L1_SLC_ZARR"), lazy_fixture("S01SIWSLC_MAPPING"), 168),
         (EOSafeStore, lazy_fixture("S1_SM_OCN_ZIP"), lazy_fixture("S01SSMOCN_MAPPING"), 0),
         (EOZarrStore, lazy_fixture("S1_SM_OCN_ZARR"), lazy_fixture("S01SSMOCN_MAPPING"), 0),
         (EOSafeStore, lazy_fixture("S1_IW_OCN_ZIP"), lazy_fixture("S01SIWOCN_MAPPING"), 0),

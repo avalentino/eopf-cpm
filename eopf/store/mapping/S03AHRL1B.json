@@ -1,7 +1,7 @@
 {
     "recognition": {
-        "filename_pattern": "S3._SR_1_SRA_BS.*SEN3|S3AHRL1B.*",
-        "product_type": "S3AHRL1B",
+        "filename_pattern": "S3._SR_1_SRA_BS.*SEN3|S03AHRL1B.*",
+        "product_type": "S03AHRL1B",
         "version": "0.0.0"
     },
     "data_mapping": [
@@ -1228,7 +1228,7 @@
                 "created": "to_ISO8601(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:creationTime)",
                 "platform": "concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:number)",
                 "instrument": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:familyName/@abbreviation",
-                "eopf:type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productType",
+                "eopf:type": "Text(S03AHRL1B)",
                 "eopf:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
                 "eopf:baseline": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline)",
                 "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
@@ -1316,7 +1316,7 @@
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
-        "template_name": "S3_SR_1_SRA_BS_manifest.xml"
+        "template_name": "S03AHRL1B_manifest.xml"
     },
     "namespaces": {
         "xfdu": "urn:ccsds:schema:xfdu:1",

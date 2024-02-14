@@ -1,7 +1,7 @@
 {
     "recognition": {
-        "filename_pattern": "S3._OL_0_.*SEN3|S3OLCL0_.*",
-        "product_type": "S3OLCL0_",
+        "filename_pattern": "S3._MW_0_.*SEN3|S03MWRL0_.*",
+        "product_type": "S03MWRL0_",
         "version": "TODO"
     },
     "data_mapping": [
@@ -427,19 +427,19 @@
                 "instrument": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:familyName/@abbreviation",
                 "providers": [
                     {
-                        "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L0 Product']/sentinel-safe:processing/sentinel-safe:facility/@name",
+                        "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/@name",
                         "roles": [
                             "Text(processor)"
                         ]
                     },
                     {
-                        "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L0 Product']/sentinel-safe:processing/sentinel-safe:facility/@organisation",
+                        "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/@organisation",
                         "roles": [
                             "Text(producer)"
                         ]
                     }
                 ],
-                "eopf:type": "Text(S3OLCL0_)",
+                "eopf:type": "Text(S03MWRL0_)",
                 "eopf:timeline": "Text(NRT)",
                 "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
                 "processing:software": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software/@name",
@@ -517,7 +517,7 @@
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
-        "template_name": "S3_L0_manifest.xml"
+        "template_name": "S03_L0_manifest.xml"
     },
     "namespaces": {
         "xfdu": "urn:ccsds:schema:xfdu:1",

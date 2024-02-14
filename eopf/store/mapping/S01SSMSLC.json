@@ -1,7 +1,7 @@
 {
     "recognition": {
-        "filename_pattern": "S1._.{2,}_GRDH_1.*SAFE",
-        "product_type": "S1S__GRH",
+        "filename_pattern": "S1._SM_SLC__1.*SAFE",
+        "product_type": "S01SSMSLC",
         "version": "003.51"
     },
     "data_mapping": [
@@ -30,6 +30,7 @@
                         2,
                         3
                     ],
+                    "_FillValue": 255,
                     "dimensions": "sub_image",
                     "dtype": "<u1"
                 },
@@ -92,7 +93,8 @@
                         17
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image"
@@ -438,7 +440,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "point"
+                    "points"
                 ]
             }
         },
@@ -462,7 +464,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "point"
+                    "points"
                 ]
             }
         },
@@ -510,7 +512,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "point"
+                    "points"
                 ]
             }
         },
@@ -539,72 +541,51 @@
             }
         },
         {
-            "short_name": "swath_id",
-            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swath",
-            "target_path": "/coordinates/swath_merge/swath_id",
+            "short_name": "lines_per_burst",
+            "source_path": "annotation/s1*.xml:swathTiming/linesPerBurst",
+            "target_path": "/coordinates/swath_timing/lines_per_burst",
             "item_format": "xmlmultifiles",
-            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/swath_enum"
+                "target_type": "xml_mapping/types/int"
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "swath identifier for this data set, this element identifies the swath that applies to all data contained within this data set (the swath identifier EW is used for products in which the 5 EW swaths have been merged, and IW is used for products in which the 3 IW swaths have been merged)",
-                    "short_name": "swath_id",
-                    "flag_meanings": [
-                        "IW",
-                        "IW1",
-                        "IW2",
-                        "IW3",
-                        "EW",
-                        "EW1",
-                        "EW2",
-                        "EW3",
-                        "EW4",
-                        "EW5",
-                        "WV1",
-                        "WV2",
-                        "S1",
-                        "S2",
-                        "S3",
-                        "S4",
-                        "S5",
-                        "S6"
-                    ],
-                    "flag_values": [
-                        0,
-                        1,
-                        2,
-                        3,
-                        4,
-                        5,
-                        6,
-                        7,
-                        8,
-                        9,
-                        10,
-                        11,
-                        12,
-                        13,
-                        14,
-                        15,
-                        16,
-                        17
-                    ],
-                    "dtype": "<u1",
-                    "dimensions": "sub_image swaths"
+                    "long_name": "number of range lines within each burst (constant for all bursts within the swath)",
+                    "short_name": "lines_per_burst",
+                    "dtype": "<u4",
+                    "dimensions": "sub_image"
                 },
                 "dimensions": [
-                    "sub_image",
-                    "swaths"
+                    "sub_image"
                 ]
             }
         },
         {
-            "short_name": "swath_bounds_azimuth_time",
-            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#azimuthTime",
-            "target_path": "/coordinates/swath_merge/azimuth_time",
+            "short_name": "samples_per_burst",
+            "source_path": "annotation/s1*.xml:swathTiming/samplesPerBurst",
+            "target_path": "/coordinates/swath_timing/samples_per_burst",
+            "item_format": "xmlmultifiles",
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "number of range samples within each burst (constant for all bursts within the swath)",
+                    "short_name": "samples_per_burst",
+                    "dtype": "<u4",
+                    "dimensions": "sub_image"
+                },
+                "dimensions": [
+                    "sub_image"
+                ]
+            }
+        },
+        {
+            "short_name": "burst_azimuth_time",
+            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst#azimuthTime",
+            "target_path": "/coordinates/swath_timing/burst_azimuth_time",
             "item_format": "xmlmultifiles",
             "is_optional": true,
             "accessor_config": {
@@ -613,23 +594,70 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "zero-doppler azimuth time of first azimuth line",
-                    "short_name": "swath_bounds_azimuth_time",
+                    "long_name": "zero-doppler azimuth time of the first line of this burst",
+                    "short_name": "burst_azimuth_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
-                    "dimensions": "sub_image swaths bounds"
+                    "dimensions": "sub_image bursts"
                 },
                 "dimensions": [
                     "sub_image",
-                    "swaths",
-                    "bounds"
+                    "bursts"
                 ]
             }
         },
         {
-            "short_name": "swath_bounds_first_azimuth_line",
-            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#firstAzimuthLine",
-            "target_path": "/coordinates/swath_merge/first_azimuth_line",
+            "short_name": "burst_azimuth_anx_time",
+            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst#azimuthAnxTime",
+            "target_path": "/coordinates/swath_timing/burst_azimuth_anx_time",
+            "item_format": "xmlmultifiles",
+            "is_optional": true,
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/float"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "zero-doppler azimuth time of the first line of this burst relative to the ascending node crossing (ANX) time",
+                    "short_name": "burst_azimuth_anx_time",
+                    "dtype": "<f8",
+                    "units": "s",
+                    "dimensions": "sub_image bursts"
+                },
+                "dimensions": [
+                    "sub_image",
+                    "bursts"
+                ]
+            }
+        },
+        {
+            "short_name": "burst_sensing_time",
+            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst#sensingTime",
+            "target_path": "/coordinates/swath_timing/burst_sensing_time",
+            "item_format": "xmlmultifiles",
+            "is_optional": true,
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/datetime"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "sensing time of the first input line of this burst",
+                    "short_name": "burst_sensing_time",
+                    "units": "UTC",
+                    "dtype": "<M8[us]",
+                    "dimensions": "sub_image bursts"
+                },
+                "dimensions": [
+                    "sub_image",
+                    "bursts"
+                ]
+            }
+        },
+        {
+            "short_name": "burst_first_valid_sample",
+            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst#firstValidSample",
+            "target_path": "/coordinates/swath_timing/burst_first_valid_sample",
             "item_format": "xmlmultifiles",
             "is_optional": true,
             "accessor_config": {
@@ -638,23 +666,23 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "first azimuth line of the swath boundary",
-                    "short_name": "swath_bounds_first_azimuth_line",
-                    "units": "lines",
-                    "dtype": "<u4",
-                    "dimensions": "sub_image swaths bounds"
+                    "long_name": "array of integers indicating the offset of the first valid image sample within each range line, this array contains count attribute integers (one value per range line within the burst) (if a range line does not contain any valid image sample, the integer is set to -1)",
+                    "short_name": "burst_first_valid_sample",
+                    "dtype": "<i4",
+                    "_FillValue": "-1",
+                    "dimensions": "sub_image bursts lines"
                 },
                 "dimensions": [
                     "sub_image",
-                    "swaths",
-                    "bounds"
+                    "bursts",
+                    "lines"
                 ]
             }
         },
         {
-            "short_name": "swath_bounds_first_range_sample",
-            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#firstRangeSample",
-            "target_path": "/coordinates/swath_merge/first_range_sample",
+            "short_name": "burst_last_valid_sample",
+            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst#lastValidSample",
+            "target_path": "/coordinates/swath_timing/burst_last_valid_sample",
             "item_format": "xmlmultifiles",
             "is_optional": true,
             "accessor_config": {
@@ -663,23 +691,23 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "first range sample of the swath boundary",
-                    "short_name": "swath_bounds_first_range_sample",
-                    "units": "samples",
-                    "dtype": "<u4",
-                    "dimensions": "sub_image swaths bounds"
+                    "long_name": "array of integers indicating the offset of the last valid image sample within each range line, this array contains count attribute integers (one value per range line within the burst) (if a range line does not contain any valid image sample, the integer is set to -1)",
+                    "short_name": "burst_last_valid_sample",
+                    "dtype": "<i4",
+                    "_FillValue": "-1",
+                    "dimensions": "sub_image bursts lines"
                 },
                 "dimensions": [
                     "sub_image",
-                    "swaths",
-                    "bounds"
+                    "bursts",
+                    "lines"
                 ]
             }
         },
         {
-            "short_name": "swath_bounds_last_azimuth_line",
-            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#lastAzimuthLine",
-            "target_path": "/coordinates/swath_merge/last_azimuth_line",
+            "short_name": "burst_id",
+            "source_path": "annotation/s1*.xml:swathTiming/burstList/burst#burstId",
+            "target_path": "/coordinates/swath_timing/burst_id",
             "item_format": "xmlmultifiles",
             "is_optional": true,
             "accessor_config": {
@@ -688,41 +716,14 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "last azimuth line of the swath boundary",
-                    "short_name": "swath_bounds_last_azimuth_line",
-                    "units": "lines",
+                    "long_name": "burst identification number relative to the current mission cycle",
+                    "short_name": "burst_id",
                     "dtype": "<u4",
-                    "dimensions": "sub_image swaths bounds"
+                    "dimensions": "sub_image bursts"
                 },
                 "dimensions": [
                     "sub_image",
-                    "swaths",
-                    "bounds"
-                ]
-            }
-        },
-        {
-            "short_name": "swath_bounds_last_range_sample",
-            "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#lastRangeSample",
-            "target_path": "/coordinates/swath_merge/last_range_sample",
-            "item_format": "xmlmultifiles",
-            "is_optional": true,
-            "accessor_config": {
-                "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/int"
-            },
-            "parameters": {
-                "attributes": {
-                    "long_name": "last range sample of the swath boundary",
-                    "short_name": "swath_bounds_last_range_sample",
-                    "units": "samples",
-                    "dtype": "<u4",
-                    "dimensions": "sub_image swaths bounds"
-                },
-                "dimensions": [
-                    "sub_image",
-                    "swaths",
-                    "bounds"
+                    "bursts"
                 ]
             }
         },
@@ -740,6 +741,7 @@
                     "long_name": "overall product quality index, this annotation is calculated from specific quality parameters and gives an overall quality value to the product",
                     "short_name": "product_quality_index",
                     "dtype": "<u1",
+                    "_FillValue": 255,
                     "dimensions": "sub_image"
                 },
                 "dimensions": [
@@ -803,6 +805,7 @@
                     "long_name": "false if the mean of i and q input values are both within specified range of expected mean (x between x-threshold and x+threshold), true otherwise",
                     "short_name": "input_data_mean_outside_nominal_range_flag",
                     "dtype": "<b1",
+                    "_FillValue": false,
                     "dimensions": "sub_image"
                 },
                 "dimensions": [
@@ -866,6 +869,7 @@
                     "long_name": "false if the standard deviation values of i and q input values are both within specified range of expected standard deviation (x between x-threshold to x+threshold), true otherwise",
                     "short_name": "input_data_std_outside_nominal_range_flag",
                     "dtype": "<b1",
+                    "_FillValue": false,
                     "dimensions": "sub_image"
                 },
                 "dimensions": [
@@ -908,6 +912,7 @@
                     "long_name": "significant downlink input data gap is defined as a contiguous block of N downlink missing lines (the value of N is predefined for each product); false if number of downlink input gaps is less than or equal to the threshold value, true if number of downlink input data gaps is more than the threshold value",
                     "short_name": "downlink_gaps_in_input_data_significant_flag",
                     "dtype": "<b1",
+                    "_FillValue": false,
                     "dimensions": "sub_image"
                 },
                 "dimensions": [
@@ -950,7 +955,8 @@
                     "long_name": "false if the percentage of downlink missing lines is less than or equal to the threshold value, true if the percentage of downlink missing lines is more than the threshold value",
                     "short_name": "downlink_missing_lines_significant_flag",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -992,7 +998,8 @@
                     "long_name": "significant instrument input data gap is defined as a contiguous block of N instrument missing lines (the value of N is predefined for each product); false if the number of instrument input gaps is less than or equal to the threshold value, true if number of instrument input data gaps is more than the threshold value",
                     "short_name": "instrument_gaps_in_input_data_significant_flag",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -1034,7 +1041,8 @@
                     "long_name": "false if the percentage of instrument missing lines is less than or equal to the threshold value, true if the percentage of instrument missing lines is more than the threshold value",
                     "short_name": "instrument_missing_lines_significant_flag",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -1076,7 +1084,8 @@
                     "long_name": "significant SSB error input data gap is defined as a contiguous block of N lines in which the SSB error flag is set to true (the value of N is predefined for each product); false if the number of SSB error input gaps is less than or equal to the threshold value, true if number of SSB error input data gaps is more than the threshold value",
                     "short_name": "ssb_error_gaps_in_input_data_significant_flag",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -1118,7 +1127,8 @@
                     "long_name": "false if the percentage of SSB error missing lines is less than or equal to the threshold value, true if the percentage of SSB error missing lines is more than the threshold value",
                     "short_name": "ssb_error_missing_lines_significant_flag",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -1147,7 +1157,8 @@
                         0,
                         1
                     ],
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image"
@@ -1176,7 +1187,8 @@
                         0,
                         1
                     ],
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image"
@@ -1199,15 +1211,16 @@
                     "dtype": "<u1",
                     "flag_meanings": [
                         "Unextended",
-                        "Extended flat",
-                        "Extended tapered"
+                        "Extended Flat",
+                        "Extended Tapered"
                     ],
                     "flag_values": [
                         0,
                         1,
                         2
                     ],
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image"
@@ -1228,7 +1241,8 @@
                     "long_name": "false if able to reconstruct at least one valid extracted chirp replica during process, true if unable to reconstruct any valid extracted replica during process (a replica is valid if it was successfully reconstructed and all quality measures were acceptable), if this flag is true then the processor uses the nominal range pulse and a nominal elevation beam scaling factor",
                     "short_name": "replica_reconstruction_failed_flag",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -1335,7 +1349,8 @@
                     "long_name": "false if the percentage of invalid relative and absolute pg products is below the configured threshold, true otherwise (if this flag is set to true then the values from the pg product model are used in place of the derived pg product values)",
                     "short_name": "pg_product_derivation_failed_flag",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -1356,7 +1371,8 @@
                     "long_name": "false if all parameters read from the downlinked data were valid, true if any downlink parameter is out of range and therefore a default value has been used",
                     "short_name": "invalid_downlink_params_flag",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -1398,7 +1414,8 @@
                     "long_name": "true if i bias falls within acceptable range, false otherwise",
                     "short_name": "i_bias_significance_flag",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -1440,7 +1457,8 @@
                     "long_name": "true if q bias falls within acceptable range, false otherwise",
                     "short_name": "q_bias_significance_flag",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -1482,7 +1500,8 @@
                     "long_name": "true if i/q gain imbalance falls within acceptable range, false otherwise",
                     "short_name": "iq_gain_significance_flag",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -1524,7 +1543,8 @@
                     "long_name": "true if quadrature departure falls within acceptable range, false otherwise",
                     "short_name": "iq_quadrature_departure_significance_flag",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -1546,8 +1566,8 @@
                     "short_name": "dc_method",
                     "dtype": "<u1",
                     "flag_meanings": [
-                        "Data analysis",
-                        "Orbit and attitude",
+                        "Data Analysis",
+                        "Orbit And Attitude",
                         "Pre-defined"
                     ],
                     "flag_values": [
@@ -1555,7 +1575,8 @@
                         1,
                         2
                     ],
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image"
@@ -1576,7 +1597,8 @@
                     "long_name": "false if the RMS error for the DCE method used for image process is less than the specified threshold, true if the RMS error is more than or equal to the specified threshold (if more than one doppler centroid estimation is performed, the flag is set if any RMS error is more than or equal to the threshold)",
                     "short_name": "doppler_centroid_uncertain_flag",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -1639,7 +1661,8 @@
                     "long_name": "false if the mean of i and q output values for SLC image or mean of detected pixels for a detected product, are both within specified range from expected mean (x between x-threshold and x+threshold), true otherwise",
                     "short_name": "output_data_mean_outside_nominal_range_flag",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -1660,7 +1683,8 @@
                     "long_name": "false if the std of i and q output values for SLC image or std of detected pixels for a detected product, are both within specified range from expected std (x between x-threshold and x+threshold), true otherwise",
                     "short_name": "output_data_std_outside_nominal_range_flag",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -1721,11 +1745,12 @@
                         16,
                         17
                     ],
-                    "dimensions": "sub_image downlink_information_dim"
+                    "dimensions": "sub_image downlink_information_dim",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -1748,7 +1773,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -1771,7 +1796,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -1794,7 +1819,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -1817,7 +1842,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -1839,7 +1864,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -1861,7 +1886,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -1883,7 +1908,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -1905,7 +1930,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -1927,7 +1952,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -1949,7 +1974,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -1971,7 +1996,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -1993,7 +2018,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2015,7 +2040,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2037,7 +2062,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2059,7 +2084,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2081,7 +2106,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2103,7 +2128,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2125,7 +2150,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2147,7 +2172,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2169,7 +2194,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2191,7 +2216,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2213,7 +2238,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2235,7 +2260,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2257,7 +2282,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2279,7 +2304,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2301,7 +2326,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2323,7 +2348,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2345,7 +2370,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2367,7 +2392,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2389,7 +2414,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2411,7 +2436,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2433,7 +2458,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2455,7 +2480,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2477,7 +2502,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2499,7 +2524,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2521,7 +2546,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2543,7 +2568,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2566,7 +2591,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2588,7 +2613,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2610,7 +2635,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2632,7 +2657,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2654,7 +2679,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2676,7 +2701,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2699,7 +2724,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2722,7 +2747,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2745,7 +2770,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2763,11 +2788,12 @@
                     "long_name": "SPPDU swath number identifier",
                     "short_name": "downlink_info_swath_number",
                     "dtype": "<u1",
-                    "dimensions": "sub_image downlink_information_dim"
+                    "dimensions": "sub_image downlink_information_dim",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2790,8 +2816,8 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information",
-                    "swst"
+                    "downlink_information_dim",
+                    "swst_dim"
                 ]
             }
         },
@@ -2814,8 +2840,8 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information",
-                    "swst"
+                    "downlink_information_dim",
+                    "swst_dim"
                 ]
             }
         },
@@ -2838,8 +2864,8 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information",
-                    "swl"
+                    "downlink_information_dim",
+                    "swl_dim"
                 ]
             }
         },
@@ -2862,8 +2888,8 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information",
-                    "swl"
+                    "downlink_information_dim",
+                    "swl_dim"
                 ]
             }
         },
@@ -2881,11 +2907,12 @@
                     "long_name": "adaptive quantisation block length for all packets",
                     "short_name": "data_format_baq_block_length",
                     "dtype": "<u1",
-                    "dimensions": "sub_image downlink_information_dim"
+                    "dimensions": "sub_image downlink_information_dim",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2903,7 +2930,7 @@
                     "long_name": "data format of echo packets",
                     "short_name": "data_format_echo_format",
                     "flag_meanings": [
-                        "Full 8 bit",
+                        "Full 8 Bit",
                         "Sm",
                         "FBAQ 2 Bit",
                         "FBAQ 3 Bit",
@@ -2933,11 +2960,12 @@
                         12
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image downlink_information_dim"
+                    "dimensions": "sub_image downlink_information_dim",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -2955,7 +2983,7 @@
                     "long_name": "data format of noise packets",
                     "short_name": "data_format_noise_format",
                     "flag_meanings": [
-                        "Full 8 bit",
+                        "Full 8 Bit",
                         "Sm",
                         "FBAQ 2 Bit",
                         "FBAQ 3 Bit",
@@ -2985,11 +3013,12 @@
                         12
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image downlink_information_dim"
+                    "dimensions": "sub_image downlink_information_dim",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -3007,7 +3036,7 @@
                     "long_name": "data format of calibration packets",
                     "short_name": "data_format_calibration_format",
                     "flag_meanings": [
-                        "Full 8 bit",
+                        "Full 8 Bit",
                         "Sm",
                         "FBAQ 2 Bit",
                         "FBAQ 3 Bit",
@@ -3037,11 +3066,12 @@
                         12
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image downlink_information_dim"
+                    "dimensions": "sub_image downlink_information_dim",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -3064,7 +3094,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -3087,7 +3117,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -3110,7 +3140,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -3133,7 +3163,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information"
+                    "downlink_information_dim"
                 ]
             }
         },
@@ -3175,9 +3205,9 @@
                     "long_name": "attitude and orbit control system operational mode",
                     "short_name": "pointing_status_aocs_op_mode",
                     "flag_meanings": [
-                        "No mode",
-                        "Normal pointing mode",
-                        "Orbit control mode"
+                        "No Mode",
+                        "Normal Pointing Mode",
+                        "Orbit Control Mode"
                     ],
                     "flag_values": [
                         0,
@@ -3185,12 +3215,13 @@
                         2
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image downlink_information_dim pointing_status_dim"
+                    "dimensions": "sub_image downlink_information_dim pointing_status_dim",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information",
-                    "pointing_status"
+                    "downlink_information_dim",
+                    "pointing_status_dim"
                 ]
             }
         },
@@ -3208,12 +3239,13 @@
                     "long_name": "false when the roll axis is nominally pointed and true when the roll axis is degraded",
                     "short_name": "pointing_status_roll_error_flag",
                     "dtype": "<b1",
-                    "dimensions": "sub_image downlink_information_dim pointing_status_dim"
+                    "dimensions": "sub_image downlink_information_dim pointing_status_dim",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information",
-                    "pointing_status"
+                    "downlink_information_dim",
+                    "pointing_status_dim"
                 ]
             }
         },
@@ -3231,12 +3263,13 @@
                     "long_name": "false when the pitch axis is nominally pointed and true when the pitch axis is degraded",
                     "short_name": "pointing_status_pitch_error_flag",
                     "dtype": "<b1",
-                    "dimensions": "sub_image downlink_information_dim pointing_status_dim"
+                    "dimensions": "sub_image downlink_information_dim pointing_status_dim",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information",
-                    "pointing_status"
+                    "downlink_information_dim",
+                    "pointing_status_dim"
                 ]
             }
         },
@@ -3254,12 +3287,13 @@
                     "long_name": "false when the yaw axis is nominally pointed and true when the yaw axis is degraded",
                     "short_name": "pointing_status_yaw_error_flag",
                     "dtype": "<b1",
-                    "dimensions": "sub_image downlink_information_dim pointing_status_dim"
+                    "dimensions": "sub_image downlink_information_dim pointing_status_dim",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image",
-                    "downlink_information",
-                    "pointing_status"
+                    "downlink_information_dim",
+                    "pointing_status_dim"
                 ]
             }
         },
@@ -3282,7 +3316,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "raw_data_analysis"
+                    "raw_data_analysis_dim"
                 ]
             }
         },
@@ -3304,7 +3338,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "raw_data_analysis"
+                    "raw_data_analysis_dim"
                 ]
             }
         },
@@ -3326,7 +3360,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "raw_data_analysis"
+                    "raw_data_analysis_dim"
                 ]
             }
         },
@@ -3348,7 +3382,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "raw_data_analysis"
+                    "raw_data_analysis_dim"
                 ]
             }
         },
@@ -3370,7 +3404,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "raw_data_analysis"
+                    "raw_data_analysis_dim"
                 ]
             }
         },
@@ -3392,7 +3426,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "raw_data_analysis"
+                    "raw_data_analysis_dim"
                 ]
             }
         },
@@ -3414,7 +3448,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "raw_data_analysis"
+                    "raw_data_analysis_dim"
                 ]
             }
         },
@@ -3436,7 +3470,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "raw_data_analysis"
+                    "raw_data_analysis_dim"
                 ]
             }
         },
@@ -3458,7 +3492,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "raw_data_analysis"
+                    "raw_data_analysis_dim"
                 ]
             }
         },
@@ -3480,7 +3514,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "raw_data_analysis"
+                    "raw_data_analysis_dim"
                 ]
             }
         },
@@ -3502,7 +3536,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "raw_data_analysis"
+                    "raw_data_analysis_dim"
                 ]
             }
         },
@@ -3524,7 +3558,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "raw_data_analysis"
+                    "raw_data_analysis_dim"
                 ]
             }
         },
@@ -3546,7 +3580,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "raw_data_analysis"
+                    "raw_data_analysis_dim"
                 ]
             }
         },
@@ -3568,7 +3602,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "raw_data_analysis"
+                    "raw_data_analysis_dim"
                 ]
             }
         },
@@ -3590,7 +3624,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "raw_data_analysis"
+                    "raw_data_analysis_dim"
                 ]
             }
         },
@@ -3612,7 +3646,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "raw_data_analysis"
+                    "raw_data_analysis_dim"
                 ]
             }
         },
@@ -3634,7 +3668,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "raw_data_analysis"
+                    "raw_data_analysis_dim"
                 ]
             }
         },
@@ -3692,11 +3726,12 @@
                         17
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image replica_information_dim"
+                    "dimensions": "sub_image replica_information_dim",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image",
-                    "replica_information"
+                    "replica_information_dim"
                 ]
             }
         },
@@ -3720,7 +3755,7 @@
                 "dimensions": [
                     "sub_image",
                     "replica_information",
-                    "replica_dim"
+                    "replica"
                 ]
             }
         },
@@ -3834,7 +3869,8 @@
                     "long_name": "true if a valid peak location was found in the cross-correlation between the nominal PG replica and this extracted PG replica, false otherwise",
                     "short_name": "replica_information_reconstructed_replica_valid_flag",
                     "dtype": "<b1",
-                    "dimensions": "sub_image replica_information_dim replica_dim"
+                    "dimensions": "sub_image replica_information_dim replica_dim",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image",
@@ -3950,7 +3986,8 @@
                     "long_name": "true if |pgProductAmplitude - meanPgProductAmplitude| < pgAmpStdFractionThreshold * stdPgProductAmplitude and |pgProductPhase - meanPgProductPhase| < pgPhaseStdFractionThreshold * stdPgProductPhase, false otherwise; PG product values can only be calculated and validated for products that have at least one valid extracted reconstructed replica; if no valid extracted reconstructed replica exists within the product then this flag is set to false for every replica record",
                     "short_name": "replica_information_relative_pg_product_valid_flag",
                     "dtype": "<b1",
-                    "dimensions": "sub_image replica_information_dim replica_dim"
+                    "dimensions": "sub_image replica_information_dim replica_dim",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image",
@@ -3973,7 +4010,8 @@
                     "long_name": "true if |pgProductAmplitude - modelPgProductAmplitude| < maxPgAmpErrorThreshold and |pgProductPhase - modelPgProductPhase| < maxPgPhaseErrorThreshold, false otherwise; PG product values can only be calculated and validated for products that have at least one valid extracted reconstructed replica; if no valid extracted reconstructed replica exists within the product then this flag is set to false for every replica record",
                     "short_name": "replica_information_absolute_pg_product_valid_flag",
                     "dtype": "<b1",
-                    "dimensions": "sub_image replica_information_dim replica_dim"
+                    "dimensions": "sub_image replica_information_dim replica_dim",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image",
@@ -4051,7 +4089,8 @@
                         1
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image replica_information_dim"
+                    "dimensions": "sub_image replica_information_dim",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image",
@@ -4081,7 +4120,8 @@
                         1
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image replica_information_dim"
+                    "dimensions": "sub_image replica_information_dim",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image",
@@ -4260,8 +4300,7 @@
                     "long_name": "zero doppler reference time used for process (if the product is a slice product, this is the time of the first slice within a segment and all slices within the segment report the same time value; otherwise, this is the same as the product first line time)",
                     "short_name": "image_anchor_time",
                     "units": "UTC",
-                    "dtype": "<M8[us]",
-                    "dimensions": "sub_image"
+                    "dtype": "<M8[us]"
                 },
                 "dimensions": [
                     "sub_image"
@@ -4292,7 +4331,8 @@
                         2
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image"
@@ -4323,30 +4363,8 @@
         },
         {
             "short_name": "image_slice_num",
-            "source_path": "annotation/s1*.xml:imageAnnotation/imageInformation/sliceList/slice#sliceNumber",
-            "target_path": "/quality/image_information/slice_num",
-            "item_format": "xmlmultifiles",
-            "accessor_config": {
-                "source_order": "xml_mapping/source_order",
-                "target_type": "xml_mapping/types/int"
-            },
-            "parameters": {
-                "attributes": {
-                    "long_name": "if product composition type is slice, this is the number of the current slice within the multi-slice segment; if product composition type is individual or assembled, the slice number is 0",
-                    "short_name": "image_slice_number",
-                    "dtype": "<u4",
-                    "dimensions": "sub_image"
-                },
-                "dimensions": [
-                    "sub_image",
-                    "slice_dim"
-                ]
-            }
-        },
-        {
-            "short_name": "image_slice_number",
             "source_path": "annotation/s1*.xml:imageAnnotation/imageInformation/sliceNumber",
-            "target_path": "/quality/image_information/slice_number",
+            "target_path": "/quality/image_information/slice_num",
             "item_format": "xmlmultifiles",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
@@ -4386,7 +4404,8 @@
                         1
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image"
@@ -4408,9 +4427,9 @@
                     "short_name": "image_output_pixels",
                     "flag_meanings": [
                         "32 bit Float",
-                        "16 bit Signed integer",
-                        "16 bit Unsigned integer",
-                        "8 bit Unsigned integer"
+                        "16 bit Signed Integer",
+                        "16 bit Unsigned Integer",
+                        "8 bit Unsigned Integer"
                     ],
                     "flag_values": [
                         0,
@@ -4419,7 +4438,8 @@
                         3
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image"
@@ -4643,6 +4663,29 @@
             }
         },
         {
+            "short_name": "image_slice_number",
+            "source_path": "annotation/s1*.xml:imageAnnotation/imageInformation/sliceList/slice#sliceNumber",
+            "target_path": "/quality/image_information/slice_number",
+            "item_format": "xmlmultifiles",
+            "is_optional": true,
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "target_type": "xml_mapping/types/int"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "if product composition type is slice, this is the number of the current slice within the multi-slice segment; if product composition type is individual or assembled, this is 0",
+                    "short_name": "image_slice_number",
+                    "dtype": "<u4",
+                    "dimensions": "sub_image slice_dim"
+                },
+                "dimensions": [
+                    "sub_image",
+                    "slice_dim"
+                ]
+            }
+        },
+        {
             "short_name": "slice_sensing_start_time",
             "source_path": "annotation/s1*.xml:imageAnnotation/imageInformation/sliceList/slice#sensingStartTime",
             "target_path": "/quality/image_information/slice_sensing_start_time",
@@ -4704,7 +4747,8 @@
                     "long_name": "false if correction was done using default parameters, true if correction was done using raw data analysis",
                     "short_name": "processing_info_raw_data_analysis_used",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -4725,7 +4769,8 @@
                     "long_name": "true if the orbit data came from an external file, false if the orbit data came from the downlink",
                     "short_name": "processing_info_orbit_data_file_used",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -4746,7 +4791,8 @@
                     "long_name": "true if the attitude data came from an external file, false if the attitude data came from the downlink",
                     "short_name": "processing_info_attitude_data_file_used",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -4767,7 +4813,8 @@
                     "long_name": "false if the receive variation correction was not applied, true if the receive variation correction was applied",
                     "short_name": "processing_info_rx_variation_correction_applied",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -4788,7 +4835,8 @@
                     "long_name": "false if antenna elevation pattern correction was not applied, true if antenna elevation pattern correction was applied",
                     "short_name": "processing_info_antenna_elevation_pattern_applied",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -4809,7 +4857,8 @@
                     "long_name": "false if antenna azimuth pattern correction was not applied, true if antenna azimuth pattern correction was applied",
                     "short_name": "processing_info_antenna_azimuth_pattern_applied",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -4830,7 +4879,8 @@
                     "long_name": "false if antenna azimuth element pattern correction was not applied, true if antenna azimuth element pattern correction was applied",
                     "short_name": "processing_info_antenna_azimuth_element_pattern_applied",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -4851,8 +4901,8 @@
                     "long_name": "doppler centroid estimation method used during process (both the DC calculated from orbit geometry and the DC estimated from the raw data are annotated within the doppler data set; however, this parameter describes the actual DC method used during image process)",
                     "short_name": "processing_info_dc_method",
                     "flag_meanings": [
-                        "Data analysis",
-                        "Orbit and attitude",
+                        "Data Analysis",
+                        "Orbit And Attitude",
                         "Pre-defined"
                     ],
                     "flag_values": [
@@ -4861,7 +4911,8 @@
                         2
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image"
@@ -4883,14 +4934,15 @@
                     "short_name": "processing_info_dc_input_data",
                     "flag_meanings": [
                         "Raw",
-                        "Range compressed"
+                        "Range Compressed"
                     ],
                     "flag_values": [
                         0,
                         1
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image"
@@ -4911,7 +4963,8 @@
                     "long_name": "false if range spreading loss compensation was not performed, true if range spreading loss compensation was performed",
                     "short_name": "processing_info_range_spreading_loss_compensation_applied",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -4932,7 +4985,8 @@
                     "long_name": "false if slant range to ground range conversion has not been performed, true if slant range to ground range conversion has been performed",
                     "short_name": "processing_info_srgr_conversion_applied",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -4953,7 +5007,8 @@
                     "long_name": "false if detection has not been performed, true if detection has been performed",
                     "short_name": "processing_info_detection_performed",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -4974,7 +5029,8 @@
                     "long_name": "false if thermal noise correction has not been performed, true if thermal noise correction has been performed",
                     "short_name": "processing_info_thermal_noise_correction_performed",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -5006,7 +5062,8 @@
                         2
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image"
@@ -5038,7 +5095,8 @@
                         2
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image"
@@ -5067,7 +5125,8 @@
                         1
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image"
@@ -5096,7 +5155,8 @@
                         1
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image"
@@ -5118,7 +5178,7 @@
                     "short_name": "processing_info_rrf_spectrum",
                     "flag_meanings": [
                         "Unextended",
-                        "Extended FLat",
+                        "Extended Flat",
                         "Extended Tapered"
                     ],
                     "flag_values": [
@@ -5127,7 +5187,8 @@
                         2
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image"
@@ -5256,7 +5317,8 @@
                     "long_name": "false if bi-static delay correction was not applied, true if bi-static delay correction was applied",
                     "short_name": "processing_info_bistatic_delay_correction_applied",
                     "dtype": "<b1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image"
@@ -5285,7 +5347,8 @@
                         1
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image"
@@ -5305,7 +5368,7 @@
                 "attributes": {
                     "long_name": "source of the orbit data used, set to ancillary if the orbit information is extracted from the sub-commutated ancillary data in the source packet headers, set to auxiliary if the orbit information is extracted from an input auxiliary file",
                     "flag_meanings": [
-                        "Downlink",
+                        "Ancillary",
                         "Auxiliary"
                     ],
                     "flag_values": [
@@ -5313,7 +5376,8 @@
                         1
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image"
@@ -5342,7 +5406,8 @@
                         1
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image"
@@ -5403,7 +5468,8 @@
                         17
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image swaths"
+                    "dimensions": "sub_image swaths",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image",
@@ -5429,7 +5495,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "swath_proc_param"
+                    "swaths"
                 ]
             }
         },
@@ -5457,11 +5523,12 @@
                         2
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image swaths"
+                    "dimensions": "sub_image swaths",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image",
-                    "swath_proc_param"
+                    "swaths"
                 ]
             }
         },
@@ -5483,7 +5550,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "swath_proc_param"
+                    "swaths"
                 ]
             }
         },
@@ -5506,7 +5573,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "swath_proc_param"
+                    "swaths"
                 ]
             }
         },
@@ -5529,7 +5596,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "swath_proc_param"
+                    "swaths"
                 ]
             }
         },
@@ -5552,7 +5619,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "swath_proc_param"
+                    "swaths"
                 ]
             }
         },
@@ -5574,7 +5641,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "swath_proc_param"
+                    "swaths"
                 ]
             }
         },
@@ -5597,7 +5664,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "swath_proc_param"
+                    "swaths"
                 ]
             }
         },
@@ -5625,11 +5692,12 @@
                         2
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image swaths"
+                    "dimensions": "sub_image swaths",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image",
-                    "swath_proc_param"
+                    "swaths"
                 ]
             }
         },
@@ -5651,7 +5719,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "swath_proc_param"
+                    "swaths"
                 ]
             }
         },
@@ -5674,7 +5742,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "swath_proc_param"
+                    "swaths"
                 ]
             }
         },
@@ -5697,7 +5765,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "swath_proc_param"
+                    "swaths"
                 ]
             }
         },
@@ -5720,7 +5788,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "swath_proc_param"
+                    "swaths"
                 ]
             }
         },
@@ -5742,7 +5810,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "swath_proc_param"
+                    "swaths"
                 ]
             }
         },
@@ -5765,7 +5833,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "swath_proc_param"
+                    "swaths"
                 ]
             }
         },
@@ -5846,7 +5914,8 @@
                         17
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image input_dim"
+                    "dimensions": "sub_image input_dim",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image",
@@ -5903,6 +5972,7 @@
             "source_path": "annotation/rfi/rfi-s1*.xml:rfiMitigationApplied",
             "target_path": "/quality/rfi/rfi_mitigation_applied",
             "item_format": "xmlmultifiles",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
                 "target_type": "xml_mapping/types/rfi_mitigation_applied_enum"
@@ -5924,7 +5994,8 @@
                         3
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image"
+                    "dimensions": "sub_image",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image"
@@ -5970,11 +6041,12 @@
                     "long_name": "true if rfi was detected in the noise sequence",
                     "short_name": "noise_report_rfi_detected",
                     "dtype": "<b1",
-                    "dimensions": "sub_image rfi_noise_dim"
+                    "dimensions": "sub_image rfi_noise_dim",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image",
-                    "rfi_detection_from_noise_report"
+                    "rfi_noise_dim"
                 ]
             }
         },
@@ -5997,7 +6069,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "rfi_detection_from_noise_report"
+                    "rfi_noise_dim"
                 ]
             }
         },
@@ -6020,7 +6092,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "rfi_detection_from_noise_report"
+                    "rfi_noise_dim"
                 ]
             }
         },
@@ -6043,7 +6115,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "rfi_detection_from_noise_report"
+                    "rfi_noise_dim"
                 ]
             }
         },
@@ -6090,7 +6162,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "rfi_burst_report"
+                    "rfi_burst_dim"
                 ]
             }
         },
@@ -6113,7 +6185,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "rfi_burst_report"
+                    "rfi_burst_dim"
                 ]
             }
         },
@@ -6136,7 +6208,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "rfi_burst_report"
+                    "rfi_burst_dim"
                 ]
             }
         },
@@ -6159,7 +6231,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "rfi_burst_report"
+                    "rfi_burst_dim"
                 ]
             }
         },
@@ -6182,7 +6254,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "rfi_burst_report"
+                    "rfi_burst_dim"
                 ]
             }
         },
@@ -6205,7 +6277,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "rfi_burst_report"
+                    "rfi_burst_dim"
                 ]
             }
         },
@@ -6228,7 +6300,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "rfi_burst_report"
+                    "rfi_burst_dim"
                 ]
             }
         },
@@ -6251,7 +6323,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "rfi_burst_report"
+                    "rfi_burst_dim"
                 ]
             }
         },
@@ -6274,7 +6346,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "rfi_burst_report"
+                    "rfi_burst_dim"
                 ]
             }
         },
@@ -6297,7 +6369,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "rfi_burst_report"
+                    "rfi_burst_dim"
                 ]
             }
         },
@@ -6385,8 +6457,8 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "calibration_vector",
-                    "calibration_vector_sample"
+                    "cal_dim",
+                    "calibration_vector_dim"
                 ]
             }
         },
@@ -6408,8 +6480,8 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "calibration_vector",
-                    "calibration_vector_sample"
+                    "cal_dim",
+                    "calibration_vector_dim"
                 ]
             }
         },
@@ -6431,8 +6503,8 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "calibration_vector",
-                    "calibration_vector_sample"
+                    "cal_dim",
+                    "calibration_vector_dim"
                 ]
             }
         },
@@ -6454,8 +6526,8 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "calibration_vector",
-                    "calibration_vector_sample"
+                    "cal_dim",
+                    "calibration_vector_dim"
                 ]
             }
         },
@@ -6477,8 +6549,8 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "calibration_vector",
-                    "calibration_vector_sample"
+                    "cal_dim",
+                    "calibration_vector_dim"
                 ]
             }
         },
@@ -6501,7 +6573,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "noise_range_vector"
+                    "noise_range_dim"
                 ]
             }
         },
@@ -6523,7 +6595,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "noise_range_vector"
+                    "noise_range_dim"
                 ]
             }
         },
@@ -6568,8 +6640,8 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "noise_range_vector",
-                    "noise_range_vector_sample"
+                    "noise_range_dim",
+                    "noise_range_vector_dim"
                 ]
             }
         },
@@ -6628,7 +6700,8 @@
                         17
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image noise_azimuth_dim"
+                    "dimensions": "sub_image noise_azimuth_dim",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image",
@@ -6655,7 +6728,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "noise_azimuth_vector"
+                    "noise_azimuth_dim"
                 ]
             }
         },
@@ -6678,7 +6751,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "noise_azimuth_vector"
+                    "noise_azimuth_dim"
                 ]
             }
         },
@@ -6701,7 +6774,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "noise_azimuth_vector"
+                    "noise_azimuth_dim"
                 ]
             }
         },
@@ -6724,7 +6797,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "noise_azimuth_vector"
+                    "noise_azimuth_dim"
                 ]
             }
         },
@@ -6747,8 +6820,8 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "noise_azimuth_vector",
-                    "noise_azimuth_vector_sample"
+                    "noise_azimuth_dim",
+                    "noise_azimuth_vector_dim"
                 ]
             }
         },
@@ -6771,8 +6844,8 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "noise_azimuth_vector",
-                    "noise_azimuth_vector_sample"
+                    "noise_azimuth_dim",
+                    "noise_azimuth_vector_dim"
                 ]
             }
         },
@@ -6847,11 +6920,12 @@
                         13
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image orbit_dim"
+                    "dimensions": "sub_image orbit_dim",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image",
-                    "orbit"
+                    "orbit_dim"
                 ]
             }
         },
@@ -6874,7 +6948,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "orbit"
+                    "orbit_dim"
                 ]
             }
         },
@@ -6897,7 +6971,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "orbit"
+                    "orbit_dim"
                 ]
             }
         },
@@ -6920,7 +6994,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "orbit"
+                    "orbit_dim"
                 ]
             }
         },
@@ -6943,7 +7017,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "orbit"
+                    "orbit_dim"
                 ]
             }
         },
@@ -6966,7 +7040,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "orbit"
+                    "orbit_dim"
                 ]
             }
         },
@@ -6989,7 +7063,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "orbit"
+                    "orbit_dim"
                 ]
             }
         },
@@ -7064,11 +7138,12 @@
                         13
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image attitude_dim"
+                    "dimensions": "sub_image attitude_dim",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image",
-                    "attitude"
+                    "attitude_dim"
                 ]
             }
         },
@@ -7090,7 +7165,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "attitude"
+                    "attitude_dim"
                 ]
             }
         },
@@ -7112,7 +7187,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "attitude"
+                    "attitude_dim"
                 ]
             }
         },
@@ -7134,7 +7209,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "attitude"
+                    "attitude_dim"
                 ]
             }
         },
@@ -7156,7 +7231,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "attitude"
+                    "attitude_dim"
                 ]
             }
         },
@@ -7179,7 +7254,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "attitude"
+                    "attitude_dim"
                 ]
             }
         },
@@ -7202,7 +7277,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "attitude"
+                    "attitude_dim"
                 ]
             }
         },
@@ -7225,7 +7300,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "attitude"
+                    "attitude_dim"
                 ]
             }
         },
@@ -7248,7 +7323,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "attitude"
+                    "attitude_dim"
                 ]
             }
         },
@@ -7271,7 +7346,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "attitude"
+                    "attitude_dim"
                 ]
             }
         },
@@ -7340,7 +7415,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "azimuth_fm_rate"
+                    "fm_rate_dim"
                 ]
             }
         },
@@ -7363,7 +7438,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "azimuth_fm_rate",
+                    "fm_rate_dim",
                     "fm_rate_coefficients"
                 ]
             }
@@ -7410,7 +7485,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "dc_estimate"
+                    "dc_estimate_dim"
                 ]
             }
         },
@@ -7432,7 +7507,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "dc_estimate",
+                    "dc_estimate_dim",
                     "geometry_dc_coefficients"
                 ]
             }
@@ -7478,7 +7553,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "dc_estimate"
+                    "dc_estimate_dim"
                 ]
             }
         },
@@ -7496,11 +7571,12 @@
                     "long_name": "false if the RMS error is less than the acceptable threshold for the doppler centroid estimated from the data; true if the RMS error is more than or equal to the acceptable threshold",
                     "short_name": "doppler_centroid_data_rms_error_above_threshold",
                     "dtype": "<b1",
-                    "dimensions": "sub_image dc_estimate_dim"
+                    "dimensions": "sub_image dc_estimate_dim",
+                    "_FillValue": false
                 },
                 "dimensions": [
                     "sub_image",
-                    "dc_estimate"
+                    "dc_estimate_dim"
                 ]
             }
         },
@@ -7523,7 +7599,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "dc_estimate"
+                    "dc_estimate_dim"
                 ]
             }
         },
@@ -7546,7 +7622,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "dc_estimate"
+                    "dc_estimate_dim"
                 ]
             }
         },
@@ -7593,8 +7669,8 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "dc_estimate",
-                    "fine_dce"
+                    "dc_estimate_dim",
+                    "fine_dce_dim"
                 ]
             }
         },
@@ -7652,11 +7728,12 @@
                         17
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image antenna_pattern_dim"
+                    "dimensions": "sub_image antenna_pattern_dim",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image",
-                    "antenna_pattern"
+                    "antenna_pattern_dim"
                 ]
             }
         },
@@ -7679,7 +7756,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "antenna_pattern"
+                    "antenna_pattern_dim"
                 ]
             }
         },
@@ -7797,7 +7874,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "antenna_pattern"
+                    "antenna_pattern_dim"
                 ]
             }
         },
@@ -7820,7 +7897,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "antenna_pattern"
+                    "antenna_pattern_dim"
                 ]
             }
         },
@@ -7878,7 +7955,8 @@
                         17
                     ],
                     "dtype": "<u1",
-                    "dimensions": "sub_image noise_dim"
+                    "dimensions": "sub_image noise_dim",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "sub_image",
@@ -7905,7 +7983,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "noise"
+                    "noise_dim"
                 ]
             }
         },
@@ -7927,7 +8005,7 @@
                 },
                 "dimensions": [
                     "sub_image",
-                    "noise"
+                    "noise_dim"
                 ]
             }
         },
@@ -7954,31 +8032,34 @@
             }
         },
         {
-            "short_name": "grd_iw",
-            "source_path": "measurement/s1?-iw-grd*.tiff",
-            "target_path": "/measurements/s1_iw/grd_iw",
-            "item_format": "multi_source_raster",
+            "short_name": "slc_iw1",
+            "source_path": "measurement/s1?-iw1-slc*.tiff",
+            "target_path": "/measurements/s1_iw/slc_iw1",
+            "item_format": "folded_multi_source_raster",
             "is_optional": true,
             "accessor_config": {
-                "source_order": "xml_mapping/source_order"
+                "source_order": "xml_mapping/source_order",
+                "dimension_to_fold": "xml_mapping/burst_config/burst_dimension_index",
+                "folded_dimension_size": "xml_mapping/burst_config/lines_per_burst/iw1"
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "measurement data set for GRD IW",
-                    "dtype": "<u2",
-                    "dimensions": "sub_image azimuth range",
-                    "short_name": "grd_iw"
+                    "long_name": "measurement data set for SLC IW1 sub-swath",
+                    "dtype": "<c4",
+                    "dimensions": "polarisations burst1 azimuth1 range1",
+                    "short_name": "slc_iw1"
                 },
                 "dimensions": [
-                    "sub_image",
-                    "azimuth",
-                    "range"
+                    "polarisations",
+                    "burst1",
+                    "azimuth1",
+                    "range1"
                 ]
             }
         },
         {
             "short_name": "iw_polarisation_map",
-            "source_path": "annotation/s1?-iw-grd*.xml:adsHeader/polarisation",
+            "source_path": "annotation/s1?-iw?-slc*.xml:adsHeader/polarisation",
             "target_path": "/measurements/s1_iw/polarisation_map",
             "item_format": "xmlmultifiles",
             "is_optional": true,
@@ -8003,7 +8084,8 @@
                         3
                     ],
                     "dtype": "<u1",
-                    "dimensions": "polarisations"
+                    "dimensions": "polarisations",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "polarisations"
@@ -8011,31 +8093,60 @@
             }
         },
         {
-            "short_name": "grd_ew",
-            "source_path": "measurement/s1?-ew-grd*.tiff",
-            "target_path": "/measurements/s1_ew/grd_ew",
-            "item_format": "multi_source_raster",
+            "short_name": "slc_iw2",
+            "source_path": "measurement/s1?-iw2-slc*.tiff",
+            "target_path": "/measurements/s1_iw/slc_iw2",
+            "item_format": "folded_multi_source_raster",
             "is_optional": true,
             "accessor_config": {
-                "source_order": "xml_mapping/source_order"
+                "source_order": "xml_mapping/source_order",
+                "dimension_to_fold": "xml_mapping/burst_config/burst_dimension_index",
+                "folded_dimension_size": "xml_mapping/burst_config/lines_per_burst/iw2"
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "measurement data set for GRD EW",
-                    "dtype": "<u2",
-                    "dimensions": "sub_image azimuth range",
-                    "short_name": "grd_ew"
+                    "long_name": "measurement data set for SLC IW2 sub-swath",
+                    "dtype": "<c4",
+                    "dimensions": "polarisations burst2 azimuth2 range2",
+                    "short_name": "slc_iw2"
                 },
                 "dimensions": [
-                    "sub_image",
-                    "azimuth",
-                    "range"
+                    "polarisations",
+                    "burst2",
+                    "azimuth2",
+                    "range2"
+                ]
+            }
+        },
+        {
+            "short_name": "slc_iw3",
+            "source_path": "measurement/s1?-iw3-slc*.tiff",
+            "target_path": "/measurements/s1_iw/slc_iw3",
+            "item_format": "folded_multi_source_raster",
+            "is_optional": true,
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "dimension_to_fold": "xml_mapping/burst_config/burst_dimension_index",
+                "folded_dimension_size": "xml_mapping/burst_config/lines_per_burst/iw3"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "measurement data set for SLC IW3 sub-swath",
+                    "dtype": "<c4",
+                    "dimensions": "polarisations burst3 azimuth3 range3",
+                    "short_name": "slc_iw3"
+                },
+                "dimensions": [
+                    "polarisations",
+                    "burst3",
+                    "azimuth3",
+                    "range3"
                 ]
             }
         },
         {
             "short_name": "ew_polarisation_map",
-            "source_path": "annotation/s1?-ew-grd*.xml:adsHeader/polarisation",
+            "source_path": "annotation/s1?-ew?-slc*.xml:adsHeader/polarisation",
             "target_path": "/measurements/s1_ew/polarisation_map",
             "item_format": "xmlmultifiles",
             "is_optional": true,
@@ -8060,7 +8171,8 @@
                         3
                     ],
                     "dtype": "<u1",
-                    "dimensions": "polarisations"
+                    "dimensions": "polarisations",
+                    "_FillValue": 255
                 },
                 "dimensions": [
                     "polarisations"
@@ -8068,9 +8180,139 @@
             }
         },
         {
-            "short_name": "grd_sm",
-            "source_path": "measurement/s1?-s?-grd*.tiff",
-            "target_path": "/measurements/s1_sm/grd_sm",
+            "short_name": "slc_ew1",
+            "source_path": "measurement/s1?-ew1-slc*.tiff",
+            "target_path": "/measurements/s1_ew/slc_ew1",
+            "item_format": "folded_multi_source_raster",
+            "is_optional": true,
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "dimension_to_fold": "xml_mapping/burst_config/burst_dimension_index",
+                "folded_dimension_size": "xml_mapping/burst_config/lines_per_burst/ew1"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "measurement data set for SLC EW1 sub-swath",
+                    "short_name": "slc_ew1",
+                    "dimensions": "polarisations burst1 azimuth1 range1",
+                    "dtype": "<c4"
+                },
+                "dimensions": [
+                    "polarisations",
+                    "burst1",
+                    "azimuth1",
+                    "range1"
+                ]
+            }
+        },
+        {
+            "short_name": "slc_ew2",
+            "source_path": "measurement/s1?-ew2-slc*.tiff",
+            "target_path": "/measurements/s1_ew/slc_ew2",
+            "item_format": "folded_multi_source_raster",
+            "is_optional": true,
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "dimension_to_fold": "xml_mapping/burst_config/burst_dimension_index",
+                "folded_dimension_size": "xml_mapping/burst_config/lines_per_burst/ew2"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "measurement data set for SLC EW2 sub-swath",
+                    "short_name": "slc_ew2",
+                    "dimensions": "polarisations burst2 azimuth2 range2",
+                    "dtype": "<c4"
+                },
+                "dimensions": [
+                    "polarisations",
+                    "burst2",
+                    "azimuth2",
+                    "range2"
+                ]
+            }
+        },
+        {
+            "short_name": "slc_ew3",
+            "source_path": "measurement/s1?-ew3-slc*.tiff",
+            "target_path": "/measurements/s1_ew/slc_ew3",
+            "item_format": "folded_multi_source_raster",
+            "is_optional": true,
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "dimension_to_fold": "xml_mapping/burst_config/burst_dimension_index",
+                "folded_dimension_size": "xml_mapping/burst_config/lines_per_burst/ew3"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "measurement data set for SLC EW3 sub-swath",
+                    "short_name": "slc_ew3",
+                    "dimensions": "polarisations burst3 azimuth3 range3",
+                    "dtype": "<c4"
+                },
+                "dimensions": [
+                    "polarisations",
+                    "burst3",
+                    "azimuth3",
+                    "range3"
+                ]
+            }
+        },
+        {
+            "short_name": "slc_ew4",
+            "source_path": "measurement/s1?-ew4-slc*.tiff",
+            "target_path": "/measurements/s1_ew/slc_ew4",
+            "item_format": "folded_multi_source_raster",
+            "is_optional": true,
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "dimension_to_fold": "xml_mapping/burst_config/burst_dimension_index",
+                "folded_dimension_size": "xml_mapping/burst_config/lines_per_burst/ew4"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "measurement data set for SLC EW4 sub-swath",
+                    "short_name": "slc_ew4",
+                    "dimensions": "polarisations burst4 azimuth4 range4",
+                    "dtype": "<c4"
+                },
+                "dimensions": [
+                    "polarisations",
+                    "burst4",
+                    "azimuth4",
+                    "range4"
+                ]
+            }
+        },
+        {
+            "short_name": "slc_ew5",
+            "source_path": "measurement/s1?-ew5-slc*.tiff",
+            "target_path": "/measurements/s1_ew/slc_ew5",
+            "item_format": "folded_multi_source_raster",
+            "is_optional": true,
+            "accessor_config": {
+                "source_order": "xml_mapping/source_order",
+                "dimension_to_fold": "xml_mapping/burst_config/burst_dimension_index",
+                "folded_dimension_size": "xml_mapping/burst_config/lines_per_burst/ew5"
+            },
+            "parameters": {
+                "attributes": {
+                    "long_name": "measurement data set for SLC EW5 sub-swath",
+                    "short_name": "slc_ew5",
+                    "dimensions": "polarisations burst5 azimuth5 range5",
+                    "dtype": "<c4"
+                },
+                "dimensions": [
+                    "polarisations",
+                    "burst5",
+                    "azimuth5",
+                    "range5"
+                ]
+            }
+        },
+        {
+            "short_name": "slc_sm",
+            "source_path": "measurement/s1?-s?-slc*.tiff",
+            "target_path": "/measurements/s1_sm/slc_sm",
             "item_format": "multi_source_raster",
             "is_optional": true,
             "accessor_config": {
@@ -8078,10 +8320,10 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "measurement data set for GRD SM",
-                    "dtype": "<u2",
+                    "long_name": "measurement data set for SLC SM",
+                    "short_name": "slc_sm",
                     "dimensions": "sub_image azimuth range",
-                    "short_name": "grd_sm"
+                    "dtype": "<u2"
                 },
                 "dimensions": [
                     "sub_image",
@@ -8091,9 +8333,9 @@
             }
         },
         {
-            "short_name": "grd_wv1",
-            "source_path": "measurement/s1?-wv1-grd*.tiff",
-            "target_path": "/measurements/s1_wv/grd_wv1",
+            "short_name": "slc_wv1",
+            "source_path": "measurement/s1?-wv1-slc*.tiff",
+            "target_path": "/measurements/s1_wv/slc_wv1",
             "item_format": "multi_source_raster",
             "is_optional": true,
             "accessor_config": {
@@ -8101,10 +8343,10 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "measurement data set for GRD WV1 beam",
-                    "dtype": "<u2",
+                    "long_name": "measurement data set for SLC WV1 beam",
+                    "dtype": "<c4",
                     "dimensions": "burst1 azimuth1 range1",
-                    "short_name": "grd_wv1"
+                    "short_name": "slc_wv1"
                 },
                 "dimensions": [
                     "burst1",
@@ -8114,9 +8356,9 @@
             }
         },
         {
-            "short_name": "grd_wv2",
-            "source_path": "measurement/s1?-wv2-grd*.tiff",
-            "target_path": "/measurements/s1_wv/grd_wv2",
+            "short_name": "slc_wv2",
+            "source_path": "measurement/s1?-wv2-slc*.tiff",
+            "target_path": "/measurements/s1_wv/slc_wv2",
             "item_format": "multi_source_raster",
             "is_optional": true,
             "accessor_config": {
@@ -8124,10 +8366,10 @@
             },
             "parameters": {
                 "attributes": {
-                    "long_name": "measurement data set for GRD WV2 beam",
-                    "dtype": "<u2",
+                    "long_name": "measurement data set for SLC WV2 beam",
+                    "dtype": "<c4",
                     "dimensions": "burst2 azimuth2 range2",
-                    "short_name": "grd_wv2"
+                    "short_name": "slc_wv2"
                 },
                 "dimensions": [
                     "burst2",
@@ -8411,65 +8653,63 @@
         }
     },
     "stac_discovery": {
-        "stac_discovery": {
-            "type": "Text(Feature)",
-            "stac_version": "Text(1.0.0)",
-            "stac_extensions": [
-                "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
-                "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
-                "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
-                "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
-                "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
-                "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
-            ],
-            "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productClassDescription",
-            "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:frame/safe:footPrint/gml:coordinates)",
-            "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:frame/safe:footPrint/gml:coordinates)",
-            "properties": {
-                "datetime": "Text(null)",
-                "start_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:startTime",
-                "end_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:stopTime",
-                "created": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/@stop",
-                "platform": "concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:number)",
-                "instrument": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:familyName",
-                "mission": "Text(Sentinel-1)",
-                "sat:anx_datetime": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:ascendingNodeTime",
-                "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='start'])",
-                "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='start'])",
-                "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:pass",
-                "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier",
-                "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
-                "eopf:instrument_swath": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:swath",
-                "eopf:data_take_id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:missionDataTakeID",
-                "eopf:type": "Text(S1S__GRH)",
-                "eopf:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory",
-                "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility",
-                "processing:sofware": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/safe:software",
-                "processing:level": "Text(L1)",
-                "providers": [
-                    {
-                        "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/@name",
-                        "roles": [
-                            "Text(processor)"
-                        ]
-                    },
-                    {
-                        "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/@organisation",
-                        "roles": [
-                            "Text(producer)"
-                        ]
-                    }
-                ]
-            },
-            "links": [
+        "type": "Text(Feature)",
+        "stac_version": "Text(1.0.0)",
+        "stac_extensions": [
+            "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
+            "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
+        ],
+        "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productClassDescription",
+        "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:frame/safe:footPrint/gml:coordinates)",
+        "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:frame/safe:footPrint/gml:coordinates)",
+        "properties": {
+            "datetime": "Text(null)",
+            "start_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:startTime",
+            "end_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:stopTime",
+            "created": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/@stop",
+            "platform": "concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:number)",
+            "instrument": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:familyName",
+            "mission": "Text(Sentinel-1)",
+            "sat:anx_datetime": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:ascendingNodeTime",
+            "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='start'])",
+            "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='start'])",
+            "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:pass",
+            "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier",
+            "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
+            "eopf:instrument_swath": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:swath",
+            "eopf:data_take_id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:missionDataTakeID",
+            "eopf:type": "Text(S01SSMSLC)",
+            "eopf:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory",
+            "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility",
+            "processing:sofware": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/safe:software",
+            "processing:level": "Text(L1)",
+            "providers": [
                 {
-                    "rel": "Text(self)",
-                    "href": "Text(./.zattrs.json)",
-                    "type": "Text(application/json)"
+                    "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/@name",
+                    "roles": [
+                        "Text(processor)"
+                    ]
+                },
+                {
+                    "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/@organisation",
+                    "roles": [
+                        "Text(producer)"
+                    ]
                 }
-            ],
-            "assets": []
-        }
+            ]
+        },
+        "links": [
+            {
+                "rel": "Text(self)",
+                "href": "Text(./.zattrs.json)",
+                "type": "Text(application/json)"
+            }
+        ],
+        "assets": []
     },
     "other_metadata": {
         "other_metadata": {
@@ -8503,6 +8743,6 @@
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
-        "template_name": "S1_SLC_manifest.safe"
+        "template_name": "S01_SLC_manifest.safe"
     }
 }

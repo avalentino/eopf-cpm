@@ -291,9 +291,12 @@ Exporting the list of requested parameters
 
 The list of requested mandatory and optional configuration parameters can be exported to a ``.toml`` file :
 
+
 .. jupyter-execute::
 
-   EOConfiguration().export_list_of_requested("my_eopf_config_param_list.toml")
+   path_to_export = os.path.join(os.getcwd(), 'docs', 'build', "my_eopf_config_param_list.toml")
+
+   EOConfiguration().export_list_of_requested(path_to_export)
 
 
 Clear your eopf-cpm configuration

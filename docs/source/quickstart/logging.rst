@@ -46,7 +46,7 @@ Before starting, define the necessary imports and variables:
 
 
 Generate your logging configuration file
----------------------------------------
+----------------------------------------
 
 Default logging configurations directory
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -105,7 +105,7 @@ following:
 | **Remark:** this doesn't prevent loading the default eopf-cpm configuration.
 
 Loading other logging configurations
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 If you want to use an additional configuration file, apply the following steps:
 
@@ -117,9 +117,7 @@ If you want to use an additional configuration file, apply the following steps:
   * The format of the messages written in log files should respect the
     `Python logging convention   <https://docs.python.org/3/library/logging.config.html>`_ .
 
-    An example of logging format is given below:
-
-    .. code-block:: json
+    An example of logging format is given below::
 
         format = "%(asctime)s : %(levelname)s : %(module)s : %(funcName)s : %(lineno)d : (Process Details : (%(process)d, %(processName)s), Thread Details : (%(thread)d, %(threadName)s))\nLog : %(message)s"
         datefmt = "%Y-%m-%d %H:%M:%S"

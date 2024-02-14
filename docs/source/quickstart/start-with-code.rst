@@ -151,8 +151,7 @@ Write your new product on disk (zarr format)
     import eopf.common.constants
 
     # Edit the following path
-    PATH_TO_WRITE_YOUR_PRODUCT  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'source', 'quickstart', 'demo'))
-
+    PATH_TO_WRITE_YOUR_PRODUCT  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build'))
     # write an EOProduct in zarr format
     # Edit url with an existing path to make it work
     # Edit the opening mode
@@ -165,7 +164,6 @@ Write your new product on disk (zarr format)
         new_eoproduct.write()
         # the product will be automatically closed as it is a context manager
         # but you can manually use new_eoproduct.close()
-
 
 
 Open an existing product

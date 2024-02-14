@@ -39,14 +39,12 @@ We need to add this new command:
 in my **setup.cfg** or **pyproject.toml**,
 I refer to this class in the specific *entry point* section **eopf.cli**:
 
-* ``pyproject.toml`` **flit** format:
-    .. code-block:: toml
+* ``pyproject.toml`` **flit** format::
 
         [project.entry-points."eopf.cli"]
         mynewclicommand = path.to.my.cli:MyNewCliCommand
 
-* ``setup.cfg`` **setuptools** format:
-    .. code-block:: toml
+* ``setup.cfg`` **setuptools** format::
 
         [options.entry_points]
         eopf.cli =

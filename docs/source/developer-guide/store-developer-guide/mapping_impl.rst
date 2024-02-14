@@ -129,18 +129,16 @@ Adding mapping in a plugin
 To add new mapping in a ``eopf-cpm`` plugin, you can reference a new *entry points* section named **eopf.store.mapping_folder**
 in my **setup.cfg** or **pyproject.toml**,
 
-* ``pyproject.toml`` **flit** format:
-    .. code-block:: toml
+* ``pyproject.toml`` **flit** format::
 
-        [project.entry-points."store.mapping_folder"]
+    [project.entry-points."store.mapping_folder"]
+    newfoldername = path.to.my.mapping.folder
+
+* ``setup.cfg`` **setuptools** format::
+
+    [options.entry_points]
+    eopf.store.mapping_folder =
         newfoldername = path.to.my.mapping.folder
-
-* ``setup.cfg`` **setuptools** format:
-    .. code-block:: toml
-
-        [options.entry_points]
-        eopf.store.mapping_folder =
-            newfoldername = path.to.my.mapping.folder
 
 or if you use it as a standalone you can create and add your own mapping in your configuration folder
 (see :ref:`configuration`)

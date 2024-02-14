@@ -38,6 +38,16 @@ API Reference
 
 See https://cpm.pages.eopf.copernicus.eu/eopf-cpm/develop/api/eopf.html for the latest release API
 
+
+Creating a changelog file for a new release
+===========================================
+
+The first step when preparing a new release is updating the
+[change log](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/blob/main/CHANGELOG.md). If you want to generate a changelog file from
+scratch, you can launch the script "docs/source/_scripts_and_notebooks/generate_changelog_markdown_file.py" which will build a new
+markdown file containing information about previous and current releases.
+
+
 License
 ========
 

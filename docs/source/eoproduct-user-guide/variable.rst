@@ -108,7 +108,7 @@ Plotting an EOVariable
 :py:class:`~eopf.product.eo_variable.EOVariable` provide a :py:meth:`~eopf.product.eo_variable.EOVariable.plot` method,
 To plot a variable, you can use :py:mod:`~matplotlib.pyplot`:
 
-.. code-block:: python
+.. jupyter-execute::
 
     import matplotlib.pyplot as plt
 
@@ -118,7 +118,6 @@ To plot a variable, you can use :py:mod:`~matplotlib.pyplot`:
     plt.xlim(0, 128)
     plt.ylim(0, 128)
     plt.draw()
-
 
 .. _Common Data Model: https://docs.unidata.ucar.edu/netcdf-java/5.3/userguide/common_data_model_overview.html
 .. _Dask: https://www.dask.org/

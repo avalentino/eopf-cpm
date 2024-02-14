@@ -65,7 +65,7 @@ templates_path = ["_templates"]
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
 # exclude_patterns = []
-exclude_patterns = ["_notebooks", "cpm_project_templates"]
+exclude_patterns = ["_scripts_and_notebooks", "cpm_project_templates", "cpm_file_templates"]
 
 # -- Options for HTML output -------------------------------------------------
 

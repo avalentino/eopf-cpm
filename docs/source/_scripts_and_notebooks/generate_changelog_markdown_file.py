@@ -1,6 +1,7 @@
 import json
 import os
 import os.path as osp
+from pathlib import Path
 
 import gitlab
 from dateutil import parser
@@ -59,6 +60,7 @@ def gitlab_issue_to_json(your_gitlab_token: str, json_path: str):
         }
 
     # Write the final dirctionary to a Python file
+    print("json path vaut: ", json_path)
     with open(json_path, "w") as fp:
         json.dump(all_issues, fp)
 
@@ -97,7 +99,14 @@ if __name__ == "__main__":
     # Use the following command in a command prompte: export your_eopf_gitlab_token="VALUE_OF_YOUR_TOKEN"
     your_gitlab_token = os.getenv("your_eopf_gitlab_token")
     cpm_project_id = 14
-    PATH_TO_CHANGELOG_DATA = os.path.dirname(__file__)
+
+    # Generate intermediary files in the /build/changelog_files folder of the documentation
+    PATH_TO_CHANGELOG_DATA = osp.join(Path(__file__).parents[2].absolute().as_posix(), "build", "changelog_files")
+
+    # Check if the folder to write json data exists and create it if it is not the case
+    if not os.path.exists(PATH_TO_CHANGELOG_DATA):
+        os.makedirs(PATH_TO_CHANGELOG_DATA)
+
     # osp.abspath(os.path.join(os.getcwd()))
     json_path = osp.join(PATH_TO_CHANGELOG_DATA, "changelog_content.json")
     markdown_path = osp.join(PATH_TO_CHANGELOG_DATA, "changelog.md")

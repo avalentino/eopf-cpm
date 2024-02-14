@@ -6,7 +6,7 @@ import eopf.product as product
 import eopf.store as store
 from eopf import EOProduct
 from eopf.common import path_utils
-from eopf.common.constants import OpeningMode
+from eopf.common.constants import OpeningMode, ProductType
 from eopf.exceptions import MissingConfigurationParameterError
 from eopf.exceptions.errors import EOStoreException
 from eopf.logging import EOLogging
@@ -133,11 +133,21 @@ def convert(
     LOGGER = EOLogging().get_logger("eopf.store.convert")
 
     def _pass_reconversion_attrs() -> None:
-        if target.product_type in ["S2MSIL1C", "S2MSIL2A", "S1SSMOCN", "S1SIWOCN"]:  # type: ignore
+        if isinstance(target, EOSafeStore) and target.product_type in [
+            ProductType.S02MSIL1C.name,
+            ProductType.S02MSIL2A.name,
+            ProductType.S01SSMOCN.name,
+            ProductType.S01SIWOCN.name,
+        ]:
             # pass to mapping manager to handle regex urls
             # TODO : ugly
-            target._mapping_manager._reconversion_attrs = source[""].attrs  # type: ignore
-        elif target.product_type in ["S3OLCL0_", "S3SLSL0_", "S3ALTL0_", "S3MWRL0_"]:  # type: ignore
+            target._mapping_manager._reconversion_attrs = source[""].attrs
+        elif isinstance(target, EOSafeStore) and target.product_type in [
+            ProductType.S03OLCL0_.name,
+            ProductType.S03SLSL0_.name,
+            ProductType.S03ALTL0_.name,
+            ProductType.S03MWRL0_.name,
+        ]:
             # pass to the store so that it can pass it to the accessor
             import numpy as np
 
@@ -145,7 +155,16 @@ def convert(
                 target._reconversion_attrs = np.asarray(source["conditions/packet_data_length"].data)
 
     def _pass_cog_attrs() -> None:
-        if source.product_type in ["S1_L1_GRD", "S1_L1_SLC"]:  # type: ignore
+        if isinstance(source, EOSafeStore) and source.product_type in [
+            ProductType.S01SEWGRH.name,
+            ProductType.S01SIWGRH.name,
+            ProductType.S01SWVGRH.name,
+            ProductType.S01SSMGRH.name,
+            ProductType.S01SEWSLC.name,
+            ProductType.S01SIWSLC.name,
+            ProductType.S01SWVSLC.name,
+            ProductType.S01SSMSLC.name,
+        ]:
             # for s1 l1 cog store needs the sub_image values
             polarisation = {
                 "meanings": source["coordinates/images/polarisation"].attrs["flag_meanings"],
@@ -171,25 +190,30 @@ def convert(
 
         # S1 L0 conversion
         l0_prods = [
-            "S1SIWRAW",
-            "S1SEWRAW",
-            "S1SWVRAW",
-            "S1SSMRAW",
-            "S2MSIL0_",
-            "S3OLCL0_",
-            "S3SLSL0_",
-            "S3ALTL0_",
-            "S3MWRL0_",
+            ProductType.S01SIWRAW.name,
+            ProductType.S01SEWRAW.name,
+            ProductType.S01SWVRAW.name,
+            ProductType.S01SSMRAW.name,
+            ProductType.S02MSIL0_.name,
+            ProductType.S03OLCL0_.name,
+            ProductType.S03SLSL0_.name,
+            ProductType.S03ALTL0_.name,
+            ProductType.S03MWRL0_.name,
         ]
-        if target.product_type in l0_prods:  # type: ignore
+        if isinstance(target, EOSafeStore) and target.product_type in l0_prods:
             from eopf.product import EOProduct
 
             source_eop = EOProduct("source_product", storage_driver=source.__class__, url=source.url)
             source_eop.open()
             source_eop.load()
-            if target.product_type in ["S1SIWRAW", "S1SEWRAW", "S1SWVRAW", "S1SSMRAW"]:  # type: ignore
+            if isinstance(target, EOSafeStore) and target.product_type in [
+                ProductType.S01SIWRAW.name,
+                ProductType.S01SEWRAW.name,
+                ProductType.S01SWVRAW.name,
+                ProductType.S01SSMRAW.name,
+            ]:
                 L0Writers.S1L0Writer(source_eop, target.url)
-            elif target.product_type in ["S2MSIL0_"]:  # type: ignore
+            elif isinstance(target, EOSafeStore) and target.product_type in [ProductType.S02MSIL0_.name]:
                 raise EOStoreException("Product format not supported")
                 # L0Writers.S2L0Writer(source_eop, target.url)
             else:

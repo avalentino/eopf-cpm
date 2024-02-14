@@ -117,7 +117,7 @@ doc = [
     "sphinxcontrib-apidoc == 0.3.0",
     "sphinxcontrib-spelling == 8.0.0",
     "sphinx_copybutton == 0.5.2",
-    "GitPython == 3.1.31",
+    "GitPython == 3.1.41", # deps-sec
     "nbsphinx == 0.9.1",
     "eopf[notebook]",
     "eopf[cluster-plugin]",

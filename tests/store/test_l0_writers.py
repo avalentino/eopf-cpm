@@ -30,12 +30,15 @@ def test_s3_l0_writers(OUTPUT_DIR):
             "attrs",
             {
                 "granule": [1],
-                "properties": {
-                    "providers": [{"name": "CS"}, {"name": "CS"}],
-                    "sat:platform_international_designator": "S2B",
-                    "platform": "S2B",
-                    "created": "20241021",
-                    "eopf:data_take_id": 255,
+                "stac_discovery": {
+                    "properties": {
+                        "providers": [{"name": "CS"}, {"name": "CS"}],
+                        "sat:platform_international_designator": "S2B",
+                        "platform": "S2B",
+                        "created": "20241021",
+                        "eopf:data_take_id": 255,
+                    },
+                    "geometry": {"coordinates": "1 1 1 1"},
                 },
                 "other_metadata": {
                     "hh_receive_channel_id": [1],
@@ -68,7 +71,6 @@ def test_s3_l0_writers(OUTPUT_DIR):
                         },
                     },
                 },
-                "geometry": {"coordinates": "1 1 1 1"},
             },
         ),
     ):
@@ -129,14 +131,17 @@ def test_s1_l0_writers(OUTPUT_DIR):
             "attrs",
             {
                 "granule": [1],
-                "properties": {
-                    "providers": [{"name": "CS"}, {"name": "CS"}],
-                    "sat:platform_international_designator": "S2B",
-                    "processing:facility": "2BPS",
-                    "created": "20241021",
-                    "eopf:data_take_id": [255],
-                    "eopf:instrument_mode": "SM",
-                    "platform": "S2B",
+                "stac_discovery": {
+                    "properties": {
+                        "providers": [{"name": "CS"}, {"name": "CS"}],
+                        "sat:platform_international_designator": "S2B",
+                        "processing:facility": "2BPS",
+                        "created": "20241021",
+                        "eopf:data_take_id": [255],
+                        "eopf:instrument_mode": "SM",
+                        "platform": "S2B",
+                    },
+                    "geometry": {"coordinates": "1 1 1 1"},
                 },
                 "other_metadata": {
                     "hh_receive_channel_id": [1],
@@ -154,7 +159,6 @@ def test_s1_l0_writers(OUTPUT_DIR):
                     "test_mode": [1],
                     "vh_receive_channel_id": [1],
                     "instrument_configuration_id": [1],
-                    "PRODUCT": {"properties": {"providers": [{"name": "CS"}, {"name": "CS"}]}},
                     "product_unit": {"type": "L1C"},
                     "orbit_reference": {
                         "absolute_pass_number": 128,
@@ -172,7 +176,6 @@ def test_s1_l0_writers(OUTPUT_DIR):
                         },
                     },
                 },
-                "geometry": {"coordinates": "1 1 1 1"},
             },
         ),
     ):

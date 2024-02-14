@@ -41,7 +41,7 @@ EOPF product (:py:class:`~eopf.product.eo_product.EOProduct`)
 Generic class that defines a common and standardized architecture for
 all legacy Copernicus products. An EOProduct is composed of metadata, EOGroups (coordinates, measurements, conditions and quality) and
 :py:class:`~eopf.product.eo_variable.EOVariable` that are used to store the various satellite data. This generic product representation
-is compatible with the UNIDATA CDM model. This class have many feaures including:
+is compatible with the UNIDATA CDM model. This class have many features including:
 
 * Writing an EOProduct to different external representations, formats and file systems.
 * Reading an EOProduct from different external representations including the legacy file format (mostly SAFE).
@@ -67,7 +67,7 @@ EOPF computing (:py:mod:`eopf.computing`)
 
 Homogeneous API allowing to build a processor with its different components: a processor can
 be composed of one or several processing units (:py:class:`~eopf.computing.abstract.EOProcessingUnit`, represents an entire part of a processor)
-which can themselves bebroken down into processing steps (:py:class:`~eopf.computing.abstract.EOProcessingStep`, represents a specific
+which can themselves be broken down into processing steps (:py:class:`~eopf.computing.abstract.EOProcessingStep`, represents a specific
 algorithm that is used at a certain point in the processor).
 Each processor takes one or several EOProduct in input and produces one or several EOProducts in output.
 
@@ -76,7 +76,7 @@ EOPF triggering (:py:mod:`eopf.triggering`)
 """""""""""""""""""""""""""""""""""""""""""
 
 The triggering feature is the entry point for the user to launch a processor: it allows you
-to define the workflow to launch a porcessor such as defining your inputs, adding your eopf-cpm configuration (technical parameters, logging,
+to define the workflow to launch a processor such as defining your inputs, adding your eopf-cpm configuration (technical parameters, logging,
 ...),  chaining the different blocks of your processor together, and finally launching your processor.
 
 .. figure:: ../_static/eopf_triggering_module.png
@@ -99,7 +99,7 @@ Various features used for the implementation of the processors. It includes:
 - **Logging** (:py:mod:`eopf.logging`): allows to configure in one file a log format for specific functionalities of the cpm (e.g you can define
   one log format for Dask processes, one for the processors, etc). eopf-cpm logging also allows to easily manage log levels.
 
-- **Tracing** (:py:mod:`eopf.tracing`): the tracing functionnality provides the progress of a task by displaying its percentage of completion.
+- **Tracing** (:py:mod:`eopf.tracing`): the tracing functionality provides the progress of a task by displaying its percentage of completion.
   It also provides entry points for Prometheus which is a tool for monitoring the progress of a Dask process.
 
 - **Numerical** (:py:mod:`eopf.numerical`): provides a set of helper functions for the image and signal processing.
@@ -113,7 +113,7 @@ Various features used for the implementation of the processors. It includes:
     :alt: eopf.qualitycontrol module
 
 - **Distributed and parallel computing based on Dask**: features allowing to use Dask in order to parallelize computations at different levels
-  of a processor (for example parallelization can be made on one specific algorithm in a processing step or it can also be done at a hiher level by
+  of a processor (for example parallelization can be made on one specific algorithm in a processing step or it can also be done at a higher level by
   computing several processing units in parallel).
 
 |
@@ -130,8 +130,8 @@ Let's now see a typical workflow using these components (steps shown in red on t
   of groups themselves composed of variables. The user can then apply basic computation on his new product using for example
   `numpy  <https://numpy.org/>`_, plot some variables,...
 
-- The user can now put his product in input of a processor, for example to obtain an l1-level output prodcut from an l0-level input product:
-  the processor chains many processing units which are thmselves decomposed in many processing steps. The processor can be launched with a
+- The user can now put his product in input of a processor, for example to obtain an l1-level output product from an l0-level input product:
+  the processor chains many processing units which are themselves decomposed in many processing steps. The processor can be launched with a
   triggering file. The processor will achieve computations on the input product using Dask parallelization features and will output a processed
   :py:class:`~eopf.product.eo_product.EOProduct`.
 

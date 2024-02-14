@@ -2,13 +2,12 @@ import json
 import os
 import os.path as osp
 from pathlib import Path
+from typing import Dict
 
 import gitlab
 from dateutil import parser
-from mdutils.mdutils import MdUtils
-
-# Libraries to generate markdown content
-from tomark import Tomark
+from mdutils.mdutils import MdUtils  # type: ignore
+from tomark import Tomark  # type: ignore
 
 
 def gitlab_issue_to_json(your_gitlab_token: str, json_path: str):
@@ -17,12 +16,14 @@ def gitlab_issue_to_json(your_gitlab_token: str, json_path: str):
 
     Parameters
     ----------
+    your_gitlab_token; str
+        your gitlab access token to the project repository
+    json_path: str
+        path to the output json file containing information about milestones
 
-    Returns
-    ---------
     """
     # Dictionary with all issues per milestone
-    all_issues = {}
+    all_issues: Dict = {}
 
     # Connection
     # private token or personal token authentication (self-hosted GitLab instance)
@@ -55,7 +56,7 @@ def gitlab_issue_to_json(your_gitlab_token: str, json_path: str):
                     "state": x.attributes["state"],
                     "title": x.attributes["title"],
                 }
-                for x in closed_issues + open_issues
+                for x in closed_issues + open_issues  # type: ignore
             ],
         }
 
@@ -65,15 +66,17 @@ def gitlab_issue_to_json(your_gitlab_token: str, json_path: str):
         json.dump(all_issues, fp)
 
 
-def generate_markdown_from_json(json_input_path: str, markdown_path: str) -> Tomark.table:
+def generate_markdown_from_json(json_input_path: str, markdown_path: str):
     """
     Generate the changelog markdown file from the json data
 
     Parameters
     ----------
+    json_path: str
+        path to the json file containing information about milestones
 
-    Returns
-    ---------
+    markdown_path: str
+        path to the output changelog markdown file
     """
 
     with open(json_input_path) as json_file:
@@ -111,6 +114,10 @@ if __name__ == "__main__":
     json_path = osp.join(PATH_TO_CHANGELOG_DATA, "changelog_content.json")
     markdown_path = osp.join(PATH_TO_CHANGELOG_DATA, "changelog.md")
     # Generate json data from the gitlab cpm project
+
+    if not your_gitlab_token:
+        raise KeyError("You have to define your Gitlab token")
+
     gitlab_issue_to_json(your_gitlab_token, json_path)
 
     # Generate markdown file from json data

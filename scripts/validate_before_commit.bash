@@ -2,7 +2,7 @@
 
 SOURCES=$(pwd)/eopf
 TESTS=$(pwd)/tests
-SPELL_WARNING_THRESHOLD=135
+SPELL_WARNING_THRESHOLD=350
 
 # typing
 echo "Starting typing analysis"

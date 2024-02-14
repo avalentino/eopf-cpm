@@ -7,7 +7,7 @@ What are scaling and masking ?
 ------------------------------
 
 When we write an EOProduct on disk, the data arrays will be packed/compressed (in a specific way according to the format you want to use)
-in order to limit disk space usage. Then, when you want to load your producty in memory (as an EOProduct), you have to
+in order to limit disk space usage. Then, when you want to load your product in memory (as an EOProduct), you have to
 apply a ``scaling and masking`` process in order to recover the original unpacked data. Here are some definitions:
 
 - **Packed Data:** Refers to the data array as it is stored in the ZARR file, which may be in a packed/compressed representation
@@ -15,7 +15,7 @@ apply a ``scaling and masking`` process in order to recover the original unpacke
 
 - **Unpacked Data:** Refers to the data array after it has been read from the ZARR file and decoded into its original form.
 
-- **Scaling:** when loading a prodcuct in memory, scaling involves converting packed data values to their corresponding unpacked (decoded)
+- **Scaling:** when loading a product in memory, scaling involves converting packed data values to their corresponding unpacked (decoded)
   values by applying scaling factors. Scaling factors are used to convert the packed integer or floating-point values stored in the file to
   their actual physical units or meaningful values. For example, if the data is stored as packed integers with a scale factor of 0.1,
   unpacking would involve multiplying the packed integer values by 0.1 to obtain the real original values for this data.
@@ -34,7 +34,7 @@ How to handle scaling and masking ?
 eopf-cpm provide a mechanism that allow users to apply a scaling (i.e., scaling and offsetting) and masking on a EOVariable.
 
 * :py:func:`~eopf.product.eo_variable.EOVariable.scale` function that performs scaling
-* :py:func:`~eopf.product.eo_variable.EOVariable.unscale` function that perform un-scaling
+* :py:func:`~eopf.product.eo_variable.EOVariable.unscale` function that perform unscaling
 * :py:func:`~eopf.product.eo_variable.EOVariable.mask` function that performs masking
 
 Scale and mask configuration

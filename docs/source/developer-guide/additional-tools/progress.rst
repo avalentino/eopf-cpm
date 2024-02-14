@@ -52,7 +52,7 @@ In order to achieve an accurate progress bar, you have to set the right value on
 that indicates the execution time for each step: from this report, you can deduce the ``step_progress`` value corresponding to
 the progress percentage after having executed this step. |br|
 
-Thus, we recommand the user to run the code a first time, then consult the execution time of each processing step on the
+Thus, we recommend the user to run the code a first time, then consult the execution time of each processing step on the
 generated report, and then set the value of the ``step_progress`` parameter (from the ``step`` method) with the correct percentage.
 
 The EOProgress is configurable, such that developer can adjust it to its need:

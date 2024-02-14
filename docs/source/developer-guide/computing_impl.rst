@@ -20,7 +20,7 @@ The main steps to build a processor are:
 #. Create the structure of your processor
 #. Create your processing units and processing steps
 #. Launch your new processor
-#. Orchestrate your processor with the ``triggering`` functionnality
+#. Orchestrate your processor with the ``triggering`` functionality
 
 .. note::
 
@@ -43,7 +43,7 @@ We introduce distinct concepts, :py:class:`~eopf.computing.abstract.EOProcessing
   The ``apply`` method is meant to be compatible with the Dask ``map_block`` and ``map_overlap`` functions (that you can use in an
   :py:class:`~eopf.computing.abstract.EOProcessingUnit`) for easier integration  if needed but some algorithms might not be Dask
   compatible by essence. If an overlap is needed it is the caller that is in charge of defining it and to provide the overlap
-  informations as arguments (kwargs)
+  information as arguments (kwargs)
 
   .. note::
 
@@ -180,7 +180,7 @@ Create your processing units and processing steps
 -------------------------------------------------
 
 - You can now build your first processing unit to rechunk all EOVariables from our input EOProduct. In the same way as we created
-  our processor, implement a new class that unherits from :py:class:`~eopf.computing.abstract.EOProcessingUnit` and containing a
+  our processor, implement a new class that inherits from :py:class:`~eopf.computing.abstract.EOProcessingUnit` and containing a
   method ``run``. Inside this method we can call the function that will implement the rechunking:
 
   .. jupyter-execute::
@@ -271,9 +271,9 @@ Create your processing units and processing steps
   |br| Here are the main steps of this processing unit:
 
   * Extract the variables you want to use for the computation
-  * Instanciate your processing step
+  * Instantiate your processing step
   * Use the Dask `map_blocks  <https://docs.dask.org/en/stable/generated/dask.array.map_blocks.html>`_ method which
-    will allow to map the function accross all blocks of a Dask array and thus to parallelize the processing.
+    will allow to map the function across all blocks of a Dask array and thus to parallelize the processing.
     In this Dask method, you have to specify the :py:class:`~eopf.computing.abstract.EOProcessingStep` object
   * Create a new output EOProduct (you have to do this because you cannot make any changes directly on your input EOProduct)
     and fill it with the variables you want to use (including the new variable ``final_data`` returned by the Dask processing).
@@ -306,12 +306,12 @@ Create your processing units and processing steps
 Launch your new processor
 -------------------------
 
-All that's left to do is to instanciate your processsor and call the ``run`` method specifying your input
+All that's left to do is to instantiate your processsor and call the ``run`` method specifying your input
 :py:class:`~eopf.product.eo_product.EOProduct` and the new chunk size you want to apply.
 
 .. jupyter-execute::
 
-   # Instanciate and run your new processor
+   # Instantiate and run your new processor
    processor = MyNewProcessor()
    chunks = {'dim_0':10,'dim_1' : -1}
    final_product = processor.run(new_eoproduct, chunks)
@@ -319,7 +319,7 @@ All that's left to do is to instanciate your processsor and call the ``run`` met
 
 |
 
-Once the processor stopped, you can naviguate in the output product and check that each
+Once the processor stopped, you can navigate in the output product and check that each
 :py:class:`~eopf.product.eo_variable.EOVariable` has been rechunked (click on the ``data`` section of each variable), and that a new variable
 ``final_sensor`` (being the sum of variables ``sensor1`` and ``sensor2``) has been created in the ``measurements`` group.
 

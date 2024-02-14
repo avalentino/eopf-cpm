@@ -41,9 +41,9 @@ Evolution since previous version
 **Content of the release:**
 
 - Upgrade to Python 3.11, i.e. Python 3.11.7
-- Upgrade of dependecies to recent versions
+- Upgrade of dependencies to recent versions
 - Masking and scaling mechanism has been re-written, now under EOVariable
-- Documentation corections/updates
+- Documentation corrections/updates
 - Added warning for defining multiple mappings for the same product type
 - S2 MSIL1C, S2 MSIL2A, S3 L0, S3 OL 1, S3 SL 1, S3 SL 2, S3 OL 2 and S3 SY 2 mappings were updated:
 
@@ -85,13 +85,13 @@ In its current state, eopf-cpm has a few limitations:
 Advice for use of the software configuration item
 -------------------------------------------------
 
-No particular advices for the latest release.
+No particular advice for the latest release.
 
 
 On-going changes
 ----------------
 
 - One important on-going change is to make more products compatible with eopf-cpm (new mapping files)
-- On-going updates on the triggering functionnality (modification in progress on the triggering file structure)
+- On-going updates on the triggering functionality (modification in progress on the triggering file structure)
 - Refactor processing units to generate multiple output products
 - Standardize file management functionalities (such as opening or indexing a product) for all types of products

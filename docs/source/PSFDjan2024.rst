@@ -1,5 +1,5 @@
 .. _psdf:
-   
+
 Copernicus Data Processors Reengineering (DPR)
 
 
@@ -29,7 +29,7 @@ Approved by: Carine QUANG (CS) Project Manager
 1.1     Purpose and Scope
 #########################
 
-In the Earth Observation Processing Frame (EOPF), 
+In the Earth Observation Processing Frame (EOPF),
 this document defines the EOPF data model for a harmonised
 representation of the Copernicus Space Component missions user level
 data, focussing on Sentinel-1, -2, -3 mission Level-0/1/2 data. The
@@ -384,15 +384,15 @@ Dimension names are unique within a product type.
 
 Each product item has a set of dimension names and integer-valued sizes.
 The dimension names are those of the respective product type. The values
-determine the actual sizes of the variables. For the sake of homogenisation 
-of the multidimensional variables, the last 2 dimensions are y and x whenever possible: 
+determine the actual sizes of the variables. For the sake of homogenisation
+of the multidimensional variables, the last 2 dimensions are y and x whenever possible:
 e.g. rows, columns, polarisations becomes polarisations, rows, columns.
 
-When possible, the dimensions are defined in the coordinates group 
+When possible, the dimensions are defined in the coordinates group
 and associated with a coordinate.
 For example, in the S03OLCEFR product type,
 the measurement variable oa05_radiance has two dimensions rows and
-columns. There are associated coordinate variables latitude and longitude 
+columns. There are associated coordinate variables latitude and longitude
 with the same dimensions.
 The coordinate variables provide the spatial reference for each pixel on
 the Earth surface. In this case, the spatial reference is provided as
@@ -407,8 +407,8 @@ specified as coordinate reference system CRS with a name and certain
 parameters. For other dimensions, there may be coordinate variables as
 well. Coordinate variables provide meaning to dimensions.
 
-For example, Sentinel-2 Level-1C product type contains radiance variables 
-with different spatial resolutions that use different dimension names and 
+For example, Sentinel-2 Level-1C product type contains radiance variables
+with different spatial resolutions that use different dimension names and
 different coordinate variables to represent their grids. So the grids can be
 spatially related by the values of their respective coordinate variables.
 
@@ -458,7 +458,7 @@ product variables is essential for performance.
    :width: 500
    :alt: Figure 2-5-b
 
-\ 
+\
 Figure 2‑5: Possible chunks/blocks of two variables that allow for a
 concurrency of 16 or 25 respectively. Blocks in the last row or column
 may have a smaller size than the other blocks.
@@ -503,8 +503,8 @@ stacking. Nevertheless, if time series access is an important
 application, the introduction of duplicate storage with two different
 chunk sizes could be considered for specific collections.
 
-EOPF user will select the adequate Dask chunk size. 
-Optimal chunk sizes will be provided for single PC 
+EOPF user will select the adequate Dask chunk size.
+Optimal chunk sizes will be provided for single PC
 and cloud with predefined configuration.
 
 2.6     Attributes
@@ -538,11 +538,11 @@ features of variables like name, unit, value range, scale and offset.
 They are flat. An example is shown in Figure 2‑6.
 
 ·       Product attributes are structured with the structure defined
-for each product type. The value of an attribute may be either a string 
-of characters, a single value or a structure of attributes again. 
-Among the product attributes there is one structured tree with discovery 
-metadata. The discovery_metadata follow a STAC extension defined for EOPF. 
-The other product type-specific attribute structure is called other_metadata. 
+for each product type. The value of an attribute may be either a string
+of characters, a single value or a structure of attributes again.
+Among the product attributes there is one structured tree with discovery
+metadata. The discovery_metadata follow a STAC extension defined for EOPF.
+The other product type-specific attribute structure is called other_metadata.
 It contains record structures or simple tabular data.
 
 ***********************************************
@@ -717,52 +717,52 @@ Table 3‑1: EOPF Sentinel Product Types
      - WV_OCN__2S
    * - S01GPSRAW
      - GPS
-     - 
+     -
      - RAW
      - GP_RAW__0\_
    * - S01HKTRAW
      - HKTM
-     - 
+     -
      - RAW
      - HK_RAW__0\_
    * - *S02MSIL0\_*
      - MSI
-     - 
+     -
      - L0
      - MSI_L0__DS
    * - S02MSIL1A
      - MSI
-     - 
+     -
      - L1A
      - MSI_L1A_DS
    * - S02MSIL1B
      - MSI
-     - 
+     -
      - L1B
      - MSI_L1B_DS
    * - *S02MSIL1C*
      - MSI
-     - 
+     -
      - L1C
      - MSI_L1C_DS
    * - *S02MSIL2A*
      - MSI
-     - 
+     -
      - L2A
      - MSI_L2A_DS
    * - S02MSISCA
      - MSI
      - ABSR
      - Sun Calibration
-     - 
+     -
    * - S02MSIDCA
      - MSI
      - DASC
      - Dark Calibration
-     - 
+     -
    * - S03ALTL0\_
      - SRAL
-     - 
+     -
      - L0
      - SR_0_SRA___
    * - S03AHRL1A
@@ -797,88 +797,88 @@ Table 3‑1: EOPF Sentinel Product Types
      - SR_2_LAN_HY
    * - S03ALTCAL
      - SRAL
-     - 
+     -
      - CAL1/CAL2
      - SR_1_CAL
    * - S03MWRL0\_
      - MWR
-     - 
+     -
      - L0
      - MW_0_MWR
    * - S03MWRL1\_
      - MWR
-     - 
+     -
      - L1
      - MW_1_MWR
    * - S03MWRCAL
      - MWR
-     - 
+     -
      - CAL
      - MW_1_CAL
    * - *S03OLCL0\_*
      - OLCI
-     - 
+     -
      - L0
      - OL_0_EFR
    * - *S03OLCEFR*
      - OLCI
-     - 
+     -
      - EFR
      - OL_1_EFR
    * - S03OLCERR
      - OLCI
-     - 
+     -
      - ERR
      - OL_1_ERR
    * - S03OLCRAC
      - OLCI
-     - 
+     -
      - RAC
      - OL_1_RAC
    * - S03OLCSPC
      - OLCI
-     - 
+     -
      - SPC
      - OL_1_SPC
    * - *S03OLCLFR*
      - OLCI
-     - 
+     -
      - LFR
      - OL_2_LFR
    * - S03OLCLRR
      - OLCI
-     - 
+     -
      - LRR
      - OL_2_LRR
    * - *S03SLSL0\_*
      - SLSTR
-     - 		
+     -
      - L0
      - SL_0_SLT
    * - *S03SLSRBT*
      - SLSTR
-     - 
-     - RBT	
+     -
+     - RBT
      - SL_1_RBT
-   * - *S03SLSLST*	
+   * - *S03SLSLST*
      - SLSTR
-     - 		
-     - LST	
+     -
+     - LST
      - SL_2_LST
-   * - *S03SYNL2\_*	
+   * - *S03SYNL2\_*
      - SYNERGY
-     - 		
-     - L2	
+     -
+     - L2
      - SY_2_SYN
    * - SXXACQREP
      - XX = 01,02,03,etc
-     - 		
+     -
      - L0 acquisition report
      - REP_PASS
 
 
-This is an open list of type names that is progressively extended 
-by the ongoing product definition activities. 
+This is an open list of type names that is progressively extended
+by the ongoing product definition activities.
 
 The type name definition for a sensor may be
 changed in a harmonised way within the schema if there are better
@@ -901,7 +901,7 @@ Sentinel product (file) names are build using a schema:
 
 MMMSSSCCC_YYYYMMDDTHHMMSS_UUUU_PRRR_XVVV[\_Z\*]
 
-(type, time, duration, platform and relorbit, aux level and quasi-unique identification, 
+(type, time, duration, platform and relorbit, aux level and quasi-unique identification,
 type-specific part)
 
 with
@@ -917,17 +917,17 @@ P platform, A, B, …
 
 RRR relative orbit number or pass/track number for MWR&SRAL, 000..999
 
-X auxiliary data consolidation level, T (forecasT) or S (analysiS), 
+X auxiliary data consolidation level, T (forecasT) or S (analysiS),
 (S and T are used instead of A and F to distinguish them from the
 hexadecimal number and from the platform identifier); note that this
-field is based on the eopf:timeline metadata. 
+field is based on the eopf:timeline metadata.
 - eopf:timeline = NRT  <==>  X = T
 - eopf:timeline = STC  <==>  X = _
 - eopf:timeline = NTC  <==>  X = S
 
 For product types where the auxiliary data quality level is not applicable, X is‘\_’.
 
-VVV quasi-unique hexadecimal number (0..9,A..F), like a CRC checksum 
+VVV quasi-unique hexadecimal number (0..9,A..F), like a CRC checksum
 (to avoid overwriting files in case of reprocessing action)
 
 Z\* type-specific name extension, e.g. :
@@ -1006,7 +1006,7 @@ Examples of product names:
  - S03SLSRBT_20220512T023357_0180_A085_S852
 
 Examples of EOPF products are available on
-\ https://eopf-public.s3.sbg.perf.cloud.ovh.net/index.html\ 
+\ https://eopf-public.s3.sbg.perf.cloud.ovh.net/index.html\
 
  
 **************************
@@ -1035,15 +1035,15 @@ first and to dive into the details of structure definitions afterwards.
 A summary of the main features of the four formats supported to store
 EOPF products is provided here with some explanations how these formats
 are used to represent EOPF data products. \ *However, please note that
-the nominal storage format for EOPF products is zarr format.* \ 
+the nominal storage format for EOPF products is zarr format.* \
 
 4.1.1     Zarr
 **************
 
 Zarr is a format for the storage of chunked, compressed, n-dimensional
-typed arrays [Zarr v2]. An overview is available on 
-\ https://aws.amazon.com/blogs/publicsector/decrease-geospatial-query-latency-minutes-seconds-using-zarr-amazon-s3/ \ 
-The zarr format uses an abstraction of key-value pairs 
+typed arrays [Zarr v2]. An overview is available on
+\ https://aws.amazon.com/blogs/publicsector/decrease-geospatial-query-latency-minutes-seconds-using-zarr-amazon-s3/ \
+The zarr format uses an abstraction of key-value pairs
 to represent a complex data item. Any storage interface that
 allows to store arbitrary binary data items under named keys can serve
 as zarr store. In particular, a directory hierarchy of a POSIX file
@@ -1102,7 +1102,7 @@ Access to NCDF files is provided by a library with adapters for
 different programming languages. The library requires random access to
 files during reading and writing. Reading from and writing to streams is
 not supported. If stored in cloud storage (S3, Swift), the data file
-must first be staged to a local POSIX file system for reading or writing access. 
+must first be staged to a local POSIX file system for reading or writing access.
 
 Section 4.5 explains how EOPF data products are represented in NetCDF4.
 
@@ -1178,7 +1178,7 @@ Table 4‑2: Features of EOPF Storage Formats
    :header-rows: 1
 
    * - Format
-     - Concurrent streaming 
+     - Concurrent streaming
      - #files (for download)
      - Target tools
    * - zarr
@@ -1233,7 +1233,7 @@ are stored in several COG files. The COG format serves the GeoTIFF
 user community.
 
 ·       The SAFE format is the legacy format that is supported for
-reading legacy inputs and also for writing to serve as inputs 
+reading legacy inputs and also for writing to serve as inputs
 for tools that expect SAFE inputs. There are some restrictions
 regarding what can be reproduced when converting from SAFE to EOPF and
 back to SAFE as not all details of the former metadata files are
@@ -1261,16 +1261,16 @@ Their conversion to any other format is not supported by the eopf-cpm.
 
 **Conversion to COG**
 
-Variables with more than one-dimension array are converted to TIFF. 
+Variables with more than one-dimension array are converted to TIFF.
 
-The COG conversion applies the following rule: 
+The COG conversion applies the following rule:
 
-Rule = IF variable type is not string nor time type AND variable is 2D (or more) AND x,y dimensions > 8, 
+Rule = IF variable type is not string nor time type AND variable is 2D (or more) AND x,y dimensions > 8,
 THEN convert to TIFF images.
 
 Each TIFF image has the two last dimensions of the variable (i.e. y,x dimensions).
 
-All variables in 1D or non-tiffable are discarded from the resulting COG product. 
+All variables in 1D or non-tiffable are discarded from the resulting COG product.
 
 There is no COG formatting possibility for SRAL products.
 
@@ -1294,7 +1294,7 @@ The missing elements are detailed in further section.
    :alt: ZARR and COG justifications 
 
 
-\ 
+\
 
 4.4     Zarr representation of EOPF data products
 #################################################
@@ -1302,7 +1302,7 @@ The missing elements are detailed in further section.
 Zarr is the default format for EOPF product items. It supports
 concurrent reading, processing and writing.
 
-Zarr storage specification 2 [Zarr v2] defines how a zarr storage is 
+Zarr storage specification 2 [Zarr v2] defines how a zarr storage is
 mapped to file systems or other key-value stores.
 
 ·       One array store represents one EOProduct.
@@ -1392,7 +1392,7 @@ It is a standard zarr structure.
 ·       The name of the directory is <product-name>.zarr as defined in
 section 3.2, e.g. S03OLCEFR_20200101T101517_0179_A053_S8F1.zarr
 
-·       The top-level subdirectories are the EOPF groups 
+·       The top-level subdirectories are the EOPF groups
 coordinates, measurements, quality, and conditions. Leaf directories are
 variables. In-between there may be sub-groups.
 
@@ -1400,15 +1400,15 @@ variables. In-between there may be sub-groups.
 
 ·       The top-level directory contains .zmetadata with all the metadata of the complete zarr structure.
 
-·       The top-level directory contains .zattrs with the product-level metadata. 
+·       The top-level directory contains .zattrs with the product-level metadata.
 
-·       Variable directories contain .zarray with the dimensions of the array. 
+·       Variable directories contain .zarray with the dimensions of the array.
 
 ·       Variable directories contain .zattrs with the variable attributes.
 
 ·       Variable directories also contain the data chunk files for
 subsets of the array. They contain the compressed subset of the array at the respective chunk
-tile position. Data files are missing if all content is fill_value. 
+tile position. Data files are missing if all content is fill_value.
 For two-dimensional (n rows, m columns) arrays, the files are named
 
 <n>.<m>  (0.0, 0.1, 0.2, 1.0, 1.1, ...)
@@ -1417,7 +1417,7 @@ For two-dimensional (n rows, m columns) arrays, the files are named
 
 The zarr format can store any EOProduct structure.
 
-The default compressor for zarr format used in eopf-cpm is 
+The default compressor for zarr format used in eopf-cpm is
 
 DEFAULT_COMPRESSOR = Blosc(cname='zstd', clevel=3, shuffle=BITSHUFFLE, blocksize=0)
 
@@ -1455,15 +1455,15 @@ ZIP file store (beginning of the file listing) of a zarr-formatted Sentinel-3 OL
 
 
 The zip file store can be downloaded/transferred as a single file, and
-it can be read with the EOPF software without unpacking action. 
-However, for S3 storage, it is preferred to keep the zarr folder as it is. 
+it can be read with the EOPF software without unpacking action.
+However, for S3 storage, it is preferred to keep the zarr folder as it is.
 Then the full zarr folder can be retrieved with the following command:
 
 .. code-block:: bash
 
    s3cmd get –recursive product.zarr
 
-\ 
+\
 
 4.5     NetCDF4/HDF5 file representation of an EOPF data product
 ################################################################
@@ -1484,7 +1484,7 @@ NetCDF group corresponding to the position in the hierarchy.
 
 ·       Variable attributes are stored with the NetCDF variable.
 
-·       Top-level attributes are stored as global attributes in NetCDF. 
+·       Top-level attributes are stored as global attributes in NetCDF.
 
 ·       The NetCDF representation does not make use of shared dimensions
 in groups.
@@ -1511,26 +1511,26 @@ polarisation; in COG format, each polarisation is stored in a separate
 TIFF file.
 
 The definition of the COG format for EOProducts is restricted to those
-EOProducts that mainly have images or 2D array data. This means that  
+EOProducts that mainly have images or 2D array data. This means that
 SRAL products are excluded from the COG format possibility.
 COG can then be used as a format to store tiffable variables:
 
 ·       An EOProduct is represented as a directory tree with the group
-hierarchy. Directories represent groups. The name of the top directory is 
+hierarchy. Directories represent groups. The name of the top directory is
 <product-name>.cog as defined in section 3.2, e.g. S03OLCEFR_20200101T101517_0179_A053_S8F1.cog
 
 ·       2D variables are represented by TIFF files with the name of the
 variable and extension .tif . They are placed in the directory of their group.
 
-·       3D variables may be represented by a set of TIFF files. 
+·       3D variables may be represented by a set of TIFF files.
 For example, different polarisations of an S01SIWGRH
 product are stored in different TIFF files. The polarisation is the last
-element in the file name (e.g. for a Sentinel-1 3D variable with dimensions 
-polarisations, azimuth, range, a TIFF image is created for each polarisation 
+element in the file name (e.g. for a Sentinel-1 3D variable with dimensions
+polarisations, azimuth, range, a TIFF image is created for each polarisation
 e.g. grd_iw_vh.tif).
 
 ·       EOPF product metadata are represented as a JSON file
-attrs.json in the top level directory, with the same content as the .attrs 
+attrs.json in the top level directory, with the same content as the .attrs
 in the ZARR format.
 
 ·       Variables (1D) that cannot be represented as TIFF files are discarded.
@@ -1545,7 +1545,7 @@ variable are always the two last dimensions.
 
 ::
 
-    $ tree S02MSIL1C_20211122T043109_0028_B133_T5F2_45QYD.cog 
+    $ tree S02MSIL1C_20211122T043109_0028_B133_T5F2_45QYD.cog
     ├── attrs.json
     ├── coordinates
     │   └── …
@@ -1710,7 +1710,7 @@ metadata preserved, but it remains incomplete. Some files like XSL
 schema are constant for a certain version of the SAFE format of the
 respective product type and can be provided as constant items without
 storing them in individual EOPF product items. The following table
-describes what is preserved and can be reconstructed and what is 
+describes what is preserved and can be reconstructed and what is
 partially filled or dropped.
 
 
@@ -1718,7 +1718,7 @@ Table 4‑7: Preserved and dropped information for EOPF conversion from
 and to SAFE format
 
 .. list-table:: EOPF conversion from and to SAFE format
-   :widths: 20 20 20 
+   :widths: 20 20 20
    :header-rows: 1
 
    * - SAFE format
@@ -1772,7 +1772,7 @@ and to SAFE format
    * - Directory and file names of the SAFE directory tree
      - dropped but reconstructed with default constant names
      - none
-  
+
 
  
 Converting legacy SAFE-formatted products to one of the EOPF formats always
@@ -1795,7 +1795,7 @@ The conversion from SAFE to an external format of EOProduct like ZARR
 always uses an in-memory representation of EOProduct as intermediate
 state. As a consequence, SAFE may be used as input format for processing
 as well, without the need to convert before.
-SAFE is not produced by the new nominal processors, only ZARR, 
+SAFE is not produced by the new nominal processors, only ZARR,
 but SAFE can still be used as input.
 
 There are a few products with more specific conversion rules.
@@ -1822,11 +1822,11 @@ Table 4-7-1: Discarded variables in Sentinel-1 OCN products
    * - float
      - owiRadVel(owiAzSize, owiRaSize)
    * - float
-     - owiHs(oswAzSize, oswRaSize, oswPartitions) 
+     - owiHs(oswAzSize, oswRaSize, oswPartitions)
    * - float
-     - owiWl(oswAzSize, oswRaSize, oswPartitions) 
+     - owiWl(oswAzSize, oswRaSize, oswPartitions)
    * - float
-     - owiDirmet(oswAzSize, oswRaSize, oswPartitions) 
+     - owiDirmet(oswAzSize, oswRaSize, oswPartitions)
    * - float
      - owiWindSeaHs(oswAzSize, oswRaSize)
    * - float
@@ -1838,9 +1838,9 @@ Table 4-7-1: Discarded variables in Sentinel-1 OCN products
    * - float
      - oswEllipsWidthStdDev(oswAzSize, oswRaSize, oswPartitions)
    * - float
-     - oswGroupDir(oswAzSize, oswRaSize, oswPartitions) 
+     - oswGroupDir(oswAzSize, oswRaSize, oswPartitions)
 
-\ 
+\
 
 4.7.2     Specific rules for Sentinel-2 Level-1C products
 *********************************************************
@@ -1856,7 +1856,7 @@ missing: AUX_DATA, HTML, rep_info, DATASTRIP, GRANULE/../AUX_DATA
 When the EOPF L1C product is converted back to SAFE, the following files are
 missing:
 
-:: 
+::
 
     - INSPIRE.xml
     - MTD_MSIL1C.xml
@@ -1874,7 +1874,7 @@ This is to be confirmed in the coming months.
 ##############################
 
 In the current data model, quicklooks are dropped in favour of functions
-within the eopf-cpm software that can generate quicklooks easily from the 
+within the eopf-cpm software that can generate quicklooks easily from the
 main data of an EOPF product. On the other hand, there currently is no
 product type-specific configuration for the generation of “good”
 quicklooks for each type as it partially is contained in the existing
@@ -1888,7 +1888,7 @@ combinations.
 EOPF.
 
 One problem with the second option is that it is not straightforward to
-add quicklook JPEG files to some of the file formats: ZARR does not 
+add quicklook JPEG files to some of the file formats: ZARR does not
 provide a location to store JPEG files. It only
 stores plain compressed binary data files for array data, and JSON files
 with attributes.
@@ -1919,10 +1919,10 @@ and Level 2 of Sentinel-1, Sentinel-2, and Sentinel-3, followed by
 subsections with group structures of Level 0 products of all three
 Sentinels.
 
-5.1     General Principles 
+5.1     General Principles
 ##########################
 
-**Earth Observation data product items** are sets of related measurements 
+**Earth Observation data product items** are sets of related measurements
 of a sensor for a particular time period and a corresponding spatial
 coverage. A product item consists of several, often gridded layers of
 measurements. These layers are represented in variables of an EO data
@@ -1941,12 +1941,12 @@ product type.
 
 Product types can have a large number of variables. For
 example, Sentinel-3 SLSTR Level 1B comes with more than one thousand
-variables. Groups help to structure these variables: An EO 
+variables. Groups help to structure these variables: An EO
 data product group is a set of variables or a set of groups.
 The top-level groups of such a nested hierarchy of groups and variables
 are parts of the EO product type. EOPF defines common top-level groups
-(coordinates, measurements, conditions, quality) 
-for all Sentinel product types and specific group structures for 
+(coordinates, measurements, conditions, quality)
+for all Sentinel product types and specific group structures for
 individual Sentinel product types.
 
 Side note: While groups provide structure to variables, they do not
@@ -1959,7 +1959,7 @@ need to be unique only within the group.
 EOPF product and variables can have JSON-compatible
 nested key-value structures with attributes, discovery and
 specific metadata, relevant for process and interpretation, and
-the processing history. Attributes of variables are defined in section 5.4. 
+the processing history. Attributes of variables are defined in section 5.4.
 Other attributes are part of EOProduct. The structures of the discovery
 metadata of EOProduct define a STAC [STAC] extension. Details
 are described in section 7.
@@ -2076,7 +2076,7 @@ Conditions contain information that has an influence on the measurement,
 but which may be derived from a different internal or external source,
 like meteorological variables or angles. And coordinates provide
 reference between the different variables and the observed subject, in
-particular the location and time. But the semantic objective is not 
+particular the location and time. But the semantic objective is not
 the only driver for grouping strategy.
 
 The following general rules have guided the definition of group
@@ -2117,7 +2117,7 @@ rvt. owi, osw and rvt shall be subgroups of coordinates and of
 measurements though they do not share any of the coordinates.
 
 ·       Generally, suitable variable names shall be chosen, following
-the principle “harmonisation over preservation”. 
+the principle “harmonisation over preservation”.
 
 ·       Avoid deep-structured hierarchies, prefer to have two levels
 of groups for common Sentinel product types.
@@ -2127,8 +2127,8 @@ structure for the new EOPF format, abandoning information in the legacy
 SAFE products that would be “unnecessary/obsolete” in the new EOPF
 format.
 
-The rules do not strictly imply a certain grouping way. Sometimes, two 
-rules lead to different solutions, and only their weight helps to decide. 
+The rules do not strictly imply a certain grouping way. Sometimes, two
+rules lead to different solutions, and only their weight helps to decide.
 But in the end, they provide reasons for a particular choice.
 
 5.1.5     Link to the Legacy SAFE Format  
@@ -2162,7 +2162,7 @@ product instance). (All HTML files are in a zip archive together.)
 
 https://eopf-public.s3.sbg.perf.cloud.ovh.net/index.html
 
-Section 5.4 defines general rules applicable to all variables. 
+Section 5.4 defines general rules applicable to all variables.
 EOPF product attributes are defined in section 7, both for EOPF in
 general and for individual product types.
 
@@ -2275,7 +2275,7 @@ product, while Secondary Header length is 12 bytes. A companion
 annotation file (with fixed packet length of 30 bytes) is also provided.
 
 EOPF S3 L0 product variable names have been extracted from the XSD
-schemas provided with the S3 L0 legacy products. 
+schemas provided with the S3 L0 legacy products.
  
 
 5.3     Groups of Sentinel-1 product types
@@ -2385,16 +2385,16 @@ conditions groups. Each of those group contain series of subgroups
 corresponding to variables related to ocean wind, ocean swell and
 radial_velocity.
 
-:: 
-    
+::
+
    - For ocean wind, the variables are provided for the complete consecutive coverage of the product.
-      *  For EW, IW and SM acquisition modes, this corresponds to the coverage 
+      *  For EW, IW and SM acquisition modes, this corresponds to the coverage
          of the product itself and one single subgroup is provided.
-      *  For WV acquisition mode, this corresponds respectively to the coverage 
-         of the WV1 and WV2 beams, then two subgroups are provided: 
+      *  For WV acquisition mode, this corresponds respectively to the coverage
+         of the WV1 and WV2 beams, then two subgroups are provided:
          one for WV1 and one for WV2.
    - For ocean swell and radial velocity, the variables are provided by consecutive blocks of data acquired with a constant PRF.
-      *  For EW and IW acquisition modes, this corresponds to swaths, and 
+      *  For EW and IW acquisition modes, this corresponds to swaths, and
          there is as many subgroups as the acquisition mode contains swaths.
          The measurement variables have then a specific dimension corresponding
          to the acquired bursts.
@@ -2484,7 +2484,7 @@ Seven subgroups are provided corresponding to:
        s1_iw3_radial_velocity_conditions
 
 
-The structure for EW acquisition is not shown here, but is similar, 
+The structure for EW acquisition is not shown here, but is similar,
 replacing iw1...iw3 by ew1...ew5.
 
 
@@ -2710,9 +2710,9 @@ The dimensions are burst, range, and azimuth:
      -  The burst dimension corresponds to the sub-image considered:
         * For WV acquisition mode, this corresponds to the imagette number
           either acquired in WV1 beam or WV2 beam
-        * For IW and EW modes, this corresponds to the complete acquisition 
+        * For IW and EW modes, this corresponds to the complete acquisition
           in the corresponding swath, this dimension is then one
-        * For SM mode, this corresponds to the complete acquisition, 
+        * For SM mode, this corresponds to the complete acquisition,
           so this dimension is one
 
 .. container::
@@ -2909,7 +2909,7 @@ variables they refer to.
 
    variables
 
-       quality_cross_spectra_imaginary_part(polarisation,burst,angular_bin,wave_number_bin,azimuth,range ) : 
+       quality_cross_spectra_imaginary_part(polarisation,burst,angular_bin,wave_number_bin,azimuth,range ) :
    float32
 
        quality_cross_spectra_real_part(polarisation,burst,angular_bin,wave_number_bin,azimuth,range ) :
@@ -3044,7 +3044,7 @@ variables they refer to.
 5.4     Groups of Sentinel-2 product types
 ##########################################
 
-This section defines group structures for product types 
+This section defines group structures for product types
 of Sentinel-2.
 
 5.4.1     Groups of MSI Level-1C product type
@@ -3076,7 +3076,7 @@ into single 4D variables
 
 The coordinates group has subgroups for the image grids, the meteo grid
 and the angle grid. The coordinates are in meters, with a CRS specified
-as metadata as it is the same for the full product. The meteorological 
+as metadata as it is the same for the full product. The meteorological
 grid is in geographic coordinates.           
 
 The measurements group has subgroups for the three image resolutions
@@ -3140,7 +3140,7 @@ resolution, angles and meteorological data on a tie-point grid coarser
 in across-track resolution, and the “removed” pixels in the overlapping
 area of adjacent cameras. The top-level groups of a Sentinel-3 OLCI
 Level 1B product are those listed above, i.e. coordinates, measurements,
-quality, and conditions. The sub-groups and their variables are 
+quality, and conditions. The sub-groups and their variables are
 explained here.
 
 The main design decisions for Sentinel-3 OLCI L1B are:
@@ -3467,19 +3467,19 @@ protocol type string (typestr) format. The format consists of 3 parts:
 
 ::
 
-    - One character describing the byteorder of the data 
+    - One character describing the byteorder of the data
       ( "<" : li􀂂le-endian; ">" : big-endian; "|" : not-relevant)
-    - One character code giving the basic type of the array 
-      ( "b" : bool (True or False); "i" : integer; "u" : unsigned integer; "f" : floating point; 
+    - One character code giving the basic type of the array
+      ( "b" : bool (True or False); "i" : integer; "u" : unsigned integer; "f" : floating point;
       "c" : complex floating point; "m" : timedelta; "M" : datetime; "S" : string of characters)
     - An integer specifying the number of bytes the type uses.
 
 The byte order MUST be specified. E.g., "<f8" , ">i4" , "\|b1" and "\|S12" are valid data types.
 
-For datetime64 ("M") and timedelta64 ("m") data types, these MUST also include the units 
-within square brackets. A list of valid units and their definitions is provided in : 
+For datetime64 ("M") and timedelta64 ("m") data types, these MUST also include the units
+within square brackets. A list of valid units and their definitions is provided in :
 
-https://numpy.org/doc/stable/reference/arrays.datetime.html#arrays-dtypes-dateunits 
+https://numpy.org/doc/stable/reference/arrays.datetime.html#arrays-dtypes-dateunits
 
 
 The most adequate data type with the least storage size shall be
@@ -3514,7 +3514,7 @@ For variables that represent flag-masks, the data type shall be an unsigned inte
 type sufficient to distinguish the different values. Up to 8 binary
 masks can be represented by an uint8. The same for a multi-valued flag-mask
 that shall distinguish up to 255 values. For more combined flag-masks or
-values, a larger integer type is required. See the example 
+values, a larger integer type is required. See the example
 of quality_flags in OLCI L1B product type.
 
 Another example of a multi-valued flag-mask with the flag_values attribute
@@ -3586,10 +3586,10 @@ Table 6‑4: Variable attributes for EOPF products, taken from CF
      - identifies coordinate variables (of geophysical variables)
    * - dimensions
      - optional
-     - identifies the dimensions of the array  
-   * - dtype 
+     - identifies the dimensions of the array
+   * - dtype
      - optional
-     - numerical type of the variable data 
+     - numerical type of the variable data
 
  
 
@@ -3608,25 +3608,25 @@ The fill_value must be of the same data type as the masked variable data.
 The NaN is not accepted in EOPF products, for the sake of code reliability.
 
 The **masking function** uses the following variable attributes:
-"valid_min", "valid_max" and "fill_value". 
+"valid_min", "valid_max" and "fill_value".
 valid_min or valid_max (or both) is mandatory to use the masking function.
-The mask is automatically determined from the dtype and these attributes. 
+The mask is automatically determined from the dtype and these attributes.
 The mask is applicable only if at least valid_min or valid_max is provided.
 If the fill_value is provided, it is used; if not, the python numpy.ma default fill_value is used.
 The masking operation is automatically applied if at least one of the 3 attributes is provided.
-The valid_min and valid_max are used only to select the stored valid/unvalid data, 
+The valid_min and valid_max are used only to select the stored valid/unvalid data,
 so their dtype is converted into the dtype of the stored variable to perform the test.
 
 https://cfconventions.org/Data/cf-conventions/cf-conventions-1.7/build/ch02s05.html
 
-The stored array values equal to fill_value are automatically masked by default. 
-The use of NaN is not allowed, as recommanded by Numpy.
+The stored array values equal to fill_value are automatically masked by default.
+The use of NaN is not allowed, as recommended by Numpy.
 The mask and unmask operations follows the dask.ma module.
 
 The **scaling function** uses the “scale_factor” and “add_offset” variable attributes.
 The “scale_factor” or “add_offset” (or both) is mandatory to use the scaling function.
-The scaling operation is automatically applied if scale_factor or add_offset is provided, 
-with the formula stored_values * scale_factor + add_offset. 
+The scaling operation is automatically applied if scale_factor or add_offset is provided,
+with the formula stored_values * scale_factor + add_offset.
 If add_offset is missing, it is set to uint(0). If scale_factor is missing, it is set to uint(1).
 Note that the “dtype” variable attribute gives the data type of the stored variable.
 After the automatic scaling application, the resulting dtype might be different.
@@ -3634,12 +3634,12 @@ After the automatic scaling application, the resulting dtype might be different.
 An example (from OLCI L1B product type) of a variable with its attributes is:
 
 ::
-  
+
            uint8 oa08_radiance(rows, columns)
                    fill_value = 65535US
                    add_offset = 0.0f
                    coordinates = "latitude longitude"
-                   dimensions = "rows columns" 
+                   dimensions = "rows columns"
                    long_name = "TOA radiance for OLCI acquisition band 08"
                    short_name = "oa08_radiance"
                    scale_factor = 0.00876539f
@@ -3648,7 +3648,7 @@ An example (from OLCI L1B product type) of a variable with its attributes is:
                    valid_min = 0US
                    dtype = "<u2"
 
-\ 
+\
 
 6.5     Dimensions and Coordinates
 ##################################
@@ -3665,7 +3665,7 @@ latitude-longitude, y-x, or however the dimensions of a 2D grid are
 named. This example also shows how coordinates of an irregular
 (non-projected) grid are specified. The coordinates attribute contains a
 list of coordinate variable names. These variables have some or all dimensions of
-the measurement variable. 
+the measurement variable.
 
 Latitude, longitude, and altitude provide the spatial reference for each
 pixel of the measurement variable. The time can provide a
@@ -3675,7 +3675,7 @@ be found in [CF].
 
 If a product is projected to some regular grid then the representation
 of latitude and longitude of each pixel is not required as it can be
-computed from the CRS, provided in the product metadata. 
+computed from the CRS, provided in the product metadata.
 This applies to Sentinel-2 MSI L1C and L2A.
 
 Unless specified differently for a particular product type, coordinates
@@ -3820,7 +3820,7 @@ Table 6‑6-3: Chunk sizes of Sentinel-2 MSI Level-1C products
 
 
  
-Dimensions and chunking sizes for Sentinel-2 Level 2A are identical 
+Dimensions and chunking sizes for Sentinel-2 Level 2A are identical
 to the L1C ones.
 
 6.6.4     Dimensions and chunk sizes of Sentinel-3 products
@@ -3876,7 +3876,7 @@ Table 6‑6-4-a: Chunk sizes of Sentinel-3 OLCI Level-1 EFR products
      - 3700
      - 0
 
-\ 
+\
 
 Table 6‑6-4-b shows the same for S3OLCERR. The reduced resolution product
 is usually half an orbit long. It has a coarser resolution and has e.g.
@@ -4122,7 +4122,7 @@ Table 6‑6-4-e: Chunk sizes of Sentinel-3 SYN Level 2 products
      - 122
      - 0
 
-\ 
+\
 
 **********************************************
 7      Metadata Representation in EOPF Product
@@ -4223,8 +4223,8 @@ by EOPF conventions
 ·       EO - elements defined in the EOPF extension as optional but of
 common use
 
-·       ER - elements defined in the EOPF extension which are 
-mandatory 
+·       ER - elements defined in the EOPF extension which are
+mandatory
 
 ·       ES - elements defined in the EOPF extension which are
 sensor-specific (they are then mandatory for the specific sensor)
@@ -4310,9 +4310,9 @@ All extensions to the standard that are used in the metadata element
 require to be listed in the **stac_extensions** field. An extension is added
 by listing the URL of the extension schema.
 
-The **geometry** field can be set to null if **bbox** is sufficient 
-to describe product location. The **bbox** field is provided only if 
-**geometry** is null. 
+The **geometry** field can be set to null if **bbox** is sufficient
+to describe product location. The **bbox** field is provided only if
+**geometry** is null.
 
 **geometry** must follow the GeoJSON definition of geometry
 objects (https://datatracker.ietf.org/doc/html/rfc7946#section-3.1). For
@@ -4348,7 +4348,7 @@ if the geometry field is set to null. Its content must follow the
 GeoJSON definition for a bounding box
 (\ https://datatracker.ietf.org/doc/html/rfc7946#section-5\ ). A
 bounding box consists of four values that represent the south-west
-corner (lon/lat) followed by the north-east corner (lon/lat). 
+corner (lon/lat) followed by the north-east corner (lon/lat).
 Here is an example:
  
 
@@ -4492,7 +4492,7 @@ instead use the EOPF extension definition, as this is more versatile.
 The **eopf:resolutions** list allows to provide ground-resolution values
 for each named raster contained in the data.
 
-7.1.2.3       EOPF STAC Extension 
+7.1.2.3       EOPF STAC Extension
 =================================
 
 Following the standard and recommendations of the STAC specification, an
@@ -4528,7 +4528,7 @@ Information on pixel flagging statistics is stored in the field
 **pixel_classification**. This field contains a list of classification
 structures. In case of multiple rasters,
 this list shall contain only the classifications for the
-finest resolution data. 
+finest resolution data.
 
 Table 7‑1-2-3-a: STAC EOPF extension attributes of the image_size structure
 
@@ -4628,8 +4628,8 @@ If missing and needed, other fields can be added.
 
 The storage format in this section is not restricted to the STAC
 standard, nevertheless a similar structure and a JSON based storage
-format is used to implement a homogenous data structure.
-These metadata are grouped inside **other_metadata** structure at the same 
+format is used to implement a homogeneous data structure.
+These metadata are grouped inside **other_metadata** structure at the same
 level as **discovery_metadata** in the EOPF product.
 
 Table 7-1-3-a: Additional metadata attributes
@@ -4753,7 +4753,7 @@ Table 7-1-3-b: data_information structure
      - 64
      - number of columns between across track tie points
      - EO
-  
+
 
 **data_information** contains various statistics, sizes, and conditions of
 the acquisition or data that are not required to be discovery
@@ -4831,7 +4831,7 @@ spectral_response step and values allow to store a spectral response
 function with regular sampling interval. The physical unit of these values
 has to match the definition of the band_description class.
 It is more complete than the STAC EO extension.
-It also provides attributes concerning the spectral sensor. 
+It also provides attributes concerning the spectral sensor.
 
 
 Table 7-1-3-d: orbit_ephemeris structure
@@ -4925,7 +4925,7 @@ Table 7-1-3-f: product_unit structure
 
  
 **product_unit** is a sensor specific structure that specifies parameters
-of the processing frame. 
+of the processing frame.
 
 Table 7-1-3-g: meteo structure
 
@@ -4961,11 +4961,11 @@ and it increases like the number of missing files for interpolation.
 7.1.4     Processing History
 ****************************
 
-Although the **discovery_metadata** already provide the software identification 
+Although the **discovery_metadata** already provide the software identification
 used to produce the EOPF data object, the list of ancillary and auxiliary input data
 data files is also necessary, therefore
 the metadata of EOPF products can contain the complete **history** of the
-main processing steps that have been applied to the data after acquisition. 
+main processing steps that have been applied to the data after acquisition.
 For each step, the information that can be provided is
 
 ·       step type or level, software and version, organisation,
@@ -5055,9 +5055,9 @@ processing chain.
 
 No discovery attribute and no processing history are really necessary
 for L0 data as these data sets are not foreseen to be distributed to
-users. However, the single-scalar variables (dimension “one”) are now 
-placed into the "other_metadata" and the basic "discovery_metadata" 
-are present. 
+users. However, the single-scalar variables (dimension “one”) are now
+placed into the "other_metadata" and the basic "discovery_metadata"
+are present.
 
 **Sentinel-2**
 
@@ -5071,7 +5071,7 @@ The radiometric offset for each spectral band is available in the
 variable “add_offset” attribute.
 
 The used DEM, GRI, IERS, ECMWF and CAMS file names are available in the
-processing history., as well as the 
+processing history., as well as the
 
 ·       used snow climatology map file name
 
@@ -5094,7 +5094,7 @@ are given in the attribute name.
 
 OLCI and SLSTR product items contain the common EOPF STAC attributes
 including some mission-specific discovery metadata attributes, other
-metadata with band characteristics, detectors temperatures and orbit information, 
+metadata with band characteristics, detectors temperatures and orbit information,
 and a processing history with all auxiliary and input files and steps to
 generate the product.
 

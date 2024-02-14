@@ -26,7 +26,7 @@ Before starting, define the necessary import and variables:
    # Edit the following path
    PATH_TO_YOUR_CONFIG_FILES  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'source', 'quickstart', 'demo'))
 
-|br| **Remark:** :py:class:`~eopf.config.config.EOConfiguration` is called a **singleton**: it means that it can only be instanciated once
+|br| **Remark:** :py:class:`~eopf.config.config.EOConfiguration` is called a **singleton**: it means that it can only be instantiated once
 during the entire application.
 
 Create/edit your configuration files
@@ -36,7 +36,7 @@ Default configuration file
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Before using features of eopf-cpm, you'll need to define several parameters in a configuration file.
-Here are some examples of parameters you can find in a configuation file:
+Here are some examples of parameters you can find in a configuration file:
 
 - General information concerning your application
 - Logging folder and level (:ref:`logging`)
@@ -242,7 +242,7 @@ When you create or use a processor, you will need to input several parameters to
 all needed parameters are available in one of your configuration files, you can register, at the beginning of your code at import level,
 the parameters that need to be defined in the configuration file.
 
-For example, with the following lines in your Python code, you request parameter ``band_name`` to be defined in the configuation file :
+For example, with the following lines in your Python code, you request parameter ``band_name`` to be defined in the configuration file :
 
 .. jupyter-execute::
 

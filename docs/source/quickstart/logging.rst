@@ -55,7 +55,7 @@ eopf-cpm provides a default logging configuration that you can find on path ``<e
 This default configuration is given as an example and can be used for developing purposes (you are free to modify and extend it as you please).
 However, it shall not be used in operational environment (as it just displays the log to *stdout*).
 
-By default, the EOLogging (singleton that you will instanciate in your code to set the logging configuration) will call
+By default, the EOLogging (singleton that you will instantiate in your code to set the logging configuration) will call
 :py:meth:`~eopf.logging.log.EOLogging.get_default_cfg_dir` in order to search for available configurations files with ``.json`` or ``.yaml`` extensions.
 The default folder is ``<eopf_cpm_install_folder>/logging/conf/``.
 

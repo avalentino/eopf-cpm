@@ -151,7 +151,7 @@ spelling_lang = "en_GB"
 spelling_verbose = True
 spelling_warning = False
 spelling_word_list_filename = ["spelling-wordlist.txt"]
-
+spelling_exclude_patterns = ["PSFDjan2024.rst"]
 
 # CAUTION - You need to update these variables if EOPF-CPM is updated
 # Sphinx variables for .rst files

@@ -158,6 +158,7 @@ class EOSafeStore(EOProductStore):
                     config_accessor_path = join_eo_path_optional(config_accessor_path, accessor_path)
                 # We should catch Key Error, and throw if the object isn't found in any of the accessor
                 try:
+                    breakpoint()
                     accessed_object = accessor[config_accessor_path]
                     map_updated_object = self._apply_mapping_properties(accessed_object, config, key)
                     eo_obj_list.append(map_updated_object)
@@ -961,6 +962,7 @@ class SafeMappingManager:
         return self._add_accessor(accessor_file, item_format, accessor_config_id, accessor_config, accessor_optional)
 
     def _read_product_mapping(self) -> None:
+        breakpoint()
         """Read mapping from the mapping factory and fill _config_mapping from it."""
         if self._fs_map_access is None:
             raise StoreNotOpenError("Store must be open before access to it")
@@ -977,7 +979,7 @@ class SafeMappingManager:
         json_data = self._mapping_factory.get_mapping(top_level)
         json_config_list = json_data["data_mapping"]
         for config in json_config_list:
-            if config[self.CONFIG_FORMAT] != "misc":
+            if config[self.CONFIG_FORMAT] != "coordinates":
                 self._add_data_mapping(config[self.CONFIG_TARGET], config, json_data)
         self._product_type = json_data[self._mapping_factory.RECO][self._mapping_factory.TYPE_RECO]
         self._chunk_sizes = json_data.get(self.CHUNKING_PART, None)

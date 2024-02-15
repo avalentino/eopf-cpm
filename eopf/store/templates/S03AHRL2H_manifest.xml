@@ -541,17 +541,17 @@
             <ns1:familyName>Not Available</ns1:familyName>
             <ns1:number>Not Available</ns1:number>
             <ns1:instrument>Not Available<ns1:familyName abbreviation="{{ PRODUCT['stac_discovery']['properties']['instrument'] }}">Not Available</ns1:familyName>
-              <ns1:mode identifier="EO">{{ PRODUCT['stac_discovery']['properties']['eopf:product']['instrument_mode'] }}</ns1:mode>
+              <ns1:mode identifier="EO">{{ PRODUCT['stac_discovery']['properties']['eopf:instrument_mode'] }}</ns1:mode>
             </ns1:instrument>
           </ns1:platform>
         </xmlData>
       </metadataWrap>
     </metadataObject>
-    <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="General Product Information">Not Available<xmlData>Not Available<ns2:generalProductInformation>Not Available<ns2:productName>{{ PRODUCT['stac_discovery']['properties']['eopf:product']['name'] }}</ns2:productName>
-            <ns2:productType>{{ PRODUCT['stac_discovery']['properties']['eopf:product']['type'] }}</ns2:productType>
-            <ns2:timeliness>{{ PRODUCT['stac_discovery']['properties']['eopf:product']['timeliness'] }}</ns2:timeliness>
-            <ns2:baselineCollection>{{ PRODUCT['stac_discovery']['properties']['eopf:product']['collection'] }}</ns2:baselineCollection>
-            <ns2:processingBaseline>{{ PRODUCT['stac_discovery']['properties']['eopf:product']['processing_baseline'] }}</ns2:processingBaseline>
+    <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="General Product Information">Not Available<xmlData>Not Available<ns2:generalProductInformation>Not Available<ns2:productName>{{ PRODUCT['stac_discovery']['id'] }}</ns2:productName>
+            <ns2:productType>{{ PRODUCT['stac_discovery']['properties']['eopf:type'] }}</ns2:productType>
+            <ns2:timeliness>{{ PRODUCT['stac_discovery']['properties']['eopf:timeline'] }}</ns2:timeliness>
+            <ns2:baselineCollection>{{ PRODUCT['stac_discovery']['collection'] }}</ns2:baselineCollection>
+            <ns2:processingBaseline>{{ PRODUCT['stac_discovery']['properties']['eopf:baseline'] }}</ns2:processingBaseline>
             <ns2:creationTime>{{ PRODUCT['stac_discovery']['properties']['created'][:-1].replace('-','').replace(':','') }}</ns2:creationTime>
             <ns2:productSize>Not Available</ns2:productSize>
             <ns2:dumpInformation>Not Available<ns2:granuleNumber>Not Available</ns2:granuleNumber>
@@ -569,10 +569,10 @@
         </xmlData>
       </metadataWrap>
     </metadataObject>
-    <metadataObject ID="measurementOrbitReference" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Orbit Reference">Not Available<xmlData>Not Available<ns1:orbitReference>Not Available<ns1:orbitNumber groundTrackDirection="{{ PRODUCT['stac_discovery']['properties']['eopf:product']['ground_track_direction'] }}" type="{{ PRODUCT['other_metadata']['orbit_reference']['type'] }}">{{ PRODUCT['properties']['eopf:product']['absolute_orbit_number'] }}</ns1:orbitNumber>
-            <ns1:orbitNumber groundTrackDirection="ascending" type="{{ PRODUCT['other_metadata']['orbit_reference']['type'] }}">{{ PRODUCT['stac_discovery']['properties']['eopf:product']['absolute_orbit_number'] }}</ns1:orbitNumber>
-            <ns1:relativeOrbitNumber groundTrackDirection="ascending" type="start">{{ PRODUCT['stac_discovery']['properties']['eopf:product']['relative_orbit_number'] }}</ns1:relativeOrbitNumber>
-            <ns1:relativeOrbitNumber groundTrackDirection="ascending" type="stop">{{ PRODUCT['stac_discovery']['properties']['eopf:product']['relative_orbit_number'] }}</ns1:relativeOrbitNumber>
+    <metadataObject ID="measurementOrbitReference" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Orbit Reference">Not Available<xmlData>Not Available<ns1:orbitReference>Not Available<ns1:orbitNumber groundTrackDirection="{{ PRODUCT['stac_discovery']['properties']['sat:orbit_state'] }}" type="{{ PRODUCT['other_metadata']['orbit_reference']['type'] }}">{{ PRODUCT['stac_discovery']['properties']['sat:absolute_orbit'] }}</ns1:orbitNumber>
+            <ns1:orbitNumber groundTrackDirection="ascending" type="{{ PRODUCT['other_metadata']['orbit_reference']['type'] }}">{{ PRODUCT['stac_discovery']['properties']['sat:absolute_orbit'] }}</ns1:orbitNumber>
+            <ns1:relativeOrbitNumber groundTrackDirection="ascending" type="start">{{ PRODUCT['stac_discovery']['properties']['sat:relative_orbit'] }}</ns1:relativeOrbitNumber>
+            <ns1:relativeOrbitNumber groundTrackDirection="ascending" type="stop">{{ PRODUCT['stac_discovery']['properties']['sat:relative_orbit'] }}</ns1:relativeOrbitNumber>
             <ns1:passNumber groundTrackDirection="ascending" type="start">{{ PRODUCT['other_metadata']['orbit_reference']['absolute_pass_number'] }}</ns1:passNumber>
             <ns1:passNumber groundTrackDirection="ascending" type="stop">{{ PRODUCT['other_metadata']['orbit_reference']['absolute_pass_number'] }}</ns1:passNumber>
             <ns1:relativePassNumber groundTrackDirection="ascending" type="start">{{ PRODUCT['other_metadata']['orbit_reference']['relative_pass_number'] }}</ns1:relativePassNumber>

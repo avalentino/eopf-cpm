@@ -8,7 +8,7 @@ class EOBreakPointParser(EOTriggeringKeyParser):
     """breakpoints section Parser"""
 
     KEY = "breakpoints"
-    MANDATORY_KEYS = ("break_mode", "related_unit", "storage_dict")
+    MANDATORY_KEYS = ("break_mode", "related_step_name", "storage_dict")
     OPTIONAL_KEYS = ()
     OPTIONAL = True
     DEFAULT: dict[str, Any] = {}
@@ -28,7 +28,7 @@ class EOBreakPointParser(EOTriggeringKeyParser):
         }
 
         return {
-            "related_unit": data_to_parse.get("related_unit", ""),
+            "related_step_name": data_to_parse.get("related_step_name", ""),
             "break_mode": BreakMode(data_to_parse.get("break_mode")),
             "storage_dict": storage_dict,
         }, errors
@@ -36,5 +36,5 @@ class EOBreakPointParser(EOTriggeringKeyParser):
     def parse(self, data_to_parse: Any, **kwargs: Any) -> Any:
         result = {}
         for bp in super().parse(data_to_parse, **kwargs):
-            result[bp.pop("related_unit")] = bp
+            result[bp.pop("related_step_name")] = bp
         return result

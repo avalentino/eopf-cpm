@@ -86,7 +86,8 @@ def test_cli_trigger(TRIGGER_JSON_FILE_FILLED, args, match_output):
     runner = CliRunner()
     with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value={"out": init_product("")}):
         with mock.patch(
-            "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list", return_value=["in1"]
+            "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
+            return_value=["in1"],
         ):
             r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_JSON_FILE_FILLED]))
 
@@ -220,7 +221,9 @@ def test_web_trigger(client, TRIGGER_JSON_FILE_FILLED):
     ],
 )
 def test_extract_payload(trigger_class, payload):
-    (general_config, processing_unit, io_config, ctx, log_conf, config) = trigger_class.extract_from_payload(payload)
+    (general_config, processing_unit, io_config, ctx, log_conf, config, secrets) = trigger_class.extract_from_payload(
+        payload,
+    )
     if isinstance(payload["workflow"], list):
         units_classes, parameters = zip(
             *[(unit["processing_unit"], unit.get("parameters", {})) for unit in payload["workflow"]],
@@ -231,7 +234,7 @@ def test_extract_payload(trigger_class, payload):
         )
     else:
         assert processing_unit.workflow[0].processing_unit.__class__.__name__ == payload["workflow"].get(
-            "processing_unit"
+            "processing_unit",
         )
         assert processing_unit.workflow[0].parameters == payload["workflow"].get("parameters", {})
     inputs_products_data = payload["I/O"].get("input_products")
@@ -255,7 +258,8 @@ def test_extract_payload(trigger_class, payload):
         output_store_driver == EOStoreFactory.get_product_stores_available()[output_product_data[0].get("store_type")]
     )
     assert io_config["output_products"][0]["store_params"] == payload["I/O"].get("output_products", {})[0].get(
-        "store_params", {}
+        "store_params",
+        {},
     )
 
     assert isinstance(ctx, DaskContext)

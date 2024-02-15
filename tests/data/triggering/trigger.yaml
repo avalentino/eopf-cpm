@@ -3,7 +3,7 @@ general_configuration:
   logging:
     level: DEBUG
 breakpoints:
-- related_unit: test_abstract_processor
+- related_step_name: test_abstract_processor
   break_mode: FORCE_WRITE
   storage_dict:
     out:

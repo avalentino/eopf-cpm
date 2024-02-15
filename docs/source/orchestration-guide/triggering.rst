@@ -115,15 +115,26 @@ store_params:
     .. code-block:: yaml
     ---
     store_params:
-    secret_type[Optional]: config/env_vars/flat
-    s3_alias[if secret_type == config]: "<alias to find in secrets.json>"
-    storage_options[ if secret_type != config ]:
-        key: "<env_var_key if env_vars>/<key_value>"
-        secret: "<env_var_secret if env_vars>/<secret_value>"
-        client_kwargs:
-            endpoint_url: "<env_var_endpointurl if env_vars>/<endpoint_url_value>"
-            region_name: "<env_var_region_name if env_vars>/<region_name_value>"
-
+        # s3 params taken from the common secret, see EOConfiguration().secrets
+        s3_secret_alias : <alias>
+    # or
+    store_params:
+    # storage options taken from env vars
+    - storage_options :
+      - key : $S3_KEY
+        secret : $S3_SECRET
+        client_kwargs :
+        - endpoint_url : $S3_URL
+          region_name : $S3_REGION
+    # or
+    store_params:
+    # storage options directly in the payload ( not recommended )
+    - storage_options :
+      - key : <key>
+        secret : <secret>
+        client_kwargs :
+        - endpoint_url : <url>
+          region_name : <region>
 
 general_configuration:
     (``optional``) Add configuration elements to the EOConfiguration to configure the software behaviour.

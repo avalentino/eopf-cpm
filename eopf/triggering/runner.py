@@ -19,6 +19,7 @@ from eopf.triggering.parsers.general import EOProcessParser, parse_store_params
 from eopf.triggering.parsers.general_configuration import EOGeneralConfigurationParser
 from eopf.triggering.parsers.io import EOIOParser, PathType
 from eopf.triggering.parsers.logging import EOLoggingConfParser
+from eopf.triggering.parsers.secrets import EOSecretConfParser
 from eopf.triggering.parsers.workflow import (
     EOProcessorWorkFlow,
     EOTriggerWorkflowParser,
@@ -62,6 +63,12 @@ class EORunner(ABC):
         # register the provided configuration files
         for conf in config:
             EOConfiguration().load_file(conf)
+        # load secret files
+        result = EOProcessParser(EOSecretConfParser).parse(payload)
+        secret_files = result["secret"]
+        # register the provided secret files
+        for sec in secret_files:
+            EOConfiguration().load_secret_file(sec)
         # load the general config that will overload any configuration files
         result = EOProcessParser(EOGeneralConfigurationParser).parse(payload)
         general_config = result["general_configuration"]
@@ -96,24 +103,24 @@ class EORunner(ABC):
             if requested_input not in inputs_io_products:
                 raise TriggerInvalidWorkflow(
                     f"{requested_input} input is requested for {units_requesting}"
-                    f" but is not available in I/O configuration"
+                    f" but is not available in I/O configuration",
                 )
         for requested_adf, units_requesting in processing_workflow.requested_io_adfs.items():
             if requested_adf not in inputs_io_adfs:
                 raise TriggerInvalidWorkflow(
                     f"{requested_adf} adf input is requested for {units_requesting}"
-                    f" but is not available in I/O adf configuration"
+                    f" but is not available in I/O adf configuration",
                 )
         for requested_output, units_requesting in processing_workflow.requested_io_outputs.items():
             if requested_output not in output_io_products:
                 raise TriggerInvalidWorkflow(
                     f"{requested_output} output is requested for {units_requesting}"
-                    f" but is not available in I/O configuration"
+                    f" but is not available in I/O configuration",
                 )
             if len(units_requesting) > 1 and output_io_products[requested_output]["type"] != PathType.Folder:
                 raise TriggerInvalidWorkflow(
                     f"{requested_output} output is requested multiple times for {units_requesting}"
-                    f" but is not a folder type"
+                    f" but is not a folder type",
                 )
 
         # verify conf
@@ -156,7 +163,8 @@ class EORunner(ABC):
                 if output_io_param["type"] == PathType.Folder:
                     if EOConfiguration().triggering__use_default_filename:
                         path = os.path.join(
-                            output_io_param["path"], eoproduct.get_default_file_name_no_extension() + store.EXTENSION
+                            output_io_param["path"],
+                            eoproduct.get_default_file_name_no_extension() + store.EXTENSION,
                         )
                     else:
                         path = os.path.join(output_io_param["path"], eoproduct.name)
@@ -177,7 +185,7 @@ class EORunner(ABC):
     @staticmethod
     def extract_from_payload(
         payload: dict[str, Any],
-    ) -> tuple[dict[str, Any], EOProcessorWorkFlow, dict[str, Any], DaskContext, list[str], list[str]]:
+    ) -> tuple[dict[str, Any], EOProcessorWorkFlow, dict[str, Any], DaskContext, list[str], list[str], list[str]]:
         """Retrieve all the information from the given payload
 
         the payload should have this keys:
@@ -203,6 +211,9 @@ class EORunner(ABC):
         # first load the config
         result = EOProcessParser(EOConfigConfParser).parse(payload)
         config = result["config"]
+        # secrets
+        result = EOProcessParser(EOSecretConfParser).parse(payload)
+        secret = result["secret"]
         # first load the config
         result = EOProcessParser(EOGeneralConfigurationParser).parse(payload)
         general_config = result["general_configuration"]
@@ -222,4 +233,5 @@ class EORunner(ABC):
             dask_context,
             logging_config,
             config,
+            secret,
         )

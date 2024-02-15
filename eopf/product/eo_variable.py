@@ -255,12 +255,13 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     def write(self) -> None:
         if EOConfiguration().has_value("dask__export_graphs"):
-            folder = EOConfiguration().dask_context__export_graphs
+            folder = EOConfiguration().dask__export_graphs
             print(f"Exporting graph to {folder}")
             self.data.visualize(
                 filename=os.path.join(
-                    folder, self.product.name + "_ " + self.path.replace(os.sep, "__") + "_" + self.name + ".svg"
-                )
+                    folder,
+                    self.product.name + "_ " + self.path.replace(os.sep, "__") + "_" + self.name + ".svg",
+                ),
             )
         super().write()
 

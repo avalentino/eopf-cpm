@@ -275,9 +275,11 @@ class EOProduct(EOGroup):
         product_type: str = self.product_type
         # get the properties attribute dict
         attributes_dict: dict[str, Any] = self.attrs
-        if "properties" not in attributes_dict:
-            raise StoreMissingAttr("Missing [properties] in attributes")
-        attributes_dict_properties = attributes_dict["properties"]
+        if "stac_discovery" not in attributes_dict:
+            raise StoreMissingAttr("Missing [stac_discovery] in attributes")
+        if "properties" not in attributes_dict["stac_discovery"]:
+            raise StoreMissingAttr("Missing [properties] in attributes[stac_discovery]")
+        attributes_dict_properties = attributes_dict["stac_discovery"]["properties"]
         for attrib in _req_attr_in_properties:
             if attrib not in attributes_dict_properties:
                 raise StoreMissingAttr(

@@ -1,0 +1,137 @@
+---
+# general configuration will populate the EOConfiguration dictionary,
+# The priority policy of parameters is this one :
+# config_files > general_configuration > env variables starting with EOPF_
+general_configuration:
+  logging:
+    level: DEBUG
+  # setup a basic logging configuration
+  triggering__use_basic_logging: true
+  # Wait before stopping the dask cluster, usefull for localCluster to access the dashboard
+  triggering__wait_before_exit: 90
+  # Export the dask graph for variables at writing time
+  dask__export_graphs: ./graphs/
+# breakpoints: activate intermediate data dump
+# WRITE mode : write the entire outputs EOProducts of the ProcessingUnit in the zarr associated storage
+# FORCE_WRITE mode : Same as WRITE but overload existing breakpoint
+# RETRIEVE mode: replace the computed output of the ProcessingUnit by a disc read product
+# SKIP mode: do nothing
+breakpoints:
+- related_step_name: example_processor_1
+  break_mode: WRITE
+  storage_dict:
+    # Will write the "out" output of the processing unit to this storage
+    out:
+      storage: breakpoint.zarr
+      store_params:
+      # s3 params taken from the secret files, see EOConfiguration().secrets
+      - s3_secret_alias : common
+- related_step_name: example_processor_2
+  break_mode: WRITE
+  storage_dict:
+    # Will write the "out" output of the processing unit to this storage
+    out:
+      storage: breakpoint_2.zarr
+      store_params:
+      # storage options taken from env vars
+      - storage_options :
+        - key : $S3_KEY
+          secret : $S3_SECRET
+          client_kwargs :
+          - endpoint_url : $S3_URL
+            region_name : $S3_REGION
+workflow:
+- name: example_processor_1
+  # Activate or not this unit, if not active its outputs will not be available
+  active : true
+  # python module to import from
+  module: example_module_1
+  processing_unit: ExampleUnit_1
+  # input products IDs
+  inputs:
+    # "processing_unit_input_name" : "I/O input id" | "source_processing_unit_name.outputname"
+    in: OLCI
+  adfs:
+    # ADFS I/O Id
+    dem: DEM
+  # Any parameters to pass to the **kwargs of the ProcessingUnit
+  parameters:
+    value: 0.5
+    variable_path: "/measurements/stuff"
+    variable_name: stiff
+    shape:
+    - 1500
+- active: true
+  module: example_module_2
+  processing_unit: ExampleUnit_1
+  name: example_processor_2
+  inputs:
+    # in this example we put in input the previous output of the other ProcessingUnit
+    in: example_processor_1.out
+  adfs:
+    dem: DEM
+  # outputs : Optional , will write the designated outputs using the I/O output Id
+  outputs:
+    # "processing_unit_output_name" : "I/O output id"
+    out: output
+  # Any parameters to pass to the **kwargs of the ProcessingUnit
+  parameters:
+    value: 0.7
+    variable_path: "/measurements/stiff"
+    variable_name: stiff
+    shape:
+    - 500
+    - 400
+# I/O section describe all I/O parameters
+I/O:
+  # input products descriptions and access parameters
+  input_products:
+  - id: OLCI
+    path: zip::/mnt/1TERA/EOPF/Test_data_unit/S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip
+    store_type: safe
+    store_params:
+      # storage options directly in the payload ( not recommended )
+      - storage_options :
+        - key : <key>
+          secret : <secret>
+          client_kwargs :
+          - endpoint_url : <url>
+            region_name : <region>
+  # Adf inputs, will not be opened by the triggering, the infos are just passed to the ProcessingUnit
+  adfs:
+  - id: DEM
+    path: zip::/mnt/1TERA/EOPF/ADFS/DEM.zarr
+    store_params: {}
+  # Outputs descriptors
+  output_products:
+  - id: output
+    path: output.zarr
+    # Type can be filename or folder, in case of folder the product naming will depends on the triggering__use_default_filename EOConfiguration
+    type: filename
+    # The store type to use
+    store_type: zarr
+    # Any access parameters
+    store_params: {}
+  - id: outputs
+    path: "./finals/"
+    type: folder
+    store_type: zarr
+    store_params: {}
+# Dask context configuration, see eopf.daskconfig.dask_context_manager
+dask_context:
+  cluster_type: local
+  cluster_config:
+    n_workers : 6
+    threads_per_worker : 1
+  client_config: {}
+  # Activate the report file writing in this file
+  performance_report_file: report.html
+# Any logging file(s) to load to the EOLogging facility
+logging:
+  - "$EOPF_ROOT/eopf-cpm/eopf/logging/conf/default.json"
+# Any config file(s) to load to the EOConfiguration facility, general_configuration and env variables will overload them
+config:
+  - "$EOPF_ROOT/eopf-cpm/eopf/config/default/eopf.toml"
+# Any secret files to be loaded in the secrets dictionary of EOConfiguration
+secret:
+  - "$EOPF_CONFIG/secrets/common.json"

@@ -1,6 +1,7 @@
+import os.path
 from typing import Any
 
-from .general import EOTriggeringKeyParser
+from eopf.triggering.parsers.general import EOTriggeringKeyParser
 
 
 class EOLoggingConfParser(EOTriggeringKeyParser):
@@ -14,7 +15,7 @@ class EOLoggingConfParser(EOTriggeringKeyParser):
             return self.DEFAULT, []
         if not isinstance(data_to_parse, str):
             return self.DEFAULT, [f"logging misconfigured, should be a str, but is {type(data_to_parse)}"]
-        return data_to_parse, []
+        return os.path.expandvars(data_to_parse), []
 
     def parse(self, data_to_parse: Any, **kwargs: Any) -> dict[str, Any]:
         data = super().parse(data_to_parse, **kwargs)

@@ -4414,15 +4414,15 @@ Table 7‑1-2-2: STAC properties and EOPF extension
      - ISO 8601 date
      - SO
    * - platform
-     - SENTINEL-3B
+     - sentinel-3b
      - required field to be set
      - SR
    * - instrument
-     - SLSTR
+     - slstr
      - required field to be set
      - SR
    * - mission
-     - SENTINEL-3
+     - sentinel-3
      - STAC mission key
      - SO
    * - providers

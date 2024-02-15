@@ -81,7 +81,7 @@
       <tr>
          <td>Optimization for Cloud environment</td>
          <td style="background-color:darkgreen">Native</td>
-         <td style="background-color:darkorange">Leagcy format upgrade</td>
+         <td style="background-color:darkorange">Legacy format upgrade</td>
       </tr>
        <tr>
          <td>Streaming</td>

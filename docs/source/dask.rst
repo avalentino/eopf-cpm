@@ -45,7 +45,7 @@ How to configure a Dask Cluster ?
 You can configure your Dask cluster context in different ways:
 
 #. You can use eopf-cpm method :py:meth:`~eopf.daskconfig.dask_utils.init_from_eo_configuration`
-   in dask_utils: this method will instantiate a DaskContext using the Dask parameters available in EOConfiguration.
+   in :py:class:`~eopf.daskconfig.dask_utils`: this method will instantiate a DaskContext using the Dask parameters available in EOConfiguration.
    This method is best suited if you want to easily switch from one context to another (e.g. from a local cluster to a remote cluster): in this case you just need to load the EOconfiguration adapted to your needs.
 
 #. Another way is to manually instantiate an eopf-cpm :py:class:`~eopf.daskconfig.dask_context_manager.DaskContext`.
@@ -133,6 +133,9 @@ To manually instantiate a Dask context, use the following snippet:
         # print the gateway available options
         print(d.cluster.gateway.cluster_options())
 
+
+**Remark:** There are no specific limitations concerning the type of Dask cluster you can setup  in the
+frame of eopf-cpm (local, Kubernetes, Slurm,...)
 
 .. |br| raw:: html
 

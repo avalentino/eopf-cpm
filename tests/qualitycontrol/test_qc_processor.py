@@ -273,7 +273,10 @@ def test_write_report(store_type, eoqcProcessor, write_report, report_path):
     with product.open():
         if write_report and report_path is not None:
             eoqcProcessor.run(
-                inputs={"in": product}, update_attrs=False, write_report=write_report, report_path=report_path
+                inputs={"in": product},
+                update_attrs=False,
+                write_report=write_report,
+                report_path=report_path,
             )
             assert os.path.isfile(os.path.join(report_path, "QC_report_my_product.json")) is True
             with open(os.path.join(report_path, "QC_report_my_product.json"), "r") as f:
@@ -310,7 +313,10 @@ def test_error_writing_report(store_type, report_path, sample_config_path):
     with product.open():
         with pytest.raises(Exception):
             broken_eoqcProcessor.run(
-                inputs={"in": product}, update_attrs=False, write_report=True, report_path=report_path
+                inputs={"in": product},
+                update_attrs=False,
+                write_report=True,
+                report_path=report_path,
             )
         report_file = os.path.join(report_path, "QC_report_my_product.json")
         if os.path.isfile(report_file):

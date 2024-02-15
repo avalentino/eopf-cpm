@@ -67,7 +67,10 @@ class EORechunkingUnit(EOProcessingUnit):
     """Processing unit responsible of re-chunking all EOProduct variables"""
 
     def run(
-        self, inputs: dict[str, EOProduct], adfs: Optional[dict[str, ADF]] = None, **kwargs: Any
+        self,
+        inputs: dict[str, EOProduct],
+        adfs: Optional[dict[str, ADF]] = None,
+        **kwargs: Any,
     ) -> dict[str, EOProduct]:
         """
         Processing unit implementation method for the rechunking.
@@ -95,7 +98,6 @@ class EORechunkingUnit(EOProcessingUnit):
             self.rechunk_all_variables(eoproduct, chunks)
         return inputs
 
-
     def rechunk_all_variables(
         self,
         eogroup: EOGroup,
@@ -108,7 +110,7 @@ class EORechunkingUnit(EOProcessingUnit):
         # loop over all groups of the eocontainer
         for _, group in eogroup.groups:
             # do the same thing for all sub-groups
-            self.rechunk_all_variables(group, chunks)  # type: ignore
+            self.rechunk_all_variables(group, chunks)
             # re-chunk all concerned variables
             for _, var in group.variables:
                 new_chunks = {}

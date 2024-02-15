@@ -170,7 +170,7 @@ class DaskContext:
                 ):
                     self._logger.info(f"Reusing previous cluster {previous_cluster_name}")
                     self._logger.debug(
-                        f"Previous cluster status page : {gateway_url}/clusters/{previous_cluster_name}/status"
+                        f"Previous cluster status page : {gateway_url}/clusters/{previous_cluster_name}/status",
                     )
                     cluster = gateway.connect(previous_cluster_name)
                 else:

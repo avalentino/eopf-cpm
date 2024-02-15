@@ -50,7 +50,10 @@ def __retrieve_product(storage: str, **store_params: Any) -> Optional[EOProduct]
 
 
 def __write_product(
-    product: EOProduct, path: str, mode: OpeningMode = OpeningMode.CREATE, **store_params: Any
+    product: EOProduct,
+    path: str,
+    mode: OpeningMode = OpeningMode.CREATE,
+    **store_params: Any,
 ) -> EOProduct:
     """Write a product in zarr.
 
@@ -181,7 +184,10 @@ def eopf_breakpoint_decorator(
                         logger.info(f"WRITE BREAKPOINT {output_id} in {storage} with {store_params} parameters")
                         if break_mode == BreakMode.FORCE_WRITE:
                             output_dict[output_id] = write(
-                                o[1], storage, mode=OpeningMode.CREATE_OVERWRITE, **store_params
+                                o[1],
+                                storage,
+                                mode=OpeningMode.CREATE_OVERWRITE,
+                                **store_params,
                             )
                         else:
                             output_dict[output_id] = write(o[1], storage, mode=OpeningMode.CREATE, **store_params)
@@ -272,7 +278,7 @@ def eopf_class_breakpoint_decorator(
                             self,
                             method_name,
                             eopf_breakpoint_decorator(allowed_mode=allowed_mode, retrieve=retrieve, write=write)(
-                                original_method
+                                original_method,
                             ),
                         )
 

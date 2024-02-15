@@ -2,14 +2,18 @@
     "version": 1,
     "loggers": {
         "proto_s2_msi": {
-            "handlers": ["console"],
-            "level" : "INFO",
-            "propagate" : 1
+            "handlers": [
+                "console"
+            ],
+            "level": "INFO",
+            "propagate": 1
         },
         "proto_s2_msi.radiometric": {
-            "handlers": ["console"],
-            "level" : "INFO",
-            "propagate" : 1
+            "handlers": [
+                "console"
+            ],
+            "level": "INFO",
+            "propagate": 1
         }
     },
     "formatters": {
@@ -32,9 +36,11 @@
             "formatter": "console"
         }
     },
-
     "root": {
         "level": "DEBUG",
-        "handlers": ["file", "console"]
+        "handlers": [
+            "file",
+            "console"
+        ]
     }
 }

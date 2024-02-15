@@ -10,7 +10,10 @@ logger = EOLogging().get_logger()
 
 class QCAbsoluteOrbit(EOProcessingUnit):
     def run(
-        self, inputs: dict[str, EOProduct], adfs: Optional[dict[str, ADF]] = None, **kwargs: Any
+        self,
+        inputs: dict[str, EOProduct],
+        adfs: Optional[dict[str, ADF]] = None,
+        **kwargs: Any,
     ) -> dict[str, EOProduct]:
         ret = False
         try:

@@ -841,7 +841,12 @@ settings.load_profile("function_fixture_fast")
 
 @pytest.fixture
 def TRIGGER_JSON_FILE_FILLED(
-    dask_client_all, EMBEDED_TEST_DATA_FOLDER, FOLDER_WITH_LOGGING_CONFIGS, FOLDER_WITH_CONFIGS, OUTPUT_DIR, S3_OL_1
+    dask_client_all,
+    EMBEDED_TEST_DATA_FOLDER,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S3_OL_1,
 ):
     trigger_filename = "trigger.yaml"
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)

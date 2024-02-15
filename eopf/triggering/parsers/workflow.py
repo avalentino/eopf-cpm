@@ -171,7 +171,7 @@ class EOProcessorWorkFlow(EOProcessingUnit):
                 else:
                     self.requested_io_inputs[input_product_id] = self.requested_io_inputs.get(input_product_id, [])
                     self.requested_io_inputs.get(input_product_id, []).append(
-                        f"{workflow_unit.identifier}.{unit_input_name}"
+                        f"{workflow_unit.identifier}.{unit_input_name}",
                     )
             # create the list of adfs that will be requested
             for adf_name, adf_id in workflow_unit.adfs.items():
@@ -189,7 +189,10 @@ class EOProcessorWorkFlow(EOProcessingUnit):
         self.workflow = [indexed_unit_workflow[o] for o in order]
 
     def run(
-        self, inputs: dict[str, EOProduct], adfs: Optional[dict[str, ADF]] = None, **kwargs: Any
+        self,
+        inputs: dict[str, EOProduct],
+        adfs: Optional[dict[str, ADF]] = None,
+        **kwargs: Any,
     ) -> dict[str, EOProduct]:
         prod: dict[str, EOProduct] = {}
         available_products: dict[str, EOProduct] = {product.name: product for product in inputs.values()}
@@ -208,16 +211,18 @@ class EOProcessorWorkFlow(EOProcessingUnit):
                 }
             except KeyError as e:
                 raise TriggerInvalidWorkflow(
-                    f"Missing input in payload : {e} for ProcessingUnit {unit_description.identifier}"
+                    f"Missing input in payload : {e} for ProcessingUnit {unit_description.identifier}",
                 )
             try:
                 unit_adfs = {adf_name: available_adfs[adf_id] for adf_name, adf_id in unit_description.adfs.items()}
             except KeyError as e:
                 raise TriggerInvalidWorkflow(
-                    f"Missing input adf in payload : {e} for ProcessingUnit {unit_description.identifier}"
+                    f"Missing input adf in payload : {e} for ProcessingUnit {unit_description.identifier}",
                 )
             unit_outputs = unit_description.processing_unit.run(
-                inputs=unit_inputs, adfs=unit_adfs, **unit_description.parameters
+                inputs=unit_inputs,
+                adfs=unit_adfs,
+                **unit_description.parameters,
             )
             if not isinstance(unit_outputs, dict):
                 raise TriggerInvalidWorkflow(f"ProcessingUnit {unit_description.identifier} is not outputing a dict")
@@ -231,7 +236,7 @@ class EOProcessorWorkFlow(EOProcessingUnit):
                 if not matched:
                     self.logger.warning(
                         f"{output_regex} haven't match with any of {unit_description.identifier} outputs, "
-                        f"available outputs : {unit_outputs.keys()}"
+                        f"available outputs : {unit_outputs.keys()}",
                     )
             for unit_output in unit_outputs.items():
                 available_products[f"{unit_description.identifier}.{unit_output[0]}"] = unit_output[1]
@@ -285,13 +290,13 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
             if not all(i in inputs.keys() for i in unit.get_mandatory_input_list(**parameters)):
                 raise TriggerInvalidWorkflow(
                     f"Missing input for unit {module_name}.{class_name}:{processing_name}, provided {inputs.keys()} "
-                    f"while requested {unit.get_mandatory_input_list(**parameters)}"
+                    f"while requested {unit.get_mandatory_input_list(**parameters)}",
                 )
             # verify that the input list contains the mandatory elements
             if not all(i in adfs.keys() for i in unit.get_mandatory_adf_list(**parameters)):
                 raise TriggerInvalidWorkflow(
                     f"Missing input adf for unit {module_name}.{class_name}:{processing_name}, provided {adfs.keys()} "
-                    f"while requested {unit.get_mandatory_adf_list(**parameters)}"
+                    f"while requested {unit.get_mandatory_adf_list(**parameters)}",
                 )
         else:
             unit = None

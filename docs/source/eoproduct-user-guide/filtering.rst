@@ -17,8 +17,8 @@ Filtering an EOProduct
 
 
 The subset functionality of eopf-cpm allows you to create a new product, group or variable that corresponds to a part of the original one.
-For example, if a product contains images/grid variables, a subset of this product can correspond to a selection of a specific zone 
-on these images (that will be defined with a bounding box), you can also create a subset product containing only certain variables 
+For example, if a product contains images/grid variables, a subset of this product can correspond to a selection of a specific zone
+on these images (that will be defined with a bounding box), you can also create a subset product containing only certain variables
 of the original product,...
 
 To help users to retrieve a subset of :py:class:`~eopf.product.eo_product.EOProduct`, :py:class:`~eopf.product.eo_group.EOGroup`

@@ -143,7 +143,7 @@ To manually instantiate a Dask context, use the following snippet:
         # print the gateway available clusters
         print(d.cluster.gateway.list_clusters())
 
-    # connect to a gateway and create a new cluster, setup the auth manually, 
+    # connect to a gateway and create a new cluster, setup the auth manually,
     with DaskContext(
         cluster_type=eopf.daskconfig.ClusterType.GATEWAY,
         cluster_config={

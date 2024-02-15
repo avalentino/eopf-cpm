@@ -7,7 +7,10 @@ from eopf.product import EOProduct
 
 class QC_Product_Valid(EOProcessingUnit):
     def run(
-        self, inputs: dict[str, EOProduct], adfs: Optional[dict[str, ADF]] = None, **kwargs: Any
+        self,
+        inputs: dict[str, EOProduct],
+        adfs: Optional[dict[str, ADF]] = None,
+        **kwargs: Any,
     ) -> dict[str, EOProduct]:
         ret = False
 

@@ -79,7 +79,9 @@ class EOLogging(object):
 
     @staticmethod
     def setup_basic_config(
-        level: Optional[int] = None, format: Optional[str] = None, file: Optional[str] = None
+        level: Optional[int] = None,
+        format: Optional[str] = None,
+        file: Optional[str] = None,
     ) -> None:
         from eopf.exceptions.warnings import LoggingLevelIsNoneStandard
 

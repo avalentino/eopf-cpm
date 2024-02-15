@@ -1,9 +1,11 @@
+.. _mapping_impl:
+
+
 How to write a safe mapping
 ===========================
 
 The safe store use json mapping to match for each legacy product the target_path EOPath given to
 the SAFE store to it's actual location (sub file source_path + local_path in the file).
-
 
 An example of mapping::
 
@@ -126,11 +128,10 @@ Adding mapping in CPM
 To add new mapping in a ``eopf-cpm`` plugin, you can reference a new *entry points* section named **eopf.store.mapping_folder**
 in the **setup.cfg** or **pyproject.toml**,
 
-* ``pyproject.toml`` **flit** format:
-    .. code-block:: toml
+* ``pyproject.toml`` **flit** format::
 
-        [project.entry-points."store.mapping_folder"]
-        newfoldername = path.to.my.mapping.folder
+    [project.entry-points."store.mapping_folder"]
+    newfoldername = path.to.my.mapping.folder
 
 * ``setup.cfg`` **setuptools** format:
     .. code-block:: toml

@@ -127,7 +127,10 @@ class EOProcessingUnit(EOProcessingBase):
 
     @abstractmethod
     def run(
-        self, inputs: dict[str, EOProduct], adfs: Optional[dict[str, ADF]] = None, **kwargs: Any
+        self,
+        inputs: dict[str, EOProduct],
+        adfs: Optional[dict[str, ADF]] = None,
+        **kwargs: Any,
     ) -> dict[str, EOProduct]:  # pragma: no cover
         """
         Abstract method to provide an interface for algorithm implementation
@@ -148,7 +151,10 @@ class EOProcessingUnit(EOProcessingBase):
         """
 
     def run_validating(
-        self, inputs: dict[str, EOProduct], adfs: Optional[dict[str, ADF]] = None, **kwargs: Any
+        self,
+        inputs: dict[str, EOProduct],
+        adfs: Optional[dict[str, ADF]] = None,
+        **kwargs: Any,
     ) -> dict[str, EOProduct]:
         """Transforms input products into a new valid EOProduct with new variables.
 
@@ -169,12 +175,12 @@ class EOProcessingUnit(EOProcessingBase):
         # verify that the input list is complete
         if not all(i in inputs.keys() for i in self.get_mandatory_input_list(**kwargs)):
             raise MissingArgumentError(
-                f"Missing input, provided {inputs.keys()} while requested {self.get_mandatory_input_list(**kwargs)}"
+                f"Missing input, provided {inputs.keys()} while requested {self.get_mandatory_input_list(**kwargs)}",
             )
         # verify that the input list is complete
         if adfs is not None and not all(i in adfs.keys() for i in self.get_mandatory_adf_list(**kwargs)):
             raise MissingArgumentError(
-                f"Missing input, provided {inputs.keys()} while requested {self.get_mandatory_input_list(**kwargs)}"
+                f"Missing input, provided {inputs.keys()} while requested {self.get_mandatory_input_list(**kwargs)}",
             )
         if adfs is not None:
             result_product = self.run(inputs, adfs, **kwargs)

@@ -1,0 +1,11 @@
+# S2 msi expert configuration File
+
+[radiometric_correction]
+
+band_name = ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B8A", "B09", "B10", "B11", "B12"]
+
+# HORIZONTAL and VERTICAL resolution should be in the same order than band name
+band_vertical_resolution = [60, 10, 10, 10, 20, 20, 20, 10, 20, 60, 60, 20, 20]
+
+# Note : 60m bands have 20m horizontal resolution
+band_horizontal_resolution = [20, 10, 10, 10, 20, 20, 20, 10, 20, 20, 20, 20, 20]

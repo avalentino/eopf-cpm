@@ -2,7 +2,7 @@
 
 Intermediate Output - BreakPoint Object
 =======================================
-s
+
 .. spelling:word-list::
 
     params

@@ -1,6 +1,5 @@
 .. _triggering-usage:
 
-
 What is triggering and how to use it
 ====================================
 
@@ -18,153 +17,239 @@ the processing unit from the payload.
 Payload definition
 ------------------
 
-The payload data is a dictionary that follows the below pattern::
+The payload data is a yaml file that follows the below pattern, this example yaml can be found in the installation folder "eopf/triggering/example/trigger.yaml" ::
 
-    {
-        "breakpoints": [
-            {
-                "related_unit": "preprocessing_unit",
-                "break_mode": "s",
-                "storage": "preprocessing_unit.zarr",
-                "store_params": {}
-            }
-        ],
-        "workflow": [
-            {
-                "module": "eopf.qualitycontrol.eo_qc_processor",
-                "processing_unit": "EOQCProcessor",
-                "name": "preprocessing_unit",
-                "inputs": [
-                    "OLCI"
-                ],
-                "parameters": {}
-            }
-        ],
-        "I/O": {
-            "modification_mode": "newproduct",
-            "inputs_products": [
-                {
-                    "id": "OLCI",
-                    "path": "data/S3B_OL_1_EFR____20220119T092920_20220119T093220_20220120T142503_0179_061_321_3240_LN1_O_NT_002.zarr",
-                    "store_type": "zarr",
-                    "store_params": {}
-                }
-            ],
-            "output_product": {
-                "id": "output",
-                "path": "output.zarr",
-                "store_type": "zarr",
-                "store_params": {}
-            }
-        },
-        "dask_context": {
-            "cluster_type": "local",
-            "cluster_config": {},
-            "client_config": {}
-        },
-        "logging": {}
-    }
+ .. code-block:: yaml
+
+    ---
+    # (Optional) general configuration will populate the EOConfiguration dictionary,
+    # The priority policy of parameters is this one :
+    # config_files > general_configuration > env variables starting with EOPF_
+    general_configuration:
+      logging:
+        level: DEBUG
+      # setup a basic logging configuration
+      triggering__use_basic_logging: true
+      # Wait before stopping the dask cluster, usefull for localCluster to access the dashboard
+      triggering__wait_before_exit: 90
+      # Export the dask graph for variables at writing time
+      dask__export_graphs: ./graphs/
+    # breakpoints: activate intermediate data dump
+    # WRITE mode : write the entire outputs EOProducts of the ProcessingUnit in the zarr associated storage
+    # FORCE_WRITE mode : Same as WRITE but overload existing breakpoint
+    # RETRIEVE mode: replace the computed output of the ProcessingUnit by a disc read product
+    # SKIP mode: do nothing
+    breakpoints:
+    - related_step_name: example_processor_1
+      break_mode: WRITE
+      storage_dict:
+        # Will write the "out" output of the processing unit to this storage
+        out:
+          storage: breakpoint.zarr
+          store_params:
+          # s3 params taken from the secret files, see EOConfiguration().secrets
+          - s3_secret_alias : common
+    - related_step_name: example_processor_2
+      break_mode: WRITE
+      storage_dict:
+        # Will write the "out" output of the processing unit to this storage
+        out:
+          storage: breakpoint_2.zarr
+          store_params:
+          # storage options taken from env vars
+          - storage_options :
+            - key : $S3_KEY
+              secret : $S3_SECRET
+              client_kwargs :
+              - endpoint_url : $S3_URL
+                region_name : $S3_REGION
+    workflow:
+    - name: example_processor_1
+      # Activate or not this unit, if not active its outputs will not be available
+      active : true
+      # python module to import from
+      module: example_module_1
+      processing_unit: ExampleUnit_1
+      # input products IDs
+      inputs:
+        # "processing_unit_input_name" : "I/O input id" | "source_processing_unit_name.outputname"
+        in: OLCI
+      adfs:
+        # ADFS I/O Id
+        dem: DEM
+      # Any parameters to pass to the **kwargs of the ProcessingUnit
+      parameters:
+        value: 0.5
+        variable_path: "/measurements/stuff"
+        variable_name: stiff
+        shape:
+        - 1500
+    - active: true
+      module: example_module_2
+      processing_unit: ExampleUnit_1
+      name: example_processor_2
+      inputs:
+        # in this example we put in input the previous output of the other ProcessingUnit
+        in: example_processor_1.out
+      adfs:
+        dem: DEM
+      # outputs : Optional , will write the designated outputs using the I/O output Id
+      outputs:
+        # "processing_unit_output_name" : "I/O output id"
+        out: output
+      # Any parameters to pass to the **kwargs of the ProcessingUnit
+      parameters:
+        value: 0.7
+        variable_path: "/measurements/stiff"
+        variable_name: stiff
+        shape:
+        - 500
+        - 400
+    # I/O section describe all I/O parameters
+    I/O:
+      # input products descriptions and access parameters
+      input_products:
+      - id: OLCI
+        path: zip::/mnt/1TERA/EOPF/Test_data_unit/S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip
+        store_type: safe
+        store_params:
+          # storage options directly in the payload ( not recommended )
+          - storage_options :
+            - key : <key>
+              secret : <secret>
+              client_kwargs :
+              - endpoint_url : <url>
+                region_name : <region>
+      # Adf inputs, will not be opened by the triggering, the infos are just passed to the ProcessingUnit
+      adfs:
+      - id: DEM
+        path: zip::/mnt/1TERA/EOPF/ADFS/DEM.zarr
+        store_params: {}
+      # Outputs descriptors
+      output_products:
+      - id: output
+        path: output.zarr
+        # Type can be filename or folder, in case of folder the product naming will depends on the triggering__use_default_filename EOConfiguration
+        type: filename
+        # The store type to use
+        store_type: zarr
+        # Any access parameters
+        store_params: {}
+      - id: outputs
+        path: "./finals/"
+        type: folder
+        store_type: zarr
+        store_params: {}
+    # Dask context configuration, see eopf.daskconfig.dask_context_manager
+    dask_context:
+      cluster_type: local
+      cluster_config:
+        n_workers : 6
+        threads_per_worker : 1
+      client_config: {}
+      # Activate the report file writing in this file
+      performance_report_file: report.html
+    # Any logging file(s) to load to the EOLogging facility
+    logging:
+      - "$EOPF_ROOT/eopf-cpm/eopf/logging/conf/default.json"
+    # Any config file(s) to load to the EOConfiguration facility, general_configuration and env variables will overload them
+    config:
+      - "$EOPF_ROOT/eopf-cpm/eopf/config/default/eopf.toml"
+    # Any secret files to be loaded in the secrets dictionary of EOConfiguration
+    secret:
+      - "$EOPF_CONFIG/secrets/common.json"
+
 
 
 and the component respects the following rules:
 
+store_params:
+    Any "store_params" tag will allow those parameters :
+
+    .. code-block:: yaml
+    ---
+    store_params:
+        # s3 params taken from the common secret, see EOConfiguration().secrets
+        s3_secret_alias : <alias>
+    # or
+    store_params:
+    # storage options taken from env vars
+    - storage_options :
+      - key : $S3_KEY
+        secret : $S3_SECRET
+        client_kwargs :
+        - endpoint_url : $S3_URL
+          region_name : $S3_REGION
+    # or
+    store_params:
+    # storage options directly in the payload ( not recommended )
+    - storage_options :
+      - key : <key>
+        secret : <secret>
+        client_kwargs :
+        - endpoint_url : <url>
+          region_name : <region>
+
+general_configuration:
+    (``optional``) Add configuration elements to the EOConfiguration to configure the software behaviour.
+    Some triggering parameters are also available:
+    * **"triggering__use_basic_logging"** : setup a basic logging configuration, usefull if you don't have logging configuration files
+    * **"triggering__validate_run"** : Activate the validation around the run method
+    * **"triggering__use_default_filename"** : Use get_default_filename on eoproduct to construct the path in case of "folder" output, else use eoproduct.name
+    * **"triggering__load_default_logging"** : Load the default EOPF logging configuration files installed allong the software
+    * **"triggering__wait_before_exit"** : Wait this time before exit dask context etc, in order to access the dask dashboard in case of localCluster
+
 breakpoints:
     (``optional``) configure the breakpoint component :ref:`breakpoint-usage`
 
-    * **"related_unit"**: reference name of the processing unit concern by this breakpoint
-    * **"break_mode"**: one of *r* (retrieve), *s* (skip), *w* (force write).
-    * **"storage"**: uri to retrieve or write the breakpoint product
-    * **"store_params"**: parameters to give to the :py:class:`EOZarrStore`
+        * **"related_unit"**: reference name of the processing unit concern by this breakpoint
+        * **"break_mode"**: one of *RETRIEVE* *SKIP* *RETRIEVE* *FORCE_WRITE*.
+        * **"storage_dict"**: dictionary to setup the breakpoint products
+            - **"storage"**: uri to retrieve or write the breakpoint product
+            - **"store_params"**: parameters to give to the :py:class:`EOZarrStore`
 
 workflow:
     can be an item or a list of
-
-    * **"name"**: identifier for the processing unit, can be used as `related_unit` in **"breakpoints"**
-    * **"module"**: string corresponding to the python path of the module (ex: "eopf.computing")
-    * **"processing_unit"**: EOProcessingUnit class name (ex: "SumProcessor")
-    * **"inputs"**: list of product name or processing unit identifier use as inputs.
-    * **"parameters"**: parameters to give to the processing unit at run time
+        * **"active"**: (optional) Allows to deactivate this step
+        * **"step"**: (information) Step number information, not used during processing
+        * **"name"**: identifier for the processing unit, can be used as `related_unit` in **"breakpoints"**
+        * **"module"**: string corresponding to the python path of the module (ex: "eopf.computing")
+        * **"processing_unit"**: EOProcessingUnit class name (ex: "SumProcessor")
+        * **"inputs"**: dict of product name or processing unit output identifier to use as inputs.
+        * **"outputs"**: dict of output product with their I/O output tu use.
+        * **"adfs"**: dict of adfs identifier to use.
+        * **"parameters"**: parameters to give to the processing unit at run time
 
 I/O:
     configuration for inputs and outputs
 
-    * **"modification_mode"**: one of the following value:
 
-      - **"newproduct"**: Create a new product on **output_product** config path ("w" file mode)
-      - **"readonly"**: Read just the input without writing ("r" file mode)
-      - **"inplace"**: Update the input ("r+" file mode)
+        * **"input_products"** and **"output_products"**: dictionary used to identify inputs (or outputs) product to use
 
-    * **"input_product"** and **"output_product"** (only for "newproduct" mode): dictionary used to identify input (or output) product to use
+            - **"id"**: name to give to :py:class:`~eopf.product.eo_product.EOProduct`
+            - **"path"**: uri or path (relative to the runner) to the product (ex: ``data/S3A_OL_1_EFR____NT_002.SEN3``)
+            - **"store_type"**: :py:class:`~eopf.store.store_factory.EOStoreFactory` identifier of the store for the given product
+            - **"store_params"** : parameters of the store see the "store_params" section
+            - **"type"** : (optional, default to filename ) only for outputs. "filename" for a single product output. "folder" to retain multiple products underneath, default is to use the get_default_filename of each products. To use the eoproduct.name set "triggering__use_default_filename" to false in the configuration.
+        * **"adfs"** : dictionary to identify the adfs to use
+            - **"id"**: name to give to the ADF
+            - **"path"**: uri or path (relative to the runner) to the product (ex: ``data/DEM.zarr``)
+            - **"store_params"** : parameters of the store see the "store_params" section
 
-      - **"id"**: name to give to :py:class:`~eopf.product.eo_product.EOProduct`
-      - **"path"**: uri or path (relative to the runner) to the product (ex: ``data/S3A_OL_1_EFR____NT_002.SEN3``)
-      - **"store_type"**: :py:class:`~eopf.store.store_factory.EOStoreFactory` identifier of the store for the given product
-      - **"store_params"** : parameters of the store:
-
-        .. code-block:: json
-
-            {
-                "store_params": {
-                    "secret_type[Optional]": "config/env_vars",
-                    "s3_alias[if secret_type == config]": "<alias to find in secrets.json>",
-                    "storage_option[ if secret_type != config ]": {
-                        "key": "<env_var_key if env_vars>/<key_value>",
-                        "secret": "<env_var_secret if env_vars>/<secret_value>",
-                        "client_kwargs": {
-                            "endpoint_url": "<env_var_endpointurl if env_vars>/<endpoint_url_value>",
-                            "region_name": "<env_var_region_name if env_vars>/<region_name_value>"
-                        }
-                    }
-                }
-            }
 
 dask_context
     (``optional``) configuration for :py:class:`~eopf.triggering.conf.dask_configuration.DaskContext`
 
-    * **"cluster_type"**: type of dask cluster the should be used
-    * **"cluster_config"**: configuration to five to the dask cluster
-    * **"client_config"**: configuration for the :py:class:`~dask.distributed.Client`
+        * **"cluster_type"**: type of dask cluster the should be used
+        * **"cluster_config"**: configuration to give to the dask cluster
+        * **"client_config"**: configuration for the :py:class:`~dask.distributed.Client`
+        * **"performance_report_file"**: Performance report file to write to for ex 'report.html'
 
 logging:
-    (``optional``) configuration for dask logging, if you are in a ``distributed`` context, can be one of the ``old-style`` and ``new-style`` configuration scheme
-    otherwise only ``new-style`` is supported.
+    (``optional``) list of configuration files for EOLogging.
 
-    * ``old-style``: key-value pairs of logger name and logging level. Format can be done by adding ``distributed.admin.log-format``.
-
-      .. code-block:: python
-
-            {
-                "distributed.client": "info",
-                "eopf": "critical",
-                "distributed.admin.log-format": "%(asctime)s : %(levelname)s : %(module)s : %(funcName)s",
-            }
-
-    * ``new-style``: python logging library style, see `Python logging configuration dictionary schema`_ to learn more about this 
-      format.
-
-      .. code-block:: python
-
-            {
-                "version": 1,
-                "loggers": {
-                    "eopf": {
-                        "handlers": ["console"]
-                    }
-                },
-                "handlers": {
-                    "console": {
-                        "class": "logging.StreamHandler",
-                        "level": "INFO",
-                        "formatter": "default-fmt"
-                    }
-                },
-                "formatters": {
-                    "default-fmt": {
-                        "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
-                    }
-                }
-            }
-
+config:
+    (``optional``) list of configuration files for EOConfiguration.
 
 
 CLI triggers
@@ -183,10 +268,10 @@ Available commands are:
 * **eopf kafka-consumer**: run an asynchronous message consumer from the specified kafka server and topic
 * **eopf web-server**: run an asynchronous web server exposed to the specified host and port
 * **eopf trigger**: load a json file as payload following the previous template
-  
-  - **kafka**: send a message with the given payload json file to the specified kafka server and topic
-  - **request**: send a post request with the given payload to the given web server
-  - **local**: run :py:meth:`~eopf.triggering.abstract.EOTrigger.run` with the given payload json file data
+
+    - **kafka**: send a message with the given payload json file to the specified kafka server and topic
+    - **request**: send a post request with the given payload to the given web server
+    - **local**: run :py:meth:`~eopf.triggering.abstract.EOTrigger.run` with the given payload json file data
 
 
 .. _Python logging configuration dictionary schema: https://docs.python.org/3/library/logging.config.html#logging-config-dictschema

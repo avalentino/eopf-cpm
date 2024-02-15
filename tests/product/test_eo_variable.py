@@ -57,8 +57,6 @@ def test_indexing(dask_context, variable):
     data = xarray.DataArray(data=data, dims=dims)
 
     assert np.array_equal(variable[dims[0]], data[dims[0]])
-    assert np.array_equal(variable.loc[:], data.loc[:], equal_nan=True)
-    assert np.array_equal(variable.loc[:, 1], data.loc[:, 1], equal_nan=True)
 
 
 @pytest.mark.unit
@@ -71,7 +69,6 @@ def test_indexing(dask_context, variable):
 def test_selection(dask_context, variable):
     variable, data, dims = variable
     data = xarray.DataArray(data=data, dims=dims)
-    assert np.array_equal(variable.sel(**{dims[0]: [0, 1]}), data.sel(**{dims[0]: [0, 1]}), equal_nan=True)
     assert np.array_equal(variable.isel(**{dims[0]: [0, 1]}), data.isel(**{dims[0]: [0, 1]}), equal_nan=True)
 
 

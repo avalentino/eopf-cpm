@@ -12,27 +12,33 @@ from eopf.logging.log import EOLogging
 def init_from_eo_configuration() -> DaskContext:
     logger = EOLogging().get_logger("eopf.dask")
     conf = EOConfiguration()
-    if conf.has_value("dask_context_cluster_type"):
-        cluster_type_str = conf.__getattr__("dask_context_cluster_type")
+    if conf.has_value("dask_context__cluster_type"):
+        cluster_type_str = conf.__getattr__("dask_context__cluster_type")
         cluster_config = {}
+        auth_config = {}
         client_config = {}
         if cluster_type_str == ClusterType.STR.value:
-            if not conf.has_value("dask_context_addr"):
+            if not conf.has_value("dask_context__addr"):
                 raise Exception("missing addr conf for STR cluster")
             logger.debug("Initializing an STR dask cluster")
-            return DaskContext(cluster_type_str, addr=conf.__getattr__("dask_context_addr"))
+            return DaskContext(cluster_type_str, addr=conf.__getattr__("dask_context__addr"))
         else:
             for c in conf.param_list_available:
-                if c.startswith("dask_context_cluster_config_"):
-                    cluster_config[c.replace("dask_context_cluster_config_", "")] = conf.__getattr__(c)
-                if c.startswith("dask_context_client_config_"):
-                    client_config[c.replace("dask_context_client_config_", "")] = conf.__getattr__(c)
+                if c.startswith("dask_context__cluster_config__"):
+                    if c.startswith("dask_context__cluster_config__auth__"):
+                        auth_config[c.replace("dask_context__cluster_config__auth__", "")] = conf.__getattr__(c)
+                    else:
+                        cluster_config[c.replace("dask_context__cluster_config__", "")] = conf.__getattr__(c)
+                if c.startswith("dask_context__client_config__"):
+                    client_config[c.replace("dask_context__client_config__", "")] = conf.__getattr__(c)
             logger.debug(
                 f"Initialising an {cluster_type_str} cluster with client conf : {client_config} "
                 f"and cluster config {cluster_config}",
             )
+            if len(auth_config) > 0:
+                cluster_config["auth"] = auth_config
             return DaskContext(
-                cluster_type=cluster_type_str,
+                cluster_type=ClusterType(cluster_type_str),
                 client_config=client_config,
                 cluster_config=cluster_config,
             )

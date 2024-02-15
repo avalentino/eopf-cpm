@@ -125,7 +125,7 @@ class L0Writers:
         cur_file_path = Path(__file__).absolute()
         templates_folder_path = cur_file_path.parent.joinpath("templates")
         env = Environment(loader=FileSystemLoader(templates_folder_path), autoescape=True)
-        templateS3L0 = env.get_template("S3_L0_manifest.xml")
+        templateS3L0 = env.get_template("S03_L0_manifest.xml")
         attrs = {"PRODUCT": source.attrs}
         output = templateS3L0.render(attrs)
 
@@ -172,10 +172,10 @@ class L0Writers:
         templates_folder_path = cur_file_path.parent.parent / "store" / "templates"
         env = Environment(loader=FileSystemLoader(templates_folder_path), autoescape=True)
         attrs = {"PRODUCT": source.attrs, "conditions": source["conditions"].attrs}
-        if attrs["PRODUCT"]["properties"]["eopf:instrument_mode"] == "SM":
-            templateS1L0 = env.get_template("S1SSMRAW_manifest.xml")
+        if attrs["PRODUCT"]["stac_discovery"]["properties"]["eopf:instrument_mode"] == "SM":
+            templateS1L0 = env.get_template("S01SSMRAW_manifest.xml")
         else:
-            templateS1L0 = env.get_template("S1_L0_manifest.xml")
+            templateS1L0 = env.get_template("S01_L0_manifest.xml")
         output = templateS1L0.render(attrs)
 
         with open(str(out_dir.joinpath("manifest.safe")), "w") as f:
@@ -310,7 +310,12 @@ class L0Writers:
             np.asarray([source.attrs["other_metadata"]["synchronisation_marker"]]),
             "s_uint32",
         )
-        ispdat.write_key(128, 32, np.asarray([source.attrs["properties"]["eopf:data_take_id"]]), "s_uint32")
+        ispdat.write_key(
+            128,
+            32,
+            np.asarray([source.attrs["stac_discovery"]["properties"]["eopf:data_take_id"]]),
+            "s_uint32",
+        )
         ispdat.write_key(160, 8, np.asarray([source.attrs["other_metadata"]["event_control_code"]]), "s_uint8")
         ispdat.write_key(169, 3, np.asarray([source.attrs["other_metadata"]["test_mode"]]), "s_uint8")
         ispdat.write_key(

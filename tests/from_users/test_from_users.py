@@ -10,7 +10,7 @@ from eopf import EOProduct
 
 @pytest.mark.unit
 def test_empty_product(EMBEDED_TEST_DATA_FOLDER):
-    trigger_filename = "trigger.json"
+    trigger_filename = "triggers.json"
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
 
     class Test:

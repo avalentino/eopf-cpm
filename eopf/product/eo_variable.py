@@ -1,3 +1,4 @@
+import os
 from typing import (
     TYPE_CHECKING,
     Any,
@@ -231,7 +232,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         return self._data.chunks
 
     def compute(self, **kwargs: Any) -> "EOVariable":
-        """Manually trigger loading of this array's data from disk or a
+        """Manually triggers loading of this array's data from disk or a
         remote source into memory and return a new array. The original is
         left unaltered.
 
@@ -251,6 +252,18 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         dask.compute
         """
         return self._init_similar(self._data.compute(**kwargs))
+
+    def write(self) -> None:
+        if EOConfiguration().has_value("dask__export_graphs"):
+            folder = EOConfiguration().dask__export_graphs
+            print(f"Exporting graph to {folder}")
+            self.data.visualize(
+                filename=os.path.join(
+                    folder,
+                    self.product.name + "_ " + self.path.replace(os.sep, "__") + "_" + self.name + ".svg",
+                ),
+            )
+        super().write()
 
     @property
     def data(self) -> Any:

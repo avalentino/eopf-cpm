@@ -18,19 +18,20 @@ class ParseLoader(ABC):
         super().__init__()
         self.logger = EOLogging().get_logger()
 
-    def load(self, data_to_parse: Any) -> Any:
+    def load(self, data_to_parse: Any, load_json: bool) -> Any:
         """Load the data to provide a full plain dict object (follow link).
 
         Parameters
         ----------
         data_to_parse: str or dict or list
             if is a string, the data is load_file with json.load_file
+        load_json: bool
 
         Returns
         -------
         json loaded object
         """
-        if isinstance(data_to_parse, str):
+        if isinstance(data_to_parse, str) and load_json:
             with open(data_to_parse) as f:
                 data_to_parse = json.load(f)
         return data_to_parse
@@ -55,6 +56,8 @@ class EOTriggeringKeyParser(ParseLoader):
     KEY: str = ""
     """Corresponding key in the payload"""
     OPTIONAL: bool = False
+    """this key can not be here ?"""
+    LOAD_JSON: bool = True
     """this key can not be here ?"""
     DEFAULT: Any = {}
     """default for optional if not present"""
@@ -84,18 +87,19 @@ class EOTriggeringKeyParser(ParseLoader):
         """All subkeys"""
         return tuple([*self.OPTIONAL_KEYS, *self.MANDATORY_KEYS])
 
-    def get_data(self, data_to_parse: Any) -> Iterator[Any]:
+    def get_data(self, data_to_parse: Any, load_json: bool) -> Iterator[Any]:
         """yield data from parsable input data
 
         Parameters
         ----------
         data_to_parse
+        load_json load json files
 
         Yields
         ------
         a unique items
         """
-        data = self.load(data_to_parse)
+        data = self.load(data_to_parse, load_json)
         if self.is_multiple(data_to_parse):
             for d in data:
                 yield d
@@ -103,13 +107,13 @@ class EOTriggeringKeyParser(ParseLoader):
             yield data
 
     def parse(self, data_to_parse: Any, **kwargs: Any) -> Any:
-        data = self.load(data_to_parse)
+        data = self.load(data_to_parse, self.LOAD_JSON)
         data = data.get(self.KEY)
         if not data and not self.OPTIONAL:
             raise TriggeringConfigurationError(f"mandatory section {self.KEY} is misconfigured")
         elif data:
             results, errors = [], []
-            for data in self.get_data(data):
+            for data in self.get_data(data, self.LOAD_JSON):
                 step_result, step_errors = self._parse(data, **kwargs)
                 errors.extend(step_errors)
                 results.append(step_result)
@@ -185,49 +189,38 @@ class EOProcessParser(ParseLoader):
 def parse_store_params(store_params: dict[str, Any]) -> dict[str, Any]:
     """Retrieve store parameters depending on the used secrets_type"""
 
-    secrets_type = store_params.pop("secrets_type", None)
+    s3_alias = store_params.pop("s3_secret_alias", None)
+    storage_options = store_params.pop("storage_options", None)
+    if s3_alias:
+        s3_cloud = EOConfiguration().secrets(s3_alias)
+        if (
+            ("key" not in s3_cloud)
+            or ("secret" not in s3_cloud)
+            or ("endpoint_url" not in s3_cloud)
+            or ("region_name" not in s3_cloud)
+        ):
+            raise MissingConfigurationParameterError
 
-    if secrets_type:
-        if secrets_type == "config":
-            if "s3_alias" not in store_params:
-                raise MissingConfigurationParameterError
-
-            s3_alias = store_params.pop("s3_alias", "")
-            s3_cloud = EOConfiguration().secrets(s3_alias)
-
-            if (
-                ("key" not in s3_cloud)
-                or ("secret" not in s3_cloud)
-                or ("endpoint_url" not in s3_cloud)
-                or ("region_name" not in s3_cloud)
-            ):
-                raise MissingConfigurationParameterError
-
-            return {
-                "storage_options": {
-                    "key": s3_cloud["key"],
-                    "secret": s3_cloud["secret"],
-                    "client_kwargs": {"endpoint_url": s3_cloud["endpoint_url"], "region_name": s3_cloud["region_name"]},
-                },
-            }
-
-        elif secrets_type == "env_vars":
-            env_vars = store_params.pop("storage_options", {})
-            key = os.environ.get(env_vars["key"], "")
-            secret = os.environ.get(env_vars["secret"], "")
-            endpoint_url = os.environ.get(env_vars["client_kwargs"]["endpoint_url"], "")
-            region_name = os.environ.get(env_vars["client_kwargs"]["region_name"], "")
-
-            return {
-                "storage_options": {
-                    "key": key,
-                    "secret": secret,
-                    "client_kwargs": {"endpoint_url": endpoint_url, "region_name": region_name},
-                },
-            }
-
-        else:  # clear_loaded_configurations mode
-            return {"storage_options": store_params.pop("storage_options", {})}
-
+        return {
+            "storage_options": {
+                "key": s3_cloud["key"],
+                "secret": s3_cloud["secret"],
+                "client_kwargs": {"endpoint_url": s3_cloud["endpoint_url"], "region_name": s3_cloud["region_name"]},
+            },
+        }
+    elif storage_options:
+        env_vars = store_params.pop("storage_options", {})
+        key = os.path.expandvars(env_vars["key"])
+        secret = os.path.expandvars(env_vars["secret"])
+        endpoint_url = os.path.expandvars(env_vars["client_kwargs"]["endpoint_url"])
+        region_name = os.path.expandvars(env_vars["client_kwargs"]["region_name"])
+        return {
+            "storage_options": {
+                "key": key,
+                "secret": secret,
+                "client_kwargs": {"endpoint_url": endpoint_url, "region_name": region_name},
+            },
+        }
     else:
-        return {}
+        # nothing provided
+        return {"storage_options": {}}

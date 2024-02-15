@@ -20,6 +20,6 @@ Options:
 Commands:
   kafka-consumer  Get and load_file messages from kafka an execute EOTrigger
   trigger         CLI commands to trigger EOProcessingUnit
-  web-server      Run web server to run EOTrigger with post payload
+  web-server      Run web services to run EOTrigger with post payload
 """
     )

@@ -16,9 +16,20 @@ SAMPLE_OL_1_EFR = "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T1411
 
 
 @pytest.mark.unit
+def test_load_yaml_file(EMBEDED_TEST_DATA_FOLDER):
+    trigger_filename = "trigger.yaml"
+    filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
+    file_utils.load_yaml_file(filepath)
+    with pytest.raises(FileNotFoundError):
+        file_utils.load_yaml_file(os.path.join(EMBEDED_TEST_DATA_FOLDER, "trigger_not.yaml"))
+    with pytest.raises(Exception):
+        file_utils.load_yaml_file(os.path.join(EMBEDED_TEST_DATA_FOLDER, "malformed.yaml"))
+
+
+@pytest.mark.unit
 def test_load_json_file(EMBEDED_TEST_DATA_FOLDER):
     trigger_filename = "trigger.json"
-    filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
+    filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, trigger_filename)
     file_utils.load_json_file(filepath)
     with pytest.raises(FileNotFoundError):
         file_utils.load_json_file(os.path.join(EMBEDED_TEST_DATA_FOLDER, "trigger_not.json"))
@@ -28,7 +39,7 @@ def test_load_json_file(EMBEDED_TEST_DATA_FOLDER):
 
 @pytest.mark.unit
 def test_file_exists(EMBEDED_TEST_DATA_FOLDER):
-    trigger_filename = "trigger.json"
+    trigger_filename = "trigger.yaml"
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
     assert file_utils.exists(filepath)
     assert not file_utils.exists(os.path.join(EMBEDED_TEST_DATA_FOLDER, "trigger_not.json"))
@@ -53,7 +64,7 @@ def test_file_exists_s3():
 
 @pytest.mark.unit
 def test_file_exists_local(EMBEDED_TEST_DATA_FOLDER):
-    trigger_filename = "trigger.json"
+    trigger_filename = "trigger.yaml"
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
     assert file_utils.exists(filepath)
     assert not file_utils.exists(os.path.join(EMBEDED_TEST_DATA_FOLDER, "trigger_false.json"))
@@ -63,7 +74,7 @@ def test_file_exists_local(EMBEDED_TEST_DATA_FOLDER):
 @pytest.mark.parametrize(
     "path, exists, isfile, isdir, size, iscompressed",
     [
-        ("triggering/trigger.json", True, True, False, 0, False),
+        ("triggering/trigger.yaml", True, True, False, 0, False),
         ("trigger_not.json", False, False, False, 0, False),
         ("triggering", True, False, True, 1, False),
         ("triggggggggering", False, False, False, 0, False),

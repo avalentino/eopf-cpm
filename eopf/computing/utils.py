@@ -1,22 +1,32 @@
-from typing import Dict
+from typing import Any, Dict, Optional, Tuple
 
+import dask.array as da
+import numpy as np
+
+from eopf.computing.abstract import ADF, EOProcessingUnit
 from eopf.product import EOProduct
 from eopf.product.eo_group import EOGroup
-
-from .abstract import EOProcessingUnit
 
 
 class EOExtractRoiUnit(EOProcessingUnit):
     """Processing unit responsible of extracting of the region of interest to be processed"""
 
-    def run(self, eoproduct: EOProduct, *, region: str, type: str, ref_variable: str = None) -> EOGroup:  # type: ignore # noqa
+    def run(
+        self,
+        inputs: dict[str, EOProduct],
+        adfs: Optional[dict[str, ADF]] = None,
+        **kwargs: Any,
+    ) -> dict[str, EOProduct]:
         """
         Processing unit implementation method for ROI filtering.
 
         Parameters
         ----------
-        eoproduct: EOProduct
-            The product from which we want to extract the region of interest.
+        inputs: dict[str, EOProduct]
+            The products from which we want to extract the region of interest.
+
+        adfs: dict[str,ADF]
+            all the ADFs needed to process
 
         region: Str
             region of interest to be extracted as string "(x,y,w,h)", w,h positive
@@ -31,30 +41,45 @@ class EOExtractRoiUnit(EOProcessingUnit):
 
         Returns
         -------
-        EOGroup
-            containing the ROI to be processed
+        dict[str, EOProduct]
+            containing the ROI processed
         """
+        region: str = kwargs["region"]
+        type: str = kwargs["type"]
+        ref_variable: Optional[str] = kwargs.get("ref_variable", None)
         import ast
 
         # return the ROI
 
         if type == "slice":
-            return eoproduct.subset(region=ast.literal_eval(region), reference=ref_variable)
+            return {
+                key: eoproduct.subset(region=ast.literal_eval(region), reference=ref_variable)
+                for key, eoproduct in inputs.items()
+            }
         else:
-            return eoproduct.subset(geo_region=ast.literal_eval(region), reference=ref_variable)
+            return {
+                key: eoproduct.subset(geo_region=ast.literal_eval(region), reference=ref_variable)
+                for key, eoproduct in inputs.items()
+            }
 
 
 class EORechunkingUnit(EOProcessingUnit):
     """Processing unit responsible of re-chunking all EOProduct variables"""
 
-    def run(self, eoproduct: EOProduct, *, chunks: Dict) -> EOGroup:  # type: ignore
+    def run(
+        self, inputs: dict[str, EOProduct], adfs: Optional[dict[str, ADF]] = None, **kwargs: Any
+    ) -> dict[str, EOProduct]:
         """
         Processing unit implementation method for the rechunking.
+        Works inplace and modifies the input eoproducts
 
         Parameters
         ----------
-        eoproduct: EOProduct
+        inputs: dict[str, EOProduct]
             The product that is going to be re-chunked.
+
+        adfs: dict[str,ADF]
+            all the ADFs needed to process
 
         chunks: Dict
             new chunks to be applied : {'rows':1000,'columns' : -1}
@@ -62,18 +87,25 @@ class EORechunkingUnit(EOProcessingUnit):
 
         Returns
         -------
-        EOGroup
-            rechunked using the provided dimensions sizes
+        dict[str, EOProduct]
+            rechunked inputs using the provided dimensions sizes
         """
+        chunks: Dict[str, int] = kwargs["chunks"]
+        for key, eoproduct in inputs.items():
+            self.rechunk_all_variables(eoproduct, chunks)
+        return inputs
 
-        return self.rechunk_all_variables(eoproduct, chunks)
-
-    def rechunk_all_variables(self, eocontainer: EOGroup, chunks: Dict) -> EOGroup:  # type: ignore
+    def rechunk_all_variables(
+        self,
+        eogroup: EOGroup,
+        chunks: Dict[str, int],
+    ) -> None:
         """
         re-chunk all variables of a given EOProduct or EOGroup using the new dimensions provided within chunks dict.
+        In-place modifier
         """
         # loop over all groups of the eocontainer
-        for _, group in eocontainer.groups:
+        for _, group in eogroup.groups:
             # do the same thing for all sub-groups
             self.rechunk_all_variables(group, chunks)
             # re-chunk all concerned variables
@@ -86,4 +118,47 @@ class EORechunkingUnit(EOProcessingUnit):
                 if len(new_chunks) > 0:
                     var.chunk(new_chunks)
 
-        return eocontainer
+
+class EOConstantUnit(EOProcessingUnit):
+
+    """Add a constant variable in the product"""
+
+    def run(
+        self,
+        inputs: dict[str, EOProduct],
+        adfs: Optional[dict[str, ADF]] = None,
+        **kwargs: Any,
+    ) -> dict[str, EOProduct]:
+        """
+        Add a new variable with the given name
+        Parameters
+        ----------
+        inputs: dict[str, EOProduct]
+            The product that is going to be modified.
+
+        adfs: dict[str,ADF]
+            all the ADFs needed to process
+
+        value: np.float64
+            constant value of the new variable to add.
+
+        variable_path: str
+            path to the variable in the eoproduct
+
+        variable_name: str
+            name of he variable
+
+        shape: Tuple[int,...]
+            shape of the new variable
+
+        Returns
+        -------
+        dict[str, EOProduct]
+            input with the new variable added
+        """
+        value: np.float64 = kwargs["value"]
+        variable_path: str = kwargs["variable_path"]
+        shape: Tuple[int, ...] = kwargs["shape"]
+        for key, eoproduct in inputs.items():
+            eoproduct.add_variable(name=variable_path, data=da.full(shape, value, dtype=np.float64))
+        return inputs

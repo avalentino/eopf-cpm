@@ -250,7 +250,7 @@ def test_read_stores(dask_context, store: Type[EOProductStore], file):
     if not isinstance(store_instance, EONetCDFStore):
         with store_instance.open(mode=OpeningMode.OPEN):
             assert isinstance(store_instance["a_group"], EOGroup)
-            # TODO : this is the part that trigger an fsspec thread leak
+            # TODO : this is the part that triggers an fsspec thread leak
             # assert isinstance(store_instance["a_group/a_variable"], EOVariable)
             assert len(store_instance) == 1
             assert "a_group" in [_ for _ in store_instance]

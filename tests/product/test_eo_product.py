@@ -99,12 +99,14 @@ def product() -> EOProduct:
         product.add_variable("coordinates/coord_b", data=[1], dims=["c3"])
         product.add_variable("coordinates/g1/coord_c", data=[1], dims=["c2"])
         product.add_variable("coordinates/coord_d", data=[1], dims=["c2"])
-        product.attrs["properties"] = {
-            "start_datetime": "2021-01-01T01:01:01",
-            "end_datetime": "2021-01-01T01:01:01",
-            "platform": "S2B",
-            "sat:relative_orbit": 128,
-            "eopf:timeline": "NR",
+        product.attrs["stac_discovery"] = {
+            "properties": {
+                "start_datetime": "2021-01-01T01:01:01",
+                "end_datetime": "2021-01-01T01:01:01",
+                "platform": "S2B",
+                "sat:relative_orbit": 128,
+                "eopf:timeline": "NR",
+            },
         }
     return product
 
@@ -547,12 +549,14 @@ def test_hierarchy_html(product: EOProduct):
             "group0": {"dims": (), "attrs": {}, "coords": []},
             "dims": (),
             "attrs": {
-                "properties": {
-                    "start_datetime": "2021-01-01T01:01:01",
-                    "end_datetime": "2021-01-01T01:01:01",
-                    "platform": "S2B",
-                    "sat:relative_orbit": 128,
-                    "eopf:timeline": "NR",
+                "stac_discovery": {
+                    "properties": {
+                        "start_datetime": "2021-01-01T01:01:01",
+                        "end_datetime": "2021-01-01T01:01:01",
+                        "platform": "S2B",
+                        "sat:relative_orbit": 128,
+                        "eopf:timeline": "NR",
+                    }
                 },
             },
             "coords": [],

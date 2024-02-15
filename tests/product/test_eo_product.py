@@ -549,12 +549,14 @@ def test_hierarchy_html(product: EOProduct):
             "group0": {"dims": (), "attrs": {}, "coords": []},
             "dims": (),
             "attrs": {
-                "properties": {
-                    "start_datetime": "2021-01-01T01:01:01",
-                    "end_datetime": "2021-01-01T01:01:01",
-                    "platform": "S2B",
-                    "sat:relative_orbit": 128,
-                    "eopf:timeline": "NR",
+                "stac_discovery": {
+                    "properties": {
+                        "start_datetime": "2021-01-01T01:01:01",
+                        "end_datetime": "2021-01-01T01:01:01",
+                        "platform": "S2B",
+                        "sat:relative_orbit": 128,
+                        "eopf:timeline": "NR",
+                    }
                 },
             },
             "coords": [],

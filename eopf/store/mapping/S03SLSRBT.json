@@ -1,7 +1,7 @@
 {
     "recognition": {
-        "filename_pattern": "S3._SL_1_RBT.*SEN3|S3SLSRBT.*",
-        "product_type": "S3SLSRBT",
+        "filename_pattern": "S3._SL_1_RBT.*SEN3|S03SLSRBT.*",
+        "product_type": "S03SLSRBT",
         "version": "TODO"
     },
     "chunk_sizes": {
@@ -25660,7 +25660,7 @@
                 "eopf:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
                 "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
                 "eopf:baseline": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline)",
-                "eopf:type": "Text(S3SLSRBT)",
+                "eopf:type": "Text(S03SLSRBT)",
                 "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
                 "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
                 "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection",
@@ -26168,7 +26168,7 @@
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
-        "template_name": "S3_SL_1_RBT_manifest.xml"
+        "template_name": "S03SLSRBT_manifest.xml"
     },
     "namespaces": {
         "xfdu": "urn:ccsds:schema:xfdu:1",

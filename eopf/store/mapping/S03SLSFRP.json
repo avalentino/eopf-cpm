@@ -1,7 +1,7 @@
 {
     "recognition": {
-        "filename_pattern": "S3._SL_2_FRP.*SEN3|S3SLSFRP.*",
-        "product_type": "S3SLSFRP",
+        "filename_pattern": "S3._SL_2_FRP.*SEN3|S03SLSFRP.*",
+        "product_type": "S03SLSFRP",
         "version": "001"
     },
     "chunk_sizes": {
@@ -5109,7 +5109,7 @@
                         ]
                     }
                 ],
-                "eopf:type": "Text(S3SLSFRP)",
+                "eopf:type": "Text(S03SLSFRP)",
                 "eopf:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
                 "eopf:processing_baseline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline",
                 "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
@@ -5307,7 +5307,7 @@
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
-        "template_name": "S3_SL_2_LST_manifest.xml"
+        "template_name": "S03SLSFRP_manifest.xml"
     },
     "namespaces": {
         "xfdu": "urn:ccsds:schema:xfdu:1",

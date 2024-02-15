@@ -1,7 +1,7 @@
 {
     "recognition": {
-        "filename_pattern": "S2._MSIL2A_.*SAFE|S2MSIL2A.*",
-        "product_type": "S2MSIL2A",
+        "filename_pattern": "S2._MSIL2A_.*SAFE|S02MSIL2A.*",
+        "product_type": "S02MSIL2A",
         "version": "04.00"
     },
     "chunk_sizes": {
@@ -2839,7 +2839,7 @@
                 "eopf:timeline": "Text(NRT)",
                 "eopf:instrument_mode": "n1:General_Info/Product_Info/Datatake/DATATAKE_TYPE",
                 "eopf:baseline": "n1:General_Info/Processing_Info/PROCESSING_BASELINE",
-                "eopf:type": "Text(S2MSIL2A)",
+                "eopf:type": "Text(S02MSIL2A)",
                 "eopf:data_take_id": "n1:General_Info/Product_Info/Datatake/@datatakeIdentifier",
                 "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber)",
                 "sat:relative_orbit": "to_int(n1:General_Info/Product_Info/Datatake/SENSING_ORBIT_NUMBER)",
@@ -3331,18 +3331,18 @@
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
-        "template_name": "S2_MSIL2A_manifest.xml"
+        "template_name": "S02MSIL2A_manifest.xml"
     },
     "MTD_DS_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
-        "template_name": "S2_MSIL2A_MTD_DS.xml"
+        "template_name": "S02MSIL2A_MTD_DS.xml"
     },
     "MTD_MSIL2A_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
-        "template_name": "S2_MSIL2A_MTD_MSIL2A.xml"
+        "template_name": "S02MSIL2A_MTD_MSIL2A.xml"
     },
     "MTD_TL_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
-        "template_name": "S2_MSIL2A_MTD_TL.xml"
+        "template_name": "S02MSIL2A_MTD_TL.xml"
     }
 }

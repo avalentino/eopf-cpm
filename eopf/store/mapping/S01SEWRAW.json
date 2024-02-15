@@ -1,7 +1,7 @@
 {
     "recognition": {
-        "filename_pattern": "S1[A-D]_EW_RAW__0S.*SAFE|S1SEWRAW.*",
-        "product_type": "S1SEWRAW",
+        "filename_pattern": "S1[A-D]_EW_RAW__0S.*SAFE|S01SEWRAW.*",
+        "product_type": "S01SEWRAW",
         "version": "TODO"
     },
     "data_mapping": [
@@ -4144,7 +4144,7 @@
                 "mission": "Text(Sentinel-1)",
                 "eopf:timeline": "Text(NRT)",
                 "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:instrument/s1-level0:extension/s1sar:instrumentMode/s1sar:mode",
-                "eopf:type": "Text(S1SEWRAW)",
+                "eopf:type": "Text(S01SEWRAW)",
                 "eopf:data_take_id": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(128,160):scalar_uint32",
                 "providers": [
                     {
@@ -4210,7 +4210,7 @@
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/product/store/templates",
-        "template_name": "S1_L0_manifest.xml"
+        "template_name": "S01_L0_manifest.xml"
     },
     "namespaces": {
         "xfdu": "urn:ccsds:schema:xfdu:1",

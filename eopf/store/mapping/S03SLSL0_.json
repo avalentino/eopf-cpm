@@ -1,7 +1,7 @@
 {
     "recognition": {
-        "filename_pattern": "S3._SL_0_.*SEN3|S3SLSL0_.*",
-        "product_type": "S3SLSL0_",
+        "filename_pattern": "S3._SL_0_.*SEN3|S03SLSL0_.*",
+        "product_type": "S03SLSL0_",
         "version": "TODO"
     },
     "data_mapping": [
@@ -439,7 +439,7 @@
                         ]
                     }
                 ],
-                "eopf:type": "Text(S3SLSL0_)",
+                "eopf:type": "Text(S03SLSL0_)",
                 "eopf:timeline": "Text(NRT)",
                 "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
                 "processing:software": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software/@name",
@@ -517,7 +517,7 @@
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
-        "template_name": "S3_L0_manifest.xml"
+        "template_name": "S03_L0_manifest.xml"
     },
     "namespaces": {
         "xfdu": "urn:ccsds:schema:xfdu:1",

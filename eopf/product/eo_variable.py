@@ -22,7 +22,6 @@ from numpy.typing import DTypeLike
 from xarray.core.types import ErrorOptionsWithWarn
 
 from eopf.exceptions.errors import (
-    EOVariableAssignCoordsError,
     EOVariableInvalidDimensionsError,
     EOVariableSubSetError,
 )
@@ -198,7 +197,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     # docstr-coverage: inherited
     @property
     def coords(self) -> ValuesView[Any]:
-        return self.coordinates_dict.values()
+        return self._data.coords
 
     @property
     def chunksizes(self) -> Mapping[Any, tuple[int, ...]]:
@@ -577,9 +576,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     @property
     def loc(self) -> "_LocIndexer":
-        loc_data = self._assign_coords()
-
-        return _LocIndexer(self._init_similar(loc_data))
+        return _LocIndexer(self._init_similar(self._data))
 
     def map_chunk(
         self,
@@ -775,7 +772,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         EOVariable.isel
         """
 
-        sel_data = self._assign_coords().sel(
+        sel_data = self._data.sel(
             indexers,
             method,
             tolerance,
@@ -799,30 +796,13 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         import warnings
 
         try:
-            plot_data = self._assign_coords()
-            plot_data.plot(**kwargs)
+            self._data.plot(**kwargs)
         except Exception as e:
             warnings.warn(f"Cannot display plot. Error {e}")
 
     @property
     def shape(self) -> tuple[int, ...]:
         return self._data.shape
-
-    def _assign_coords(self) -> xarray.DataArray:
-        try:
-            coords_dict = {}
-            coords_list = [c for c in self.coords.__iter__()]
-            if len(coords_list) != len(self.dims):
-                raise EOVariableAssignCoordsError("Dimension and coords have different lengts")
-
-            for i in range(len(self.dims)):
-                coords_dict[self.dims[i]] = coords_list[i]
-
-            data_with_coords: xarray.DataArray = self._data.assign_coords(coords_dict)
-        except Exception as e:
-            raise EOVariableAssignCoordsError(f"Can not assign coords due to: {e}")
-
-        return data_with_coords
 
     def _subset_one_dim(
         self,
@@ -950,10 +930,6 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     def __str__(self) -> str:
         from .eo_object import DIMENSIONS_NAME
 
-        if self.coordinates_dict:
-            coordinates_list = "\n".join(["Coordinates:", *map(lambda x: f"    {x}", self.coordinates_dict.keys())])
-        else:
-            coordinates_list = ""
         attrs = [f"    {key}: {value}" for key, value in self.attrs.items() if key != DIMENSIONS_NAME]
         if attrs:
             attributes = "\n".join(["Attributes:", *attrs])
@@ -964,7 +940,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
                 f"<eopf.product.EOVariable {self.path}>",
                 "Data:",
                 f"    {self._data.data}",
-                *filter(lambda x: x != "", [coordinates_list, attributes]),
+                f"    {self._data.coords.__str__()}",
+                *filter(lambda x: x != "", [attributes]),
             ],
         )
 

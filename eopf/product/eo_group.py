@@ -151,6 +151,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         item: Optional["EOObject"] = None
 
         if key not in self._groups and (self.store is None or self.store.status == StorageStatus.CLOSE):
+            breakpoint()
             raise KeyError(f"Invalid EOGroup item name {key}")
         elif key in self._groups:
             item = self._groups[key]

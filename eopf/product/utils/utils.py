@@ -371,6 +371,8 @@ def transformation_transpose(eo_obj: EOObject, parameter: Union[List[int], Tuple
 
 def transformation_dimensions(eo_obj: EOObject, parameter: Any) -> EOObject:
     """Replace the object dimension with the list of dimensions parameter"""
+    if isinstance(parameter, str):
+        parameter = parameter.split(" ")
     eo_obj.assign_dims(parameter)
     return eo_obj
 

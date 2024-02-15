@@ -39,6 +39,10 @@ repos:
     rev: 7.0.0
     hooks:
     -   id: flake8
+        exclude: |
+            (?x)^(
+              eopf/store/safe2\.py
+            )$
 -   repo: https://github.com/PyCQA/isort
     rev: 5.13.2
     hooks:

@@ -1,0 +1,194 @@
+import ast
+import os
+import pathlib
+import re
+import tempfile
+from collections.abc import MutableMapping
+from typing import (
+    Any,
+    Callable,
+    Dict,
+    Hashable,
+    Iterator,
+    List,
+    Literal,
+    MutableMapping,
+    Optional,
+    Sequence,
+    Tuple,
+    Union,
+)
+
+import fsspec
+
+# Warning : do not remove this is the factory registry mecanism
+from eopf.accessor import EOAccessorFactory
+from eopf.accessor.abstract import AccessorStatus, EOAccessor
+from eopf.accessor.safe_accessor import SafeHierarchy
+from eopf.common import env_utils, file_utils
+from eopf.common.file_utils import AnyPath
+from eopf.exceptions import StoreNotOpenError
+from eopf.exceptions.errors import (
+    EOSafeStoreInvalidPathError,
+    EOStoreInvalidRequestError,
+    EOStoreProductAlreadyExistsError,
+    MappingAccessorNotFoundError,
+    MappingConfigurationError,
+)
+from eopf.logging import EOLogging
+from eopf.product import EOGroup, EOProduct, EOVariable
+from eopf.product.eo_object import EOObject
+from eopf.product.utils import (
+    join_eo_path_optional,
+    partition_eo_path,
+    transformation_astype,
+    transformation_attributes,
+    transformation_dimensions,
+    transformation_expand_dims,
+    transformation_pack_bits,
+    transformation_squeeze,
+    transformation_sub_array,
+    transformation_transpose,
+    upsplit_eo_path,
+)
+from eopf.store.abstract import EOProductStore, StorageStatus
+from eopf.store.store_factory import EOStoreFactory
+
+from ..common.constants import OpeningMode
+from ..common.fsspec_utils import fs_match_path
+from ..common.functions_utils import nested_apply
+from ..common.path_utils import regex_path_append
+from ..product.eo_object import EOObject
+from .mapping_factory import EOMappingFactory
+
+
+@EOStoreFactory.register_store("safe2")
+class EOSafeStore2(EOProductStore):
+    DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST: list[tuple[str, Callable[[EOObject, Any], EOObject]]] = [
+        ("attributes", transformation_attributes),
+        ("sub_array", transformation_sub_array),
+        ("pack_bits", transformation_pack_bits),
+        ("transpose", transformation_transpose),
+        ("squeeze", transformation_squeeze),
+        ("astype", transformation_astype),
+        ("dimensions", transformation_dimensions),  # dimensions should be after dimension dependant tranfo
+    ]
+    DEFAULT_REVERSE_PARAMETERS_TRANSFORMATIONS_LIST: list[tuple[str, Callable[["EOObject", Any], "EOObject"]]] = [
+        ("transpose", transformation_transpose),
+        ("expand_dims", transformation_expand_dims),
+        ("dimensions", transformation_dimensions),  # dimensions should be after dimension dependant tranfo
+    ]
+
+    def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
+        self.url = AnyPath(url)
+
+    def _eov_assign_coords(self, eov: EOVariable) -> EOVariable:
+        coords_dict = dict()
+
+        for dim_name in eov.dims:
+            coords_dict[dim_name] = self._getitem(dim_name, self.coords_var_map)
+        try:
+            data_with_coord = eov._data.assign_coords(coords_dict)
+        except:
+            breakpoint()
+        return eov._init_similar(data_with_coord)
+
+    def _getitem(self, key: str, map: Dict[str, Any]) -> Optional["EOObject"]:
+        if key in map:
+            var_description = map[key]
+            _, var_path = var_description["source_path"].split(":")
+            accessor = var_description["accessor"]
+
+            try:
+                accessor.open()
+                eov = accessor[var_path]
+                accessor.close()
+            except (FileNotFoundError, KeyError) as err:
+                if "is_optional" in var_description and var_description["is_optional"] is True:
+                    return None
+                else:
+                    raise err
+
+            # temporary to be removed after moving the attrs in parameters
+            if "attributes" in var_description:
+                attrs = var_description.pop("attributes")
+                var_description["parameters"]["attributes"] = attrs
+
+            if "parameters" in var_description:
+                for parameter_name, parameter_transformation in self.DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST:
+                    try:
+                        if parameter_name in var_description["parameters"]:
+                            if "eopf" in var_description["parameters"][parameter_name]:
+                                transformation_parameters = var_description["parameters"][parameter_name]["eopf"]
+                            else:
+                                transformation_parameters = var_description["parameters"][parameter_name]
+                            eov = parameter_transformation(eov, transformation_parameters)
+                    except Exception as err:
+                        raise EOStoreInvalidRequestError(
+                            f"Applying parameter {parameter_name} on {var_description['short_name']} failed.",
+                        ) from err
+
+            return eov
+
+        return None
+
+    def __getitem__(self, key: str) -> Optional["EOObject"]:
+        eov = self._getitem(key, self.data_var_map)
+        if eov is not None:
+            return self._eov_assign_coords(eov)
+
+        return None
+
+    def open(
+        self,
+        mode: str = "r",
+        **kwargs: Any,
+    ) -> "EOProductStore":
+        # this part should be replaced by mapping finding
+        product_name = self.url.basename()
+        mapping = EOMappingFactory().get_mapping(product_name)
+        data_mapping = mapping["data_mapping"]
+        accessor_factory = EOAccessorFactory()
+        self.data_var_map = dict()
+        self.coords_var_map = dict()
+        for var in data_mapping:
+            if ":" in var["source_path"]:
+                file_path, var_path = var["source_path"].split(":")
+            else:
+                file_path = var["source_path"]
+            file_path = self.url.path + "/" + file_path
+            accessor = accessor_factory.get_accessor(file_path=file_path, item_format=var["item_format"])
+
+            var["accessor"] = accessor
+            if "coordinates" in var["target_path"]:
+                self.coords_var_map[var["short_name"]] = var
+            else:
+                self.data_var_map[var["target_path"]] = var
+
+    def load(self) -> EOProduct:
+        eop = EOProduct("")
+        for var_path in self.iter(""):
+            eov = self.__getitem__(var_path)
+            if eov is not None:
+                eop.add_variable(var_path, eov._data)
+
+        return eop
+
+    def __len__(self) -> int:
+        return super().__len__()
+
+    def is_group(self, path: str) -> bool:
+        return super().is_group(path)
+
+    def is_variable(self, path: str) -> bool:
+        return super().is_variable(path)
+
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
+        return super().write_attrs(group_path, attrs)
+
+    def __setitem__(self, __key: str, __value: EOObject) -> None:
+        return super().__setitem__(__key, __value)
+
+    def iter(self, path: str) -> Iterator[str]:
+        for data_var in self.data_var_map:
+            yield data_var

@@ -6,9 +6,9 @@ What is eopf-cpm ?
 ##################
 
 The **EOPF Core Python Modules (eopf-cpm)** is a Python library that provides all necessary tools to build satellite image
-processors, and more particularly Level-0, Level-1 and Level-2 processors for instruments on-board of the Copernicus Sentinel-1,
-Sentinel-2, Sentinel-3 (Land) missions. More particularly, this library makes it possible to implement the different processors in
-an homogeneous way, using generic structures (classes) that are used to represent products (data from satellites), to build the
+processors: its first aim was to re-engineer the Level-0, Level-1 and Level-2 processors for instruments on-board of the Copernicus
+Sentinel-1, Sentinel-2, Sentinel-3 (Land) missions it but will then be extended to other missions/products. This library makes it possible to implement the different
+processors in an homogeneous way, using generic structures (classes) that are used to represent products (data from satellites), to build the
 various blocks of a processor,.... Thus, this library allows the user to easily manipulate products and to implement and launch
 processors for these products.
 
@@ -27,7 +27,8 @@ Let' look at the main parts of eopf-cpm described in this diagram:
 Input data
 """"""""""
 
-We first have two elements to provide in input of eopf-cpm:
+If you want to start from a legacy or non-eoproduct (eopf-cpm homogeneous format for a product) data, you have to
+provide two kinds of inputs in eopf-cpm:
 
 * **The legacy (SAFE) data:** raw format of a product sent by one of the Sentinel-1, 2 or 3 satellite. Once provided in input of eopf-cpm,
   this format will be converted to a new format called :py:class:`~eopf.product.eo_product.EOProduct`

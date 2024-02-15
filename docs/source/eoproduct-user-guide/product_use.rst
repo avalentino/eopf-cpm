@@ -6,21 +6,17 @@ How to use an EOProduct ?
     meteo
 
 .. jupyter-execute::
-    :hide-output:
     :hide-code:
 
     import numpy as np
     import os
     from pathlib import Path
     from eopf.config import EOConfiguration
-
     test_data_folder = (Path(os.getcwd()) / "tests" / "data" ).absolute()
     print(test_data_folder)
     conf = EOConfiguration()
     conf.load_file(str(test_data_folder / "config" / "eopf.toml"))
     conf.register_requested_parameter("logging_folder", str(test_data_folder / "logging"))
-
-
 
 .. hint::
 

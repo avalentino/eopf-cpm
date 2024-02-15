@@ -16,4 +16,4 @@ cpm framework with your own processors.
    How to develop and orchestrate a new processor ? <computing_impl>
    How to provide a new cli command ? <extend_cli>
    How to implement stores ? <store-developer-guide/index>
-   Additional tools <additional-tools/index>
+   Additional modules <additional-modules/index>

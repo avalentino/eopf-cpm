@@ -7,7 +7,6 @@ How to write a safe mapping
 The safe store use json mapping to match for each legacy product the target_path EOPath given to
 the SAFE store to it's actual location (sub file source_path + local_path in the file).
 
-
 An example of mapping::
 
     {

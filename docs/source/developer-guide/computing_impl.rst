@@ -384,6 +384,12 @@ There are two ways to launch your processor:
       with open("/path/to/write/your/joborder_s2_msi.json", "w") as outfile:
           json.dump(job_order_dict, outfile)
 
+  When your json payload file is generated, you can launch your processor with the triggering file using the following command:
+
+  .. code-block:: bash
+
+     eopf trigger local joborder_s2_msi.json
+
   The use of the triggering functionality allows to simplify the chaining of the different
   elements of your processor. If you want more details on how to use a triggering file, please consult section
   :ref:`triggering <triggering-usage>`

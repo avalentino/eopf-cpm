@@ -22,7 +22,7 @@ Table of contents
    API Reference <api/eopf>
    Product Structure and Format Definition <PSFDjan2024>
    Exceptions/Warnings <exceptions>
-   Frequently asked questions <frequently-asked-questions>
+   Troubleshooting <troubleshooting>
    Design Justification File <djf>
    Software Reuse File <srf>
    Software Release Note <srn>

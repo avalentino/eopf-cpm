@@ -1,4 +1,4 @@
-.. _additional-tools:
+.. _additional-modules:
 
 ################
 Additional tools

@@ -1,8 +1,18 @@
-.. _exceptions:
+.. _troubleshooting:
 
-######################################
+
+###############
+Troubleshooting
+###############
+
+
+Frequently asked questions
+==========================
+
+
+
 Possible Exception/Warning
-######################################
+==========================
 
 Exception in eopf-cpm is handled through exceptions defined in :py:mod:`~eopf.exceptions.errors` while warning are
 in :py:mod:`~eopf.exceptions.warnings`

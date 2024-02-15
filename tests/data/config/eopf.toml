@@ -1,4 +1,10 @@
 # Example TOML Configuration File
+[triggering]
+validate_run = true
+use_default_filename = true
+use_basic_logging = false
+load_default_logging = false
+wait_before_exit = 0
 
 [general]
 title = "My Application"
@@ -12,7 +18,7 @@ username = "admin"
 password = "secretpassword"
 
 [logging]
-level = "critical"
+level = "debug"
 enabled = true
 file = "/path/to/logfile.txt"
 

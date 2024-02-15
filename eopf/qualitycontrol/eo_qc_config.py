@@ -13,7 +13,7 @@ from eopf.exceptions import (
 from eopf.qualitycontrol.eo_qc import (
     EOQC,
     EOQCFormula,
-    EOQCProcessingUnit,
+    EOQCProcessingUnitRunner,
     EOQCValidRange,
 )
 
@@ -34,7 +34,7 @@ class EOQCConfig(MutableMapping[str, EOQC]):
         Is this quality control configuration the default one ?
     """
 
-    quality_type = defaultdict(lambda: EOQCProcessingUnit, formulas=EOQCFormula, valid_ranges=EOQCValidRange)
+    quality_type = defaultdict(lambda: EOQCProcessingUnitRunner, formulas=EOQCFormula, valid_ranges=EOQCValidRange)
 
     def __init__(self, config_path: str) -> None:
         super().__init__()

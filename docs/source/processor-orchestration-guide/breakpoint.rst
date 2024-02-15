@@ -2,7 +2,7 @@
 
 Intermediate Output - BreakPoint Object
 =======================================
-
+s
 .. spelling:word-list::
 
     params
@@ -22,25 +22,25 @@ break_mode:
 
     * :py:obj:`BreakMode.RETRIEVE` to try to find an already written element
     * :py:obj:`BreakMode.FORCE_WRITE` to write your element, even if one already exist
+    * :py:obj:`BreakMode.WRITE` to write your element, even not already exist
     * :py:obj:`BreakMode.SKIP` to ignore breakpoint wrapper and just execute your function (default)
 
-storage:
-    uri to the element to retrieve or write
-
-store_params:
-    a dictionary of element to give to the `open` method used.
-
+storage_dict:
+    mapping of the output to a storage. Contains:
+    * "storage" : uri to the element to retrieve or write
+    * "store_params": a dictionary of element to give to the `open` method used. Basically S3 infos
 
 .. code-block:: python
 
     from eopf.computing.breakpoint import eopf_breakpoint, BreakMode
 
     @eopf_breakpoint(allowed_mode=[BreakMode.RETRIEVE, BreakMode.FORCE_WRITE])
-    def my_function(eoproduct: EOProduct) -> EOProduct:
+    def my_function(eoproduct: EOProduct) -> dict[str,EOProduct]:
         new_eo_product = EOProduct("new_one")
         new_eo_product.add_variable("measurements/a_variable", eoproduct["measurements/image/oa10_radiance"])
         new_eo_product.add_variable("measurements/an_other_variable", data=eoproduct["measurements/orphans/oa10_radiance"])
-        return eo_product
+        return {"out":eo_product}
+
 
 .. code-block:: python
 
@@ -50,11 +50,11 @@ store_params:
     @eopf_class_breakpoint(allowed_mode=[BreakMode.RETRIEVE, BreakMode.FORCE_WRITE], methods=["run"])
     class MyProcessor(eoproduct: EOProduct):
 
-        def run(eoproduct: EOProduct) -> EOProduct:
+        def run(eoproduct: EOProduct) -> dict[str,EOProduct]:
             new_eo_product = EOProduct("new_one")
             new_eo_product.add_variable("measurements/a_variable", eoproduct["measurements/image/oa10_radiance"])
             new_eo_product.add_variable("measurements/an_other_variable", data=eoproduct["measurements/orphans/oa10_radiance"])
-            return eo_product
+            return {"out":eo_product}
 
 ..
     .. toctree::

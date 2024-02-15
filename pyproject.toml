@@ -143,9 +143,9 @@ dev = [
 eopf = "eopf.cli:eopf_cli"
 
 [project.entry-points."eopf.cli"]
-trigger = "eopf.triggering.cli:EOCLITrigger"
-web-server = "eopf.triggering.web:EOWebTrigger"
-kafka-consumer = "eopf.triggering.event:EOEventTrigger"
+trigger = "eopf.triggering.triggers.cli_triggers:EOCLITrigger"
+web-server = "eopf.triggering.services.web_server:EOWebServer"
+kafka-consumer = "eopf.triggering.services.kafka_server:EOKafkaServer"
 
 [project.entry-points."eopf.store.mapping_folder"]
 default = "eopf.store.mapping"

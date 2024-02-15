@@ -1,17 +1,17 @@
-import json
 import logging
 
 import click
+import yaml
 from aiokafka import AIOKafkaConsumer
 
 from eopf.cli import EOPFPluginCommandCLI, async_cmd
-from eopf.triggering.abstract import EOTrigger
+from eopf.triggering.runner import EORunner
 
 logger = logging.getLogger("eopf")
 
 
-class EOEventTrigger(EOTrigger, EOPFPluginCommandCLI):
-    """EOTrigger cli command to run a kafka message consumer
+class EOKafkaServer(EOPFPluginCommandCLI):
+    """EOKafkaRunner cli command to run a kafka message consumer
 
     Parameters
     ----------
@@ -28,7 +28,7 @@ class EOEventTrigger(EOTrigger, EOPFPluginCommandCLI):
         click.Option(
             ["--kafka-server"],
             default="127.0.0.1:9092",
-            help="Kafka server information (default 127.0.0.1:9092)",
+            help="Kafka services information (default 127.0.0.1:9092)",
         ),
         click.Option(["--kafka-topic"], default="run", help="Kafka topic (default 'run')"),
     ]
@@ -44,7 +44,7 @@ class EOEventTrigger(EOTrigger, EOPFPluginCommandCLI):
             async for msg in consumer:
                 logger.info(f"Consume message {msg} for {kafka_server}/{kafka_topic}")
                 try:
-                    EOEventTrigger.run(json.loads(msg.value))
+                    EORunner.run(yaml.safe_load(msg.value))
                 except Exception as e:
                     logger.exception(e)
         finally:

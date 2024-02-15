@@ -7,13 +7,13 @@ from fastapi.responses import JSONResponse
 from starlette.types import Receive, Scope, Send
 
 from eopf.cli import EOPFPluginCommandCLI
-from eopf.triggering.abstract import EOTrigger
+from eopf.triggering.runner import EORunner
 
 logger = logging.getLogger("eopf")
 
 
-class EOWebTrigger(EOTrigger, FastAPI, EOPFPluginCommandCLI):
-    """EOTrigger cli command to run a web server
+class EOWebServer(FastAPI, EOPFPluginCommandCLI):
+    """EOWebServer cli command to run a web services
 
     Parameters
     ----------
@@ -25,18 +25,17 @@ class EOWebTrigger(EOTrigger, FastAPI, EOPFPluginCommandCLI):
     click.Command
     """
 
-    name = "web-server"
+    name = "web-services"
     cli_params: list[click.Parameter] = [
         click.Option(["--host"], default="127.0.0.1", help="host information (default 127.0.0.1)"),
         click.Option(["--port"], default=8080, help="Port (default 8080)"),
         click.Option(["--log-level"], default="info"),
     ]
-    help = "Run web server to run EOTrigger with post payload"
+    help = "Run web services to run EOTrigger with post payload"
 
     def __init__(self) -> None:
         FastAPI.__init__(self)
         EOPFPluginCommandCLI.__init__(self)
-        EOTrigger.__init__(self)
         self.add_api_route("/run", self.run_request, methods=["POST"])
 
     @staticmethod
@@ -54,9 +53,9 @@ class EOWebTrigger(EOTrigger, FastAPI, EOPFPluginCommandCLI):
             if "err" is provide, an error as occur
         """
         try:
-            payload = await request.json()
-            logger.info(f"Triggered with {payload}")
-            EOWebTrigger.run(payload)
+            payload_json = await request.json()
+            logger.info(f"Triggered with {payload_json}")
+            EORunner.run(payload_json)
         except Exception as e:
             logger.exception(e)
             import sys
@@ -68,7 +67,7 @@ class EOWebTrigger(EOTrigger, FastAPI, EOPFPluginCommandCLI):
 
     @staticmethod
     def callback_function(host: str, port: int, log_level: str) -> None:
-        """Start a web server with the given information
+        """Start a web services with the given information
 
         Parameters
         ----------
@@ -79,7 +78,7 @@ class EOWebTrigger(EOTrigger, FastAPI, EOPFPluginCommandCLI):
         log_level: str
             base level information
         """
-        uvicorn.run(EOWebTrigger(), host=host, port=port, log_level=log_level)
+        uvicorn.run(EOWebServer(), host=host, port=port, log_level=log_level)
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         await FastAPI.__call__(self, scope, receive, send)

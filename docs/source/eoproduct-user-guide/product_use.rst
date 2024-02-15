@@ -172,10 +172,10 @@ which allows a fast indexing and alignment based on the labels. This link is don
     olci_l1.add_variable('coordinates/image_grid/latitude',data=lat,dims=('rows','columns')) # dimensions names are the same as for oa01_radiance
     olci_l1.add_variable('coordinates/image_grid/longitude',data=lon,dims=('rows','columns'))
     # check if lat/lon coordinates are now linked to the oa01_radiance variable
-    print(f"oa01_radiance.coordinates :\n\t {oa01_radiance.coordinates_dict}" )
+    print(f"oa01_radiance.coordinates_dict :\n\t {oa01_radiance.coordinates_dict}" )
     # create a new variable with the same shape as oa01_radiance but with different dimensions names
     oa02_radiance = olci_l1.add_variable("measurements/image/oa02_radiance", data = data, attrs = attrs)
-    print(f"\noa02_radiance.coordinates :\n\t {oa02_radiance.coordinates_dict}" )
+    print(f"\noa02_radiance.coordinates_dict :\n\t {oa02_radiance.coordinates_dict}" )
     # check it by exploring the olci_l1 product tree
     olci_l1
 
@@ -186,7 +186,8 @@ which allows a fast indexing and alignment based on the labels. This link is don
     #let's assign the right dimensions names to the oa02_radiance variable
     oa02_radiance.assign_dims(('rows','columns'))
     #check if lat/lon are now becoming coordinates of oa02_radiance
-    print(f"oa02_radiance.coordinates :\n\t {oa02_radiance.coordinates_dict}" )
+    print(f"oa02_radiance.coordinates_dict :\n\t {oa02_radiance.coordinates_dict}" )
+
 
 
 | **Adding/Retrieving EOVariables using short_names**

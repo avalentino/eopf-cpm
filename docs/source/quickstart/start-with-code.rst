@@ -220,7 +220,7 @@ a triggering file. You first need to install the prototype and download the inpu
                 "processing_unit": "MSIS2L1Processor",
                 "name": "MSIS2L1Processor",
                 "inputs": [
-                    "PDI_MSI_S2_L1A"
+                    "l1a" : "PDI_MSI_S2_L1A"
                 ],
                 "parameters": {
                     "path_to_gipps" : "/PATH/TO/THE/DATA/FOLDER/GIPP/"

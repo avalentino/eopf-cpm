@@ -6,6 +6,7 @@ from typing import Any, Optional, Self
 
 import fsspec
 import s3fs
+import yaml
 from fsspec.implementations.local import make_path_posix
 
 from eopf.exceptions import JSONParsingError
@@ -21,6 +22,15 @@ def load_json_file(json_path: str) -> Any:
             return json_data
         except json.JSONDecodeError as e:
             raise JSONParsingError(f"Error parsing json file {json_path} : {e}")
+
+
+def load_yaml_file(yaml_path: str) -> Any:
+    """
+    Load a json file and raise exception if not correctly read
+    """
+    with open(yaml_path) as yaml_file:
+        yaml_data = yaml.safe_load(yaml_file)
+        return yaml_data
 
 
 def exists(url: Any, **storage_options: dict[str, Any]) -> bool:

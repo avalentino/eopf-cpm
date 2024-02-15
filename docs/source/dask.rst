@@ -70,6 +70,7 @@ closing of your Dask cluster. To do so, this method will search for the followin
 - dask_context__addr : only for STR clusters
 - dask_context__cluster_config__* : will recreate a cluster_config dictionary from the parameters starting with this prefix. For example : dask_context_cluster_config_memory_limit
 - dask_context__client_config__*: will recreate a client_config dictionary from the parameters starting with this prefix. For example : dask_context_client_config_timeout
+- dask_context__performance_report_file : Activate the performance report file and publish it to the file pointed by this parameter
 
 
 Use the following snippet to instantiate your Dask context (examples for both local and remote cluster are provided):
@@ -81,7 +82,7 @@ Use the following snippet to instantiate your Dask context (examples for both lo
 
     # 1- Instantiate a local Dask cluster
     # Load your configuration
-    eopf.EOConfiguration().load_dict({"dask_context" : {"cluster_type": "local", "cluster_config" : {"n_workers" : 5, "memory_limit" : 0.1}}})
+    eopf.EOConfiguration().load_dict({"dask_context" : {"performance_report_file" : "./report.html", "cluster_type": "local", "cluster_config" : {"n_workers" : 5, "memory_limit" : 0.1}}})
     with init_from_eo_configuration() as ctx:
         print(ctx.cluster)
         # Apply your Dask computations inside the 'with' statement
@@ -123,15 +124,65 @@ To manually instantiate a Dask context, use the following snippet:
     import eopf
     import eopf.daskconfig
 
-    # Create a local cluster by defining a DaskContext
-    with DaskContext(cluster_type=eopf.daskconfig.ClusterType.LOCAL, cluster_config = {"n_workers" : 5, "memory_limit" : 0.1}) as d:
+    # local cluster
+    with DaskContext(
+        cluster_type=eopf.daskconfig.ClusterType.LOCAL,
+        cluster_config={"n_workers": 5, "memory_limit": 0.1},
+        performance_report_file="./report.html",
+    ) as d:
         print(d)
-    # In order to connect to the gateway of your remote cluster, we assume that the configuration have already been done by a system
-    # administrator
-    with DaskContext(cluster_type=eopf.daskconfig.ClusterType.GATEWAY, cluster_config = {"workers" : 5, "worker_memory" : 1.0}) as d:
+
+    # connect to a gateway, considering that the auth configuration have been done by sysadmin
+    with DaskContext(
+        cluster_type=eopf.daskconfig.ClusterType.GATEWAY,
+        cluster_config={"address": "<IP>", "workers": 5, "worker_memory": 1.0},
+    ) as d:
         print(d)
         # print the gateway available options
         print(d.cluster.gateway.cluster_options())
+        # print the gateway available clusters
+        print(d.cluster.gateway.list_clusters())
+
+    # connect to a gateway and create a new cluster, setup the auth manually, 
+    with DaskContext(
+        cluster_type=eopf.daskconfig.ClusterType.GATEWAY,
+        cluster_config={
+            "auth": {"auth": "jupyterhub", "api_token": "<token>"},
+            "address": "<IP>",
+            "workers": 5,
+            "worker_memory": 1.0,
+        },
+    ) as d:
+        print(d)
+        # print the gateway available options
+        print(d.cluster.gateway.cluster_options())
+        # print the gateway available clusters
+        print(d.cluster.gateway.list_clusters())
+
+    # connect to a gateway and connect to an existing cluster, setup the auth manually, adapt cluster size
+    with DaskContext(
+        cluster_type=eopf.daskconfig.ClusterType.GATEWAY,
+        cluster_config={
+            "reuse_cluster": "<previous_cluster>",
+            "auth": {"auth": "jupyterhub", "api_token": "<token>"},
+            "address": "<IP>",
+            "workers": {"minimum" : 0, "maximum" : 5},
+            "worker_memory": 1.0,
+        },
+    ) as d:
+        print(d)
+        # print the gateway available options
+        print(d.cluster.gateway.cluster_options())
+        # print the gateway available clusters
+        print(d.cluster.gateway.list_clusters())
+
+
+Additional functionality
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Some additional functionality can be activated using EOConfiguration parameters:
+
+* **"dask__export_graphs"**: Activate the export of variable graphs to this folder before writing to disk. Filename will be **"<dask__export_graphs>/product.name__var.path.svg"**
 
 
 **Remark:** There are no specific limitations concerning the type of Dask cluster you can setup  in the

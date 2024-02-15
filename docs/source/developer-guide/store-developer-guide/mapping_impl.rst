@@ -122,28 +122,46 @@ In the example xml_mapping is used like that.
 Note: environments variables can be used. $EOPF_ROOT will refer to the path of the eopf module.
 For example "$EOPF_ROOT/product/store/templates" would be replaced by the absolute path to the templates folder.
 
-Adding mapping in a plugin
+Adding mapping in CPM
 --------------------------
 
 To add new mapping in a ``eopf-cpm`` plugin, you can reference a new *entry points* section named **eopf.store.mapping_folder**
-in my **setup.cfg** or **pyproject.toml**,
+in the **setup.cfg** or **pyproject.toml**,
 
 * ``pyproject.toml`` **flit** format::
 
     [project.entry-points."store.mapping_folder"]
     newfoldername = path.to.my.mapping.folder
 
-* ``setup.cfg`` **setuptools** format::
+* ``setup.cfg`` **setuptools** format:
+    .. code-block:: toml
 
-    [options.entry_points]
-    eopf.store.mapping_folder =
-        newfoldername = path.to.my.mapping.folder
+        [options.entry_points]
+        eopf.store.mapping_folder =
+            newfoldername = path.to.my.mapping.folder
 
-or if you use it as a standalone you can create and add your own mapping in your configuration folder
-(see :ref:`configuration`)
+You can also copy your mapping in the CPM folder.
 
-Use your own EOSafeStore
-------------------------
-Create a EOMappingFactory, register your mapping to it and initialize your SafeStore with it as *mapping_factory*.
+
+Dynamically registering your mapping
+----------------------------------------
+
+* Use "mapping__folder" EOConfiguration parameter to add an additional mapping folder to be registered
+    .. code-block:: python
+
+        import eopf
+        EOConfiguration().load_dict({"mapping" : {"folder" : "folder_path_to_your_mapping"}})
+        product = eopf.EOProduct("test", storage_driver=eopf.EOSafeStore, url="path_to_your_product")
+
+*  Create a EOMappingFactory, register your mapping to it and initialize your SafeStore with it as *mapping_factory*.
+    .. code-block:: python
+
+        import eopf
+        from eopf.store.mapping_factory import EOMappingFactory
+        my_mapping_factory = EOMappingFactory()
+        my_mapping_factory.register_mapping("path_to_your_mapping")
+        product = eopf.EOProduct("test", storage_driver=eopf.EOSafeStore, url="path_to_your_product", mapping_factory=my_mapping_factory)
+
+
 
 .. note:: You can also provide custom accessors or parameter transformations to the SAFE Store with *store_factory* and *parameters_transformations*

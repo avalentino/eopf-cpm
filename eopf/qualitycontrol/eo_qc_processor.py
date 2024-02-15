@@ -9,8 +9,6 @@ from eopf.exceptions import InvalidProductError
 from eopf.product.eo_product import EOProduct
 from eopf.qualitycontrol.eo_qc_config import EOPQCConfigFactory, EOQCConfig
 
-logger = logging.getLogger("eopf")
-
 
 class EOQCProcessor(EOProcessingUnit):
     """Main class of the quality control module
@@ -30,6 +28,7 @@ class EOQCProcessor(EOProcessingUnit):
 
     def __init__(self, identifier: Optional[int] = None, config_path: Optional[str] = None) -> None:
         super().__init__(identifier=identifier)
+        self._logger = logging.getLogger("eopf.quality_control")
         self.qc_config: Optional[EOQCConfig] = None
         if config_path is not None:
             self.set_config(config_path=config_path)
@@ -46,19 +45,19 @@ class EOQCProcessor(EOProcessingUnit):
 
     def run(  # type: ignore[override]
         self,
-        eoproduct: EOProduct,
+        inputs: dict[str, EOProduct],
         update_attrs: bool = True,
         write_report: bool = False,
         report_path: Optional[str] = None,
         config_path: Optional[str] = None,
         **kwargs: Any,
-    ) -> EOProduct:
+    ) -> dict[str, EOProduct]:
         """Execute all checks of the default configuration for a EOProduct.
 
         Parameters
         ----------
-        eoproduct: EOProduct
-            EOProduct to check
+        inputs: dict[str, EOProduct]
+            EOProducts to check
         update_attrs: bool = True
             To write the result of the checks in quality attribute group of the EOProduct. By default it's True.
         write_report: bool = False
@@ -72,32 +71,33 @@ class EOQCProcessor(EOProcessingUnit):
 
         Returns
         -------
-        EOProduct
-            The controlled product.
+        dict[str, EOProduct]
+            The controlled products.
         """
-        # If no given configuration in Processor, it get the default one.
-        if not eoproduct.product_type:
-            raise InvalidProductError(f"Missing product type for {eoproduct.name} in {self}")
-        qc_config = EOQCConfig(config_path) if config_path else self.qc_config
-        if qc_config is None:
-            qc_config = EOPQCConfigFactory().get_default(eoproduct.product_type)
-        # Run check(s) of the configuration
-        for qc in qc_config.qclist.values():
-            try:
-                qc.check(eoproduct)
-            except Exception as e:
-                logger.exception(f"An erreur ocurred in : {qc.id}", e)
-                raise e
-        # If true it update the quality attribute of the product.
-        if update_attrs:
-            self.update_attributs(eoproduct, qc_config)
-        # If the it write the quality control report in a .json file.
-        if write_report:
-            if report_path is not None:
-                self.write_report(eoproduct, report_path, qc_config)
-            else:
-                raise ValueError("Can't write report no path given")
-        return eoproduct
+        for name, eoproduct in inputs.items():
+            # If no given configuration in Processor, it get the default one.
+            if not eoproduct.product_type:
+                raise InvalidProductError(f"Missing product type for {eoproduct.name} in {self}")
+            qc_config = EOQCConfig(config_path) if config_path else self.qc_config
+            if qc_config is None:
+                qc_config = EOPQCConfigFactory().get_default(eoproduct.product_type)
+            # Run check(s) of the configuration
+            for qc in qc_config.qclist.values():
+                try:
+                    qc.check(eoproduct)
+                except Exception as e:
+                    self._logger.exception(f"An erreur ocurred in : {qc.id}", e)
+                    raise e
+            # If true it update the quality attribute of the product.
+            if update_attrs:
+                self.update_attributs(eoproduct, qc_config)
+            # If the it write the quality control report in a .json file.
+            if write_report:
+                if report_path is not None:
+                    self.write_report(eoproduct, report_path, qc_config)
+                else:
+                    raise ValueError("Can't write report no path given")
+        return inputs
 
     def update_attributs(self, eoproduct: EOProduct, qc_config: EOQCConfig) -> None:
         """This method update the EOProduct quality group attributes with the result of quality control.
@@ -154,7 +154,7 @@ class EOQCProcessor(EOProcessingUnit):
         except Exception as e:
             report["Start_sensing_time"] = ""
             report["Stop_sensing_time"] = ""
-            logger.warning(
+            self._logger.warning(
                 f"start_datetime or end_datetime is missing in the global attributes of {eoproduct.name} due to: {e}",
             )
 
@@ -162,13 +162,17 @@ class EOQCProcessor(EOProcessingUnit):
             report["Relative_orbit_number"] = eoproduct.attrs["properties"]["eopf:product"]["relative_orbit_number"]
         except Exception as e:
             report["Relative_orbit_number"] = ""
-            logger.warning(f"relative_orbit_number is missing in the global attributes of {eoproduct.name} due to {e}")
+            self._logger.warning(
+                f"relative_orbit_number is missing in the global attributes of {eoproduct.name} due to {e}"
+            )
 
         try:
             report["Absolute_orbit_number"] = eoproduct.attrs["absolute_orbit_number"]
         except Exception as e:
             report["Absolute_orbit_number"] = ""
-            logger.warning(f"absolute_orbit_number is missing in the global attributes of {eoproduct.name} due to: {e}")
+            self._logger.warning(
+                f"absolute_orbit_number is missing in the global attributes of {eoproduct.name} due to: {e}"
+            )
 
         report["Inspection_date"] = datetime.now().strftime("%Y-%m-%dT%H:%M:%SZ")
         for qc in qc_config.qclist.values():
@@ -181,5 +185,5 @@ class EOQCProcessor(EOProcessingUnit):
                 json.dump(report, outfile, indent=4)
                 return True
         except Exception as e:
-            logger.warning(f"An error is occured while trying to write the QC Report : {e}")
+            self._logger.warning(f"An error is occured while trying to write the QC Report : {e}")
             raise e

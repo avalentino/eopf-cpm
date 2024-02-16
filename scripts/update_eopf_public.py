@@ -183,9 +183,9 @@ def convert_to_other_store(input_product_type: str, source_store: str, target_st
 
         logging.info("%s conversion to %s started!", product, writing_store)
         start = perf_counter()
-        client = Client()
-        print(f"custom client : {client}")
-        convert(reading_store, writing_store)
+        with DaskContext(cluster_type=ClusterType.LOCAL, cluster_config={"threads_per_worker": 1}) as ctx:
+            logging.info(ctx)
+            convert(reading_store, writing_store)
         logging.info("%s conversion to %s finished!, time: %s", product, writing_store, perf_counter() - start)
 
 

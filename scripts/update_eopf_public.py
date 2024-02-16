@@ -183,11 +183,8 @@ def convert_to_other_store(input_product_type: str, source_store: str, target_st
 
         logging.info("%s conversion to %s started!", product, writing_store)
         start = perf_counter()
-        if dask.distributed.default_client() is not None:
-            print(f"default client : {dask.distributed.default_client()}")
-        else:
-            client = Client()
-            print(f"custom client : {client}")
+        client = Client()
+        print(f"custom client : {client}")
         convert(reading_store, writing_store)
         logging.info("%s conversion to %s finished!, time: %s", product, writing_store, perf_counter() - start)
 

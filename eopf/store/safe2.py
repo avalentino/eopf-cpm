@@ -93,10 +93,14 @@ class EOSafeStore2(EOProductStore):
         coords_dict = dict()
 
         for coord_name, coord_description in self.coords_var_map.items():
-            coord_dims = coord_description["attributes"]["dimensions"].split(" ")
+            if "attributes" in coord_description:
+                coord_dims = coord_description["attributes"]["dimensions"].split(" ")
+            else:
+                coord_dims = coord_description["parameters"]["attributes"]["dimensions"].split(" ")
             if self._is_coord(eov.dims, coord_dims):
                 coord = self._getitem(coord_name, self.coords_var_map)
-                coords_dict[coord_name] = (coord.dims, coord)
+                if coord is not None:
+                    coords_dict[coord_name] = (coord.dims, coord.data)
 
         data_with_coord = eov._data.assign_coords(coords_dict)
 

@@ -11,7 +11,9 @@ from datetime import datetime
 from pathlib import Path
 from time import perf_counter
 
+import dask.distributed
 import fsspec
+from distributed import Client
 
 from eopf import EOLogging
 from eopf.daskconfig import DaskContext, ClusterType
@@ -181,10 +183,12 @@ def convert_to_other_store(input_product_type: str, source_store: str, target_st
 
         logging.info("%s conversion to %s started!", product, writing_store)
         start = perf_counter()
-        with DaskContext(cluster_type=ClusterType.LOCAL, cluster_config={"threads_per_worker": 1}) as ctx:
-            logging.info(ctx)
-            logging.info(ctx.cluster)
-            convert(reading_store, writing_store)
+        if dask.distributed.default_client() is not None:
+            print(f"default client : {dask.distributed.default_client()}")
+        else:
+            client = Client()
+            print(f"custom client : {client}")
+        convert(reading_store, writing_store)
         logging.info("%s conversion to %s finished!, time: %s", product, writing_store, perf_counter() - start)
 
 

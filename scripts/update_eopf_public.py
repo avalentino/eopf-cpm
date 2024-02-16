@@ -13,6 +13,8 @@ from time import perf_counter
 
 import fsspec
 
+from eopf import EOLogging
+from eopf.daskconfig import DaskContext, ClusterType
 from eopf.store.cog import EOCogStore
 from eopf.store.conveniences import convert
 from eopf.store.netcdf import EONetCDFStore
@@ -249,7 +251,7 @@ def update_index():
         f.write(html_content)
 
 
-def convert_product(conversion_types: dict, conversion_folder: str):
+def convert_products(conversion_types: dict, conversion_folder: str):
     """
     Convert all products contained in dict, each key refers to a product type among zarr, nc and cog.
     Each product type is associated to a list of fixtures which point to regex product name.
@@ -307,6 +309,8 @@ def upload_zip_and_nc_files_to_s3(local_folder: str, path_to_s3: str):
 
 
 def main():
+
+    EOLogging().setup_basic_config(level=logging.DEBUG)
     if len(sys.argv) > 1:
         product_types = list(sys.argv)
     else:
@@ -369,7 +373,10 @@ def main():
     output_folder_name = "output_convert_folder"
     output_folder = Path(os.path.join(TEST_DATA_PATH, output_folder_name))
     output_folder.mkdir(exist_ok=True)
-    convert_product(conversion_dict_filtered, output_folder)
+    with DaskContext(cluster_type=ClusterType.LOCAL, cluster_config={"threads_per_worker": 1}) as ctx:
+        logging.info(ctx)
+        logging.info(ctx.cluster)
+        convert_products(conversion_dict_filtered, output_folder)
 
     logging.info("Update of index.html")
     update_index()

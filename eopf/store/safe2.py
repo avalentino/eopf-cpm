@@ -82,15 +82,24 @@ class EOSafeStore2(EOProductStore):
     def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
         self.url = AnyPath(url)
 
+    def _is_coord(self, eov_dims: list[str], coord_dims: list[str]) -> bool:
+        for coord_dim in coord_dims:
+            if coord_dim not in eov_dims:
+                return False
+
+        return True
+
     def _eov_assign_coords(self, eov: EOVariable) -> EOVariable:
         coords_dict = dict()
 
-        for dim_name in eov.dims:
-            coords_dict[dim_name] = self._getitem(dim_name, self.coords_var_map)
-        try:
-            data_with_coord = eov._data.assign_coords(coords_dict)
-        except:
-            breakpoint()
+        for coord_name, coord_description in self.coords_var_map.items():
+            coord_dims = coord_description["attributes"]["dimensions"].split(" ")
+            if self._is_coord(eov.dims, coord_dims):
+                coord = self._getitem(coord_name, self.coords_var_map)
+                coords_dict[coord_name] = (coord.dims, coord)
+
+        data_with_coord = eov._data.assign_coords(coords_dict)
+
         return eov._init_similar(data_with_coord)
 
     def _getitem(self, key: str, map: Dict[str, Any]) -> Optional["EOObject"]:

@@ -113,7 +113,8 @@ class EOSafeStore2(EOProductStore):
             accessor = var_description["accessor"]
 
             try:
-                accessor.open()
+                if accessor._status == AccessorStatus.CLOSE:
+                    accessor.open()
                 eov = accessor[var_path]
                 accessor.close()
             except (FileNotFoundError, KeyError) as err:

@@ -2,7 +2,7 @@ import enum
 import logging
 import warnings
 from functools import wraps
-from typing import Any, Callable, Optional, Union
+from typing import Any, Callable, Optional, Tuple, Union
 
 import fsspec
 
@@ -13,18 +13,16 @@ from eopf.store.zarr import EOZarrStore
 __all__ = ["BreakMode", "eopf_breakpoint_decorator", "eopf_class_breakpoint_decorator"]
 
 
-logger = logging.getLogger("eopf")
-
-
 class BreakMode(enum.Enum):
     """Given mode for EOPF BreakPoint"""
 
-    FORCE_WRITE = "w"
-    RETRIEVE = "r"
-    SKIP = "s"
+    FORCE_WRITE = "FORCE_WRITE"
+    WRITE = "WRITE"
+    RETRIEVE = "RETRIEVE"
+    SKIP = "SKIP"
 
 
-def _retrieve_product(storage: str, **store_params: Any) -> Optional[EOProduct]:
+def __retrieve_product(storage: str, **store_params: Any) -> Optional[EOProduct]:
     """Try to retrieve a zarr product from storage information.
 
     If the product can't be reach, return None.
@@ -42,7 +40,7 @@ def _retrieve_product(storage: str, **store_params: Any) -> Optional[EOProduct]:
     None or EOProduct
     """
     store_driver = EOZarrStore
-
+    logger = logging.getLogger("eopf.breakpoint")
     _, name = fsspec.core.split_protocol(storage)
     try:
         return EOProduct(name, storage_driver=store_driver, url=storage).open(mode=OpeningMode.OPEN, **store_params)
@@ -51,7 +49,12 @@ def _retrieve_product(storage: str, **store_params: Any) -> Optional[EOProduct]:
         return None
 
 
-def _write_product(product: EOProduct, path: str, **store_params: Any) -> EOProduct:
+def __write_product(
+    product: EOProduct,
+    path: str,
+    mode: OpeningMode = OpeningMode.CREATE,
+    **store_params: Any,
+) -> EOProduct:
     """Write a product in zarr.
 
     Parameters
@@ -68,16 +71,16 @@ def _write_product(product: EOProduct, path: str, **store_params: Any) -> EOProd
     EOProduct
     """
     store_driver = EOZarrStore
-    with product.open(mode=OpeningMode.CREATE, url=path, storage_driver=store_driver, **store_params):
+    with product.open(mode=mode, url=path, storage_driver=store_driver, **store_params):
         product.write()
     return EOProduct(product.name, url=path, storage_driver=store_driver).open(mode=OpeningMode.OPEN, **store_params)
 
 
 def eopf_breakpoint_decorator(
-    func: Optional[Callable[..., Any]] = None,
-    allowed_mode: list[BreakMode] = [BreakMode.FORCE_WRITE, BreakMode.RETRIEVE, BreakMode.SKIP],
-    retrieve: Callable[..., Any] = _retrieve_product,
-    write: Callable[..., Any] = _write_product,
+    dummy_func: Optional[Callable[..., Any]] = None,
+    allowed_mode: Tuple[BreakMode, ...] = tuple(BreakMode),
+    retrieve: Callable[..., Any] = __retrieve_product,
+    write: Callable[..., Any] = __write_product,
 ) -> Callable[..., Any]:
     """A decorator use to wrap callable with break point mechanism
 
@@ -85,15 +88,15 @@ def eopf_breakpoint_decorator(
 
     * break_mode: BreakMode
         indicate the current break mode (the data should be write or retrieve ?)
-    * storage: str
-        uri of the target data (where to read / write)
-    * store_params: dict[str, Any]
-        parameters to open the target file
+    * storage_dict: dict[ id, dict[ "storage": uri, "store_params" : stor_params]]
+        for each output id provides the uri (where to read / write)
+        and store_params parameters to open the target file.
+        for example { "l1a" : {"uri" : "/data/l1a.zarr"} }
 
     Parameters
     ----------
-    func: callable, optional
-        Callable we want to wrap
+    dummy_func: callable, optional
+        Callable we want to use to replace the actual function, for a fake producer for example
     allowed_mode: list
         list of BreakMode that are allowed for this breakpoint (default: all)
     retrieve: callable
@@ -112,83 +115,123 @@ def eopf_breakpoint_decorator(
     >>> from eopf.product import EOGroup, EOProduct
     >>> from eopf.product.conveniences import init_product
     >>> @eopf_breakpoint_decorator
-    ... def my_function(groups: list[EOGroup]) -> EOProduct:
+    ... def my_function(groups: list[EOGroup]) -> dict[str,EOProduct]:
     ...    product = init_product("new_product")
     ...    for group in groups:
     ...        product[group.name] = group
-    ...    return product
+    ...    return {"out": product}
     """
 
-    def decorator(func: Callable[..., Any]) -> Callable[..., Any]:
-        @wraps(func)
+    def decorator(func_in: Callable[..., Any]) -> Callable[..., Any]:
+        @wraps(func_in)
         def _method_wrapper(
             *args: Any,
             break_mode: Union[BreakMode, str] = BreakMode.SKIP,
-            storage: str = "",
-            store_params: dict[str, Any] = {},
+            storage_dict: Optional[dict[str, dict[str, Any]]] = None,
             **kwargs: Any,
-        ) -> Any:
+        ) -> dict[str, EOProduct]:
+            logger = logging.getLogger("eopf.breakpoint")
             if not isinstance(break_mode, (BreakMode, str)):
                 raise TypeError(
                     f"Unrecognized break_mode {break_mode}, "
                     f"should be an instance of BreakMode but is {type(break_mode)}",
                 )
             if isinstance(break_mode, str):
-                try:
-                    break_mode = BreakMode(break_mode)
-                except ValueError:
-                    raise ValueError(f"Invalid value given for break_mode: {break_mode}")
+                break_mode = BreakMode(break_mode)
 
             if break_mode not in allowed_mode:
                 warnings.warn(f"BreakPoint Mode {break_mode} not allowed. BreakPoint it's skip.")
-                return func(*args, **kwargs)
+                return func_in(*args, **kwargs)
 
-            if break_mode == BreakMode.SKIP or not storage:
-                logger.info(f"SKIP Breakpoint for {func}")
-                return func(*args, **kwargs)
+            if break_mode == BreakMode.SKIP:
+                logger.info(f"SKIP Breakpoint for {func_in}")
+                return func_in(*args, **kwargs)
+
+            # validate the content of the storage_dict, if any irregularity we completely skip the breakpoint
+            if not storage_dict:
+                logger.info(f"SKIP Breakpoint for {func_in} because of empty storage_dict")
+                return func_in(*args, **kwargs)
 
             if break_mode == BreakMode.RETRIEVE:
-                logger.info(f"RETRIEVE Breakpoint for {func}")
-                obj = retrieve(storage, **store_params)
-                if obj is not None:
+                logger.info(f"RETRIEVE Breakpoint for {func_in}")
+                output_dict: dict[str, EOProduct] = {}
+                for p in storage_dict.items():
+                    store_params: dict[str, Any] = {}
+                    storage: str = p[1]["storage"]
+                    if len(p[1]) > 1:
+                        store_params = p[1]["store_params"]
+                    obj = retrieve(storage, **store_params)
+                    if obj is not None:
+                        output_dict[p[0]] = obj
+                    else:
+                        logger.warning(f"Not Able to retrieve BREAKPOINT for {p[0]}")
+                return output_dict
+
+            if break_mode == BreakMode.FORCE_WRITE or break_mode == BreakMode.WRITE:
+                logger.info(f"WRITE Breakpoint for {func_in}")
+                obj = func_in(*args, **kwargs)
+                if not isinstance(obj, dict):
+                    logger.error("Wrapped function is not returning dict[str, EOProduct], skipping breakpoint")
                     return obj
-            logger.info(f"WRITE Breakpoint for {func}")
-            obj = func(*args, **kwargs)
-            return write(obj, storage, **store_params)
+                output_dict = {}
+                for o in obj.items():
+                    output_id: str = o[0]
+                    if output_id in storage_dict:
+                        store_params = {}
+                        storage = storage_dict[output_id]["storage"]
+                        if len(storage_dict[output_id]) > 1:
+                            store_params = storage_dict[output_id]["store_params"]
+                        logger.info(f"WRITE BREAKPOINT {output_id} in {storage} with {store_params} parameters")
+                        if break_mode == BreakMode.FORCE_WRITE:
+                            output_dict[output_id] = write(
+                                o[1],
+                                storage,
+                                mode=OpeningMode.CREATE_OVERWRITE,
+                                **store_params,
+                            )
+                        else:
+                            output_dict[output_id] = write(o[1], storage, mode=OpeningMode.CREATE, **store_params)
+                    else:
+                        logger.warning(f"WRITE BREAKPOINT {output_id} not available in storage_dict")
+                        output_dict[output_id] = o[1]
+                return output_dict
+
+            # nothing requested proceed
+            return func_in(*args, **kwargs)
 
         return _method_wrapper
 
-    if func:
-        return decorator(func)
+    if dummy_func:
+        return decorator(dummy_func)
     return decorator
 
 
 def eopf_class_breakpoint_decorator(
-    klass: Optional[type] = None,
-    allowed_mode: list[BreakMode] = [BreakMode.FORCE_WRITE, BreakMode.RETRIEVE, BreakMode.SKIP],
-    methods: list[str] = [],
-    retrieve: Callable[..., Any] = _retrieve_product,
-    write: Callable[..., Any] = _write_product,
+    dummy_klass: Optional[type] = None,
+    allowed_mode: Tuple[BreakMode, ...] = tuple(BreakMode),
+    methods: Optional[list[str]] = None,
+    retrieve: Callable[..., Any] = __retrieve_product,
+    write: Callable[..., Any] = __write_product,
 ) -> Callable[..., Any]:
-    """A decorator use to wrap methods of a class with break point mechanism
+    """
+    A decorator use to wrap the run method of a processing unit with break point mechanism
 
-    After applying this decorator, all wrapped methods will take 3 named parameters:
+    After applying this decorator, the run wrapped method will take 3 additional named parameters:
 
     * break_mode: BreakMode
         indicate the current break mode (the data should be write or retrieve ?)
-    * storage: str
-        uri of the target data (where to read / write)
-    * store_params: dict[str, Any]
-        parameters to open the target file
+    * storage_dict: dict[ id, dict[ "storage": uri, "store_params" : stor_params]] for each output id provides the uri
+      (where to read / write) and store_params parameters to open the target file.
+      for example { "l1a" : {"uri" : "/data/l1a.zarr"}
 
     Parameters
     ----------
-    klass: type, optional
-        class to wrap methods
+    dummy_klass: type, optional
+        class to wrap methods instead of the decorated one, for example to have a fake
     allowed_mode: list
         list of BreakMode that are allowed for this breakpoint (default: all)
-    methods: list[str]
-        list of methods name to wrap, if empty, all public methods and/or ``__call__`` method are wrapped
+    methods: Optional[list[str]]
+        list of methods name to wrap, if empty, no methods are wrapped
     retrieve: callable
         callable used to retrieve the desire object, should return same object type as the wrapped method
         or None if object can't be retrieve
@@ -207,29 +250,40 @@ def eopf_class_breakpoint_decorator(
     >>> from eopf.product.conveniences import init_product
     >>> @eopf_class_breakpoint_decorator
     ... class MyProcessingUnit(EOProcessingUnit):
-    ...    def run(input_product: EOProduct, **kwargs: Any) -> EOProduct:
-    ...        product = init_product("new_product")
-    ...        for var_name, variable in input_product.measurements:
-    ...            product.measurements.add_variable(var_name, variable)
-    ...        return product
+    ...    def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]:
+    ...     outputs:  = {}
+    ...     for inp in inputs.items():
+    ...         product = init_product("new_product")
+    ...         for var_name, variable in inp[1].measurements:
+    ...             product.measurements.add_variable(var_name, variable)
+    ...         outputs[inp[0]] = product
+    ...     return outputs
     """
 
-    def decorator(klass: type) -> Callable[..., Any]:
-        @wraps(klass)
-        def cls_wrapper(*cls_args: Any, **cls_kwargs: Any) -> Any:
-            instance = klass(*cls_args, **cls_kwargs)
-            for method_name in methods or dir(instance):
-                elm = getattr(instance, method_name)
-                if method_name == "__call__" or (not method_name.startswith("_") and callable(elm)):
-                    setattr(
-                        instance,
-                        method_name,
-                        eopf_breakpoint_decorator(elm, allowed_mode=allowed_mode, retrieve=retrieve, write=write),
-                    )
-            return instance
+    def class_decorator(klass: type) -> type:
+        class DecoratedClass(dummy_klass or klass):
+            def __init__(self, *cls_args: Any, **cls_kwargs: Any):
+                super(DecoratedClass, self).__init__(*cls_args, **cls_kwargs)
+                # No methods asked to be modified
+                if not methods:
+                    return
+                for method_name in methods:
+                    if (
+                        (method_name == "__call__" or not method_name.startswith("_"))
+                        and hasattr(self, method_name)
+                        and callable(getattr(self, method_name))
+                    ):
+                        original_method = getattr(self, method_name)
+                        setattr(
+                            self,
+                            method_name,
+                            eopf_breakpoint_decorator(allowed_mode=allowed_mode, retrieve=retrieve, write=write)(
+                                original_method,
+                            ),
+                        )
 
-        return cls_wrapper
+        return DecoratedClass
 
-    if klass:
-        return decorator(klass)
-    return decorator
+    if dummy_klass:
+        return class_decorator(dummy_klass)
+    return class_decorator

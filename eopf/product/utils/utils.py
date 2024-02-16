@@ -1,6 +1,18 @@
+import collections
 import datetime
 from numbers import Number
-from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple, Union
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Callable,
+    Dict,
+    List,
+    Mapping,
+    Optional,
+    Sequence,
+    Tuple,
+    Union,
+)
 
 import dask.array as da
 import numpy as np
@@ -11,6 +23,9 @@ from eopf.product.eo_object import EOObject
 from eopf.product.eo_variable import EOVariable
 
 RESTRICTED_ATTRS = ["_ARRAY_DIMENSIONS"]
+
+if TYPE_CHECKING:  # pragma: no cover
+    from eopf.product.eo_group import EOGroup
 
 
 def convert_to_native(obj: Any) -> Any:
@@ -413,3 +428,76 @@ def transformation_pack_bits(eo_obj: EOObject, parameter: Any) -> EOObject:
     data = xarray_to_data_map_block(_block_pack_bit, eo_obj._data, **kwargs)
     dims.remove(dim_key)
     return EOVariable(data=data, dims=tuple(dims), attrs=attrs)
+
+
+def copy_variable(source: EOVariable, target: "EOGroup", name: Optional[str] = None) -> EOVariable:
+    """
+    Copies a variable into a group of a different product without duplicating data or attributes.
+
+    Parameters
+    ----------
+    source: EOVariable
+        the variable to copy, part of a source EOProduct
+    target: EOGroup
+        the group to place the new EOVariable into, part of a target EOProduct
+    Returns
+    -------
+    EOVariable
+        the variable of the target product just added
+    """
+
+    return target.add_variable(
+        name or source.name,
+        EOVariable(name or source.name, source.data, attrs=source.attrs, dims=source.dims),  # avoids data dupli.
+        new_eo=False,
+    )
+
+
+def copy_group(source: "EOGroup", target: "EOGroup", name: Optional[str] = None) -> "EOGroup":
+    """
+    Copies a group into a different product, without duplicating the data or attributes.
+
+    Parameters
+    ----------
+    source: EOGroup
+        the group to copy, part of a source EOProduct
+    target: EOGroup
+        the product or group to place the new EOGroup into, part of a target EOProduct
+    name: str
+        optional name of the target group, overwrites source.name as group name for target if provided
+    Returns
+    -------
+    EOGroup
+        the group of the target product just added
+    """
+
+    group = target.add_group(name or source.name, copy_attrs(source.attrs), source.dims)
+    for n, g in source.groups:
+        copy_group(g, group, n)
+    for n, v in source.variables:
+        copy_variable(v, group, n)
+    return group
+
+
+def copy_attrs(source: Any) -> Any:
+    """
+    Deep-copies an attribute tree (but not the leaves) and returns the copy.
+
+    Parameters
+    ----------
+    source: Any
+        either a dict or a list or a leaf of the attribute tree
+    Returns
+    -------
+    Any
+        a copy of the dict or just a reference to the value.
+    """
+    if isinstance(source, collections.abc.Mapping):
+        target = dict()
+        for k in source:
+            target[k] = copy_attrs(source[k])
+        return target
+    elif isinstance(source, list):
+        return [copy_attrs(i) for i in source]
+    else:
+        return source

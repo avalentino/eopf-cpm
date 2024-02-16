@@ -242,7 +242,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         return var_found
 
     def __getattr__(self, attr: str) -> "EOObject":
-        if attr in self:
+        if "short_names" not in attr and attr in self:
             return self[attr]
         raise AttributeError(attr)
 

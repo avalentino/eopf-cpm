@@ -1,35 +1,41 @@
-HOW TO USE AN EOPRODUCT
-=======================
+How to use an EOProduct ?
+=========================
 
 .. spelling:word-list::
 
     meteo
 
 .. jupyter-execute::
-    :hide-output:
     :hide-code:
 
     import numpy as np
     import os
     from pathlib import Path
     from eopf.config import EOConfiguration
-
     test_data_folder = (Path(os.getcwd()) / "tests" / "data" ).absolute()
     print(test_data_folder)
     conf = EOConfiguration()
     conf.load_file(str(test_data_folder / "config" / "eopf.toml"))
     conf.register_requested_parameter("logging_folder", str(test_data_folder / "logging"))
 
-
-
 .. hint::
-    You can run a detailed notebook on how to use the EOProduct in the `SDE JupyterHub environment`_
+
+    You can have a first overview on how to use an EOProduct with the :ref:`start-with-code` section.
+
+    You can also learn how to use an EOProduct by running the notebook
+    `EOProduct creation example  <https://gitlab.eopf.copernicus.eu/cpm/cpm-notebooks/-/blob/main/eoproduct_creation.ipynb?ref_type=heads>`_
+
+
+We present below the main uses of an EOProduct:
+
 
 Open an external product
 ------------------------
-An external product is a product not in EOProduct format. For example it is a S2 MSI L1C SAFE product.
 
-For now, the store has to be manually selected and only :py:class:`~eopf.store.safe.EOSafeStore` is available for external SAFE products.
+An external product is a product that is not in EOProduct format. For example it can be a SAFE product
+(e.g. S2 MSI L1C SAFE product). To open an external product, you need to use a store object that is used to extract data from
+the product and create an EOProduct with these data. For now, the store has to be manually selected and only
+:py:class:`~eopf.store.safe.EOSafeStore` is available for external SAFE products.
 
 | **External product opening**
 
@@ -46,16 +52,31 @@ For now, the store has to be manually selected and only :py:class:`~eopf.store.s
 
 Open an EOProduct
 ------------------
-The use of the "open" function from EOProduct instead of the one from the store enables EOProduct functionalities.
-Indeed, EOProduct:open calls store open and then set up the attributes and the product type needed for the retrieval with the short_name.
+The use of the :py:meth:`~eopf.product.eo_product.EOProduct.open` function from EOProduct enables EOProduct functionalities.
 
+.. code-block:: python
 
+    # Set the name of the EOProduct
+    input_product_id = 'S1A_S3_RAW__0SDV_20230103T171935_20230103T172005_046622_059673_0753'
 
-Create an EOProduct from scratch
---------------------------------
-Creating an EOProduct is very simple, just instantiate the :py:class:`~eopf.product.eo_product.EOProduct` class and add the groups and subgroups that form the structure of the product, then fill these groups with variables.
+    # Take a Safe product as example
+    path_to_product = "/path/to/S1A_S3_RAW__0SDV_20230103T171935_20230103T172005_046622_059673_0753.SAFE"
 
-Let's create an example of an OLCI L1 product with the same top level structure shown before.
+   # Open the Safe product
+   with EOProduct(input_product_id).open(storage_driver=EOSafeStore, url=path_to_product, mode=OpeningMode.OPEN) as input_product:
+    # Use your product inside the "with" statement
+    input_product
+
+The method :py:meth:`~eopf.product.eo_product.EOProduct.open` from the EOProduct class calls the method ``open`` from the used EOStore and
+then set up the attributes and the product type needed for the retrieval with the short_name.
+
+Create an OLCI L1 EOProduct from scratch
+----------------------------------------
+
+Creating an EOProduct is very simple, just instantiate the :py:class:`~eopf.product.eo_product.EOProduct` class and add the groups and
+subgroups that form the structure of the product, then fill these groups with variables.
+
+Let's create an example of an OLCI L1 product with the same top-level structure shown before.
 
 | **EOProduct instance**
 
@@ -123,7 +144,7 @@ Let's create an example of an OLCI L1 product with the same top level structure 
 Dask uses chunks of data to split the workload among workers. The chunksize is then use to define the size of the chunks
 
 .. hint::
-    If no chunksize has been specified while creating the variable then the dask default one will be used.
+    If no chunksize has been specified while creating the variable then the Dask default one will be used.
 
 .. jupyter-execute::
 
@@ -135,7 +156,9 @@ Dask uses chunks of data to split the workload among workers. The chunksize is t
 
 | **EOVariable coordinates**
 
-The group coordinates is so called because all its variables can be associated to the other EOProduct variables as coordinates thus allowing a fast indexing and alignment based on the labels, this is done automatically by checking the dimension names
+The group coordinates has a specificity:  all of its variables can be associated to the other EOProduct variables as coordinates,
+which allows a fast indexing and alignment based on the labels. This link is done automatically by checking the names of the dimension
+(dims) argument.
 
 .. jupyter-execute::
 
@@ -149,10 +172,10 @@ The group coordinates is so called because all its variables can be associated t
     olci_l1.add_variable('coordinates/image_grid/latitude',data=lat,dims=('rows','columns')) # dimensions names are the same as for oa01_radiance
     olci_l1.add_variable('coordinates/image_grid/longitude',data=lon,dims=('rows','columns'))
     # check if lat/lon coordinates are now linked to the oa01_radiance variable
-    print(f"oa01_radiance.coordinates :\n\t {oa01_radiance.coordinates_dict}" )
+    print(f"oa01_radiance.coordinates_dict :\n\t {oa01_radiance.coordinates_dict}" )
     # create a new variable with the same shape as oa01_radiance but with different dimensions names
     oa02_radiance = olci_l1.add_variable("measurements/image/oa02_radiance", data = data, attrs = attrs)
-    print(f"\noa02_radiance.coordinates :\n\t {oa02_radiance.coordinates_dict}" )
+    print(f"\noa02_radiance.coordinates_dict :\n\t {oa02_radiance.coordinates_dict}" )
     # check it by exploring the olci_l1 product tree
     olci_l1
 
@@ -163,19 +186,20 @@ The group coordinates is so called because all its variables can be associated t
     #let's assign the right dimensions names to the oa02_radiance variable
     oa02_radiance.assign_dims(('rows','columns'))
     #check if lat/lon are now becoming coordinates of oa02_radiance
-    print(f"oa02_radiance.coordinates :\n\t {oa02_radiance.coordinates_dict}" )
+    print(f"oa02_radiance.coordinates_dict :\n\t {oa02_radiance.coordinates_dict}" )
+
+
 
 | **Adding/Retrieving EOVariables using short_names**
 
-The EOPF-CPM framework has a mechanism based on short names that makes it easy to retrieve and write EOProduct variables.
-This mechanism works thanks to the system of configuration files defining the EOProducts structures,
-each EOProduct tagged with its STAC attribute "eopf:type" has its own structure with groups, subgroups and the variables definitions,
+The eopf-cpm framework has a mechanism based on short names that allows to easily retrieve and write EOProduct variables.
+Each EOProduct tagged with its STAC attribute "eopf:type" has its own structure with groups, subgroups and the variables definitions,
 so the short names are introduced like keywords to facilitate referencing paths towards these variables.
 
 .. jupyter-execute::
 
     from eopf.product import EOVariable
-    # The OLCI L1 product is supported by EOPF-CPM,
+    # The OLCI L1 product is supported by eopf-cpm,
     # so we can provide a product type and start using the short name facility.
     olci_l1.attrs["eopf:type"] = "S3_OL_1_EFR"
     # adding a new variable using short_names
@@ -190,7 +214,7 @@ defined in a similar way as the "eopf:type" attribute defined before via the att
 .. jupyter-execute::
 
     from eopf.product import EOVariable
-    # The OLCI L1 product is supported by EOPF-CPM,
+    # The OLCI L1 product is supported by eopf-cpm,
     olci_l1.attrs["eopf:type"] = "S3_OL_1_EFR"
     olci_l1.attrs["bbox"] = [52.455, 3.16201, 39.5462, 23.1664]
     olci_l1.attrs["id"] = olci_l1.name.split('.zarr')[0]
@@ -212,29 +236,25 @@ You can write an EOProduct in Zarr, NetCDF, CoG or in the SAFE original format. 
 | SAFE original        | Best effort back-conversion, some format are not possible, might have missing information            |
 +----------------------+------------------------------------------------------------------------------------------------------+
 
-| **EOProduct writing**
+|br| **EOProduct writing:**
 
-Depending on the store the '_FillValue','add_offset','scale_factor','valid_max' and 'valid_min' will be applied
-using the :py:function:`~eopf.product.utils.apply_mask_and_scale`. Zarr store and NetCdf stores does it,
-SafeStorr is depending on the mapping
-(see https://cfconventions.org/Data/cf-conventions/cf-conventions-1.10/cf-conventions.html)
+eopf-cpm provides the writing of your EOProduct on disk storage to a specific format (``netcdf``, ``cog``,...) by using the associated store
+(``EONetCDFStore``, ``EOCoGStore``,...). When an EOProduct is written on disk storage, it will be compressed  in a certain way in order to
+limit the amount of memory consumed (the compression can be different according to the format you want to use for writing your data): that's
+the scaling process.
 
-.. jupyter-execute::
+Then, when you want to open/load again your written product, the latter will be decompressed, and a ``descaling and masking`` process
+will be applied to recover the original uncompressed data. Please consult the :ref:`scale_mask` section to have more details on how
+this process works.
 
-    # The first thing to do is importing the desired Store
-    from eopf.store.zarr import EOZarrStore
-    # write an EOProduct in zarr format
-    try:
-        # Associate a store to the eoproduct
-        with olci_l1.open(storage_driver=EOZarrStore, url="test.zarr", mode=eopf.common.constants.OpeningMode.CREATE):
-            # Actually write the product to the store
-            olci_l1.write()
-            # the product will be automatically closed as it is a context manager
-            # but you can manually do olci_l1.close()
-    except Exception as e:
-        print(f"Can't write {e}")
 
+To have an example of how to write your EOProduct, please consult section ``Write your new product on disk (zarr format)`` of the
+:ref:`start-with-code` page.
 
 .. _Common data model: https://docs.unidata.ucar.edu/netcdf-c/current/netcdf_data_model.html
 .. _SDE JupyterHub environment: https://jhub.eopf.copernicus.eu/hub/user-redirect/lab/tree/shared/cpm/notebooks/eoproduct.ipynb
 .. _CDM: https://docs.unidata.ucar.edu/netcdf-java/5.3/userguide/common_data_model_overview.html
+
+.. |br| raw:: html
+
+      <br>

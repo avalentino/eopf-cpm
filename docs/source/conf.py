@@ -3,6 +3,7 @@
 # This file only contains a selection of the most common options. For a full
 # list see the documentation:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
+import sys
 from pathlib import Path
 
 # -- Project information -----------------------------------------------------
@@ -17,7 +18,6 @@ conf.register_requested_parameter("logging_folder", str(test_data_folder / "logg
 conf.register_requested_parameter("qualitycontrol_folder", str(test_data_folder / "qualitycontrol"))
 
 # -- Path setup --------------------------------------------------------------
-
 # If extensions (or modules to document with autodoc) are in another directory,
 # add these directories to sys.path here. If the directory is relative to the
 # documentation root, use os.path.abspath to make it absolute, like shown here.
@@ -32,7 +32,6 @@ copyright = "2023, ESA"
 author = "CS GROUP"
 
 # The full version, including alpha/beta/rc tags
-#
 # The value is patched by the CI pipeline when generating the documentation.
 # The value is register_requested_parameter to the name of the branch or the tag of the pipeline.
 # The 'release' value is used by the version selector.
@@ -50,11 +49,15 @@ extensions = [
     "sphinx.ext.napoleon",
     "sphinx.ext.intersphinx",
     "sphinx_togglebutton",
+    "sphinx_inline_tabs",
+    "sphinx_panels",
     "jupyter_sphinx",
     "nbsphinx",
     "sphinxcontrib.spelling",
+    "sphinx_copybutton",
 ]
 
+source_suffix = [".rst", ".md"]
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ["_templates"]
 
@@ -62,6 +65,7 @@ templates_path = ["_templates"]
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
 # exclude_patterns = []
+exclude_patterns = ["_scripts_and_notebooks", "cpm_project_templates", "cpm_file_templates"]
 
 # -- Options for HTML output -------------------------------------------------
 
@@ -69,7 +73,7 @@ templates_path = ["_templates"]
 # a list of builtin themes.
 html_theme = "sphinx_book_theme"
 html_theme_options = {
-    "article_footer_items": ["help-feedback.html", "prev-next.html"],
+    "article_footer_items": ["help-feedback.html"],  # "prev-next.html"
     "home_page_in_toc": False,
     "logo": {
         # The logo image attributes must be register_requested_parameter directly in the
@@ -147,3 +151,31 @@ spelling_lang = "en_GB"
 spelling_verbose = True
 spelling_warning = False
 spelling_word_list_filename = ["spelling-wordlist.txt"]
+spelling_exclude_patterns = ["PSFDjan2024.rst"]
+
+# CAUTION - You need to update these variables if EOPF-CPM is updated
+# Sphinx variables for .rst files
+
+version = __version__  # eop-cpm version
+release = "1.5.1"
+
+# More variables
+python_supported_version = sys.version.split(" ")[0]
+python_name_and_supported_version = "python=" + python_supported_version
+python_tested_version = "3.11.4"
+pip_supported_version = "23.3.1"
+supported_cpm_version_for_prototypes = __version__
+
+rst_prolog = """
+.. |python_supported_version| replace:: {0}
+.. |python_name_and_supported_version| replace:: {1}
+.. |python_tested_version| replace:: {2}
+.. |pip_supported_version| replace:: {3}
+.. |supported_cpm_version_for_prototypes| replace:: {4}
+""".format(
+    python_supported_version,
+    python_name_and_supported_version,
+    python_tested_version,
+    pip_supported_version,
+    supported_cpm_version_for_prototypes,
+)

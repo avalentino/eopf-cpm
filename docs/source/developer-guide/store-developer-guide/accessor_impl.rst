@@ -1,3 +1,6 @@
+.. _accessor_impl:
+
+
 How to implement a Store/Accessor
 =================================
 

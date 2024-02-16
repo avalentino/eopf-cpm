@@ -5,6 +5,7 @@ from datetime import timedelta
 
 import dask.distributed
 import pytest
+import yaml
 
 # import required dask fixtures :
 # dask_solomulti require client.
@@ -839,17 +840,26 @@ settings.load_profile("function_fixture_fast")
 
 
 @pytest.fixture
-def TRIGGER_JSON_FILE_FILLED(dask_client_all, EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR, S3_OL_1):
-    trigger_filename = "trigger.json"
+def TRIGGER_JSON_FILE_FILLED(
+    dask_client_all,
+    EMBEDED_TEST_DATA_FOLDER,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S3_OL_1,
+):
+    trigger_filename = "trigger.yaml"
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
     with open(filepath) as f:
-        data = json.load(f)
-    data["I/O"]["inputs_products"][0]["path"] = S3_OL_1
-    data["I/O"]["output_product"]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_product"]["path"])
+        data = yaml.safe_load(f)
+    data["I/O"]["input_products"][0]["path"] = S3_OL_1
+    data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
     if dask_client_all:
         data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}
     else:
         data["dask_context"] = {}
+    data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
+    data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
     output_name = os.path.join(OUTPUT_DIR, trigger_filename)
     with open(os.path.join(OUTPUT_DIR, trigger_filename), mode="w") as f:
         json.dump(data, f)

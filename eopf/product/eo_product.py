@@ -15,6 +15,7 @@ from typing import (
 import numpy as np
 
 from eopf.common import date_utils, path_utils
+from eopf.common.constants import OpeningMode
 from eopf.exceptions import (
     InvalidProductError,
     ProductNotLoaded,
@@ -22,15 +23,12 @@ from eopf.exceptions import (
     StoreNotDefinedError,
     StoreNotOpenError,
 )
+from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
+from eopf.product.eo_group import EOGroup
+from eopf.product.eo_variable import EOVariable
 from eopf.product.utils import is_absolute_eo_path, product_relative_path
+from eopf.store import EOProductStore, StorageStatus
 from eopf.store.mapping_factory import EOMappingFactory
-
-from ..common.constants import OpeningMode
-from ..exceptions.errors import ProductAlreadyOpened
-from ..exceptions.warnings import EOPFDeprecated, NoMappingFile
-from ..store import EOProductStore, StorageStatus
-from .eo_group import EOGroup
-from .eo_variable import EOVariable
 
 if TYPE_CHECKING:  # pragma: no cover
     from .eo_object import EOObject
@@ -183,8 +181,9 @@ class EOProduct(EOGroup):
         **kwargs: Any
             extra kwargs to open the store
         """
-        if self._status == StorageStatus.OPEN:
-            raise ProductAlreadyOpened("Can't open an already opened product")
+        if self._status == StorageStatus.OPEN and self.store and mode is not OpeningMode.OPEN:
+            # We actually need to load the data references from the previous store
+            self.load()
 
         if storage_driver is not None:
             if url is not None:
@@ -221,7 +220,7 @@ class EOProduct(EOGroup):
         return self
 
     def is_open(self) -> bool:
-        return self._status == StorageStatus.OPEN
+        return hasattr(self, "_status") and self._status == StorageStatus.OPEN
 
     def write(self) -> None:
         if self._mode in [OpeningMode.UPDATE, OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.APPEND]:
@@ -276,9 +275,11 @@ class EOProduct(EOGroup):
         product_type: str = self.product_type
         # get the properties attribute dict
         attributes_dict: dict[str, Any] = self.attrs
-        if "properties" not in attributes_dict:
-            raise StoreMissingAttr("Missing [properties] in attributes")
-        attributes_dict_properties = attributes_dict["properties"]
+        if "stac_discovery" not in attributes_dict:
+            raise StoreMissingAttr("Missing [stac_discovery] in attributes")
+        if "properties" not in attributes_dict["stac_discovery"]:
+            raise StoreMissingAttr("Missing [properties] in attributes[stac_discovery]")
+        attributes_dict_properties = attributes_dict["stac_discovery"]["properties"]
         for attrib in _req_attr_in_properties:
             if attrib not in attributes_dict_properties:
                 raise StoreMissingAttr(

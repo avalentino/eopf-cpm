@@ -105,6 +105,8 @@ doc = [
     "jupyter-sphinx == 0.4.0",
     "sphinx-book-theme == 1.0.1",
     "sphinx-togglebutton == 0.3.2",
+    "sphinx-inline-tabs == 2023.4.21",
+    "sphinx-panels == 0.4.1",
     "sqlalchemy >= 2.0.0b1",
     "myst-nb == 0.17.2",
     "linkify-it-py == 2.0.0",
@@ -114,10 +116,13 @@ doc = [
     "breathe == 4.35.0",
     "sphinxcontrib-apidoc == 0.3.0",
     "sphinxcontrib-spelling == 8.0.0",
+    "sphinx_copybutton == 0.5.2",
     "GitPython == 3.1.41", # deps-sec
     "nbsphinx == 0.9.1",
     "eopf[notebook]",
     "eopf[cluster-plugin]",
+    "mdutils == 1.6.0",
+    "tomark == 0.1.4",
 ]
 complexity = [
     "xenon ==0.9.1"
@@ -138,9 +143,9 @@ dev = [
 eopf = "eopf.cli:eopf_cli"
 
 [project.entry-points."eopf.cli"]
-trigger = "eopf.triggering.cli:EOCLITrigger"
-web-server = "eopf.triggering.web:EOWebTrigger"
-kafka-consumer = "eopf.triggering.event:EOEventTrigger"
+trigger = "eopf.triggering.triggers.cli_triggers:EOCLITrigger"
+web-server = "eopf.triggering.services.web_server:EOWebServer"
+kafka-consumer = "eopf.triggering.services.kafka_server:EOKafkaServer"
 
 [project.entry-points."eopf.store.mapping_folder"]
 default = "eopf.store.mapping"

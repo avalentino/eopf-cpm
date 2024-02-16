@@ -181,7 +181,10 @@ def convert_to_other_store(input_product_type: str, source_store: str, target_st
 
         logging.info("%s conversion to %s started!", product, writing_store)
         start = perf_counter()
-        convert(reading_store, writing_store)
+        with DaskContext(cluster_type=ClusterType.LOCAL, cluster_config={"threads_per_worker": 1}) as ctx:
+            logging.info(ctx)
+            logging.info(ctx.cluster)
+            convert(reading_store, writing_store)
         logging.info("%s conversion to %s finished!, time: %s", product, writing_store, perf_counter() - start)
 
 
@@ -373,10 +376,7 @@ def main():
     output_folder_name = "output_convert_folder"
     output_folder = Path(os.path.join(TEST_DATA_PATH, output_folder_name))
     output_folder.mkdir(exist_ok=True)
-    with DaskContext(cluster_type=ClusterType.LOCAL, cluster_config={"threads_per_worker": 1}) as ctx:
-        logging.info(ctx)
-        logging.info(ctx.cluster)
-        convert_products(conversion_dict_filtered, output_folder)
+    convert_products(conversion_dict_filtered, output_folder)
 
     logging.info("Update of index.html")
     update_index()

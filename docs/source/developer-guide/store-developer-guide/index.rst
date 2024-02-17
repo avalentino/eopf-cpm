@@ -1,22 +1,21 @@
 .. _store-developer-guide:
 
-######################
-Store Developer Guide
-######################
+#########################################
+How to handle a new product in eopf-cpm ?
+#########################################
 
-In this advanced store developer guide, you will find detailed descriptions and
-examples on how to extend or create a new store to handle new products.
+This tutorial explains how to integrate a new product that is not yet handled by eopf-cpm. To do this, the main steps are:
 
-**When to develop a new store ?**
+#. After understanding the purpose of mappings, create a mapping for your new product
+#. Implement a new accessor to recover data from the legacy product
+#. Implement a new store to collect data from the accessors and create a new EOProduct containing data from your legacy product
 
-As a developper, you may need to implement a new store if you need to add a new product with new mapping files in eopf-cpm.
-If it is the case, please read the following section.
-
+Let'get started !
 
 .. toctree::
    :maxdepth: 2
    :caption: Store developer guide summary
 
-   What are stores ? <stores>
-   How to write a SAFE Store mapping ? <mapping_impl>
-   How to implement a Store/Accessor ? <accessor_impl>
+   Implement a new mapping file <mapping_impl>
+   Implement a new accessor <accessor_impl>
+   Implement a store <store_impl>

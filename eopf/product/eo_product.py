@@ -446,6 +446,13 @@ class EOProduct(EOGroup):
         return True
 
     def _repr_html_(self, prettier: bool = True) -> str:
+        """Returns the html representation of the current product displaying the tree.
+
+        Parameters
+        ----------
+        prettier: str
+            Flag for using SVG as label for each Product, Group, Variable, Attribute.
+        """
         if self.store is not None and self.store.status == StorageStatus.CLOSE:
             warnings.warn("store closed, it will be ignored in html repr")
 

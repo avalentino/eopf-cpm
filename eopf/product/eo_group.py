@@ -213,6 +213,13 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         return f"[EOGroup]{hex(id(self))}"
 
     def _repr_html_(self, prettier: bool = True) -> str:  # pragma: no cover
+        """Returns the html representation of the current group displaying the tree.
+
+        Parameters
+        ----------
+        prettier: str
+            Flag for using SVG as label for each Product, Group, Variable, Attribute.
+        """
         from eopf.store.abstract import StorageStatus
 
         if self.store is not None and self.store.status == StorageStatus.CLOSE:

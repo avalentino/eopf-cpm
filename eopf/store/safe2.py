@@ -37,7 +37,6 @@ from eopf.exceptions.errors import (
 )
 from eopf.logging import EOLogging
 from eopf.product import EOGroup, EOProduct, EOVariable
-from eopf.product.eo_object import EOObject
 from eopf.product.utils import (
     join_eo_path_optional,
     partition_eo_path,
@@ -81,6 +80,8 @@ class EOSafeStore2(EOProductStore):
 
     def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
         self.url = AnyPath(url)
+        self._is_open = False
+        self._is_loaded = False
 
     def _is_coord(self, eov_dims: list[str], coord_dims: list[str]) -> bool:
         for coord_dim in coord_dims:
@@ -92,15 +93,15 @@ class EOSafeStore2(EOProductStore):
     def _eov_assign_coords(self, eov: EOVariable) -> EOVariable:
         coords_dict = dict()
 
-        for coord_description in self.coords_var_list:
-            # this should be changed, as attributes should be under parameters not directly under the eovar_description
+        for coord_description in self._coords_list:
+            # this should be changed, as attributes should be under parameters not directly under the eoeo_obj_description
             if "attributes" in coord_description:
                 coord_dims = coord_description["attributes"]["dimensions"].split(" ")
             else:
                 coord_dims = coord_description["parameters"]["attributes"]["dimensions"].split(" ")
             if self._is_coord(eov.dims, coord_dims):
                 coord_name = coord_description["short_name"]
-                coord = self._get_eovar(coord_description)
+                coord = self._get_eo_obj(coord_description)
                 if coord is not None:
                     coords_dict[coord_name] = (coord.dims, coord.data)
 
@@ -108,56 +109,80 @@ class EOSafeStore2(EOProductStore):
 
         return eov._init_similar(data_with_coord)
 
-    def _get_eovar(self, var_description: Dict[str, Any]) -> Optional["EOObject"]:
-        _, var_path = var_description["source_path"].split(":")
-        accessor = var_description["accessor"]
+    def _get_eo_obj(self, eo_obj_description: Dict[str, Any]) -> Optional["EOObject"]:
+        if ":" in eo_obj_description["source_path"]:
+            _, var_path = eo_obj_description["source_path"].split(":")
+        else:
+            var_path = ""
+        accessor = eo_obj_description["accessor"]
 
         try:
             if accessor._status == AccessorStatus.CLOSE:
-                accessor.open()
+                open_kwargs = self._get_accessor_open_kwargs(eo_obj_description)
+                accessor.open(**open_kwargs)
             eov = accessor[var_path]
             accessor.close()
         except (FileNotFoundError, KeyError) as err:
-            if "is_optional" in var_description and var_description["is_optional"] is True:
+            if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
                 return None
             else:
                 raise err
 
         # temporary to be removed after moving the attrs in parameters
-        if "attributes" in var_description:
-            attrs = var_description.pop("attributes")
-            var_description["parameters"]["attributes"] = attrs
+        if "attributes" in eo_obj_description:
+            attrs = eo_obj_description.pop("attributes")
+            eo_obj_description["parameters"]["attributes"] = attrs
 
-        if "parameters" in var_description:
+        if "parameters" in eo_obj_description:
             for parameter_name, parameter_transformation in self.DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST:
                 try:
-                    if parameter_name in var_description["parameters"]:
-                        if "eopf" in var_description["parameters"][parameter_name]:
-                            transformation_parameters = var_description["parameters"][parameter_name]["eopf"]
+                    if parameter_name in eo_obj_description["parameters"]:
+                        if "eopf" in eo_obj_description["parameters"][parameter_name]:
+                            transformation_parameters = eo_obj_description["parameters"][parameter_name]["eopf"]
                         else:
-                            transformation_parameters = var_description["parameters"][parameter_name]
+                            transformation_parameters = eo_obj_description["parameters"][parameter_name]
                         eov = parameter_transformation(eov, transformation_parameters)
                 except Exception as err:
                     raise EOStoreInvalidRequestError(
-                        f"Applying parameter {parameter_name} on {var_description['short_name']} failed.",
+                        f"Applying parameter {parameter_name} on {eo_obj_description['short_name']} failed.",
                     ) from err
 
         return eov
 
+    def _get_accessor_open_kwargs(self, eo_obj_description):
+        open_kwargs = dict()
+        if "accessor_config" in eo_obj_description:
+            for k, v in eo_obj_description["accessor_config"].items():
+                open_kwargs[k] = self._mapping[v]
+
+        return open_kwargs
+
     def __getitem__(self, key: str) -> Optional["EOObject"]:
+        if key.startswith("attrs:"):
+            # this is an attribute of the eop
+            eo_obj_description = self._attrs_map[key]
+            eo_obj = self._get_eo_obj(eo_obj_description)
+            return eo_obj.attrs
+
         if not key.endswith("/"):
-            if key in self.data_var_map or key in self.short_names:
-                if key not in self.data_var_map:
-                    key = self.short_names[key]
-                var_description = self.data_var_map[key]
-                eov = self._get_eovar(var_description)
-                if eov is not None:
-                    return self._eov_assign_coords(eov)
+            if key in self._data_map or key in self._short_names_map:
+                if key not in self._data_map:
+                    key = self._short_names_map[key]
+                eo_obj_description = self._data_map[key]
+                eo_obj = self._get_eo_obj(eo_obj_description)
+                if eo_obj is not None:
+                    if isinstance(eo_obj, EOVariable):
+                        return self._eov_assign_coords(eo_obj)
+                    else:
+                        return eo_obj
+                else:
+                    return None
             else:
                 # TBD put a warning that the key is not known in the map
                 return None
-
-        return None
+        else:
+            # we do not support group get
+            return None
 
     def open(
         self,
@@ -166,13 +191,14 @@ class EOSafeStore2(EOProductStore):
     ) -> "EOProductStore":
         # this part should be replaced by mapping finding
         product_name = self.url.basename()
-        mapping = EOMappingFactory().get_mapping(product_name)
-        data_mapping = mapping["data_mapping"]
+        self._mapping = EOMappingFactory().get_mapping(product_name)
         accessor_factory = EOAccessorFactory()
-        self.data_var_map = dict()
-        self.short_names = dict()
-        self.coords_var_list = list()
-        for var in data_mapping:
+        self._attrs_map = dict()
+        self._data_map = dict()
+        self._short_names_map = dict()
+        self._coords_list = list()
+
+        for var in self._mapping["data_mapping"]:
             if ":" in var["source_path"]:
                 file_path, _ = var["source_path"].split(":")
             else:
@@ -181,23 +207,74 @@ class EOSafeStore2(EOProductStore):
             accessor = accessor_factory.get_accessor(file_path=file_path, item_format=var["item_format"])
 
             var["accessor"] = accessor
-            if "coordinates" in var["target_path"]:
-                self.coords_var_list.append(var)
+            target_path = var["target_path"]
+            if target_path.startswith("attrs:"):
+                self._attrs_map[target_path] = var
+            elif "coordinates" in target_path:
+                self._coords_list.append(var)
             else:
-                self.data_var_map[var["target_path"]] = var
-                self.short_names[var["short_name"]] = var["target_path"]
+                self._data_map[target_path] = var
+                self._short_names_map[var["short_name"]] = target_path
 
-    def load(self) -> EOProduct:
-        eop = EOProduct("")
+        self._is_open = True
+
+    def _merge_dict_attrs(self, dict_a: Dict[str, Any], dict_b: Dict[str, Any]) -> Dict[str, Any]:
+        """Function merging two dictionaries of eop attrs recursively.
+
+        Parameters
+        ----------
+        dict_a: Dict[str, Any]
+            dictionary of attributes
+        dict_b: Dict[str, Any]
+            dictionary of attributes
+
+        Returns
+        -------
+        Dict[str, Any]
+        """
+
+        for k in dict_b.keys():
+            if k in dict_a.keys():
+                if isinstance(dict_a[k], dict) and isinstance(dict_b[k], dict):
+                    dict_a[k] = self._merge_dict_attrs(dict_a[k], dict_b[k])
+                elif isinstance(dict_a[k], list) and isinstance(dict_b[k], list):
+                    dict_a[k] = self._merge_list_attrs(dict_a[k], dict_b[k])
+                else:
+                    dict_a[k] = dict_b[k]
+            else:
+                dict_a[k] = dict_b[k]
+
+        return dict_a
+
+    def load(self, name: str = "", **kwargs) -> EOProduct:
+        if not self._is_loaded:
+            self.open()
+
+        attrs: Dict[str, Any] = dict()
+        for key in self._attrs_map.keys():
+            cur_attr = self.__getitem__(key)
+            _ = self._merge_dict_attrs(attrs, cur_attr)
+
+        breakpoint()
+
+        self._eop = EOProduct(
+            name=name,
+            attrs=attrs,
+            type=self._mapping["recognition"]["product_type"],
+            mapping_factory=None,
+            **kwargs,
+        )
         for var_path in self.iter(""):
-            eov = self.__getitem__(var_path)
+            if var_path not in self._eop:
+                eov = self.__getitem__(var_path)
             if eov is not None:
-                eop.add_variable(
+                self._eop.add_variable(
                     var_path,
                     eov._data,
                 )
 
-        return eop
+        self._is_loaded = True
+        return self._eop
 
     def __len__(self) -> int:
         return super().__len__()
@@ -215,5 +292,5 @@ class EOSafeStore2(EOProductStore):
         return super().__setitem__(__key, __value)
 
     def iter(self, path: str) -> Iterator[str]:
-        for data_var in self.data_var_map:
+        for data_var in self._data_map:
             yield data_var

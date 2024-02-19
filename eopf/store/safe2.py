@@ -92,13 +92,15 @@ class EOSafeStore2(EOProductStore):
     def _eov_assign_coords(self, eov: EOVariable) -> EOVariable:
         coords_dict = dict()
 
-        for coord_name, coord_description in self.coords_var_map.items():
+        for coord_description in self.coords_var_list:
+            # this should be changed, as attributes should be under parameters not directly under the eovar_description
             if "attributes" in coord_description:
                 coord_dims = coord_description["attributes"]["dimensions"].split(" ")
             else:
                 coord_dims = coord_description["parameters"]["attributes"]["dimensions"].split(" ")
             if self._is_coord(eov.dims, coord_dims):
-                coord = self._getitem(coord_name, self.coords_var_map)
+                coord_name = coord_description["short_name"]
+                coord = self._get_eovar(coord_description)
                 if coord is not None:
                     coords_dict[coord_name] = (coord.dims, coord.data)
 
@@ -106,50 +108,54 @@ class EOSafeStore2(EOProductStore):
 
         return eov._init_similar(data_with_coord)
 
-    def _getitem(self, key: str, map: Dict[str, Any]) -> Optional["EOObject"]:
-        if key in map:
-            var_description = map[key]
-            _, var_path = var_description["source_path"].split(":")
-            accessor = var_description["accessor"]
+    def _get_eovar(self, var_description: Dict[str, Any]) -> Optional["EOObject"]:
+        _, var_path = var_description["source_path"].split(":")
+        accessor = var_description["accessor"]
 
-            try:
-                if accessor._status == AccessorStatus.CLOSE:
-                    accessor.open()
-                eov = accessor[var_path]
-                accessor.close()
-            except (FileNotFoundError, KeyError) as err:
-                if "is_optional" in var_description and var_description["is_optional"] is True:
-                    return None
-                else:
-                    raise err
+        try:
+            if accessor._status == AccessorStatus.CLOSE:
+                accessor.open()
+            eov = accessor[var_path]
+            accessor.close()
+        except (FileNotFoundError, KeyError) as err:
+            if "is_optional" in var_description and var_description["is_optional"] is True:
+                return None
+            else:
+                raise err
 
-            # temporary to be removed after moving the attrs in parameters
-            if "attributes" in var_description:
-                attrs = var_description.pop("attributes")
-                var_description["parameters"]["attributes"] = attrs
+        # temporary to be removed after moving the attrs in parameters
+        if "attributes" in var_description:
+            attrs = var_description.pop("attributes")
+            var_description["parameters"]["attributes"] = attrs
 
-            if "parameters" in var_description:
-                for parameter_name, parameter_transformation in self.DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST:
-                    try:
-                        if parameter_name in var_description["parameters"]:
-                            if "eopf" in var_description["parameters"][parameter_name]:
-                                transformation_parameters = var_description["parameters"][parameter_name]["eopf"]
-                            else:
-                                transformation_parameters = var_description["parameters"][parameter_name]
-                            eov = parameter_transformation(eov, transformation_parameters)
-                    except Exception as err:
-                        raise EOStoreInvalidRequestError(
-                            f"Applying parameter {parameter_name} on {var_description['short_name']} failed.",
-                        ) from err
+        if "parameters" in var_description:
+            for parameter_name, parameter_transformation in self.DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST:
+                try:
+                    if parameter_name in var_description["parameters"]:
+                        if "eopf" in var_description["parameters"][parameter_name]:
+                            transformation_parameters = var_description["parameters"][parameter_name]["eopf"]
+                        else:
+                            transformation_parameters = var_description["parameters"][parameter_name]
+                        eov = parameter_transformation(eov, transformation_parameters)
+                except Exception as err:
+                    raise EOStoreInvalidRequestError(
+                        f"Applying parameter {parameter_name} on {var_description['short_name']} failed.",
+                    ) from err
 
-            return eov
-
-        return None
+        return eov
 
     def __getitem__(self, key: str) -> Optional["EOObject"]:
-        eov = self._getitem(key, self.data_var_map)
-        if eov is not None:
-            return self._eov_assign_coords(eov)
+        if not key.endswith("/"):
+            if key in self.data_var_map or key in self.short_names:
+                if key not in self.data_var_map:
+                    key = self.short_names[key]
+                var_description = self.data_var_map[key]
+                eov = self._get_eovar(var_description)
+                if eov is not None:
+                    return self._eov_assign_coords(eov)
+            else:
+                # TBD put a warning that the key is not known in the map
+                return None
 
         return None
 
@@ -164,10 +170,11 @@ class EOSafeStore2(EOProductStore):
         data_mapping = mapping["data_mapping"]
         accessor_factory = EOAccessorFactory()
         self.data_var_map = dict()
-        self.coords_var_map = dict()
+        self.short_names = dict()
+        self.coords_var_list = list()
         for var in data_mapping:
             if ":" in var["source_path"]:
-                file_path, var_path = var["source_path"].split(":")
+                file_path, _ = var["source_path"].split(":")
             else:
                 file_path = var["source_path"]
             file_path = self.url.path + "/" + file_path
@@ -175,16 +182,20 @@ class EOSafeStore2(EOProductStore):
 
             var["accessor"] = accessor
             if "coordinates" in var["target_path"]:
-                self.coords_var_map[var["short_name"]] = var
+                self.coords_var_list.append(var)
             else:
                 self.data_var_map[var["target_path"]] = var
+                self.short_names[var["short_name"]] = var["target_path"]
 
     def load(self) -> EOProduct:
         eop = EOProduct("")
         for var_path in self.iter(""):
             eov = self.__getitem__(var_path)
             if eov is not None:
-                eop.add_variable(var_path, eov._data)
+                eop.add_variable(
+                    var_path,
+                    eov._data,
+                )
 
         return eop
 

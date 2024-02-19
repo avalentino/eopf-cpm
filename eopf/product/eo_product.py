@@ -58,7 +58,7 @@ class EOProduct(EOGroup):
     eopf.product.conveniences.init_product
     """
 
-    MANDATORY_FIELD = ("measurements", "coordinates")
+    MANDATORY_FIELD = "measurements"
     _TYPE_ATTR_STR = "product_type"
 
     def __init__(
@@ -205,13 +205,6 @@ class EOProduct(EOGroup):
                 self.set_type(attributes["properties"]["eopf:type"])
             else:
                 self.set_type("")
-        if not self._strict and mode in [OpeningMode.OPEN, OpeningMode.UPDATE]:
-            if "coordinates" not in self:
-                warnings.warn("No coordinate group in product read. Implicitly added.")
-                self["coordinates"] = EOGroup()
-            else:
-                # TODO : load_file all coordinates
-                self["coordinates"] = self["coordinates"]
         self._mode = mode
         self._status = StorageStatus.OPEN
         return self

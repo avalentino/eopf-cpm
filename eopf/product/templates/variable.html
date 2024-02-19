@@ -29,7 +29,7 @@
         </label>
         <div class='eopf-section-details'>
             <dl class='eopf-attrs'>
-                <dd>{{obj.data}}</dd>
+                <dd>{{obj._data}}</dd>
             </dl>
         </div>
     </li>
@@ -50,18 +50,10 @@
             {% include "static/images/icons-svg-coords.svg" %}
             Coordinates
         </label>
-        {% if obj.coordinates_dict %}
-            <div class='eopf-section-details'>
-                <dl class='eopf-attrs'>
-                    {% with coordinates=obj.coordinates_dict %}
-                        {% for name, value in coordinates.items() %}
-                            <dt>
-                                <span>{{name}}</span>
-                            </dt>
-                        {% endfor %}
-                    {% endwith %}
-                </dl>
-            </div>
-        {% endif %}
+        <div class='eopf-section-details'>
+            <dl class='eopf-attrs'>
+                <dd>{{obj.coords}}</dd>
+            </dl>
+        </div>
     </li>
 {% endblock %}

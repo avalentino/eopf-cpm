@@ -524,12 +524,9 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
                     print(f"{indent}        {name}:{value}")
                 print(f"{indent}     Data:")
                 print(f"{indent}        {v[1].data}")
+                print(f"{indent}        {v[1].coords}")
                 print(f"{indent}     Dimensions:")
                 print(f"{indent}        {v[1].dims}")
-                print(f"{indent}     Coordinates:")
-                if hasattr(v[1], "coordinates"):
-                    for name, value in v[1].coordinates.items():
-                        print(f"{indent}        {name}")
 
         for g in group.groups:
             print(f"{indent}├───Group {g[0]}")

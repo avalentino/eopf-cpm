@@ -88,7 +88,6 @@ def norm_eo_path(eo_path: str) -> str:
     str
     """
     if eo_path == "":
-        breakpoint()
         raise EOPathError("Invalid empty eo_path")
 
     # Do not use pathlib (does not remove ..)

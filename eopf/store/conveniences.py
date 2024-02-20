@@ -1,5 +1,4 @@
 import contextlib
-import logging
 import os.path
 from typing import Any, Iterator, MutableMapping, Optional, Type, Union
 
@@ -7,10 +6,10 @@ from distributed import get_client
 
 import eopf.product as product
 import eopf.store as store
-from eopf import EOProduct, EOConfiguration
+from eopf import EOConfiguration, EOProduct
 from eopf.common import path_utils
 from eopf.common.constants import OpeningMode, ProductType
-from eopf.daskconfig import DaskContext, ClusterType, init_from_eo_configuration
+from eopf.daskconfig import DaskContext, init_from_eo_configuration
 from eopf.exceptions import MissingConfigurationParameterError
 from eopf.exceptions.errors import EOStoreException
 from eopf.logging import EOLogging
@@ -240,7 +239,7 @@ def convert(
             if client is None:
                 # default to multithread local cluster
                 dask_context_manager = init_from_eo_configuration()
-        except Exception as e:
+        except Exception:
             # no client ? # default to multithread local cluster
             dask_context_manager = init_from_eo_configuration()
 

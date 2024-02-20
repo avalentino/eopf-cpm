@@ -111,25 +111,6 @@ class EOSafeStore2(EOProductStore):
 
         return eov._init_similar(data_with_coord)
 
-    def rechunk(
-        self,
-        var: "EOVariable",
-        chunk_sizes: Union[None, dict[str, int], Literal["auto"]] = None,
-    ) -> "EOVariable":
-        if not self._chunk_sizes:
-            return var
-        if chunk_sizes is None:
-            chunk_sizes = dict()
-        if not isinstance(chunk_sizes, dict):
-            return var.chunk(chunk_sizes)
-        chunk_size_by_dim: dict[Hashable, int] = dict()
-        for dim, size in var.sizes.items():
-            if dim in chunk_sizes:
-                chunk_size_by_dim[dim] = chunk_sizes[str(dim)]
-            else:
-                chunk_size_by_dim[dim] = self._chunk_sizes.get(dim, size)
-        return var.chunk(chunk_size_by_dim)
-
     def _get_eo_obj(self, eo_obj_description: Dict[str, Any]) -> Optional["EOObject"]:
         if ":" in eo_obj_description["source_path"]:
             _, var_path = eo_obj_description["source_path"].split(":")
@@ -141,6 +122,12 @@ class EOSafeStore2(EOProductStore):
             if accessor._status == AccessorStatus.CLOSE:
                 open_kwargs = self._get_accessor_open_kwargs(eo_obj_description)
                 accessor.open(**open_kwargs)
+
+            # TBD this is very specific, should be formalised
+            # see that : can be used as a local path separator
+
+            if "local_path" in eo_obj_description:
+                var_path = eo_obj_description["local_path"]
             eo_obj = accessor[var_path]
             accessor.close()
         except (FileNotFoundError, KeyError) as err:
@@ -162,7 +149,10 @@ class EOSafeStore2(EOProductStore):
             for parameter_name, parameter_transformation in self.DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST:
                 try:
                     if parameter_name in eo_obj_description["parameters"]:
-                        if "eopf" in eo_obj_description["parameters"][parameter_name]:
+                        if (
+                            isinstance(eo_obj_description["parameters"][parameter_name], dict)
+                            and "eopf" in eo_obj_description["parameters"][parameter_name]
+                        ):
                             transformation_parameters = eo_obj_description["parameters"][parameter_name]["eopf"]
                         else:
                             transformation_parameters = eo_obj_description["parameters"][parameter_name]
@@ -177,8 +167,14 @@ class EOSafeStore2(EOProductStore):
     def _get_accessor_open_kwargs(self, eo_obj_description):
         open_kwargs = dict()
         if "accessor_config" in eo_obj_description:
+            # TBD need to create a function to extract recursively information from the mapping
             for k, v in eo_obj_description["accessor_config"].items():
-                open_kwargs[k] = self._mapping[v]
+                keys = v.split("/")
+                tmp = self._mapping
+                while len(keys) > 0:
+                    cur_key = keys.pop(0)
+                    tmp = tmp[cur_key]
+                open_kwargs[k] = tmp
 
         return open_kwargs
 
@@ -228,7 +224,12 @@ class EOSafeStore2(EOProductStore):
                 file_path, _ = var["source_path"].split(":")
             else:
                 file_path = var["source_path"]
-            file_path = self.url.path + "/" + file_path
+
+            if self._mapping["recognition"]["product_type"] in ["S2MSIL1C", "S2MSIL2A"]:
+                file_path = self.url.find(file_path)[0].path
+            else:
+                file_path = self.url.path + "/" + file_path
+
             accessor = accessor_factory.get_accessor(file_path=file_path, item_format=var["item_format"])
 
             var["accessor"] = accessor
@@ -242,6 +243,45 @@ class EOSafeStore2(EOProductStore):
                 self._short_names_map[var["short_name"]] = target_path
 
         self._is_open = True
+
+    def _merge_list_attrs(self, list_a: List[Any], list_b: List[Any]) -> List[Any]:
+        """Function merging two list of eop attrs recursively.
+
+        Parameters
+        ----------
+        list_a: List[Any]
+            list of attributes
+        list_b: List[Any]
+            list of attributes
+
+        Returns
+        -------
+        List[Any]
+        """
+
+        len_a = len(list_a)
+        len_b = len(list_b)
+
+        # suppose list_a has fewer elements than list_a
+        max_common_index = len_a
+        if len_a > len_b:
+            # when list_b has fewer elements than list a
+            max_common_index = len_b
+
+        # update values of common indexes
+        for i in range(max_common_index):
+            if isinstance(list_a[i], dict) and isinstance(list_b[i], dict):
+                list_a[i] = self._merge_dict_attrs(list_a[i], list_b[i])
+            elif isinstance(list_a[i], list) and isinstance(list_b[i], list):
+                list_a[i] = self._merge_list_attrs(list_a[i], list_b[i])
+            else:
+                list_a[i] = list_b[i]
+
+        # when list_b has more elements than list_a
+        for i in range(max_common_index, len_b):
+            list_a.append(list_b[i])
+
+        return list_a
 
     def _merge_dict_attrs(self, dict_a: Dict[str, Any], dict_b: Dict[str, Any]) -> Dict[str, Any]:
         """Function merging two dictionaries of eop attrs recursively.

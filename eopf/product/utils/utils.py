@@ -1,6 +1,17 @@
 import datetime
 from numbers import Number
-from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple, Union
+from typing import (
+    Any,
+    Callable,
+    Dict,
+    Hashable,
+    List,
+    Mapping,
+    Optional,
+    Sequence,
+    Tuple,
+    Union,
+)
 
 import dask.array as da
 import numpy as np
@@ -415,3 +426,17 @@ def transformation_pack_bits(eo_obj: EOObject, parameter: Any) -> EOObject:
     data = xarray_to_data_map_block(_block_pack_bit, eo_obj._data, **kwargs)
     dims.remove(dim_key)
     return EOVariable(data=data, dims=tuple(dims), attrs=attrs)
+
+
+def transformation_rechunk(eo_obj: EOObject, parameter: dict[str, Any]) -> "EOVariable":
+    """Pack bit the parameter dimension of eo_obj."""
+
+    if not isinstance(eo_obj, EOVariable):
+        return eo_obj
+
+    chunk_size_by_dim: dict[Hashable, int] = dict()
+    for dim, size in eo_obj.sizes.items():
+        if dim in parameter:
+            chunk_size_by_dim[dim] = parameter[str(dim)]
+
+    return eo_obj.chunk(chunk_size_by_dim)

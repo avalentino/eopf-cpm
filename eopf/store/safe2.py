@@ -45,6 +45,7 @@ from eopf.product.utils import (
     transformation_dimensions,
     transformation_expand_dims,
     transformation_pack_bits,
+    transformation_rechunk,
     transformation_squeeze,
     transformation_sub_array,
     transformation_transpose,
@@ -70,6 +71,7 @@ class EOSafeStore2(EOProductStore):
         ("transpose", transformation_transpose),
         ("squeeze", transformation_squeeze),
         ("astype", transformation_astype),
+        ("rechunk", transformation_rechunk),
         ("dimensions", transformation_dimensions),  # dimensions should be after dimension dependant tranfo
     ]
     DEFAULT_REVERSE_PARAMETERS_TRANSFORMATIONS_LIST: list[tuple[str, Callable[["EOObject", Any], "EOObject"]]] = [
@@ -109,6 +111,25 @@ class EOSafeStore2(EOProductStore):
 
         return eov._init_similar(data_with_coord)
 
+    def rechunk(
+        self,
+        var: "EOVariable",
+        chunk_sizes: Union[None, dict[str, int], Literal["auto"]] = None,
+    ) -> "EOVariable":
+        if not self._chunk_sizes:
+            return var
+        if chunk_sizes is None:
+            chunk_sizes = dict()
+        if not isinstance(chunk_sizes, dict):
+            return var.chunk(chunk_sizes)
+        chunk_size_by_dim: dict[Hashable, int] = dict()
+        for dim, size in var.sizes.items():
+            if dim in chunk_sizes:
+                chunk_size_by_dim[dim] = chunk_sizes[str(dim)]
+            else:
+                chunk_size_by_dim[dim] = self._chunk_sizes.get(dim, size)
+        return var.chunk(chunk_size_by_dim)
+
     def _get_eo_obj(self, eo_obj_description: Dict[str, Any]) -> Optional["EOObject"]:
         if ":" in eo_obj_description["source_path"]:
             _, var_path = eo_obj_description["source_path"].split(":")
@@ -120,7 +141,7 @@ class EOSafeStore2(EOProductStore):
             if accessor._status == AccessorStatus.CLOSE:
                 open_kwargs = self._get_accessor_open_kwargs(eo_obj_description)
                 accessor.open(**open_kwargs)
-            eov = accessor[var_path]
+            eo_obj = accessor[var_path]
             accessor.close()
         except (FileNotFoundError, KeyError) as err:
             if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
@@ -128,10 +149,14 @@ class EOSafeStore2(EOProductStore):
             else:
                 raise err
 
-        # temporary to be removed after moving the attrs in parameters
+        # TBD to be removed after moving the attrs in parameters
         if "attributes" in eo_obj_description:
             attrs = eo_obj_description.pop("attributes")
             eo_obj_description["parameters"]["attributes"] = attrs
+
+        # TBD to be explicitly added in the mapping parameters
+        if isinstance(eo_obj, EOVariable) and "chunk_sizes" in self._mapping:
+            eo_obj_description["parameters"]["rechunk"] = self._mapping["chunk_sizes"]
 
         if "parameters" in eo_obj_description:
             for parameter_name, parameter_transformation in self.DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST:
@@ -141,13 +166,13 @@ class EOSafeStore2(EOProductStore):
                             transformation_parameters = eo_obj_description["parameters"][parameter_name]["eopf"]
                         else:
                             transformation_parameters = eo_obj_description["parameters"][parameter_name]
-                        eov = parameter_transformation(eov, transformation_parameters)
+                        eo_obj = parameter_transformation(eo_obj, transformation_parameters)
                 except Exception as err:
                     raise EOStoreInvalidRequestError(
                         f"Applying parameter {parameter_name} on {eo_obj_description['short_name']} failed.",
                     ) from err
 
-        return eov
+        return eo_obj
 
     def _get_accessor_open_kwargs(self, eo_obj_description):
         open_kwargs = dict()
@@ -254,8 +279,6 @@ class EOSafeStore2(EOProductStore):
         for key in self._attrs_map.keys():
             cur_attr = self.__getitem__(key)
             _ = self._merge_dict_attrs(attrs, cur_attr)
-
-        breakpoint()
 
         self._eop = EOProduct(
             name=name,

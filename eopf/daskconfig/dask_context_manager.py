@@ -58,6 +58,7 @@ class DaskContext:
         self._client: Optional[Client] = None
         self._performance_report_file = performance_report_file
         self._performance_report: Optional[performance_report] = None
+        # See https://distributed.dask.org/en/latest/diagnosing-performance.html
         if self._performance_report_file:
             self._performance_report = performance_report(filename=self._performance_report_file)
 

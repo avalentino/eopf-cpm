@@ -251,7 +251,6 @@ class EOConfiguration:
                         f"{canonical_name} is a reserved name, behaviour is not guaranteed",
                         IgnoredConfigurationParameter,
                     )
-                print(f"loading : {canonical_name} ! {entry_dict[config_value]}")
                 setattr(self, canonical_name, entry_dict[config_value])
                 self._param_list_available.add(canonical_name)
 

@@ -1,12 +1,16 @@
 import contextlib
+import logging
 import os.path
 from typing import Any, Iterator, MutableMapping, Optional, Type, Union
 
+from distributed import get_client
+
 import eopf.product as product
 import eopf.store as store
-from eopf import EOProduct
+from eopf import EOProduct, EOConfiguration
 from eopf.common import path_utils
 from eopf.common.constants import OpeningMode, ProductType
+from eopf.daskconfig import DaskContext, ClusterType, init_from_eo_configuration
 from eopf.exceptions import MissingConfigurationParameterError
 from eopf.exceptions.errors import EOStoreException
 from eopf.logging import EOLogging
@@ -16,6 +20,8 @@ from eopf.store.cog import EOCogStore
 from eopf.store.l0_writers import L0Writers
 from eopf.store.safe import EOSafeStore
 from eopf.store.store_factory import EOStoreFactory
+
+EOConfiguration().register_requested_parameter("store__convert__use_multithreading", True, True)
 
 
 def format_storage_options_kwargs(in_kwargs: dict[str, Any]) -> dict[str, Any]:
@@ -226,10 +232,23 @@ def convert(
     source_kwargs.setdefault("mode", OpeningMode.OPEN)
     target_kwargs.setdefault("mode", OpeningMode.CREATE)
 
-    with source.open(**source_kwargs), target.open(**target_kwargs):
+    # Check if a dask client is already available, if not instanciate default
+    dask_context_manager: Union[Any, DaskContext] = contextlib.nullcontext()
+    if EOConfiguration().store__convert__use_multithreading:
+        try:
+            client = get_client()
+            if client is None:
+                # default to multithread local cluster
+                dask_context_manager = init_from_eo_configuration()
+        except Exception as e:
+            # no client ? # default to multithread local cluster
+            dask_context_manager = init_from_eo_configuration()
+
+    with source.open(**source_kwargs), target.open(**target_kwargs), dask_context_manager:
         # get the module LOGGER
         LOGGER = EOLogging().get_logger("eopf.store.conveniences")
         LOGGER.debug(f"Converting {source} to {target}")
+        LOGGER.debug(f"Using dask context {dask_context_manager}")
         if isinstance(target, store.safe.EOSafeStore):
             # reconversion from zarr may need some additional attrs
             _pass_reconversion_attrs()

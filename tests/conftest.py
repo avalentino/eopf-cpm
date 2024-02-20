@@ -906,5 +906,6 @@ def dask_context(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_
     except Exception:
         pass
 
-    with init_from_eo_configuration():
+    with init_from_eo_configuration() as ctx:
+        print(f"DASK Context : {ctx}")
         yield

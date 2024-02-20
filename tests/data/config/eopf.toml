@@ -25,6 +25,14 @@ file = "/path/to/logfile.txt"
 [accessors.memmap]
 packet_cache_size = 20000
 
+[store.convert]
+use_multithreading=true
+
+[dask_context]
+cluster_type = "local"
+[dask_context.cluster_config]
+threads_per_worker = 1
+
 [product]
 mask_apply=true
 scale_apply=true

@@ -172,12 +172,15 @@ class EOSafeStore2(EOProductStore):
         if "accessor_config" in eo_obj_description:
             # TBD need to create a function to extract recursively information from the mapping
             for k, v in eo_obj_description["accessor_config"].items():
-                keys = v.split("/")
-                tmp = self._mapping
-                while len(keys) > 0:
-                    cur_key = keys.pop(0)
-                    tmp = tmp[cur_key]
-                open_kwargs[k] = tmp
+                if isinstance(v, str):
+                    keys = v.split("/")
+                    tmp = self._mapping
+                    while len(keys) > 0:
+                        cur_key = keys.pop(0)
+                        tmp = tmp[cur_key]
+                    open_kwargs[k] = tmp
+                else:
+                    open_kwargs[k] = v
 
         return open_kwargs
 

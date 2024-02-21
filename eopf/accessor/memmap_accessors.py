@@ -1,6 +1,7 @@
 import errno
 import glob
 import os
+from ast import literal_eval
 from pathlib import PurePath
 from typing import TYPE_CHECKING, Any, Dict, Iterator, MutableMapping
 
@@ -40,25 +41,26 @@ class MemMapAccessor(EOAccessor):
         if len(possible_path) > 0:
             url = possible_path[0].path
 
+        self.url = url
+        self._target_type = None
+
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
         try:
             self._primary_header_length_bytes = kwargs["primary_header_length_bytes"]
             self._ancillary_header_length_bytes = kwargs["ancillary_header_length_bytes"]
             self._packet_length_start_position_bytes = kwargs["packet_length_start_position_bytes"]
             self._packet_length_stop_position_bytes = kwargs["packet_length_stop_position_bytes"]
         except KeyError as e:
-            raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for file {url}")
+            raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for file {self.url}")
 
         self._memmap: Any = MemMap(
-            url,
+            self.url,
             self._primary_header_length_bytes,
             self._ancillary_header_length_bytes,
             self._packet_length_start_position_bytes,
             self._packet_length_stop_position_bytes,
         )
-        self.url = url
-        self._target_type = None
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
         try:
             self._target_type = kwargs["target_type"]
         except KeyError as e:
@@ -113,6 +115,8 @@ class MemMapAccessor(EOAccessor):
         ----------
         EOVariable
         """
+        if isinstance(key, str):
+            key = slice(*literal_eval(key))
 
         offset_in_bits = key.start
         length_in_bits = key.step
@@ -159,13 +163,16 @@ class MultipleFilesMemMapAccessor(EOAccessor):
     def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__(url)
         self._urls = sorted(glob.glob(url))
+        self._target_type = None
+
+    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
         try:
             self._primary_header_length_bytes = kwargs["primary_header_length_bytes"]
             self._ancillary_header_length_bytes = kwargs["ancillary_header_length_bytes"]
             self._packet_length_start_position_bytes = kwargs["packet_length_start_position_bytes"]
             self._packet_length_stop_position_bytes = kwargs["packet_length_stop_position_bytes"]
         except KeyError as e:
-            raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for regex {url}")
+            raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for regex {self.url}")
         if len(self._urls) == 0:
             self._memmap: MultipleFileMemMap = MultipleFileMemMap(
                 [self.url],
@@ -182,9 +189,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
                 self._packet_length_start_position_bytes,
                 self._packet_length_stop_position_bytes,
             )
-        self._target_type = None
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
         try:
             self._target_type = kwargs["target_type"]
         except KeyError as e:
@@ -293,15 +298,16 @@ class FixedMemMapAccessor(EOAccessor):
     def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__(url)
         url = next(glob.iglob(url), url)
-        try:
-            self._fixed_packet_length_bytes = kwargs["packet_length_bytes"]
-        except KeyError as e:
-            raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for regex {url}")
-        self._memmap: Any = FixedMemMap(url, fixed_packet_length_bytes=self._fixed_packet_length_bytes)
         self.url = url
         self._target_type = None
 
     def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+        try:
+            self._fixed_packet_length_bytes = kwargs["packet_length_bytes"]
+        except KeyError as e:
+            raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for regex {self.url}")
+        self._memmap: Any = FixedMemMap(self.url, fixed_packet_length_bytes=self._fixed_packet_length_bytes)
+
         try:
             self._target_type = kwargs["target_type"]
         except KeyError as e:
@@ -345,6 +351,9 @@ class FixedMemMapAccessor(EOAccessor):
         ----------
         EOVariable
         """
+        if isinstance(key, str):
+            key = slice(*literal_eval(key))
+
         offset_in_bits = key.start
         length_in_bits = key.stop - offset_in_bits
 
@@ -410,8 +419,6 @@ class DatAttr:
         types_mapping: Dict[str, Any],
         product_path: str,
     ) -> None:
-        from ast import literal_eval
-
         self._formatters: list[EOAbstractFormatter] = []
         self._file_regex: str
         self._file_path: str

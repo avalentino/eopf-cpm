@@ -25589,7 +25589,7 @@
         },
         {
             "short_name": "stac_discovery",
-            "target_path": "",
+            "target_path": "attrs:/:stac_discovery",
             "source_path": "xfdumanifest.xml",
             "item_format": "xmlmetadata",
             "accessor_config": {
@@ -25600,7 +25600,7 @@
         },
         {
             "short_name": "other_metadata",
-            "target_path": "",
+            "target_path": "attrs:/:other_metadata",
             "source_path": "xfdumanifest.xml",
             "item_format": "xmlmetadata",
             "accessor_config": {
@@ -25611,7 +25611,7 @@
         },
         {
             "short_name": "other_metadata",
-            "target_path": "",
+            "target_path": "attrs:/:other_metadata2",
             "source_path": "",
             "item_format": "NcToAttr",
             "accessor_config": {

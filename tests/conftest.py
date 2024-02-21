@@ -898,7 +898,7 @@ def setup_log_and_conf(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED
     eo_logging.reset()
 
 
-@pytest.fixture(scope="module")
+@pytest.fixture()
 def dask_context(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
     try:
         if dask.distributed.default_client() is not None:

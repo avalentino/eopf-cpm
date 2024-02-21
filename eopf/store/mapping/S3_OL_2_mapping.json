@@ -240,7 +240,7 @@
             }
         },
         {
-            "short_name": " rc681",
+            "short_name": "rc681",
             "target_path": "/measurements/rc681",
             "source_path": "rc_gifapar.nc:RC681",
             "item_format": "netcdf",
@@ -263,7 +263,7 @@
             }
         },
         {
-            "short_name": " rc865",
+            "short_name": "rc865",
             "target_path": "/measurements/rc865",
             "source_path": "rc_gifapar.nc:RC865",
             "item_format": "netcdf",
@@ -1073,7 +1073,7 @@
         },
         {
             "short_name": "stac_discovery",
-            "target_path": "",
+            "target_path": "attrs:/:stac_discovery",
             "source_path": "xfdumanifest.xml",
             "item_format": "xmlmetadata",
             "accessor_config": {
@@ -1084,7 +1084,7 @@
         },
         {
             "short_name": "other_metadata",
-            "target_path": "",
+            "target_path": "attrs:/:other_metadata",
             "source_path": "xfdumanifest.xml:conditions",
             "item_format": "xmlmetadata",
             "accessor_config": {

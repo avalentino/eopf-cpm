@@ -71,8 +71,11 @@ class EOSafeStore2(EOProductStore):
         ("transpose", transformation_transpose),
         ("squeeze", transformation_squeeze),
         ("astype", transformation_astype),
-        ("rechunk", transformation_rechunk),
         ("dimensions", transformation_dimensions),  # dimensions should be after dimension dependant tranfo
+        (
+            "rechunk",
+            transformation_rechunk,
+        ),  # rechunk should be after dimensions since it matches on the new dimensions
     ]
     DEFAULT_REVERSE_PARAMETERS_TRANSFORMATIONS_LIST: list[tuple[str, Callable[["EOObject", Any], "EOObject"]]] = [
         ("transpose", transformation_transpose),

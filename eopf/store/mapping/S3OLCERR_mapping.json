@@ -167,7 +167,7 @@
                 "fill_value": -128,
                 "long_name": "resampling along-track frame offset",
                 "short_name": "frame_offset",
-                "dimensions": "detectors",
+                "dimensions": "rows columns",
                 "dtype": "<i1",
                 "valid_max": 15,
                 "valid_min": -15
@@ -1880,7 +1880,7 @@
         },
         {
             "short_name": "stac_discovery",
-            "target_path": "",
+            "target_path": "attrs:/:stac_discovery",
             "source_path": "xfdumanifest.xml",
             "item_format": "xmlmetadata",
             "accessor_config": {
@@ -1891,7 +1891,7 @@
         },
         {
             "short_name": "other_metadata",
-            "target_path": "",
+            "target_path": "attrs:/:other_metadata",
             "source_path": "xfdumanifest.xml:conditions",
             "item_format": "xmlmetadata",
             "accessor_config": {

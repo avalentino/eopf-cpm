@@ -26,14 +26,17 @@ used in eopf-cpm, it's important to check that your OS allows this library to be
 
 .. note::
 
-   For now, eopf-cpm is not compatible with Windows Operating Systems because some Pypi Windows repositories do not contain
-   sufficient dependencies (e.g. `ecmwflibs <https://pypi.org/project/ecmwflibs/>`_).
+   For now, eopf-cpm is not compatible out of the box (meaning that a "pip install" will not work without some other manipulations)
+   with Windows Operating Systems because some Pypi Windows repositories do not contain sufficient dependencies
+   (e.g. `ecmwflibs <https://pypi.org/project/ecmwflibs/>`_).
 
 Necessary OS packages
 ---------------------
 
 You will first need to install os packages (e.g. `libnetcdf-c++4-dev <https://packages.debian.org/sid/libnetcdf-c++4-dev>`_ ) to be able to install
-eopf-cpm. Type the necessary commands on a shell if needed:
+eopf-cpm.
+
+If you are using linux type OS, type the necessary commands on a shell if needed:
 
 .. code-block:: bash
 
@@ -41,7 +44,6 @@ eopf-cpm. Type the necessary commands on a shell if needed:
    $ apt-get -y install pip git
    $ apt-get -y install libnetcdf-c++4-dev
    $ libgdal-dev
-
 |
 
 To install eopf-cpm, you can use a virtual environment or create a Docker container: if you want to use a Docker image, please follow
@@ -221,11 +223,18 @@ Installation by cloning the eopf-cpm GitLab repository
 
   For example:
 
-  - If you are a developper, use:
+  - If you are a contributor to eopf-cpm , use:
 
     .. code-block:: bash
 
        $ pip install -e ".[dev]" --no-cache-dir
+
+    .. note::
+
+       If you are a standard eopf-cpm user, don't use any tags.
+
+       Use the ``[dev]`` tag only if  you want to contribute to eopf-cpm project: the latter will install a bunch of additional
+       dependencies that you only need if you want to contribute to eopf-cpm project.
 
   - If you want to use the notebooks to discover eopf-cpm:
 

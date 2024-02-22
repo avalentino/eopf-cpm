@@ -17,9 +17,8 @@ the processing unit from the payload.
 Payload definition
 ------------------
 
-The payload data is a yaml file that follows the below pattern, this example yaml can be found in the installation folder "eopf/triggering/example/trigger.yaml" ::
-
- .. code-block:: yaml
+The payload data is a yaml file that follows the below pattern, this example yaml can be found in the installation folder
+``eopf/triggering/example/trigger.yaml`` ::
 
     ---
     # (Optional) general configuration will populate the EOConfiguration dictionary,
@@ -160,35 +159,33 @@ The payload data is a yaml file that follows the below pattern, this example yam
       - "$EOPF_CONFIG/secrets/common.json"
 
 
-
 and the component respects the following rules:
 
 store_params:
-    Any "store_params" tag will allow those parameters :
+    Any "store_params" tag will allow those parameters ::
 
-    .. code-block:: yaml
-    ---
-    store_params:
-        # s3 params taken from the common secret, see EOConfiguration().secrets
-        s3_secret_alias : <alias>
-    # or
-    store_params:
-    # storage options taken from env vars
-    - storage_options :
-      - key : $S3_KEY
-        secret : $S3_SECRET
-        client_kwargs :
-        - endpoint_url : $S3_URL
-          region_name : $S3_REGION
-    # or
-    store_params:
-    # storage options directly in the payload ( not recommended )
-    - storage_options :
-      - key : <key>
-        secret : <secret>
-        client_kwargs :
-        - endpoint_url : <url>
-          region_name : <region>
+      ---
+      store_params:
+          # s3 params taken from the common secret, see EOConfiguration().secrets
+          s3_secret_alias : <alias>
+      # or
+      store_params:
+      # storage options taken from env vars
+      - storage_options :
+        - key : $S3_KEY
+          secret : $S3_SECRET
+          client_kwargs :
+          - endpoint_url : $S3_URL
+            region_name : $S3_REGION
+      # or
+      store_params:
+      # storage options directly in the payload ( not recommended )
+      - storage_options :
+        - key : <key>
+          secret : <secret>
+          client_kwargs :
+          - endpoint_url : <url>
+            region_name : <region>
 
 general_configuration:
     (``optional``) Add configuration elements to the EOConfiguration to configure the software behaviour.
@@ -250,6 +247,10 @@ logging:
 
 config:
     (``optional``) list of configuration files for EOConfiguration.
+
+
+.. note::
+   If you use environment variable inside your triggrering file don't forget to set them.
 
 
 CLI triggers

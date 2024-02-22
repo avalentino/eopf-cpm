@@ -37,6 +37,7 @@ from eopf.accessor.xml_accessors import (
 __all__ = [
     "EOAccessor",
     "EONetCDFDimensionAccessor",
+    "simple_netcdf_accessor",
     "XMLManifestAccessor",
     "XMLAnglesAccessor",
     "XMLTPAccessor",

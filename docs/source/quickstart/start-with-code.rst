@@ -195,7 +195,7 @@ Open an existing product
 Use an existing processor with your product
 -------------------------------------------
 
-To launch an existing processor, the easiest option is ta run a triggering file (that we will call a ``job order``): it is a ``json``
+To launch an existing processor, the easiest option is ta run a triggering file (that we will call a ``job order``): it is a ``yaml``
 file designed to chain the different part of the processors (:py:class:`~eopf.computing.abstract.EOProcessingUnit` and
 :py:class:`~eopf.computing.abstract.EOProcessingStep`).
 
@@ -204,10 +204,8 @@ a triggering file. You first need to install the prototype and download the inpu
 `S2 prototype user manual <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/-/blob/main/docs/user_manual_s2_proto.md?ref_type=heads>`_
 
 
-- First let's build our job order by editing a dictionary that we will use to launch the processor. This dictionary can be configured
-  with many parameters but for now we're just going to edit it with the essential parameters, i.e. input data and output
-  paths. Once paths are edited, you can run the following snippet to generate a ``json`` triggering file.
-
+- First let's edit our ``yaml`` file , i.e. with all necessary parameters (e.g. input and output path, processing units to use,...).
+  TODO: Mettre avec le nouveau format de fichier de triggering
   .. code-block:: python
 
         import json

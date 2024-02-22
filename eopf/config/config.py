@@ -1,6 +1,7 @@
 import configparser
 import enum
 import json
+import logging
 import os
 import warnings
 from pathlib import Path
@@ -212,6 +213,7 @@ class EOConfiguration:
         """
 
         try:
+            logging.debug(f"Registering EOConfig file : {config}")
             if config_type is not None:
                 self._loader[config_type](config, prefix)
             else:

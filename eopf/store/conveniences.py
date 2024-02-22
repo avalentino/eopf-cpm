@@ -1,6 +1,6 @@
 import contextlib
 import os.path
-from typing import Any, Iterator, MutableMapping, Optional, Type, Union
+from typing import TYPE_CHECKING, Any, Iterator, MutableMapping, Optional, Type, Union
 
 from distributed import get_client
 
@@ -9,7 +9,7 @@ import eopf.store as store
 from eopf import EOConfiguration, EOProduct
 from eopf.common import path_utils
 from eopf.common.constants import OpeningMode, ProductType
-from eopf.daskconfig import DaskContext, init_from_eo_configuration
+from eopf.daskconfig import init_from_eo_configuration
 from eopf.exceptions import MissingConfigurationParameterError
 from eopf.exceptions.errors import EOStoreException
 from eopf.logging import EOLogging
@@ -21,6 +21,9 @@ from eopf.store.safe import EOSafeStore
 from eopf.store.store_factory import EOStoreFactory
 
 EOConfiguration().register_requested_parameter("store__convert__use_multithreading", True, True)
+
+if TYPE_CHECKING:  # pragma: no cover
+    from eopf.daskconfig.dask_context_manager import DaskContext
 
 
 def format_storage_options_kwargs(in_kwargs: dict[str, Any]) -> dict[str, Any]:
@@ -240,7 +243,7 @@ def convert(
                 # default to multithread local cluster
                 dask_context_manager = init_from_eo_configuration()
         except Exception:
-            # no client ? # default to multithread local cluster
+            # no client ? # default to EOConfigured one
             dask_context_manager = init_from_eo_configuration()
 
     with source.open(**source_kwargs), target.open(**target_kwargs), dask_context_manager:

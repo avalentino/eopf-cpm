@@ -1,8 +1,10 @@
 import importlib
-from typing import Any, Optional
+from pathlib import Path
+from typing import Any, Optional, Union
 
+import dask.config
 from dask.distributed import Client
-from distributed import performance_report
+from distributed import get_client, performance_report
 from importlib_metadata import PackageNotFoundError
 
 from eopf.daskconfig.dask_cluster_type import ClusterType
@@ -51,7 +53,7 @@ class DaskContext:
         addr: Optional[Any] = None,
         cluster_config: Optional[dict[str, Any]] = None,
         client_config: Optional[dict[str, Any]] = None,
-        performance_report_file: Optional[str] = None,
+        performance_report_file: Optional[Union[str, Path]] = None,
     ) -> None:
         self._cluster: Optional[Any] = None
         self._logger = EOLogging().get_logger("eopf.triggering.dask_context_manager")
@@ -74,6 +76,14 @@ class DaskContext:
             f"Initialising an {cluster_type} cluster with client conf : {client_config} "
             f"and cluster config {cluster_config}",
         )
+        try:
+            client = get_client()
+            # if a client exist log its infos
+            if client is not None:
+                self._logger.warning(f"A Dask client is already active: {id(client)} : {client}")
+        except Exception:
+            self._logger.debug("No Dask client found")
+
         if self._performance_report_file:
             self._logger.info(f"Performance report file requested : {self._performance_report_file}")
 
@@ -212,13 +222,15 @@ class DaskContext:
         self._performance_report = None
 
     def __enter__(self) -> "DaskContext":
-        self._logger.debug("Starting dask client")
+        self._logger.debug(f"Starting dask client and cluster {self}")
         if self._cluster is not None:
             self._cluster.__enter__()
+            self._logger.debug(f"Starting dask cluster : {id(self._cluster)}")
             self._client = Client(self._cluster, **self._client_config)
         else:
             self._client = Client(**self._client_config)
         self._logger.info(f"DASK Client : {str(self._client)}")
+        self._logger.debug(f"Starting dask client : {id(self._client)}")
         self._client.__enter__()
         self._client.run(lambda dask_worker: dask_worker.transfer_outgoing_log)
         self._client.run(lambda dask_worker: dask_worker.transfer_incoming_log)
@@ -227,15 +239,20 @@ class DaskContext:
         return self
 
     def __exit__(self, *args: Any, **kwargs: Any) -> None:
+        self._logger.debug(f"Stopping dask client and cluster {self}")
         if self._performance_report:
             self._performance_report.__exit__(*args, **kwargs)
-        self._logger.debug("Stopping dask client")
         if self._client is not None:
+            self._logger.debug(f"Stopping dask client : {id(self._client)}")
+            self._client.close()
             self._client.__exit__(*args, **kwargs)
             self._client = None
         if self._cluster is not None:
+            self._logger.debug(f"Stopping dask cluster : {id(self._cluster)}")
+            self._cluster.close()
             self._cluster.__exit__(*args, **kwargs)
             self._cluster = None
+        dask.config.set(scheduler=None)
 
     @property
     def cluster(self) -> Optional[Any]:

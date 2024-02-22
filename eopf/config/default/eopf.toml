@@ -18,6 +18,5 @@ scale_apply = true
 [dask_context]
 cluster_type = "local"
 [dask_context.cluster_config]
+threads_per_worker = 1
 n_workers = 1
-processes = false
-

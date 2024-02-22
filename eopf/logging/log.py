@@ -344,5 +344,5 @@ class EOLogging(object):
                 )
             logger.setLevel(level_str)
 
-        logger.debug(f"Logger {name} initialised with level {logger.getEffectiveLevel()}")
+        logging.debug(f"Logger {name} initialised with level {logger.getEffectiveLevel()}")
         return logger

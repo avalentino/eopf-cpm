@@ -1,7 +1,8 @@
 from cProfile import Profile
 from functools import wraps
+from pathlib import Path
 from pstats import Stats
-from typing import Any, Callable, Optional
+from typing import Any, Callable, Optional, Union
 
 from dask.distributed import performance_report
 
@@ -32,7 +33,7 @@ def _in_ipynb() -> bool:
 def dask_profiler(
     n_workers: int = 2,
     threads_per_worker: int = 2,
-    report_name: str = "dask-report.html",
+    report_name: Union[str, Path] = "dask-report.html",
     display_report: bool = True,
     enable: bool = True,
     mem_limit: str = "8GB",
@@ -132,7 +133,11 @@ def dask_profiler(
     return wrap_outer
 
 
-def single_thread_profiler(report_name: Optional[str] = None, enable: bool = True, mem_limit: str = "8GB") -> Any:
+def single_thread_profiler(
+    report_name: Optional[Union[Path, str]] = None,
+    enable: bool = True,
+    mem_limit: str = "8GB",
+) -> Any:
     """Decorator function used to perform single threaded profiling (cProfile) on code running in dask
 
     Parameters

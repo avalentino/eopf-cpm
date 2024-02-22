@@ -14,6 +14,8 @@ Adding a new legacy/safe product involves the use of the following eopf-cpm comp
 - **Stores (here the EOSafeStore):** a store is in charge of gathering data (group, variables) recovered by the accessors and to create
   an EOProduct from these data
 
+.. note::
+
 Here is the workflow between the various components:
 
 .. figure:: ../../_static/mapping_store_accessor.png
@@ -51,5 +53,5 @@ Let's start this tutorial !
    :caption: Store developer guide summary
 
    Better understand a mapping file <mapping_accessor_tutorial>
-   Integrate your new legacy product into eopf <_mapping_file_structure>
+   Integrate your new legacy product into eopf <mapping_file_structure>
    Implement a store <store_impl>

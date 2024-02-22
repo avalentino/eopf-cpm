@@ -35,7 +35,6 @@ Before starting , let's define all necessary imports for this section:
         from eopf.product.eo_object import EOObject
 
 
-
 What is an eopf-cpm mapping file ?
 ==================================
 
@@ -75,7 +74,6 @@ Let's try to understand the purpose of each of these attributes:
   The main parameter to provide is:
 
   *filename_pattern*:  A regex pattern to match the right safe data folder
-
 
 - **data mapping:** this attribute contains the main information of the mapping file: it provides information about how to get
   each attribute of your input product (e.g. the sou)

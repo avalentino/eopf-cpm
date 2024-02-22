@@ -9,8 +9,7 @@ For reading unsupported file format, or apply complex (*check SAFE store paramet
 Difference between a Store and an Accessor
 ------------------------------------------
 
-The only difference between a Store and an Accessor is it's main usage :
-
+The main difference between a Store and an Accessor is it's main usage :
 - Store are expected to be used independently to open a product.
 - Accessor are expected to be used in the SAFE store to open a  data file.
 

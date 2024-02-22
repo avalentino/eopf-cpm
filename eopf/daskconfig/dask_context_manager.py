@@ -2,7 +2,6 @@ import importlib
 from pathlib import Path
 from typing import Any, Optional, Union
 
-import dask.config
 from dask.distributed import Client
 from distributed import get_client, performance_report
 from importlib_metadata import PackageNotFoundError
@@ -252,8 +251,6 @@ class DaskContext:
             self._cluster.close()
             self._cluster.__exit__(*args, **kwargs)
             self._cluster = None
-        # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
-        dask.config.set(scheduler=None)
 
     @property
     def cluster(self) -> Optional[Any]:

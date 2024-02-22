@@ -237,6 +237,7 @@ def convert(
     # Check if a dask client is already available, if not instanciate default
     dask_context_manager: Union[Any, DaskContext] = contextlib.nullcontext()
     if EOConfiguration().store__convert__use_multithreading:
+        LOGGER.info("MultiThread Convert enabled")
         try:
             client = get_client()
             if client is None:

@@ -3,6 +3,7 @@ import os
 import shutil
 from datetime import timedelta
 
+import dask.config
 import pytest
 import yaml
 from hypothesis import HealthCheck, settings
@@ -889,3 +890,5 @@ def dask_context(setup_log_and_conf, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CO
     with init_from_eo_configuration() as ctx:
         print(f"DASK Context : {ctx}")
         yield
+    # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
+    dask.config.set(scheduler=None)

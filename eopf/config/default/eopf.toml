@@ -18,5 +18,10 @@ scale_apply = true
 [dask_context]
 cluster_type = "local"
 [dask_context.cluster_config]
+# Default to use only multi-process dask local cluster
 threads_per_worker = 1
-n_workers = 1
+#n_workers = 1
+
+
+[store.convert]
+use_multithreading = true

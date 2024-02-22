@@ -252,6 +252,7 @@ class DaskContext:
             self._cluster.close()
             self._cluster.__exit__(*args, **kwargs)
             self._cluster = None
+        # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
         dask.config.set(scheduler=None)
 
     @property

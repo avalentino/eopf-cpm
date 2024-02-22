@@ -396,6 +396,8 @@ class EOSafeStore(EOProductStore):
             try:
                 if parameter_name in parameters:
                     eo_obj = parameter_transformation(eo_obj, parameters[parameter_name])
+                    eo_obj.kwargs["mask_apply"] = False
+                    eo_obj.kwargs["scale_apply"] = False
             except Exception as err:
                 raise EOStoreInvalidRequestError(
                     f"Applying parameter {parameter_name} on [{debug_key} failed.",
@@ -819,7 +821,8 @@ class SafeMappingManager:
                     parent_path, _ = upsplit_eo_path(file_path)
                     accessor_parent = self._fs_map_access.fs.sep.join([self._fs_map_access.root, parent_path])
                     self._fs_map_access.fs.makedirs(accessor_parent, exist_ok=True)
-
+                accessor_config["mask_apply"] = False
+                accessor_config["scale_apply"] = False
                 mapped_accessor = self._accessor_factory.get_accessor(accessor_file, item_format, **accessor_config)
             mapped_accessor.open(mode=self._mode, **accessor_config, **self._open_kwargs)
         except NotImplementedError:
@@ -934,6 +937,7 @@ class SafeMappingManager:
         accessor_config_id: Any,
         accessor_config: dict[str, Any],
         accessor_optional: bool = False,
+        **kwargs: Any,
     ) -> Optional[EOAccessor]:
         """Get an accessor from the opened accessor dictionary. If it's not present a new one is added."""
         # Define the logger for the whole module

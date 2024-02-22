@@ -45,6 +45,7 @@ class EOObject(EOAbstract):
         name: str,
         parent: "Optional[EOGroup]" = None,
         dims: tuple[str, ...] = tuple(),
+        **kwargs: Any,
     ) -> None:
         self._name: str = name
         self._parent: Optional["EOGroup"] = None
@@ -52,6 +53,7 @@ class EOObject(EOAbstract):
         self.assign_dims(dims=dims)
         # consider dirty at creation
         self._dirty = True
+        self.kwargs = kwargs
 
     def __reduce__(self) -> Union[str, Tuple[Any, ...]]:
         raise TypeError("Class is not serializable !!! ")

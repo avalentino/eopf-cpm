@@ -18,6 +18,11 @@ from eopf.store.mapping_factory import EOMappingFactory
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
 
+# Define path to your mapping file
+path_to_mapping_tutorial = osp.abspath(
+    os.path.join(os.getcwd(), "docs", "source", "developer-guide", "store-developer-guide", "tutorial"),
+)
+
 
 eopf.EOLogging().setup_basic_config(level=logging.DEBUG)
 
@@ -77,7 +82,6 @@ class simple_netcdf_accessor(EOReadOnlyAccessor):
         EOVariable created from the revovered data
         """
         data = self._ds[key]
-        # dim = len(data)
         return EOVariable(data=data, dims=data.dimensions)
 
     # docstr-coverage: inherited
@@ -107,16 +111,12 @@ class simple_netcdf_accessor(EOReadOnlyAccessor):
         raise NotImplementedError()
 
 
-# Define path to your mapping file
-path_to_mapping_tutorial = osp.abspath(
-    os.path.join(os.getcwd(), "docs", "source", "developer-guide", "store-developer-guide", "tutorial"),
-)
 path_to_mapping_file = osp.join(path_to_mapping_tutorial, "simple_mapping_file.json")
 
 # Path to your input safe product
 url_to_safe_product = osp.join(
     path_to_mapping_tutorial,
-    "S3A_OL_1_EFR____20220116T092821_20220116T093121_20220117T134858_0179_081_036_2160_LN1_O_NT_002.SEN3",
+    "test_product.SEN3",
 )
 
 # Register your new mapping file

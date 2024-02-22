@@ -4,9 +4,12 @@
 How to handle a new legacy product in eopf-cpm ?
 ================================================
 
-In this first page, let's how to integrate and handle a new input legacy product in eopf-cpm
+In this first page, let's how to integrate and handle a new input legacy product in eopf-cpm. This tutorial follows two main steps:
 
-Before starting , let's define all necessary imports for this section:
+- Implement a new mapping file for your legacy product
+- Implement a new accessor to retrieve a specific variable from your legacy product
+
+Before starting , let's define all necessary imports and input paths:
 
 .. jupyter-execute::
 
@@ -34,97 +37,11 @@ Before starting , let's define all necessary imports for this section:
     if TYPE_CHECKING:  # pragma: no cover
         from eopf.product.eo_object import EOObject
 
-
-What is an eopf-cpm mapping file ?
-==================================
-
-A mapping file is a ``json`` file that is use by eopf-cpm in order to make the link between your input product (``e.g.`` safe product) and the
-new eoproduct that you want to create.
-For example, it provides eopf-cpm information such as which attributes to retrieve from the input product, where to look for them (source path),
-and then where to write them in our EOProduct (target path).
-
-All mapping files have the following structure:
-
-.. code-block:: json
-
-   {
-	"recognition": {},
-	"data_mapping": [],
-	"xml_mapping": {},
-	"stac_discovery": {},
-	"other_metadata": {},
-	"namespaces": {},
-	"manifest_template_path": {}
-   }
-
-Let's try to understand the purpose of each of these attributes:
-
-- **recognition:** this attribute contains a dictionary with information to recognize the right safe (legacy) product to use with this
-  ``json`` mapping.
-
-  Here is an exemple of such a dictionary:
-
-  .. code-block:: json
-
-    "recognition": {
-            "filename_pattern": "S3._OL_1_EFR.*SEN3|S03OLCEFR.*",
-            "product_type": "S03OLCEFR"
-        },
-
-  The main parameter to provide is:
-
-  *filename_pattern*:  A regex pattern to match the right safe data folder
-
-- **data mapping:** this attribute contains the main information of the mapping file: it provides information about how to get
-  each attribute of your input product (e.g. the sou)
-
-  The attributes is a dictionary containing several sub-attributes:
-
-  .. code-block:: json
-
-   {
-        "short_name": "rows", # Name of the variable
-        "target_path": "/coordinates/image_grid/rows", # Output path in your EOProduct
-        "source_path": "geo_coordinates.nc:rows", # Source path to access the attribute from your input product
-        "item_format": "netcdf-dimension", # Name of the accessor to use in order to access this variable
-        "accessor_config": {
-            "mapping": "other_metadata",
-            "namespaces": "namespaces",
-            "path_template": "manifest_template_path"
-        }
-        "parameters": {
-            "dimensions": [
-                "rows"
-            ]
-        },
-        "attributes": {
-            "long_name": "rows of images",
-            "short_name": "rows",
-            "dimensions": "rows"
-        }
-    },
-
-    Let's quickly describe the most important attributes:
-
-    * **source_path:** path to reach the variable from the input product (e.g. legacy safe product)
-    * **target_path:** path to write your variable in the future EOProduct you want to create
-    * **is_optional:** if true, the variable is not necessarily present in the input product
-    * **item_format:** name of the accessor to use in order to retrieve thos variable
-    * **accessor_config:** extra parameters to pass to the ``open`` method of the accessor. These parameters can be found in the
-      ``stac_discovery`` attributes of the mapping file which allows to read xml files.
-
-- **other_metadata:** on the same principle as for the attribute for the ``parameters`` attribute, this attribute is used to apply some
-  transformations on the metadata of the future EOProduct. This attribute contains very specific information about the product that are not
-  contained in the stac catalog (``stac_discovery`` attribute).
-
-- **manifest_template_path:** this attribute is needed by each accessor: it is an ``xml`` file that is used in order to
-   reconstruct a safe legacy product from a zarr product format. In thos attributen you have to provide the folder and the name of this
-   ``xml`` template file.
-
-- **namespaces:** XML namespaces are used for providing uniquely named elements and attributes in an xml document.
+    # Define input path
+    path_to_mapping_tutorial  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'source', 'developer-guide', 'store-developer-guide', 'tutorial'))
 
 
-Now that you know the structure of a mapping file, let's create a simple one for a new product that you want to integrate in eopf-cpm.
+Let's first create a simple mapping file for a new product that you want to integrate in eopf-cpm.
 
 
 How to create your first mapping  file and use it in eopf-cpm ?
@@ -135,17 +52,49 @@ Create your first mapping file
 
 Let's say you want to use the following safe product::
 
-    S3A_OL_1_EFR____20220116T092821_20220116T093121_20220117T134858_0179_081_036_2160_LN1_O_NT_002.SEN3
+.. jupyter-execute::
+   :hide-code:
+
+    path = osp.join(path_to_mapping_tutorial, 'S3A_OL_1_EFR____20220116T092821_20220116T093121_20220117T134858_0179_081_036_2160_LN1_O_NT_002.SEN3')
+
+    from pathlib import Path
+
+    # prefix components:
+    space =  '    '
+    branch = '│   '
+    # pointers:
+    tee =    '├── '
+    last =   '└── '
+
+    def tree(dir_path: Path, prefix: str=''):
+        """A recursive generator, given a directory Path object
+        will yield a visual tree structure line by line
+        with each line prefixed by the same characters
+        """
+        contents = list(dir_path.iterdir())
+        # contents each get pointers that are ├── with a final └── :
+        pointers = [tee] * (len(contents) - 1) + [last]
+        for pointer, path in zip(pointers, contents):
+            yield prefix + pointer + path.name
+            if path.is_dir(): # extend the prefix and recurse:
+                extension = branch if pointer == tee else space
+                # i.e. space because last, └── , above so no more |
+                yield from tree(path, prefix=prefix+extension)
+
+    print(path.split('/')[-1])
+    for line in tree(Path(path)):
+        print(line)
+
 
 The goal is to integrate this product in the eopf-cpm platform, that's to say to be able to create an EOProduct from this input
-product, and then be able to use all eopf-cpm features on this EOProduct (e.g. reading, modifying, applying computation or whole
+product, and then use all eopf-cpm features on this EOProduct (e.g. reading, modifying, applying computation or whole
 processors on this EOProduct).
 
 In the frame of this tutorial, we use a simplified version of this product that will only contain one ``netcdf`` file.
 
 The aim is to try to access some variables from the ``netcdf`` file of this product and then create an EOProduct containing
 these variables. To do this, let's a very basic mapping file that will allow you to get the variable ``total_ozone`` from
-the ``tie_meateo.nc`` file which is inside the safe input product::
+the ``tie_meateo.nc`` file which is inside the safe input product:
 
 .. code-block:: json
 
@@ -257,9 +206,8 @@ the ``tie_meateo.nc`` file which is inside the safe input product::
         "namespaces": {}
     }
 
-To understand the purpose of each parameter used in your mapping file, please refer to the
-:ref:`Mapping file structure <mapping_file_structure>` page. TODO construire la page
-
+To better understand the purpose of each parameter used in your mapping file, please refer to the
+:ref:`Mapping file structure <mapping_file_structure>` page.
 Once your mapping file is created, it has to be registered so that eopf-cpm can recognized it.
 
 Register your mapping file in eopf-cpm
@@ -273,7 +221,6 @@ There are two ways to do it:
   .. jupyter-execute::
 
      # Define path to your mapping file
-     path_to_mapping_tutorial  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'source', 'developer-guide', 'store-developer-guide', 'tutorial'))
      path_to_mapping_file = osp.join(path_to_mapping_tutorial, 'simple_mapping_file.json')
 
      import eopf
@@ -319,25 +266,55 @@ Let's first create the structure of your new accessor:
         product: S3A_OL_1_EFR____20220116T092821_20220116T093121_20220117T134858_0179_081_036_2160_LN1_O_NT_002.SEN3
         """
         # docstr-coverage: inherited
+            # docstr-coverage: inherited
         def __init__(self, url: str, **kwargs: Any) -> None:
             """
             Initialization step for our accessor
+
+            Parameters
+            ----------
+            url: str
+            kwargs: intialize parameters of our accessor
             """
-            pass
+            super().__init__(url)
+
+        # Define your eopf-cpm logger
+        self.LOGGER = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
+        self._root: Optional[Dataset] = None
+
         # docstr-coverage: inherited
         def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
             """
             Method to open the netcdf dataset contained in the file
+
+            Parameters
+            ----------
+            mode: OpeningMode.OPEN
+                Operattion type on your product
+            kwargs:
+                other parameters
             """
-            pass
+            # Read the netCDF dataset in memory
+            self._ds = Dataset(self.url, mode="r")
 
         # docstr-coverage: inherited
         @formatable_method()
         def __getitem__(self, key: str) -> "EOObject":
             """
-            Get a specific item from the input file (here we want to extract a variable from a netcdf file contained in our safe product)
+            Get a specific item from the input file (here we want to extract a variable
+            from a netcdf file contained in our safe product)
+
+            Parameters
+            ----------
+            key: str
+                key of the variable you want to recover
+
+            Returns
+            -------
+            EOVariable created from the revovered data
             """
-            pass
+            data = self._ds[key]
+            return EOVariable(data=data, dims=data.dimensions)
 
         # docstr-coverage: inherited
         def __len__(self) -> int:
@@ -373,9 +350,16 @@ Let's first create the structure of your new accessor:
 First of all, your accessor need to implement a set of mandatory methods : TODO trouver les méthodes obligatoires
 
 
+For this tutorial, we only implemented the following methods:
+- ``__init__``: initialize a logging eopf-cpm configuration
+- ``__open__``: open the ``netcdf`` file as a dataset
+- ``__getitem__``: extract the variable from the netcdf dataset and create an EOVariable containing this data
 
 
+we now have our input product and its associated mapping file and accessor. Let's now try to use them in order to create
+a new EOProduct:
 
+TODO
 
 
 TODO A REDIGER:

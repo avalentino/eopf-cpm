@@ -3,6 +3,8 @@ import os
 import pathlib
 import re
 import tempfile
+from abc import ABC
+from ast import literal_eval
 from collections.abc import MutableMapping
 from typing import (
     Any,
@@ -16,6 +18,7 @@ from typing import (
     Optional,
     Sequence,
     Tuple,
+    Type,
     Union,
 )
 
@@ -62,6 +65,119 @@ from ..product.eo_object import EOObject
 from .mapping_factory import EOMappingFactory
 
 
+class AbstractMappingFormatter(ABC):
+    def format(self, **kwargs: Any):
+        pass
+
+
+class MappingFormatterFactory:
+    formatters: dict[str, Type[AbstractMappingFormatter]] = dict()
+
+    def __new__(cls, *args: Any, **kwargs: Any) -> None:
+        raise TypeError("MappingFormatterFactory can not be instantiated : static class !!")
+
+    @classmethod
+    def register_formatter(
+        cls,
+        name: str,
+    ) -> Callable[[Type[AbstractMappingFormatter]], Type[AbstractMappingFormatter]]:
+        def inner_register(wrapped: Type[AbstractMappingFormatter]) -> Type[AbstractMappingFormatter]:
+            cls.formatters[name] = wrapped
+            return wrapped
+
+        return inner_register
+
+    @classmethod
+    def get_formmater(cls, name: str) -> Optional[AbstractMappingFormatter]:
+        if name in cls.formatters:
+            return cls.formatters[name]
+
+        return None
+
+
+@MappingFormatterFactory.register_formatter("copy")
+class CopyFormmater(AbstractMappingFormatter):
+    def format(**kwargs: Any):
+        if "key" in kwargs and "map" in kwargs:
+            key = kwargs["key"]
+            map = kwargs["map"]
+            if key in map:
+                return map[key]
+
+        return None
+
+
+class EOMappingManager:
+    FORMATTER_PATTERN = r"^@#(.*)({.*})#@$"
+    CURRENT_MAPPING_REFERENCE = "SELF"
+
+    def __init__(self, mapping_factory: Optional[EOMappingFactory] = None):
+        if mapping_factory is None:
+            self._mapping_factory = EOMappingFactory(default_mappings=True)
+        else:
+            self._mapping_factory = mapping_factory
+
+        self._mapping_formatter_factory = MappingFormatterFactory
+
+    def __del__(self):
+        self._mapping_factory = None
+
+    def _parse_map(self, map: dict[str, Any]) -> dict[str, Any]:
+        if isinstance(map, dict):
+            for k, v in map.items():
+                if isinstance(v, str):
+                    match = re.match(self.FORMATTER_PATTERN, v)
+                    if match:
+                        formmater_name: str = match[1]
+                        formatter_parameters: dict = literal_eval(match[2])
+                        for fk, fv in formatter_parameters.items():
+                            if fv == self.CURRENT_MAPPING_REFERENCE:
+                                formatter_parameters[fk] = self._map
+
+                        formatter: AbstractMappingFormatter = self._mapping_formatter_factory.get_formmater(
+                            formmater_name,
+                        )
+                        if formatter is not None:
+                            map[k] = formatter.format(**formatter_parameters)
+                            breakpoint()
+
+                elif isinstance(v, (list, dict)):
+                    map[k] = self._parse_map(v)
+                else:
+                    map[k] = v
+        elif isinstance(map, list):
+            for i in range(len(map)):
+                map[i] = self._parse_map(map[i])
+
+        return map
+
+    def get_map(
+        self,
+        product_url: Optional[Union[AnyPath, str]] = None,
+        product_type: Optional[str] = None,
+    ) -> Optional[dict[str, Any]]:
+        if product_url is None and product_type is None:
+            # TBD add error
+            return None
+
+        if isinstance(product_url, str):
+            product_url = AnyPath(product_url)
+
+        if not product_url.exists():
+            return None
+        try:
+            unparsed_map: dict[str, Any] = self._mapping_factory.get_mapping(
+                file_path=product_url.basename(),
+                product_type=product_type,
+            )
+        except Exception as e:
+            Warning.warn(e)
+            return None
+        self._map = unparsed_map
+        parsed_map: dict[str, Any] = self._parse_map(unparsed_map)
+        return parsed_map
+
+
 @EOStoreFactory.register_store("safe2")
 class EOSafeStore2(EOProductStore):
     DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST: list[tuple[str, Callable[[EOObject, Any], EOObject]]] = [
@@ -103,7 +219,10 @@ class EOSafeStore2(EOProductStore):
             if "attributes" in coord_description:
                 coord_dims = coord_description["attributes"]["dimensions"].split(" ")
             else:
-                coord_dims = coord_description["parameters"]["attributes"]["dimensions"].split(" ")
+                try:
+                    coord_dims = coord_description["parameters"]["attributes"]["dimensions"].split(" ")
+                except:
+                    breakpoint()
             if self._is_coord(eov.dims, coord_dims):
                 coord_name = coord_description["short_name"]
                 coord = self._get_eo_obj(coord_description)

@@ -235,6 +235,8 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         ----------
         EOVariable
         """
+        if isinstance(key, str):
+            key = slice(*literal_eval(key))
 
         offset_in_bits = key.start
         length_in_bits = key.step

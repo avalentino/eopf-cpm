@@ -4,6 +4,37 @@
         "product_type": "S2MSIL0_",
         "version": "TODO"
     },
+    "unroll_vars": {
+        "XX": [
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08",
+            "8A",
+            "09",
+            "10",
+            "11",
+            "12"
+        ],
+        "YY": [
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08",
+            "09",
+            "10",
+            "11",
+            "12"
+        ]
+    },
     "data_mapping": [
         {
             "unroll_vars": {
@@ -46,7 +77,8 @@
                 "ancillary_header_length_bytes": 20,
                 "packet_length_start_position_bytes": 10,
                 "packet_length_stop_position_bytes": 12,
-                "target_type": "l0_mapping/types/bool"
+                "target_type": "l0_mapping/types/bool",
+                "unroll_vars": "@#copy{'map':'SELF', 'key':'unroll_vars'}#@"
             },
             "parameters": {
                 "attributes": {

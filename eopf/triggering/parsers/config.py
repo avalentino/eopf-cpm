@@ -18,6 +18,5 @@ class EOConfigConfParser(EOTriggeringKeyParser):
         return os.path.expandvars(data_to_parse), []
 
     def parse(self, data_to_parse: Any, **kwargs: Any) -> dict[str, Any]:
-        print(f"in config {type(data_to_parse)}")
         data = super().parse(data_to_parse, **kwargs)
         return data

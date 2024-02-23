@@ -372,7 +372,7 @@ def test_failed_extract_payload(trigger_class, payload, exception):
         },
     ],
 )
-def test_configuration_logging(dask_client_all, log_conf):
+def test_configuration_logging(log_conf):
     configure_dask_logging("local", log_conf)
     if "version" in log_conf:
         for logger_name, logger_config in log_conf.get("loggers", {}).items():

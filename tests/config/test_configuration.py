@@ -8,11 +8,6 @@ from eopf.exceptions import MissingConfigurationParameterError
 
 
 @pytest.fixture
-def FOLDER_WITH_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
-    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "config")
-
-
-@pytest.fixture
 def INI_CONF_FILE(FOLDER_WITH_CONFIGS):
     return os.path.join(FOLDER_WITH_CONFIGS, "conf.ini")
 
@@ -73,14 +68,14 @@ def test_load_environ(FOLDER_WITH_CONFIGS):
     with mock.patch.dict(
         os.environ,
         {
-            "EOPF_CONFIGURATION_FOLDER": "environ_parsed_value",
+            "EOPF_MACHIN_FOLDER": "environ_parsed_value",
             "EOPF_INVALID_KEY": "environ_false_value",
             "OTHERS": "not_parsed",
         },
     ):
         config = EOConfiguration()
         config._load_environ()
-        assert config.configuration_folder == "environ_parsed_value"
+        assert config.machin_folder == "environ_parsed_value"
         with pytest.raises(MissingConfigurationParameterError):
             config.get("machin", throws=True)
         assert config.get("machin") is None

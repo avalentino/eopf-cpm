@@ -1,4 +1,3 @@
-import os
 from typing import Any, Type
 from unittest import mock
 
@@ -13,11 +12,6 @@ from eopf.product import EOProduct
 from eopf.product.conveniences import init_product
 
 from ..utils import assert_is_subeocontainer
-
-
-@pytest.fixture
-def FOLDER_WITH_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
-    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "config")
 
 
 class TestAbstractProcessStep(EOProcessingStep):

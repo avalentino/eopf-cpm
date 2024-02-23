@@ -1,16 +1,17 @@
-import json
 import os
 from typing import Any
 
 import dask
 import pytest
+import yaml
 
 from eopf import EOProduct
+from eopf.daskconfig import ClusterType, DaskContext
 
 
 @pytest.mark.unit
 def test_empty_product(EMBEDED_TEST_DATA_FOLDER):
-    trigger_filename = "triggers.json"
+    trigger_filename = "trigger.yaml"
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
 
     class Test:
@@ -18,7 +19,7 @@ def test_empty_product(EMBEDED_TEST_DATA_FOLDER):
             self.eoproduct = EOProduct("test")
 
         def parallel_load(self, urls):
-            load = dask.delayed(self.load_json_file)
+            load = dask.delayed(self.load_yaml_file)
             buffer = []
             for url in urls:
                 json_str = load(url)
@@ -26,17 +27,16 @@ def test_empty_product(EMBEDED_TEST_DATA_FOLDER):
             # json_str = dask.compute(buffer)
             return buffer
 
-        def load_json_file(self, file_name: str) -> dict[str, Any]:
+        def load_yaml_file(self, file_name: str) -> dict[str, Any]:
             with open(file_name) as f:
-                data = json.load(f)
+                data = yaml.safe_load(f)
             return data
 
-    test = Test()
-    from dask.distributed import Client
-
-    client = Client()
-    print(client.dashboard_link)
-    urls = [filepath] * 5
-    delay = test.parallel_load(urls)
-    with pytest.raises(TypeError):
-        print(dask.compute(delay))
+    with DaskContext(cluster_type=ClusterType.LOCAL):
+        test = Test()
+        urls = [filepath] * 5
+        delay = test.parallel_load(urls)
+        with pytest.raises(TypeError):
+            print(dask.compute(delay))
+    # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
+    dask.config.set(scheduler=None)

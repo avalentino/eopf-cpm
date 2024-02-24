@@ -6,6 +6,7 @@ import numpy as np
 from eopf.computing.abstract import ADF, EOProcessingUnit
 from eopf.product import EOProduct
 from eopf.product.eo_group import EOGroup
+from eopf.product.eo_variable import EOVariable
 
 
 class EOExtractRoiUnit(EOProcessingUnit):
@@ -163,5 +164,5 @@ class EOConstantUnit(EOProcessingUnit):
         variable_path: str = kwargs["variable_path"]
         shape: Tuple[int, ...] = kwargs["shape"]
         for key, eoproduct in inputs.items():
-            eoproduct.add_variable(name=variable_path, data=da.full(shape, value, dtype=np.float64))
+            eoproduct[variable_path] = EOVariable(data=da.full(shape, value, dtype=np.float64))
         return inputs

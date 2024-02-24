@@ -4,6 +4,7 @@ import os
 from datetime import datetime
 from typing import Any, Optional
 
+from eopf import EOGroup
 from eopf.computing.abstract import EOProcessingUnit
 from eopf.exceptions import InvalidProductError
 from eopf.product.eo_product import EOProduct
@@ -109,7 +110,7 @@ class EOQCProcessor(EOProcessingUnit):
             The quality control configuration which was used.
         """
         if "quality" not in eoproduct:
-            eoproduct.add_group("quality")
+            eoproduct["quality"] = EOGroup("quality")
         if "qc" not in eoproduct.quality.attrs:
             eoproduct.quality.attrs["qc"] = {}
         for qc in qc_config.qclist.values():

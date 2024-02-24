@@ -30,7 +30,8 @@ Create your first product
   .. jupyter-execute::
 
     # The first thing to do is to import the EOProduct module from eopf.product
-    from eopf.product import EOProduct
+    from eopf.product import *
+    import numpy as np
 
     # Create an EOProduct and give it a name
     name = "eoproduct.zarr"
@@ -42,41 +43,16 @@ Create your first product
 
   .. jupyter-execute::
 
-     from eopf.product.eo_variable import EOVariable
-
      # Add mandatory groups to this empty product (measurements and coordinates)
      # Create a top level common structure by adding
      # measurements, coordinates, quality and conditions groups to our product
-     new_eoproduct.add_group('measurements') # Mandatory group
-     new_eoproduct.add_group('coordinates') # Mandatory group
-     new_eoproduct.add_group('quality')
-     new_eoproduct.add_group('conditions')
+     new_eoproduct['measurements'] = EOGroup() # Mandatory group
 
-     # Add subgroups
-     new_eoproduct.add_group('measurements/image')
-     new_eoproduct.add_group('measurements/orphans')
-
-     # Add variables
-     # There are two different ways to add EOVariables in an EOGroup
-
-     import numpy as np
-
-     # 1) Use the 'add_variable' method
-     new_eoproduct.add_variable(
-         'measurements/image/oa1_radiance',
-         data = np.random.randint(0,65535,(1024,1024))
-     )
-
-     new_eoproduct.add_variable(
-         'measurements/image/sensor1',
-         data = np.random.randint(0,100,(1024,1024)))
-
-     new_eoproduct.add_variable(
-         'measurements/image/sensor2',
-         data = np.random.randint(0,100,(1024,1024))
-     )
-
-     # 2) Directly create an Eovariable and assign it to your group
+     # Set variables
+     new_eoproduct['measurements/image/oa1_radiance'] = EOVariable(data = np.random.randint(0,65535,(1024,1024)))
+     # By giving directly the data it will create automatically an EOVariable from it
+     new_eoproduct['measurements/image/sensor1'] = np.random.randint(0,100,(1024,1024))
+     new_eoproduct['measurements/image/sensor2'] = np.random.randint(0,100,(1024,1024))
      new_eoproduct["measurements/orphans/orphans_oa03_radiance"] = \
          EOVariable(data = np.random.randint(0,65535,(1024,1024)))
 

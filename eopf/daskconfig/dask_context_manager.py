@@ -143,19 +143,19 @@ class DaskContext:
             except ModuleNotFoundError:
                 raise PackageNotFoundError("Package dask_yarn should be installed.")
         elif cluster_type == ClusterType.GATEWAY:
-            self._cluster = self._setup_gateway_cluster()
+            self._setup_gateway_cluster()
         elif cluster_type == ClusterType.STR:
             cluster = addr
             self._cluster = cluster
         elif cluster_type == ClusterType.CUSTOM:
-            self._cluster = self._setup_custom_cluster()
+            self._setup_custom_cluster()
         elif cluster_type is None:
             pass
         else:
             raise TriggeringConfigurationError("Unhandled dask context configuration")
         self._logger.info(f"DASK Cluster : {str(self._cluster)}")
 
-    def _setup_custom_cluster(self):
+    def _setup_custom_cluster(self) -> None:
         module_name: str = "NotFound"
         try:
             module_name = self._cluster_config.pop("module")
@@ -163,12 +163,11 @@ class DaskContext:
             cluster = getattr(importlib.import_module(module_name), cluster_class_name)(
                 **self._cluster_config,
             )
-
+            self._cluster = cluster
         except ModuleNotFoundError:
             raise ModuleNotFoundError(f"Module {module_name} not found, corresponding package should be installed")
-        return cluster
 
-    def _setup_gateway_cluster(self):
+    def _setup_gateway_cluster(self) -> None:
         try:
             from dask_gateway import Gateway
             from dask_gateway.auth import get_auth
@@ -202,7 +201,7 @@ class DaskContext:
                 cluster.scale(workers)
             elif isinstance(workers, dict):
                 cluster.adapt(**workers)
-            return cluster
+            self._cluster = cluster
         except ModuleNotFoundError:
             raise PackageNotFoundError("Package dask_gateway should be installed.")
 

@@ -255,7 +255,7 @@ def eopf_class_breakpoint_decorator(
     ...     for inp in inputs.items():
     ...         product = init_product("new_product")
     ...         for var_name, variable in inp[1].measurements:
-    ...             product.measurements.add_variable(var_name, variable)
+    ...             product.measurements[var_name] = variable
     ...         outputs[inp[0]] = product
     ...     return outputs
     """

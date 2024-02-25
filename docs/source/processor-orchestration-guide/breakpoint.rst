@@ -37,8 +37,8 @@ storage_dict:
     @eopf_breakpoint(allowed_mode=[BreakMode.RETRIEVE, BreakMode.FORCE_WRITE])
     def my_function(eoproduct: EOProduct) -> dict[str,EOProduct]:
         new_eo_product = EOProduct("new_one")
-        new_eo_product.add_variable("measurements/a_variable", eoproduct["measurements/image/oa10_radiance"])
-        new_eo_product.add_variable("measurements/an_other_variable", data=eoproduct["measurements/orphans/oa10_radiance"])
+        new_eo_product["measurements/a_variable"] = eoproduct["measurements/image/oa10_radiance"]
+        new_eo_product["measurements/an_other_variable"] = EOVariable(data=eoproduct["measurements/orphans/oa10_radiance"])
         return {"out":eo_product}
 
 
@@ -52,8 +52,8 @@ storage_dict:
 
         def run(eoproduct: EOProduct) -> dict[str,EOProduct]:
             new_eo_product = EOProduct("new_one")
-            new_eo_product.add_variable("measurements/a_variable", eoproduct["measurements/image/oa10_radiance"])
-            new_eo_product.add_variable("measurements/an_other_variable", data=eoproduct["measurements/orphans/oa10_radiance"])
+            new_eo_product["measurements/a_variable"] = eoproduct["measurements/image/oa10_radiance"])
+            new_eo_product["measurements/an_other_variable"] = EOVariable(data=eoproduct["measurements/orphans/oa10_radiance"])
             return {"out":eo_product}
 
 ..

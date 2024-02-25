@@ -214,7 +214,7 @@ class EOProduct(EOGroup):
                 self["coordinates"] = EOGroup()
             else:
                 # TODO : load_file all coordinates
-                self["coordinates"] = self["coordinates"]
+                self["coordinates"]
         self._mode = mode
         self._status = StorageStatus.OPEN
         return self
@@ -243,14 +243,6 @@ class EOProduct(EOGroup):
             if self.store is not None and self.store.is_open():
                 self.store.close()
             self._status = StorageStatus.CLOSE
-
-    def add_group(self, name: str, attrs: dict[str, Any] = {}, dims: tuple[str, ...] = tuple()) -> "EOGroup":
-        key = self.short_names.get(name, name)
-        return super().add_group(key, attrs, dims)
-
-    def add_variable(self, name: str, data: Optional[Any] = None, **kwargs: Any) -> "EOVariable":
-        key = self.short_names.get(name, name)
-        return super().add_variable(key, data, **kwargs)
 
     def get_default_file_name_no_extension(self) -> str:
         """

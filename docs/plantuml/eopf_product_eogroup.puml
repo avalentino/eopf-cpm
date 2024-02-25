@@ -13,9 +13,7 @@ package "eopf.product" {
         sel(): can be used only by final groups -> xarray.dataset
         isel(): can be used only by final groups -> xarray.dataset
         to_product(): convert this group to a product
-        add_group(self, name): create a subgroup
-        add_variable(self, name, data, **kwargs): create an eovariable
-        write(self): write this group using the store
+a        write(self): write this group using the store
         _get_item(self, name): get the eogroup or eovaribale from the given key in memory and/or the store
 
         __ Property __

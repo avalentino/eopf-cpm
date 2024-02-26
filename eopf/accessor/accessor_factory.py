@@ -25,9 +25,9 @@ class EOAccessorFactory:
             if item_format in cls.item_formats:
                 return cls.item_formats[item_format](file_path, *args, **kwargs)
             raise AccessorNotDefinedError(f"No registered accessor with format : {item_format}")
-        for store_type in cls.accessor_types:
-            if store_type.guess_can_read(file_path):
-                return store_type(file_path, *args, **kwargs)
+        for accessor_type in cls.accessor_types:
+            if accessor_type.guess_can_read(file_path):
+                return accessor_type(file_path, *args, **kwargs)
         raise AccessorNotDefinedError(f"No registered accessor compatible with : {file_path}")
 
     @classmethod

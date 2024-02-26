@@ -1,10 +1,11 @@
 import configparser
 import enum
 import json
+import logging
 import os
 import warnings
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Mapping, Optional, Tuple
+from typing import Any, Callable, Dict, List, Mapping, Optional, Set, Tuple
 
 import toml
 
@@ -70,13 +71,13 @@ class EOConfiguration:
                 ConfigFileType.INI: self._load_ini,
                 ConfigFileType.JSON: self._load_json,
             }
-            self._secrets_file_list: List[str] = []
+            self._secrets_file_list: Set[str] = set()
             self._secrets: dict[str, dict[Any, Any]] = {}
-            self._param_list_available: List[str] = []
-            self._param_file_list: List[str] = []
+            self._param_list_available: Set[str] = set()
+            self._param_file_list: Set[str] = set()
             self._registered_params: List[Tuple[str, Any, bool]] = []
-            self._param_list_requested_mandatory: List[str] = []
-            self._param_list_requested_optional: List[str] = []
+            self._param_list_requested_mandatory: Set[str] = set()
+            self._param_list_requested_optional: Set[str] = set()
             # Flag to validate correct singleton creation
             EOConfiguration._initialized = True
             # Load the default installed
@@ -142,7 +143,7 @@ class EOConfiguration:
             return self._secrets
 
     @property
-    def param_list_available(self) -> list[str]:
+    def param_list_available(self) -> Set[str]:
         """
         Get the list of all available parameters loaded in conf either from a file or from the user
 
@@ -153,7 +154,7 @@ class EOConfiguration:
         """
         return self._param_list_available
 
-    def mandatory_list(self, prefix: str = "") -> list[str]:
+    def mandatory_list(self, prefix: str = "") -> Set[str]:
         """
         Get the list of mandatory parameters registered
          Parameters
@@ -166,9 +167,9 @@ class EOConfiguration:
         The list of mandatory parameters for the suffix
 
         """
-        return [k for k in self._param_list_requested_mandatory if k.startswith(prefix)]
+        return set([k for k in self._param_list_requested_mandatory if k.startswith(prefix)])
 
-    def optional_list(self, prefix: str = "") -> list[str]:
+    def optional_list(self, prefix: str = "") -> Set[str]:
         """
         Get the list of optional parameters registered
         Parameters
@@ -180,7 +181,7 @@ class EOConfiguration:
         -------
         The list of mandatory parameters for the suffix
         """
-        return [k for k in self._param_list_requested_optional if k.startswith(prefix)]
+        return set([k for k in self._param_list_requested_optional if k.startswith(prefix)])
 
     def load_secret_file(self, config: str) -> None:
         """
@@ -212,6 +213,7 @@ class EOConfiguration:
         """
 
         try:
+            logging.debug(f"Registering EOConfig file : {config}")
             if config_type is not None:
                 self._loader[config_type](config, prefix)
             else:
@@ -223,7 +225,7 @@ class EOConfiguration:
                         found = True
                 if not found:
                     raise InvalidConfigurationError(f"No loader found for {config}")
-            self._param_file_list.append(config)
+            self._param_file_list.add(config)
         except Exception as e:
             raise InvalidConfigurationError(f"Error loading configuration file {config} : {e}")
         # Env always prevails
@@ -252,7 +254,7 @@ class EOConfiguration:
                         IgnoredConfigurationParameter,
                     )
                 setattr(self, canonical_name, entry_dict[config_value])
-                self._param_list_available.append(canonical_name)
+                self._param_list_available.add(canonical_name)
 
     def register_requested_parameter(
         self,
@@ -260,19 +262,35 @@ class EOConfiguration:
         default_value: Optional[Any] = None,
         param_is_optional: bool = False,
     ) -> None:
+        """
+
+        Parameters
+        ----------
+        name
+        default_value : default value to set if nobody provides this value
+        param_is_optional : optional or not ?
+
+        Returns
+        -------
+        Nothing
+        """
         # Keep the track of user setting not to clean them at reset
         if (name, default_value, param_is_optional) not in self._registered_params:
             self._registered_params.append((name, default_value, param_is_optional))
         # No default values
         if default_value is None:
             if param_is_optional:
-                self._param_list_requested_optional.append(name)
+                self._param_list_requested_optional.add(name)
             else:
-                self._param_list_requested_mandatory.append(name)
+                self._param_list_requested_mandatory.add(name)
         else:
-            self._param_list_requested_optional.append(name)
-            setattr(self, name.replace("-", "_").replace(".", "_"), default_value)
-            self._param_list_available.append(name.replace("-", "_"))
+            # params with default value are always considered optional
+            self._param_list_requested_optional.add(name)
+            canonical_name = name.replace("-", "_").replace(".", "_")
+            # Happens that there is already a provider of this one, so don't overload
+            if not self.has_value(canonical_name):
+                setattr(self, canonical_name, default_value)
+                self._param_list_available.add(canonical_name)
 
     def has_value(self, param_name: str) -> bool:
         """
@@ -361,10 +379,10 @@ class EOConfiguration:
         -------
 
         """
-        self._param_list_available = []
-        self._param_file_list = []
-        self._param_list_requested_mandatory = []
-        self._param_list_requested_optional = []
+        self._param_list_available = set()
+        self._param_file_list = set()
+        self._param_list_requested_mandatory = set()
+        self._param_list_requested_optional = set()
         for param_name, param_default_value, param_is_optional in self._registered_params:
             self.register_requested_parameter(param_name, param_default_value, param_is_optional)
 

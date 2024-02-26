@@ -87,8 +87,7 @@ These :py:class:`~eopf.product.eo_variable.EOVariable` are 2-dimensional Dask ar
      import collections
 
      # EOPF libraries
-     from eopf.product.eo_product import EOProduct
-     from eopf.product.eo_variable import EOVariable
+     from eopf.product import *
      from eopf.computing.abstract import EOProcessingUnit
      from eopf.logging import EOLogging
 
@@ -103,20 +102,16 @@ These :py:class:`~eopf.product.eo_variable.EOVariable` are 2-dimensional Dask ar
 
     # Create an EOProduct and give it a name
     name = "eoproduct.zarr"
-    new_eoproduct = EOProduct(name = name)
-
-    # Add mandatory groups and subgroups (if necessary) to this empty product (measurements and coordinates)
-    new_eoproduct.add_group('measurements')
-    new_eoproduct.add_group('measurements/image')
-    new_eoproduct.add_group('coordinates')
+    # Create product, strict will create all mandatory group for a valid EOProduct according to the PDFS
+    new_eoproduct = EOProduct(name = name, strict = True)
 
     # Add variable inside the group(s)
-    new_eoproduct.add_variable('measurements/image/oa1_radiance',data = da.from_array(np.random.randint(0,65535,(1024,1024))))
-    new_eoproduct.add_variable('measurements/orphans/orphans_oa01_radiance',data = da.from_array(np.random.randint(0,65535,(1024,1024))))
+    new_eoproduct['measurements/image/oa1_radiance'] = EOVariable('oa1_radiance',data=da.from_array(np.random.randint(0,65535,(1024,1024))))
+    new_eoproduct['measurements/orphans/orphans_oa01_radiance'] = EOVariable('orphans_oa01_radiance',data = da.from_array(np.random.randint(0,65535,(1024,1024))))
 
     # Create two  EOvariables (Dask arrays) that will be used inside the processor
-    new_eoproduct.add_variable('measurements/image/sensor1',data = da.from_array(np.random.randint(0,100,(1024,1024))))
-    new_eoproduct.add_variable('measurements/image/sensor2',data = da.from_array(np.random.randint(0,100,(1024,1024))))
+    new_eoproduct['measurements/image/sensor1'] = EOVariable('sensor1',data = da.from_array(np.random.randint(0,100,(1024,1024))))
+    new_eoproduct['measurements/image/sensor2'] = EOVariable('sensor2',data = da.from_array(np.random.randint(0,100,(1024,1024))))
 
     # Check if your new product is valid (it should be the case if it contains the necessary groups)
     new_eoproduct.is_valid()
@@ -255,16 +250,15 @@ Create your processing units and processing steps
             # Creation of the output product for this processing unit
             result = EOProduct("my_eoproduct_after_processvariable_unit")
 
-            measurements = result.add_group("measurements")
-            image = measurements.add_group("image")
-            measurements = result.add_group("coordinates")
+            result["/measurements/image"] = EOGroup()
+            result["coordinates"] = EOGroup()
 
             # Copy measurements from sensor1 and sensor2
-            copy_variable(my_eoproduct.measurements.image.sensor1, image, name="sensor1")  # type: ignore
-            copy_variable(my_eoproduct.measurements.image.sensor2, image, name="sensor2")  # type: ignore
+            copy_variable(my_eoproduct.measurements.image.sensor1, result["/measurements/image"], name="sensor1")  # type: ignore
+            copy_variable(my_eoproduct.measurements.image.sensor2, result["/measurements/image"], name="sensor2")  # type: ignore
 
             # Add a new variable for the new processed data
-            result.measurements.image.add_variable('final_sensor',data = final_data)
+            result.measurements.image['final_sensor'] = EOVariable('final_sensor',data = final_data)
 
             return result
 

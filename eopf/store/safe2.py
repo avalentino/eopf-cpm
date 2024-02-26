@@ -66,7 +66,7 @@ from .mapping_factory import EOMappingFactory
 
 
 class AbstractMappingFormatter(ABC):
-    def format(self, **kwargs: Any):
+    def format(self, **kwargs: Any) -> Any:
         pass
 
 
@@ -98,18 +98,83 @@ class MappingFormatterFactory:
 @MappingFormatterFactory.register_formatter("copy")
 class CopyFormmater(AbstractMappingFormatter):
     def format(**kwargs: Any):
-        if "key" in kwargs and "map" in kwargs:
-            key = kwargs["key"]
-            map = kwargs["map"]
-            if key in map:
-                return map[key]
+        if "map" in kwargs:
+            return kwargs["map"]
 
         return None
 
 
+@MappingFormatterFactory.register_formatter("unroll")
+class UnrollFormmater(AbstractMappingFormatter):
+    def format(**kwargs: Any) -> dict[str, Any]:
+        def _recursive_replace(data_in: Any, replace_dict: dict[str, str]) -> Any:
+            if isinstance(data_in, list):
+                for i in range(len(data_in)):
+                    if isinstance(data_in[i], str):
+                        for to_replace, new_value in replace_dict.items():
+                            data_in[i] = data_in[i].replace(to_replace, new_value.lower())
+                    else:
+                        data_in[i] = _recursive_replace(data_in[i], replace_dict)
+            elif isinstance(data_in, dict):
+                for k, v in data_in.items():
+                    if isinstance(v, str):
+                        for to_replace, new_value in replace_dict.items():
+                            if k != "source_path":
+                                v = v.replace(to_replace, new_value.lower())
+                            else:
+                                v = v.replace(to_replace, new_value)
+                        data_in[k] = v
+                    else:
+                        data_in[k] = _recursive_replace(v, replace_dict)
+
+            return data_in
+
+        if "json_data_in" not in kwargs:
+            return None
+        else:
+            json_data_in = kwargs["json_data_in"]
+        if "unroll_vars" not in kwargs:
+            return None
+        else:
+            unroll_vars = kwargs["unroll_vars"]
+
+        list_eoobj_descriptions: list[dict[str, Any]] = []
+        list_vars_to_replace = list(unroll_vars.keys())
+
+        if len(list_vars_to_replace) == 1:
+            # unrolls based on two variables
+            var_to_replace = list_vars_to_replace[0]
+            for new_val in unroll_vars[var_to_replace]:
+                replace_dict = dict()
+                replace_dict[var_to_replace] = new_val
+                variable_description = _recursive_replace(json_data_in, replace_dict)
+                list_eoobj_descriptions.append(variable_description)
+
+        elif len(list_vars_to_replace) == 2:
+            # unrolls based on one variable
+            var_to_replace1 = list_vars_to_replace[0]
+            var_to_replace2 = list_vars_to_replace[1]
+            for new_val_1 in unroll_vars[var_to_replace1]:
+                for new_val_2 in unroll_vars[var_to_replace2]:
+                    replace_dict = dict()
+                    replace_dict[var_to_replace1] = new_val_1
+                    replace_dict[var_to_replace2] = new_val_2
+                    variable_description = _recursive_replace(json_data_in, replace_dict)
+                    list_eoobj_descriptions.append(variable_description)
+
+        else:
+            # just 1d and 2d unrolls are supported at this point
+            return None
+
+        return list_eoobj_descriptions
+
+
 class EOMappingManager:
     FORMATTER_PATTERN = r"^@#(.*)({.*})#@$"
-    CURRENT_MAPPING_REFERENCE = "SELF"
+    CURRENT_MAPPING_REFERENCE = r"^<SELF\[(.*)\]>$"
+    CURRENT_KEY_VALUE_REFERENCE = r"^<VALUE>$"
+    CURRENT_PRODUCT_REFERENCE = r"^<URL>$"
+    ENTIRE_MAP_REFERENCE = "/"
 
     def __init__(self, mapping_factory: Optional[EOMappingFactory] = None):
         if mapping_factory is None:
@@ -122,34 +187,114 @@ class EOMappingManager:
     def __del__(self):
         self._mapping_factory = None
 
-    def _parse_map(self, map: dict[str, Any]) -> dict[str, Any]:
+    def _parse_formatter_parameters(
+        self,
+        formatter_parameters: dict[str, Any],
+        key_value: Optional[Any],
+    ) -> dict[str, Any]:
+        for k, v in formatter_parameters.items():
+            # get other information from the initial unparser mapping
+            match = re.match(self.CURRENT_MAPPING_REFERENCE, v)
+            if match:
+                reference_path = match[1]
+                if reference_path == self.ENTIRE_MAP_REFERENCE:
+                    # if one passes "/" we get the entire map
+                    formatter_parameters[k] = self._map
+                else:
+                    # if one passes /key/sub_key it will get the values of the sub_key
+                    keys = reference_path.split("/")
+                    tmp = self._map
+                    while len(keys) > 0:
+                        cur_key = keys.pop(0)
+                        tmp = tmp[cur_key]
+                    formatter_parameters[k] = tmp
+
+            # get the value of the key identified as formmater
+            match = re.match(self.CURRENT_KEY_VALUE_REFERENCE, v)
+            if match:
+                formatter_parameters[k] = key_value
+
+            # get the value of the key identified as formmater
+            match = re.match(self.CURRENT_PRODUCT_REFERENCE, v)
+            if match:
+                formatter_parameters[k] = self._url
+
+        return formatter_parameters
+
+    def _parse_data_mapping(self, data_mapping: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        parsed_data_map: list[dict[str, Any]] = list()
+
+        for var_description in data_mapping:
+            # we expect formatter of entire description dicts to have only one key
+            if len(var_description) == 1:
+                (k, v) = var_description.popitem()
+                match = re.match(self.FORMATTER_PATTERN, k)
+                if not match:
+                    # a var description should have multiple keys, however in the future it
+                    # may be possible to descripe a variable with one key
+                    parsed_data_map.append(var_description)
+                else:
+                    formmater_name: str = match[1]
+                    raw_formatter_parameters: dict = literal_eval(match[2])
+                    parsed_formmatter_parameters = self._parse_formatter_parameters(
+                        formatter_parameters=raw_formatter_parameters,
+                        key_value=v,
+                    )
+
+                    formatter: AbstractMappingFormatter = self._mapping_formatter_factory.get_formmater(
+                        formmater_name,
+                    )
+
+                    if formatter is not None:
+                        formmater_result = formatter.format(**parsed_formmatter_parameters)
+                        if isinstance(formmater_result, dict):
+                            # in case only one var description is returned
+                            parsed_data_map.append(formmater_result)
+                        elif isinstance(formmater_result, list):
+                            # in case multiple var descriptions are returned
+                            parsed_data_map.extend(formmater_result)
+                        else:
+                            pass
+            else:
+                # just a normal var description
+                parsed_data_map.append(var_description)
+
+        return parsed_data_map
+
+    def _parse_map_values(self, map: dict[str, Any]) -> dict[str, Any]:
         if isinstance(map, dict):
             for k, v in map.items():
+                # apply formmater for the values
                 if isinstance(v, str):
                     match = re.match(self.FORMATTER_PATTERN, v)
                     if match:
                         formmater_name: str = match[1]
-                        formatter_parameters: dict = literal_eval(match[2])
-                        for fk, fv in formatter_parameters.items():
-                            if fv == self.CURRENT_MAPPING_REFERENCE:
-                                formatter_parameters[fk] = self._map
+                        raw_formatter_parameters: dict = literal_eval(match[2])
+                        parsed_formmatter_parameters = self._parse_formatter_parameters(raw_formatter_parameters, None)
 
                         formatter: AbstractMappingFormatter = self._mapping_formatter_factory.get_formmater(
                             formmater_name,
                         )
                         if formatter is not None:
-                            map[k] = formatter.format(**formatter_parameters)
-                            breakpoint()
-
+                            map[k] = formatter.format(**parsed_formmatter_parameters)
                 elif isinstance(v, (list, dict)):
-                    map[k] = self._parse_map(v)
+                    map[k] = self._parse_map_values(v)
                 else:
                     map[k] = v
+
         elif isinstance(map, list):
             for i in range(len(map)):
-                map[i] = self._parse_map(map[i])
+                map[i] = self._parse_map_values(map[i])
 
         return map
+
+    def _parse_map(self, map: dict[str, Any]) -> dict[str, Any]:
+        parsed_map = self._parse_map_values(map)
+        data_mapping = parsed_map["data_mapping"]
+        parsed_data_mapping = self._parse_data_mapping(data_mapping)
+        parsed_map["data_mapping"] = parsed_data_mapping
+
+        return parsed_map
 
     def get_map(
         self,
@@ -159,6 +304,8 @@ class EOMappingManager:
         if product_url is None and product_type is None:
             # TBD add error
             return None
+
+        self._url = product_url
 
         if isinstance(product_url, str):
             product_url = AnyPath(product_url)

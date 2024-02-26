@@ -261,28 +261,24 @@ def eopf_class_breakpoint_decorator(
     """
 
     def class_decorator(klass: type) -> type:
-        class DecoratedClass(dummy_klass or klass):
-            def __init__(self, *cls_args: Any, **cls_kwargs: Any):
-                super(DecoratedClass, self).__init__(*cls_args, **cls_kwargs)
-                # No methods asked to be modified
-                if not methods:
-                    return
-                for method_name in methods:
-                    if (
-                        (method_name == "__call__" or not method_name.startswith("_"))
-                        and hasattr(self, method_name)
-                        and callable(getattr(self, method_name))
-                    ):
-                        original_method = getattr(self, method_name)
-                        setattr(
-                            self,
-                            method_name,
-                            eopf_breakpoint_decorator(allowed_mode=allowed_mode, retrieve=retrieve, write=write)(
-                                original_method,
-                            ),
-                        )
-
-        return DecoratedClass
+        # No methods asked to be modified
+        if not methods:
+            return klass
+        for method_name in methods:
+            if (
+                (method_name == "__call__" or not method_name.startswith("_"))
+                and hasattr(klass, method_name)
+                and callable(getattr(klass, method_name))
+            ):
+                original_method = getattr(klass, method_name)
+                setattr(
+                    klass,
+                    method_name,
+                    eopf_breakpoint_decorator(allowed_mode=allowed_mode, retrieve=retrieve, write=write)(
+                        original_method,
+                    ),
+                )
+        return klass
 
     if dummy_klass:
         return class_decorator(dummy_klass)

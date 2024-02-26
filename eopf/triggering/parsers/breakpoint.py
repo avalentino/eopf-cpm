@@ -23,7 +23,10 @@ class EOBreakPointParser(EOTriggeringKeyParser):
         # so to be able get the same result we have to keep
         # the input store_params in the result of parse_store_params
         storage_dict |= {
-            key: {"storage": break_params["storage"], "store_params": parse_store_params(break_params["store_params"])}
+            key: {
+                "storage": break_params["storage"],
+                "store_params": parse_store_params(break_params.get("store_params", {})),
+            }
             for key, break_params in storage_dict.items()
         }
 

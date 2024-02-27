@@ -107,6 +107,8 @@ class CopyFormmater(AbstractMappingFormatter):
 @MappingFormatterFactory.register_formatter("unroll")
 class UnrollFormmater(AbstractMappingFormatter):
     def format(**kwargs: Any) -> dict[str, Any]:
+        import copy
+
         def _recursive_replace(data_in: Any, replace_dict: dict[str, str]) -> Any:
             if isinstance(data_in, list):
                 for i in range(len(data_in)):
@@ -147,7 +149,8 @@ class UnrollFormmater(AbstractMappingFormatter):
             for new_val in unroll_vars[var_to_replace]:
                 replace_dict = dict()
                 replace_dict[var_to_replace] = new_val
-                variable_description = _recursive_replace(json_data_in, replace_dict)
+                data_in = copy.deepcopy(json_data_in)
+                variable_description = _recursive_replace(data_in, replace_dict)
                 list_eoobj_descriptions.append(variable_description)
 
         elif len(list_vars_to_replace) == 2:
@@ -159,7 +162,8 @@ class UnrollFormmater(AbstractMappingFormatter):
                     replace_dict = dict()
                     replace_dict[var_to_replace1] = new_val_1
                     replace_dict[var_to_replace2] = new_val_2
-                    variable_description = _recursive_replace(json_data_in, replace_dict)
+                    data_in = copy.deepcopy(json_data_in)
+                    variable_description = _recursive_replace(data_in, replace_dict)
                     list_eoobj_descriptions.append(variable_description)
 
         else:
@@ -434,6 +438,7 @@ class EOSafeStore2(EOProductStore):
         return eo_obj
 
     def _get_accessor_open_kwargs(self, eo_obj_description):
+        ### TBD This should be replaced in the future with the copy mapping formatter ####
         open_kwargs = dict()
         if "accessor_config" in eo_obj_description:
             # TBD need to create a function to extract recursively information from the mapping
@@ -443,6 +448,8 @@ class EOSafeStore2(EOProductStore):
                     tmp = self._mapping
                     while len(keys) > 0:
                         cur_key = keys.pop(0)
+                        if cur_key not in tmp:
+                            breakpoint()
                         tmp = tmp[cur_key]
                     open_kwargs[k] = tmp
                 else:
@@ -483,8 +490,9 @@ class EOSafeStore2(EOProductStore):
         **kwargs: Any,
     ) -> "EOProductStore":
         # this part should be replaced by mapping finding
-        product_name = self.url.basename()
-        self._mapping = EOMappingFactory().get_mapping(product_name)
+
+        mapping_manager = EOMappingManager()
+        self._mapping = mapping_manager.get_map(self.url)
         accessor_factory = EOAccessorFactory()
         self._attrs_map = dict()
         self._data_map = dict()

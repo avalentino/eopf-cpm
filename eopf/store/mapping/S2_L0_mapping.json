@@ -16,12 +16,13 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/bool]>'}#@"
+                    "target_type": "l0_mapping/types/bool"
                 },
                 "parameters": {
                     "attributes": {
                         "long_name": "dpc_packet_to_be_ignored_detectorYY_bandXX",
-                        "coordinates": "packet_sequence_count_detectorYY_bandXX"
+                        "coordinates": "packet_sequence_count_detectorYY_bandXX",
+                        "dimensions": "packet_number_detectorYY_bandXX"
                     },
                     "dimensions": [
                         "packet_number_detectorYY_bandXX"
@@ -40,12 +41,13 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/bool]>'}#@"
+                    "target_type": "l0_mapping/types/bool"
                 },
                 "parameters": {
                     "attributes": {
                         "long_name": "dpc_packet_completeness_detectorYY_bandXX",
-                        "coordinates": "packet_sequence_count_detectorYY_bandXX"
+                        "coordinates": "packet_sequence_count_detectorYY_bandXX",
+                        "dimensions": "packet_number_detectorYY_bandXX"
                     },
                     "dimensions": [
                         "packet_number_detectorYY_bandXX"
@@ -64,12 +66,13 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/bool]>'}#@"
+                    "target_type": "l0_mapping/types/bool"
                 },
                 "parameters": {
                     "attributes": {
                         "long_name": "dpc_packet_validity_detectorYY_bandXX",
-                        "coordinates": "packet_sequence_count_detectorYY_bandXX"
+                        "coordinates": "packet_sequence_count_detectorYY_bandXX",
+                        "dimensions": "packet_number_detectorYY_bandXX"
                     },
                     "dimensions": [
                         "packet_number_detectorYY_bandXX"
@@ -88,11 +91,12 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
+                    "target_type": "l0_mapping/types/uint16"
                 },
                 "parameters": {
                     "attributes": {
-                        "long_name": "packets sequence counts for detector YY band XX"
+                        "long_name": "packets sequence counts for detector YY band XX",
+                        "dimensions": "packet_number_detectorYY_bandXX"
                     },
                     "dimensions": [
                         "packet_number_detectorYY_bandXX"
@@ -111,12 +115,13 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
+                    "target_type": "l0_mapping/types/uint16"
                 },
                 "parameters": {
                     "attributes": {
                         "long_name": "dfep packet length detector YY band XX",
-                        "coordinates": "packet_sequence_count_detectorYY_bandXX"
+                        "coordinates": "packet_sequence_count_detectorYY_bandXX",
+                        "dimensions": "packet_number_detectorYY_bandXX"
                     },
                     "dimensions": [
                         "packet_number_detectorYY_bandXX"
@@ -135,12 +140,13 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/var_bytearray]>'}#@"
+                    "target_type": "l0_mapping/types/var_bytearray"
                 },
                 "parameters": {
                     "attributes": {
                         "long_name": "user data packet band XX detector YY",
-                        "coordinates": "packet_sequence_count_detectorYY_bandXX"
+                        "coordinates": "packet_sequence_count_detectorYY_bandXX",
+                        "dimensions": "max_data_length_detectorYY_bandXX"
                     },
                     "dimensions": [
                         "packet_number_detectorYY_bandXX",
@@ -160,11 +166,12 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/var_bytearray]>'}#@"
+                    "target_type": "l0_mapping/types/var_bytearray"
                 },
                 "parameters": {
                     "attributes": {
-                        "long_name": "anc SZZ user data packet"
+                        "long_name": "anc SZZ user data packet",
+                        "dimensions": "max_data_length_anc_data_SZZ"
                     },
                     "dimensions": [
                         "packet_number_anc_data_SZZ",
@@ -184,12 +191,13 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/bool]>'}#@"
+                    "target_type": "l0_mapping/types/bool"
                 },
                 "parameters": {
                     "attributes": {
                         "long_name": "dpc_packet_to_be_ignored_anc_data_SZZ",
-                        "coordinates": "packet_sequence_count_anc_data_SZZ"
+                        "coordinates": "packet_sequence_count_anc_data_SZZ",
+                        "dimensions": "packet_number_anc_data_SZZ"
                     },
                     "dimensions": [
                         "packet_number_anc_data_SZZ"
@@ -208,12 +216,13 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/bool]>'}#@"
+                    "target_type": "l0_mapping/types/bool"
                 },
                 "parameters": {
                     "attributes": {
                         "long_name": "dpc_packet_completeness_anc_data_SZZ",
-                        "coordinates": "packet_sequence_count_anc_data_SZZ"
+                        "coordinates": "packet_sequence_count_anc_data_SZZ",
+                        "dimensions": "packet_number_anc_data_SZZ"
                     },
                     "dimensions": [
                         "packet_number_anc_data_SZZ"
@@ -232,12 +241,13 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/bool]>'}#@"
+                    "target_type": "l0_mapping/types/bool"
                 },
                 "parameters": {
                     "attributes": {
                         "long_name": "dpc_packet_validity_anc_data_SZZ",
-                        "coordinates": "packet_sequence_count_anc_data_SZZ"
+                        "coordinates": "packet_sequence_count_anc_data_SZZ",
+                        "dimensions": "packet_number_anc_data_SZZ"
                     },
                     "dimensions": [
                         "packet_number_anc_data_SZZ"
@@ -256,11 +266,12 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
+                    "target_type": "l0_mapping/types/uint16"
                 },
                 "parameters": {
                     "attributes": {
-                        "long_name": "packets sequence counts for detector YY band XX"
+                        "long_name": "packets sequence counts for detector YY band XX",
+                        "dimensions": "packet_number_anc_data_SZZ"
                     },
                     "dimensions": [
                         "packet_number_anc_data_SZZ"
@@ -279,12 +290,13 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
+                    "target_type": "l0_mapping/types/uint16"
                 },
                 "parameters": {
                     "attributes": {
                         "long_name": "dfep packet length detector YY band XX",
-                        "coordinates": "packet_sequence_count_anc_data_SZZ"
+                        "coordinates": "packet_sequence_count_anc_data_SZZ",
+                        "dimensions": "packet_number_anc_data_SZZ"
                     },
                     "dimensions": [
                         "packet_number_anc_data_SZZ"
@@ -293,9 +305,9 @@
             }
         },
         {
-            "short_name": "metadata",
+            "short_name": "stac_discovery",
             "source_path": "S2*_*_MTD_L0__DS_*_*_*.xml",
-            "target_path": "",
+            "target_path": "attrs:/:stac_discovery",
             "item_format": "xmlmetadata",
             "accessor_config": {
                 "mapping": "stac_discovery",
@@ -306,7 +318,7 @@
         {
             "short_name": "other_metadata",
             "source_path": "S2*_*_MTD_L0__DS_*_*_*.xml",
-            "target_path": "",
+            "target_path": "attrs:/:other_metadata",
             "item_format": "xmlmetadata",
             "accessor_config": {
                 "mapping": "other_metadata",
@@ -315,9 +327,9 @@
             }
         },
         {
-            "short_name": "metadata",
+            "short_name": "stac_discovery",
             "source_path": "Inventory_Metadata.xml",
-            "target_path": "",
+            "target_path": "attrs:/:stac_discovery2",
             "item_format": "xmlmetadata",
             "accessor_config": {
                 "mapping": "stac_discovery",
@@ -341,60 +353,62 @@
         }
     },
     "stac_discovery": {
-        "type": "Text(Feature)",
-        "stac_version": "Text(1.0.0)",
-        "stac_extensions": [
-            "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
-            "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
-            "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
-            "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
-            "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
-            "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
-        ],
-        "id": "/xmlns:Inventory_Metadata/xmlns:File_ID",
-        "collection": "n1:General_Info/Processing_Info/PROCESSING_BASELINE",
-        "geometry": "to_geoJson(n1:Quality_Indicators_Info/Quicklook_Info/Footprint/EXT_POS_LIST)",
-        "bbox": "to_bbox(n1:Quality_Indicators_Info/Quicklook_Info/Footprint/EXT_POS_LIST)",
-        "properties": {
-            "datetime": "Text(null)",
-            "start_datetime": "n1:General_Info/Datastrip_Time_Info/DATASTRIP_SENSING_START",
-            "end_datetime": "n1:General_Info/Datastrip_Time_Info/DATASTRIP_SENSING_STOP",
-            "created": "n1:General_Info/Processing_Info/UTC_DATE_TIME",
-            "platform": "n1:General_Info/Datatake_Info/SPACECRAFT_NAME",
-            "instrument": "Text(Multi Spectral Imager MSI)",
-            "mission": "Text(Sentinel-2)",
-            "providers": [
+        "stac_discovery": {
+            "type": "Text(Feature)",
+            "stac_version": "Text(1.0.0)",
+            "stac_extensions": [
+                "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
+                "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
+                "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
+                "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
+                "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
+                "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
+            ],
+            "id": "/xmlns:Inventory_Metadata/xmlns:File_ID",
+            "collection": "n1:General_Info/Processing_Info/PROCESSING_BASELINE",
+            "geometry": "to_geoJson(n1:Quality_Indicators_Info/Quicklook_Info/Footprint/EXT_POS_LIST)",
+            "bbox": "to_bbox(n1:Quality_Indicators_Info/Quicklook_Info/Footprint/EXT_POS_LIST)",
+            "properties": {
+                "datetime": "Text(null)",
+                "start_datetime": "n1:General_Info/Datastrip_Time_Info/DATASTRIP_SENSING_START",
+                "end_datetime": "n1:General_Info/Datastrip_Time_Info/DATASTRIP_SENSING_STOP",
+                "created": "n1:General_Info/Processing_Info/UTC_DATE_TIME",
+                "platform": "n1:General_Info/Datatake_Info/SPACECRAFT_NAME",
+                "instrument": "Text(Multi Spectral Imager MSI)",
+                "mission": "Text(Sentinel-2)",
+                "providers": [
+                    {
+                        "name": "/xmlns:Inventory_Metadata/xmlns:Source",
+                        "roles": [
+                            "Text(processor)"
+                        ]
+                    },
+                    {
+                        "name": "/xmlns:Inventory_Metadata/xmlns:System",
+                        "roles": [
+                            "Text(producer)"
+                        ]
+                    }
+                ],
+                "eopf:type": "Text(S2MSIL0_)",
+                "eopf:instrument_mode": "n1:General_Info/Datatake_Info/DATATAKE_TYPE",
+                "eopf:data_take_id": "n1:General_Info/Datatake_Info/@datatakeIdentifier",
+                "eopf:baseline": "n1:General_Info/Processing_Info/PROCESSING_BASELINE",
+                "eopf:timeline": "Text(NRT)",
+                "sat:absolute_orbit": "/xmlns:Inventory_Metadata/xmlns:Start_Orbit_Number",
+                "sat:relative_orbit": "to_int(n1:General_Info/Datatake_Info/SENSING_ORBIT_NUMBER)",
+                "sat:orbit_state": "n1:General_Info/Datatake_Info/SENSING_ORBIT_DIRECTION",
+                "sat:platform_international_designator": "Text(2015-028A)"
+            },
+            "links": [
                 {
-                    "name": "/xmlns:Inventory_Metadata/xmlns:Source",
-                    "roles": [
-                        "Text(processor)"
-                    ]
-                },
-                {
-                    "name": "/xmlns:Inventory_Metadata/xmlns:System",
-                    "roles": [
-                        "Text(producer)"
-                    ]
+                    "rel": "Text(self)",
+                    "href": "Text(./.zattrs.json)",
+                    "type": "Text(application/json)"
                 }
             ],
-            "eopf:type": "Text(S2MSIL0_)",
-            "eopf:instrument_mode": "n1:General_Info/Datatake_Info/DATATAKE_TYPE",
-            "eopf:data_take_id": "n1:General_Info/Datatake_Info/@datatakeIdentifier",
-            "eopf:baseline": "n1:General_Info/Processing_Info/PROCESSING_BASELINE",
-            "eopf:timeline": "Text(NRT)",
-            "sat:absolute_orbit": "/xmlns:Inventory_Metadata/xmlns:Start_Orbit_Number",
-            "sat:relative_orbit": "to_int(n1:General_Info/Datatake_Info/SENSING_ORBIT_NUMBER)",
-            "sat:orbit_state": "n1:General_Info/Datatake_Info/SENSING_ORBIT_DIRECTION",
-            "sat:platform_international_designator": "Text(2015-028A)"
-        },
-        "links": [
-            {
-                "rel": "Text(self)",
-                "href": "Text(./.zattrs.json)",
-                "type": "Text(application/json)"
-            }
-        ],
-        "assets": []
+            "assets": []
+        }
     },
     "other_metadata": {
         "other_metadata": {

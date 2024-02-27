@@ -9,14 +9,12 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
-from threading import Thread
 from time import perf_counter
-from typing import List
 
 import fsspec
 
 from eopf import EOLogging
-from eopf.daskconfig import DaskContext, ClusterType
+from eopf.daskconfig import ClusterType, DaskContext
 from eopf.store.cog import EOCogStore
 from eopf.store.conveniences import convert
 from eopf.store.netcdf import EONetCDFStore
@@ -260,7 +258,7 @@ def convert_products(conversion_types: dict, conversion_folder: str):
     Convert all products contained in dict, each key refers to a product type among zarr, nc and cog.
     Each product type is associated to a list of fixtures which point to regex product name.
     """
-    threads: List[Thread] = []
+
     for key, product_pattern in conversion_types.items():
         for product in product_pattern:
             # Call convert_to_other_store() from convert4tests.py in order to convert
@@ -271,12 +269,7 @@ def convert_products(conversion_types: dict, conversion_folder: str):
             root_directory = os.path.dirname(product_path)
             archive_to = os.path.basename(product_path.strip(os.sep))
 
-            if key != "nc":
-                new_thread = Thread(target=compress_product, args=(archive_to, product_path, root_directory))
-                new_thread.start()
-                threads.append(new_thread)
-    for th in threads:
-        th.join(timeout=500)
+            compress_product(archive_to, product_path, root_directory)
 
 
 def compress_product(archive_to: str, product_path: str, root_directory: str) -> None:
@@ -321,7 +314,6 @@ def upload_zip_and_nc_files_to_s3(local_folder: str, path_to_s3: str):
 
 
 def main():
-
     EOLogging().setup_basic_config(level=logging.DEBUG)
     if len(sys.argv) > 1:
         product_types = list(sys.argv)

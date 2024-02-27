@@ -9,11 +9,11 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
+from threading import Thread
 from time import perf_counter
+from typing import List
 
-import dask.distributed
 import fsspec
-from distributed import Client
 
 from eopf import EOLogging
 from eopf.daskconfig import DaskContext, ClusterType
@@ -260,6 +260,7 @@ def convert_products(conversion_types: dict, conversion_folder: str):
     Convert all products contained in dict, each key refers to a product type among zarr, nc and cog.
     Each product type is associated to a list of fixtures which point to regex product name.
     """
+    threads: List[Thread] = []
     for key, product_pattern in conversion_types.items():
         for product in product_pattern:
             # Call convert_to_other_store() from convert4tests.py in order to convert
@@ -271,17 +272,24 @@ def convert_products(conversion_types: dict, conversion_folder: str):
             archive_to = os.path.basename(product_path.strip(os.sep))
 
             if key != "nc":
-                # Zip the new product type converted
-                product_name = product_path.split("/")[-1]
-                logging.info("Zipping file : %s", product_name)
-                shutil.make_archive(product_path, "zip", root_directory, archive_to)
+                new_thread = Thread(target=compress_product, args=(archive_to, product_path, root_directory))
+                new_thread.start()
+                threads.append(new_thread)
+    for th in threads:
+        th.join(timeout=500)
 
-                # Delete the zarr/cog/nc file
-                try:
-                    shutil.rmtree(product_path)
-                    logging.info(f"Successfully deleted {product_path}")
-                except Exception as e:
-                    logging.error(f"Error deleting {product_name}: {e}")
+
+def compress_product(archive_to: str, product_path: str, root_directory: str) -> None:
+    # Zip the new product type converted
+    product_name = product_path.split("/")[-1]
+    logging.info("Zipping file : %s", product_name)
+    shutil.make_archive(product_path, "zip", root_directory, archive_to)
+    # Delete the zarr/cog/nc file
+    try:
+        shutil.rmtree(product_path)
+        logging.info(f"Successfully deleted {product_path}")
+    except Exception as e:
+        logging.error(f"Error deleting {product_name}: {e}")
 
 
 def upload_zip_and_nc_files_to_s3(local_folder: str, path_to_s3: str):

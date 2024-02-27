@@ -1,21 +1,18 @@
-
 .. _store_impl:
 
-How to use Store and Accessors
-==============================
 
-Stores and Accessors are inherited from :py:class:`~eopf.store.abstract.EOProductStore` and provide a standard way to
-access data from an :py:class:`~eopf.product.eo_product.EOProduct`
+All stores must implement the EOProductStore interface. For read only stores you can instead implement the EOReadOnlyStore.
 
-Accessors are specific to legacy product and stores are more generic.
+See their documentation for more details : :py:class:`~eopf.store.abstract.EOProductStore`
 
 
-EOSafeStore and Mapping files
------------------------------
+Use your store (without modifying the eopf sources)
+---------------------------------------------------
+For using it as a store
+    Initialize your store, then initialize a product from it.
 
-:py:class:`~eopf.product.safe.EOSafeStore` is a kind of store, that aggregate stores and accessor to provide element.
-All the definition of the safe is stored in a file, called mapping and follow a specific format.
-
+For using it as an accessor
+    Create a EOStoreFactory, register your accessor to it and initialize your SafeStore with it in it's store_factory. Cf :py:class:`~eopf.store.store_factory.EOStoreFactory`
 
 EOZarrStore
 -----------

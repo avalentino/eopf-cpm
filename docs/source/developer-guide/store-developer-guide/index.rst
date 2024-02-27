@@ -1,8 +1,38 @@
 .. _store-developer-guide:
 
-################################################
+
+#############################################################
+What are stores, accessors and mappings and how to use them ?
+#############################################################
+
+**When to implement a new store ?**
+
+You can create a new store if you need to create a new storage format for an EOProduct that doesn't already exist in eopf-cpm.
+To create your new store, you need to implement all methods from the :py:class:`~eopf.store.abstract.EOProductStore` abstract
+class.
+
+**When to implement a new mapping file ?**
+
+When you want to integrate a new legacy product in eopf-cpm, you need to create a new mapping file containing all necessary
+information to allow accessor to retrieve the data and the EOSafeStore to generate a corresponding EOProduct. The tutorial
+below explains how to create a new mapping file. What's more, when creating your new mapping file, you will also need some
+accessors that will be in charge to get specific data from the legacy products by using the information of the mapping file
+(source path, accessor_id,...).
+In general, there is one accessor per input file format (e.g. netcdf, cog, binary file, etc.). Some accessors already exist in
+eopf-cpm but if you want to get data from a new file format that is not yet handled by eopf-cpm, you will have to build your own
+accessor.
+
+**When to implement a new accessor ?**
+
+You can create a new accessor when you need to retrieve new kinds of data from an input product. For example, eopf-cpm already
+implements accessors for some file formats such as xml, netcdf,...
+
+In the following tutorial, we will explain how to create a new accessor and to use it with a mapping file and the EOSafeStore in
+order to retrieve variables from our legacy product.
+
+
 How to handle a new legacy product in eopf-cpm ?
-################################################
+================================================
 
 A wide range of eopf-cpm input products exist in legacy (Safe) format. One of eopf-cpm goal is to provide an homogeneous structure
 (:py:class:`~eopf.product.EOProduct`) to represent these different products.
@@ -27,16 +57,19 @@ Here is the workflow between the various components:
 
 
 Let's describe the workflow of how a legacy product is handled in eopf-cpm: the first goal is to create an EOProduct from your
-legacy product. To do that, you begin by instanciating a new EOProduct (step 1). The new EOProduct will call the SafeStore
-to handle data retrieval from the legacy product. The EOSafeStore will use the EOMappingFactory to select the right mapping
-file associated to your input product (step 2).
+legacy product. To do that, you begin by instanciating a new EOProduct (step 1). The latter will call the EOSafeStore
+to handle data retrieval from the legacy product.
 
-The mapping file is then parsed and the EOSafeStore access for each data/variable
-some information including where to get these variables on the legacy product, where to write them in the EOProduct and which accessor
-to use in order to get them. The EOSafeStore can then retrieve the right accessor for a given variable (step 3) and use it in order to get
-the associated data from the legacy product (step 4).
+The :py:class:`~eopf.product.safe.EOSafeStore` is a kind of central store to handle legacy products, and that aggregate data
+retrieved from other stores and accessors in order to build EOProducts.
+The EOSafeStore will use the EOMappingFactory to select the right mapping file associated to your input product (step 2).
 
-Steps 2 to 4 are reppeated for each variable present in the mapping file for which you want to recover the associated data.
+The mapping file is then parsed and the EOSafeStore retrieves in this mapping information on each data variable including
+where to get these variables on the legacy product (source path), where to write them in the EOProduct (target path) and which
+accessor to use in order to get them. The EOSafeStore can then retrieve the right accessor for a given variable (step 3) and use it
+in order to get the associated data from the legacy product (step 4).
+
+Steps 2 to 4 are repeated for each variable present in the mapping file for which you want to recover the associated data.
 Once all data have been recovered by the accessors, the EOSafeStore aggregates these data and creates a resulting EOProduct (step 5).
 
 Finally, you can load your new EOProduct, and use the different eopf-cpm features on it (indexing, plotting variables, computing,
@@ -50,8 +83,8 @@ Let's start this tutorial !
 
 .. toctree::
    :maxdepth: 2
-   :caption: Store developer guide summary
+   :caption: Handle a new legacy product in eopf-cpm
 
-   Better understand a mapping file <mapping_accessor_tutorial>
-   Integrate your new legacy product into eopf <mapping_file_structure>
+   Better understand a mapping file <mapping_file_structure>
+   Integrate your new legacy product into eopf-cpm <mapping_accessor_tutorial>
    Implement a store <store_impl>

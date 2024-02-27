@@ -103,8 +103,6 @@ Various features used for the implementation of the processors. It includes:
 - **Tracing** (:py:mod:`eopf.tracing`): the tracing functionality provides the progress of a task by displaying its percentage of completion.
   It also provides entry points for Prometheus which is a tool for monitoring the progress of a Dask process.
 
-- **Numerical** (:py:mod:`eopf.numerical`): provides a set of helper functions for the image and signal processing.
-
 - **Quality Control** (:py:mod:`eopf.qualitycontrol`): provides a generic :py:class:`~eopf.qualitycontrol.eo_qc_processor.EOQCProcessor` that allows applying a
   series of quality control checks on the re-engineered processor’s output products.
 

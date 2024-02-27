@@ -19,6 +19,7 @@ Before starting , let's define all necessary imports and input paths:
     from netCDF4 import Dataset
     from typing import TYPE_CHECKING, Any, Iterator, Optional
 
+    # eopf-cpm modules
     import eopf
     from eopf.config.config import EOConfiguration
     from eopf.logging.log import EOLogging
@@ -38,7 +39,7 @@ Before starting , let's define all necessary imports and input paths:
         from eopf.product.eo_object import EOObject
 
     # Define input path
-    path_to_mapping_tutorial  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'source', 'developer-guide', 'store-developer-guide', 'tutorial'))
+    path_to_mapping_tutorial  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'source', 'developer-guide', 'store-developer-guide', 'tutorial_inputs'))
 
 
 Let's first create a simple mapping file for a new product that you want to integrate in eopf-cpm.
@@ -50,12 +51,12 @@ How to create your first mapping  file and use it in eopf-cpm ?
 Create your first mapping file
 ------------------------------
 
-Let's say you want to use the following safe product::
+Let's say you want to use the following safe product:
 
 .. jupyter-execute::
    :hide-code:
 
-    path = osp.join(path_to_mapping_tutorial, 'S3A_OL_1_EFR____20220116T092821_20220116T093121_20220117T134858_0179_081_036_2160_LN1_O_NT_002.SEN3')
+    path = osp.join(path_to_mapping_tutorial, 'test_product.SEN3')
 
     from pathlib import Path
 
@@ -208,30 +209,17 @@ the ``tie_meateo.nc`` file which is inside the safe input product:
 
 To better understand the purpose of each parameter used in your mapping file, please refer to the
 :ref:`Mapping file structure <mapping_file_structure>` page.
-Once your mapping file is created, it has to be registered so that eopf-cpm can recognized it.
 
-Register your mapping file in eopf-cpm
---------------------------------------
+Once your mapping file is created, it has to be registered so that eopf-cpm can recognized it. As explained at the extend
+of the :ref:`Mapping file structure <mapping_file_structure>` page, there are two ways to do it. Here we use the second way:
 
-There are two ways to do it:
+.. jupyter-execute::
 
-- Register your mapping via eopf-cpm configuration: use the "mapping__folder" parameter in your EOConfiguration to register an additional
-  mapping folder:
+    path_to_mapping_file = osp.join(path_to_mapping_tutorial, 'simple_mapping_file.json')
+    my_mapping_factory = EOMappingFactory()
+    my_mapping_factory.register_mapping(path_to_mapping_file)
 
-  .. jupyter-execute::
-
-     # Define path to your mapping file
-     path_to_mapping_file = osp.join(path_to_mapping_tutorial, 'simple_mapping_file.json')
-
-     import eopf
-     EOConfiguration().load_dict({"mapping" : {"folder" : path_to_mapping_tutorial}})
-
-- Create a EOMappingFactory, register your mapping to it and initialize your SafeStore with it as *mapping_factory*
-
-  .. jupyter-execute::
-
-        my_mapping_factory = EOMappingFactory()
-        my_mapping_factory.register_mapping(path_to_mapping_file)
+|
 
 How to implement a new accessor ?
 =================================
@@ -247,15 +235,7 @@ the :py:meth:`~eopf.accessor.abstract.EOReadOnlyAccessor.write_attrs` method.
 Create your accessor
 --------------------
 
-Let's fist set a debug level for our logging in your eopf-cpm configuration
-
-.. jupyter-execute::
-
-    eopf.EOLogging().setup_basic_config(level=logging.DEBUG)
-
-
 Let's first create the structure of your new accessor:
-
 
 .. jupyter-execute::
 
@@ -278,9 +258,9 @@ Let's first create the structure of your new accessor:
             """
             super().__init__(url)
 
-        # Define your eopf-cpm logger
-        self.LOGGER = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
-        self._root: Optional[Dataset] = None
+            # Define your eopf-cpm logger
+            self.LOGGER = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
+            self._root: Optional[Dataset] = None
 
         # docstr-coverage: inherited
         def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
@@ -347,8 +327,10 @@ Let's first create the structure of your new accessor:
             """
             pass
 
-First of all, your accessor need to implement a set of mandatory methods : TODO trouver les méthodes obligatoires
+|
 
+First of all, your accessor need to implement a set of mandatory methods
+(consult :py:class:`~eopf.accessor.abstract.EOAccessor` to see which methods need to be implemented)
 
 For this tutorial, we only implemented the following methods:
 - ``__init__``: initialize a logging eopf-cpm configuration
@@ -356,37 +338,55 @@ For this tutorial, we only implemented the following methods:
 - ``__getitem__``: extract the variable from the netcdf dataset and create an EOVariable containing this data
 
 
-we now have our input product and its associated mapping file and accessor. Let's now try to use them in order to create
+Once your accessor is implemented, you need to register it in eopf-cpm. There are two steps to do it:
+
+#. Add the following decorator at the beginning of the definition of your accessor class and set it with an identifier:
+
+   .. code-block:: python
+
+      @EOAccessorFactory.register_accessor("your_accessor_identifier")
+
+   This identifier will be used in the ``item_format`` attribute of the mapping file to be able to identify which
+   accessor the EOSafeStore will use in order to retrieve the current variable.
+
+#. Import your accessor (the name of the class representing your accessor) in your code. For example, if your accessor
+   (here ``simple_netcdf_accessor``) is located in a script ``new_accessor.py`` and you want to import it from a script
+   located on the same folder, do the following:
+
+   .. code-block:: python
+
+      from new_accessor import simple_netcdf_accessor
+
+
+We now have our input product and its associated mapping file and accessor. Let's now try to use them in order to create
 a new EOProduct:
 
-TODO
+.. jupyter-execute::
 
+    # Path to your input safe product
+    url_to_safe_product = osp.join(
+        path_to_mapping_tutorial,
+        "test_product.SEN3",
+    )
 
-TODO A REDIGER:
+    # Create and then open a new EOProduct based on your mapping file and your custom accessor
+    product = eopf.EOProduct(
+    "test",
+    storage_driver=eopf.EOSafeStore,
+    url=url_to_safe_product,
+    mapping_factory=my_mapping_factory,
+    )
+    product.open()
 
-- Création d'un nouveau store seulement dans le cas ou l'utilisateur veut définir un nouveau format de stockage pour les EOProduct quickly
-  n'existe pas dans eopf-cpm. Pour cela, il doit implémenter les méthodes de la classe EOProductStore dans abstract.py
+In the above snippet, a new EOProduct was created with all necessary parameters, i.e. the storage_driver corresponding to the
+EOSafeStore, the input path to the Safe product and the mapping_factory corresponding to the path of your mapping file.
 
-- Expliquer le lien fait avec les dimensions du produit
-- Création d'un nouvel accesseur: enregistrer l'accessor dans l'accessorFactory, renseigner l'ID dans le fichier de mapping
+After opening the product, we want to check if our accessor retrieved well the data and then if the EOSafeStore generated well
+the resulting EOProduct. Let's visualize the ``/conditions/meteo/total_ozone`` variable in our new EOProduct:
 
-- L'accessorFactory parcourt les accesseurs et regarde quel accesseur est capable de gérer ce fichier de mapping en particulier
+.. jupyter-execute::
 
-- Enregistrer le nouveau fichier de mapping -> regarder la section -> dynamically register mappping dans la doc:
-  le mapping est entierement géré dans le EOSafeStore
+    # Let's check that your new variable is created in your EOProduct
+    print(product["/conditions/meteo/total_ozone"])
 
-- L'accessor est enregistré à l'import (grâce au @)
-
-- Un accesseur renvoie soit une EOVariable ou soit un EOGroup en fonction de ce que l'on veut renvoyer
-
-- In order to register your newly created accessor, you have to add the following decorator at the beginning of the class::
-
-- Infos sur chaque accesseur est stocké dans un dict, puis on choisit le bon accessor en regardant l'EOpath qui matche
-  (et non pas l'accessor id)
-
-
-
-  @EOAccessorFactory.register_accessor("your_accessor_id")
-
-  Then, you also have to add your new accessor in the list of accessors to import in
-  ``path-to-eopf-cpm/eopf/accessor/__init__.py``
+You can see that our new EOProduct has been well created and the variable retrieved by our custom accessor has been added to the product.

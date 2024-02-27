@@ -205,7 +205,7 @@ a triggering file. You first need to install the prototype and download the inpu
 
 
 - First let's edit our ``yaml`` file , i.e. with all necessary parameters (e.g. input and output path, processing units to use,...).
-  TODO: Mettre avec le nouveau format de fichier de triggering
+
   .. code-block:: python
 
         import json

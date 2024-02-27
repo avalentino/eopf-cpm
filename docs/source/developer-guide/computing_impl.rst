@@ -344,7 +344,6 @@ There are two ways to launch your processor:
   with the chaining of your :py:class:`~eopf.computing.abstract.EOProcessingUnit`. You can find below an example of a Python
   dictionary that is used to build the triggering file for the Sentinel-2 MSI prototype:
 
-  TODO: METTRE A JOUR AVEC LE NOUVEAU FORMAT DE FICHIERS DE TRIGGERING
   .. code-block:: python
 
         import json

@@ -39,7 +39,7 @@ class DaskContext:
     addr: str
         only for **str** cluster_type, specified cluster address to join.
     cluster_config: dict
-        key value pairs of parameters to give to the cluster
+        key value pairs of parameters to give to the cluster constructor
     client_config: dict
         element to configure :py:class:`~dask.distributed.Client`
     performance_report_file : Optional[str]
@@ -208,6 +208,8 @@ class DaskContext:
     def __del__(self) -> None:
         if self._cluster is not None:
             self._cluster.close()
+        if self._client is not None:
+            self._client.close()
         self._cluster = None
         self._client = None
         self._performance_report = None

@@ -1,7 +1,8 @@
 import enum
-from abc import abstractmethod
+from abc import ABC
 from typing import Any, Optional, Type
 
+from eopf import OpeningMode
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.product.eo_product import EOProduct
 from eopf.store.abstract import EOProductStore
@@ -14,31 +15,7 @@ class PathType(enum.Enum):
     Folder = "folder"
 
 
-class ProductStoreParser(EOTriggeringKeyParser):
-    MANDATORY_KEYS = ("id", "path", "store_type")
-    OPTIONAL_KEYS = ("store_params", "type")
-
-    def _parse(self, data_to_parse: Any, **kwargs: Any) -> tuple[Any, list[str]]:
-        errors = self.check_mandatory(data_to_parse) + self.check_unknown(data_to_parse)
-        store_type = data_to_parse.get("store_type")
-
-        if store_type and not EOStoreFactory.check_product_store_available(store_type):
-            errors.append(
-                f"{store_type=} not recognized, should be one of "
-                f"{tuple(EOStoreFactory.get_product_stores_available().keys())}.",
-            )
-        if errors:
-            return None, errors
-        data_parsed = {
-            "id": data_to_parse.get("id"),
-            "instance": self.instantiate(**data_to_parse),
-            "path": data_to_parse.get("path"),
-            "type": PathType(data_to_parse.get("type", "filename")),
-            "store_type": data_to_parse.get("store_type"),
-            "store_params": data_to_parse.get("store_params", {}),
-        }
-        return data_parsed, errors
-
+class ProductStoreParser(EOTriggeringKeyParser, ABC):
     @staticmethod
     def instantiate_store_driver(
         path: Optional[str] = None,
@@ -69,15 +46,45 @@ class ProductStoreParser(EOTriggeringKeyParser):
             return EOStoreFactory.get_product_store_by_file(path)
         raise TriggeringConfigurationError("Either path or store_type requested")
 
-    @abstractmethod
-    def instantiate(self, **kwargs: Any) -> Any:
-        ...
-
 
 class EOOutputProductStoreParser(ProductStoreParser):
     """I/O output section Parser"""
 
     KEY = "output_products"
+    MANDATORY_KEYS = ("id", "path", "store_type")
+    OPTIONAL_KEYS = ("store_params", "type", "opening_mode")
+
+    def _parse(self, data_to_parse: Any, **kwargs: Any) -> tuple[Any, list[str]]:
+        errors = self.check_mandatory(data_to_parse) + self.check_unknown(data_to_parse)
+        store_type = data_to_parse.get("store_type")
+        if errors:
+            return None, errors
+        # Check if the store is valid
+        if store_type and not EOStoreFactory.check_product_store_available(store_type):
+            errors.append(
+                f"{store_type=} not recognized, should be one of "
+                f"{tuple(EOStoreFactory.get_product_stores_available().keys())}.",
+            )
+            return None, errors
+        # Check the opening mode, Open is not valid
+        opening_mode = OpeningMode[data_to_parse.get("opening_mode", "CREATE")]
+        if opening_mode not in (OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE):
+            errors.append(
+                f"{opening_mode} not allowed, should be one of "
+                f"{(OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE)}.",
+            )
+            return None, errors
+
+        data_parsed = {
+            "id": data_to_parse.get("id"),
+            "instance": self.instantiate(**data_to_parse),
+            "path": data_to_parse.get("path"),
+            "type": PathType(data_to_parse.get("type", "filename")),
+            "opening_mode": OpeningMode[data_to_parse.get("opening_mode", "CREATE")],
+            "store_type": data_to_parse.get("store_type"),
+            "store_params": parse_store_params(data_to_parse.get("store_params", {})),
+        }
+        return data_parsed, errors
 
     def instantiate(self, path: str = "", store_type: str = "", **kwargs: Any) -> Any:
         return self.instantiate_store_driver(path=path, store_type=store_type)
@@ -87,6 +94,29 @@ class EOInputProductParser(ProductStoreParser):
     """I/O inputs_products section Parser"""
 
     KEY = "input_products"
+    MANDATORY_KEYS = ("id", "path", "store_type")
+    OPTIONAL_KEYS = ("store_params",)
+
+    def _parse(self, data_to_parse: Any, **kwargs: Any) -> tuple[Any, list[str]]:
+        errors = self.check_mandatory(data_to_parse) + self.check_unknown(data_to_parse)
+        store_type = data_to_parse.get("store_type")
+
+        if store_type and not EOStoreFactory.check_product_store_available(store_type):
+            errors.append(
+                f"{store_type=} not recognized, should be one of "
+                f"{tuple(EOStoreFactory.get_product_stores_available().keys())}.",
+            )
+        if errors:
+            return None, errors
+        data_parsed = {
+            "id": data_to_parse.get("id"),
+            "instance": self.instantiate(**data_to_parse),
+            "path": data_to_parse.get("path"),
+            "type": PathType(data_to_parse.get("type", "filename")),
+            "store_type": data_to_parse.get("store_type"),
+            "store_params": parse_store_params(data_to_parse.get("store_params", {})),
+        }
+        return data_parsed, errors
 
     def instantiate(
         self,

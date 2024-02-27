@@ -1,3 +1,4 @@
+from contextlib import nullcontext
 from typing import Any
 
 from eopf.daskconfig import DaskContext
@@ -13,7 +14,7 @@ class EODaskContextParser(EOTriggeringKeyParser):
     OPTIONAL = True
     OPTIONAL_KEYS = ("addr", "cluster_config", "client_config", "performance_report_file")
     MANDATORY_KEYS = ("cluster_type",)
-    DEFAULT = DaskContext()
+    DEFAULT = nullcontext()
 
     def _parse(self, data_to_parse: Any, **kwargs: Any) -> tuple[Any, list[str]]:
         if data_to_parse is None:

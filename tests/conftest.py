@@ -18,6 +18,11 @@ from .utils import glob_fixture
 # ----------------------------------#
 # --- pytest command line options --#
 # ----------------------------------#
+PARENT_DATA_PATH = os.path.abspath(os.path.join(os.path.abspath(os.path.dirname(__file__)), ".."))
+TRIGGER_TEMPLATE_PATH = os.path.join(PARENT_DATA_PATH, "eopf", "triggering", "example", "trigger.yaml")
+
+os.environ["EOPF_ROOT"] = os.path.join(PARENT_DATA_PATH, "eopf")
+os.environ["EOPF_CONFIG"] = os.path.join(EMBEDED_TEST_DATA_PATH, "config")
 
 
 def pytest_addoption(parser):
@@ -824,7 +829,7 @@ settings.load_profile("function_fixture_fast")
 
 
 @pytest.fixture
-def TRIGGER_JSON_FILE_FILLED(
+def TRIGGER_YAML_FILE_FILLED(
     EMBEDED_TEST_DATA_FOLDER,
     FOLDER_WITH_LOGGING_CONFIGS,
     FOLDER_WITH_CONFIGS,
@@ -841,10 +846,15 @@ def TRIGGER_JSON_FILE_FILLED(
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
     data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
     output_name = os.path.join(OUTPUT_DIR, trigger_filename)
-    with open(os.path.join(OUTPUT_DIR, trigger_filename), mode="w") as f:
+    with open(output_name, mode="w") as f:
         json.dump(data, f)
 
     return output_name
+
+
+@pytest.fixture
+def TRIGGER_YAML_TEMPLATE():
+    return TRIGGER_TEMPLATE_PATH
 
 
 @pytest.fixture(scope="module")

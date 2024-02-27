@@ -3,7 +3,6 @@ import warnings
 from pathlib import Path
 from typing import Any, List, Optional
 
-import dask
 import dask.array as da
 import numpy as np
 
@@ -136,6 +135,7 @@ class MultipleFileMemMap:
         """
         load_file those packets
         """
+
         with open(url, "rb") as f:
             offset_in_file_bytes = self._packet_offset_per_file_bytes[url][sl.start]
             length_to_load_bytes = int(np.sum(self._packet_length_per_file_bytes[url][sl.start : sl.stop]))
@@ -163,6 +163,7 @@ class MultipleFileMemMap:
                 nb_packets,
                 dtype=output_type,
             )
+
         buffer = self._load_packets(url, sl, dtype=np.dtype("B"))
         offset_buffer = start_byte
         if count_byte < 0:
@@ -196,7 +197,7 @@ class MultipleFileMemMap:
         if not self._loaded:
             self.load_buffer()
         chunks: List[Any] = []
-        loader = dask.delayed(self._load_chunk)
+
         nb_packet_cache: int = EOConfiguration().__getattr__(PACKET_CACHE_SIZE_PARAM_NAME)
         if output_type == "var_bytearray":
             start_byte = int(offset_in_bits // 8)
@@ -213,19 +214,15 @@ class MultipleFileMemMap:
                 output_packets = int(self._n_packets_per_file[url])
                 while k < output_packets:
                     nb_packet_loaded = min(nb_packet_cache, output_packets - k)
-                    chunk = da.from_delayed(
-                        loader(
-                            url,
-                            start_byte,
-                            -1,
-                            slice(k, k + nb_packet_loaded),
-                            shape,
-                            dtype,
-                            None,
-                            None,
-                        ),
-                        shape=(nb_packet_loaded,) + shape[1:],
-                        dtype=dtype,
+                    chunk = self._load_chunk(
+                        url,
+                        start_byte,
+                        -1,
+                        slice(k, k + nb_packet_loaded),
+                        shape,
+                        dtype,
+                        None,
+                        None,
                     )
                     chunks.append(chunk)
                     k += nb_packet_loaded
@@ -244,19 +241,15 @@ class MultipleFileMemMap:
                 output_packets = int(self._n_packets_per_file[url])
                 while k < output_packets:
                     nb_packet_loaded = min(nb_packet_cache, output_packets - k)
-                    chunk = da.from_delayed(
-                        loader(
-                            url,
-                            start_byte,
-                            count_byte,
-                            slice(k, k + nb_packet_loaded),
-                            shape,
-                            dtype,
-                            None,
-                            None,
-                        ),
-                        shape=(nb_packet_loaded,) + shape[1:],
-                        dtype=dtype,
+                    chunk = self._load_chunk(
+                        url,
+                        start_byte,
+                        count_byte,
+                        slice(k, k + nb_packet_loaded),
+                        shape,
+                        dtype,
+                        None,
+                        None,
                     )
                     chunks.append(chunk)
                     k += nb_packet_loaded
@@ -297,19 +290,15 @@ class MultipleFileMemMap:
                     output_packets = int(self._n_packets_per_file[url])
                     while k < output_packets:
                         nb_packet_loaded = min(nb_packet_cache, output_packets - k)
-                        chunk = da.from_delayed(
-                            loader(
-                                url,
-                                start_byte,
-                                count_byte,
-                                slice(k, k + nb_packet_loaded),
-                                shape_one,
-                                output_type,
-                                mask,
-                                shift,
-                            ),
-                            shape=(nb_packet_loaded,),
-                            dtype=output_type,
+                        chunk = self._load_chunk(
+                            url,
+                            start_byte,
+                            count_byte,
+                            slice(k, k + nb_packet_loaded),
+                            shape_one,
+                            output_type,
+                            mask,
+                            shift,
                         )
                         chunks.append(chunk)
                         k += nb_packet_loaded

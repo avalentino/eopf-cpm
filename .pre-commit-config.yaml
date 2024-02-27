@@ -47,3 +47,8 @@ repos:
     rev: v3.1.0
     hooks:
     -   id: add-trailing-comma
+-   repo: https://github.com/yunojuno/pre-commit-xenon
+    rev: cc59b0431a5d072786b59430e9b342b2881064f6
+    hooks:
+    - id: xenon
+      args: ["--max-average=C", "--max-modules=C", "--max-absolute=D"]

@@ -13,7 +13,6 @@ package eopf.product {
         is_valid() : boolean ( check if the EOProduct follows the harmonized structure )
         validate(): check if the product follows the harmonized structure, raise an exception if
             is not the case
-        add_group(self, name): create a subgroup with the given name
         open(self[, storage, mode, **kwargs]): open the store with the given parameters
         load(self) -> load all the product in memory
         write(self) -> write the product on the store

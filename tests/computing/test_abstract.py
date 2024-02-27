@@ -1,4 +1,3 @@
-import os
 from typing import Any, Type
 from unittest import mock
 
@@ -11,13 +10,9 @@ from pytest_lazyfixture import lazy_fixture
 from eopf.computing import EOProcessingStep, EOProcessingUnit
 from eopf.product import EOProduct
 from eopf.product.conveniences import init_product
+from eopf.product.eo_variable import EOVariable
 
 from ..utils import assert_is_subeocontainer
-
-
-@pytest.fixture
-def FOLDER_WITH_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
-    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "config")
 
 
 class TestAbstractProcessStep(EOProcessingStep):
@@ -79,21 +74,21 @@ def variable_paths():
 def fake_product(variable_paths):
     product = EOProduct("fake_product")
     for path in variable_paths:
-        product.add_variable(path, data=np.array([15]))
+        product[path] = EOVariable(path, data=np.array([15]))
     return product
 
 
 @pytest.fixture
 def output_expected_product(variable_paths):
     product = EOProduct("expected_product")
-    product.add_variable("/measurements/variable", np.array([15]) * len(variable_paths))
+    product["/measurements/variable"] = EOVariable("variable", np.array([15]) * len(variable_paths))
     return product
 
 
 @pytest.fixture
 def valide_output_expected_product(variable_paths):
     product = init_product("expected_product")
-    product.add_variable("/measurements/variable", np.array([15]) * len(variable_paths))
+    product["/measurements/variable"] = EOVariable("variable", np.array([15]) * len(variable_paths))
     return product
 
 

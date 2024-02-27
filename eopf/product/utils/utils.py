@@ -445,12 +445,10 @@ def copy_variable(source: EOVariable, target: "EOGroup", name: Optional[str] = N
     EOVariable
         the variable of the target product just added
     """
+    var_copy = EOVariable(name or source.name, source.data, attrs=source.attrs, dims=source.dims)  # avoids data dupli.
+    target[name or source.name] = var_copy
 
-    return target.add_variable(
-        name or source.name,
-        EOVariable(name or source.name, source.data, attrs=source.attrs, dims=source.dims),  # avoids data dupli.
-        new_eo=False,
-    )
+    return var_copy
 
 
 def copy_group(source: "EOGroup", target: "EOGroup", name: Optional[str] = None) -> "EOGroup":
@@ -470,13 +468,13 @@ def copy_group(source: "EOGroup", target: "EOGroup", name: Optional[str] = None)
     EOGroup
         the group of the target product just added
     """
-
-    group = target.add_group(name or source.name, copy_attrs(source.attrs), source.dims)
+    group_copy = EOGroup(name or source.name, attrs=copy_attrs(source.attrs), dims=source.dims)
+    target[name or source.name] = group_copy
     for n, g in source.groups:
-        copy_group(g, group, n)
+        copy_group(g, group_copy, n)
     for n, v in source.variables:
-        copy_variable(v, group, n)
-    return group
+        copy_variable(v, group_copy, n)
+    return group_copy
 
 
 def copy_attrs(source: Any) -> Any:

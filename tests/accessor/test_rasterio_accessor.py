@@ -34,7 +34,7 @@ _FILES = {
     "store_cls, format_file, params",
     [(EORasterIOAccessor, "tiff", {}), (EORasterIOAccessor, "jp2", {})],
 )
-def test_read_rasters(dask_context, store_cls: type[EORasterIOAccessor], format_file: str, params: dict[str, Any]):
+def test_read_rasters(store_cls: type[EORasterIOAccessor], format_file: str, params: dict[str, Any]):
     file_name = f"a_file.{format_file}"
     raster = store_cls(file_name)
 
@@ -106,7 +106,7 @@ def test_read_rasters(dask_context, store_cls: type[EORasterIOAccessor], format_
         ("jp2", {"source_order": ["hh", "hv", "vv", "vh"]}),
     ],
 )
-def test_read_multi_rasters(dask_context, EMBEDED_TEST_DATA_FOLDER: str, format_file: str, params: dict[str, Any]):
+def test_read_multi_rasters(EMBEDED_TEST_DATA_FOLDER: str, format_file: str, params: dict[str, Any]):
     file_pattern = os.path.join(EMBEDED_TEST_DATA_FOLDER, "rasterio", f"*.{format_file}")
     raster = EOMultiSourceRasterIOAccessor(file_pattern)
 
@@ -154,7 +154,7 @@ def test_read_multi_rasters_errors():
         (EORasterIOAccessor, "jp2", {}),
     ],
 )
-def test_rasters(dask_context, store_cls: type[EORasterIOAccessor], format_file: str, params: dict[str, Any]):
+def test_rasters(store_cls: type[EORasterIOAccessor], format_file: str, params: dict[str, Any]):
     file_name = f"a_file.{format_file}"
     raster = store_cls(file_name)
     OpeningMode.CREATE

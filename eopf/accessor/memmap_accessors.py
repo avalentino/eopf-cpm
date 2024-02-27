@@ -2,7 +2,7 @@ import errno
 import glob
 import os
 from pathlib import PurePath
-from typing import TYPE_CHECKING, Any, Dict, Iterator, MutableMapping
+from typing import TYPE_CHECKING, Any, Dict, Iterator, MutableMapping, Optional
 
 import numpy as np
 
@@ -182,7 +182,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
                 self._packet_length_start_position_bytes,
                 self._packet_length_stop_position_bytes,
             )
-        self._target_type = None
+        self._target_type: Optional[str] = None
 
     def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
         try:
@@ -233,7 +233,8 @@ class MultipleFilesMemMapAccessor(EOAccessor):
 
         offset_in_bits = key.start
         length_in_bits = key.step
-
+        if self._target_type is None:
+            raise AccessorError("target type is not set")
         ndarray = self._memmap.parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
             raise KeyError(f"{self.url} don't have {slice} valid array")

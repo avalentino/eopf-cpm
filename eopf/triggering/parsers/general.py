@@ -1,8 +1,8 @@
 import json
-import os
 from abc import ABC, abstractmethod
-from typing import Any, Iterator, Sequence
+from typing import Any, Iterator, Optional, Sequence
 
+from eopf.common.functions_utils import expand_env_var_in_dict
 from eopf.config.config import EOConfiguration
 from eopf.exceptions import (
     MissingConfigurationParameterError,
@@ -188,10 +188,9 @@ class EOProcessParser(ParseLoader):
 
 def parse_store_params(store_params: dict[str, Any]) -> dict[str, Any]:
     """Retrieve store parameters depending on the used secrets_type"""
-
-    s3_alias = store_params.pop("s3_secret_alias", None)
-    storage_options = store_params.pop("storage_options", None)
-    if s3_alias:
+    s3_alias = store_params.get("s3_secret_alias", None)
+    storage_options: Optional[dict[str, Any]] = store_params.get("storage_options", None)
+    if s3_alias is not None:
         s3_cloud = EOConfiguration().secrets(s3_alias)
         if (
             ("key" not in s3_cloud)
@@ -208,19 +207,8 @@ def parse_store_params(store_params: dict[str, Any]) -> dict[str, Any]:
                 "client_kwargs": {"endpoint_url": s3_cloud["endpoint_url"], "region_name": s3_cloud["region_name"]},
             },
         }
-    elif storage_options:
-        env_vars = store_params.pop("storage_options", {})
-        key = os.path.expandvars(env_vars["key"])
-        secret = os.path.expandvars(env_vars["secret"])
-        endpoint_url = os.path.expandvars(env_vars["client_kwargs"]["endpoint_url"])
-        region_name = os.path.expandvars(env_vars["client_kwargs"]["region_name"])
-        return {
-            "storage_options": {
-                "key": key,
-                "secret": secret,
-                "client_kwargs": {"endpoint_url": endpoint_url, "region_name": region_name},
-            },
-        }
+    elif storage_options is not None:
+        return expand_env_var_in_dict(storage_options)
     else:
         # nothing provided
         return {"storage_options": {}}

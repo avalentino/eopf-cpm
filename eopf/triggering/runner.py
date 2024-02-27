@@ -2,7 +2,7 @@ import contextlib
 import os.path
 import time
 from abc import ABC
-from typing import Any
+from typing import Any, Dict
 
 from eopf import EOConfiguration
 from eopf.common.constants import OpeningMode
@@ -126,7 +126,12 @@ class EORunner(ABC):
             time.sleep(EOConfiguration().triggering__wait_before_exit)
 
     @staticmethod
-    def validate_workflow(inputs_io_adfs, inputs_io_products, output_io_products, processing_workflow):
+    def validate_workflow(
+        inputs_io_adfs: Dict[str, Any],
+        inputs_io_products: Dict[str, Any],
+        output_io_products: Dict[str, Any],
+        processing_workflow: EOProcessorWorkFlow,
+    ) -> None:
         # Do some verification
         for requested_input, units_requesting in processing_workflow.requested_io_inputs.items():
             if requested_input not in inputs_io_products:

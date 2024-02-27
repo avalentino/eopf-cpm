@@ -67,33 +67,8 @@ class EORunner(ABC):
         inputs_io_products = {p["id"]: p for p in io_config["input_products"]}
         inputs_io_adfs = {p["id"]: p for p in io_config["adfs"]}
         output_io_products = {p["id"]: p for p in io_config["output_products"]}
-        # Do some verification
-        for requested_input, units_requesting in processing_workflow.requested_io_inputs.items():
-            if requested_input not in inputs_io_products:
-                raise TriggerInvalidWorkflow(
-                    f"{requested_input} input is requested for {units_requesting}"
-                    f" but is not available in I/O configuration",
-                )
-        for requested_adf, units_requesting in processing_workflow.requested_io_adfs.items():
-            if requested_adf not in inputs_io_adfs:
-                raise TriggerInvalidWorkflow(
-                    f"{requested_adf} adf input is requested for {units_requesting}"
-                    f" but is not available in I/O adf configuration",
-                )
-        for requested_output, units_requesting in processing_workflow.requested_io_outputs.items():
-            if requested_output not in output_io_products:
-                raise TriggerInvalidWorkflow(
-                    f"{requested_output} output is requested for {units_requesting}"
-                    f" but is not available in I/O configuration",
-                )
-            if len(units_requesting) > 1 and output_io_products[requested_output]["type"] != PathType.Folder:
-                raise TriggerInvalidWorkflow(
-                    f"{requested_output} output is requested multiple times for {units_requesting}"
-                    f" but is not a folder type",
-                )
-
-        # verify conf
-        EOConfiguration().validate_mandatory_parameters(throws=True)
+        # Validate the workflow
+        EORunner.validate_workflow(inputs_io_adfs, inputs_io_products, output_io_products, processing_workflow)
 
         with dask_context, contextlib.ExitStack() as stack:
             if dask_context is not None:
@@ -145,11 +120,39 @@ class EORunner(ABC):
                 eoproduct.write()
             logger.info("Computation finished and output products written !")
             # Wait to let the user check the local dask dashboard
-            logger.info(
-                f"Sleeping for {EOConfiguration().triggering__wait_before_exit}s, access dashboard : "
-                f"{dask_context.client.dashboard_link}",
-            )
+            logger.info(f"Sleeping for {EOConfiguration().triggering__wait_before_exit}s")
+            if isinstance(dask_context, DaskContext) and dask_context.client is not None:
+                logger.info(f"Dask dashboard can be reached at : {dask_context.client.dashboard_link}")
             time.sleep(EOConfiguration().triggering__wait_before_exit)
+
+    @staticmethod
+    def validate_workflow(inputs_io_adfs, inputs_io_products, output_io_products, processing_workflow):
+        # Do some verification
+        for requested_input, units_requesting in processing_workflow.requested_io_inputs.items():
+            if requested_input not in inputs_io_products:
+                raise TriggerInvalidWorkflow(
+                    f"{requested_input} input is requested for {units_requesting}"
+                    f" but is not available in I/O configuration",
+                )
+        for requested_adf, units_requesting in processing_workflow.requested_io_adfs.items():
+            if requested_adf not in inputs_io_adfs:
+                raise TriggerInvalidWorkflow(
+                    f"{requested_adf} adf input is requested for {units_requesting}"
+                    f" but is not available in I/O adf configuration",
+                )
+        for requested_output, units_requesting in processing_workflow.requested_io_outputs.items():
+            if requested_output not in output_io_products:
+                raise TriggerInvalidWorkflow(
+                    f"{requested_output} output is requested for {units_requesting}"
+                    f" but is not available in I/O configuration",
+                )
+            if len(units_requesting) > 1 and output_io_products[requested_output]["type"] != PathType.Folder:
+                raise TriggerInvalidWorkflow(
+                    f"{requested_output} output is requested multiple times for {units_requesting}"
+                    f" but is not a folder type",
+                )
+        # verify conf
+        EOConfiguration().validate_mandatory_parameters(throws=True)
 
     @staticmethod
     def extract_from_payload(

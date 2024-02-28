@@ -505,12 +505,12 @@ trigger-sde-cpm-build-env-pipeline:
 # when a new version of CPM is tagged
 # Need to split update in 2 jobs because conversion take too much time, one job is converting products
 # in NetCDF and the other one is converting products in zarr.
-# UPDATE : avoid converting in zarr because of recent modificatinos on conversion and new "fill_values"
+# UPDATE : avoid converting in NETCDF because of recent modificatinos on conversion and new "fill_values"
 update-eopf-public-zarr:
   stage: test
   before_script:
     - pip install .
   script:
     python scripts/update_eopf_public.py zarr
-  # rules:
-  #   - if: $CI_COMMIT_TAG
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"

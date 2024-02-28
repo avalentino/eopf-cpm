@@ -512,5 +512,5 @@ update-eopf-public-zarr:
     - pip install .
   script:
     python scripts/update_eopf_public.py zarr
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "schedule"
+  #rules:
+  #  - if: $CI_PIPELINE_SOURCE == "schedule"

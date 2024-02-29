@@ -144,7 +144,7 @@ unit-tests:
     - $REPORTS
     - .coverage
 
-integration-tests:
+integration-tests-s1:
   stage: test
   only:
   - schedules
@@ -156,14 +156,66 @@ integration-tests:
   - unit-tests
   script:
   - >-
-    python tests/data_retrieval.py
+    python tests/data_retrieval.py S1
   - >-
     python -m pytest
     --cov=${SOURCES}
     --cov-report=term-missing
     --cov-append
     --s3
+    -v tests/store/test_safe_store_mappings.py
     -m integration
+    -k "S1_ and not S2_ and not S3_" -v
+    --error-for-skips
+  coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+
+integration-tests-s2:
+  stage: test
+  only:
+  - schedules
+  before_script:
+  - pip install .[tests] .[notebook]
+  needs:
+  - unit-tests
+  dependencies:
+  - unit-tests
+  script:
+  - >-
+    python tests/data_retrieval.py S2
+  - >-
+    python -m pytest
+    --cov=${SOURCES}
+    --cov-report=term-missing
+    --cov-append
+    --s3
+    -v tests/store/test_safe_store_mappings.py
+    -m integration
+    -k "S2_ and not S1_ and not S3_" -v
+    --error-for-skips
+  coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+
+integration-tests-s3:
+  stage: test
+  only:
+  - schedules
+  before_script:
+  - pip install .[tests] .[notebook]
+  needs:
+  - unit-tests
+  dependencies:
+  - unit-tests
+  script:
+  - >-
+    python tests/data_retrieval.py S3
+  - >-
+    python -m pytest
+    --cov=${SOURCES}
+    --cov-report=term-missing
+    --cov-append
+    --s3
+    -v tests/store/test_safe_store_mappings.py
+    -m integration
+    -k "S3_ and not S1_ and not S2_" -v
     --error-for-skips
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
 

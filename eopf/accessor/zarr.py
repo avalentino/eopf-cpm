@@ -1,7 +1,6 @@
 import pathlib
 from typing import TYPE_CHECKING, Any, Iterator, MutableMapping, Optional
 
-import dask
 import zarr
 from dask import array as da
 from dask.delayed import Delayed
@@ -9,9 +8,11 @@ from numcodecs import Blosc
 from zarr.hierarchy import Group
 from zarr.storage import FSStore, contains_array, contains_group
 
+from eopf import EOLogging
 from eopf.accessor.abstract import EOAccessor
 from eopf.common import file_utils
 from eopf.common.constants import OpeningMode
+from eopf.daskconfig import dask_utils
 from eopf.exceptions import AccessorNotOpenError
 from eopf.product.utils import convert_to_native
 
@@ -75,6 +76,7 @@ class EOZarrAccessor(EOAccessor):
     # docstr-coverage: inherited
     def __init__(self, url: str) -> None:
         super().__init__(url)
+        self._logger = EOLogging().get_logger("eopf.accessor.zarr")
         self._root: Optional[Group] = None
         self._fs: Optional[FSStore] = None
         self._delayed_writing: bool = True
@@ -169,7 +171,9 @@ class EOZarrAccessor(EOAccessor):
 
     def _compute(self) -> None:
         if len(self._delayed_list) > 0:
-            dask.compute(self._delayed_list)
+            self._logger.debug("Starting Dask delayed computation")
+            dask_utils.compute(self._delayed_list)
+            self._logger.debug("Dask delayed computation finished")
         if self._root is None and len(self._waiting_attrs) > 0:
             raise AccessorNotOpenError("Store must be open before access to it")
         for group_path, attrs in self._waiting_attrs.items():
@@ -218,6 +222,7 @@ class EOZarrAccessor(EOAccessor):
         """
         if not isinstance(self._root, Group):
             raise AccessorNotOpenError("Store must be open before writing it")
+        self._logger.debug("Starting write")
         self._compute()
 
         # only if we write
@@ -258,21 +263,11 @@ class EOZarrAccessor(EOAccessor):
             value.unscale(scale_apply=self._scale_appy, remove_scale_attrs=False)
             dask_array = da.asarray(value.data, dtype=value.dtype)  # .data is generally already a dask array.
             if dask_array.size > 0:
-                # We must use to_zarr for writing on a distributed cluster,
-                # but to_zarr fail to write array with a 0 dim (divide by zero Exception)
-                if dask_array.name.startswith("concatenate") or dask_array.name.startswith("reshape"):
-                    import zarr
-
-                    out = value.data.compute()
-                    zarr_path = self.url + key
-                    zarr_data = zarr.array(out, chunks=dask_array.chunksize)
-                    zarr_data.attrs.put(convert_to_native(value.attrs))
-                    zarr.save(zarr_path, zarr_data)
-                else:
-                    self.write_attrs(key, value.attrs)
-                    delayed_val = dask_array.to_zarr(self.url, component=key, **self._dask_kwargs)
-                    if delayed_val is not None:
-                        self._delayed_list.append(delayed_val)
+                self.write_attrs(key, value.attrs)
+                self._logger.debug(f"Creating delayed for set_item : {key}")
+                delayed_val = dask_array.to_zarr(self.url, component=key, **self._dask_kwargs)
+                if delayed_val is not None:
+                    self._delayed_list.append(delayed_val)
             else:
                 self._root.create(key, shape=dask_array.shape)
                 self.write_attrs(key, value.attrs)

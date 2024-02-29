@@ -637,3 +637,68 @@ class EOSafeStore2(EOProductStore):
     def iter(self, path: str) -> Iterator[str]:
         for data_var in self._data_map:
             yield data_var
+
+
+@EOStoreFactory.register_store("xarray_store")
+class XarrayStore(EOProductStore):
+    def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
+        self.url = AnyPath(url)
+        self._is_open = False
+
+    def __getitem__(self, key: str) -> Optional["EOObject"]:
+        pass
+
+    def open(
+        self,
+        mode: str = "r",
+        **kwargs: Any,
+    ) -> "EOProductStore":
+        self._is_open = False
+
+    def load(self, name: str = "", **kwargs) -> EOProduct:
+        pass
+
+    def __len__(self) -> int:
+        return super().__len__()
+
+    def is_group(self, path: str) -> bool:
+        return super().is_group(path)
+
+    def is_variable(self, path: str) -> bool:
+        return super().is_variable(path)
+
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
+        return super().write_attrs(group_path, attrs)
+
+    def _write_eog(self, url: str, eoobj: EOObject):
+        from xarray import Dataset
+
+        from eopf.daskconfig.dask_cluster_type import ClusterType
+        from eopf.daskconfig.dask_context_manager import DaskContext
+
+        data_vars = dict()
+        coords_vars = dict()
+        for var_name, var in eoobj.variables:
+            data_vars[var_name] = var._data
+            for coord_name in var._data.coords:
+                if coord_name not in coords_vars:
+                    coords_vars[coord_name] = var._data.coords[coord_name]
+
+        ds = Dataset(data_vars=data_vars, coords=coords_vars, attrs=eoobj.attrs)
+        with DaskContext(cluster_type=ClusterType.LOCAL):
+            ds.to_zarr(store=url, group=eoobj.name, consolidated=False)
+
+        for _, sub_group in eoobj.groups:
+            sub_group_path = url + "/" + eoobj.name
+            self._write_eog(sub_group_path, sub_group)
+
+    def __setitem__(self, __key: str, __value: EOObject) -> None:
+        if isinstance(__value, (EOGroup, EOProduct)):
+            if __key is not None:
+                group_url = self.url.path + "/" + __key
+            else:
+                group_url = self.url.path
+            self._write_eog(group_url, __value)
+
+    def iter(self, path: str) -> Iterator[str]:
+        return super().iter(path)

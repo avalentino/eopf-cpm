@@ -244,7 +244,7 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         super().close()
 
     def _get_ndarray_from_stores(self) -> np.typing.NDArray[Any]:
-        ndarray_list = [store["value"]._data for store in self._stores]
+        ndarray_list = [store["value"].data for store in self._stores]
         padded_shape = np.stack([arr.shape for arr in ndarray_list]).max(axis=0)
         # Shortcut with only one raster
         if len(ndarray_list) == 1:

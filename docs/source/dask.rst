@@ -34,13 +34,10 @@ each worker send its results back to the scheduler, and the final result is fina
 
 **Default Dask behaviour:**
 
-By default, Dask provides a simple local cluster with only one worker in case you don't provide specific
-options.
-
+By default, Dask provides a simple local cluster with only one worker in case you don't provide specific options.
 
 How to configure a Dask Cluster ?
-===================================
-
+=================================
 
 You can configure your Dask cluster context in different ways:
 

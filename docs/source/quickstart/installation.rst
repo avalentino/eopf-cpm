@@ -166,14 +166,13 @@ The ``--extra-index-url`` option allows to help pip retrieving necessary depende
 the following tutorial:  `Generate your personal API token  <https://sde.pages.eopf.copernicus.eu/sde/main/user-manual/gitlab-setup.html>`_
 
 
-If you want to install a specific version of eopf-cpm, first use the following command to get the list of available
-versions:
+If you want to install a specific version of eopf-cpm, first use ``eopf==`` syntax to read all available versions of eopf-cpm:
 
 .. code-block:: bash
 
    pip install eopf== --no-cache-dir --extra-index-url https://__token__:\<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple
 
-You can then select the version that you want to use (for example 1.5.1):
+You can then select the version that you want to use (for example 1.5.2):
 
 .. code-block:: bash
 

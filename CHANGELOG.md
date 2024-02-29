@@ -1,9 +1,51 @@
 
-Markdown File Example
-=====================
+EOPF-CPM changelog file
+=======================
 
 
 All notable changes to the EOPF-CPM are documented in this file.
+
+
+# Milestone 1.5.2 - 16/02/2024
+
+
+| id | state | title |
+|-----|-----|-----|
+| 363 | closed | EOPF + Dask Diagnostics |
+| 345 | closed | Rename the mappings as per the eopf:type |
+| 335 | closed | EOProduct attributes should be separated into two groups "stac_discovery" and "other_metadata" |
+| 333 | closed | add one character inthe EOPF product file name convention |
+| 323 | closed | Using custom mapping with the triggering |
+| 310 | closed | The triggering opens the output product with url set in the joborder/payload file |
+| 283 | closed | Add the possibility to output multiple EOProducts from a processing unit |
+
+
+
+# Milestone 1.5.1 - 11/02/2024
+
+
+| id | state | title |
+|-----|-----|-----|
+| 364 | closed | Document and update DaskContext |
+| 361 | closed | Problem reading attributes with version 1.4.1 |
+| 353 | closed | Full compute with dask arrays using `.concatenate()` as a final operation |
+| 351 | closed | Issue when opening a product with `1.5.0` |
+| 349 | closed | Put back the normal behaviour of the coordinates group |
+| 348 | closed | Change "ancilliary" to "auxiliary" in S03SLSLST_mapping.json |
+| 340 | closed | Test fail on rasterio >=1.3.3 and dask 2022.6.1 |
+| 339 | closed | Investigate problems with cfgrib version 0.9.10.4 |
+| 338 | closed | To investigate tests and remove/update them |
+| 330 | closed | problem with add_variable |
+| 313 | closed | Working example of a toy Processing Chain using Units and Steps |
+| 298 | closed | Conversion of L0 products from SAFE to Zarr fails (v1.3.0) |
+| 292 | closed | Plotting an EOVariable do not use the coordinates |
+| 289 | closed | Improve string representation of EOProduct, EOGroup, EOVariable |
+| 287 | closed | Unable to index by label an EOVariable |
+| 242 | closed | remove non-standard variable attributes |
+| 223 | closed | CPM does not update array attributes fields properly |
+| 189 | closed | add dimensions in variable attributes |
+
+
 
 # Milestone 1.5.0 - 09/01/2024
 
@@ -56,7 +98,6 @@ All notable changes to the EOPF-CPM are documented in this file.
 | 183 | closed | S1 OCN two variables to be reshaped |
 | 163 | closed | High memory usage for conversions |
 | 107 | closed | Metadata after conversion violates STAC standard |
-| 136 | opened | EOPF-CPM-US-READ-2154-SPR_001 S1 L1 cannot be converted back to SAFE |
 
 
 

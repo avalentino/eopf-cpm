@@ -8,12 +8,15 @@ Intermediate Output - BreakPoint Object
     params
 
 
-Sometime, when you implement a functionality or a processor, you want to produce some intermediate output to help you in
+Sometimes when you implement a functionality or a processor, you may want to produce some intermediate output to help you in
 debugging or to facilitate to next execution.
 
 To help you in this way, we provide the :py:func:`~eopf.computing.breakpoint.eopf_breakpoint` decorator,
 and the :py:func:`~eopf.computing.breakpoint.eopf_class_breakpoint` decorator, that can be used to wrap function (resp. class) to manage
 breakpoint mode.
+
+Decorators can be applied to any eopf-cpm processors and to any functions returning a dictionary of EOProduct as long as it has the same
+format as return data from EOProcessingUnits.
 
 These wrappers add some parameters to your wrapped elements to manage them as follows:
 

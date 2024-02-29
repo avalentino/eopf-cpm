@@ -1,23 +1,30 @@
 .. _triggering-usage:
 
-What is triggering and how to use it
-====================================
+What is triggering and how to use it ?
+======================================
 
 .. spelling:word-list::
 
     newproduct
     SumProcessor
 
-The triggering module is related to the component that runs (in one way or another) the computing component.
+Triggering is a tool that allows eopf-cpm users to facilitate the launch of a processor:
+this module automatically manages the chaining of the various components of a processor. All the user needs to do is
+to provides in a (yaml) triggering file (also called payload) all necessary parameters that are required to launch the processor.
+The main necessary parameters are
+- Processor inputs and outputs
+- Processing units to be called
+- Breakpoints (to generate intermediate outputs) if needed
+- Other context parameters such as the Dask context
 
+The triggering module is related to the component that runs (in one way or another) the computing component.
 The base class :py:class:`~eopf.triggering.abstract.EOTrigger` provides a method that parses a payload and executes
 the processing unit from the payload.
-
 
 Payload definition
 ------------------
 
-The payload data is a yaml file that follows the below pattern, this example yaml can be found in the installation folder
+The payload data is a yaml file that follows the below pattern, the following yaml template can be found in the installation folder
 ``eopf/triggering/example/trigger.yaml`` ::
 
     # Triggering payload example
@@ -39,7 +46,7 @@ The payload data is a yaml file that follows the below pattern, this example yam
     # > breakpoints: activate intermediate data dump
     # see eopf.computing.breakpoint
     # WRITE mode : write the entire outputs EOProducts of the ProcessingUnit in the zarr associated storage
-    # FORCE_WRITE mode : Same as WRITE but overload existing breakpoint
+    # FORCE_WRITE mode : Same as WRITE but overload exvec les gens de mon projet ce midi, et demain midi aussiisting breakpoint
     # RETRIEVE mode: replace the computed output of the ProcessingUnit by a disc read product
     # SKIP mode: do nothing
     breakpoints: # Optional
@@ -274,9 +281,27 @@ config:
     (``optional``) list of configuration files for EOConfiguration. See :ref:`configuration`
 
 
-.. note::
-   If you use environment variable inside your triggrering file don't forget to set them.
+** A few attention points:**
 
+Here are a few points to bear in mind when editing your payload file:
+
+  - If you use environment variable inside your triggrering file don't forget to set them.
+  - The input, adfs and output identifiers that you define in a step of your triggering workflow have to
+    match the identifiers defined in the I/O, adfs and output_products sections.
+  - The key that you define in the diferent outputs of your workflow must match the key from the output
+    dictionary defined in your EOProcessing unit. For example, if your processing unit returns the
+    following dictionary:
+
+    ..code-block:: python
+
+      {'l1b': output_eoproduct}
+
+    Then you will have to write the following in your workflow::
+
+      outputs: # Optional
+        # 'l1b' is thekey defined in the output dict of the processing unit, and output is
+        # the identifier that you defined in the "output_products" attribute of the payload
+        l1b: output
 
 CLI triggers
 ------------

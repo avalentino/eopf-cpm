@@ -171,70 +171,37 @@ Open an existing product
 Use an existing processor with your product
 -------------------------------------------
 
-To launch an existing processor, the easiest option is ta run a triggering file (that we will call a ``job order``): it is a ``yaml``
+To launch an existing processor, the easiest option is to run a triggering file (that we will call a ``job order``): it is a ``yaml``
 file designed to chain the different part of the processors (:py:class:`~eopf.computing.abstract.EOProcessingUnit` and
 :py:class:`~eopf.computing.abstract.EOProcessingStep`).
 
-Here we show how to launch the `S2-MSI-L1  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_ processor with
-a triggering file. You first need to install the prototype and download the input data : to do this, please read the
+In order to have a concrete example, we advise you to launch the
+`S2-MSI-L1  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_ processor (which is a demonstration
+of an eopf-cpm prototype) using a triggering file.
+To do that, you first need to install the prototype and download the input data by following the instructions of the
 `S2 prototype user manual <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/-/blob/main/docs/user_manual_s2_proto.md?ref_type=heads>`_
 
+Once the S2 prototype is installed, let's proceed with the following step:
 
-- First let's edit our ``yaml`` file , i.e. with all necessary parameters (e.g. input and output path, processing units to use,...).
+- First let's open the S2 prototype triggering file: you can find this file in the
+  ``eopf_triggering/triggering_proto_s2.yaml`` folder of the
+  `S2-MSI-L1 prototype  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_.
+  It is a ``yaml`` file which contains all necessary parameters (e.g. processing units to use, inputs and outputs to provide,..)
+  that you need to launch a processor.
+  You can go through each parameter of this file: each of them has a comment describing its use.
 
-  .. code-block:: python
+- To launch th S2 prototype, you will need to edit the different paths of the triggering file with your custom path
+  and define environment variables present in the file.
 
-        import json
-
-        # Test triggering
-
-        job_order_dict = {
-            "workflow": {
-                "module": "s2_msi_l1",
-                "processing_unit": "MSIS2L1Processor",
-                "name": "MSIS2L1Processor",
-                "inputs": [
-                    "l1a" : "PDI_MSI_S2_L1A"
-                ],
-                "parameters": {
-                    "path_to_gipps" : "/PATH/TO/THE/DATA/FOLDER/GIPP/"
-                }
-            },
-            "I/O": {
-                "modification_mode": "newproduct",
-                "inputs_products": [
-                    {
-                        "id": "PDI_MSI_S2_L1A",
-                        "path": "/PATH/TO/PDI_MSI_S2_L1A.zarr",
-                        "store_type": "zarr",
-                        "store_params": {}
-                    }
-                ],
-                "output_product": {
-                    "id": "output",
-                    "path": "/PATH/TO/YOUR/output_product.zarr",
-                    "store_type": "zarr",
-                    "store_params": {}
-                }
-            }
-      }
-
-      with open("/path/to/write/your/joborder_s2_msi.json", "w") as outfile:
-          json.dump(job_order_dict, outfile)
-
-- Now go to the path where the json file was written :
+- Once you have edited the triggering file, let's launch the S2-MSI processor with the following command:
 
   .. code-block:: bash
 
-     cd /folder/to/your/joborder
+     eopf trigger local path/to/triggering_proto_s2.yaml
 
-- Use the following cli command to launch your job order locally:
+  The S2-MSI-processor now runs for a few minutes. Once finished, you can retrieve the output product
+  on the path that you specified in the ``output_products`` field of the triggering file.
 
-  .. code-block:: bash
+  You now know how to launch an existing processor !
 
-     eopf trigger local joborder_s2_msi.json
-
-  The S2-MSI-processor now runs for a few minutes. Once it has finished, you can retrieve the output product
-  on the path that you specified in the ``output_product`` field of the joborder.
-
-  Now you know how to launch an existing processor !
+  If you need more information on how to edit and use a triggering file, please consult the :ref:`triggering <triggering-usage>`

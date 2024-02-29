@@ -247,21 +247,22 @@ def convert(
             # no client ? # default to EOConfigured one
             dask_context_manager = init_from_eo_configuration()
 
-    with source.open(**source_kwargs), target.open(**target_kwargs), dask_context_manager:
-        # get the module LOGGER
-        LOGGER = EOLogging().get_logger("eopf.store.conveniences")
-        LOGGER.debug(f"Converting {source} to {target}")
-        LOGGER.debug(f"Using dask context {dask_context_manager}")
-        if isinstance(target, store.safe.EOSafeStore):
-            # reconversion from zarr may need some additional attrs
-            _pass_reconversion_attrs()
-            _reconvert()
-        elif isinstance(source, EOSafeStore) and isinstance(target, EOCogStore):
-            # S1 L1 needs addionat attrs for conversion to cog format
-            _pass_cog_attrs()
-            _convert([""])
-        else:
-            _convert([""])
+    with dask_context_manager:
+        with source.open(**source_kwargs), target.open(**target_kwargs):
+            # get the module LOGGER
+            LOGGER = EOLogging().get_logger("eopf.store.conveniences")
+            LOGGER.debug(f"Converting {source} to {target}")
+            LOGGER.debug(f"Using dask context {dask_context_manager}")
+            if isinstance(target, store.safe.EOSafeStore):
+                # reconversion from zarr may need some additional attrs
+                _pass_reconversion_attrs()
+                _reconvert()
+            elif isinstance(source, EOSafeStore) and isinstance(target, EOCogStore):
+                # S1 L1 needs addionat attrs for conversion to cog format
+                _pass_cog_attrs()
+                _convert([""])
+            else:
+                _convert([""])
     return target
 
 

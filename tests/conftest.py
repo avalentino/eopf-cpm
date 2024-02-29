@@ -63,6 +63,8 @@ def INPUT_DIR():
 def OUTPUT_DIR(tmp_path):
     """Path to the folder where the output data should be written"""
     if output_folder := os.environ.get("TEST_OUTPUT_FOLDER"):
+        if not os.path.exists(output_folder):
+            os.makedirs(output_folder)
         yield output_folder
         shutil.rmtree(output_folder)
     else:
@@ -899,6 +901,6 @@ def setup_log_and_conf(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED
 def dask_context(setup_log_and_conf, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
     with init_from_eo_configuration() as ctx:
         print(f"DASK Context : {ctx}")
-        yield
+        yield ctx
     # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
     dask.config.set(scheduler=None)

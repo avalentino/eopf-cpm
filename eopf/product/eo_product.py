@@ -24,6 +24,7 @@ from eopf.exceptions import (
     StoreNotOpenError,
 )
 from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
+from eopf.logging import EOLogging
 from eopf.product.eo_group import EOGroup
 from eopf.product.eo_variable import EOVariable
 from eopf.product.utils import is_absolute_eo_path, product_relative_path
@@ -83,6 +84,7 @@ class EOProduct(EOGroup):
         mapping_factory
         kwargs
         """
+        self._logger = EOLogging().get_logger("eopf.product.eoproduct")
         if mapping_factory is None:
             mapping_factory = EOMappingFactory(default_mappings=True)
         self._mapping_factory = mapping_factory
@@ -333,7 +335,16 @@ class EOProduct(EOGroup):
                     _recursive_load([*level, sublevel])
             else:
                 # call compute of each eovariable
-                self[node_path] = self[node_path].compute()  # type: ignore
+                original_eo_object = self[node_path]
+                if isinstance(original_eo_object, EOVariable):
+                    self._logger.debug(
+                        f"Starting compute on {node_path} : {original_eo_object.shape} {original_eo_object.dtype}",
+                    )
+                    self[node_path] = original_eo_object.compute()
+                    self._logger.debug(
+                        f"Compute on {node_path} done:"
+                        f" {self[node_path].data.nbytes * 1.0 / (1024*1024)} MB storage",  # type: ignore
+                    )
 
         _recursive_load([""])
 

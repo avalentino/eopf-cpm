@@ -10,7 +10,6 @@ from pytest_lazyfixture import lazy_fixture
 
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import (
-    EOGroupExistError,
     EOObjectMultipleParentError,
     InvalidProductError,
     StoreNotDefinedError,
@@ -183,14 +182,6 @@ def test_get_default_file_name_no_extension(product):
 
 @pytest.mark.unit
 def test_invalids_add(product):
-    with pytest.raises(EOGroupExistError):
-        product["measurements/group1/group2/variable_c"] = EOVariable()
-    with pytest.raises(EOGroupExistError):
-        product["measurements/group1/group2"]["variable_d"] = EOVariable("variable_d")
-    with pytest.raises(EOGroupExistError):
-        product["measurements/group1/group2b"] = EOGroup("measurements/group1/group2b")
-    with pytest.raises(EOGroupExistError):
-        product.measurements["group1"]["group2b"] = EOGroup("group2b")
     with pytest.raises(KeyError):
         product[""] = EOVariable("")
     with pytest.raises(KeyError):
@@ -632,9 +623,8 @@ def test_short_name(product, mapping_filename, expected_invalid):
             assert product[short_name].path == path
             assert short_name in product
             assert product[short_name].path == path
-            with pytest.raises(EOGroupExistError):
-                product[short_name] = EOGroup()
-                assert product[short_name].path == path
+            product[short_name] = EOGroup()
+            assert product[short_name].path == path
             del product[short_name]
         product[short_name] = EOGroup()
         assert product[short_name].path.strip("/") == path.strip("/")

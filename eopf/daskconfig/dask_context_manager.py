@@ -1,4 +1,5 @@
 import importlib
+from enum import Enum
 from pathlib import Path
 from typing import Any, Optional, Union
 
@@ -6,9 +7,29 @@ from dask.distributed import Client
 from distributed import get_client, performance_report
 from importlib_metadata import PackageNotFoundError
 
-from eopf.daskconfig.dask_cluster_type import ClusterType
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.logging.log import EOLogging
+
+
+class ClusterType(Enum):
+    LOCAL = "local"
+    SSH = "ssh"
+    KUBERNETES = "kubernetes"
+    PBS = "pbs"
+    SGE = "sge"
+    LSF = "lsf"
+    SLURM = "slurm"
+    YARN = "yarn"
+    GATEWAY = "gateway"
+    STR = "str"
+    CUSTOM = "custom"
+
+
+def get_enum_from_value(value: str) -> ClusterType:
+    for member in ClusterType:
+        if member.value == value:
+            return member
+    raise ValueError("Value not found in the enum")
 
 
 class DaskContext:
@@ -55,7 +76,7 @@ class DaskContext:
         performance_report_file: Optional[Union[str, Path]] = None,
     ) -> None:
         self._cluster: Optional[Any] = None
-        self._logger = EOLogging().get_logger("eopf.triggering.dask_context_manager")
+        self._logger = EOLogging().get_logger("eopf.daskconfig.dask_context_manager")
         self._client: Optional[Client] = None
         self._performance_report_file = performance_report_file
         self._performance_report: Optional[performance_report] = None

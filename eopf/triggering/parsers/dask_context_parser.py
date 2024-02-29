@@ -3,7 +3,7 @@ from typing import Any
 
 from eopf.daskconfig import DaskContext
 
-from ...daskconfig.dask_cluster_type import get_enum_from_value
+from ...daskconfig.dask_context_manager import get_enum_from_value
 from .general import EOTriggeringKeyParser
 
 

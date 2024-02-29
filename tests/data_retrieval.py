@@ -1,5 +1,6 @@
 import concurrent.futures
 import os
+import sys
 import time
 from typing import TYPE_CHECKING
 
@@ -47,15 +48,20 @@ def load_file_from_s3(filename, data_mapper, dest_path):
         data_mapper.fs.get(real_path, real_dest_path)
 
 
-def load_data():
+def load_data(mission: str = ""):
     if S3_TEST_DATA_PROTOCOL == "s3":
         print(f"Data folder configuration found for S3 storage: {S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}")
         start = time.time()
         data_mapper = fsspec.get_mapper(f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}", **S3_CONFIG_REAL)
         os.makedirs(TEST_DATA_PATH, exist_ok=True)
         with concurrent.futures.ThreadPoolExecutor() as executor:
-            pool = [executor.submit(load_file_from_s3, file, data_mapper, TEST_DATA_PATH) for file in data_mapper]
+            pool = [
+                executor.submit(load_file_from_s3, file, data_mapper, TEST_DATA_PATH)
+                for file in data_mapper
+                if file.startswith(mission)
+            ]
             concurrent.futures.wait(pool)
+
         end = time.time()
         print(f"Finished S3 data retrieval {end-start}")
     else:
@@ -64,4 +70,8 @@ def load_data():
 
 if __name__ == "__main__":
     # used at import time to prevent @glob_fixture to be loaded before the data is loaded
-    load_data()
+    if len(sys.argv) > 1:
+        mission = sys.argv[1]
+    else:
+        mission = ""
+    load_data(mission)

@@ -623,64 +623,6 @@
             }
         },
         {
-            "short_name": "probability_cloud_dual_in",
-            "target_path": "/quality/inadir/probability_cloud_dual_in",
-            "source_path": "flags_in.nc:probability_cloud_dual_in",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_in",
-                        "columns_in"
-                    ],
-                    "safe": [
-                        "rows",
-                        "columns"
-                    ]
-                }
-            },
-            "attributes": {
-                "fill_value": -32768,
-                "add_offset": 0.5,
-                "long_name": "probability of cloud in pixel (dual view)",
-                "short_name": "probability_cloud_dual_in",
-                "scale_factor": 0.005,
-                "valid_max": 19900,
-                "valid_min": -20100,
-                "dtype": "<f8",
-                "dimensions": "rows_in columns_in"
-            }
-        },
-        {
-            "short_name": "probability_cloud_single_in",
-            "target_path": "/quality/inadir/probability_cloud_single_in",
-            "source_path": "flags_in.nc:probability_cloud_single_in",
-            "item_format": "netcdf",
-            "parameters": {
-                "dimensions": {
-                    "eopf": [
-                        "rows_in",
-                        "columns_in"
-                    ],
-                    "safe": [
-                        "rows",
-                        "columns"
-                    ]
-                }
-            },
-            "attributes": {
-                "fill_value": -32768,
-                "add_offset": 0.5,
-                "long_name": "probability of cloud in pixel (single view)",
-                "short_name": "probability_cloud_single_in",
-                "scale_factor": 0.005,
-                "valid_max": 19900,
-                "valid_min": -20100,
-                "dtype": "<f8",
-                "dimensions": "rows_in columns_in"
-            }
-        },
-        {
             "short_name": "cloud_orphan_in",
             "target_path": "/quality/orphan/cloud_orphan_in",
             "source_path": "flags_in.nc:cloud_orphan_in",

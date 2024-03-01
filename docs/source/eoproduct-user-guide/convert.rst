@@ -52,7 +52,7 @@ Aside from connection credentials, you can define custom parameters for stores t
     from eopf.store.conveniences import convert
     safe_store = EOSafeStore('s3:path/to/safe')
     zarr_store = EOZarrStore('s3:path/to/zarr')
-    convert(safe_store, zarr_store, target_kwargs=S3_CONFIG)
+    convert(safe_store, zarr_store, target_kwargs=target_store_config)
 
 By default, eopf-cpm use the following configurations for writing stores:
 
@@ -74,6 +74,7 @@ which allow to compress data using the Blosc meta-compressor.
 
 Parameters in the table above correspond to the parameters to provide to Blosc in order to apply compression
 (the names in brackets are the original parameter names in the Blosc library):
+
 - **dask_compression (cname):** name of the compression algorithm to use
 - **dask_comp_level (clevel):** compression level
 - **dask_shuffle (shuffle):** shuffle filter to use for compression. A shuffle filter allows to reorganize input data in different ways
@@ -112,7 +113,7 @@ The following parameters are described below (the names in brackets are the orig
   then standard predictor (Predictor=2) is used for integer data type, and floating-point predictor (Predictor=3) for floating
   point data type (in some circumstances, the standard predictor might perform better than the floating-point one on floating-point data).
   STANDARD or FLOATING_POINT can also be used to select the precise algorithm wished.
-- **cog_compression (compress): ** NONE/LZW/JPEG/DEFLATE/ZSTD/WEBP/LERC/LERC_DEFLATE/LERC_ZSTD/LZMA]: Defaults to LZW.
+- **cog_compression (compress):** NONE/LZW/JPEG/DEFLATE/ZSTD/WEBP/LERC/LERC_DEFLATE/LERC_ZSTD/LZMA]: Defaults to LZW.
   Set the compression to use. Defaults to LZW starting with GDAL 3.4 (default in previous version is NONE).
 - **cog_num_threads (num_threads):**  Enable multi-threaded compression by specifying the number of worker threads.
   Default is compression in the main thread.

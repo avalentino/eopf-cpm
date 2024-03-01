@@ -11,7 +11,8 @@ What is triggering and how to use it ?
 Triggering is a tool that allows eopf-cpm users to facilitate the launch of a processor:
 this module automatically manages the chaining of the various components of a processor. All the user needs to do is
 to provides in a (yaml) triggering file (also called payload) all necessary parameters that are required to launch the processor.
-The main necessary parameters are
+The main necessary parameters are:
+
 - Processor inputs and outputs
 - Processing units to be called
 - Breakpoints (to generate intermediate outputs) if needed
@@ -185,35 +186,35 @@ The payload data is a yaml file that follows the below pattern, the following ya
 and the component respects the following rules:
 
 store_params:
-    Any "store_params" tag in the payload file will allow those parameters :
+    Any "store_params" tag in the payload file will allow those parameters ::
 
-    .. code-block:: yaml
-    ---
-    store_params:
-        # s3 params taken from the common secret, see EOConfiguration().secrets
-        s3_secret_alias : <alias>
-    # or
-    store_params:
-    # storage options taken from env vars
-    - storage_options :
-      - key : $S3_KEY
-        secret : $S3_SECRET
-        client_kwargs :
-        - endpoint_url : $S3_URL
-          region_name : $S3_REGION
-    # or
-    store_params:
-    # storage options directly in the payload ( not recommended )
-    - storage_options :
-      - key : <key>
-        secret : <secret>
-        client_kwargs :
-        - endpoint_url : <url>
-          region_name : <region>
+      ---
+      store_params:
+          # s3 params taken from the common secret, see EOConfiguration().secrets
+          s3_secret_alias : <alias>
+      # or
+      store_params:
+      # storage options taken from env vars
+      - storage_options :
+        - key : $S3_KEY
+          secret : $S3_SECRET
+          client_kwargs :
+          - endpoint_url : $S3_URL
+            region_name : $S3_REGION
+      # or
+      store_params:
+      # storage options directly in the payload ( not recommended )
+      - storage_options :
+        - key : <key>
+          secret : <secret>
+          client_kwargs :
+          - endpoint_url : <url>
+            region_name : <region>
 
 general_configuration:
     (``optional``) Add configuration elements to the EOConfiguration to configure the software behaviour.
     Some triggering parameters are also available:
+
     * **"triggering__use_basic_logging"** : setup a basic logging configuration, usefull if you don't have logging configuration files
     * **"triggering__validate_run"** : Activate the validation around the run method
     * **"triggering__use_default_filename"** : Use get_default_filename on eoproduct to construct the path in case of "folder" output, else use eoproduct.name
@@ -223,11 +224,11 @@ general_configuration:
 breakpoints:
     (``optional``) configure the breakpoint component :ref:`breakpoint-usage`
 
-        * **"related_unit"**: reference name of the processing unit concern by this breakpoint
-        * **"break_mode"**: one of *RETRIEVE* *SKIP* *RETRIEVE* *FORCE_WRITE*.
-        * **"storage_dict"**: dictionary to setup the breakpoint products
-            - **"storage"**: uri to retrieve or write the breakpoint product
-            - **"store_params"**: parameters to give to the :py:class:`EOZarrStore`
+    * **"related_unit"**: reference name of the processing unit concern by this breakpoint
+    * **"break_mode"**: one of *RETRIEVE* *SKIP* *RETRIEVE* *FORCE_WRITE*.
+    * **"storage_dict"**: dictionary to setup the breakpoint products
+        - **"storage"**: uri to retrieve or write the breakpoint product
+        - **"store_params"**: parameters to give to the :py:class:`EOZarrStore`
 
 workflow:
     can be an item or a list of
@@ -244,35 +245,33 @@ workflow:
 I/O:
     configuration for inputs and outputs
 
+    * **"input_products"**: dictionary used to identify inputs  product to use
+        - **"id"**: name to give to :py:class:`~eopf.product.eo_product.EOProduct`
+        - **"path"**: uri or path (relative to the runner) to the product (ex: ``data/S3A_OL_1_EFR____NT_002.SEN3``)
+        - **"store_type"**: :py:class:`~eopf.store.store_factory.EOStoreFactory` identifier of the store for the given product
+        - **"store_params"** : parameters of the store see the "store_params" section
 
-        * **"input_products"**: dictionary used to identify inputs  product to use
+    * **"output_products"**: dictionary used to identify outputs product to use :
+        - **"id"**: name to give to :py:class:`~eopf.product.eo_product.EOProduct`
+        - **"path"**: uri or path (relative to the runner) to the product (ex: ``data/S3A_OL_1_EFR____NT_002.SEN3``)
+        - **"store_type"**: :py:class:`~eopf.store.store_factory.EOStoreFactory` identifier of the store for the given product
+        - **"store_params"** : parameters of the store see the "store_params" section
+        - **"type"** : (optional, default to filename ) only for outputs. "filename" for a single product output. "folder" to retain multiple products underneath, default is to use the get_default_filename of each products. To use the eoproduct.name set "triggering__use_default_filename" to false in the configuration.
+        - **"opening_mode"** : (optional, default to CREATE). Specify the opening mode of the output product, only CREATE CREATE_OVERWRITE or UPDATE supported
 
-            - **"id"**: name to give to :py:class:`~eopf.product.eo_product.EOProduct`
-            - **"path"**: uri or path (relative to the runner) to the product (ex: ``data/S3A_OL_1_EFR____NT_002.SEN3``)
-            - **"store_type"**: :py:class:`~eopf.store.store_factory.EOStoreFactory` identifier of the store for the given product
-            - **"store_params"** : parameters of the store see the "store_params" section
-
-        * **"output_products"**: dictionary used to identify outputs product to use :
-            - **"id"**: name to give to :py:class:`~eopf.product.eo_product.EOProduct`
-            - **"path"**: uri or path (relative to the runner) to the product (ex: ``data/S3A_OL_1_EFR____NT_002.SEN3``)
-            - **"store_type"**: :py:class:`~eopf.store.store_factory.EOStoreFactory` identifier of the store for the given product
-            - **"store_params"** : parameters of the store see the "store_params" section
-            - **"type"** : (optional, default to filename ) only for outputs. "filename" for a single product output. "folder" to retain multiple products underneath, default is to use the get_default_filename of each products. To use the eoproduct.name set "triggering__use_default_filename" to false in the configuration.
-            - **"opening_mode"** : (optional, default to CREATE). Specify the opening mode of the output product, only CREATE CREATE_OVERWRITE or UPDATE supported
-
-        * **"adfs"** : dictionary to identify the adfs to use
-            - **"id"**: name to give to the ADF
-            - **"path"**: uri or path (relative to the runner) to the product (ex: ``data/DEM.zarr``)
-            - **"store_params"** : parameters of the store see the "store_params" section
+    * **"adfs"** : dictionary to identify the adfs to use
+        - **"id"**: name to give to the ADF
+        - **"path"**: uri or path (relative to the runner) to the product (ex: ``data/DEM.zarr``)
+        - **"store_params"** : parameters of the store see the "store_params" section
 
 
 dask_context
     (``optional``) configuration for :py:class:`~eopf.triggering.conf.dask_configuration.DaskContext`
 
-        * **"cluster_type"**: type of dask cluster the should be used
-        * **"cluster_config"**: configuration to pass direclty to the dask cluster constructor. For example to the dask.distributed.LocalCluster constructor
-        * **"client_config"**: configuration to pass directly to the :py:class:`~dask.distributed.Client`
-        * **"performance_report_file"**: Dask performance report file to write to for ex 'report.html' see https://distributed.dask.org/en/latest/diagnosing-performance.html
+    * **"cluster_type"**: type of dask cluster the should be used
+    * **"cluster_config"**: configuration to pass direclty to the dask cluster constructor. For example to the dask.distributed.LocalCluster constructor
+    * **"client_config"**: configuration to pass directly to the :py:class:`~dask.distributed.Client`
+    * **"performance_report_file"**: Dask performance report file to write to for ex 'report.html' see https://distributed.dask.org/en/latest/diagnosing-performance.html
 
 logging:
     (``optional``) list of configuration files for EOLogging. See :ref:`logging`
@@ -280,28 +279,29 @@ logging:
 config:
     (``optional``) list of configuration files for EOConfiguration. See :ref:`configuration`
 
+|
 
-** A few attention points:**
+**A few attention points:**
 
 Here are a few points to bear in mind when editing your payload file:
 
-  - If you use environment variable inside your triggrering file don't forget to set them.
-  - The input, adfs and output identifiers that you define in a step of your triggering workflow have to
-    match the identifiers defined in the I/O, adfs and output_products sections.
-  - The key that you define in the diferent outputs of your workflow must match the key from the output
-    dictionary defined in your EOProcessing unit. For example, if your processing unit returns the
-    following dictionary:
+- If you use environment variable inside your triggrering file don't forget to set them.
+- The input, adfs and output identifiers that you define in a step of your triggering workflow have to
+  match the identifiers defined in the I/O, adfs and output_products sections.
+- The key that you define in the diferent outputs of your workflow must match the key from the output
+  dictionary defined in your EOProcessing unit. For example, if your processing unit returns the
+  following dictionary:
 
-    ..code-block:: python
+  .. code-block:: python
 
-      {'l1b': output_eoproduct}
+    {'l1b': output_eoproduct}
 
-    Then you will have to write the following in your workflow::
+  Then you will have to write the following in your workflow::
 
-      outputs: # Optional
-        # 'l1b' is thekey defined in the output dict of the processing unit, and output is
-        # the identifier that you defined in the "output_products" attribute of the payload
-        l1b: output
+    outputs: # Optional
+      # 'l1b' is thekey defined in the output dict of the processing unit, and output is
+      # the identifier that you defined in the "output_products" attribute of the payload
+      l1b: output
 
 CLI triggers
 ------------
@@ -320,9 +320,18 @@ Available commands are:
 * **eopf web-server**: run an asynchronous web server exposed to the specified host and port
 * **eopf trigger**: load a json file as payload following the previous template
 
-    - **kafka**: send a message with the given payload json file to the specified kafka server and topic
-    - **request**: send a post request with the given payload to the given web server
-    - **local**: run :py:meth:`~eopf.triggering.abstract.EOTrigger.run` with the given payload json file data
+  - **kafka**: send a message with the given payload json file to the specified kafka server and topic
+  - **request**: send a post request with the given payload to the given web server
+  - **local**: run :py:meth:`~eopf.triggering.abstract.EOTrigger.run` with the given payload json file data
+
+
+Use example
+-----------
+
+TO have a concrete use example of the triggering file, please check
+`S2-MSI-L1 prototype  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_ and
+`S3-OLCI-L2 prototype  <https://gitlab.eopf.copernicus.eu/proc-examples/s3-olci-l2-example/>`_
+(the triggering files of both prototypes are located in their respective ``eopf_triggering`` folder)
 
 
 .. _Python logging configuration dictionary schema: https://docs.python.org/3/library/logging.config.html#logging-config-dictschema

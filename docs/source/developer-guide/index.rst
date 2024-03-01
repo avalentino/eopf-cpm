@@ -13,7 +13,9 @@ cpm framework with your own processors.
    :caption: Developer guide summary
 
    How to initiate a new project ? <setup>
+   How to configure eopf-cpm  ?  <configuration>
+   How to configure logging for eopf-cpm ? <logging>
    How to develop and orchestrate a new processor ? <computing_impl>
-   How to provide a new cli command ? <extend_cli>
+   How to use BreakPoint objects (intermediate outputs) <breakpoint>
    How to use stores, accessors and mapping files ? <store-developer-guide/index>
    Additional modules <additional-modules/index>

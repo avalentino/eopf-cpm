@@ -109,7 +109,7 @@ Plotting an EOVariable
 :py:class:`~eopf.product.eo_variable.EOVariable` provide a :py:meth:`~eopf.product.eo_variable.EOVariable.plot` method,
 To plot a variable, you can use :py:mod:`~matplotlib.pyplot`:
 
-.. jupyter-execute::
+.. code-block:: python
 
     import matplotlib.pyplot as plt
 

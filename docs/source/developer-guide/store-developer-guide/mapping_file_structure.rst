@@ -175,8 +175,9 @@ Let's try to understand the purpose of each of these attributes:
     This attribute is **NOT** managed by the accessor, they are transformations applied to the gotten items. It should be used in preference
     for simple/available transformation (e.g: changing dimensions name). Note that it is possible for the user to add additional
     transformation types. It contains the following sub-attributes:
+
     * **dimensions:** Change dimensions names to the passed list. Applied after pack_bits/sub_array. Must have the same dimension
-        count as the value after all the others transformations.
+      count as the value after all the others transformations.
     * **pack_bits:** Pack the bits in the passed dimension. The dimension is removed. Aka replace a dimension of bit by an integer.
     * **sub_array:** Index the key dimensions in the passed dictionary with the dictionary values indexes. If this result in a size
         1 dimension it is removed. In the example it's used to remove a dims by only taking it's first line.
@@ -198,8 +199,6 @@ Let's try to understand the purpose of each of these attributes:
   For example, if you use an accessor that needs a specific xml file, you can specify information to access this file in
   this stac_discovery attribute. This attribute will then be used by the ``accessor_config`` attribute that will provide
   the accessor extra parameters including this xml auxiliary file.
-
-  in certain cases it allows to read xml Auxiliary Data Files that file
 
 - **xml_mapping:** additional xml data that can be used by the accessors
 
@@ -275,7 +274,7 @@ There are two ways to do it:
 
   |
 
-  To register your new mappiing file, use:
+  To register your new mapping file, use:
 
   .. jupyter-execute::
 

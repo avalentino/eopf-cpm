@@ -17,7 +17,7 @@ It is providing features such as:
    * A generic product representation EOProduct compatible with the UNIDATA CDM model with utilities library allowing:
             * Writing an EOProduct to different external representations, formats and file systems.
             * Reading an EOProduct from different external representations including the legacy file format (mostly SAFE).
-   * Distributed and parallel computing based on dask.
+   * Distributed and parallel computing based on Dask.
    * Logging and tracing tools.
    * Processors triggering and workflows definition.
 
@@ -25,18 +25,18 @@ It is providing features such as:
 Installation
 =============
 
-See https://cpm.pages.eopf.copernicus.eu/eopf-cpm/develop/installation.html for installation documentation
+See https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/quickstart/installation.html for installation documentation
 
 Contributing
 ============
 
-See https://cpm.pages.eopf.copernicus.eu/eopf-cpm/develop/developer-guide/index.html for developer documentation
+See https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/developer-guide/index.html for developer documentation
 
 
 API Reference
 =============
 
-See https://cpm.pages.eopf.copernicus.eu/eopf-cpm/develop/api/eopf.html for the latest release API
+See https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/api/eopf.html for the latest release API
 
 
 Creating a changelog file for a new release

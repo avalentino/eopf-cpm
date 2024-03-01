@@ -49,7 +49,7 @@ Adding a new legacy/safe product involves the use of the following eopf-cpm comp
 Here is the workflow between the various components:
 
 .. figure:: ../../_static/mapping_store_accessor.png
-  :width: 800
+  :width: 900
   :align: center
   :alt: eopf.triggering module
 

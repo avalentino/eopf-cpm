@@ -125,7 +125,7 @@
                 "units": "degrees_north",
                 "valid_max": 90000000,
                 "valid_min": -90000000,
-                "dtype": "<i8"
+                "dtype": "<f8"
             }
         },
         {
@@ -149,7 +149,7 @@
                 "units": "degrees_east",
                 "valid_max": 180000000,
                 "valid_min": -180000000,
-                "dtype": "<i8"
+                "dtype": "<f8"
             }
         },
         {
@@ -183,7 +183,7 @@
             "item_format": "netcdf",
             "parameters": {
                 "dimensions": [
-                    "detectors"
+                    "rows columns"
                 ]
             },
             "attributes": {
@@ -281,7 +281,7 @@
                 "units": "degrees_north",
                 "valid_max": 90000000,
                 "valid_min": -90000000,
-                "dtype": "<i8"
+                "dtype": "<f8"
             }
         },
         {
@@ -345,7 +345,7 @@
                 "units": "degrees_east",
                 "valid_max": 180000000,
                 "valid_min": -180000000,
-                "dtype": "<i8"
+                "dtype": "<f8"
             }
         },
         {
@@ -370,7 +370,7 @@
                 "units": "degrees_north",
                 "valid_max": 90000000,
                 "valid_min": -90000000,
-                "dtype": "<i8"
+                "dtype": "<f8"
             }
         },
         {
@@ -395,12 +395,12 @@
                 "units": "degrees_east",
                 "valid_max": 180000000,
                 "valid_min": -180000000,
-                "dtype": "<i8"
+                "dtype": "<f8"
             }
         },
         {
             "short_name": "orphan_altitude",
-            "target_path": "/coordinates/orphans/orphan_altitude",
+            "target_path": "/conditions/orphans/orphan_altitude",
             "source_path": "removed_pixels.nc:altitude",
             "is_optional": true,
             "item_format": "netcdf",
@@ -442,7 +442,7 @@
                 "long_name": "resampling along-track frame offset",
                 "valid_max": 15,
                 "valid_min": -15,
-                "dtype": "<i2"
+                "dtype": "<i1"
             }
         },
         {
@@ -1565,28 +1565,9 @@
                     4194304,
                     2097152,
                     1048576,
-                    524288,
-                    262144,
-                    131072,
-                    65536,
-                    32768,
-                    16384,
-                    8192,
-                    4096,
-                    2048,
-                    1024,
-                    512,
-                    256,
-                    128,
-                    64,
-                    32,
-                    16,
-                    8,
-                    4,
-                    2,
-                    1
+                    524288
                 ],
-                "flag_meanings": "land coastline fresh_inland_water tidal_region bright straylight_risk invalid cosmetic duplicated sunglint_risk dubious saturated@Oa01 saturated@Oa02 saturated@Oa03 saturated@Oa04 saturated@Oa05 saturated@Oa06 saturated@Oa07 saturated@Oa08 saturated@Oa09 saturated@Oa10 saturated@Oa11 saturated@Oa12 saturated@Oa13 saturated@Oa14 saturated@Oa15 saturated@Oa16 saturated@Oa17 saturated@Oa18 saturated@Oa19 saturated@Oa20 saturated@Oa21",
+                "flag_meanings": "land coastline fresh_inland_water tidal_region bright straylight_risk invalid cosmetic duplicated sunglint_risk dubious saturated partially_saturated",
                 "long_name": "classification and quality flags",
                 "short_name": "quality_flags",
                 "dimensions": "rows columns",
@@ -1620,28 +1601,9 @@
                     4194304,
                     2097152,
                     1048576,
-                    524288,
-                    262144,
-                    131072,
-                    65536,
-                    32768,
-                    16384,
-                    8192,
-                    4096,
-                    2048,
-                    1024,
-                    512,
-                    256,
-                    128,
-                    64,
-                    32,
-                    16,
-                    8,
-                    4,
-                    2,
-                    1
+                    524288
                 ],
-                "flag_meanings": "land coastline fresh_inland_water tidal_region bright straylight_risk invalid cosmetic duplicated sun-glint_risk dubious saturated@Oa01 saturated@Oa02 saturated@Oa03 saturated@Oa04 saturated@Oa05 saturated@Oa06 saturated@Oa07 saturated@Oa08 saturated@Oa09 saturated@Oa10 saturated@Oa11 saturated@Oa12 saturated@Oa13 saturated@Oa14 saturated@Oa15 saturated@Oa16 saturated@Oa17 saturated@Oa18 saturated@Oa19 saturated@Oa20 saturated@Oa21",
+                "flag_meanings": "land coastline fresh_inland_water tidal_region bright straylight_risk invalid cosmetic duplicated sun-glint_risk dubious saturated partially_saturated",
                 "long_name": "classification and quality flags for removed pixels",
                 "short_name": "orphan_quality_flags",
                 "dimensions": "rows removed_pixels",
@@ -2785,7 +2747,7 @@
                 "units": "degrees",
                 "valid_max": 180000000,
                 "valid_min": 0,
-                "dtype": "<i4"
+                "dtype": "<u4"
             }
         },
         {
@@ -2845,7 +2807,7 @@
                 "units": "degrees",
                 "valid_max": 180000000,
                 "valid_min": 0,
-                "dtype": "<i4"
+                "dtype": "<u4"
             }
         },
         {

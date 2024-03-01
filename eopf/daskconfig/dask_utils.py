@@ -1,14 +1,17 @@
 from functools import wraps
 from typing import Any, Callable
 
+import dask
+from distributed import get_client
+
 from eopf.config.config import EOConfiguration
-from eopf.daskconfig.dask_cluster_type import ClusterType
+from eopf.daskconfig import ClusterType
 from eopf.daskconfig.dask_context_manager import DaskContext
 from eopf.logging.log import EOLogging
 
 
 def init_from_eo_configuration() -> DaskContext:
-    logger = EOLogging().get_logger("eopf.dask")
+    logger = EOLogging().get_logger("eopf.daskconfig.dask_utils")
     conf = EOConfiguration()
     # init defaults
     cluster_config = {}
@@ -189,3 +192,18 @@ def local_dask_cluster_decorator(cluster_config: dict[Any, Any]) -> Any:
         return wrap_inner
 
     return wrap_outer
+
+
+def compute(*args: Any, **kwargs: Any) -> None:
+    """
+    Custom compute function that checks if a Dask client is available.
+    If a client is available, it uses client.compute.
+    Otherwise, it falls back to dask.compute.
+    """
+    # Check if a Dask client is already instantiated
+    try:
+        client = get_client()
+    except Exception:
+        client = None
+
+    return dask.compute(*args, **kwargs) if client is None else client.compute(*args, **kwargs)

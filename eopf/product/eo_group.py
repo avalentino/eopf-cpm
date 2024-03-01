@@ -17,7 +17,7 @@ import dask.array as da
 import numpy as np
 
 from eopf.common import path_utils
-from eopf.exceptions import EOGroupExistError, StoreNotDefinedError
+from eopf.exceptions import StoreNotDefinedError
 from eopf.product.utils import (
     bbox_block,
     downsplit_eo_path,
@@ -105,7 +105,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
 
         # Don't allow object overwriting ?
         if key in self:
-            raise EOGroupExistError(f"Object {key} already exist in {self.name}")
+            warnings.warn(f"Object {key} already exist in {self.name}")
         if isinstance(value, EOGroup):
             self._add_local_group(key, value)
         else:

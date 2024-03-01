@@ -52,10 +52,9 @@ class EONetCDFAccessor(EOAccessor):
 
     # docstr-coverage: inherited
     def __init__(self, url: str, **kwargs: Any) -> None:
-        super().__init__(url)
+        super().__init__(url, **kwargs)
         self._sub_accessor: Optional[EOAccessor] = None
         self.LOGGER = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
-        self.kwargs = kwargs
 
     # docstr-coverage: inherited
     @unformatable_method()
@@ -147,7 +146,7 @@ class EONetCDFAccessor(EOAccessor):
     def _open_with_netcdf4py(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
         url = self.url
 
-        sub_store: EOAccessor = EONetCDFAccessorNCpy(url)
+        sub_store: EOAccessor = EONetCDFAccessorNCpy(url, **kwargs)
         sub_store.open(mode, **kwargs)
         return sub_store
 
@@ -190,7 +189,7 @@ class EONetCDFAccessor(EOAccessor):
                 # cf : https://github.com/fsspec/kerchunk/issues/167
 
                 return self._open_with_netcdf4py(mode, storage_options=storage_options, **kwargs)
-            zarr_store_r = EOZarrAccessor("reference://", **self.kwargs)
+            zarr_store_r = EOZarrAccessor("reference://", **self._kwargs)
             storage_options_zopen = storage_options.copy()  # fsspec async problems without.
             storage_options_zopen["fo"] = zarr_compatible_data
             zarr_store_r.open(mode, consolidated=False, storage_options=storage_options_zopen, **kwargs)
@@ -215,8 +214,7 @@ class EONetCDFDimensionAccessor(EOAccessor):
 
     # docstr-coverage: inherited
     def __init__(self, url: str, **kwargs: Any) -> None:
-        super().__init__(url)
-        self.kwargs = kwargs
+        super().__init__(url, **kwargs)
         self._ds: Optional[Dataset] = None
 
     # docstr-coverage: inherited
@@ -229,15 +227,8 @@ class EONetCDFDimensionAccessor(EOAccessor):
 
         if key in self._ds.dimensions:
             dim = self._ds.dimensions[key]
-            if "mask_apply" in self.kwargs and "scale_apply" in self.kwargs:
-                eov_dim = EOVariable(
-                    name=dim.name,
-                    mask_apply=self.kwargs["mask_apply"],
-                    scale_apply=self.kwargs["scale_apply"],
-                    data=[x for x in range(dim.size)],
-                )
-            else:
-                eov_dim = EOVariable(name=dim.name, data=[x for x in range(dim.size)])
+
+            eov_dim = EOVariable(name=dim.name, data=[x for x in range(dim.size)], **self._kwargs)
             return eov_dim
         else:
             raise KeyError(f"{key} not found in {self.url}")
@@ -346,7 +337,7 @@ class EONetCDFDAttrAccessor(EOAccessor):
 
     # docstr-coverage: inherited
     def __init__(self, url: str, **kwargs: Any) -> None:
-        super().__init__(url)
+        super().__init__(url, **kwargs)
         # the outpute dict should only contain the keys retrieved
         # by the current accessor
         self.nc_attrs: Dict[str, Any] = dict()
@@ -500,12 +491,11 @@ class EONetCDFAccessorNCpy(EOAccessor):
     # docstr-coverage: inherited
     def __init__(self, url: str, **kwargs: Any) -> None:
         url = os.path.expanduser(url)
-        super().__init__(url)
+        super().__init__(url, **kwargs)
         self._root: Optional[Dataset] = None
         self.compression: bool = True
         self.complevel: int = 4
         self.shuffle: bool = True
-        self.kwargs = kwargs
 
     @formatable_method()
     def __getitem__(self, key: str) -> "EOObject":
@@ -521,16 +511,8 @@ class EONetCDFAccessorNCpy(EOAccessor):
         attrs = decode_all_attrs(obj.__dict__)
         if self.is_group(key):
             return EOGroup(attrs=attrs)
-        if "mask_apply" in self.kwargs and "scale_apply" in self.kwargs:
-            raw_eovar = EOVariable(
-                data=obj[:],
-                attrs=attrs,
-                dims=obj.dimensions,
-                mask_apply=self.kwargs["mask_apply"],
-                scale_apply=self.kwargs["scale_apply"],
-            )
-        else:
-            raw_eovar = EOVariable(data=obj[:], attrs=attrs, dims=obj.dimensions)
+
+        raw_eovar = EOVariable(data=obj[:], attrs=attrs, dims=obj.dimensions, **self._kwargs)
         # manually apply msk and scaling
         # is equivalent to netcdf default mask_and_scale behaviour.
         return raw_eovar

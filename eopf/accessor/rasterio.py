@@ -47,8 +47,8 @@ class EORasterIOAccessor(EOAccessor):
         path or url to access
     """
 
-    def __init__(self, url: str) -> None:
-        super().__init__(url)
+    def __init__(self, url: str, **kwargs: Any) -> None:
+        super().__init__(url, **kwargs)
         self._ref: Optional[xarray.Dataset | xarray.DataArray | list[xarray.Dataset] | bool] = None
 
     def __getitem__(self, key: str) -> Any:
@@ -209,7 +209,7 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
 
     def __init__(self, url: str, **kwargs: Any):
         self.LOGGER: logging.Logger = EOLogging().get_logger("eopf.accessor.rasterio")
-        super().__init__(url)
+        super().__init__(url, **kwargs)
         self.urls: List[str] = [p for p in glob.iglob(url)]
         if not self.urls:
             raise FileNotFoundError(f"No file found in : {url} {self.urls}")
@@ -349,7 +349,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
     """
 
     def __init__(self, url: str, **kwargs: Any) -> None:
-        super().__init__(url)
+        super().__init__(url, **kwargs)
         self._folded_dimension_size_xpath: Optional[str] = None
         self._dimension_to_fold = None
 

@@ -117,8 +117,8 @@ class PathToAttrAccessor(EOAccessor):
 
     _fsmap: Optional[fsspec.FSMap] = None
 
-    def __init__(self, url: str):
-        super().__init__(url)
+    def __init__(self, url: str, **kwargs: Any):
+        super().__init__(url, **kwargs)
 
     def open(
         self,

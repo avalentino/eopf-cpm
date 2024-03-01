@@ -30,7 +30,7 @@ if TYPE_CHECKING:  # pragma: no cover
 @EOAccessorFactory.register_accessor("MemMap")
 class MemMapAccessor(EOAccessor):
     def __init__(self, url: str, **kwargs: Any) -> None:
-        super().__init__(url)
+        super().__init__(url, **kwargs)
 
         sep_splitted_url = url.split("/")
 
@@ -157,7 +157,7 @@ class MemMapAccessor(EOAccessor):
 @EOAccessorFactory.register_accessor("S2MemMap")
 class MultipleFilesMemMapAccessor(EOAccessor):
     def __init__(self, url: str, **kwargs: Any) -> None:
-        super().__init__(url)
+        super().__init__(url, **kwargs)
         self._urls = sorted(glob.glob(url))
         try:
             self._primary_header_length_bytes = kwargs["primary_header_length_bytes"]
@@ -291,7 +291,7 @@ class FixedMemMapAccessor(EOAccessor):
     """
 
     def __init__(self, url: str, **kwargs: Any) -> None:
-        super().__init__(url)
+        super().__init__(url, **kwargs)
         url = next(glob.iglob(url), url)
         try:
             self._fixed_packet_length_bytes = kwargs["packet_length_bytes"]
@@ -482,7 +482,7 @@ class MemMapToAttrAccessor(EOAccessor):
     ]
 
     def __init__(self, url: str, **kwargs: Any) -> None:
-        super().__init__(url)
+        super().__init__(url, **kwargs)
         self.url = url  # path to the product dir
         self._log = EOLogging().get_logger()
 

@@ -352,24 +352,15 @@ def transformation_squeeze(eo_obj: EOObject, parameter: Dict[str, Any]) -> EOObj
         raise TypeError("Only eovariable accepted")
     if "axis" not in parameter or "dimensions" not in parameter:
         raise KeyError("Missing parameters")
-    if "mask_apply" in eo_obj.kwargs and "scale_apply" in eo_obj.kwargs:
-        eov = EOVariable(
-            name=eo_obj.name,
-            data=da.squeeze(eo_obj.data, axis=tuple(parameter["axis"])),
-            attrs=eo_obj.attrs,
-            dims=parameter["dimensions"],
-            parent=eo_obj.parent,
-            mask_apply=eo_obj.kwargs["mask_apply"],
-            scale_apply=eo_obj.kwargs["scale_apply"],
-        )
-    else:
-        eov = EOVariable(
-            name=eo_obj.name,
-            data=da.squeeze(eo_obj.data, axis=tuple(parameter["axis"])),
-            attrs=eo_obj.attrs,
-            dims=parameter["dimensions"],
-            parent=eo_obj.parent,
-        )
+
+    eov = EOVariable(
+        name=eo_obj.name,
+        data=da.squeeze(eo_obj.data, axis=tuple(parameter["axis"])),
+        attrs=eo_obj.attrs,
+        dims=parameter["dimensions"],
+        parent=eo_obj.parent,
+        **eo_obj._kwargs,
+    )
     return eov
 
 
@@ -385,24 +376,15 @@ def transformation_transpose(eo_obj: EOObject, parameter: Union[List[int], Tuple
     """
     if not isinstance(eo_obj, EOVariable):
         raise TypeError("Only eovariable accepted")
-    if "mask_apply" in eo_obj.kwargs and "scale_apply" in eo_obj.kwargs:
-        eov = EOVariable(
-            name=eo_obj.name,
-            data=da.transpose(eo_obj.data, axes=parameter),
-            dims=eo_obj.dims,
-            attrs=eo_obj.attrs,
-            parent=eo_obj.parent,
-            mask_apply=eo_obj.kwargs["mask_apply"],
-            scale_apply=eo_obj.kwargs["scale_apply"],
-        )
-    else:
-        eov = EOVariable(
-            name=eo_obj.name,
-            data=da.transpose(eo_obj.data, axes=parameter),
-            dims=eo_obj.dims,
-            attrs=eo_obj.attrs,
-            parent=eo_obj.parent,
-        )
+
+    eov = EOVariable(
+        name=eo_obj.name,
+        data=da.transpose(eo_obj.data, axes=parameter),
+        dims=eo_obj.dims,
+        attrs=eo_obj.attrs,
+        parent=eo_obj.parent,
+        **eo_obj._kwargs,
+    )
     return eov
 
 

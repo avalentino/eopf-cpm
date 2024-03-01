@@ -395,9 +395,13 @@ class EOSafeStore(EOProductStore):
         for parameter_name, parameter_transformation in self._parameters_transformations:
             try:
                 if parameter_name in parameters:
+                    if parameter_name == "attributes":
+                        eo_obj._kwargs["mask_apply"] = True
+                        eo_obj._kwargs["scale_apply"] = True
+                    else:
+                        eo_obj._kwargs["mask_apply"] = False
+                        eo_obj._kwargs["scale_apply"] = False
                     eo_obj = parameter_transformation(eo_obj, parameters[parameter_name])
-                    eo_obj.kwargs["mask_apply"] = False
-                    eo_obj.kwargs["scale_apply"] = False
             except Exception as err:
                 raise EOStoreInvalidRequestError(
                     f"Applying parameter {parameter_name} on [{debug_key} failed.",
@@ -801,14 +805,18 @@ class SafeMappingManager:
         """
         if self._fs_map_access is None:
             raise StoreNotOpenError("Store must be open before access to it")
+
         mapped_accessor: Optional[EOAccessor]
         accessor_id = f"{item_format}:{file_path}"
         self.LOGGER.debug(f"Accessor Id : {accessor_id}")
+        accessor_config["mask_apply"] = False
+        accessor_config["scale_apply"] = False
+
         if accessor_id not in self._accessor_map:
             self._accessor_map[accessor_id] = dict()
         try:
             if item_format == "SafeHierarchy":
-                mapped_accessor = SafeHierarchy()
+                mapped_accessor = SafeHierarchy(**accessor_config)
             else:
                 if self._is_compressed:
                     accessor_file = self._uncompress_file(file_path)
@@ -821,8 +829,6 @@ class SafeMappingManager:
                     parent_path, _ = upsplit_eo_path(file_path)
                     accessor_parent = self._fs_map_access.fs.sep.join([self._fs_map_access.root, parent_path])
                     self._fs_map_access.fs.makedirs(accessor_parent, exist_ok=True)
-                accessor_config["mask_apply"] = False
-                accessor_config["scale_apply"] = False
                 mapped_accessor = self._accessor_factory.get_accessor(accessor_file, item_format, **accessor_config)
             mapped_accessor.open(mode=self._mode, **accessor_config, **self._open_kwargs)
         except NotImplementedError:
@@ -937,7 +943,6 @@ class SafeMappingManager:
         accessor_config_id: Any,
         accessor_config: dict[str, Any],
         accessor_optional: bool = False,
-        **kwargs: Any,
     ) -> Optional[EOAccessor]:
         """Get an accessor from the opened accessor dictionary. If it's not present a new one is added."""
         # Define the logger for the whole module

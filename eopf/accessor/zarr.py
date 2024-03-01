@@ -74,7 +74,7 @@ class EOZarrAccessor(EOAccessor):
 
     # docstr-coverage: inherited
     def __init__(self, url: str, **kwargs: Any) -> None:
-        super().__init__(url)
+        super().__init__(url, **kwargs)
         self._root: Optional[Group] = None
         self._fs: Optional[FSStore] = None
         self._delayed_writing: bool = True
@@ -82,7 +82,6 @@ class EOZarrAccessor(EOAccessor):
         self._zarr_kwargs: dict[str, Any] = dict()
         self._dask_kwargs: dict[str, Any] = dict()
         self._waiting_attrs: dict[str, Any] = dict()
-        self.kwargs = kwargs
         # docstr-coverage: inherited
 
     def open(
@@ -243,15 +242,8 @@ class EOZarrAccessor(EOAccessor):
         # - avoid memory leak/let dask manage lazily close the data file
         # - read in parallel
         var_data = da.from_zarr(self.url, component=key, storage_options=self._dask_kwargs["storage_options"])
-        if "mask_apply" in self.kwargs and "scale_apply" in self.kwargs:
-            raw_variable = EOVariable(
-                data=var_data,
-                attrs=obj.attrs,
-                mask_apply=self.kwargs["mask_apply"],
-                scale_apply=self.kwargs["scale_apply"],
-            )
-        else:
-            raw_variable = EOVariable(data=var_data, attrs=obj.attrs)
+
+        raw_variable = EOVariable(data=var_data, attrs=obj.attrs, **self._kwargs)
         return raw_variable
 
     def __setitem__(self, key: str, value: "EOObject") -> None:

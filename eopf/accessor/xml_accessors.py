@@ -49,7 +49,7 @@ from eopf.logging.log import EOLogging
 @EOAccessorFactory.register_accessor("xmlangles")
 class XMLAnglesAccessor(EOAccessor):
     def __init__(self, url: str, **kwargs: Any) -> None:
-        super().__init__(url)
+        super().__init__(url, **kwargs)
         self._namespaces: dict[str, str] = {}
         self._root = None
 
@@ -194,7 +194,7 @@ class XMLAnglesAccessor(EOAccessor):
 @EOAccessorFactory.register_accessor("xmltp")
 class XMLTPAccessor(EOAccessor):
     def __init__(self, url: str, **kwargs: Any) -> None:
-        super().__init__(url)
+        super().__init__(url, **kwargs)
         self._namespaces: dict[str, str] = {}
         self._xmltp_value: Any = {}
         self._xmltp_step: Any = {}
@@ -321,7 +321,7 @@ class XMLManifestAccessor(EOAccessor):
     KEYS = ["CF", "OM_EOP"]
 
     def __init__(self, url: str, **kwargs: Any) -> None:
-        super().__init__(url)
+        super().__init__(url, **kwargs)
         self.url = next(glob.iglob(url), url)
         self._attrs: MutableMapping[str, Any] = {}
         self._parsed_xml: Optional[lxml.etree._ElementTree] = None
@@ -1048,7 +1048,7 @@ class XMLMultipleFilesAccessor(EOAccessor):
     """
 
     def __init__(self, url: str, **kwargs: Any) -> None:
-        super().__init__("")
+        super().__init__("", **kwargs)
         self._root: List[lxml.etree._ElementTree] = []
         self.urls: List[str] = [p for p in glob.iglob(url)]
         if len(self.urls) == 0:

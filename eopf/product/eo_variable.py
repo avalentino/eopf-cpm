@@ -105,10 +105,21 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         parent: Optional["EOGroup"] = None,
         attrs: Optional[MutableMapping[str, Any]] = None,
         dims: tuple[str, ...] = tuple(),
-        mask_apply: bool = True,
-        scale_apply: bool = True,
         **kwargs: Any,
     ):
+        eopf_config = EOConfiguration()
+        # modify the flags for mask and scale if they come from accessors (passed through kwargs)
+        if "mask_apply" in kwargs:
+            self.mask_apply = kwargs["mask_apply"]
+            kwargs.pop("mask_apply")
+        else:
+            self.mask_apply = eopf_config.get("product__mask_apply")
+        if "scale_apply" in kwargs:
+            self.scale_apply = kwargs["scale_apply"]
+            kwargs.pop("scale_apply")
+        else:
+            self.scale_apply = eopf_config.get("product__scale_apply")
+
         # parse attrs to keep only valid ones
         attrs = self._parse_attrs(attrs)
 
@@ -162,11 +173,21 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         EOObject.__init__(self, name, parent, dims=tuple(dims))
 
+        # modify the final flags for the functions do_mask / do_scale
+        # the flag may come from EOObject or from accessors
+        self._kwargs["mask_apply"] = self.mask_apply
+        self._kwargs["scale_apply"] = self.scale_apply
+
         if do_mask:
-            self.mask(valid_min=valid_min, valid_max=valid_max, fill_value=fill_value, mask_apply=mask_apply)
+            self.mask(
+                valid_min=valid_min,
+                valid_max=valid_max,
+                fill_value=fill_value,
+                mask_apply=self._kwargs["mask_apply"],
+            )
 
         if do_scale:
-            self.scale(scale_factor=scale_factor, add_offset=add_offset, scale_apply=scale_apply)
+            self.scale(scale_factor=scale_factor, add_offset=add_offset, scale_apply=self._kwargs["mask_apply"])
 
     def _init_similar(self, data: xarray.DataArray) -> "EOVariable":
         import copy
@@ -938,10 +959,15 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         super().update_attrs(attrs)
 
         if do_mask:
-            self.mask(valid_min=valid_min, valid_max=valid_max, fill_value=fill_value)
+            self.mask(
+                valid_min=valid_min,
+                valid_max=valid_max,
+                fill_value=fill_value,
+                mask_apply=self._kwargs["mask_apply"],
+            )
 
         if do_scale:
-            self.scale(scale_factor=scale_factor, add_offset=add_offset)
+            self.scale(scale_factor=scale_factor, add_offset=add_offset, scale_apply=self._kwargs["scale_apply"])
 
     def __getitem__(self, key: Any) -> "EOVariable":
         data = self._data[key]

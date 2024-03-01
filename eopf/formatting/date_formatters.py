@@ -11,7 +11,7 @@ from .abstract import EOAbstractFormatter
 
 
 class ToUNIXTimeSLSTRL1(EOAbstractFormatter):
-    """Formatter for unix time conversion for SLSTR L1 ANX_time and calibration_time variables"""
+    """Formatter for unix time conversion for SLSTR L1 ANX time and calibration time variables"""
 
     # docstr-coverage: inherited
     name = "to_unix_time"
@@ -31,17 +31,17 @@ class ToUNIXTimeSLSTRL1(EOAbstractFormatter):
         Raises
         ----------
         FormattingError
-            When formatting can not be carried out
+            When formatting can not be performed
         """
         try:
-            # compute the start and end time
+            # compute the start and end times
             start = to_datetime(datetime.fromtimestamp(0, tz=UTC))
             end = to_datetime(input[:], utc=True)
 
             # compute and convert the time difference into microseconds
             time_delta = numpy.int64((end - start) // Timedelta("1microsecond"))
 
-            # we need to convert to int since neither datetime nor numpy int types are serialisable
+            # convert to int since neither datetime nor numpy int types are serialisable
             return int(time_delta)
         except Exception as e:
             raise FormattingError(f"{e}") from e
@@ -54,7 +54,7 @@ class ToISO8601(EOAbstractFormatter):
     name = "to_ISO8601"
 
     def format(self, input: str) -> str:
-        """Convert time to ISO8601 standard, E.g: 20220506T072719 -> 2022-05-06T07:27:19Z
+        """Convert time to ISO8601 standard, e.g: 20220506T072719 -> 2022-05-06T07:27:19Z
 
         Parameters
         ----------
@@ -69,7 +69,7 @@ class ToISO8601(EOAbstractFormatter):
         Raises
         ----------
         FormattingError
-            When formatting can not be carried out
+            When formatting can not be performed
         """
         try:
             dt_obj = datetime.strptime(input, "%Y%m%dT%H%M%S")

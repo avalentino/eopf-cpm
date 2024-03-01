@@ -39,8 +39,11 @@ We introduce distinct concepts, :py:class:`~eopf.computing.abstract.EOProcessing
 
   class providing a simple interface to write low-level algorithm (working with
   :py:class:`~numpy.ndarray`) being part of a processor. A processing step can tak one or many numpy arrays in input and provide
-  one output. The content of the algorithm has to be define in  the ``apply`` method of the processing step.
-  The ``apply`` method is meant to be compatible with the Dask ``map_block`` and ``map_overlap`` functions (that you can use in an
+  one output. The content of the algorithm has to be define in  the :py:meth:`~eopf.computing.abstract.EOProcessingStep.apply` method of the
+  processing step.
+  The :py:meth:`~eopf.computing.abstract.EOProcessingStep.apply` method is meant to be compatible with the Dask
+  `map_blocks  <https://docs.dask.org/en/stable/generated/dask.array.map_blocks.html>`_ and
+  `map_overlap <https://docs.dask.org/en/latest/generated/dask.array.map_overlap.html>`_ functions (that you can use in an
   :py:class:`~eopf.computing.abstract.EOProcessingUnit`) for easier integration  if needed but some algorithms might not be Dask
   compatible by essence. If an overlap is needed it is the caller that is in charge of defining it and to provide the overlap
   information as arguments (kwargs)
@@ -58,17 +61,23 @@ We introduce distinct concepts, :py:class:`~eopf.computing.abstract.EOProcessing
   :py:class:`~eopf.computing.abstract.EOProcessingStep` implementing specific algorithms.
   The :py:class:`~eopf.computing.abstract.EOProcessingUnit` can make use of Dask to orchestrate the computation but it is not
   mandatory: using Dask is up to the developer choices and aims.
-  Please note that the input EOProduct will contain Dask Arrays as variables and a call of the Dask ``compute`` method is needed
+  Please note that the input EOProduct will contain Dask Arrays as variables and a call of the Dask
+  `compute <https://docs.dask.org/en/latest/generated/dask.array.Array.compute.html>`_ method is needed
   to launch Dask computations and get get variables as numpy arrays.
 
   An :py:class:`~eopf.computing.abstract.EOProcessingUnit` can also be used to check an output product validity: to do this,
-  you can use the :py:meth:`~eopf.computing.abstract.EOProcessingStep.run_validating` method which checks if the product
+  you can use the :py:meth:`~eopf.computing.abstract.EOProcessingUnit.run_validating` method which checks if the product
   contains the required EOgroups: an exception is raised if it is not the case.
-  You can also overload the :py:meth:`~eopf.computing.abstract.EOProcessingStep.validate_product` if you want to perform specific
+  You can also overload the :py:meth:`~eopf.computing.abstract.EOProcessingUnit.validate_output_products` if you want to perform specific
   checks on your products (e.g. if you want to check that certain attributes are present in your product).
 
 Now that the main concepts are defined, let's start to implement our processor !
 
+
+.. note::
+
+   You can access the complete code of this section in the folder
+   ``EOPF_CPM_FOLDER/docs/source/_scripts_and_notebooks/simple_processor_example.py``
 
 Create a new :py:class:`~eopf.product.eo_product.EOProduct`
 -----------------------------------------------------------
@@ -81,40 +90,47 @@ These :py:class:`~eopf.product.eo_variable.EOVariable` are 2-dimensional Dask ar
 
   .. jupyter-execute::
 
-     from typing import Any, Dict, Optional, cast
-     import dask.array as da
-     import numpy as np
-     import collections
+      import os
+      import os.path as osp
 
-     # EOPF libraries
-     from eopf.product import *
-     from eopf.computing.abstract import EOProcessingUnit
-     from eopf.logging import EOLogging
+      # The first thing to do is importing the desired Store
+      from eopf.store.zarr import EOZarrStore
+      import eopf.common.constants
 
-     from eopf.computing.abstract import EOProcessingStep
-     from eopf.product.utils.utils import copy_variable, copy_group, copy_attrs
+      from typing import Any, Dict, Optional, cast
+      import dask.array as da
+      import numpy as np
+      import collections
+
+      # EOPF libraries
+      from eopf.product.eo_product import EOGroup, EOProduct
+      from eopf.product.eo_variable import EOVariable
+      from eopf.computing.abstract import ADF, EOProcessingUnit
+      from eopf.logging import EOLogging
+
+      from eopf.computing.abstract import EOProcessingStep
+      from eopf.product.utils.utils import copy_variable
 
 - Now let's create our new :py:class:`~eopf.product.eo_product.EOProduct`:
 
   .. jupyter-execute::
 
-    # Create a new EOProduct
+      # Create a new EOProduct
+      # Create an EOProduct and give it a name
+      name = "eoproduct.zarr"
+      # Create product, strict will create all mandatory group for a valid EOProduct according to the PDFS
+      new_eoproduct = EOProduct(name = name, strict = True)
 
-    # Create an EOProduct and give it a name
-    name = "eoproduct.zarr"
-    # Create product, strict will create all mandatory group for a valid EOProduct according to the PDFS
-    new_eoproduct = EOProduct(name = name, strict = True)
+      # Add variable inside the group(s)
+      new_eoproduct['measurements/image/oa1_radiance'] = EOVariable('oa1_radiance',data=da.from_array(np.random.randint(0,65535,(1024,1024))))
+      new_eoproduct['measurements/orphans/orphans_oa01_radiance'] = EOVariable('orphans_oa01_radiance',data = da.from_array(np.random.randint(0,65535,(1024,1024))))
 
-    # Add variable inside the group(s)
-    new_eoproduct['measurements/image/oa1_radiance'] = EOVariable('oa1_radiance',data=da.from_array(np.random.randint(0,65535,(1024,1024))))
-    new_eoproduct['measurements/orphans/orphans_oa01_radiance'] = EOVariable('orphans_oa01_radiance',data = da.from_array(np.random.randint(0,65535,(1024,1024))))
+      # Create two  EOvariables (Dask arrays) that will be used inside the processor
+      new_eoproduct['measurements/image/sensor1'] = EOVariable('sensor1',data = da.from_array(np.random.randint(0,100,(1024,1024))))
+      new_eoproduct['measurements/image/sensor2'] = EOVariable('sensor2',data = da.from_array(np.random.randint(0,100,(1024,1024))))
 
-    # Create two  EOvariables (Dask arrays) that will be used inside the processor
-    new_eoproduct['measurements/image/sensor1'] = EOVariable('sensor1',data = da.from_array(np.random.randint(0,100,(1024,1024))))
-    new_eoproduct['measurements/image/sensor2'] = EOVariable('sensor2',data = da.from_array(np.random.randint(0,100,(1024,1024))))
-
-    # Check if your new product is valid (it should be the case if it contains the necessary groups)
-    new_eoproduct.is_valid()
+      # Check if your new product is valid (it should be the case if it contains the necessary groups)
+      new_eoproduct.is_valid()
 
   .. note::
 
@@ -122,6 +138,26 @@ These :py:class:`~eopf.product.eo_variable.EOVariable` are 2-dimensional Dask ar
        :ref:`start-with-code` section and the EOProduct user guide.
      - You can check if your :py:class:`~eopf.product.eo_product.EOProduct` is valid using method
        :py:meth:`~eopf.product.eo_product.EOProduct.is_valid`
+
+- Once our product is created, let's write it on disk:
+
+  .. jupyter-execute::
+
+      # Write the input product on disk on zarr format
+      # EDIT THE FOLLOWING PATH
+      PATH_TO_WRITE_YOUR_PRODUCT  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build'))
+      # write an EOProduct in zarr format
+      # Edit url with an existing path to make it work
+      # Edit the opening mode
+      with new_eoproduct.open(
+          storage_driver=EOZarrStore,
+          url= osp.join(PATH_TO_WRITE_YOUR_PRODUCT, "new_zarr_product.zarr"),
+          mode=eopf.common.constants.OpeningMode.CREATE_OVERWRITE
+      ):
+          # Actually write the product to the store
+          new_eoproduct.write()
+          # the product will be automatically closed as it is a context manager
+          # but you can manually use new_eoproduct.close()
 
 
 Create the structure of your processor
@@ -178,33 +214,52 @@ Create your processing units and processing steps
   our processor, implement a new class that inherits from :py:class:`~eopf.computing.abstract.EOProcessingUnit` and containing a
   method ``run``. Inside this method we can call the function that will implement the rechunking:
 
+  .. note::
+
+     It is important to specify that your processing unit must implement the abstract ``run`` method from the abstract class
+     :py:class:`~eopf.computing.abstract.EOProcessingUnit`, and thus use the corresponding arguments from this method.
+
+
   .. jupyter-execute::
 
-     class EORechunkingUnit(EOProcessingUnit):
-      """Processing unit responsible of re-chunking all EOProduct variables"""
-      def run(self, eoproduct: EOProduct, chunks: Dict) -> EOProduct:  # type: ignore
-          return self.rechunk_all_variables(eoproduct, chunks)
+      # Implementation of the processing units
+      class RechunkingUnit(EOProcessingUnit):
+          """Processing unit responsible of re-chunking all EOProduct variables"""
+          def run(
+              self,
+              inputs: dict[str, EOProduct],
+              adfs: Optional[dict[str, ADF]] = None,
+              **kwargs: Any,
+              )-> dict[str, EOProduct]:
 
-      def rechunk_all_variables(self, my_eoproduct: EOProduct, chunks: Dict) -> EOProduct:  # type: ignore
-          """
-          re-chunk all variables of a given EOProduct using the new dimensions provided within chunks dict.
-          """
-          # loop over all groups of the eocontainer
-          for _, group in my_eoproduct.groups:
-              # do the same thing for all sub-groups
-              self.rechunk_all_variables(group, chunks)
-              # re-chunk all concerned variables
-              for _, var in group.variables:
-                  new_chunks = {}
-                  for dim, chunk in chunks.items():
-                      if dim in var.dims:
-                          new_chunks[dim] = chunk
-                  # re-chunk the variable
-                  if len(new_chunks) > 0:
-                      var.chunk(new_chunks)
+              try:
+                  eoproduct = inputs['l1']
+                  chunks = kwargs.get("chunks", None)
 
-          return my_eoproduct
+              except KeyError as e:
+                  raise TypeError(f"Missing parameter: {e}")
 
+              return {'l1_rechunked': self.rechunk_all_variables(eoproduct, chunks)}
+
+          def rechunk_all_variables(self, my_eoproduct: EOProduct, chunks: Dict) -> EOProduct:  # type: ignore
+              """
+              re-chunk all variables of a given EOProduct using the new dimensions provided within chunks dict.
+              """
+              # loop over all groups of the eocontainer
+              for _, group in my_eoproduct.groups:
+                  # do the same thing for all sub-groups
+                  self.rechunk_all_variables(group, chunks)
+                  # re-chunk all concerned variables
+                  for _, var in group.variables:
+                      new_chunks = {}
+                      for dim, chunk in chunks.items():
+                          if dim in var.dims:
+                              new_chunks[dim] = chunk
+                      # re-chunk the variable
+                      if len(new_chunks) > 0:
+                          var.chunk(new_chunks)
+
+              return my_eoproduct
 |
 
 - Then, you can build the second processing unit that will be used to add two EOVariables.
@@ -218,6 +273,7 @@ Create your processing units and processing steps
 
   .. jupyter-execute::
 
+      # Implementation of the processing steps
       class ProcessVariablesStep(EOProcessingStep):
           def __init__(self):
               # Apply your eopf-cpm logging configuration if necessary
@@ -235,32 +291,45 @@ Create your processing units and processing steps
 
   .. jupyter-execute::
 
-     class ProcessVariablesUnit(EOProcessingUnit):
-        """
-        Processing unit responsible of perform a computation on two EOVariables
-        """
-        def run(self, my_eoproduct: EOProduct) -> EOProduct:  # type: ignore
+      class ProcessVariablesUnit(EOProcessingUnit):
+          """
+          Processing unit responsible of perform a computation on two EOVariables
+          """
+          def run(
+              self,
+              inputs: dict[str, EOProduct],
+              adfs: Optional[dict[str, ADF]] = None,
+              **kwargs: Any,
+              )-> dict[str, EOProduct]:
 
-            # Get the variables we want to use for the computation
-            sensor1_data =  cast(da.Array,my_eoproduct.measurements.image.sensor1.data)
-            sensor2_data =  cast(da.Array,my_eoproduct.measurements.image.sensor2.data)
-            process_variable_step = ProcessVariablesStep()
-            final_data = da.map_blocks(process_variable_step.apply, sensor1_data, sensor2_data, dtype=np.dtype("int16")).compute()
+              try:
+                  my_eoproduct = inputs['l1_rechunked']
 
-            # Creation of the output product for this processing unit
-            result = EOProduct("my_eoproduct_after_processvariable_unit")
+              except KeyError as e:
+                  raise TypeError(f"Missing parameter: {e}")
 
-            result["/measurements/image"] = EOGroup()
-            result["coordinates"] = EOGroup()
+              # Get the variables we want to use for the computation
+              sensor1_data =  cast(da.Array,my_eoproduct.measurements.image.sensor1.data)
+              sensor2_data =  cast(da.Array,my_eoproduct.measurements.image.sensor2.data)
 
-            # Copy measurements from sensor1 and sensor2
-            copy_variable(my_eoproduct.measurements.image.sensor1, result["/measurements/image"], name="sensor1")  # type: ignore
-            copy_variable(my_eoproduct.measurements.image.sensor2, result["/measurements/image"], name="sensor2")  # type: ignore
+              # Instanciate your processing step
+              process_variable_step = ProcessVariablesStep()
+              final_data = da.map_blocks(process_variable_step.apply, sensor1_data, sensor2_data, dtype=np.dtype("int16")).compute()
+              # Creation of the output product for this processing unit
+              result = EOProduct("my_eoproduct_after_processvariable_unit")
 
-            # Add a new variable for the new processed data
-            result.measurements.image['final_sensor'] = EOVariable('final_sensor',data = final_data)
+              measurements = result["measurements"] = EOGroup()
+              image = result["measurements/image"] = EOGroup()
+              coordinates = result["coordinates"] = EOGroup()
 
-            return result
+              # Copy measurements from sensor1 and sensor2
+              copy_variable(my_eoproduct.measurements.image.sensor1, image, name="sensor1")  # type: ignore
+              copy_variable(my_eoproduct.measurements.image.sensor2, image, name="sensor2")  # type: ignore
+
+              # Add a new variable for the new processed data
+              result.measurements.image['final_sensor'] = EOVariable('', data=final_data)
+
+              return {'l1_sum_data': result}
 
   |br| Here are the main steps of this processing unit:
 
@@ -278,22 +347,35 @@ Create your processing units and processing steps
 
   .. jupyter-execute::
 
-     # Implementation of the processor
-     class MyNewProcessor(EOProcessingUnit):
-        def __init__(self):
-            # Get a logger from your logging configuration
-            self._log = EOLogging().get_logger(name="proto_s3_olci")
+      # Implementation of the processor
+      class MyNewProcessor(EOProcessingUnit):
+          def __init__(self):
+              # Get a logger from your logging configuration
+              self._log = EOLogging().get_logger(name="proto_s3_olci")
 
-        def run(self, new_eoproduct: EOProduct, chunks, context: Dict[str, Any] = {}) -> EOProduct:
+          def run(
+              self,
+              inputs: dict[str, EOProduct],
+              adfs: Optional[dict[str, ADF]] = None,
+              **kwargs: Any,
+              )-> dict[str, EOProduct]:
 
-            # Processing unit 1: we apply a data rechunking
-            rechunking_unit = EORechunkingUnit()
-            rechunked_data = rechunking_unit.run(new_eoproduct, chunks)
+              try:
+                  new_eoproduct = inputs['l1']
+                  chunks = kwargs.get("chunks", None)
+                  context = kwargs.get("context", {})  # NOQA
 
-            # Processing unit 2: Add two EOVariables together
-            process_variable_unit = ProcessVariablesUnit()
-            final_data = process_variable_unit.run(rechunked_data)
-            return final_data
+              except KeyError as e:
+                  raise TypeError(f"Missing parameter: {e}")
+
+              # Processing unit 1: we apply a data rechunking
+              rechunking_unit = RechunkingUnit()
+              rechunked_data = rechunking_unit.run(inputs=inputs,adfs=None,chunks=chunks)
+
+              # Processing unit 2: Add two EOVariables together
+              process_variable_unit = ProcessVariablesUnit()
+              final_data = process_variable_unit.run(inputs=rechunked_data)
+              return final_data
 
   The structure of your processor is ready: let's now launch it !
 
@@ -305,11 +387,11 @@ All that's left to do is to instantiate your processsor and call the ``run`` met
 
 .. jupyter-execute::
 
-   # Instantiate and run your new processor
-   processor = MyNewProcessor()
-   chunks = {'dim_0':10,'dim_1' : -1}
-   final_product = processor.run(new_eoproduct, chunks)
-   final_product
+    # Instantiate and run your new processor
+    processor = MyNewProcessor()
+    chunks = {'dim_0':10,'dim_1' : -1}
+    final_product = processor.run(inputs={'l1':new_eoproduct}, adfs=None, chunks=chunks)
+    final_product['l1_sum_data']
 
 |
 
@@ -335,58 +417,17 @@ There are two ways to launch your processor:
 
 - The second way to launch your processor is by using a triggering file that allows to orchestrate the different processing units:
   in this file you have to specify information such as the path to your input and output data, and you can then define the workflow
-  with the chaining of your :py:class:`~eopf.computing.abstract.EOProcessingUnit`. You can find below an example of a Python
-  dictionary that is used to build the triggering file for the Sentinel-2 MSI prototype:
-
-  .. code-block:: python
-
-        import json
-
-        # Test triggering
-
-        job_order_dict = {
-            "workflow": {
-                "module": "s2_msi_l1",
-                "processing_unit": "MSIS2L1Processor",
-                "name": "MSIS2L1Processor",
-                "inputs": [
-                    "PDI_MSI_S2_L1A"
-                ],
-                "parameters": {
-                    "path_to_gipps" : "/path/to/folder/GIPP/"
-                }
-            },
-            "I/O": {
-                "modification_mode": "newproduct",
-                "inputs_products": [
-                    {
-                        "id": "PDI_MSI_S2_L1A",
-                        "path": "/path/to/PDI_MSI_S2_L1A.zarr",
-                        "store_type": "zarr",
-                        "store_params": {}
-                    }
-                ],
-                "output_product": {
-                    "id": "output",
-                    "path": "/path/to/your/output_product.zarr",
-                    "store_type": "zarr",
-                    "store_params": {}
-                }
-            }
-        }
-
-      with open("/path/to/write/your/joborder_s2_msi.json", "w") as outfile:
-          json.dump(job_order_dict, outfile)
-
-  When your json payload file is generated, you can launch your processor with the triggering file using the following command:
+  with the chaining of your :py:class:`~eopf.computing.abstract.EOProcessingUnit`.
+  You can use the ``trigger_new_processor_example.yaml`` file (located on the current folder) in order to launch the processor we
+  just built in the previous sections. Use the following command to launch the processor using the triggering file:
 
   .. code-block:: bash
 
-     eopf trigger local joborder_s2_msi.json
+     eopf trigger local trigger_new_processor_example.yaml
 
   The use of the triggering functionality allows to simplify the chaining of the different
-  elements of your processor. If you want more details on how to use a triggering file, please consult section
-  :ref:`triggering <triggering-usage>`
+  elements of your processor. If you want more details on how to edit and use a triggering file, please consult the
+  :ref:`triggering <triggering-usage>` section.
 
 
 Examples

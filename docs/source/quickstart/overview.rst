@@ -103,8 +103,6 @@ Various features used for the implementation of the processors. It includes:
 - **Tracing** (:py:mod:`eopf.tracing`): the tracing functionality provides the progress of a task by displaying its percentage of completion.
   It also provides entry points for Prometheus which is a tool for monitoring the progress of a Dask process.
 
-- **Numerical** (:py:mod:`eopf.numerical`): provides a set of helper functions for the image and signal processing.
-
 - **Quality Control** (:py:mod:`eopf.qualitycontrol`): provides a generic :py:class:`~eopf.qualitycontrol.eo_qc_processor.EOQCProcessor` that allows applying a
   series of quality control checks on the re-engineered processor’s output products.
 
@@ -123,24 +121,25 @@ Let's now see a typical workflow using these components (steps shown in red on t
 
 - The user first provides the input product he wants to use (e.g. Sentinel 2 MSI product)
 
-- He then uses the right store to transform his legacy product into an EOProduct. The store will call the right accessors to
-  get all necessary variables from different file formats (``zarr``, ``cog``, ``netcdf``,...). The mapping file is then used to map old
-  variables into new ones that will be used in the new product format.
+- He then uses the right store to transform load his input product in eopf-cpm as an EOProduct. The store will use a mapping file
+  in order to map old variables into new ones that will be used in the new product format. Thanks to the mapping file, the store will
+  then call the right accessors to get all necessary variables from different file formats (``zarr``, ``cog``, ``netcdf``,...).
 
-- Once all necessary accessors have been called, the store generates a complete :py:class:`~eopf.product.eo_product.EOProduct` composed
-  of groups themselves composed of variables. The user can then apply basic computation on his new product using for example
+- Once all necessary accessors have been called, the store generates an :py:class:`~eopf.product.eo_product.EOProduct` which can be
+  structured in groups themselves composed of variables. The user can then apply basic computation on his new product using for example
   `numpy  <https://numpy.org/>`_, plot some variables,...
 
 - The user can now put his product in input of a processor, for example to obtain an l1-level output product from an l0-level input product:
-  the processor chains many processing units which are themselves decomposed in many processing steps. The processor can be launched with a
-  triggering file. The processor will achieve computations on the input product using Dask parallelization features and will output a processed
-  :py:class:`~eopf.product.eo_product.EOProduct`.
+  the processor chains many processing units which can themselves be structured in one or several processing steps.
+  The user can use a triggering file in order to launch a processor.
+  What's more, during its processing, the processor will achieve computations on the input product using Dask
+  parallelization features and will output a processed :py:class:`~eopf.product.eo_product.EOProduct`.
 
 - Finally, the user can analyze/plot data from the new processed product and then save it in memory, again using a store object.
 
 |
 
-Now that you have an overview of what is eopf-cpm, let's install the tool and start to use it !
+Now that you have an overview of eopf-cpm main fatures let's install the tool and start to use it !
 
 
 .. |br| raw:: html

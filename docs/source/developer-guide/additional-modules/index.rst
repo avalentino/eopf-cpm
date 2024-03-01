@@ -10,6 +10,6 @@ In this section, we present additional tools handled by eopf-cpm.
    :maxdepth: 2
    :caption: Additional tools
 
+   How to provide a new cli command ? <extend_cli>
    Tracing <tracing>
    Progress <progress>
-   Exceptions/Warnings <exceptions_dev>

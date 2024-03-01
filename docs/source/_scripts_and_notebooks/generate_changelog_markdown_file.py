@@ -83,7 +83,7 @@ def generate_markdown_from_json(json_input_path: str, markdown_path: str):
         issue_dict = json.load(json_file)
 
         # Generate the structure of our markdown file
-        mdFile = MdUtils(file_name=markdown_path, title="Markdown File Example")
+        mdFile = MdUtils(file_name=markdown_path, title="EOPF-CPM changelog file")
         mdFile.new_paragraph("All notable changes to the EOPF-CPM are documented in this file. \n\n")
 
         for milestone, content in issue_dict.items():
@@ -103,7 +103,7 @@ if __name__ == "__main__":
     your_gitlab_token = os.getenv("your_eopf_gitlab_token")
     cpm_project_id = 14
 
-    # Generate intermediary files in the /build/changelog_files folder of the documentation
+    # Generate intermediary and output files in the /build/changelog_files folder of the documentation
     PATH_TO_CHANGELOG_DATA = osp.join(Path(__file__).parents[2].absolute().as_posix(), "build", "changelog_files")
 
     # Check if the folder to write json data exists and create it if it is not the case
@@ -116,7 +116,12 @@ if __name__ == "__main__":
     # Generate json data from the gitlab cpm project
 
     if not your_gitlab_token:
-        raise KeyError("You have to define your Gitlab token")
+        raise KeyError(
+            "You first have to define your Gitlab token -> use the following command:"
+            "export your_eopf_gitlab_token= 'YOUR_GITLAB_TOKEN'"
+            "In order to generate your token, follow the instructions on"
+            "https://sde.pages.eopf.copernicus.eu/sde/main/user-manual/gitlab-setup.html",
+        )
 
     gitlab_issue_to_json(your_gitlab_token, json_path)
 

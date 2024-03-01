@@ -13,6 +13,4 @@ In this section, learn to quickly start using eopf-cpm !
 
    What is eopf-cpm ? <overview>
    How to install eopf-cpm ? <installation>
-   How to configure eopf-cpm  ?  <configuration>
-   How to configure logging for eopf-cpm ? <logging>
    Quick start with the code <start-with-code>

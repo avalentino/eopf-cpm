@@ -230,10 +230,9 @@ You can write an EOProduct in Zarr, NetCDF, CoG or in the SAFE original format. 
 
 eopf-cpm provides the writing of your EOProduct on disk storage to a specific format (``netcdf``, ``cog``,...) by using the associated store
 (``EONetCDFStore``, ``EOCoGStore``,...). When an EOProduct is written on disk storage, it will be compressed  in a certain way in order to
-limit the amount of memory consumed (the compression can be different according to the format you want to use for writing your data): that's
-the scaling process.
+limit the amount of memory consumed (the compression can be different according to the format you want to use for writing your data).
 
-Then, when you want to open/load again your written product, the latter will be decompressed, and a ``descaling and masking`` process
+Then, when you want to open/load again your written product, the latter will be decompressed, and a ``scaling and masking`` process
 will be applied to recover the original uncompressed data. Please consult the :ref:`scale_mask` section to have more details on how
 this process works.
 

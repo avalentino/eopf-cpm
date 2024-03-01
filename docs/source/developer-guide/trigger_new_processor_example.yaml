@@ -27,28 +27,25 @@ workflow:
   # Activate or not this unit, if not actived its outputs will not be available
   active : true # Optional
   # python module to import from
-  module: s2_msi_l1
+  module: simple_processor_module.simple_processor_example
   # python class to import from the module
-  processing_unit: simple_processor_example.MyNewProcessor
+  processing_unit: MyNewProcessor
   # input products IDs
   inputs: # Optional
     # "processing_unit_input_name" : "I/O input id" | "source_processing_unit_name.outputname"
     l1: new_product # Here, the "l1" key must match the key of the input dictionary of the processing unit
   # Input auxiliary files
-  adfs: # Optional
-    # ADFS I/O Id
-    gipp: GIPP
    # outputs : Optional , will write the designated outputs using the I/O output Id
   outputs: # Optional
     # "processing_unit_output_name" : "I/O output id"
-    l1b: output # Here, the "l1b" key must match the key of the output dictionary of the processing unit
+    l1_sum_data: output # Here, the "l1b" key must match the key of the output dictionary of the processing unit
 
 # > I/O section describe all I/O parameters
 I/O:
   # input products descriptions and access parameters
   input_products:
   - id: new_product
-    path: /home/mcolinde/Documents/DPR/CPM/eopf-cpm/docs/build/new_zarr_product.zarr # EDIT THIS PATH
+    path: $EOPF_ROOT/docs/build/new_zarr_product.zarr # EDIT THIS PATH
     store_type: zarr
     store_params:
     # storage options directly in the payload ( not recommended )
@@ -62,7 +59,7 @@ I/O:
   # Outputs descriptors
   output_products:
   - id: output
-    path: /home/mcolinde/Documents/DPR/CPM/eopf-cpm/docs/build/new_processor_output.zarr # EDIT THIS PATH
+    path: $EOPF_ROOT/docs/build/new_processor_output.zarr # EDIT THIS PATH
     # Type can be filename or folder, in case of folder the product naming will depends on the triggering__use_default_filename EOConfiguration
     type: filename
     # Opening mode, should be one of : CREATE CREATE_OVERWRITE or UPDATE(not supported by all stores)
@@ -91,10 +88,8 @@ dask_context: # Optional
   performance_report_file: report.html
 # > logging : Any logging file(s) to load to the EOLogging facility
 logging: # Optional
-  - "/home/mcolinde/Documents/DPR/CPM/eopf-cpm/docs/source/quickstart/demo/logging_conf/logging_proto_s2_msi.json" # EXPORT THE ENVIRONMENT VARIABLE
+  - "$EOPF_ROOT/docs/source/quickstart/demo/logging_conf/logging_proto_s2_msi.json" # EXPORT THE ENVIRONMENT VARIABLE
 # > config : Any config file(s) to load to the EOConfiguration facility, general_configuration and env variables will overload them
 config: # Optional
-  - "/home/mcolinde/Documents/DPR/CPM/eopf-cpm/docs/source/quickstart/demo/conf_s2_msi_expert.toml"
+  - "$EOPF_ROOT/docs/source/quickstart/demo/conf_s2_msi_expert.toml"
 # > secret : Any secret files to be loaded in the secrets dictionary of EOConfiguration
-secret: # Optional
-  - "PATH/TO/YOUR/secrets.json" # Consult eopf-cpm documentation for more information on how to build a secret file (if needed)

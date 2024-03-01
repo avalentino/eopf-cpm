@@ -417,58 +417,17 @@ There are two ways to launch your processor:
 
 - The second way to launch your processor is by using a triggering file that allows to orchestrate the different processing units:
   in this file you have to specify information such as the path to your input and output data, and you can then define the workflow
-  with the chaining of your :py:class:`~eopf.computing.abstract.EOProcessingUnit`. You can find below an example of a Python
-  dictionary that is used to build the triggering file for the Sentinel-2 MSI prototype:
-
-  .. code-block:: python
-
-        import json
-
-        # Test triggering
-
-        job_order_dict = {
-            "workflow": {
-                "module": "s2_msi_l1",
-                "processing_unit": "MSIS2L1Processor",
-                "name": "MSIS2L1Processor",
-                "inputs": [
-                    "PDI_MSI_S2_L1A"
-                ],
-                "parameters": {
-                    "path_to_gipps" : "/path/to/folder/GIPP/"
-                }
-            },
-            "I/O": {
-                "modification_mode": "newproduct",
-                "inputs_products": [
-                    {
-                        "id": "PDI_MSI_S2_L1A",
-                        "path": "/path/to/PDI_MSI_S2_L1A.zarr",
-                        "store_type": "zarr",
-                        "store_params": {}
-                    }
-                ],
-                "output_product": {
-                    "id": "output",
-                    "path": "/path/to/your/output_product.zarr",
-                    "store_type": "zarr",
-                    "store_params": {}
-                }
-            }
-        }
-
-      with open("/path/to/write/your/joborder_s2_msi.json", "w") as outfile:
-          json.dump(job_order_dict, outfile)
-
-  When your json payload file is generated, you can launch your processor with the triggering file using the following command:
+  with the chaining of your :py:class:`~eopf.computing.abstract.EOProcessingUnit`.
+  You can use the ``trigger_new_processor_example.yaml`` file (located on the current folder) in order to launch the processor we
+  just built in the previous sections. Use the following command to launch the processor using the triggering file:
 
   .. code-block:: bash
 
-     eopf trigger local joborder_s2_msi.json
+     eopf trigger local trigger_new_processor_example.yaml
 
   The use of the triggering functionality allows to simplify the chaining of the different
-  elements of your processor. If you want more details on how to edit and use a triggering file, please consult section
-  :ref:`triggering <triggering-usage>`
+  elements of your processor. If you want more details on how to edit and use a triggering file, please consult the
+  :ref:`triggering <triggering-usage>` section.
 
 
 Examples

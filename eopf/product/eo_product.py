@@ -246,6 +246,14 @@ class EOProduct(EOGroup):
                 self.store.close()
             self._status = StorageStatus.CLOSE
 
+    def add_group(self, name: str, attrs: dict[str, Any] = {}, dims: tuple[str, ...] = tuple()) -> "EOGroup":
+        key = self.short_names.get(name, name)
+        return super().add_group(key, attrs, dims)
+
+    def add_variable(self, name: str, data: Optional[Any] = None, **kwargs: Any) -> "EOVariable":
+        key = self.short_names.get(name, name)
+        return super().add_variable(key, data, **kwargs)
+
     def get_default_file_name_no_extension(self) -> str:
         """
         get the default filename using the convention :

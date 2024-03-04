@@ -75,7 +75,9 @@ class EORunner(ABC):
                 logger.info(f"Dask context : {dask_context}")
             io_opened_products: dict[str, EOProduct] = {}
             for input_product in inputs_io_products.values():
-                product = input_product["instance"].open(mode=OpeningMode.OPEN)
+                logger.info(f"Opening product : {input_product}")
+                input_storage_options = input_product["store_params"]
+                product = input_product["instance"].open(mode=OpeningMode.OPEN, **input_storage_options)
                 stack.enter_context(product)
                 io_opened_products[input_product["id"]] = product
             io_interpreted_adf: dict[str, ADF] = {}

@@ -145,7 +145,7 @@ class EOZarrAccessor(EOAccessor):
         self._zarr_kwargs.update(**kwargs)
         self._dask_kwargs.update(**kwargs)
         self._mask_apply = mask_apply
-        self._scale_appy = scale_apply
+        self._scale_apply = scale_apply
 
         # test if file exists, reference is a special case with kerchunk
         if mode == OpeningMode.OPEN and not self.url == "reference://":
@@ -256,7 +256,7 @@ class EOZarrAccessor(EOAccessor):
             self.write_attrs(key, value.attrs)
         elif isinstance(value, EOVariable):
             # apply scale and offset, convert masked into filled array
-            value.unscale(scale_apply=self._scale_appy, remove_scale_attrs=False)
+            value.unscale(scale_apply=self._scale_apply, remove_scale_attrs=False)
             dask_array = da.asarray(value.data, dtype=value.dtype)  # .data is generally already a dask array.
             if dask_array.size > 0:
                 # We must use to_zarr for writing on a distributed cluster,

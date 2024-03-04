@@ -217,7 +217,14 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
     def __repr__(self) -> str:
         return f"[EOGroup]{hex(id(self))}"
 
-    def _repr_html_(self) -> str:  # pragma: no cover
+    def _repr_html_(self, prettier: bool = True) -> str:  # pragma: no cover
+        """Returns the html representation of the current group displaying the tree.
+
+        Parameters
+        ----------
+        prettier: str
+            Flag for using SVG as label for each Product, Group, Variable, Attribute.
+        """
         from eopf.store.abstract import StorageStatus
 
         if self.store is not None and self.store.status == StorageStatus.CLOSE:
@@ -225,7 +232,16 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
 
         from .rendering import renderer
 
-        return renderer("group.html", group=self)
+        css_file_path = "eopf/product/templates/static/css/style.css"
+
+        with open(css_file_path, "r") as css_file:
+            css_content = css_file.read()
+
+        css_str = f"<style>{css_content}</style>\n"
+        rendered_template = renderer("group.html", group=self, prettier=prettier)
+        final_str = css_str + rendered_template
+
+        return final_str
 
     def to_product(self) -> "EOProduct":
         """Convert this group to a product

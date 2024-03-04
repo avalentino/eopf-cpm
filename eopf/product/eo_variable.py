@@ -554,7 +554,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             return
 
         # determine scale factor
-        if scale_factor is None and ADD_OFFSET in self.attrs:
+        if scale_factor is None and SCALE_FACTOR in self.attrs:
             scale_factor = self.attrs[SCALE_FACTOR]
 
         # determine offset

@@ -88,7 +88,7 @@ class EOGribAccessor(EOReadOnlyAccessor):
         if group == "coordinates":
             data = self._ds.coords[sub_path]
         else:
-            data = self._ds[key]
+            data = self._ds[key].data
         return EOVariable(data=data)
 
     def __setitem__(self, key: str, value: "EOObject") -> None:

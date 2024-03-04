@@ -1711,7 +1711,7 @@
             }
         },
         {
-            "short_name": " tcwv",
+            "short_name": "tcwv",
             "source_path": "GRANULE/.*/AUX_DATA/AUX_ECMWFT:tcwv",
             "target_path": "/conditions/meteo/tcwv",
             "item_format": "grib",

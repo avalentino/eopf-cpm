@@ -93,7 +93,7 @@
                 "units": "degrees_north",
                 "valid_max": 90000000,
                 "valid_min": -90000000,
-                "dtype": "<i8"
+                "dtype": "<i4"
             }
         },
         {
@@ -117,7 +117,7 @@
                 "units": "degrees_east",
                 "valid_max": 180000000,
                 "valid_min": -180000000,
-                "dtype": "<i8"
+                "dtype": "<i4"
             }
         },
         {

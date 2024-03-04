@@ -343,7 +343,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         if self.is_masked:
             # Masking not applied: the EOVar is already masked
-            return
+            return self
 
         if mask_apply is None:
             eopf_config = EOConfiguration()
@@ -351,12 +351,12 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         if not mask_apply:
             warn("Masking not applied: mask_apply is False", MaskingWarning)
-            return
+            return self
 
         # non numeric data types will not be masked
         if not np.issubdtype(self.dtype, np.number):
             warn("Masking not applied: the EOVar dtype is non numeric", MaskingWarning)
-            return
+            return self
 
         # numpy default fill values are considered if not fill value is given
         if fill_value is None:
@@ -379,6 +379,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             self.attrs[VALID_MAX] = valid_max
         if fill_value is not None:
             self.attrs[FILL_VALUE] = fill_value
+
+        return self
 
     @property
     def is_scaled(self) -> bool:
@@ -413,7 +415,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         if self.is_scaled:
             # Scaling not applied: the EOVar is already scaled
-            return
+            return self
 
         if scale_apply is None:
             eopf_config = EOConfiguration()
@@ -422,12 +424,12 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         if not scale_apply:
             # no scaling applied
             warn("Scaling not applied: scale_apply is False", ScalingWarning)
-            return
+            return self
 
         # non numeric data types will not be scaled
         if not np.issubdtype(self.dtype, np.number):
             warn("Scaling not applied: the EOVar dtype is non numeric", ScalingWarning)
-            return
+            return self
 
         # determine target_dtype
         if target_dtype is None:
@@ -473,6 +475,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
                 target_dtype=target_dtype,
             )
 
+        return self
+
     def unscale(
         self,
         scale_factor: Optional[np.number[Any]] = None,
@@ -497,12 +501,11 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         remove_scale_attrs : bool
             toggle removing scale_factor and add_offset from EOVar attrs
         """
-
         from eopf.product.utils.scale_mask_utils import unscale_array, unscale_val
 
         if not self.is_scaled:
             # Unscaling not applied: the EOVar is not scaled
-            return
+            return self
 
         if scale_apply is None:
             eopf_config = EOConfiguration()
@@ -511,15 +514,15 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         if not scale_apply:
             # no unscaling applied
             warn("Unscaling not applied: the EOVar apply_scale is False", ScalingWarning)
-            return
+            return self
 
         # non numeric data types will not be scaled
         if not np.issubdtype(self.dtype, np.number):
             warn("Unscaling not applied: the EOVar dtype is non numeric", ScalingWarning)
-            return
+            return self
 
         # determine scale factor
-        if scale_factor is None and ADD_OFFSET in self.attrs:
+        if scale_factor is None and SCALE_FACTOR in self.attrs:
             scale_factor = self.attrs[SCALE_FACTOR]
 
         # determine offset
@@ -569,6 +572,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
                     add_offset=add_offset,
                     target_dtype=target_dtype,
                 )
+
+        return self
 
     @property
     def ndim(self) -> int:

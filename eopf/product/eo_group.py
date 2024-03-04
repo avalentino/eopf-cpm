@@ -149,8 +149,10 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             return self._variables[key]
 
         item: Optional["EOObject"] = None
+        if key == "coords":
+            return None
 
-        if key not in self._groups and (self.store is None or self.store.status == StorageStatus.CLOSE):
+        elif key not in self._groups and (self.store is None or self.store.status == StorageStatus.CLOSE):
             breakpoint()
             raise KeyError(f"Invalid EOGroup item name {key}")
         elif key in self._groups:

@@ -41,6 +41,8 @@ class EOGribAccessor(EOReadOnlyAccessor):
     def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
         super().open(mode, **kwargs)
         # open is a class (constructor).
+        kwargs.pop("mask_apply")
+        kwargs.pop("scale_apply")
         self._ds = xr.open_dataset(self.url, engine="cfgrib", **kwargs)
         return self
 

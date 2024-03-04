@@ -22,6 +22,7 @@ from typing import (
     Union,
 )
 
+import dask
 import fsspec
 
 # Warning : do not remove this is the factory registry mecanism
@@ -370,10 +371,8 @@ class EOSafeStore2(EOProductStore):
             if "attributes" in coord_description:
                 coord_dims = coord_description["attributes"]["dimensions"].split(" ")
             else:
-                try:
-                    coord_dims = coord_description["parameters"]["attributes"]["dimensions"].split(" ")
-                except:
-                    breakpoint()
+                coord_dims = coord_description["parameters"]["attributes"]["dimensions"].split(" ")
+
             if self._is_coord(eov.dims, coord_dims):
                 coord_name = coord_description["short_name"]
                 coord = self._get_eo_obj(coord_description)
@@ -430,6 +429,9 @@ class EOSafeStore2(EOProductStore):
                         else:
                             transformation_parameters = eo_obj_description["parameters"][parameter_name]
                         eo_obj = parameter_transformation(eo_obj, transformation_parameters)
+                        if parameter_name == "attributes" and isinstance(eo_obj, EOVariable):
+                            eo_obj.unscale()
+
                 except Exception as err:
                     raise EOStoreInvalidRequestError(
                         f"Applying parameter {parameter_name} on {eo_obj_description['short_name']} failed.",
@@ -448,8 +450,6 @@ class EOSafeStore2(EOProductStore):
                     tmp = self._mapping
                     while len(keys) > 0:
                         cur_key = keys.pop(0)
-                        if cur_key not in tmp:
-                            breakpoint()
                         tmp = tmp[cur_key]
                     open_kwargs[k] = tmp
                 else:
@@ -499,28 +499,28 @@ class EOSafeStore2(EOProductStore):
         self._short_names_map = dict()
         self._coords_list = list()
 
-        for var in self._mapping["data_mapping"]:
-            if ":" in var["source_path"]:
-                file_path, _ = var["source_path"].split(":")
+        for eo_obj_description in self._mapping["data_mapping"]:
+            if ":" in eo_obj_description["source_path"]:
+                file_path, _ = eo_obj_description["source_path"].split(":")
             else:
-                file_path = var["source_path"]
+                file_path = eo_obj_description["source_path"]
 
             if self._mapping["recognition"]["product_type"] in ["S2MSIL1C", "S2MSIL2A"]:
                 file_path = self.url.find(file_path)[0].path
             else:
                 file_path = self.url.path + "/" + file_path
 
-            accessor = accessor_factory.get_accessor(file_path=file_path, item_format=var["item_format"])
+            accessor = accessor_factory.get_accessor(file_path=file_path, item_format=eo_obj_description["item_format"])
 
-            var["accessor"] = accessor
-            target_path = var["target_path"]
+            eo_obj_description["accessor"] = accessor
+            target_path = eo_obj_description["target_path"]
             if target_path.startswith("attrs:"):
-                self._attrs_map[target_path] = var
+                self._attrs_map[target_path] = eo_obj_description
             elif "coordinates" in target_path:
-                self._coords_list.append(var)
+                self._coords_list.append(eo_obj_description)
             else:
-                self._data_map[target_path] = var
-                self._short_names_map[var["short_name"]] = target_path
+                self._data_map[target_path] = eo_obj_description
+                self._short_names_map[eo_obj_description["short_name"]] = target_path
 
         self._is_open = True
 
@@ -641,6 +641,13 @@ class EOSafeStore2(EOProductStore):
 
 @EOStoreFactory.register_store("xarray_store")
 class XarrayStore(EOProductStore):
+    from numcodecs import Blosc
+
+    default_alg = "zstd"
+    default_comp = 3
+    default_shuffle = Blosc.BITSHUFFLE
+    DEFAULT_COMPRESSOR = Blosc(cname=default_alg, clevel=default_comp, shuffle=default_shuffle)
+
     def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
         self.url = AnyPath(url)
         self._is_open = False
@@ -654,6 +661,8 @@ class XarrayStore(EOProductStore):
         **kwargs: Any,
     ) -> "EOProductStore":
         self._is_open = False
+        if "cluster_config" in kwargs:
+            self.cluster_config = kwargs["cluster_config"]
 
     def load(self, name: str = "", **kwargs) -> EOProduct:
         pass
@@ -673,32 +682,46 @@ class XarrayStore(EOProductStore):
     def _write_eog(self, url: str, eoobj: EOObject):
         from xarray import Dataset
 
-        from eopf.daskconfig.dask_cluster_type import ClusterType
-        from eopf.daskconfig.dask_context_manager import DaskContext
-
         data_vars = dict()
         coords_vars = dict()
         for var_name, var in eoobj.variables:
+            # try:
+            #     if var.is_scaled:
+            #         data_vars[var_name] = var.unscale(scale_apply=True)
+            #     data_vars[var_name] = var._data
+            # except:
+            #     breakpoint()
             data_vars[var_name] = var._data
             for coord_name in var._data.coords:
                 if coord_name not in coords_vars:
                     coords_vars[coord_name] = var._data.coords[coord_name]
 
         ds = Dataset(data_vars=data_vars, coords=coords_vars, attrs=eoobj.attrs)
-        with DaskContext(cluster_type=ClusterType.LOCAL):
-            ds.to_zarr(store=url, group=eoobj.name, consolidated=False)
+        encoding = {var_name: {"compressor": self.DEFAULT_COMPRESSOR} for var_name in ds}
+        delayed_zarr = dask.delayed(ds.to_zarr(store=url, group=eoobj.name, encoding=encoding, consolidated=False))
+        self._delayed_list.append(delayed_zarr)
 
         for _, sub_group in eoobj.groups:
             sub_group_path = url + "/" + eoobj.name
             self._write_eog(sub_group_path, sub_group)
 
     def __setitem__(self, __key: str, __value: EOObject) -> None:
+        from eopf.daskconfig.dask_cluster_type import ClusterType
+        from eopf.daskconfig.dask_context_manager import DaskContext
+
+        self._delayed_list = list()
+
         if isinstance(__value, (EOGroup, EOProduct)):
             if __key is not None:
                 group_url = self.url.path + "/" + __key
             else:
                 group_url = self.url.path
             self._write_eog(group_url, __value)
+
+        with DaskContext(cluster_type=ClusterType.LOCAL, cluster_config=self.cluster_config) as dc:
+            dc.client.compute(self._delayed_list)
+
+        self._delayed_list = []
 
     def iter(self, path: str) -> Iterator[str]:
         return super().iter(path)

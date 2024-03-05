@@ -52,3 +52,7 @@ class MaskingWarning(Warning):
 
 class ScalingWarning(Warning):
     """When an warning is issued during the scaling of an EOVariable"""
+
+
+class IgnoredAttribute(Warning):
+    """When users provide non-official attributes to an EOVariable"""

@@ -734,7 +734,7 @@
                 "end_datetime": "n1:General_Info/Datastrip_Time_Info/DATASTRIP_SENSING_STOP",
                 "created": "n1:General_Info/Processing_Info/UTC_DATE_TIME",
                 "platform": "n1:General_Info/Datatake_Info/SPACECRAFT_NAME",
-                "instrument": "Text(Multi Spectral Imager MSI)",
+                "instrument": "Text(msi)",
                 "mission": "Text(Sentinel-2)",
                 "providers": [
                     {

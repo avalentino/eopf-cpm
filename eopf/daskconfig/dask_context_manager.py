@@ -21,7 +21,7 @@ class ClusterType(Enum):
     SLURM = "slurm"
     YARN = "yarn"
     GATEWAY = "gateway"
-    STR = "address"
+    ADDRESS = "address"
     CUSTOM = "custom"
 
 
@@ -165,7 +165,7 @@ class DaskContext:
                 raise PackageNotFoundError("Package dask_yarn should be installed.")
         elif cluster_type == ClusterType.GATEWAY:
             self._setup_gateway_cluster()
-        elif cluster_type == ClusterType.STR:
+        elif cluster_type == ClusterType.ADDRESS:
             if address is None:
                 raise TriggeringConfigurationError("addr parameter is mandatory for STR cluster connexion")
             if "address" not in self._client_config:

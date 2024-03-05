@@ -878,7 +878,7 @@ def TRIGGER_YAML_S3_FILE_FILLED(
     data["I/O"]["input_products"][0]["store_type"] = "zarr"
     data["I/O"]["output_products"][0][
         "path"
-    ] = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}olci_zarr_test_cpy_trigg.zarr/"
+    ] = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}/olci_zarr_test_cpy_trigg.zarr"
     data["I/O"]["output_products"][0]["store_params"] = {"storage_options": S3_OUTPUT_CONFIG_REAL}
     data["I/O"]["output_products"][0]["opening_mode"] = "CREATE_OVERWRITE"
     data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}

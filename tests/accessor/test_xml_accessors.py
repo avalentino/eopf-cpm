@@ -237,7 +237,7 @@ def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
         assert isinstance(eog, EOGroup)
         stac_discovery = eog.attrs["stac_discovery"]
         expected_type = "Feature"
-        expected_instrument = "OLCI"
+        expected_instrument = "olci"
         expected_links = [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}]
         assert stac_discovery["type"] == expected_type
         assert stac_discovery["properties"]["instrument"] == expected_instrument

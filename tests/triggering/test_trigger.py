@@ -383,7 +383,7 @@ def test_extract_payload(trigger_class, payload):
                     "output_products": [{"id": "output", "path": "output.zarr", "store_type": "zarr"}],
                 },
             },
-            ValueError,
+            TriggeringConfigurationError,
         ),
         (
             {

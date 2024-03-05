@@ -14,6 +14,10 @@ class IgnoredConfigurationParameter(Warning):
     """When a parameter in conf is ignored because reserved"""
 
 
+class AlreadyRegisteredConfigurationParameter(Warning):
+    """When a parameter in conf have already been registered"""
+
+
 class NoLoggingConfigurationFile(Warning):
     """When the preset/given logging configuration file does not contain any .conf or yaml file"""
 

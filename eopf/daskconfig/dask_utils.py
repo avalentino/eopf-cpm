@@ -27,7 +27,7 @@ def init_from_eo_configuration() -> DaskContext:
             if not conf.has_value("dask_context__addr"):
                 raise Exception("missing addr conf for STR cluster")
             logger.debug("Initializing an STR dask cluster")
-            return DaskContext(cluster_type_str, addr=conf.__getattr__("dask_context__addr"))
+            return DaskContext(cluster_type_str, address=conf.__getattr__("dask_context__addr"))
         else:
             for c in conf.param_list_available:
                 if c.startswith("dask_context__cluster_config__"):

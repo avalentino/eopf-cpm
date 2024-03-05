@@ -1,5 +1,4 @@
 import datetime
-import json
 import logging
 import time
 from contextlib import nullcontext
@@ -7,6 +6,7 @@ from multiprocessing import Process
 from unittest import mock
 
 import pytest
+import yaml
 from click.testing import CliRunner
 from fastapi.testclient import TestClient
 
@@ -26,7 +26,7 @@ def fake_kafka_consumer(TRIGGER_YAML_FILE_FILLED):
     """This mock Kafka consumer returns a record with the json file as payload."""
 
     with open(TRIGGER_YAML_FILE_FILLED) as f:
-        data = json.load(f)
+        data = yaml.safe_load(f)
 
     class FakeKafkaConsumer:
         def __init__(self, length=1):
@@ -54,7 +54,7 @@ def fake_kafka_consumer(TRIGGER_YAML_FILE_FILLED):
                 timestamp=datetime.datetime.now().timestamp(),
                 timestamp_type=0,
                 key="a",
-                value=json.dumps(self.get_value()),
+                value=yaml.safe_dump(self.get_value()),
                 checksum=1,
                 serialized_key_size=1,
                 serialized_value_size=1,
@@ -159,6 +159,29 @@ def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
     assert r.exit_code == 0
 
 
+@pytest.mark.real_s3
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "args, match_output",
+    [(["local"], r"Server return status code [0-9]{3} with content: .*"), (["local"], r"Run with .*")],
+)
+def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
+    runner = CliRunner()
+    with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value={"out": init_product("")}):
+        with mock.patch(
+            "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
+            return_value=["in1"],
+        ):
+            r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_S3_FILE_FILLED]))
+
+    print(r.output)
+    print(r.stdout)
+    print(r.exception)
+    # assert re.match(match_output, r.output) is not None, r.output
+    assert r.exception is None
+    assert r.exit_code == 0
+
+
 @pytest.mark.unit
 def test_kafka_send(TRIGGER_YAML_FILE_FILLED):
     """This test mocks Kafka to test the Kafka triggers sending a message.
@@ -206,7 +229,7 @@ def test_kafka_consume(fake_kafka_consumer):
 @pytest.mark.unit
 def test_web_trigger(client, TRIGGER_YAML_FILE_FILLED):
     with open(TRIGGER_YAML_FILE_FILLED) as f:
-        data = json.load(f)
+        data = yaml.safe_load(f)
     with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value={"out": init_product("")}):
         r = client.post("/run", json=data)
         print(r.json())
@@ -360,7 +383,7 @@ def test_extract_payload(trigger_class, payload):
                     "output_products": [{"id": "output", "path": "output.zarr", "store_type": "zarr"}],
                 },
             },
-            ValueError,
+            TriggeringConfigurationError,
         ),
         (
             {

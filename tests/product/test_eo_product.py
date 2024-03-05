@@ -189,6 +189,19 @@ def test_invalids_add(product):
 
 
 @pytest.mark.unit
+def test_deprecated_add(product):
+    product.add_variable("measurements/group1/group2/variable_foo")
+    product["measurements/group1/group2"].add_variable("variable_bar")
+    product.add_group("measurements/group1/group2bar")
+    product.measurements["group1"].add_group("group2barfoo")
+
+    assert "measurements/group1/group2/variable_foo" in product
+    assert "measurements/group1/group2/variable_bar" in product
+    assert "measurements/group1/group2bar" in product
+    assert "measurements/group1/group2barfoo" in product
+
+
+@pytest.mark.unit
 def test_coordinates(product):
     c1_coords = ["/coordinates/coord_a"]
     c2_coords = ["/coordinates/g1/coord_c", "/coordinates/coord_d"]

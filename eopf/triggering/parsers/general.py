@@ -208,7 +208,7 @@ def parse_store_params(store_params: dict[str, Any]) -> dict[str, Any]:
             },
         }
     elif storage_options is not None:
-        return expand_env_var_in_dict(storage_options)
+        return {"storage_options": expand_env_var_in_dict(storage_options)}
     else:
         # nothing provided
         return {"storage_options": {}}

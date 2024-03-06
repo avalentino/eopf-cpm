@@ -2222,7 +2222,11 @@
                 "dimensions": [
                     "packet_total_number_hh",
                     "max_data_length_hh"
-                ]
+                ],
+                "rechunk": {
+                    "packet_total_number_hh": 11585,
+                    "max_data_length_hh": 7407
+                }
             }
         },
         {
@@ -2246,7 +2250,11 @@
                 "dimensions": [
                     "packet_total_number_hv",
                     "max_data_length_hv"
-                ]
+                ],
+                "rechunk": {
+                    "packet_total_number_hv": 11585,
+                    "max_data_length_hv": 7407
+                }
             }
         },
         {
@@ -2314,7 +2322,8 @@
             "parameters": {
                 "attributes": {
                     "long_name": "sensing time days elapsed since 01-01-2000",
-                    "short_name": "sensing_time_days_hh"
+                    "short_name": "sensing_time_days_hh",
+                    "dimensions": "packet_total_number_hh"
                 },
                 "dimensions": [
                     "packet_total_number_hh"
@@ -2338,7 +2347,8 @@
             "parameters": {
                 "attributes": {
                     "long_name": "sensing time days elapsed since 01-01-2000",
-                    "short_name": "sensing_time_days_hv"
+                    "short_name": "sensing_time_days_hv",
+                    "dimensions": "packet_total_number_hv"
                 },
                 "dimensions": [
                     "packet_total_number_hv"
@@ -2362,7 +2372,8 @@
             "parameters": {
                 "attributes": {
                     "long_name": "sensing time days elapsed since 01-01-2000",
-                    "short_name": "sensing_time_days_vv"
+                    "short_name": "sensing_time_days_vv",
+                    "dimensions": "packet_total_number_vv"
                 },
                 "dimensions": [
                     "packet_total_number_vv"
@@ -2386,7 +2397,8 @@
             "parameters": {
                 "attributes": {
                     "long_name": "sensing time days elapsed since 01-01-2000",
-                    "short_name": "sensing_time_days_vh"
+                    "short_name": "sensing_time_days_vh",
+                    "dimensions": "packet_total_number_vh"
                 },
                 "dimensions": [
                     "packet_total_number_vh"
@@ -2410,7 +2422,8 @@
             "parameters": {
                 "attributes": {
                     "long_name": "sensing time milliseconds elapsed since the beginning of day",
-                    "short_name": "sensing_time_millisec_hh"
+                    "short_name": "sensing_time_millisec_hh",
+                    "dimensions": "packet_total_number_hh"
                 },
                 "dimensions": [
                     "packet_total_number_hh"
@@ -2434,7 +2447,8 @@
             "parameters": {
                 "attributes": {
                     "long_name": "sensing time milliseconds elapsed since the beginning of day",
-                    "short_name": "sensing_time_millisec_hv"
+                    "short_name": "sensing_time_millisec_hv",
+                    "dimensions": "packet_total_number_hv"
                 },
                 "dimensions": [
                     "packet_total_number_hv"
@@ -2458,7 +2472,8 @@
             "parameters": {
                 "attributes": {
                     "long_name": "sensing time milliseconds elapsed since the beginning of day",
-                    "short_name": "sensing_time_millisec_vv"
+                    "short_name": "sensing_time_millisec_vv",
+                    "dimensions": "packet_total_number_vv"
                 },
                 "dimensions": [
                     "packet_total_number_vv"
@@ -2482,7 +2497,8 @@
             "parameters": {
                 "attributes": {
                     "long_name": "sensing time milliseconds elapsed since the beginning of day",
-                    "short_name": "sensing_time_millisec_vh"
+                    "short_name": "sensing_time_millisec_vh",
+                    "dimensions": "packet_total_number_vh"
                 },
                 "dimensions": [
                     "packet_total_number_vh"
@@ -2506,7 +2522,8 @@
             "parameters": {
                 "attributes": {
                     "long_name": "sensing time microseconds",
-                    "short_name": "sensing_time_microsec_hh"
+                    "short_name": "sensing_time_microsec_hh",
+                    "dimensions": "packet_total_number_hh"
                 },
                 "dimensions": [
                     "packet_total_number_hh"
@@ -2530,7 +2547,8 @@
             "parameters": {
                 "attributes": {
                     "long_name": "sensing time microseconds",
-                    "short_name": "sensing_time_microsec_hv"
+                    "short_name": "sensing_time_microsec_hv",
+                    "dimensions": "packet_total_number_hv"
                 },
                 "dimensions": [
                     "packet_total_number_hv"
@@ -2554,7 +2572,8 @@
             "parameters": {
                 "attributes": {
                     "long_name": "sensing time microseconds",
-                    "short_name": "sensing_time_microsec_vv"
+                    "short_name": "sensing_time_microsec_vv",
+                    "dimensions": "packet_total_number_vv"
                 },
                 "dimensions": [
                     "packet_total_number_vv"
@@ -2578,7 +2597,8 @@
             "parameters": {
                 "attributes": {
                     "long_name": "sensing time microseconds",
-                    "short_name": "sensing_time_microsec_vh"
+                    "short_name": "sensing_time_microsec_vh",
+                    "dimensions": "packet_total_number_vh"
                 },
                 "dimensions": [
                     "packet_total_number_vh"
@@ -2602,7 +2622,8 @@
             "parameters": {
                 "attributes": {
                     "long_name": "downlink time days elapsed since 20000101",
-                    "short_name": "downlink_time_days_hh"
+                    "short_name": "downlink_time_days_hh",
+                    "dimensions": "packet_total_number_hh"
                 },
                 "dimensions": [
                     "packet_total_number_hh"
@@ -2626,7 +2647,8 @@
             "parameters": {
                 "attributes": {
                     "long_name": "downlink time days elapsed since 20000101",
-                    "short_name": "downlink_time_days_hv"
+                    "short_name": "downlink_time_days_hv",
+                    "dimensions": "packet_total_number_hv"
                 },
                 "dimensions": [
                     "packet_total_number_hv"
@@ -2650,7 +2672,8 @@
             "parameters": {
                 "attributes": {
                     "long_name": "downlink time days elapsed since 20000101",
-                    "short_name": "downlink_time_days_vv"
+                    "short_name": "downlink_time_days_vv",
+                    "dimensions": "packet_total_number_vv"
                 },
                 "dimensions": [
                     "packet_total_number_vv"
@@ -2674,7 +2697,8 @@
             "parameters": {
                 "attributes": {
                     "long_name": "downlink time days elapsed since 20000101",
-                    "short_name": "downlink_time_days_vh"
+                    "short_name": "downlink_time_days_vh",
+                    "dimensions": "packet_total_number_vh"
                 },
                 "dimensions": [
                     "packet_total_number_vh"
@@ -2698,7 +2722,8 @@
             "parameters": {
                 "attributes": {
                     "long_name": "downlink time milliseconds elapsed since the beginning of day",
-                    "short_name": "downlink_time_millisec_hh"
+                    "short_name": "downlink_time_millisec_hh",
+                    "dimensions": "packet_total_number_hh"
                 },
                 "dimensions": [
                     "packet_total_number_hh"
@@ -2722,7 +2747,8 @@
             "parameters": {
                 "attributes": {
                     "long_name": "downlink time milliseconds elapsed since the beginning of day",
-                    "short_name": "downlink_time_millisec_hv"
+                    "short_name": "downlink_time_millisec_hv",
+                    "dimensions": "packet_total_number_hv"
                 },
                 "dimensions": [
                     "packet_total_number_hv"
@@ -2746,7 +2772,8 @@
             "parameters": {
                 "attributes": {
                     "long_name": "downlink time milliseconds elapsed since the beginning of day",
-                    "short_name": "downlink_time_millisec_vv"
+                    "short_name": "downlink_time_millisec_vv",
+                    "dimensions": "packet_total_number_vv"
                 },
                 "dimensions": [
                     "packet_total_number_vv"
@@ -2770,7 +2797,8 @@
             "parameters": {
                 "attributes": {
                     "long_name": "sensing time milliseconds elapsed since the beginning of day",
-                    "short_name": "downlink_time_millisec_vh"
+                    "short_name": "downlink_time_millisec_vh",
+                    "dimensions": "packet_total_number_vh"
                 },
                 "dimensions": [
                     "packet_total_number_vh"
@@ -4031,7 +4059,7 @@
         },
         {
             "short_name": "stac_discovery",
-            "target_path": "",
+            "target_path": "attrs:/:stac_discovery",
             "source_path": "",
             "item_format": "MemMapToAttrAccessor",
             "accessor_config": {
@@ -4045,7 +4073,7 @@
         },
         {
             "short_name": "stac_discovery",
-            "target_path": "",
+            "target_path": "attrs:/:stac_discovery2",
             "source_path": "manifest.safe",
             "item_format": "xmlmetadata",
             "accessor_config": {
@@ -4056,7 +4084,7 @@
         },
         {
             "short_name": "other_metadata",
-            "target_path": "",
+            "target_path": "attrs:/:other_metadata",
             "source_path": "manifest.safe",
             "item_format": "xmlmetadata",
             "accessor_config": {
@@ -4067,7 +4095,7 @@
         },
         {
             "short_name": "other_metadata",
-            "target_path": "",
+            "target_path": "attrs:/:other_metadata2",
             "source_path": "",
             "item_format": "MemMapToAttrAccessor",
             "accessor_config": {

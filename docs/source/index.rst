@@ -6,8 +6,12 @@ EOPF-CPM: Earth Observation Platform framework for python developers
 
 The **EOPF Core Python Modules (EOPF-CPM)** is python package gathering the best-in-class open-source python modules in
 a harmonized framework intended for the development of image processors. Particularly the re-engineering of the
-operational Level-0, Level-1 and Level-2 processors for the instruments on-board of the Copernicus Sentinel-1, Sentinel-2, Sentinel-3 (Land)
-missions. It is providing features such as:
+operational Level-0, Level-1 and Level-2 processors for the instruments on-board of the Copernicus
+`Sentinel-1 <https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-1>`_,
+`Sentinel-2 <https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-2>`_ and
+`Sentinel-3 <https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-3>`_ (Land) missions.
+
+It is providing features such as:
 
 - A generic product representation EOProduct compatible with the UNIDATA CDM model with utilities library allowing:
    * Writing an EOProduct to different external representations, formats and file systems.

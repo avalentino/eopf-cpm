@@ -368,10 +368,15 @@ class EOSafeStore2(EOProductStore):
 
         for coord_description in self._coords_list:
             # this should be changed, as attributes should be under parameters not directly under the eoeo_obj_description
-            if "attributes" in coord_description:
+
+            if "attributes" in coord_description and "dimensions" in coord_description["attributes"]:
                 coord_dims = coord_description["attributes"]["dimensions"].split(" ")
-            else:
+            elif "dimensions" in coord_description["parameters"]["attributes"]:
                 coord_dims = coord_description["parameters"]["attributes"]["dimensions"].split(" ")
+            elif "dimensions" in coord_description["parameters"]:
+                coord_dims = coord_description["parameters"]["dimensions"]
+            else:
+                raise KeyError("can not find dimensions attr")
 
             if self._is_coord(eov.dims, coord_dims):
                 coord_name = coord_description["short_name"]

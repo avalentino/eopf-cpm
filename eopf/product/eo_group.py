@@ -781,6 +781,22 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         return self._attrs
 
     @property
+    def data(self) -> Any:
+        from xarray import Dataset
+
+        data_vars = dict()
+        coords_vars = dict()
+        for var_name, var in self.variables:
+            data_vars[var_name] = var._data
+            for coord_name in var._data.coords:
+                if coord_name not in coords_vars:
+                    coords_vars[coord_name] = var._data.coords[coord_name]
+
+        ds = Dataset(data_vars=data_vars, coords=coords_vars, attrs=self.attrs)
+
+        return ds
+
+    @property
     def groups(self) -> Iterator[tuple[str, "EOGroup"]]:
         """Iterator over the sub EOGroup of this EOGroup"""
         from eopf.store.abstract import StorageStatus

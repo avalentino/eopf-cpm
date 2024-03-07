@@ -164,12 +164,17 @@ def test_browse_product(product):
 def test_get_getattr(product):
     assert product["measurements/group1"] is product.measurements.group1
     assert product["measurements/group1/variable_a"].path == product.measurements.group1.variable_a.path
+    product.measurements["/measurements/reflectances_60m/b01_60m"] = EOVariable("b01_60m")
+    assert product.b01_60m is product["/measurements/reflectances_60m/b01_60m"]
+    with pytest.raises(AttributeError):
+        product.b01_xm
     with pytest.raises(AttributeError):
         product.measurements.group1.variable_99
     with pytest.raises(AttributeError):
         product.measurements.groupz
     with pytest.raises(AttributeError):
         product.groupz
+
     with pytest.raises(AttributeError):
         product.variable_99
 

@@ -263,9 +263,11 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         return var_found
 
     def __getattr__(self, attr: str) -> "EOObject":
-        #
-        if "short_names" not in attr and attr in self:
-            return self[attr]
+        if "short_names" not in attr:
+            try:
+                return self[attr]
+            except KeyError as err:
+                raise AttributeError(attr) from err
         raise AttributeError(attr)
 
     def __contains__(self, key: Any) -> bool:

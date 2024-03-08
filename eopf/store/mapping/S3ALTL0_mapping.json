@@ -257,7 +257,11 @@
             "dimensions": [
                 "packet_number",
                 "max_data_length"
-            ]
+            ],
+            "rechunk": {
+                "packet_number": 11585,
+                "max_data_length": 11585
+            }
         },
         {
             "short_name": "fep",

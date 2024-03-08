@@ -2222,7 +2222,11 @@
                 "dimensions": [
                     "packet_total_number_hh",
                     "max_data_length_hh"
-                ]
+                ],
+                "rechunk": {
+                    "packet_total_number_hh": 11585,
+                    "max_data_length_hh": 7407
+                }
             }
         },
         {
@@ -2246,7 +2250,11 @@
                 "dimensions": [
                     "packet_total_number_hv",
                     "max_data_length_hv"
-                ]
+                ],
+                "rechunk": {
+                    "packet_total_number_hv": 11585,
+                    "max_data_length_hv": 7407
+                }
             }
         },
         {
@@ -2270,7 +2278,11 @@
                 "dimensions": [
                     "packet_total_number_vv",
                     "max_data_length_vv"
-                ]
+                ],
+                "rechunk": {
+                    "packet_total_number_vv": 11585,
+                    "max_data_length_vv": 7407
+                }
             }
         },
         {
@@ -2294,7 +2306,11 @@
                 "dimensions": [
                     "packet_total_number_vh",
                     "max_data_length_vh"
-                ]
+                ],
+                "rechunk": {
+                    "packet_total_number_vh": 11585,
+                    "max_data_length_vh": 7407
+                }
             }
         },
         {
@@ -4031,7 +4047,7 @@
         },
         {
             "short_name": "stac_discovery",
-            "target_path": "",
+            "target_path": "attrs:/:stac_discovery",
             "source_path": "",
             "item_format": "MemMapToAttrAccessor",
             "accessor_config": {
@@ -4045,7 +4061,7 @@
         },
         {
             "short_name": "stac_discovery",
-            "target_path": "",
+            "target_path": "attrs:/:stac_discovery2",
             "source_path": "manifest.safe",
             "item_format": "xmlmetadata",
             "accessor_config": {
@@ -4056,7 +4072,7 @@
         },
         {
             "short_name": "other_metadata",
-            "target_path": "",
+            "target_path": "attrs:/:other_metadata",
             "source_path": "manifest.safe",
             "item_format": "xmlmetadata",
             "accessor_config": {
@@ -4067,7 +4083,7 @@
         },
         {
             "short_name": "other_metadata",
-            "target_path": "",
+            "target_path": "attrs:/:other_metadata2",
             "source_path": "",
             "item_format": "MemMapToAttrAccessor",
             "accessor_config": {

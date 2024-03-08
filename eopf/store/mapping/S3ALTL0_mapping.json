@@ -252,15 +252,15 @@
                     "long_name": "user data packet",
                     "short_name": "user_data",
                     "dimensions": "packet_number max_data_length"
+                },
+                "dimensions": [
+                    "packet_number",
+                    "max_data_length"
+                ],
+                "rechunk": {
+                    "packet_number": 11585,
+                    "max_data_length": 11585
                 }
-            },
-            "dimensions": [
-                "packet_number",
-                "max_data_length"
-            ],
-            "rechunk": {
-                "packet_number": 11585,
-                "max_data_length": 11585
             }
         },
         {

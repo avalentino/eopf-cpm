@@ -256,7 +256,11 @@
                 "dimensions": [
                     "packet_number",
                     "max_data_length"
-                ]
+                ],
+                "rechunk": {
+                    "packet_number": 11585,
+                    "max_data_length": 11585
+                }
             }
         },
         {
@@ -342,7 +346,7 @@
         },
         {
             "short_name": "stac_discovery",
-            "target_path": "",
+            "target_path": "attrs:/:stac_discovery",
             "source_path": "xfdumanifest.xml",
             "item_format": "xmlmetadata",
             "accessor_config": {
@@ -353,7 +357,7 @@
         },
         {
             "short_name": "other_metadata",
-            "target_path": "",
+            "target_path": "attrs:/:other_metadata",
             "source_path": "",
             "item_format": "MemMapToAttrAccessor",
             "accessor_config": {
@@ -367,7 +371,7 @@
         },
         {
             "short_name": "other_metadata",
-            "target_path": "",
+            "target_path": "attrs:/:other_metadata2",
             "source_path": "xfdumanifest.xml",
             "item_format": "xmlmetadata",
             "accessor_config": {

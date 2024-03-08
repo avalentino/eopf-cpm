@@ -12,16 +12,31 @@ eopf-cpm provide a mechanism that allow users to convert legacy products to othe
 * :py:class:`~eopf.store.cog.EOCogStore` Class that can read / write COG products.
 * :py:class:`~eopf.store.netcdf.EONetCDFStore` Class that can read / write netCDF products.
 
-Converting a legacy product (safe format) into new Zarr format
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-.. code-block:: python
+Converting a local legacy product (safe format) into new Zarr format
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+** Conversion of a product stored locally:**
+
+We provide below an example of a S3B_OL_2_LFR product conversion from safe to zarr format:
+
+.. jupyter-execute::
+
+    import os
+    import os.path as osp
     from eopf.store.safe import EOSafeStore
     from eopf.store.zarr import EOZarrStore
     from eopf.store.conveniences import convert
-    safe_store = EOSafeStore('path/to/safe')
-    zarr_store = EOZarrStore('path/to/zarr')
-    convert(safe_store, zarr_store)
+
+    path_to_safe  = osp.abspath(os.path.join(os.getcwd(), 'docs', \
+    'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3'))
+    path_to_zarr = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr'))
+
+    if __name__ == '__main__':
+      safe_store = EOSafeStore(path_to_safe)
+      zarr_store = EOZarrStore(path_to_zarr)
+      convert(safe_store, zarr_store)
+
+|
 
 **Converting a legacy product stored in a s3 bucket (safe format) into new Zarr format:**
 

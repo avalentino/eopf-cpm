@@ -416,6 +416,8 @@ class EOSafeStore2(EOProductStore):
         # TBD to be removed after moving the attrs in parameters
         if "attributes" in eo_obj_description:
             attrs = eo_obj_description.pop("attributes")
+            if "parameters" not in eo_obj_description:
+                eo_obj_description["parameters"] = dict()
             eo_obj_description["parameters"]["attributes"] = attrs
 
         # TBD to be explicitly added in the mapping parameters
@@ -510,7 +512,7 @@ class EOSafeStore2(EOProductStore):
             else:
                 file_path = eo_obj_description["source_path"]
 
-            if self._mapping["recognition"]["product_type"] in ["S2MSIL1C", "S2MSIL2A"]:
+            if self._mapping["recognition"]["product_type"] in ["S2MSIL1C", "S2MSIL2A", "S1SSMOCN", "S1SIWOCN"]:
                 file_path = self.url.find(file_path)[0].path
             else:
                 file_path = self.url.path + "/" + file_path

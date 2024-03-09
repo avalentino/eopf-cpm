@@ -8380,7 +8380,7 @@
         },
         {
             "short_name": "stac_discovery",
-            "target_path": "",
+            "target_path": "attrs:/:stac_discovery",
             "source_path": "manifest.safe",
             "item_format": "xmlmetadata",
             "accessor_config": {
@@ -8390,7 +8390,7 @@
         },
         {
             "short_name": "other_metadata",
-            "target_path": "",
+            "target_path": "attrs:/:other_metadata",
             "source_path": "manifest.safe",
             "item_format": "xmlmetadata",
             "accessor_config": {

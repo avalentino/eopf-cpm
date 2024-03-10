@@ -1,10 +1,12 @@
 import configparser
 import enum
 import json
+import logging
 import os
 import warnings
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Mapping, Optional, Tuple
+from typing import Any, Callable, Dict, List, Mapping, Optional, Set, Tuple
+from warnings import warn
 
 import toml
 
@@ -12,7 +14,10 @@ from eopf.exceptions.errors import (
     InvalidConfigurationError,
     MissingConfigurationParameterError,
 )
-from eopf.exceptions.warnings import IgnoredConfigurationParameter
+from eopf.exceptions.warnings import (
+    AlreadyRegisteredConfigurationParameter,
+    IgnoredConfigurationParameter,
+)
 
 
 class ConfigFileType(enum.Enum):
@@ -27,6 +32,11 @@ class ConfigFileType(enum.Enum):
 
 DEFAULT_CFG_DIR: Path = Path(__file__).parent / "default"
 DEFAULT_CONFIG_FILE = os.path.join(DEFAULT_CFG_DIR, "eopf.toml")
+SUB_DICT_SEPARATOR = "__"
+
+
+def to_canonical(name: str) -> str:
+    return name.replace("-", "_").replace(".", SUB_DICT_SEPARATOR)
 
 
 class EOConfiguration:
@@ -36,19 +46,19 @@ class EOConfiguration:
      { logging : {level : "DEBUG" } will become logging__level = "DEBUG"
 
     To register a parameter :
-    EOPFConfiguration().register_requested_parameter("logging__level", default_value="DEBUG")
+    EOConfiguration().register_requested_parameter("logging__level", default_value="DEBUG")
 
     To load a file:
-    EOPFConfiguration().load_file("toto.toml")
+    EOConfiguration().load_file("toto.toml")
 
     To load a file:
-    EOPFConfiguration().load_file("toto.toml")
+    EOConfiguration().load_file("toto.toml")
 
     To check if a parameter has a value:
-    EOPFConfiguration().has_value("logging__level")
+    EOConfiguration().has_value("logging__level")
 
     To get the value of a parameter and throw is not register_requested_parameter:
-    EOPFConfiguration().get("logging__level",throws=True)
+    EOConfiguration().get("logging__level",throws=True)
 
     To reset all the configurations:
      conf.clear_loaded_configurations()
@@ -70,13 +80,13 @@ class EOConfiguration:
                 ConfigFileType.INI: self._load_ini,
                 ConfigFileType.JSON: self._load_json,
             }
-            self._secrets_file_list: List[str] = []
+            self._secrets_file_list: Set[str] = set()
             self._secrets: dict[str, dict[Any, Any]] = {}
-            self._param_list_available: List[str] = []
-            self._param_file_list: List[str] = []
-            self._registered_params: List[Tuple[str, Any, bool]] = []
-            self._param_list_requested_mandatory: List[str] = []
-            self._param_list_requested_optional: List[str] = []
+            self._param_list_available: Set[str] = set()
+            self._param_file_list: Set[str] = set()
+            self._registered_params: Dict[str, Tuple[str, Any, bool, Optional[str]]] = {}
+            self._param_list_requested_mandatory: Set[str] = set()
+            self._param_list_requested_optional: Set[str] = set()
             # Flag to validate correct singleton creation
             EOConfiguration._initialized = True
             # Load the default installed
@@ -142,7 +152,7 @@ class EOConfiguration:
             return self._secrets
 
     @property
-    def param_list_available(self) -> list[str]:
+    def param_list_available(self) -> Set[str]:
         """
         Get the list of all available parameters loaded in conf either from a file or from the user
 
@@ -153,7 +163,7 @@ class EOConfiguration:
         """
         return self._param_list_available
 
-    def mandatory_list(self, prefix: str = "") -> list[str]:
+    def mandatory_list(self, prefix: str = "") -> Set[str]:
         """
         Get the list of mandatory parameters registered
          Parameters
@@ -166,9 +176,9 @@ class EOConfiguration:
         The list of mandatory parameters for the suffix
 
         """
-        return [k for k in self._param_list_requested_mandatory if k.startswith(prefix)]
+        return set([k for k in self._param_list_requested_mandatory if k.startswith(prefix)])
 
-    def optional_list(self, prefix: str = "") -> list[str]:
+    def optional_list(self, prefix: str = "") -> Set[str]:
         """
         Get the list of optional parameters registered
         Parameters
@@ -180,7 +190,7 @@ class EOConfiguration:
         -------
         The list of mandatory parameters for the suffix
         """
-        return [k for k in self._param_list_requested_optional if k.startswith(prefix)]
+        return set([k for k in self._param_list_requested_optional if k.startswith(prefix)])
 
     def load_secret_file(self, config: str) -> None:
         """
@@ -212,6 +222,7 @@ class EOConfiguration:
         """
 
         try:
+            logging.debug(f"Registering EOConfig file : {config}")
             if config_type is not None:
                 self._loader[config_type](config, prefix)
             else:
@@ -223,7 +234,7 @@ class EOConfiguration:
                         found = True
                 if not found:
                     raise InvalidConfigurationError(f"No loader found for {config}")
-            self._param_file_list.append(config)
+            self._param_file_list.add(config)
         except Exception as e:
             raise InvalidConfigurationError(f"Error loading configuration file {config} : {e}")
         # Env always prevails
@@ -241,38 +252,67 @@ class EOConfiguration:
         ------
         None
         """
-        for config_value in entry_dict:
-            if isinstance(entry_dict[config_value], dict):
-                self.load_dict(entry_dict[config_value], prefix + config_value + "__")
+        for config_name in entry_dict:
+            if isinstance(entry_dict[config_name], dict):
+                self.load_dict(entry_dict[config_name], prefix + config_name + SUB_DICT_SEPARATOR)
             else:
-                canonical_name: str = prefix + config_value.replace("-", "_").replace(".", "__")
+                canonical_name: str = prefix + to_canonical(config_name)
                 if canonical_name.upper() in EOConfiguration._reserved_parameters:
                     warnings.warn(
                         f"{canonical_name} is a reserved name, behaviour is not guaranteed",
                         IgnoredConfigurationParameter,
                     )
-                setattr(self, canonical_name, entry_dict[config_value])
-                self._param_list_available.append(canonical_name)
+                # Actually register to the instance
+                setattr(self, canonical_name, entry_dict[config_name])
+                # If not already set before
+                if canonical_name not in self._param_list_available:
+                    self._param_list_available.add(canonical_name)
 
     def register_requested_parameter(
         self,
         name: str,
         default_value: Optional[Any] = None,
         param_is_optional: bool = False,
+        description: Optional[str] = None,
     ) -> None:
+        """
+
+        Parameters
+        ----------
+        name
+        default_value : default value to set if nobody provides this value
+        param_is_optional : optional or not ?
+
+        Returns
+        -------
+        Nothing
+        """
+        canonical_name = to_canonical(name)
+        if canonical_name in self._registered_params.keys():
+            warn(f"{canonical_name} have already been registered !!", AlreadyRegisteredConfigurationParameter)
+            self._param_list_requested_optional.discard(canonical_name)
+            self._param_list_requested_mandatory.discard(canonical_name)
+            self._param_list_available.discard(canonical_name)
+        param_tuple = (
+            canonical_name,
+            default_value,
+            param_is_optional or default_value is not None,
+            description,
+        )
         # Keep the track of user setting not to clean them at reset
-        if (name, default_value, param_is_optional) not in self._registered_params:
-            self._registered_params.append((name, default_value, param_is_optional))
+        self._registered_params[canonical_name] = param_tuple
         # No default values
         if default_value is None:
-            if param_is_optional:
-                self._param_list_requested_optional.append(name)
-            else:
-                self._param_list_requested_mandatory.append(name)
+            self._param_list_requested_optional.add(
+                canonical_name,
+            ) if param_is_optional else self._param_list_requested_mandatory.add(canonical_name)
         else:
-            self._param_list_requested_optional.append(name)
-            setattr(self, name.replace("-", "_").replace(".", "_"), default_value)
-            self._param_list_available.append(name.replace("-", "_"))
+            # params with default value are always considered optional
+            self._param_list_requested_optional.add(canonical_name)
+            # Happens that there is already a provider of this one, so don't overload
+            if not self.has_value(canonical_name):
+                setattr(self, canonical_name, default_value)
+                self._param_list_available.add(canonical_name)
 
     def has_value(self, param_name: str) -> bool:
         """
@@ -316,7 +356,7 @@ class EOConfiguration:
     def validate_mandatory_parameters(self, prefix: str = "", throws: bool = True) -> bool:
         """
         Validate that all the mandatory parameters with "prefix" have a value in the configuration
-        If throws==True will throw a MissingConfigurationParameter exception,
+        If throws==True will throw a Error exception,
         If not will simply return False
 
         Parameters
@@ -361,40 +401,46 @@ class EOConfiguration:
         -------
 
         """
-        self._param_list_available = []
-        self._param_file_list = []
-        self._param_list_requested_mandatory = []
-        self._param_list_requested_optional = []
-        for param_name, param_default_value, param_is_optional in self._registered_params:
-            self.register_requested_parameter(param_name, param_default_value, param_is_optional)
+        self._param_list_available = set()
+        self._param_file_list = set()
+        self._param_list_requested_mandatory = set()
+        self._param_list_requested_optional = set()
+        for param_name, param_default_value, param_is_optional, description in self._registered_params.values():
+            self.register_requested_parameter(param_name, param_default_value, param_is_optional, description)
 
-    def export_list_of_requested(self, filename: str) -> None:
+    def requested_params_description(self) -> Dict[str, Any]:
         """
-        Export the list of requested params to toml file
+        Export the list of requested params informations to dict
         Parameters
         ----------
-        filename : filename to export to in toml
 
         Returns
         -------
-
+        A dict with mandatory and optional sub element
         """
-        out_dict = {}
+        out_dict: Dict[str, Any] = {"mandatory": {}, "optional": {}}
         for var in self._param_list_requested_optional:
-            out_dict[var] = "optional"
+            tuple_value = self._registered_params[var]
+            out_dict["optional"][var] = {
+                "name": tuple_value[0],
+                "optional": tuple_value[2],
+                "default": tuple_value[1],
+                "description": tuple_value[3],
+            }
         for var in self._param_list_requested_mandatory:
-            out_dict[var] = "mandatory"
+            tuple_value = self._registered_params[var]
+            out_dict["mandatory"][var] = {
+                "name": tuple_value[0],
+                "optional": tuple_value[2],
+                "default": tuple_value[1],
+                "description": tuple_value[3],
+            }
 
-        with open(filename, "w") as toml_file:
-            toml.dump(out_dict, toml_file)
+        return out_dict
 
     def _load_environ(self) -> None:
         self.load_dict(
-            dict(
-                (env_var[5:].lower().replace("_", "-"), value)
-                for env_var, value in os.environ.items()
-                if env_var.startswith("EOPF_")
-            ),
+            dict((env_var[5:].lower(), value) for env_var, value in os.environ.items() if env_var.startswith("EOPF_")),
         )
 
     def _load_ini(self, filename: str, prefix: str = "") -> None:

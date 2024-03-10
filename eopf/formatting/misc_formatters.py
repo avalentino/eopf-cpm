@@ -4,7 +4,7 @@ from .abstract import EOAbstractFormatter
 
 
 class ToImageSize(EOAbstractFormatter):
-    """Silent Formatter used to read medata files"""
+    """Silent Formatter used to read metadata files"""
 
     # docstr-coverage: inherited
     name = "to_imageSize"
@@ -27,7 +27,7 @@ class ToImageSize(EOAbstractFormatter):
 
 
 class Text(EOAbstractFormatter):
-    """Silent Formatter used to read medata files"""
+    """Silent Formatter used to read metadata files"""
 
     # docstr-coverage: inherited
     name = "Text"

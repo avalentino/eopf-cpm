@@ -7,15 +7,7 @@ secret_detection:
 
 default:
   interruptible: true
-  # The CPM build environment image cannot be used for the first
-  # release of the EOPF CPM due to the circular dependency between the
-  # two project.
-  # Thus, for the first EOPF CPM Python 3.11 release the base EOPF
-  # Python build environment image is used.
-  # Once the EOPF CPM Python 3.11 package is present in
-  # the EOPF GitLab, the CPM build environment will rely on this
-  # version and can be reintroduced in the CI pipeline.
-  image: registry.eopf.copernicus.eu/sde/python-build-environment:feat-python-3-11
+  image: registry.eopf.copernicus.eu/sde/cpm-build-environment:latest
 
 stages:
 - test
@@ -144,7 +136,7 @@ unit-tests:
     - $REPORTS
     - .coverage
 
-integration-tests:
+integration-tests-s1:
   stage: test
   only:
   - schedules
@@ -156,14 +148,66 @@ integration-tests:
   - unit-tests
   script:
   - >-
-    python tests/data_retrieval.py
+    python tests/data_retrieval.py S1
   - >-
     python -m pytest
     --cov=${SOURCES}
     --cov-report=term-missing
     --cov-append
     --s3
+    -v tests/store/test_safe_store_mappings.py
     -m integration
+    -k "S1_ and not S2_ and not S3_" -v
+    --error-for-skips
+  coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+
+integration-tests-s2:
+  stage: test
+  only:
+  - schedules
+  before_script:
+  - pip install .[tests] .[notebook]
+  needs:
+  - unit-tests
+  dependencies:
+  - unit-tests
+  script:
+  - >-
+    python tests/data_retrieval.py S2
+  - >-
+    python -m pytest
+    --cov=${SOURCES}
+    --cov-report=term-missing
+    --cov-append
+    --s3
+    -v tests/store/test_safe_store_mappings.py
+    -m integration
+    -k "S2_ and not S1_ and not S3_" -v
+    --error-for-skips
+  coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+
+integration-tests-s3:
+  stage: test
+  only:
+  - schedules
+  before_script:
+  - pip install .[tests] .[notebook]
+  needs:
+  - unit-tests
+  dependencies:
+  - unit-tests
+  script:
+  - >-
+    python tests/data_retrieval.py S3
+  - >-
+    python -m pytest
+    --cov=${SOURCES}
+    --cov-report=term-missing
+    --cov-append
+    --s3
+    -v tests/store/test_safe_store_mappings.py
+    -m integration
+    -k "S3_ and not S1_ and not S2_" -v
     --error-for-skips
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
 
@@ -174,6 +218,7 @@ security:
   script:
     # Create JSON report
     # Do not make the job fail in case of errors. The second run will do that.
+    - pip freeze > requirements.txt
     - python -m bandit --configfile bandit.yml --exit-zero --format json --output vulnerability.json --recursive ${SOURCES}
 
     # Produce a human readable report.
@@ -186,9 +231,10 @@ security:
     when: always
     expire_in: 1h
     paths:
+      - requirements.txt
       - vulnerability.json
 
-deps-sec:
+deps-sec-safety:
   stage: test
   before_script:
     # Use the latest version of pip to avoid security warnings
@@ -197,6 +243,24 @@ deps-sec:
     - pip install .[security]
   script:
     - safety check --full-report
+  allow_failure: true
+
+# Data processor projects rely on trivy to detect security
+# vulnerabilities. To detect these as early as possible,
+# the same tool should also be used on the CPM,
+# to avoid any failures in the downstream (data processors)
+# CI pipelines.
+deps-sec-trivy:
+  stage: test
+  image:
+    name: aquasec/trivy:0.36.0
+    entrypoint: [""]
+  needs: [security]
+  dependencies:
+    - security
+  script:
+    # Report for user
+    - trivy fs --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed ./
   allow_failure: true
 
 docs-cov:
@@ -265,7 +329,7 @@ spell-check:
 # parallel.
 build-package:
   stage: build
-  needs: ["deps-sec"]
+  needs: ["deps-sec-safety"]
   script:
     - pip wheel --wheel-dir dist --no-deps .
   artifacts:
@@ -500,3 +564,17 @@ trigger-sde-cpm-build-env-pipeline:
     branch: main
   rules:
     - if: $CI_COMMIT_TAG
+
+# Convert all legacy products to zarr/cog/nc and upload them to cpm-output/eopf_temp_public/
+# when a new version of CPM is tagged
+# Need to split update in 2 jobs because conversion take too much time, one job is converting products
+# in NetCDF and the other one is converting products in zarr.
+# UPDATE : avoid converting in NETCDF because of recent modificatinos on conversion and new "fill_values"
+update-eopf-public-zarr:
+  stage: test
+  before_script:
+    - pip install .
+  script:
+    python scripts/update_eopf_public.py zarr
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"

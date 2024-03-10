@@ -1,9 +1,12 @@
-How to convert products using CPM
-=================================
+.. _convert:
 
-EOPF-CPM provide a mechanism that allow users to convert legacy products to other accepted stores.
 
-* :py:class:`~eopf.store.convert` Function that perform product conversion
+How to convert products using eopf-cpm ?
+========================================
+
+eopf-cpm provide a mechanism that allow users to convert legacy products to other accepted stores.
+
+* :py:class:`~eopf.store.conveniences.convert` Function that perform product conversion
 * :py:class:`~eopf.store.safe.EOSafeStore` Class that can read legacy SAFE products.
 * :py:class:`~eopf.store.zarr.EOZarrStore` Class that can read / write Zarr products.
 * :py:class:`~eopf.store.cog.EOCogStore` Class that can read / write COG products.
@@ -20,22 +23,26 @@ Converting a legacy product (safe format) into new Zarr format
     zarr_store = EOZarrStore('path/to/zarr')
     convert(safe_store, zarr_store)
 
-Converting a legacy product stored in a s3 bucket (safe format) into new Zarr format.
-In order to establish connection to an S3 bucket, the user must provide credentials in python-like structure. (Dictionary)
+**Converting a legacy product stored in a s3 bucket (safe format) into new Zarr format:**
+
+In order to establish connection to an S3 bucket, you must provide credentials in python-like structure. (Dictionary)
 Passing the structure to convert method is performed by ``source_kwargs`` and ``target_kwargs`` parameters, depending on usage.
-If both source / target interact with S3 bucket, than the structure must be passed for both as in example below.
+If both source / target interact with S3 bucket, both parameters must be filled as in example below.
 
 .. code-block:: python
 
-    S3_CONFIG = dict(key='public_key', secret='secret_key', client_kwargs=dict(endpoint_url='https://endpoint.com', region_name='ragion_name'))
+    S3_CONFIG = dict(key='public_key', secret='secret_key', client_kwargs=dict(endpoint_url='https://endpoint.com', region_name='region_name'))
     from eopf.store.safe import EOSafeStore
     from eopf.store.zarr import EOZarrStore
     from eopf.store.conveniences import convert
-    safe_store = EOSafeStore('s3::path/to/safe')
-    zarr_store = EOZarrStore('s3::path/to/zarr')
+    safe_store = EOSafeStore('s3:path/to/safe')
+    zarr_store = EOZarrStore('s3:path/to/zarr')
     convert(safe_store, zarr_store, source_kwargs=S3_CONFIG, target_kwargs=S3_CONFIG)
 
-Aside from connection credentials, user can define custom parameters for stores that write product.
+
+**Use custom store parameters:**
+
+Aside from connection credentials, you can define custom parameters for stores that write product.
 
 .. code-block:: python
 
@@ -43,11 +50,11 @@ Aside from connection credentials, user can define custom parameters for stores 
     from eopf.store.safe import EOSafeStore
     from eopf.store.zarr import EOZarrStore
     from eopf.store.conveniences import convert
-    safe_store = EOSafeStore('s3::path/to/safe')
-    zarr_store = EOZarrStore('s3::path/to/zarr')
-    convert(safe_store, zarr_store, target_kwargs=S3_CONFIG)
+    safe_store = EOSafeStore('s3:path/to/safe')
+    zarr_store = EOZarrStore('s3:path/to/zarr')
+    convert(safe_store, zarr_store, target_kwargs=target_store_config)
 
-By default EOPF-CPM use the following configurations for writing stores:
+By default, eopf-cpm use the following configurations for writing stores:
 
 EOZarrStore
 ~~~~~~~~~~~
@@ -55,10 +62,27 @@ EOZarrStore
  =================== ========== ==================================================================
   Parameter           Default    Options
  =================== ========== ==================================================================
-  dask_compression    ZSTD       BLOSCLZ, LZ4, LZ4HC, ZLIB, SNAPPY
+  dask_compression    ZSTD       ZSTD, BLOSCLZ, LZ4, LZ4HC, ZLIB, SNAPPY
   dask_comp_level     3          1-9
   dask_shuffle        2          NOSHUFFLE (0), SHUFFLE (1), BITSHUFFLE (2) or AUTOSHUFFLE (-1)
  =================== ========== ==================================================================
+
+The parameters mentioned above are used by the `numcodecs  <https://numcodecs.readthedocs.io/en/stable/>`_ library:
+it is a Python package providing buffer compression and transformation codecs for use in data storage and communication
+applications. Among these codecs, we use one called `Blosc  <https://numcodecs.readthedocs.io/en/stable/blosc.html>`_
+which allow to compress data using the Blosc meta-compressor.
+
+Parameters in the table above correspond to the parameters to provide to Blosc in order to apply compression
+(the names in brackets are the original parameter names in the Blosc library):
+
+- **dask_compression (cname):** name of the compression algorithm to use
+- **dask_comp_level (clevel):** compression level
+- **dask_shuffle (shuffle):** shuffle filter to use for compression. A shuffle filter allows to reorganize input data in different ways
+  (shuffle, bitshuffle,...) in order to to compress this data more efficiently (for more details, you can consult the
+  `Blosc2 presentation  <https://www.blosc.org/docs/Blosc2-Intro-PyData-Global-2021.pdf>`_)
+
+Please consult `Blosc  <https://numcodecs.readthedocs.io/en/stable/blosc.html>`_ to have the full list of possible values
+for each parameter.
 
 .. The parameters in the below tables need some special attention
    to not be considered misspellings. They are therefore excluded
@@ -77,19 +101,34 @@ EOCogStore
   Parameter          Default    Options
  ================== ========== ===================================================================
   cog_lock           False      True/False
-  cog_driver         cog        cog
   cog_predictor      YES        YES/NO
-  cog_compression    DEFLATE    NONE/LZW/JPEG/DEFLATE/ZSTD/WEBP/LERC/LERC_DEFLATE/LERC_ZSTD/LZMA
+  cog_compression    DEFLATE    NONE/LZW/JPEG/DEFLATE/ZSTD/WEBP/LERC/LERC_DEFLATE/
+                                LERC_ZSTD/LZMA
   cog_num_threads    ALL_CPUS   VALUE/ALL_CPUS
  ================== ========== ===================================================================
+
+The following parameters are described below (the names in brackets are the original parameter names in the cog library):
+
+- **cog_predictor (predictor):** Defaults to NO. Set the predictor for LZW, DEFLATE and ZSTD compression. If YES is specified,
+  then standard predictor (Predictor=2) is used for integer data type, and floating-point predictor (Predictor=3) for floating
+  point data type (in some circumstances, the standard predictor might perform better than the floating-point one on floating-point data).
+  STANDARD or FLOATING_POINT can also be used to select the precise algorithm wished.
+- **cog_compression (compress):** NONE/LZW/JPEG/DEFLATE/ZSTD/WEBP/LERC/LERC_DEFLATE/LERC_ZSTD/LZMA]: Defaults to LZW.
+  Set the compression to use. Defaults to LZW starting with GDAL 3.4 (default in previous version is NONE).
+- **cog_num_threads (num_threads):**  Enable multi-threaded compression by specifying the number of worker threads.
+  Default is compression in the main thread.
+
+Fore more details on each parameter, please consult: `Gdal COG documentation  <https://gdal.org/drivers/raster/cog.html>`_
 
 EONetCDFStore
 ~~~~~~~~~~~~~
 
- ===================== ============= =============
-  Parameter             Default       Options
- ===================== ============= =============
-  netcdf_compression    zlib(True)    True/False
-  netcdf_comp_level     4             1-9
-  netcdf_shuffle        YES           YES/NO
- ===================== ============= =============
+ ===================== ======================= =============
+  Parameter             Default                 Options
+ ===================== ======================= =============
+  netcdf_compression    True (default: zlib)    True/False
+  netcdf_comp_level     4                         1-9
+  netcdf_shuffle        YES                       YES/NO
+ ===================== ======================= =============
+
+Please consult the ``EOZarrStore`` section above to have more information on each of these parameters.

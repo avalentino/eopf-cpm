@@ -1,5 +1,6 @@
 from typing import Any, Optional, Type
 
+from eopf import EOGroup
 from eopf.product import EOProduct
 from eopf.store import EOProductStore
 
@@ -37,5 +38,5 @@ def init_product(
 
     # TODO : open the product ?
     for group_name in product.MANDATORY_FIELD:
-        product.add_group(group_name)
+        product[group_name] = EOGroup(group_name)
     return product

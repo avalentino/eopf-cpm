@@ -41,6 +41,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
 
     URL_VALIDITY_DESCRIPTION = ""
     PRODUCT_VALIDITY_DESCRIPTION = ""
+    EXTENSION = ""
 
     sep: str = "/"
     # attrs used for conveting form zarr to safe

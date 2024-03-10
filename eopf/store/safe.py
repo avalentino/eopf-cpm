@@ -80,7 +80,7 @@ class EOSafeStore(EOProductStore):
 
     URL_VALIDITY_DESCRIPTION = "Filename with .SAFE extension, .SEN3 extension, S2 L0 DS Pattern or S3 pattern"
     PRODUCT_VALIDITY_DESCRIPTION = "Folder with .SAFE extension, .SEN3 extension, S2 L0 DS Pattern or S3 pattern"
-
+    EXTENSION = ".SAFE"
     sep = "/"
     DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST: list[tuple[str, Callable[[EOObject, Any], EOObject]]] = [
         ("attributes", transformation_attributes),
@@ -690,8 +690,8 @@ class SafeMappingManager:
         self._open_kwargs = kwargs
         self._mode = mode
         for accessor, _accessor_config in self:
-            # FIXME Should probably check if the accessor is open intead of seting it to None
-            # FIXME when opeing fail, otherwise we can't reopen it later with another mode.
+            # FIXME Should probably check if the accessor is open instead of setting it to None
+            # FIXME when opening fail, otherwise we can't reopen it later with another mode.
             if accessor.status != AccessorStatus.OPEN:
                 accessor.open(mode, **_accessor_config, **kwargs)
         self._status = StorageStatus.OPEN
@@ -820,8 +820,13 @@ class SafeMappingManager:
                     parent_path, _ = upsplit_eo_path(file_path)
                     accessor_parent = self._fs_map_access.fs.sep.join([self._fs_map_access.root, parent_path])
                     self._fs_map_access.fs.makedirs(accessor_parent, exist_ok=True)
-
-                mapped_accessor = self._accessor_factory.get_accessor(accessor_file, item_format, **accessor_config)
+                try:
+                    mapped_accessor = self._accessor_factory.get_accessor(accessor_file, item_format, **accessor_config)
+                except TypeError as e:
+                    self.LOGGER.warn(
+                        f"Can't instanciate accessor for {accessor_file}, {item_format}, {accessor_config} : e",
+                    )
+                    raise e
             mapped_accessor.open(mode=self._mode, **accessor_config, **self._open_kwargs)
         except NotImplementedError:
             mapped_accessor = None
@@ -829,6 +834,7 @@ class SafeMappingManager:
             mapped_accessor = None
             if not accessor_optional:
                 raise fnf_error
+        self.LOGGER.debug(f"accessor_map[{accessor_id}][{accessor_config_id}] = ({mapped_accessor}, {accessor_config})")
         self._accessor_map[accessor_id][accessor_config_id] = (mapped_accessor, accessor_config)
         return mapped_accessor
 

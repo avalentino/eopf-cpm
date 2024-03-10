@@ -10,13 +10,11 @@ from pytest_lazyfixture import lazy_fixture
 
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import (
-    EOGroupExistError,
     EOObjectMultipleParentError,
     InvalidProductError,
     StoreNotDefinedError,
     StoreNotOpenError,
 )
-from eopf.exceptions.errors import EOPathError
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product
 from eopf.product.utils import upsplit_eo_path
@@ -70,41 +68,51 @@ def product() -> EOProduct:
     product._is_loaded = True
     with product.open(mode=OpeningMode.CREATE):
         print(product.store)
-        product.add_group(
+        product["measurements/group1"] = EOGroup(
             "measurements/group1",
             dims=("c1", "c2", "group2"),
         )
-        product.add_group("group0")
-        product.set_type("S2MSIL1C")
-        product.measurements["group1"].add_variable("variable_a")
+        product["group0"] = EOGroup("group0")
+        product.set_type("S02MSIL1C")
+        product.measurements["group1"]["variable_a"] = EOVariable("variable_a")
 
-        product["measurements/group1"].add_variable("group2/variable_b")
-        product["measurements/group1"]["group2"].add_variable(
+        product["measurements/group1/group2/variable_b"] = EOVariable("group2/variable_b")
+        product["measurements/group1"]["group2"]["/measurements/group1/group2/variable_c"] = EOVariable(
             "/measurements/group1/group2/variable_c",
             np.array([[1, 2, 3], [4, 5, 6]]),
-            dims=["c1", "c2"],
+            dims=("c1", "c2"),
         )
         product.measurements.group1.group2.assign_dims(["c1"])
 
-        product.measurements.add_variable("group3/variable_e", attrs={"long_name": "some long name"})
-        product.measurements.add_variable("group3/sgroup3/variable_f")
+        product.measurements["group3/variable_e"] = EOVariable(
+            "group3/variable_e",
+            attrs={"long_name": "some long name"},
+        )
+        product.measurements["group3/sgroup3/variable_f"] = EOVariable("group3/sgroup3/variable_f")
 
-        product.add_variable("measurements/group1/group2/variable_d", [[1, 2, 3, 4], [5, 7, 4, 8]])
+        product["measurements/group1/group2/variable_d"] = EOVariable(
+            "measurements/group1/group2/variable_d",
+            [[1, 2, 3, 4], [5, 7, 4, 8]],
+        )
 
-        product["measurements"]["group1"].add_group("group2b")
-        product.measurements["group1"].add_group("/measurements/group1/group2b/group3")
-        product.add_group("measurements/group1/group2b/group3b")
+        product["measurements"]["group1"]["group2b"] = EOGroup()
+        product.measurements["group1"]["/measurements/group1/group2b/group3"] = EOGroup(
+            "/measurements/group1/group2b/group3",
+        )
+        product["measurements/group1/group2b/group3b"] = EOGroup()
 
-        product.add_variable("coordinates/coord_a", data=[1], dims=["c1"])
-        product.add_variable("coordinates/coord_b", data=[1], dims=["c3"])
-        product.add_variable("coordinates/g1/coord_c", data=[1], dims=["c2"])
-        product.add_variable("coordinates/coord_d", data=[1], dims=["c2"])
-        product.attrs["properties"] = {
-            "start_datetime": "2021-01-01T01:01:01",
-            "end_datetime": "2021-01-01T01:01:01",
-            "platform": "S2B",
-            "sat:relative_orbit": 128,
-            "eopf:timeline": "NR",
+        product["coordinates/coord_a"] = EOVariable("coordinates/coord_a", data=[1], dims=("c1",))
+        product["coordinates/coord_b"] = EOVariable("coordinates/coord_b", data=[1], dims=("c3",))
+        product["coordinates/g1/coord_c"] = EOVariable("coordinates/g1/coord_c", data=[1], dims=("c2",))
+        product["coordinates/coord_d"] = EOVariable("coordinates/coord_d", data=[1], dims=("c2",))
+        product.attrs["stac_discovery"] = {
+            "properties": {
+                "start_datetime": "2021-01-01T01:01:01",
+                "end_datetime": "2021-01-01T01:01:01",
+                "platform": "S2B",
+                "sat:relative_orbit": 128,
+                "eopf:timeline": "NR",
+            },
         }
     return product
 
@@ -156,12 +164,17 @@ def test_browse_product(product):
 def test_get_getattr(product):
     assert product["measurements/group1"] is product.measurements.group1
     assert product["measurements/group1/variable_a"].path == product.measurements.group1.variable_a.path
+    product.measurements["/measurements/reflectances_60m/b01_60m"] = EOVariable("b01_60m")
+    assert product.b01_60m is product["/measurements/reflectances_60m/b01_60m"]
+    with pytest.raises(AttributeError):
+        product.b01_xm
     with pytest.raises(AttributeError):
         product.measurements.group1.variable_99
     with pytest.raises(AttributeError):
         product.measurements.groupz
     with pytest.raises(AttributeError):
         product.groupz
+
     with pytest.raises(AttributeError):
         product.variable_99
 
@@ -169,23 +182,28 @@ def test_get_getattr(product):
 @pytest.mark.unit
 def test_get_default_file_name_no_extension(product):
     print(product.get_default_file_name_no_extension())
-    assert product.get_default_file_name_no_extension().startswith("S2MSIL1C_20210101T010101_0000_B128_T")
+    assert product.get_default_file_name_no_extension().startswith("S02MSIL1C_20210101T010101_0000_B128_T")
 
 
 @pytest.mark.unit
 def test_invalids_add(product):
-    with pytest.raises(EOGroupExistError):
-        product.add_variable("measurements/group1/group2/variable_c")
-    with pytest.raises(EOGroupExistError):
-        product["measurements/group1/group2"].add_variable("variable_d")
-    with pytest.raises(EOGroupExistError):
-        product.add_group("measurements/group1/group2b")
-    with pytest.raises(EOGroupExistError):
-        product.measurements["group1"].add_group("group2b")
-    with pytest.raises(EOPathError):
-        product.add_variable("")
-    with pytest.raises(EOPathError):
-        product.add_group("")
+    with pytest.raises(KeyError):
+        product[""] = EOVariable("")
+    with pytest.raises(KeyError):
+        product[""] = EOGroup("")
+
+
+@pytest.mark.unit
+def test_deprecated_add(product):
+    product.add_variable("measurements/group1/group2/variable_foo")
+    product["measurements/group1/group2"].add_variable("variable_bar")
+    product.add_group("measurements/group1/group2bar")
+    product.measurements["group1"].add_group("group2barfoo")
+
+    assert "measurements/group1/group2/variable_foo" in product
+    assert "measurements/group1/group2/variable_bar" in product
+    assert "measurements/group1/group2bar" in product
+    assert "measurements/group1/group2barfoo" in product
 
 
 @pytest.mark.unit
@@ -217,8 +235,6 @@ def test_setitem(product):
     with pytest.raises(TypeError):
         EOGroup("group1b", None, variables=["a", "b"])
 
-    product["measurements/group1b/"] = EOGroup("group1b", None)
-
     group1c = EOGroup("group1c", None)
     with pytest.raises(InvalidProductError):
         group1c.product
@@ -239,7 +255,6 @@ def test_setitem(product):
     assert variable_v1.path == "/measurements/group1/variable_v1"
 
     product["/measurements/group1/variable_v2"] = EOVariable("variable_v1", None)
-    product["measurements/group1"]["variable_v3"] = EOVariable("variable_v3", None)
     product["measurements/group1"]["variable_v3"] = EOVariable("variable_v3", None)
     product["measurements/group1"]["/measurements/group1/variable_v4"] = EOVariable(
         "variable_v4",
@@ -266,8 +281,7 @@ def test_setitem(product):
         assert product[path].path == path
         assert product[path].product == product
         assert product[path].name == upsplit_eo_path(path)[1]
-    with pytest.raises(KeyError):
-        product["measurements/group1/group2/variable_b/sub/values"] = [1, 2, 3]
+    product["measurements/group1/group2/variable_b/sub/values"] = [1, 2, 3]
     assert np.array_equal(product["measurements/group1"]["variable_v5"], [1, 2])
 
 
@@ -294,8 +308,9 @@ def test_multipleparent_setitem(product):
         assert previous_name == in_var.name
 
     sub_test_var_multi_parent(var, product["measurements/group1"], "variable_v6")
+    product_bis["/measurements/group1/variable_v7"] = EOVariable()
     sub_test_var_multi_parent(
-        product_bis.add_variable("/measurements/group1/variable_v7"),
+        product_bis["/measurements/group1/variable_v7"],
         product["measurements/group1"],
         "variable_v7",
     )
@@ -424,7 +439,7 @@ def test_product_must_have_mandatory_group():
     assert not product.is_valid()
 
     for group in product.MANDATORY_FIELD:
-        product.add_group(group)
+        product[group] = EOGroup(group)
 
     product.validate()
     assert product.is_valid()
@@ -547,12 +562,14 @@ def test_hierarchy_html(product: EOProduct):
             "group0": {"dims": (), "attrs": {}, "coords": []},
             "dims": (),
             "attrs": {
-                "properties": {
-                    "start_datetime": "2021-01-01T01:01:01",
-                    "end_datetime": "2021-01-01T01:01:01",
-                    "platform": "S2B",
-                    "sat:relative_orbit": 128,
-                    "eopf:timeline": "NR",
+                "stac_discovery": {
+                    "properties": {
+                        "start_datetime": "2021-01-01T01:01:01",
+                        "end_datetime": "2021-01-01T01:01:01",
+                        "platform": "S2B",
+                        "sat:relative_orbit": 128,
+                        "eopf:timeline": "NR",
+                    },
                 },
             },
             "coords": [],
@@ -574,9 +591,9 @@ def test_eovariable_plot():
     coord2 = [100, 200, 300]
 
     prod = EOProduct("test")
-    prod.add_variable("coordinates/x", coord1, dims=("coord1",))
-    prod.add_variable("coordinates/y", coord2, dims=("coord2",))
-    prod.add_variable("measurements/var", data, dims=("coord1", "coord2"))
+    prod["coordinates/x"] = EOVariable("x", coord1, dims=("coord1",))
+    prod["coordinates/y"] = EOVariable("y", coord2, dims=("coord2",))
+    prod["measurements/var"] = EOVariable("var", data, dims=("coord1", "coord2"))
 
     with patch.object(xarray.DataArray, "plot", return_value=None) as mock_method:
         variable = prod["measurements/var"]
@@ -595,12 +612,12 @@ def test_group_to_product(product):
 @pytest.mark.parametrize(
     "mapping_filename, expected_invalid",
     [
-        #    (lazy_fixture("S1_IW_OCN_MAPPING"),2),
+        #    (lazy_fixture("S01SIWOCN_MAPPING"),2),
         # todo: temporary : until S2 mapping fix
-        (lazy_fixture("S2_MSIL1C_MAPPING"), 8),
-        (lazy_fixture("S3_OL_1_MAPPING"), 2),  # invalid for other_metadata, processing_history and stac_discovery
-        (lazy_fixture("S3_SL_1_RBT_MAPPING"), 3),
-        (lazy_fixture("S3_SY_2_SYN_MAPPING"), 2),
+        (lazy_fixture("S02MSIL1C_MAPPING"), 8),
+        (lazy_fixture("S03OLCEFR_MAPPING"), 2),  # invalid for other_metadata, processing_history and stac_discovery
+        (lazy_fixture("S03SLSRBT_MAPPING"), 3),
+        (lazy_fixture("S03SYNL2__MAPPING"), 2),
     ],
 )
 def test_short_name(product, mapping_filename, expected_invalid):
@@ -620,13 +637,15 @@ def test_short_name(product, mapping_filename, expected_invalid):
         assert short_name not in product
         if "/" in path.strip("/"):
             # can't add variable to top level
-            assert product.add_variable(short_name).path == path
+            product[short_name] = EOVariable()
+            assert product[short_name].path == path
             assert short_name in product
             assert product[short_name].path == path
-            with pytest.raises(EOGroupExistError):
-                assert product.add_group(short_name).path == path
+            product[short_name] = EOGroup()
+            assert product[short_name].path == path
             del product[short_name]
-        assert product.add_group(short_name).path.strip("/") == path.strip("/")
+        product[short_name] = EOGroup()
+        assert product[short_name].path.strip("/") == path.strip("/")
         del product[short_name]
         if "/" in path.strip("/"):
             product[short_name] = EOVariable()
@@ -637,20 +656,22 @@ def test_short_name(product, mapping_filename, expected_invalid):
 @pytest.fixture
 def indexable_eoproduct():
     product = init_product("product")
-    image = product.add_group("measurements/image")
+    product["measurements/image"] = EOGroup()
+    image_group = cast(EOGroup, product["measurements/image"])
+
     for i in map(lambda x: f"{x:02d}", range(20)):
-        image.add_variable(i, data=np.random.sample(size=(20, 20)))
+        image_group[i] = EOVariable(i, data=np.random.sample(size=(20, 20)))
     return product
 
 
 @pytest.fixture
 def indexable_geo_eoproduct():
     product = init_product("product")
-    image = product.add_group("measurements/image")
+    product["measurements/image"] = EOGroup()
     for i in map(lambda x: f"{x:02d}", range(20)):
-        image.add_variable(i, data=np.random.sample(size=(20, 20)))
-    product.coordinates.add_variable("lat", data=range(20))
-    product.coordinates.add_variable("lon", data=range(20))
+        product["measurements/image"][i] = EOVariable(i, data=np.random.sample(size=(20, 20)))
+    product.coordinates["lat"] = EOVariable("lat", data=range(20))
+    product.coordinates["lon"] = EOVariable("lon", data=range(20))
     return product
 
 
@@ -743,15 +764,15 @@ def test_indexing_and_filtering(
 )
 def test_determine_pixel_region(testdata_lat, testdata_lon, geo_region, expected):
     product = EOProduct("dummy")
-    product.add_group("measurements")
-    product.add_group("coordinates")
-    product.coordinates.add_variable("lat", testdata_lat, dims=testdata_lat.shape)
-    product.coordinates.add_variable("lon", testdata_lon, dims=testdata_lon.shape)
-    ref = product.measurements.add_variable(
+    product["measurements"] = EOGroup("measurements")
+    product["coordinates"] = EOGroup("coordinates")
+    product.coordinates["lat"] = EOVariable("lat", testdata_lat, dims=testdata_lat.shape)
+    product.coordinates["lon"] = EOVariable("lon", testdata_lon, dims=testdata_lon.shape)
+    ref = product.measurements["refl_1"] = EOVariable(
         "refl_1",
         np.arange(6 * 5).reshape((6, 5)),
         attrs={"coordinates": "lat lon"},
-        dims=[6, 5],
+        dims=(6, 5),
     )
     region = product.determine_pixel_region(ref, geo_region)
     assert region == expected

@@ -104,12 +104,14 @@ class EOObject(EOAbstract):
         if self.parent is None:
             warnings.warn("Coordinates can't be retrieved from an EOObject outside an EOProduct")
             return MappingProxyType({})
-        coordinate_product_group = self.product["coordinates"]
-        # Product has no coordinates group ?
-        if coordinate_product_group is None:
-            return MappingProxyType({})
-        coords_list = coordinate_product_group._find_by_dim(self.dims)
-        return MappingProxyType({coord.path: coord for coord in coords_list})
+        if "coordinates" in self.product:
+            coordinate_product_group = self.product["coordinates"]
+            # Product has no coordinates group ?
+            if coordinate_product_group is None:
+                return MappingProxyType({})
+            coords_list = coordinate_product_group._find_by_dim(self.dims)
+            return MappingProxyType({coord.path: coord for coord in coords_list})
+        return MappingProxyType({})
 
     @property
     def dims(self) -> tuple[str, ...]:

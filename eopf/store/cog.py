@@ -44,8 +44,9 @@ warnings.filterwarnings("ignore", category=rasterio.errors.NotGeoreferencedWarni
 
 @EOStoreFactory.register_store("cogs")
 class EOCogStore(EOProductStore):
-    URL_VALIDITY_DESCRIPTION = "filename with .cog or .cog.zip extension"
+    URL_VALIDITY_DESCRIPTION = "Folder with .cog or .cog.zip extension"
     PRODUCT_VALIDITY_DESCRIPTION = "Folder with .cog extension of file with .cog.zip extension"
+    EXTENSION = ".cog"
 
     # Wrapper class
     ATTRIBUTES_FILE_NAME = "attrs.json"
@@ -184,7 +185,7 @@ class EOCogStore(EOProductStore):
 class EOCogStoreCloud(EOProductStore):
     URL_VALIDITY_DESCRIPTION = "filename with .cog or .cog.zip extension"
     PRODUCT_VALIDITY_DESCRIPTION = "Folder with .cog extension of file with .cog.zip extension"
-
+    EXTENSION = ".cog"
     # Wrapper class
     ATTRIBUTES_FILE_NAME = "attrs.json"
 
@@ -486,7 +487,7 @@ class EOCogStoreLOCAL(EOProductStore):
 
     URL_VALIDITY_DESCRIPTION = "Local filename with .cog or .cog.zip extension"
     PRODUCT_VALIDITY_DESCRIPTION = "Local folder with .cog extension of file with .cog.zip extension"
-
+    EXTENSION = ".cog"
     sep = "/"
     attributes_file_name = "attrs.json"
 

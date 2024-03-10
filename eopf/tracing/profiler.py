@@ -1,10 +1,12 @@
 from cProfile import Profile
 from functools import wraps
+from pathlib import Path
 from pstats import Stats
-from typing import Any, Callable, Optional
+from typing import Any, Callable, Optional, Union
 
-from dask.distributed import Client, LocalCluster, performance_report
+from dask.distributed import performance_report
 
+from eopf.daskconfig import ClusterType, DaskContext
 from eopf.exceptions import DaskProfilerError, SingleThreadProfilerError
 from eopf.exceptions.warnings import DaskProfilerHtmlDisplayNotWorking
 
@@ -31,7 +33,7 @@ def _in_ipynb() -> bool:
 def dask_profiler(
     n_workers: int = 2,
     threads_per_worker: int = 2,
-    report_name: str = "dask-report.html",
+    report_name: Union[str, Path] = "dask-report.html",
     display_report: bool = True,
     enable: bool = True,
     mem_limit: str = "8GB",
@@ -95,22 +97,20 @@ def dask_profiler(
             try:
                 # start a dask cluster with given specification
                 if dask_specific_config:
-                    with LocalCluster(
-                        n_workers=n_workers,
-                        threads_per_worker=threads_per_worker,
-                        memory_limit=mem_limit,
-                    ) as cluster, Client(cluster) as client:
-                        # wrap the actual execution of dask function with perfomance monitoring
-                        with performance_report(filename=report_name):
-                            result = fn(*args, **kwargs)
+                    with DaskContext(
+                        cluster_type=ClusterType.LOCAL,
+                        cluster_config={
+                            "n_workers": n_workers,
+                            "threads_per_worker": threads_per_worker,
+                            "memory_limit": mem_limit,
+                        },
+                        performance_report_file=report_name,
+                    ):
+                        result = fn(*args, **kwargs)
                 else:
                     # wrap the actual execution of dask function with perfomance monitoring
                     with performance_report(filename=report_name):
                         result = fn(*args, **kwargs)
-
-                # close the client to avoid hogging ports
-                if dask_specific_config:
-                    client.close()
 
             except Exception as e:
                 raise DaskProfilerError(f"Exception encountered: {e}")
@@ -133,7 +133,11 @@ def dask_profiler(
     return wrap_outer
 
 
-def single_thread_profiler(report_name: Optional[str] = None, enable: bool = True, mem_limit: str = "8GB") -> Any:
+def single_thread_profiler(
+    report_name: Optional[Union[Path, str]] = None,
+    enable: bool = True,
+    mem_limit: str = "8GB",
+) -> Any:
     """Decorator function used to perform single threaded profiling (cProfile) on code running in dask
 
     Parameters
@@ -195,12 +199,15 @@ def single_thread_profiler(report_name: Optional[str] = None, enable: bool = Tru
 
             try:
                 # start a dask cluster with 1 worker and 1 thread
-                with LocalCluster(
-                    n_workers=1,
-                    processes=False,
-                    threads_per_worker=1,
-                    memory_limit=mem_limit,
-                ) as cluster, Client(cluster) as client:
+                with DaskContext(
+                    cluster_type=ClusterType.LOCAL,
+                    cluster_config={
+                        "n_workers": 1,
+                        "processes": False,
+                        "threads_per_worker": 1,
+                        "memory_limit": mem_limit,
+                    },
+                ):
                     # wrap the actual execution of dask function with perfomance monitoring
                     profiler = Profile()
                     profiler.enable()
@@ -212,9 +219,6 @@ def single_thread_profiler(report_name: Optional[str] = None, enable: bool = Tru
                     if report_name:
                         stats.dump_stats(report_name)
                     stats.print_stats()
-
-                    # close the client to avoid hogging ports
-                    client.close()
 
                     return stats
 

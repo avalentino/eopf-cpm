@@ -31,6 +31,7 @@ from eopf.accessor.abstract import AccessorStatus, EOAccessor
 from eopf.accessor.safe_accessor import SafeHierarchy
 from eopf.common import env_utils, file_utils
 from eopf.common.file_utils import AnyPath
+from eopf.daskconfig.dask_context_manager import ClusterType, DaskContext
 from eopf.exceptions import StoreNotOpenError
 from eopf.exceptions.errors import (
     EOSafeStoreInvalidPathError,
@@ -713,9 +714,6 @@ class XarrayStore(EOProductStore):
             self._write_eog(sub_group_path, sub_group)
 
     def __setitem__(self, __key: str, __value: EOObject) -> None:
-        from eopf.daskconfig.dask_cluster_type import ClusterType
-        from eopf.daskconfig.dask_context_manager import DaskContext
-
         self._delayed_list = list()
 
         if isinstance(__value, (EOGroup, EOProduct)):

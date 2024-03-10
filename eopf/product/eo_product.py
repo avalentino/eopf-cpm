@@ -15,6 +15,7 @@ from typing import (
 import numpy as np
 
 from eopf.common import date_utils, path_utils
+from eopf.common.constants import OpeningMode
 from eopf.exceptions import (
     InvalidProductError,
     ProductNotLoaded,
@@ -22,15 +23,13 @@ from eopf.exceptions import (
     StoreNotDefinedError,
     StoreNotOpenError,
 )
+from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
+from eopf.logging import EOLogging
+from eopf.product.eo_group import EOGroup
+from eopf.product.eo_variable import EOVariable
 from eopf.product.utils import is_absolute_eo_path, product_relative_path
+from eopf.store import EOProductStore, StorageStatus
 from eopf.store.mapping_factory import EOMappingFactory
-
-from ..common.constants import OpeningMode
-from ..exceptions.errors import ProductAlreadyOpened
-from ..exceptions.warnings import EOPFDeprecated, NoMappingFile
-from ..store import EOProductStore, StorageStatus
-from .eo_group import EOGroup
-from .eo_variable import EOVariable
 
 if TYPE_CHECKING:  # pragma: no cover
     from .eo_object import EOObject
@@ -85,6 +84,7 @@ class EOProduct(EOGroup):
         mapping_factory
         kwargs
         """
+        self._logger = EOLogging().get_logger("eopf.product.eoproduct")
         if mapping_factory is None:
             mapping_factory = EOMappingFactory(default_mappings=True)
         self._mapping_factory = mapping_factory
@@ -183,8 +183,9 @@ class EOProduct(EOGroup):
         **kwargs: Any
             extra kwargs to open the store
         """
-        if self._status == StorageStatus.OPEN:
-            raise ProductAlreadyOpened("Can't open an already opened product")
+        if self._status == StorageStatus.OPEN and self.store and mode is not OpeningMode.OPEN:
+            # We actually need to load the data references from the previous store
+            self.load()
 
         if storage_driver is not None:
             if url is not None:
@@ -201,8 +202,12 @@ class EOProduct(EOGroup):
         if mode in [OpeningMode.OPEN, OpeningMode.UPDATE]:
             attributes = self.store[""].attrs
             self.attrs.update(attributes)
-            if "properties" in attributes.keys() and "eopf:type" in attributes["properties"].keys():
-                self.set_type(attributes["properties"]["eopf:type"])
+            if (
+                "stac_discovery" in attributes.keys()
+                and "properties" in attributes["stac_discovery"].keys()
+                and "eopf:type" in attributes["stac_discovery"]["properties"].keys()
+            ):
+                self.set_type(attributes["stac_discovery"]["properties"]["eopf:type"])
             else:
                 self.set_type("")
         self._mode = mode
@@ -210,7 +215,7 @@ class EOProduct(EOGroup):
         return self
 
     def is_open(self) -> bool:
-        return self._status == StorageStatus.OPEN
+        return hasattr(self, "_status") and self._status == StorageStatus.OPEN
 
     def write(self) -> None:
         if self._mode in [OpeningMode.UPDATE, OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.APPEND]:
@@ -265,9 +270,11 @@ class EOProduct(EOGroup):
         product_type: str = self.product_type
         # get the properties attribute dict
         attributes_dict: dict[str, Any] = self.attrs
-        if "properties" not in attributes_dict:
-            raise StoreMissingAttr("Missing [properties] in attributes")
-        attributes_dict_properties = attributes_dict["properties"]
+        if "stac_discovery" not in attributes_dict:
+            raise StoreMissingAttr("Missing [stac_discovery] in attributes")
+        if "properties" not in attributes_dict["stac_discovery"]:
+            raise StoreMissingAttr("Missing [properties] in attributes[stac_discovery]")
+        attributes_dict_properties = attributes_dict["stac_discovery"]["properties"]
         for attrib in _req_attr_in_properties:
             if attrib not in attributes_dict_properties:
                 raise StoreMissingAttr(
@@ -329,7 +336,16 @@ class EOProduct(EOGroup):
                     _recursive_load([*level, sublevel])
             else:
                 # call compute of each eovariable
-                self[node_path] = self[node_path].compute()  # type: ignore
+                original_eo_object = self[node_path]
+                if isinstance(original_eo_object, EOVariable):
+                    self._logger.debug(
+                        f"Starting compute on {node_path} : {original_eo_object.shape} {original_eo_object.dtype}",
+                    )
+                    self[node_path] = original_eo_object.compute()
+                    self._logger.debug(
+                        f"Compute on {node_path} done:"
+                        f" {self[node_path].data.nbytes * 1.0 / (1024*1024)} MB storage",  # type: ignore
+                    )
 
         _recursive_load([""])
 
@@ -438,13 +454,29 @@ class EOProduct(EOGroup):
     def _is_root(self) -> "bool":
         return True
 
-    def _repr_html_(self) -> str:
+    def _repr_html_(self, prettier: bool = True) -> str:
+        """Returns the html representation of the current product displaying the tree.
+
+        Parameters
+        ----------
+        prettier: str
+            Flag for using SVG as label for each Product, Group, Variable, Attribute.
+        """
         if self.store is not None and self.store.status == StorageStatus.CLOSE:
             warnings.warn("store closed, it will be ignored in html repr")
 
         from eopf.product.rendering import renderer
 
-        return renderer("product.html", product=self)
+        css_file_path = "eopf/product/templates/static/css/style.css"
+
+        with open(css_file_path, "r") as css_file:
+            css_content = css_file.read()
+
+        css_str = f"<style>{css_content}</style>\n"
+        rendered_template = renderer("product.html", product=self, prettier=prettier)
+        final_str = css_str + rendered_template
+
+        return final_str
 
     def _subset(
         self,

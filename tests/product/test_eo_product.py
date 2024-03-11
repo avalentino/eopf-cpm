@@ -164,12 +164,17 @@ def test_browse_product(product):
 def test_get_getattr(product):
     assert product["measurements/group1"] is product.measurements.group1
     assert product["measurements/group1/variable_a"].path == product.measurements.group1.variable_a.path
+    product.measurements["/measurements/reflectances_60m/b01_60m"] = EOVariable("b01_60m")
+    assert product.b01_60m is product["/measurements/reflectances_60m/b01_60m"]
+    with pytest.raises(AttributeError):
+        product.b01_xm
     with pytest.raises(AttributeError):
         product.measurements.group1.variable_99
     with pytest.raises(AttributeError):
         product.measurements.groupz
     with pytest.raises(AttributeError):
         product.groupz
+
     with pytest.raises(AttributeError):
         product.variable_99
 
@@ -186,6 +191,19 @@ def test_invalids_add(product):
         product[""] = EOVariable("")
     with pytest.raises(KeyError):
         product[""] = EOGroup("")
+
+
+@pytest.mark.unit
+def test_deprecated_add(product):
+    product.add_variable("measurements/group1/group2/variable_foo")
+    product["measurements/group1/group2"].add_variable("variable_bar")
+    product.add_group("measurements/group1/group2bar")
+    product.measurements["group1"].add_group("group2barfoo")
+
+    assert "measurements/group1/group2/variable_foo" in product
+    assert "measurements/group1/group2/variable_bar" in product
+    assert "measurements/group1/group2bar" in product
+    assert "measurements/group1/group2barfoo" in product
 
 
 @pytest.mark.unit

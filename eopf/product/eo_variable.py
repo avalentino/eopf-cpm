@@ -984,6 +984,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         return str(self)
 
     def _repr_html_(self) -> str:
+        """Returns the html representation of the current variable displaying the tree."""
         from eopf.product.rendering import renderer
 
         return renderer("variable.html", variable=self)

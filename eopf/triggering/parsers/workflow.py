@@ -284,8 +284,18 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
                     unit = unit_class(processing_name)
                 except AttributeError:
                     return None, [f"Class {class_name} not found in module {module_name} for workflow"]
-            except ImportError:
-                return None, [f"Module {module_name} not found for workflow"]
+            except (
+                ImportError,
+                ModuleNotFoundError,
+                SyntaxError,
+                AttributeError,
+                PermissionError,
+                ValueError,
+                TypeError,
+                OSError,
+                NameError,
+            ) as e:
+                return None, [f"Error while importing module {module_name} : {type(e)} {e}"]
             # verify that the input list contains the mandatory elements
             if not all(i in inputs.keys() for i in unit.get_mandatory_input_list(**parameters)):
                 raise TriggerInvalidWorkflow(

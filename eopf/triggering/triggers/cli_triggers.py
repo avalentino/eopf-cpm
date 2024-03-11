@@ -1,4 +1,3 @@
-import json
 import urllib.parse as urlparser
 from typing import Any
 
@@ -131,7 +130,7 @@ class EORequestCLITrigger(EOPFPluginCommandCLI):
         server_info: str
             target server information, must start with scheme
         """
-        r = requests.post(url=server_info, json=json.dumps(yaml_data_file), timeout=60)
+        r = requests.post(url=server_info, json=yaml.safe_dump(yaml_data_file), timeout=60)
         click.echo(f"Server return status code {r.status_code} with content: {r.content}")
 
 

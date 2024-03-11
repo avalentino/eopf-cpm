@@ -11,6 +11,7 @@ from typing import (
     Union,
     cast,
 )
+from warnings import warn
 
 import dask
 import dask.array as da
@@ -32,11 +33,10 @@ from ..exceptions.errors import (
     MissingArgumentError,
 )
 from .eo_object import EOObject
+from .eo_variable import EOVariable
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_product import EOProduct
-
-    from .eo_variable import EOVariable
 
 
 class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
@@ -217,7 +217,14 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
     def __repr__(self) -> str:
         return f"[EOGroup]{hex(id(self))}"
 
-    def _repr_html_(self) -> str:  # pragma: no cover
+    def _repr_html_(self, prettier: bool = True) -> str:  # pragma: no cover
+        """Returns the html representation of the current group displaying the tree.
+
+        Parameters
+        ----------
+        prettier: str
+            Flag for using SVG as label for each Product, Group, Variable, Attribute.
+        """
         from eopf.store.abstract import StorageStatus
 
         if self.store is not None and self.store.status == StorageStatus.CLOSE:
@@ -225,7 +232,16 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
 
         from .rendering import renderer
 
-        return renderer("group.html", group=self)
+        css_file_path = "eopf/product/templates/static/css/style.css"
+
+        with open(css_file_path, "r") as css_file:
+            css_content = css_file.read()
+
+        css_str = f"<style>{css_content}</style>\n"
+        rendered_template = renderer("group.html", group=self, prettier=prettier)
+        final_str = css_str + rendered_template
+
+        return final_str
 
     def to_product(self) -> "EOProduct":
         """Convert this group to a product
@@ -247,8 +263,11 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         return var_found
 
     def __getattr__(self, attr: str) -> "EOObject":
-        if "short_names" not in attr and attr in self:
-            return self[attr]
+        if "short_names" not in attr:
+            try:
+                return self[attr]
+            except KeyError as err:
+                raise AttributeError(attr) from err
         raise AttributeError(attr)
 
     def __contains__(self, key: Any) -> bool:
@@ -399,6 +418,87 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         self._variables[name] = variable
 
         return variable
+
+    def add_group(
+        self,
+        name: str,
+        attrs: dict[str, Any] = {},
+        dims: tuple[str, ...] = tuple(),
+    ) -> "EOGroup":
+        """Construct and add an EOGroup to this container
+
+        If store is defined and open, the group is directly written by the store.
+        Coordinates should be register_requested_parameter in the given key-value pair format:
+        {"path/under/coordinates/group" : array_like}.
+        About dimension, if a value is a path under the coordinates group, the coordinates is automatically associated.
+
+        Parameters
+        ----------
+        name: str
+            name of the future group
+        attrs: dict[str, Any], optional
+            attributes to assign to the new group
+        dims: tuple[str, ...], optional
+            dimensions to assign
+
+        Returns
+        -------
+        EOGroup
+            newly created EOGroup
+
+        Raises
+        ------
+        EOObjectExistError
+            If an object already exist at this path.
+        """
+
+        warn(
+            "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
+            DeprecationWarning,
+        )
+        self[name] = EOGroup(attrs=attrs, dims=dims)
+
+        # We want the method of the subtype.
+        return cast(EOGroup, self[name])
+
+    def add_variable(self, name: str, data: Optional[Any] = None, **kwargs: Any) -> "EOVariable":
+        """Construct and add an EOVariable to this container.
+
+        If store is defined and open, the variable is directly written by the store.
+
+        Parameters
+        ----------
+        name: str
+            name of the future variable
+        data: any, optional
+            data to use for the variable, should be a type accepted by xarray.DataArray
+        **kwargs: any
+            extra arguments accepted by :obj:`eopf.product.EOVariable`
+
+        Returns
+        -------
+        EOVariable
+            newly created EOVariable
+
+        Raises
+        ------
+        EOObjectExistError
+            If an object already exist at this path.
+
+        See Also
+        --------
+        xarray.DataArray
+        """
+
+        warn(
+            "eoproduct.add_variable(name, ...) is deprecated. Use eoproduct[name] = EOVariable(...) instead",
+            DeprecationWarning,
+        )
+
+        self[name] = EOVariable(data=data, **kwargs)
+
+        # We want the method of the subtype.
+        return cast(EOVariable, self[name])
 
     def tree(self, interactive: bool = True, detailed: bool = False) -> None:
         """Display the hierarchy of the product.

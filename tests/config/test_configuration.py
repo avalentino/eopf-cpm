@@ -96,7 +96,7 @@ def test_load_secrets(SECRET_CONF_FILE):
 
 
 @pytest.mark.unit
-def test_export_list_of_requested(CONFIGURATION_FOLDER):
+def test_requested_params_description(CONFIGURATION_FOLDER):
     with mock.patch.dict(
         os.environ,
         {
@@ -105,15 +105,21 @@ def test_export_list_of_requested(CONFIGURATION_FOLDER):
     ):
         os.makedirs(CONFIGURATION_FOLDER, exist_ok=True)
         config = EOConfiguration()
-        config.register_requested_parameter("foo", "bar")
+        config.register_requested_parameter("foo", "bar", description="foobar")
         config.register_requested_parameter(
-            "foo",
-            param_is_optional=True,
+            "foo1",
+            param_is_optional=False,
         )  # in case the user wants to handle the missing case
         config.register_requested_parameter("foo1")
-        config.export_list_of_requested(os.path.join(CONFIGURATION_FOLDER, "eopf.toml"))
-        assert config.configuration_folder == CONFIGURATION_FOLDER
-        assert os.path.isfile(os.path.join(CONFIGURATION_FOLDER, "eopf.toml"))
+        description = config.requested_params_description()
+        assert len(description["optional"]) == 1
+        assert len(description["mandatory"]) == 1
+        assert description["optional"]["foo"] == {
+            "name": "foo",
+            "optional": True,
+            "default": "bar",
+            "description": "foobar",
+        }
         EOConfiguration.reset()
 
 

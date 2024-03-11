@@ -163,7 +163,9 @@ The payload data is a yaml file that follows the below pattern, the following ya
     # > dask_context : Dask context configuration, see eopf.daskconfig.dask_context_manager
     dask_context: # Optional
       # on of ClusterType
-      cluster_type: local
+      cluster_type: local # Optional but if not available "address" is mandatory
+      # Direct address of the cluster for address cluster type or no cluster at all
+      address : http://scheduler
       # All these parameters will be directly given to the dask cluster constructor for example LocalCluster
       cluster_config:
         n_workers : 6

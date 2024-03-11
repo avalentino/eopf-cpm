@@ -21,7 +21,7 @@ class ClusterType(Enum):
     SLURM = "slurm"
     YARN = "yarn"
     GATEWAY = "gateway"
-    STR = "str"
+    ADDRESS = "address"
     CUSTOM = "custom"
 
 
@@ -38,7 +38,7 @@ class DaskContext:
 
     Parameters
     ----------
-    cluster_type: type of cluster use
+    cluster_type: type of cluster to use
         can be one of:
 
             * **None**: don't create a new cluster, just connect to one
@@ -52,12 +52,12 @@ class DaskContext:
             * **slurm**: configure a :py:class:`~dask_jobqueue.SLURMCluster`
             * **yarn**: configure a :py:class:`~dask_yarn.YarnCluster`
             * **gateway**: configure a :py:class:`~dask_gateway.GatewayCluster`
-            * **str**: to pass simple cluster address
+            * **address**: to pass simple cluster address in the addr parameter
             * **custom**: to use Custom cluster class specified by following element in **cluster_config** element.
 
                 - **module**: python path to module containing custom cluster
                 - **cluster**: cluster class name
-    addr: str
+    address: str
         only for **str** cluster_type, specified cluster address to join.
     cluster_config: dict
         key value pairs of parameters to give to the cluster constructor
@@ -70,7 +70,7 @@ class DaskContext:
     def __init__(
         self,
         cluster_type: Optional[ClusterType] = None,
-        addr: Optional[Any] = None,
+        address: Optional[str] = None,
         cluster_config: Optional[dict[str, Any]] = None,
         client_config: Optional[dict[str, Any]] = None,
         performance_report_file: Optional[Union[str, Path]] = None,
@@ -165,13 +165,17 @@ class DaskContext:
                 raise PackageNotFoundError("Package dask_yarn should be installed.")
         elif cluster_type == ClusterType.GATEWAY:
             self._setup_gateway_cluster()
-        elif cluster_type == ClusterType.STR:
-            cluster = addr
-            self._cluster = cluster
+        elif cluster_type == ClusterType.ADDRESS:
+            if address is None:
+                raise TriggeringConfigurationError("addr parameter is mandatory for STR cluster connexion")
+            if "address" not in self._client_config:
+                self._client_config["address"] = address
         elif cluster_type == ClusterType.CUSTOM:
             self._setup_custom_cluster()
         elif cluster_type is None:
-            pass
+            # No cluster type provided but an address is given
+            if address is not None and "address" not in self._client_config:
+                self._client_config["address"] = address
         else:
             raise TriggeringConfigurationError("Unhandled dask context configuration")
         self._logger.info(f"DASK Cluster : {str(self._cluster)}")
@@ -227,10 +231,10 @@ class DaskContext:
             raise PackageNotFoundError("Package dask_gateway should be installed.")
 
     def __del__(self) -> None:
-        if self._cluster is not None:
-            self._cluster.close()
         if self._client is not None:
             self._client.close()
+        if self._cluster is not None:
+            self._cluster.close()
         self._cluster = None
         self._client = None
         self._performance_report = None

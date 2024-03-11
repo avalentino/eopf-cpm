@@ -246,7 +246,8 @@ For example, with the following lines in Python code, the requested parameter ``
    EOConfiguration().register_requested_parameter(
        name = "radiometric_correction__band_name",
        default_value = None,
-       param_is_optional = False
+       param_is_optional = False,
+        description = "Band used for the radiometric correction"
    )
 
 Thus, before executing the critical code (for example the part of the processor that needs this specific parameter), one can verify that
@@ -285,14 +286,12 @@ and :
 Exporting the list of requested parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The list of requested mandatory and optional configuration parameters can be exported to a ``.toml`` file :
+The list of requested mandatory and optional configuration parameters can be exported to a dictionary :
 
 
 .. jupyter-execute::
 
-   path_to_export = os.path.join(os.getcwd(), 'docs', 'build', "my_eopf_config_param_list.toml")
-
-   EOConfiguration().export_list_of_requested(path_to_export)
+   EOConfiguration().requested_params_description()
 
 
 Clear the eopf-cpm configuration

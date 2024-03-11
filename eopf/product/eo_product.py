@@ -246,6 +246,14 @@ class EOProduct(EOGroup):
                 self.store.close()
             self._status = StorageStatus.CLOSE
 
+    def add_group(self, name: str, attrs: dict[str, Any] = {}, dims: tuple[str, ...] = tuple()) -> "EOGroup":
+        key = self.short_names.get(name, name)
+        return super().add_group(key, attrs, dims)
+
+    def add_variable(self, name: str, data: Optional[Any] = None, **kwargs: Any) -> "EOVariable":
+        key = self.short_names.get(name, name)
+        return super().add_variable(key, data, **kwargs)
+
     def get_default_file_name_no_extension(self) -> str:
         """
         get the default filename using the convention :
@@ -453,13 +461,29 @@ class EOProduct(EOGroup):
     def _is_root(self) -> "bool":
         return True
 
-    def _repr_html_(self) -> str:
+    def _repr_html_(self, prettier: bool = True) -> str:
+        """Returns the html representation of the current product displaying the tree.
+
+        Parameters
+        ----------
+        prettier: str
+            Flag for using SVG as label for each Product, Group, Variable, Attribute.
+        """
         if self.store is not None and self.store.status == StorageStatus.CLOSE:
             warnings.warn("store closed, it will be ignored in html repr")
 
         from eopf.product.rendering import renderer
 
-        return renderer("product.html", product=self)
+        css_file_path = "eopf/product/templates/static/css/style.css"
+
+        with open(css_file_path, "r") as css_file:
+            css_content = css_file.read()
+
+        css_str = f"<style>{css_content}</style>\n"
+        rendered_template = renderer("product.html", product=self, prettier=prettier)
+        final_str = css_str + rendered_template
+
+        return final_str
 
     def _subset(
         self,

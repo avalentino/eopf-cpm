@@ -2,12 +2,12 @@
 """
 
 import asyncio
+import importlib
 from abc import ABC, abstractmethod
 from functools import wraps
 from typing import Any, Callable, Coroutine, Optional
 
 import click
-import pkg_resources
 
 
 class EOPFPluginCommandCLI(ABC, click.Command):
@@ -124,12 +124,12 @@ class EOPFCLI(click.MultiCommand):
     """
 
     def list_commands(self, ctx: click.Context) -> list[str]:
-        return sorted(entry.name for entry in pkg_resources.iter_entry_points("eopf.cli"))
+        return sorted(resource.name for resource in importlib.metadata.entry_points(group="eopf.cli"))
 
     def get_command(self, ctx: click.Context, cmd_name: str) -> Optional[click.Command]:
         cmd = None
-        for entry in pkg_resources.iter_entry_points("eopf.cli", cmd_name):
-            cmd = entry.load()()
+        for resource in importlib.metadata.entry_points(group="eopf.cli", name=cmd_name):
+            cmd = resource.load()()
         return cmd
 
 

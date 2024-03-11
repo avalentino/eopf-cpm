@@ -1,9 +1,8 @@
 import copy
+import importlib
 import re
 from pathlib import Path
 from typing import Any, Dict, Optional
-
-import pkg_resources
 
 from eopf.common import file_utils
 from eopf.config.config import EOConfiguration
@@ -40,13 +39,13 @@ class EOMappingFactory:
         except (MissingConfigurationParameterError, EOQCConfigFactoryNoDefaultConfiguration):
             # mapping has not been provided in configuration
             pass
-
-        for resource in pkg_resources.iter_entry_points("eopf.store.mapping_folder"):
-            module, _, folder = resource.module_name.rpartition(".")
-            path_directory = Path(pkg_resources.resource_filename(module, folder))
-            for mapping_path in path_directory.glob("*.json"):
-                self._register_mapping_internal(str(mapping_path))
-
+        for resource in importlib.metadata.entry_points(group="eopf.store.mapping_folder"):
+            resources_path_dir = importlib.resources.files(resource.value)
+            for mapping_file in resources_path_dir.iterdir():
+                if mapping_file.is_file():
+                    with importlib.resources.as_file(mapping_file) as file:
+                        if file.suffix == ".json":
+                            self._register_mapping_internal(str(file))
         self._verify_mappings()
 
     def get_mapping(self, file_path: Optional[str] = None, product_type: Optional[str] = None) -> dict[str, Any]:

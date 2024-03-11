@@ -513,7 +513,7 @@ class EOSafeStore2(EOProductStore):
             else:
                 file_path = eo_obj_description["source_path"]
 
-            if self._mapping["recognition"]["product_type"] in ["S2MSIL1C", "S2MSIL2A", "S1SSMOCN", "S1SIWOCN"]:
+            if self._mapping["recognition"]["product_type"] in ["S02MSIL1C", "S02MSIL2A", "S01SSMOCN", "S01SIWOCN"]:
                 file_path = self.url.find(file_path)[0].path
             else:
                 file_path = self.url.path + "/" + file_path

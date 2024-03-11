@@ -20,6 +20,17 @@ It is providing features such as:
 - Logging and tracing tools.
 - Processors triggering and workflows definition.
 
+You can find below the roadmap with incoming improvements of eopf-cpm:
+
+.. figure:: _static/roadmap_cpm.png
+    :width: 1000
+    :height: 600
+    :align: center
+    :alt: eopf.product module
+
+    eopf-cpm roadmap
+
+
 Table of contents
 =================
 .. toctree::

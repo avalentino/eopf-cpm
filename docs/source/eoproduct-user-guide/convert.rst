@@ -15,7 +15,7 @@ eopf-cpm provide a mechanism that allow users to convert legacy products to othe
 Converting a local legacy product (safe format) into new Zarr format
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-** Conversion of a product stored locally:**
+**Conversion of a product stored locally:**
 
 We provide below an example of a S3B_OL_2_LFR product conversion from safe to zarr format:
 
@@ -26,47 +26,75 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
     from eopf.store.safe import EOSafeStore
     from eopf.store.zarr import EOZarrStore
     from eopf.store.conveniences import convert
+    from eopf.common.constants import OpeningMode
 
     path_to_safe  = osp.abspath(os.path.join(os.getcwd(), 'docs', \
     'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3'))
     path_to_zarr = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr'))
+    target_store_config = dict(mode=OpeningMode.CREATE_OVERWRITE) # Add this parameter to overwrite the output of the conversion
 
-    if __name__ == '__main__':
-      safe_store = EOSafeStore(path_to_safe)
-      zarr_store = EOZarrStore(path_to_zarr)
-      convert(safe_store, zarr_store)
+    # Apply conversion
+    safe_store = EOSafeStore(path_to_safe)
+    zarr_store = EOZarrStore(path_to_zarr)
+    convert(safe_store, zarr_store, target_kwargs=target_store_config)
 
 |
 
 **Converting a legacy product stored in a s3 bucket (safe format) into new Zarr format:**
 
 In order to establish connection to an S3 bucket, you must provide credentials in python-like structure. (Dictionary)
-Passing the structure to convert method is performed by ``source_kwargs`` and ``target_kwargs`` parameters, depending on usage.
+Passing the structure to convert method is performed by ``source_kwargs`` (if the source path is an s3 bucket) and
+``target_kwargs`` (if the target path is an s3 bucket) parameters, depending on usage.
 If both source / target interact with S3 bucket, both parameters must be filled as in example below.
 
-.. code-block:: python
+.. note::
 
-    S3_CONFIG = dict(key='public_key', secret='secret_key', client_kwargs=dict(endpoint_url='https://endpoint.com', region_name='region_name'))
-    from eopf.store.safe import EOSafeStore
-    from eopf.store.zarr import EOZarrStore
-    from eopf.store.conveniences import convert
-    safe_store = EOSafeStore('s3:path/to/safe')
-    zarr_store = EOZarrStore('s3:path/to/zarr')
-    convert(safe_store, zarr_store, source_kwargs=S3_CONFIG, target_kwargs=S3_CONFIG)
+   If your source file is a zip file, you have to add the ``zip::`` prefix before your path, for example:
+
+   - For a local path, use: ``zip::/path/to/your/local/file.zip``
+   - For a path on an s3 bucket, here is an example: ``zip::s3://eopf-public/S1SEWRAW_20230103T225516_0038_A003_T950.zarr.zip``
+
+.. jupyter-execute::
+
+    # EDIT WITH YOUR PATHS
+    path_to_safe = "zip::s3://cpm-input/cpm/unit_test_data/" \
+    "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip"
+    path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zarr')
+
+    # DEFINE CONFIGURATION TO ACCESS DATA FROM YOUR S3 BUCCKET
+    S3_CONFIG = {
+        "key": os.environ.get("S3_KEY"), # EDIT WITH YOUR S3 KEY
+        "secret": os.environ.get("S3_SECRET"), # EDIT WITH YOUR S3 SECRET KEY
+        "client_kwargs": { "endpoint_url": "https://s3.sbg.perf.cloud.ovh.net/", "region_name": "sbg"} # EDIT WITH YOUR CLIENT_KWARGS
+    }
+
+    # Apply conversion
+    safe_store = EOSafeStore(path_to_safe)
+    zarr_store = EOZarrStore(path_to_zarr)
+    convert(safe_store, zarr_store, source_kwargs={'storage_options':S3_CONFIG})
 
 
 **Use custom store parameters:**
 
 Aside from connection credentials, you can define custom parameters for stores that write product.
 
-.. code-block:: python
+.. jupyter-execute::
 
-    target_store_config = dict(dask_compression='algorithm', dask_comp_level='level', dask_shuffle='shuffle')
-    from eopf.store.safe import EOSafeStore
-    from eopf.store.zarr import EOZarrStore
-    from eopf.store.conveniences import convert
-    safe_store = EOSafeStore('s3:path/to/safe')
-    zarr_store = EOZarrStore('s3:path/to/zarr')
+    path_to_safe  = osp.abspath(os.path.join(os.getcwd(), 'docs', \
+        'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3'))
+    path_to_zarr = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr'))
+
+    # ADD YOUR CUSTOM CONFIGURATION
+    target_store_config = dict(
+        mode=OpeningMode.CREATE_OVERWRITE,
+        dask_compression='algorithm',
+        dask_comp_level='level',
+        dask_shuffle='shuffle'
+        )
+
+    # Apply conversion
+    safe_store = EOSafeStore(path_to_safe)
+    zarr_store = EOZarrStore(path_to_zarr)
     convert(safe_store, zarr_store, target_kwargs=target_store_config)
 
 By default, eopf-cpm use the following configurations for writing stores:

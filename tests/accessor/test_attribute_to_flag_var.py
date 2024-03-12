@@ -57,7 +57,7 @@ def test_fromattributestovar_accessor_errors():
     with pytest.raises(AccessorNotOpenError):
         len(store)
     with pytest.raises(AccessorNotOpenError):
-        store._extract_data("value")
+        _ = store["value"]
 
 
 @pytest.mark.unit

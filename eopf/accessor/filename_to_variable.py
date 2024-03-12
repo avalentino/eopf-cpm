@@ -1,14 +1,8 @@
 import datetime
 import re
-from glob import glob
-from pathlib import Path
-from typing import TYPE_CHECKING, Any, Iterator, MutableMapping, NamedTuple, Optional
-
-import fsspec
+from typing import TYPE_CHECKING, Any, Iterator, MutableMapping, NamedTuple
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
-from eopf.common.constants import OpeningMode
-from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import AccessorInvalidRequestError
 from eopf.product.eo_variable import EOVariable
 
@@ -55,36 +49,17 @@ class FilePart(NamedTuple):
 class FilenameToVariableAccessor(EOAccessor):
     """Convert Filename in measurement of legacy product to a specific variable"""
 
-    _fsmap: Optional[fsspec.FSMap] = None
-
-    def open(
-        self,
-        mode: OpeningMode = OpeningMode.OPEN,
-        storage_options: dict[str, Any] = {},
-        **kwargs: Any,
-    ) -> "EOAccessor":
-        super().open(mode, **kwargs)
-        self._fsmap = fsspec.get_mapper(self.url, **storage_options)
-        return self
-
-    def close(self) -> None:
-        super().close()
-        self._fsmap = None
-
     def __getitem__(self, key: str) -> "EOObject":
         self.check_node(key)
 
-        files = (f.rpartition("/")[-1] for f in self._fsmap.keys())  # type: ignore[union-attr]
-        files_infos = map(FilePart.from_string, files)
-        data = [d.value for d in sorted(files_infos, key=lambda x: x.start_time)]
+        target = self.url / key
+        files_infos = [(f, FilePart.from_string(f.basename)) for f in target.ls()]
+        data = [d[0].cat() for d in sorted(files_infos, key=lambda x: x[1].start_time)]
         dim = len(data)
         return EOVariable(data=data, dims=(str(dim),))
 
     def __len__(self) -> int:
         return 0
-
-    def __delitem__(self, key: str) -> None:
-        raise NotImplementedError()
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
         raise NotImplementedError()
@@ -102,9 +77,9 @@ class FilenameToVariableAccessor(EOAccessor):
         return True
 
     def check_node(self, path: str) -> None:
-        if self._fsmap is None:
-            raise AccessorNotOpenError()
-        if path not in ["", self._fsmap.fs.sep]:
+        self.check_is_opened()
+        target = self.url / path
+        if not target.isdir():
             raise AccessorInvalidRequestError(f"No {path} available in {self.url}")
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
@@ -115,49 +90,30 @@ class FilenameToVariableAccessor(EOAccessor):
 class PathToAttrAccessor(EOAccessor):
     """Return granule name of S2 L0 products"""
 
-    _fsmap: Optional[fsspec.FSMap] = None
-
-    def __init__(self, url: str):
-        super().__init__(url)
-
-    def open(
-        self,
-        mode: OpeningMode = OpeningMode.OPEN,
-        storage_options: dict[str, Any] = {},
-        **kwargs: Any,
-    ) -> "EOAccessor":
-        super().open(mode, **kwargs)
-        self._fsmap = fsspec.get_mapper(self.url, **storage_options)
-        return self
-
-    def close(self) -> None:
-        super().close()
-        self._fsmap = None
-
     def __getitem__(self, key: str) -> "EOObject":
         from eopf.product import EOGroup
 
         self._check_node(key)
 
-        if "GRANULE" in self.url:
+        paths_found = sorted(self.url.glob(key))
+        if len(paths_found) == 0:
+            raise FileNotFoundError(f"No files found in {self.url}/{key}")
+
+        path_obj = paths_found[0]
+
+        if "GRANULE" in path_obj.path:
             # sentinel 2 granule folder
             group_name = "granule"
-        elif "DATASTRIP" in self.url:
+        elif "DATASTRIP" in path_obj.path:
             # sentinel 2 datastrip folder
             group_name = "datastrip"
-        elif "measurement" in self.url:
+        elif "measurement" in path_obj.path:
             # sentinel 1 level 2 measurement dataset
             group_name = "dataset"
         else:
-            raise KeyError(f"No group found for {self.url}")
+            raise KeyError(f"No group found for {path_obj!r}")
 
-        if len(glob(self.url)) == 0:
-            raise FileNotFoundError(f"No files found in {self.url}")
-        path_name = str(Path(sorted(glob(self.url))[0]).name)
-        return EOGroup(group_name, attrs={group_name: path_name})
-
-    def __delitem__(self, key: str) -> None:
-        raise NotImplementedError()
+        return EOGroup(group_name, attrs={group_name: path_obj.basename})
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
         raise NotImplementedError()
@@ -178,9 +134,8 @@ class PathToAttrAccessor(EOAccessor):
         return True
 
     def _check_node(self, path: str) -> None:
-        if self._fsmap is None:
-            raise AccessorNotOpenError()
-        if path not in ["", self._fsmap.fs.sep]:
+        self.check_is_opened()
+        if path not in ["", self.url.sep]:
             raise AccessorInvalidRequestError(f"No {path} available in {self.url}")
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:

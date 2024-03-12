@@ -35,9 +35,9 @@ If both source / target interact with S3 bucket, both parameters must be filled 
     from eopf.store.safe import EOSafeStore
     from eopf.store.zarr import EOZarrStore
     from eopf.store.conveniences import convert
-    safe_store = EOSafeStore('s3:path/to/safe')
-    zarr_store = EOZarrStore('s3:path/to/zarr')
-    convert(safe_store, zarr_store, source_kwargs=S3_CONFIG, target_kwargs=S3_CONFIG)
+    safe_store = EOSafeStore('s3:path/to/safe', storage_options=S3_CONFIG)
+    zarr_store = EOZarrStore('s3:path/to/zarr', storage_options=S3_CONFIG)
+    convert(safe_store, zarr_store)
 
 
 **Use custom store parameters:**

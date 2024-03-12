@@ -372,11 +372,9 @@ a new EOProduct:
     # Create and then open a new EOProduct based on your mapping file and your custom accessor
     product = eopf.EOProduct(
     "test",
-    storage_driver=eopf.EOSafeStore,
-    url=url_to_safe_product,
     mapping_factory=my_mapping_factory,
     )
-    product.open()
+    product.open(storage_driver=eopf.EOSafeStore, url=url_to_safe_product,)
 
 In the above snippet, a new EOProduct was created with all necessary parameters, i.e. the storage_driver corresponding to the
 EOSafeStore, the input path to the Safe product and the mapping_factory corresponding to the path of your mapping file.

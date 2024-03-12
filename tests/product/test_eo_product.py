@@ -64,9 +64,9 @@ class EmptyTestStore(EOProductStore):
 
 @pytest.fixture
 def product() -> EOProduct:
-    product: EOProduct = init_product("product_name", storage_driver=EmptyTestStore, url="")
+    product: EOProduct = init_product("product_name")
     product._is_loaded = True
-    with product.open(mode=OpeningMode.CREATE):
+    with product.open(mode=OpeningMode.CREATE, storage_driver=EmptyTestStore, url=""):
         print(product.store)
         product["measurements/group1"] = EOGroup(
             "measurements/group1",
@@ -810,8 +810,8 @@ def test_determine_pixel_region_venice(input_data, geo_region, expected):
     ],
 )
 def test_subset_product(input_data, region):
-    input_store = EOZarrStore(input_data)
-    with EOProduct("product", input_store).open(storage_driver=input_store) as input_product:
+    input_store = EOZarrStore
+    with EOProduct("product").open(storage_driver=input_store, url=input_data) as input_product:
         assert cast(EOVariable, input_product.measurements.image.oa01_radiance).has_higher_resolution(None)
         output_product = input_product.subset(
             region,
@@ -829,8 +829,8 @@ def test_subset_geo(input_data, geo_region):
     It verifies that the output is written (which pulls processing)
     and that there are no exceptions raised.
     """
-    input_store = EOZarrStore(input_data)
-    with EOProduct("product", input_store).open(storage_driver=input_store) as input_product:
+    input_store = EOZarrStore
+    with EOProduct("product").open(storage_driver=input_store, url=input_data) as input_product:
         reference = cast(EOVariable, input_product.measurements.image.oa01_radiance)
         assert reference.has_higher_resolution(None)
         assert reference.attrs["coordinates"].endswith("latitude longitude")
@@ -864,8 +864,8 @@ def S3_VARIABLES():
     [(lazy_fixture("S3_OL_1_ZARR"), (12.2, 45.25, 0.3, 0.3), lazy_fixture("S3_VARIABLES"))],
 )
 def test_subset_variables(input_data, geo_region, variables):
-    input_store = EOZarrStore(input_data)
-    with EOProduct("product", input_store).open(storage_driver=input_store) as input_product:
+    input_store = EOZarrStore
+    with EOProduct("product", input_store).open(storage_driver=input_store, url=input_data) as input_product:
         reference = cast(EOVariable, input_product.measurements.image.oa02_radiance)  # type: ignore
         assert reference.has_higher_resolution(None)
         assert reference.attrs["coordinates"].endswith("latitude longitude")

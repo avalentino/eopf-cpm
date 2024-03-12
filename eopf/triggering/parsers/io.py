@@ -4,7 +4,6 @@ from typing import Any, Optional, Type
 
 from eopf import OpeningMode
 from eopf.exceptions import TriggeringConfigurationError
-from eopf.product.eo_product import EOProduct
 from eopf.store.abstract import EOProductStore
 from eopf.store.store_factory import EOStoreFactory
 from eopf.triggering.parsers.general import EOTriggeringKeyParser, parse_store_params
@@ -17,7 +16,7 @@ class PathType(enum.Enum):
 
 class ProductStoreParser(EOTriggeringKeyParser, ABC):
     @staticmethod
-    def instantiate_store_driver(
+    def get_store_driver_cls(
         path: Optional[str] = None,
         store_type: Optional[str] = None,
         **kwargs: Any,
@@ -77,7 +76,7 @@ class EOOutputProductStoreParser(ProductStoreParser):
 
         data_parsed = {
             "id": data_to_parse.get("id"),
-            "instance": self.instantiate(**data_to_parse),
+            "store_class": self.get_store_driver_cls(**data_to_parse),
             "path": data_to_parse.get("path"),
             "type": PathType(data_to_parse.get("type", "filename")),
             "opening_mode": OpeningMode[data_to_parse.get("opening_mode", "CREATE")],
@@ -85,9 +84,6 @@ class EOOutputProductStoreParser(ProductStoreParser):
             "store_params": parse_store_params(data_to_parse.get("store_params", {})),
         }
         return data_parsed, errors
-
-    def instantiate(self, path: str = "", store_type: str = "", **kwargs: Any) -> Any:
-        return self.instantiate_store_driver(path=path, store_type=store_type)
 
 
 class EOInputProductParser(ProductStoreParser):
@@ -110,60 +106,13 @@ class EOInputProductParser(ProductStoreParser):
             return None, errors
         data_parsed = {
             "id": data_to_parse.get("id"),
-            "instance": self.instantiate(**data_to_parse),
+            "store_class": self.get_store_driver_cls(**data_to_parse),
             "path": data_to_parse.get("path"),
             "type": PathType(data_to_parse.get("type", "filename")),
             "store_type": data_to_parse.get("store_type"),
             "store_params": parse_store_params(data_to_parse.get("store_params", {})),
         }
         return data_parsed, errors
-
-    def instantiate(
-        self,
-        id: str = "",
-        path: str = "",
-        store_type: str = "",
-        store_params: Optional[dict[str, Any]] = None,
-        **kwargs: Any,
-    ) -> Any:
-        return self.instantiate_product(id=id, path=path, store_type=store_type, store_params=store_params)
-
-    def instantiate_product(
-        self,
-        id: str = "",
-        path: str = "",
-        store_type: str = "",
-        store_params: Optional[dict[str, Any]] = None,
-        **kwargs: Any,
-    ) -> EOProduct:
-        """Instantiate an EOProduct from the given inputs
-
-        Parameters
-        ----------
-        id: str
-            name to give to the product
-        path: str
-            path to the corresponding product
-        store_type: str
-            key for the EOStoreFactory to retrieve the correct type of
-            store
-        store_params: Optional[dict[str, Any]]
-            store params for the underlying store to open the product
-
-        Returns
-        -------
-        EOProduct
-
-        See Also
-        --------
-        eopf.product.EOProduct
-        """
-        store_driver: Type[EOProductStore] = self.instantiate_store_driver(path, store_type=store_type)
-        if store_params is not None:
-            storage_options = parse_store_params(store_params)
-        else:
-            storage_options = {}
-        return EOProduct(id, storage_driver=store_driver, url=path, **storage_options)
 
 
 class EOADFStoreParser(EOTriggeringKeyParser):

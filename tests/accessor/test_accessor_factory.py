@@ -12,7 +12,7 @@ from eopf.exceptions import AccessorNotDefinedError
     [("truc.jp2", "jp2", {}), ("truc.jp2", None, {})],
 )
 def test_get_accessor(file: str, format: Optional[str], params: dict):
-    accessor = EOAccessorFactory.get_accessor(file, format, **params)
+    accessor = EOAccessorFactory.get_accessor_class(file, format)(file, **params)
     assert accessor is not None
 
 
@@ -29,4 +29,4 @@ def test_list_accessors():
 )
 def test_accessor_factory_errors(file: str, format: Optional[str], params: dict):
     with pytest.raises(AccessorNotDefinedError):
-        EOAccessorFactory.get_accessor(file, format, **params)
+        EOAccessorFactory.get_accessor_class(file, format)(file, **params)

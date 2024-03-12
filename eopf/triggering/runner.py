@@ -5,7 +5,7 @@ from abc import ABC
 from typing import Any, Dict
 
 from eopf import EOConfiguration
-from eopf.common.constants import OpeningMode
+from eopf.common.file_utils import AnyPath
 from eopf.computing.abstract import ADF
 from eopf.daskconfig import init_from_eo_configuration
 from eopf.daskconfig.dask_context_manager import DaskContext
@@ -77,7 +77,15 @@ class EORunner(ABC):
             for input_product in inputs_io_products.values():
                 logger.info(f"Opening product : {input_product}")
                 input_storage_options = input_product["store_params"]
-                product = input_product["instance"].open(mode=OpeningMode.OPEN, **input_storage_options)
+                input_produt_anypath = AnyPath.cast(
+                    input_product["path"],
+                    **input_storage_options.get("storage_options", {}),
+                )
+                logger.debug(f"{input_produt_anypath.__repr__()}")
+                product = EOProduct(input_product["id"]).open(
+                    storage_driver=input_product["store_class"],
+                    url=input_produt_anypath,
+                )
                 stack.enter_context(product)
                 io_opened_products[input_product["id"]] = product
             io_interpreted_adf: dict[str, ADF] = {}
@@ -99,7 +107,7 @@ class EORunner(ABC):
                     output_io_param = output_io_products[output_id]
                 except KeyError as e:
                     raise TriggerInvalidWorkflow(f"Missing output : {e} in I/O definitions")
-                store = output_io_param["instance"]
+                store = output_io_param["store_class"]
                 storage_options = output_io_param["store_params"]
                 path: str = output_io_param["path"]
                 if output_io_param["type"] == PathType.Folder:

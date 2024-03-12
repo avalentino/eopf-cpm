@@ -2,6 +2,7 @@ from functools import wraps
 from typing import Any, Callable
 
 import dask
+import distributed
 from distributed import get_client
 
 from eopf.config.config import EOConfiguration
@@ -205,5 +206,4 @@ def compute(*args: Any, **kwargs: Any) -> None:
         client = get_client()
     except Exception:
         client = None
-
-    return dask.compute(*args, **kwargs) if client is None else client.compute(*args, **kwargs)
+    dask.compute(*args, **kwargs) if client is None else distributed.wait(client.compute(*args, **kwargs))

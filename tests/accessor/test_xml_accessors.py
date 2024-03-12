@@ -227,7 +227,7 @@ xml manifest tests
     [(lazy_fixture("S03OLCEFR_MAPPING"))],
 )
 def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
-    manifest_filename = os.path.join(EMBEDED_TEST_DATA_FOLDER, "S3_OL_1_xfdumanifest.xml")
+    manifest_filename = os.path.join(EMBEDED_TEST_DATA_FOLDER, "S3_*_1_xfdumanifest.xml")
     manifest_accessor = XMLManifestAccessor(manifest_filename)
     with open(mapping) as mapping_file:
         map_olci = json.load(mapping_file)

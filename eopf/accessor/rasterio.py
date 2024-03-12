@@ -96,7 +96,7 @@ class EORasterIOAccessor(EOAccessor):
 
             da = xarray.DataArray(value._data)
             da.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0])
-            da.rio.to_raster(self.url, lock=True, compute=True, QUALITY="100", REVERSIBLE="YES")
+            da.rio.to_raster(self.url.path, lock=False, compute=True, QUALITY="100", REVERSIBLE="YES")
             da.close()
 
     # do    cstr-coverage: inherited
@@ -149,7 +149,12 @@ class EORasterIOAccessor(EOAccessor):
         if "chunks" not in kwargs:
             kwargs["chunks"] = True
         if mode == OpeningMode.OPEN:
-            self._ref = rioxarray.open_rasterio(self.url, **kwargs)
+            if self.url.islocal():
+                self._ref = rioxarray.open_rasterio(self.url.path, **kwargs)
+            else:
+                # source: https://github.com/corteva/rioxarray/issues/440
+                with self.url.open() as fsh:
+                    self._ref = rioxarray.open_rasterio(fsh, **kwargs)
         else:
             self._ref = True
         return self

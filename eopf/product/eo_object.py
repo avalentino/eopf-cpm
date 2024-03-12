@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING, Any, Iterable, Optional, Tuple, Union
 
 from xarray.backends import zarr
 
-from eopf.common import path_utils
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import (
     EOObjectMultipleParentError,
@@ -188,7 +187,7 @@ class EOObject(EOAbstract):
             OpeningMode.APPEND,
         ]:
             raise StoreNotOpenError("Store must be open and in correct mode to write")
-        self.store[path_utils.join_path(*self.relative_path, self.name, sep=self.store.sep)] = self
+        self.store[join_eo_path(*self.relative_path, self.name)] = self
 
     def _find_by_dim(self, dims: Iterable[str], shape: Optional[tuple[int, ...]] = None) -> list["EOObject"]:
         for dim_index, dim_name in enumerate(dims):

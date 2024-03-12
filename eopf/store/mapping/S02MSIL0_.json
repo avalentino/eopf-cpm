@@ -750,7 +750,7 @@
                         ]
                     }
                 ],
-                "eopf:type": "Text(S2MSIL0_)",
+                "eopf:type": "Text(S02MSIL0_)",
                 "eopf:instrument_mode": "n1:General_Info/Datatake_Info/DATATAKE_TYPE",
                 "eopf:data_take_id": "n1:General_Info/Datatake_Info/@datatakeIdentifier",
                 "eopf:baseline": "n1:General_Info/Processing_Info/PROCESSING_BASELINE",

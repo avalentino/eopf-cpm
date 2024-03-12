@@ -1,5 +1,4 @@
 import errno
-import glob
 import os
 from pathlib import PurePath
 from typing import TYPE_CHECKING, Any, Dict, Iterator, MutableMapping, Optional
@@ -10,7 +9,7 @@ from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus, EOAccessor
 from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap, MultipleFileMemMap
 from eopf.common.constants import OpeningMode
-from eopf.common.file_utils import AnyPath, exists, is_file
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import (
     AccessorError,
     AccessorInvalidMappingParameters,
@@ -29,16 +28,14 @@ if TYPE_CHECKING:  # pragma: no cover
 
 @EOAccessorFactory.register_accessor("MemMap")
 class MemMapAccessor(EOAccessor):
-    def __init__(self, url: str, **kwargs: Any) -> None:
-        super().__init__(url)
-
-        sep_splitted_url = url.split("/")
-
-        file_regex = sep_splitted_url[-1]
-        product_path = "/".join(sep_splitted_url[:-1])
-        possible_path = AnyPath(product_path).find(file_regex)
-        if len(possible_path) > 0:
-            url = possible_path[0].path
+    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
+        super().__init__(url, *args, **kwargs)
+        if not self.url.exists():
+            # resolve regex, assuming the pattern is inside the basename only
+            file_regex = self.url.basename
+            existing_urls = self.url.dirname().find(file_regex)
+            if len(existing_urls) > 0:
+                self.url = existing_urls[0]
 
         try:
             self._primary_header_length_bytes = kwargs["primary_header_length_bytes"]
@@ -46,16 +43,15 @@ class MemMapAccessor(EOAccessor):
             self._packet_length_start_position_bytes = kwargs["packet_length_start_position_bytes"]
             self._packet_length_stop_position_bytes = kwargs["packet_length_stop_position_bytes"]
         except KeyError as e:
-            raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for file {url}")
+            raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for file {self.url}")
 
         self._memmap: Any = MemMap(
-            url,
+            self.url,
             self._primary_header_length_bytes,
             self._ancillary_header_length_bytes,
             self._packet_length_start_position_bytes,
             self._packet_length_stop_position_bytes,
         )
-        self.url = url
         self._target_type = None
 
     def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
@@ -67,12 +63,12 @@ class MemMapAccessor(EOAccessor):
         if self._status == AccessorStatus.OPEN:
             return self
 
-        if mode == OpeningMode.OPEN and not is_file(self.url):
+        if mode == OpeningMode.OPEN and not self.url.isfile():
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
         super().open(mode=mode)
         if mode == OpeningMode.OPEN:
-            self._memmap.load_buffer()
+            self._memmap.load_buffer_infos()
         elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
             self._memmap._to_be_saved = True
         else:
@@ -117,9 +113,9 @@ class MemMapAccessor(EOAccessor):
         offset_in_bits = key.start
         length_in_bits = key.step
 
-        ndarray = self._memmap.parse_key(offset_in_bits, length_in_bits, self._target_type)
+        ndarray = self._memmap._parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
-            raise KeyError(f"{self.url} don't have {slice} valid array")
+            raise KeyError(f"{self.url} don't have {key} valid array")
         return EOVariable(data=ndarray)
 
     def __iter__(self) -> Iterator[str]:
@@ -156,16 +152,16 @@ class MemMapAccessor(EOAccessor):
 
 @EOAccessorFactory.register_accessor("S2MemMap")
 class MultipleFilesMemMapAccessor(EOAccessor):
-    def __init__(self, url: str, **kwargs: Any) -> None:
-        super().__init__(url)
-        self._urls = sorted(glob.glob(url))
+    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
+        super().__init__(url, *args, **kwargs)
+        self._urls = sorted(self.url.glob(""))
         try:
             self._primary_header_length_bytes = kwargs["primary_header_length_bytes"]
             self._ancillary_header_length_bytes = kwargs["ancillary_header_length_bytes"]
             self._packet_length_start_position_bytes = kwargs["packet_length_start_position_bytes"]
             self._packet_length_stop_position_bytes = kwargs["packet_length_stop_position_bytes"]
         except KeyError as e:
-            raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for regex {url}")
+            raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for pattern {url}")
         if len(self._urls) == 0:
             self._memmap: MultipleFileMemMap = MultipleFileMemMap(
                 [self.url],
@@ -196,11 +192,11 @@ class MultipleFilesMemMapAccessor(EOAccessor):
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
         for url in self._urls:
-            if mode == OpeningMode.OPEN and not is_file(url):
+            if mode == OpeningMode.OPEN and not url.isfile():
                 raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), url)
         super().open(mode=mode)
         if mode == OpeningMode.OPEN:
-            self._memmap.load_buffer()
+            self._memmap.load_buffer_infos()
         elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
             self._memmap._to_be_saved = True
         else:
@@ -235,9 +231,9 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         length_in_bits = key.step
         if self._target_type is None:
             raise AccessorError("target type is not set")
-        ndarray = self._memmap.parse_key(offset_in_bits, length_in_bits, self._target_type)
+        ndarray = self._memmap._parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
-            raise KeyError(f"{self.url} don't have {slice} valid array")
+            raise KeyError(f"{self.url} don't have {key} valid array")
         return EOVariable(data=ndarray)
 
     def __delitem__(self, key: str) -> None:
@@ -291,15 +287,17 @@ class FixedMemMapAccessor(EOAccessor):
     Accessor for fixed length binary packet files
     """
 
-    def __init__(self, url: str, **kwargs: Any) -> None:
-        super().__init__(url)
-        url = next(glob.iglob(url), url)
+    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
+        super().__init__(url, *args, **kwargs)
+        existing_urls = self.url.glob("")
+        if len(existing_urls) > 0:
+            self.url = existing_urls[0]
+
         try:
             self._fixed_packet_length_bytes = kwargs["packet_length_bytes"]
         except KeyError as e:
-            raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for regex {url}")
-        self._memmap: Any = FixedMemMap(url, fixed_packet_length_bytes=self._fixed_packet_length_bytes)
-        self.url = url
+            raise MissingArgumentError(f"Missing configuration parameter: {e} in {kwargs} for pattern {url}")
+        self._memmap: Any = FixedMemMap(self.url, fixed_packet_length_bytes=self._fixed_packet_length_bytes)
         self._target_type = None
 
     def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
@@ -311,12 +309,12 @@ class FixedMemMapAccessor(EOAccessor):
         if self._status == AccessorStatus.OPEN:
             return self
 
-        if mode == OpeningMode.OPEN and not is_file(self.url):
+        if mode == OpeningMode.OPEN and not self.url.isfile():
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
         super().open(mode=mode)
         if mode == OpeningMode.OPEN:
-            self._memmap.load_buffer()
+            self._memmap.load_buffer_infos()
         elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
             self._memmap._to_be_saved = True
         else:
@@ -349,9 +347,9 @@ class FixedMemMapAccessor(EOAccessor):
         offset_in_bits = key.start
         length_in_bits = key.stop - offset_in_bits
 
-        ndarray = self._memmap.parse_key(offset_in_bits, length_in_bits, self._target_type)
+        ndarray = self._memmap._parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
-            raise KeyError(f"{self.url} don't have {slice} valid array")
+            raise KeyError(f"{self.url} don't have {key} valid array")
         return EOVariable(data=ndarray)
 
     def __iter__(self) -> Iterator[str]:
@@ -409,13 +407,13 @@ class DatAttr:
         mapping_path: str,
         attr_path: PurePath,
         types_mapping: Dict[str, Any],
-        product_path: str,
+        product_path: AnyPath,
     ) -> None:
         from ast import literal_eval
 
         self._formatters: list[EOAbstractFormatter] = []
         self._file_regex: str
-        self._file_path: str
+        self._file_path: AnyPath
         self._attr_path: PurePath = attr_path
         self._slice: slice
         self._dtype: str
@@ -432,13 +430,9 @@ class DatAttr:
 
             # determine the file matching the regex from the product
             # we only consider the first match, the regex should be specific enough
-            from eopf.common.file_utils import AnyPath
-
-            possible_paths = AnyPath(url=product_path).find(self._file_regex)
-            if len(possible_paths) > 0:
-                self._file_path = possible_paths[0].path
-            else:
-                self._file_path = "null"
+            # If no match found, we simply join the product path and regex, which yields a non-existing path
+            found_files = product_path.find(self._file_regex)
+            self._file_path = found_files[0] if found_files else AnyPath("null")
 
             self._slice = slice(*literal_eval(slice_tuple))
             self._dtype = types_mapping[dtype]
@@ -454,7 +448,7 @@ class DatAttr:
         return self._file_regex
 
     @property
-    def file_path(self) -> str:
+    def file_path(self) -> AnyPath:
         return self._file_path
 
     @property
@@ -482,9 +476,8 @@ class MemMapToAttrAccessor(EOAccessor):
         "packet_length_stop_position_bytes",
     ]
 
-    def __init__(self, url: str, **kwargs: Any) -> None:
-        super().__init__(url)
-        self.url = url  # path to the product dir
+    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
+        super().__init__(url, *args, **kwargs)
         self._log = EOLogging().get_logger()
 
     def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
@@ -498,7 +491,7 @@ class MemMapToAttrAccessor(EOAccessor):
 
         # check the existence of the product when reading
         if mode == OpeningMode.OPEN:
-            if not exists(self.url):
+            if not self.url.exists():
                 raise IOError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
             else:
                 super().open(mode=mode)
@@ -583,7 +576,7 @@ class MemMapToAttrAccessor(EOAccessor):
 
         return dict
 
-    def _index_by_file(self, list_dat_attrs: list[DatAttr]) -> Dict[str, list[DatAttr]]:
+    def _index_by_file(self, list_dat_attrs: list[DatAttr]) -> Dict[AnyPath, list[DatAttr]]:
         """
         This method indexes a list of dat attrs per file and returns a dictionary with
         keys beeing files and values as list of dat attrs
@@ -599,7 +592,7 @@ class MemMapToAttrAccessor(EOAccessor):
             a dictionary of dat attrs indexed by file
         """
 
-        file_indexed_dat_attrs: Dict[str, list[DatAttr]] = {}
+        file_indexed_dat_attrs: Dict[AnyPath, list[DatAttr]] = {}
         for attr in list_dat_attrs:
             if attr.file_path in file_indexed_dat_attrs.keys():
                 file_indexed_dat_attrs[attr.file_path].append(attr)
@@ -638,7 +631,7 @@ class MemMapToAttrAccessor(EOAccessor):
 
         # iterate over all files
         for file_path in file_indexed_dat_attrs.keys():
-            if file_path == "null":
+            if not file_path.isfile():
                 from eopf.formatting.basic_formatters import IsOptional
 
                 # iterate over all dat attrs which could not be retrieved
@@ -670,11 +663,11 @@ class MemMapToAttrAccessor(EOAccessor):
                     packet_length_start_position_bytes=self.kwargs["packet_length_start_position_bytes"],
                     packet_length_stop_position_bytes=self.kwargs["packet_length_stop_position_bytes"],
                 )
-                memmap.load_buffer()
+                memmap.load_buffer_infos()
                 for dat_attr in file_indexed_dat_attrs[file_path]:
                     # iterate over all .dat attr to be retrieved from currnet file
                     try:
-                        retrieved_data = memmap.parse_key(
+                        retrieved_data = memmap._parse_key(
                             offset_in_bits=dat_attr.slice.start,
                             length_in_bits=dat_attr.slice.stop - dat_attr.slice.start,
                             output_type=dat_attr.dtype,

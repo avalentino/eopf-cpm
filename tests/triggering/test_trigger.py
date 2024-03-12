@@ -1,6 +1,7 @@
 import datetime
 import logging
 import time
+import traceback
 from contextlib import nullcontext
 from multiprocessing import Process
 from unittest import mock
@@ -108,19 +109,15 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE):
     inputs_products_data = payload["I/O"].get("input_products")
     inputs_products = io_config["input_products"]
     for product, input_product_data in zip(inputs_products, inputs_products_data):
-        input_product = product["instance"]
-        assert input_product.name == input_product_data.get("id")
-        assert (
-            type(input_product.store)
-            is EOStoreFactory.get_product_stores_available()[input_product_data.get("store_type")]
-        )
-        assert input_product.store.url == input_product_data.get("path")
+        store_class = product["store_class"]
+        assert store_class is EOStoreFactory.get_product_stores_available()[input_product_data.get("store_type")]
+        assert product["path"] == input_product_data.get("path")
         assert product["store_params"] == parse_store_params(input_product_data.get("store_params", {}))
 
     output_product_data = payload["I/O"].get("output_products")
 
     print(io_config["output_products"])
-    output_store_driver = io_config["output_products"][0]["instance"]
+    output_store_driver = io_config["output_products"][0]["store_class"]
 
     assert (
         output_store_driver == EOStoreFactory.get_product_stores_available()[output_product_data[0].get("store_type")]
@@ -154,6 +151,8 @@ def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
     print(r.output)
     print(r.stdout)
     print(r.exception)
+    if r.exception is not None:
+        traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
     # assert re.match(match_output, r.output) is not None, r.output
     assert r.exception is None
     assert r.exit_code == 0
@@ -178,6 +177,8 @@ def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
     print(r.stdout)
     print(r.exception)
     # assert re.match(match_output, r.output) is not None, r.output
+    if r.exception is not None:
+        traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
     assert r.exception is None
     assert r.exit_code == 0
 
@@ -323,19 +324,15 @@ def test_extract_payload(trigger_class, payload):
     inputs_products_data = payload["I/O"].get("input_products")
     inputs_products = io_config["input_products"]
     for product, input_product_data in zip(inputs_products, inputs_products_data):
-        input_product = product["instance"]
-        assert input_product.name == input_product_data.get("id")
-        assert (
-            type(input_product.store)
-            is EOStoreFactory.get_product_stores_available()[input_product_data.get("store_type")]
-        )
-        assert input_product.store.url == input_product_data.get("path")
+        store_class = product["store_class"]
+        assert store_class is EOStoreFactory.get_product_stores_available()[input_product_data.get("store_type")]
+        assert product["path"] == input_product_data.get("path")
         assert product["store_params"] == parse_store_params(input_product_data.get("store_params", {}))
 
     output_product_data = payload["I/O"].get("output_products")
 
     print(io_config["output_products"])
-    output_store_driver = io_config["output_products"][0]["instance"]
+    output_store_driver = io_config["output_products"][0]["store_class"]
 
     assert (
         output_store_driver == EOStoreFactory.get_product_stores_available()[output_product_data[0].get("store_type")]

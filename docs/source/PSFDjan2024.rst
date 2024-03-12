@@ -8,9 +8,6 @@ Product Structure and Format Definition
 #######################################
 
 Reference: CSGF-CSC-DPR-PSD
-
-Issue: 2.6 - Date: 10/01/2024
-
     
 Prepared by:
 Martin Böttcher (BC), Tom Block (BC), C.Bouzinac (CS)
@@ -192,7 +189,7 @@ https://peps.python.org/pep-0008/#prescriptive-naming-conventions
 
 COG
 
-https://www.cogeo.org/\  (retrieved January 2023)
+https://www.cogeo.org/\  (retrieved January 2024)
 
 COG-OGC  Proposed OGC standard on COG
 
@@ -226,7 +223,7 @@ SDE Software Development Environment
 1.4     Document Overview
 #########################
 
-After this introduction
+After this introduction,
 
 section 2
 
@@ -285,7 +282,7 @@ the complete stream, in particular for identification, for transfer, and
 for processing. It may be a disadvantage in other cases, often mitigated
 by providing some overlap between adjacent items.
 
-The term commonly used for these data items is "Earth observation data
+The term commonly used for these data items is "Earth Observation data
 product”. The concept of product comes with two aspects:
 
 ·       Product type encompasses the commonalities of all product items
@@ -309,10 +306,9 @@ Product types are distinguished by criteria like
 
 ·       Processing level [Levels]
 
-·       Set of variables (which depends on the first two
-criteria)
+·       Set of variables (which depends on the first two criteria)
 
-·       Attributes like sensor mode or resolution
+·       Attributes like sensor mode or spatial resolution
 
 Purposes of the distinction into product types are:
 
@@ -361,13 +357,9 @@ variables with individual data.
 The set of variables for certain product types is rather large and
 ranges up to 1000 for Sentinel data. Therefore, the EOPF model uses
 groups of variables and groups of groups to structure variables in a
-tree. This allows e.g. to use the same name for two variables in
-different groups, Example: coordinates/10m_grid/latitude and
-coordinates/20m_grid/latitude with group coordinates, subgroups 10m_grid
-and 20m_grid, and two variables latitude. Variable names are unique
-within their group.
+tree. 
 
-Note that the introduction of groups does not change the semantics, i.e.
+Note that the introduction of groups does not change 
 the possible data content that can be represented by a product type. It
 is rather a syntactic means to provide structure and to have simpler
 variable names.
@@ -388,8 +380,7 @@ determine the actual sizes of the variables. For the sake of homogenisation
 of the multidimensional variables, the last 2 dimensions are y and x whenever possible:
 e.g. rows, columns, polarisations becomes polarisations, rows, columns.
 
-When possible, the dimensions are defined in the coordinates group
-and associated with a coordinate.
+When possible, the dimensions are defined and associated with coordinates. 
 For example, in the S03OLCEFR product type,
 the measurement variable oa05_radiance has two dimensions rows and
 columns. There are associated coordinate variables latitude and longitude
@@ -503,8 +494,8 @@ stacking. Nevertheless, if time series access is an important
 application, the introduction of duplicate storage with two different
 chunk sizes could be considered for specific collections.
 
-EOPF user will select the adequate Dask chunk size.
-Optimal chunk sizes will be provided for single PC
+EOPF user can select the adequate Dask chunk size.
+Optimal chunk sizes are provided for single PC
 and cloud with predefined configuration.
 
 2.6     Attributes
@@ -517,6 +508,7 @@ are means to represent scalar or structured information.
 
   "measurements/image/oa05_radiance/.zattrs": {
        "long_name": "TOA radiance for OLCI acquisition band 05",
+       "short_name": "ao05_radiance",
        "standard_name": "toa_upwelling_spectral_radiance",
        "units": "mW.m-2.sr-1.nm-1",
        "scale_factor": 0.010095260106027126,
@@ -531,7 +523,7 @@ are means to represent scalar or structured information.
 Figure 2‑6: Attributes of variable oa05_radiance of OLCI Level-1
 product type
 
-In EOPF attributes are used in two places:
+In EOPF, attributes are used in two places:
 
 ·       Variable attributes follow the CF convention and describe
 features of variables like name, unit, value range, scale and offset.
@@ -949,11 +941,11 @@ These extensions are rather free and are not yet defined for the nomminal produc
 
 Example:
 
-S1SEWOCN_20210926T090903_0064_B175_S28C_5464A_SV
+S01SEWOCN_20210926T090903_0064_B175_S28C_5464A_SV
 
 with
 
-S1SEWOCN type name
+S01SEWOCN type name
 
 20210926T090903 acquisition start time in UTC
 
@@ -1242,12 +1234,12 @@ preserved.
 The supported conversions by the eopf-cpm are:
  - EOProduct to ZARR
  - EOProduct to SAFE
- - EOProduct to NCDF
- - EOProduct to COG
+ - EOProduct to NCDF (to be implemented)
+ - EOProduct to COG (to be implemented)
  - ZARR to EOProduct
  - SAFE to EOProduct
- - SAFE to ZARR, NCDF, COG
- - ZARR to SAFE, NCDF, COG
+ - SAFE to ZARR, (NCDF, COG) (to be implemented)
+ - ZARR to SAFE, (NCDF, COG) (to be implemented)
 
  
 
@@ -1338,16 +1330,6 @@ The following tree shows an example of an OLCI L1B product in zarr format.
    ├── .zgroup
    ├── .zmetadata
    ├── .zattrs
-   ├── coordinates
-   │   ├── image_grid
-   │   │   ├── row_time
-   │   │   │   ├── .zarray
-   │   │   │   └── .zattrs
-   │   │   ├── latitude
-   │   │   └── longitude
-   │   └── tiepoint_grid
-   │       ├── tp_latitude
-   │       └── tp_longitude
    ├── measurements
    │   ├── image
    │   │   ├── oa01_radiance
@@ -1425,34 +1407,7 @@ If stored in a zip file, the zip file is named
 
 S03OLCEFR_20200101T101517_0179_A053_T8F1.zarr.zip
 
-The zip file should be uncompressed for cloud access and contain the zarr files as shown below.
-
-ZIP file store (beginning of the file listing) of a zarr-formatted Sentinel-3 OLCI L1B product:
-
-::
-
-   Archive:  S03OLCEFR_20200101T101517_0179_A053_S8F1.zip
-
-     Length      Date    Time    Name
-   ---------  ---------- -----   -------
-          24  2022-01-19 11:00   .zgroup
-      232464  2022-01-19 11:00   .zmetadata
-      154200  2022-01-19 11:00   .zattrs
-           0  2022-01-19 11:00   coordinates/
-          24  2022-01-19 11:00   coordinates/.zgroup
-           0  2022-01-19 11:00   coordinates/tiepoint_subgrid/
-          24  2022-01-19 11:00   coordinates/tiepoint_subgrid/.zgroup
-           0  2022-01-19 11:00   coordinates/tiepoint_subgrid/tp_longitude/
-      163744  2022-01-19 11:00   coordinates/tiepoint_subgrid/tp_longitude/1.1
-      162962  2022-01-19 11:00   coordinates/tiepoint_subgrid/tp_longitude/1.0
-         210  2022-01-19 11:00   coordinates/tiepoint_subgrid/tp_longitude/.zattrs
-         349  2022-01-19 11:00   coordinates/tiepoint_subgrid/tp_longitude/.zarray
-      164285  2022-01-19 11:00   coordinates/tiepoint_subgrid/tp_longitude/0.0
-      165459  2022-01-19 11:00   coordinates/tiepoint_subgrid/tp_longitude/0.1
-           0  2022-01-19 11:00   coordinates/tiepoint_subgrid/tp_latitude/
-      172051  2022-01-19 11:00   coordinates/tiepoint_subgrid/tp_latitude/1.1
-   ...
-
+The zip file should be uncompressed for cloud access and contain the zarr files.
 
 The zip file store can be downloaded/transferred as a single file, and
 it can be read with the EOPF software without unpacking action.
@@ -1547,8 +1502,6 @@ variable are always the two last dimensions.
 
     $ tree S02MSIL1C_20211122T043109_0028_B133_T5F2_45QYD.cog
     ├── attrs.json
-    ├── coordinates
-    │   └── …
     ├── measurements
     │   ├── reflectances_10m
     │   │   ├── b02_10m.tif

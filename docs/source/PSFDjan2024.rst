@@ -537,6 +537,15 @@ metadata. The discovery_metadata follow a STAC extension defined for EOPF.
 The other product type-specific attribute structure is called other_metadata.
 It contains record structures or simple tabular data.
 
+2.7     Storage
+###############
+
+Default storage for EOPF product is ZARR.
+However, other formats can be optionnaly chosen 
+in EOPF: SAFE, COG and NetCDF.
+More details on the different storages and comparisons 
+are available in the last chapter.
+
 ***********************************************
 3      EOPF product types and file naming rules
 ***********************************************
@@ -1940,7 +1949,10 @@ variables are variables that provide location information to other grid
 variables for shared dimensions. There can be subgroups if there are
 grids of different dimensions, in particular for an image grid and a
 tie-point grid. Rules are defined in section 5.1.2. Details are provided
-with the product type definitions in subsequent sections.
+with the product type definitions in subsequent sections. The coordinates 
+is available in the mapping of the EOProduct type for the sake of 
+definition. However, in EOProduct in memory, the coordinates group does 
+not exist as the coordinates are present near the associated variables.
 
 ·       The measurements group shall contain variables for the sensed
 data. There may be subgroups, in particular if there are primary
@@ -1983,10 +1995,10 @@ The target implementation language is Python. The convention in Python
 The Climate and Forecast convention [CF] uses the concepts of dimensions
 and coordinate variables. EOPF follows this approach.
 In the EOPF product, the coordinates are near the variables in agreement 
-with the xarray and NetCDF conventions. 
-This integration supports both Xarray and Unidata flavors of Zarr and the
+with the Xarray and NetCDF conventions. 
+This integration supports both Xarray and Unidata flavors of ZARR and the
 in-memory representation harmonizes with Xarray, 
-facilitating seamless data manipulation.
+facilitating data manipulation.
 
 Dimensions are the axes of the n-dimensional arrays of variables. A
 dimension has a symbolic name and a size. The combination of dimensions
@@ -2052,7 +2064,7 @@ one view and grid are in the same subgroup because they share shape and
 coordinates.
 
 ·       **Collect coordinate variables** used in more than a single
-other group in coordinates (sub)groups. Example: The quality variables
+other group in mapping coordinates group. Example: The quality variables
 usually share their shape and coordinate variables.
 
 ·       **Group by semantic criteria** and put variables with a similar
@@ -2068,8 +2080,8 @@ be in different groups than the main measurements.
 ·       **Use top-level groups**, do not add
 top-level groups for applications. Example: the OCN product type
 contains three sets of variables for the “applications” owi, osw, and
-rvt. owi, osw and rvt shall be subgroups of coordinates and of
-measurements though they do not share any of the coordinates.
+rvt. owi, osw and rvt shall be subgroups of measurements 
+though they do not share any of the coordinates.
 
 ·       Generally, suitable variable names shall be chosen, following
 the principle “harmonisation over preservation”.
@@ -2121,1150 +2133,17 @@ Section 5.4 defines general rules applicable to all variables.
 EOPF product attributes are defined in section 7, both for EOPF in
 general and for individual product types.
 
-5.2     Groups of Level-0 product types
-#######################################
+5.2     Groups of specific product types
+########################################
 
-The legacy Level-0 products have been reorganized to agree with the
-updated and harmonized data structure. As a result of this
-reorganization, the data variable contained in the measurements group
-now includes the original source data extracted from the Instrument
-Source Packets (ISPs) stream, which represents the unprocessed,
-time-ordered data sensed by the Sentinel instruments.
+Details on groups and variables 
+for the different EOPF product types
+are available in :
 
-(ISP = primary_header + secondary_header + data)
+https://eopf.copernicus.eu/eopf-products-and-adfs/
 
-It should be noted that no changes have been made to this ISP's source
-data stream, and it still needs to undergo decryption before it can be
-used by the Level-1 processors. The decryption process requires decoding
-the data from its original encrypted format.
 
-5.2.1     Groups of Sentinel-1 Level-0 product types
-****************************************************
 
-The legacy Level-0 products consist of a collection of (bit compressed)
-Space Packets, with variable length (that therefore requires sequential
-stream access to be correctly decoded). Each space packet starts with a
-primary header (of six bytes length), where the total length of the
-packet can be found (in the last two bytes).  Then, the structure of
-secondary header is specific for each mission.
-
-Secondary header length for legacy Sentinel-1 Level-0 product is 62
-bytes.
-
-.. image:: _static/figure-5-2-1.png
-   :width: 800
-   :alt: Sentinel-1 legacy Level-0 space packet structure
-
-Figure 5‑2-1: Sentinel-1 legacy Level-0 space packet structure
-
-Each data take is split in a collection of Sentinel-1 L0 products. Such
-legacy files contain partially overlapped information (source packets at
-the end and beginning of each L0 overlap).
-
-The proposed EOPF structure allows to access any required portion of the
-raw data stream directly, while minimizing any decoding operation of the
-legacy data. It also provides a simpler (and parallel-friendly) access
-to subsequent processing steps.
-
-As some information is present in L0 products for different missions
-(e.g. PCAT), with different dimensionality (scalar or array), data that
-are defined to assume a single-scalar value are stored as EOPF metadata.
-
-The measurements, which consist in streams of bytes with lengths that
-vary for each packet, are organized in a matrix, where they are
-zero-padded to the maximum packet length that is found in the legacy
-product.
-
-As one binary stream and the companion annotation and index files are
-present for each polarization in S1 L0 standard legacy product, it has
-been chosen to store separately the variables related to the different
-receive polarizations in subgroups named by the Transmit-Receive
-polarization pair (e.g. HH, HV for a dual polarisation TxH, and VV, VH
-for a dual polarisation TxV).
-
-5.2.2     Groups of Sentinel-2 Level-0 product types
-****************************************************
-
-S2 L0 legacy product is structured as a collection of variable length
-binary packets where Primary Header has the similar structure of S1 L0
-product, while Secondary Header length is 108 bytes (compression mode)
-or 20 bytes (bypass mode). Thus, each source packet contains the
-following information:
-
-·       Primary header
-
-·       Secondary Header
-
-·       Data
-
- 
-.. image:: _static/figure-5-2-2.png
-   :width: 800
-   :alt: Sentinel-2 legacy Level-0 space packet structure
-
-Figure 5‑2-2: Sentinel-2 legacy Level-0 space packet structure
-
-
-Each packet corresponds to a strip (set of 16 contiguous lines for one
-detector and one spectral band). A complete scene is composed by a total
-of 12960 packets (144 packets for each 10m detector and band, 72 packets
-for each 20m detector and band, 24 packets for each 60m detector and
-band).
-
-The supported Sentinel-2 L0 data product are the Data Strip ones
-available on Long Term Archive.
-
-Note that the S2 L0 data converted to zarr format contains only one
-granule for the moment. Therefore there is only one granule per S2 L0
-zarr file. (As reminder, the S2 L0 granule definition is one on-board
-scene for one detector and all spectral bands.). The definition of a
-complete S2 L0 product is still to be consolidated.
-
-
-5.2.3     Groups of Sentinel-3 Level-0 product types
-****************************************************
-
-S3 L0 legacy product is structured as a collection of variable length
-binary packets where Primary Header has the same structure of S1 L0
-product, while Secondary Header length is 12 bytes. A companion
-annotation file (with fixed packet length of 30 bytes) is also provided.
-
-EOPF S3 L0 product variable names have been extracted from the XSD
-schemas provided with the S3 L0 legacy products.
- 
-
-5.3     Groups of Sentinel-1 product types
-##########################################
-
-This section defines group structures of the Sentinel-1 Level-1 SLC and
-the Level-2 OCN product types.
-
-5.3.1     Groups of Level-1 product types
-*****************************************
-
-The Sentinel-1 Level-1 product family consists of four acquisition modes
-(SM, IW, EW and WV) and two product types (SLC and GRD). In the existing
-SAFE format, each sub-swath and polarization is associated with:
-
-·       One measurement file
-
-·       One general L1-product annotation
-
-·       One calibration vector annotation
-
-·       One thermal noise vector annotation
-
-·       One RFI annotation
-
-
-Then, for instance, a SLC IW dual-pol product is made of 6 measurement
-files and 6 complete sets of annotation files, while a SLC EW dual-pol
-product has 10 measurement files and 10 complete sets of annotation
-files. In the GRD case, the sub-swaths belonging to the same
-polarization are merged in the same measurement file and the annotation
-files are also grouped.
-
-
-The proposed structure is the same for all acquisition modes and product
-types and mirrors the content of the S1 L1 SAFE with no loss of
-information, except the legacy preview folder which is discarded.
-
-
-A sub-image index (dimension named sub_image) is used to
-capture the fact that different swaths and polarizations have
-independent sets of annotation. In other words, all variables having
-sub_image as their first dimension, are generated by stacking different
-annotation files. Hence, the cardinality of the sub_image index is 10
-for dual-pol SLC EW images, and 2 for GRD EW images.
-
-
-To cope with those cases where the legacy annotation files have
-different sizes for the same variable, the proposed strategy pads
-shorter axes (of range and azimuth) to achieve the same size. This
-allows simpler management of chunks. 
-
-
-The coordinates group contains the indices of the sub-images, the
-geolocation grid, the terrain height information and the coordinate
-conversion coefficients. It must be noted that the geolocation grid is
-made up of a set of points. For each point, its corresponding position
-both in the measurement image (range, azimuth, in pixels – originally
-these two quantities were called pixel and line in legacy SAFE format) and in
-the geolocated grid (latitude, longitude) are provided. Moreover, any
-scalar information that varies with the burst index, is stored with
-respect to burst axis, while different bursts are defined as burst\_\*
-in the measurements.
-
-Measurements can be either represented as complex or real floating point
-numbers (SLC or GRD).
-
-The quality group contains various data concerning the downlink and raw
-quality, the swath specific processor parameters, the
-calibration/noise vectors, and the RFI content.
-
-The conditions group contains the data related to the platform and the
-sensor.
-
-5.3.2     Groups of Level-2 OCN product types
-*********************************************
-
-The Sentinel-1 Level-2 products contain gridded information for three
-types of measurements related to
-
-·       Ocean wind speed (referred as OWI component),
-
-·       Ocean swell field (referred as OSW component) and
-
-·       Ocean radial velocity (referred as RVL component).
-
-Those three types of measurements are provided each on a specific grid
-with different extent, with different specification between the
-acquisition modes.
-
-The way the data is stored depends on the acquisition mode. Two types of
-acquisition modes are available:
-
-·       Acquisition of successive images, grouped into two different
-beams (WV modes)
-
-·       Acquisition of simultaneous images, that may be further split
-into swaths (EW and IW modes) or not (SM mode)
-
- 
-
-5.3.2.1       General Structure
-===============================
-
-Each product contains the main coordinates, measurements, quality and
-conditions groups. Each of those group contain series of subgroups
-corresponding to variables related to ocean wind, ocean swell and
-radial_velocity.
-
-::
-
-   - For ocean wind, the variables are provided for the complete consecutive coverage of the product.
-      *  For EW, IW and SM acquisition modes, this corresponds to the coverage
-         of the product itself and one single subgroup is provided.
-      *  For WV acquisition mode, this corresponds respectively to the coverage
-         of the WV1 and WV2 beams, then two subgroups are provided:
-         one for WV1 and one for WV2.
-   - For ocean swell and radial velocity, the variables are provided by consecutive blocks of data acquired with a constant PRF.
-      *  For EW and IW acquisition modes, this corresponds to swaths, and
-         there is as many subgroups as the acquisition mode contains swaths.
-         The measurement variables have then a specific dimension corresponding
-         to the acquired bursts.
-      *  For SM acquisition mode, this corresponds to the product itself, and
-         there is one single subgroup.
-      *  For WV acquisition, this corresponds to the WV1 and WV2 beams, and
-         two subgroups are provided. The variables have then a specfic dimension
-         corresponding to the imagette number.
-
-
-The structure below corresponds to an OCN product for IW acquisition mode.
-Seven subgroups are provided corresponding to:
-
--        The ocean swell groups for each of the three IW beams (IW1, IW2, IW3)
-
--        The radial velocity groups for each of the three IW beams (IW1, IW2, IW3)
-
--        The ocean wind speed for the complete coverage of the IW acquisition.
- 
-
-.. container::
-
-   coordinates
-
-       s1_iw1_ocean_swell_coordinates
-
-       s1_iw2_ocean_swell_coordinates
-
-       s1_iw3_ocean_swell_coordinates
-
-       s1_iw_ocean_wind_coordinates
-
-       s1_iw1_radial_velocity_coordinates
-
-       s1_iw2_radial_velocity_coordinates
-
-       s1_iw3_radial_velocity_coordinates
-
-   measurements
-
-       s1_iw1_ocean_swell_measurements
-
-       s1_iw2_ocean_swell_measurements
-
-       s1_iw3_ocean_swell_measurements
-
-       s1_iw_ocean_wind_measurements
-
-       s1_iw1_radial_velocity_measurements
-
-       s1_iw2_radial_velocity_measurements
-
-       s1_iw3_radial_velocity_measurements
-
-   quality
-
-       s1_iw1_ocean_swell_quality
-
-       s1_iw2_ocean_swell_quality
-
-       s1_iw3_ocean_swell_quality
-
-       s1_iw_ocean_wind_quality
-
-       s1_iw1_radial_velocity_quality
-
-       s1_iw2_radial_velocity_quality
-
-       s1_iw3_radial_velocity_quality
-
-   conditions
-
-       orbit
-
-       s1_iw1_ocean_swell_conditions
-
-       s1_iw2_ocean_swell_conditions
-
-       s1_iw3_ocean_swell_conditions
-
-       s1_iw_ocean_wind_conditions
-
-       s1_iw1_radial_velocity_conditions
-
-       s1_iw2_radial_velocity_conditions
-
-       s1_iw3_radial_velocity_conditions
-
-
-The structure for EW acquisition is not shown here, but is similar,
-replacing iw1...iw3 by ew1...ew5.
-
-
-The structure below corresponds to an OCN product for WV acquisition
-mode. Six subgroups are provided corresponding to:
-
--        The ocean swell groups for each of the two WV beams (WV1 and WV2)
-
--        The radial velocity groups for each of the two WV beams
-
--        The ocean wind speed groups for each of the two WV beams
-
-.. container::
-
-   coordinates
-
-       s1_wv1_ocean_swell_coordinates
-
-       s1_wv2_ocean_swell_coordinates
-
-       s1_wv1_ocean_wind_coordinates
-
-       s1_wv2_ocean_wind_coordinates
-
-       s1_wv1_radial_velocity_coordinates
-
-       s1_wv2_radial_velocity_coordinates
-
-   measurements
-
-       s1_wv1_ocean_swell_measurements
-
-       s1_wv2_ocean_swell_measurements
-
-       s1_wv1_ocean_wind_measurements
-
-       s1_wv2_ocean_wind_measurements
-
-       s1_wv1_radial_velocity_measurements
-
-       s1_wv2_radial_velocity_measurements
-
-   quality
-
-       s1_wv1_ocean_swell_quality
-
-       s1_wv2_ocean_swell_quality
-
-       s1_wv1_ocean_wind_quality
-
-       s1_wv2_ocean_wind_quality
-
-       s1_wv1_radial_velocity_quality
-
-       s1_wv2_radial_velocity_quality
-
-   conditions
-
-       orbit
-
-       s1_wv1_ocean_swell_conditions
-
-       s1_wv2_ocean_swell_conditions
-
-       s1_wv1_ocean_wind_conditions
-
-       s1_wv2_ocean_wind_conditions
-
-       s1_wv1_radial_velocity_conditions
-
-       s1_wv2_radial_velocity_conditions
-
- 
-
-The structure below corresponds to an OCN product for SM
-acquisition mode using the beam Stripmap-1. Three subgroups are provided
-corresponding to:
-
--        The ocean swell groups for the single Stripmap1 beam
-
--        The radial velocity groups for the same single beam
-
--        The ocean wind speed groups for the same single beam
-
-.. container::
-
-   coordinates
-
-       s1_s1_ocean_swell_coordinates
-
-       s1_s1_ocean_wind_coordinates
-
-       s1_s1_radial_velocity_coordinates
-
-   measurements
-
-       s1_s1_ocean_swell_measurements
-
-       s1_s1_ocean_wind_measurements
-
-       s1_s1_radial_velocity_measurements
-
-   quality
-
-       s1_s1_ocean_swell_quality
-
-       s1_s1_ocean_wind_quality
-
-       s1_s1_radial_velocity_quality
-
-   conditions
-
-       orbit
-
-       s1_s1_ocean_swell_conditions
-
-       s1_s1_ocean_wind_conditions
-
-       s1_s1_radial_velocity_conditions
-
- 
-
-5.3.2.2       Coordinates Variables
-===================================
-
-The coordinates variables correspond not only to the geographic
-location, but also to specific variables providing data coordinates
-for the measurements when required.
-
-Sentinel-1 is able to acquire polarimetric information, however the
-conditions of acquisition do not depend on the polarisation. Then the
-variables in the coordinates group never depend on a polarisation
-dimension.
-
-
-**ocean wind**
-
-The coordinates variables of the ocean wind groups are exposed below.
-
-The dimensions are burst, azimuth and range.
-
-::
-
-   -    The azimuth and range dimension correspond to the two dimensions of the acquired images
-   -    The burst dimension corresponds to the sub-image considered:
-            *   For WV acquisition mode, this corresponds to the imagette number
-                either acquired in WV1 beam or WV2 beam
-            *   For all other modes, the burst dimension is one
-                so it corresponds to the product itself
-
-.. container::
-
-   dimensions( burst,azimuth,range )
-
-   variables
-
-       longitude( burst,azimuth,range ) : int32
-
-       latitude( burst,azimuth,range ) : int32
-
-
-**ocean swell**
-
-The coordinates variables of the ocean swell groups are exposed below.
-
-The dimensions are burst, azimuth and range, angular bins, kx and ky
-bins, wave number bins.
-
-::
-
-     -  The azimuth and range dimensions correspond to the two dimensions of the acquired images
-     -  The burst dimension corresponds to the sub-image considered:
-        *  For WV acquisition mode, this corresponds to the imagette number
-           either acquired in WV1 beam or WV2 beam
-        *  For IW and EW modes, this corresponds to the burst number acquired
-           in the respective swath / beam
-        *  For SM mode, this dimension is one
-     -  kx, ky correspond to frequency index in x and y direction (range and azimuth)
-     -  jx, jy correspond to the Jacobian of non-linear resampling in x and y direction (range and azimuth)
-     -  Wave number and angular bins correspond to sampling of the polar cross spectra
-
-
-.. container::
-
-   s1_wv2_ocean_swell_coordinates
-
-   dimensions(
-   burst,range,wave_number_bin,ky_bin,angular_bin,azimuth,kx_bin )
-
-   variables
-
-           start_time( burst ) : datetime64
-
-           stop_time( burst ) : datetime64
-
-           k( burst,wave_number_bin ) : float32
-
-           phi( burst,angular_bin ) : float32
-
-           longitude( burst,azimuth,range ) : int32
-
-           latitude( burst,azimuth,range ) : int32
-
-           kx( burst,kx_bin ) : float32
-
-           ky( burst,ky_bin ) : float32
-
-           jx( burst,kx_bin ) : float32
-
-           jy( burst,ky_bin ) : float32
-
-
-**radial velocity**
-
-The coordinates variables of the radial velocity groups are exposed
-below.
-
-The dimensions are burst, range, and azimuth:
-
-::
-
-     -  The azimuth and range dimension correspond to the two dimensions of the acquired images
-     -  The burst dimension corresponds to the sub-image considered:
-        * For WV acquisition mode, this corresponds to the imagette number
-          either acquired in WV1 beam or WV2 beam
-        * For IW and EW modes, this corresponds to the complete acquisition
-          in the corresponding swath, this dimension is then one
-        * For SM mode, this corresponds to the complete acquisition,
-          so this dimension is one
-
-.. container::
-
-   dimensions( burst,azimuth,range )
-
-   variables
-
-           start_time( burst ) : datetime64
-
-           stop_time( burst ) : datetime64
-
-           longitude( burst,azimuth,range ) : int32
-
-           latitude( burst,azimuth,range ) : int32
-
-           radial_velocity( burst,azimuth,range ) : int32
-
- 
-
-5.3.2.3       Measurement Variables
-===================================
-
-The measurement variables correspond to the actual measurement performed
-by the instrument.
-
-As the sensor is able to collect polarimetric information, a specific
-additional polarisation coordinate is provided for each variable of
-those groups, comparing to the coordinates variables.
-
-
-**ocean wind**
-
-The measurement variables of the ocean wind group are exposed below.
-
-
-.. container::
-
-   dimensions( polarisation,burst,azimuth,range )
-
-   variables
-
-       wind_speed( polarisation,burst,azimuth,range ) : float32
-
-       wind_direction( polarisation,burst,azimuth,range ) : float32
-
-       nrcs( polarisation,burst,azimuth,range ) : float32
-
-       nesz( polarisation,burst,azimuth,range ) : float32
-
-       nrcs_noise_corrected( polarisation,burst,azimuth,range ) :
-   float32
-
-       nrcs_wind_gmf( polarisation,burst,azimuth,range ) : float32
-
-
-**ocean swell**
-
-The measurement variables of the ocean swell group are exposed below.
-
-
-.. container::
-
-   s1_iw3_ocean_swell_measurements
-
-   dimensions(
-   partition,burst,polarisation,range,lags,wave_number_bin,ky_bin,angular_bin,azimuth,kx_bin
-   )
-
-   variables
-
-           polar_spectrum(
-   polarisation,burst,angular_bin,wave_number_bin,azimuth,range ) :
-   float32
-
-           polar_spectrum_normalised_variance(
-   polarisation,burst,angular_bin,wave_number_bin,azimuth,range ) :
-   float32
-
-           partition(
-   polarisation,burst,angular_bin,wave_number_bin,azimuth,range ) :
-   int328
-
-           azimuth_cutoff( polarisation,burst,azimuth,range ) : float32
-
-           range_cutoff( polarisation,burst,azimuth,range ) : float32
-
-           spectrum_resolution(
-   polarisation,burst,angular_bin,azimuth,range ) : float32
-
-           hs( polarisation,burst,partition,azimuth,range ) : float32
-
-           hs_normalised_variance(
-   polarisation,burst,partition,azimuth,range ) : float32
-
-           wave_length( polarisation,burst,partition,azimuth,range ) :
-   float32
-
-           wave_direction( polarisation,burst,partition,azimuth,range )
-   : float32
-
-           ambiguity_factor( polarisation,burst,partition,azimuth,range
-   ) : float32
-
-           look_separation_time( polarisation,burst,azimuth,range ) :
-   float32
-
-           nrcs( polarisation,burst,azimuth,range ) : float32
-
-           intensity( polarisation,burst,azimuth,range ) : float32
-
-           normalised_variance( polarisation,burst,azimuth,range ) :
-   float32
-
-           skewness( polarisation,burst,azimuth,range ) : float32
-
-           kurtosis( polarisation,burst,azimuth,range ) : float32
-
-           wind_speed( polarisation,burst,azimuth,range ) : float32
-
-           wind_direction( polarisation,burst,azimuth,range ) : float32
-
-           wind_sea_hs( polarisation,burst,azimuth,range ) : float32
-
-           wave_age( polarisation,burst,azimuth,range ) : float32
-
-           non_linear_width( polarisation,burst,azimuth,range ) :
-   float32
-
-           total_hs( polarisation,burst,azimuth,range ) : float32
-
-           cartesian_spectra_imaginary(
-   polarisation,burst,lags,ky_bin,kx_bin,azimuth,range ) : float32
-
-           cartesian_spectra_real(
-   polarisation,burst,lags,ky_bin,kx_bin,azimuth,range ) : float32
-
- 
-
-**radial velocity**
-
-The measurement variables of the radial velocity group are exposed
-below.
-
-The polarisation dimension is always one as the measurement is
-only provided for the co-polarised acquisition (either HH or VV and both
-are exclusive).
-
-.. container::
-
-   dimensions( azimuth,burst,range,polarisation )
-
-   variables
-
-           dc_obs( polarisation,burst,azimuth,range ) : float32
-
-           nrcs( polarisation,burst,azimuth,range ) : float32
-
-           radial_velocity( polarisation,burst,azimuth,range ) : float32
-
- 
-
-5.3.2.4       Quality Variables
-===============================
-
-The quality variables have the same dimensions as the measurements
-variables they refer to.
-
-**ocean wind**
-
-
-.. container::
-
-   dimensions( burst,range,incidence_angles,polarisation,azimuth )
-
-   variables
-
-       percentage_bright_points( polarisation,burst,azimuth,range ) :
-   float32
-
-       calibration_constant( polarisation,burst,incidence_angles ) :
-   float32
-
-       inversion_quality( polarisation,burst,azimuth,range ) : int8
-
-       wind_quality( polarisation,burst,azimuth,range ) : int8
-
- 
-**ocean swell**
-
-.. container::
-
-   dimensions(burst,range,wave_number_bin,polarisation,angular_bin,partition,azimuth)
-
-   variables
-
-       quality_cross_spectra_imaginary_part(polarisation,burst,angular_bin,wave_number_bin,azimuth,range ) :
-   float32
-
-       quality_cross_spectra_real_part(polarisation,burst,angular_bin,wave_number_bin,azimuth,range ) :
-   float32
-
-       snr( polarisation,burst,azimuth,range ) : float32
-
-       i_confidence( polarisation,burst,partition,azimuth,range ) : int8
-
-       partition_quality_flag( polarisation,burst,partition,azimuth,range ): int8
-
-       quality_flag( polarisation,burst,azimuth,range ) : int8
-
- 
-**radial velocity**
-
-.. container::
-
-   dimensions( burst,azimuth,range,polarisation )
-
-   variables
-
-       dc_obs_std( polarisation,burst,azimuth,range ) : float32
-
-       radial_velocity_std( polarisation,burst,azimuth,range ) : float32
-
-       snr( polarisation,burst,azimuth,range ) : float32
-
-       dc_obs_confidence( polarisation,burst,azimuth,range ) : int8
-
- 
-
-5.3.2.5       Conditions Variables
-==================================
-
-
-**ocean wind**
-
-
-.. container::
-
-       dimensions( burst,azimuth,range,polarisation )
-
-       variables
-
-           incidence_angle( burst,azimuth,range ) : float32
-
-           elevation_angle( burst,azimuth,range ) : float32
-
-           auxiliary_wind_speed( burst,azimuth,range ) : float32
-
-           auxiliary_wind_direction( burst,azimuth,range ) : float32
-
-           polarisation( polarisation ) : int8
-
-           mask( burst,azimuth,range ) : int8
-
-           heading( burst,azimuth,range ) : float32
-
- 
-**ocean swell**
-
-.. container::
-
-       dimensions( burst,azimuth,range )
-
-       variables
-
-           auxiliary_wind_speed( burst,azimuth,range ) : float32
-
-           auxiliary_wind_direction( burst,azimuth,range ) : float32
-
-           depth( burst,azimuth,range ) : float32
-
-           land_flag( burst,azimuth,range ) : int8
-
-           land_coverage( burst,azimuth,range ) : float32
-
-           incidence_angle( burst,azimuth,range ) : float32
-
-           heading( burst,azimuth,range ) : float32
-
-           ground_range_size( burst,azimuth,range ) : float32
-
-           azimuth_size( burst,azimuth,range ) : float32
-
-           polarisation( polarisation ) : int8  
-
- 
-**radial velocity**
-
-.. container::
-
-       dimensions( burst,azimuth,range )
-
-       variables
-
-           slant_range_time( burst,azimuth,range ) : float32
-
-           zero_doppler_time( burst,azimuth,range ) : float32
-
-           ground_range_size( burst,azimuth,range ) : float32
-
-           azimuth_size( burst,azimuth,range ) : float32
-
-           heading( burst,azimuth,range ) : float32
-
-           dc_geo( burst,azimuth,range ) : float32
-
-           dc_miss( burst,azimuth,range ) : float32
-
-           sweep_angle( burst,azimuth,range ) : float32
-
-           yaw( burst,azimuth,range ) : float32
-
-           pitch( burst,azimuth,range ) : float32
-
-           roll( burst,azimuth,range ) : float32
-
-           stokes_drift_x( burst,azimuth,range ) : float32
-
-           stokes_drift_y( burst,azimuth,range ) : float32
-
-           land_coverage( burst,azimuth,range ) : float32
-
-           land_flag( burst,azimuth,range ) : int8
-
-           polarisation( polarisation ) : int8
-
- 
-
-5.4     Groups of Sentinel-2 product types
-##########################################
-
-This section defines group structures for product types
-of Sentinel-2.
-
-5.4.1     Groups of MSI Level-1C product type
-*********************************************
-
-The top-level groups of a Sentinel-2 MSI Level 1C product are the same
-as for all products, i.e. coordinates, measurements, quality, and
-conditions. The L1C product has 13 spectral bands of three different
-spatial resolutions, generated from  an input Data Strip of predefined
-length and projected onto a UTM zone grid (nominal product) or
-optionally onto any other type of EPSG projection map (for on-demand or
-user-defined processing action). The geometric angles are provided on a 5km
-grid. And meteorological information is provided on a coarse-grained
-grid covering more than the actual image.
-
-Multiple grids are reflected in the group structure with respective
-sub-groups.
-
-The main design decisions for Sentinel-2 MSI L1C are:
-
-·       to provide groups for the different resolution grids
-
-·       to represent angular and meteorological data as grid variables
-instead of large structured attributes
-
-·       to merge viewing angles of the different bands and detectors
-into single 4D variables
-
-
-The coordinates group has subgroups for the image grids, the meteo grid
-and the angle grid. The coordinates are in meters, with a CRS specified
-as metadata as it is the same for the full product. The meteorological
-grid is in geographic coordinates.           
-
-The measurements group has subgroups for the three image resolutions
-with the respective variables.
-
-There are three subgroups of quality flag masks, one for each spatial
-resolution.
-
-Conditions comprises geometric conditions and meteorological conditions.
-The acquisition viewing angles are provided per band and per detector.
- 
-
-5.4.2     Groups of MSI Level-2A product type
-*********************************************
-
-The top-level groups of a Sentinel-2 MSI Level 2A product are the same
-as for all products, i.e. coordinates, measurements, quality, and
-conditions. The L2A product has 13 spectral bands of three different
-spatial resolutions, generated from  an input Data Strip of predefined
-length ad projected onto a UTM zone grid (nominal product) or optionally
-projected onto any other type of EPSG projection map. It provides also
-classification and other measurements like water vapour content on the
-same grids. The geometric angles are provided on a 5km grid. And
-meteorological information is provided on a coarse-grained grid covering
-more than the actual image.
-
-Multiple grids are reflected in the group structure with respective
-sub-groups.
-
-The main design decisions for Sentinel-2 MSI L2A are:
-
-·       to provide groups for the different resolution grids
-
-·       to represent angular and meteorological data as grid variables
-instead of large structured attributes
-
-
-The coordinates group structure is the same as for Sentinel-2 MSI Level
-1C.
-
-The measurements group has subgroups for the three image resolutions
-with the respective variables.
-
-The quality group and conditions group structures are the same as for
-Sentinel-2 MSI Level 1C.
-
-
-5.5     Groups of Sentinel-3 product types
-##########################################
-
-This section defines group structures for product types of the
-Sentinel-3 sensors OLCI, SLSTR, and SRAL. This version provides the
-definition for one Level-1 type and one Level-2 type for each sensor as
-well as the groups of SYNERGY Level-2 product type.
-
-5.5.1     Groups of OLCI Level-1B product type
-**********************************************
-
-The Sentinel-3 OLCI Level 1B product has 21 radiance bands in a common
-resolution, angles and meteorological data on a tie-point grid coarser
-in across-track resolution, and the “removed” pixels in the overlapping
-area of adjacent cameras. The top-level groups of a Sentinel-3 OLCI
-Level 1B product are those listed above, i.e. coordinates, measurements,
-quality, and conditions. The sub-groups and their variables are
-explained here.
-
-The main design decisions for Sentinel-3 OLCI L1B are:
-
-·       to group variables related to detector information in the
-conditions/instrument group despite of the mixture of dimensions
-
-·       to split the orphan variables into coordinates, measurements,
-quality, and conditions according to the top-level groups
-
-The coordinates group has three subgroups for the image grid, the
-tie-point grid, and the orphans with the pixel latitudes and longitudes.
-
-The measurements group has a subgroup image for the 21 bands. An
-additional orphan group contains the radiances of removed columns.
-
-The quality group has two variables quality_flags for the image and
-for the orphans.
-
-Conditions group comprises geometric conditions and meteorological conditions
-of the acquisition, both on the tie-point grid. It also contains
-instrument data that are related to the detector index per pixel that is
-part of the coordinates above. The orphans subgroup of the conditions
-group contains camera-specific condition variables of the removed
-pixels.
- 
-
-5.5.2     Groups of OLCI Level-2 Land product type
-**************************************************
-
-The Sentinel-3 OLCI Level-2 land product comprises vegetation index,
-terrestrial chlorophyll index, water vapour, two reflectance bands red
-and infra-red, uncertainties for all of them, and a pixel
-classification. They are on the OLCI L1B image grid, with a tie-point
-grid for the geometric and meteorological conditions. The representation
-is straight-forward:
-
-·       The indexes, water vapour, and reflectances are in the measurement
-group.
-
-·       The uncertainties together with the pixel classification are in
-the quality group.
-
-The coordinates group has two subgroups for the image grid and the
-tie-point grid with the pixel latitudes and longitudes.
-
-The quality group has variables for scene classification, flags, and
-uncertainties for the measurements.
-
-Conditions are copied from the Level-1 product. They comprise geometric
-and meteorological conditions of the acquisition, both on the
-tie-point grid. It also contains instrument data that is related to the
-detector index per pixel that is part of the coordinates above.
- 
-
-5.5.3     Groups of SLSTR Level-1B product type
-***********************************************
-
-SLSTR Level-1 data products contain data from two views nadir and
-oblique, and four grids a, b, i, and f, the first two with 500m
-resolution, the last two with 1km resolution. They are partially
-related to wavelengths measured, and some of the bands are radiances
-while others are brightness temperatures. With the additional tie-point
-grid there are 9 different coordinate systems for the main grids in a
-single product. The product comes with altogether 1027 variables. Design
-decisions for the group structure are:
-
-·       The different grids shall be represented by groups an, bn, in,
-fn, ao, bo, io, fo, tx below the top-level groups coordinates,
-measurements, quality, and conditions. This includes a distinction
-between radiances (a, b) and brightness temperatures (i, f).
-
-·       Subgroups of conditions are partially a combination of category
-and view, as in “geometry_tn” versus “geometry_to”.
-
-·       Orphan data are merged into a single subgroup below each of the
-top-level groups. The variables of different grids use suffixes to
-distinguish them, e.g. “s5_radiance_orphan_bo”.
-
-·       The variables of different grids and views are not merged into a
-single one with dimensions for grid and view because the dimensions
-differ. The respective measurements in one pixel would not be at the
-same location.
-
-The coordinates group is split into subgroups per grid and view.
-Subgroups for the tie-point grid, time coordinates, and a common group
-for all orphan coordinate variables are included.
-
-The measurements group is split into subgroups per grid and view and one
-subgroup for orphans. The bands included are specific for each grid.
-
-The quality group is split into subgroups per grid and view and orphans
-as well. It contains various flags per band.
-
-The conditions group contains subgroups for geometric conditions,
-meteorological conditions, and a large number of instrument parameters
-per grid, view, and band. In addition, there are subgroups for visual
-band calibration, time computation parameters, and orphan conditions.
-
-
-5.5.4     Groups of SLSTR Level-2 Land Surface Temperature (LST) product type
-*****************************************************************************
-
-The SLSTR L2 LST product data are provided on two different grids, the
-infrared nadir "in" grid and the tie-point agnostic grid "tp”. For
-consistency with the SLSTR L1 data, the grouping by raster extension
-within the main groups is kept, although it is not directly necessary.
-Data from orphan pixels are kept in the L2 product, these are treated
-consistently with the L1 data and stored in a separate sub-group.
-
-The coordinates group has subgroups for the image grid, the tie-point
-grid and the orphan data.
-
-The measurements group for the LST data product is very simple, it
-contains the Land Surface Temperature (LST) data for the measurement
-raster and for the orphan pixels.
-
-All flags and uncertainty data are stored in the quality group; there
-exist two subgroups for the measurement raster and the orphan pixels. 
-
-The conditions group contains the geometry data on a tie-point raster
-“tn” in the geometry sub-group. Meteorological and ancillary data are
-stored in several resolutions, separated in the associated groups. The
-meteo tie-point data group contains numerous additional dimensions for
-time-series extensions and atmospheric layers.
-
-
-5.5.5     Groups of SYN Level-2 product type
-********************************************
-
-The Sentinel-3 SYNERGY Level_2 product comprises 16 of the 21 OLCI bands
-and 5 SLSTR optical bands in nadir and in oblique view each. They are on
-a common grid. In addition, there is a tie-point grid with angles of all
-three groups of bands and with meteorological data. Orphan data are
-provided for the overlapping areas of cameras.
-
-The main design decisions for Sentinel-3 SYNERGY Level-2 are:
-
-·       to merge OLCI and SLSTR measurement variables in a common group,
-as it is the purpose of the SYNERGY product to use them together
-
-·       to model the intended structure of the product despite of the
-deficiencies of the current legacy product
-
-The coordinates group has several subgroups for the image grid, the
-tie-point grid, and the orphans with the pixel latitudes and
-longitudes.
-
-The measurements group has a subgroup image for the 16+5+5 bands. A
-meteo group contains additional variables for data on the image grid. An
-additional orphan group contains the reflectances of removed columns.
-
-The quality group has subgroups for flags, error estimates, and for
-orphans thereof.
-
-Conditions comprises geometric conditions and meteorological conditions
-of the acquisition, both on the tie-point grid.
- 
-
-5.5.6     Groups of SRAL Level-1BS product type
-***********************************************
-
-TBW
-
-5.5.7     Groups of SRAL Level-2 Hydrology product type
-*******************************************************
-
-TBW
- 
 **********************************************
 6      Variable Representation in EOPF Product
 **********************************************
@@ -3423,7 +2302,7 @@ protocol type string (typestr) format. The format consists of 3 parts:
 ::
 
     - One character describing the byteorder of the data
-      ( "<" : li􀂂le-endian; ">" : big-endian; "|" : not-relevant)
+      ( "<" : little-endian; ">" : big-endian; "|" : not-relevant)
     - One character code giving the basic type of the array
       ( "b" : bool (True or False); "i" : integer; "u" : unsigned integer; "f" : floating point;
       "c" : complex floating point; "m" : timedelta; "M" : datetime; "S" : string of characters)
@@ -3436,9 +2315,6 @@ within square brackets. A list of valid units and their definitions is provided 
 
 https://numpy.org/doc/stable/reference/arrays.datetime.html#arrays-dtypes-dateunits
 
-
-The most adequate data type with the least storage size shall be
-selected for a variable.
 
 A variable can use an integer type with the two attributes scale_factor
 and add_offset to represent float geophysical values. The details are
@@ -3544,7 +2420,7 @@ Table 6‑4: Variable attributes for EOPF products, taken from CF
      - identifies the dimensions of the array
    * - dtype
      - optional
-     - numerical type of the variable data
+     - numerical type of the unpacked variable data
 
  
 
@@ -3559,57 +2435,118 @@ The coordinates attribute is a space-separated list of variable names.
 
 The flag\_\* attributes are applicable only to flag-mask variables.
 
-The fill_value must be of the same data type as the masked variable data.
-The NaN is not accepted in EOPF products, for the sake of code reliability.
-
-The **masking function** uses the following variable attributes:
-"valid_min", "valid_max" and "fill_value".
-valid_min or valid_max (or both) is mandatory to use the masking function.
-The mask is automatically determined from the dtype and these attributes.
-The mask is applicable only if at least valid_min or valid_max is provided.
-If the fill_value is provided, it is used; if not, the python numpy.ma default fill_value is used.
-The masking operation is automatically applied if at least one of the 3 attributes is provided.
-The valid_min and valid_max are used only to select the stored valid/unvalid data,
-so their dtype is converted into the dtype of the stored variable to perform the test.
-
-https://cfconventions.org/Data/cf-conventions/cf-conventions-1.7/build/ch02s05.html
-
-The stored array values equal to fill_value are automatically masked by default.
-The use of NaN is not allowed, as recommended by Numpy.
-The mask and unmask operations follows the dask.ma module.
-
-The **scaling function** uses the “scale_factor” and “add_offset” variable attributes.
-The “scale_factor” or “add_offset” (or both) is mandatory to use the scaling function.
-The scaling operation is automatically applied if scale_factor or add_offset is provided,
-with the formula stored_values * scale_factor + add_offset.
-If add_offset is missing, it is set to uint(0). If scale_factor is missing, it is set to uint(1).
-Note that the “dtype” variable attribute gives the data type of the stored variable.
-After the automatic scaling application, the resulting dtype might be different.
-
-An example (from OLCI L1B product type) of a variable with its attributes is:
+An example (from OLCI L1 EFR product type) of a variable with its attributes is:
 
 ::
 
            uint8 oa08_radiance(rows, columns)
-                   fill_value = 65535US
-                   add_offset = 0.0f
+                   fill_value = 65535
+                   add_offset = 0.0
                    coordinates = "latitude longitude"
                    dimensions = "rows columns"
                    long_name = "TOA radiance for OLCI acquisition band 08"
                    short_name = "oa08_radiance"
-                   scale_factor = 0.00876539f
+                   scale_factor = 0.00876539
                    units = "mW.m-2.sr-1.nm-1"
-                   valid_max = 65534US
-                   valid_min = 0US
-                   dtype = "<u2"
+                   valid_max = 1000.0
+                   valid_min = 0.0
+                   dtype = "<f4"
 
 \
 
-6.5     Dimensions and Coordinates
+6.5     Scaling and Masking
+###########################
+
+**Packed Data** refers to the data array as it is stored in the ZARR file, 
+which may be in a packed representation to save space.
+
+**Unpacked Data** refers to the data array after it has been read 
+from the ZARR file and decoded into its original form.
+
+1.	**Scaling**: Scaling involves converting packed data values 
+to their corresponding unpacked (decoded) values by applying scaling factors. 
+Scaling factors are used to convert the packed integer or floating-point values 
+stored in the file to their actual physical units or meaningful values. 
+For example, if the data is stored as packed integers with a scale factor of 0.1, 
+unpacking would involve multiplying the packed integer values by 0.1 
+to obtain the actual values.
+
+2.	**Masking**: Masking involves applying a mask to the unpacked data 
+to identify and handle missing or invalid values. Masks are often specified 
+using variable attributes such as fill_value, valid_min, and valid_max. 
+These attributes define values that are considered missing or invalid, 
+and they are typically applied after scaling to identify 
+and handle such values in the unpacked data.
+
+So, the typical order of operations when unpacking data is scaling followed by masking. 
+This ensures that the packed data is first converted to its actual values 
+using scaling factors before applying any masking to handle missing or invalid values.
+
+NB: In ZARR format, the fill_value and dtype in the .zarray file 
+of the zarr product are related to data inside the zarr, 
+they are not applicable to the unpacked data. 
+https://zarr.readthedocs.io/en/stable/api/creation.html
+On the contrary, fill_value and dtype in the variable attributes 
+(in the .zattrs) apply to the unpacked data. 
+
+6.5.1     Scaling 
+*****************
+
+The scaling function uses the “scale_factor” and “add_offset” variable attributes.
+The “scale_factor” or “add_offset” (or both) is mandatory to use the scaling function.
+The scaling operation is automatically applied if scale_factor or add_offset is provided, 
+with the formula stored_values * scale_factor + add_offset. If add_offset is missing, 
+it is set to uint(0). If scale_factor is missing, it is set to uint(1).
+Note that the “dtype” variable attribute gives the data type of the unpacked variable.
+unpacked_value = packed_value * scale_factor + add_offset
+The type of the stored variable is the type of the packed data type, 
+typically byte or integer.
+
+The type of the scale_factor and add_offset attributes should be 
+the type of the unpacked data, typically float or double. 
+The dtype attribute helps define the data type of the unpacked data, 
+which is crucial for interpreting and working with the data correctly in Python.
+
+6.5.2     Masking 
+*****************
+
+The valid_max and valid_min variable attributes apply to the unpacked (decoded) data. 
+These attributes are used to define the valid range of values for the variable 
+in question after it has been unpacked from the packed representation.
+When one reads the data in Python, the CPM automatically handles unpacking the data 
+according to the packing information stored in the map (if any). 
+After unpacking, the data is represented as EOPF variables 
+and the valid_max and valid_min attributes define 
+the valid range for these unpacked values.
+The valid_max and valid_min attributes help define the valid range 
+of values for the unpacked data. These attributes are typically used 
+for quality control purposes to identify potentially erroneous 
+or out-of-range values in the data.
+
+The masking function uses the following variable attributes: 
+valid_min, valid_max, fill_value 
+
+The mask is automatically determined from the variable dtype and these attributes. 
+The mask is applicable only if at least one of the three attributes is provided.
+If the fill_value is provided, it is used; if not, 
+the python numpy.ma default fill_value is used.
+The masking operation is automatically applied if at least 
+one of the three attributes is provided.
+The valid_min and valid_max are used only to select the unpacked valid/unvalid data, 
+so their dtype is identical to the dtype of the unpacked variable, 
+provided in the variable attributes.
+The unpacked array values equal to fill_value are automatically masked by default. 
+The use of NaN is not allowed in EOPF products, for the sake of code reliability. 
+The mask and unmask operations follow the dask.ma module.
+
+The fill_value must be of the same data type as the unpacked masked variable data.
+
+
+6.6     Dimensions and Coordinates
 ##################################
 
-Variables represent gridded data. The n-dimensional grid is defined by the
-dimensions of the variable.
+Variables represent gridded data. The n-dimensional grid is defined 
+by the dimensions of the variable.
 
 dimensions: columns = 4865 ; rows = 4091 ;
 
@@ -3638,7 +2575,7 @@ shall represent the centre of a pixel. (Note that this means that the
 spatial extent of the image exceeds the extreme coordinates by half a
 pixel.)
 
-6.6     Chunking
+6.7     Chunking
 ################
 
 Chunking is a feature of a variable. It denotes how the data array is
@@ -3704,15 +2641,15 @@ chunk size 1, splitting the n-D array into separate (n-1)-D arrays.
 ·       In addition to a chunk size number the specification shall allow
 to specify that a dimension shall not be chunked.
 
-6.6.1     Dimensions and chunk sizes of Level-0 products
+6.7.1     Dimensions and chunk sizes of Level-0 products
 ********************************************************
 This section will be written by mid 2024.
 
-6.6.2     Dimensions and chunk sizes of Sentinel-1 products
+6.7.2     Dimensions and chunk sizes of Sentinel-1 products
 ***********************************************************
 This section will be written by mid 2024.
 
-6.6.3     Dimensions and chunk sizes of Sentinel-2 products
+6.7.3     Dimensions and chunk sizes of Sentinel-2 products
 ***********************************************************
 
 The Sentinel-2 products have measurement grids in three different
@@ -3722,12 +2659,12 @@ shall be chunked into 6x6 chunks. This way, variables of different
 resolutions have spatially matching chunks and can be processed
 block-wise.
 
-Table 6‑6-3 lists dimensions and chunk sizes for S02MSIL1C products. The
+Table 6‑7-3 lists dimensions and chunk sizes for S02MSIL1C products. The
 three main grids are divided into 6x6 chunks. The angles grid and the
 meteorological grid are small enough to fit into memory and are not
 chunked.
 
-Table 6‑6-3: Chunk sizes of Sentinel-2 MSI Level-1C products
+Table 6‑7-3: Chunk sizes of Sentinel-2 MSI Level-1C products
 
 .. list-table:: Chunk sizes of Sentinel-2 MSI Level-1C products
    :widths: 20 20 20
@@ -3778,7 +2715,7 @@ Table 6‑6-3: Chunk sizes of Sentinel-2 MSI Level-1C products
 Dimensions and chunking sizes for Sentinel-2 Level 2A are identical
 to the L1C ones.
 
-6.6.4     Dimensions and chunk sizes of Sentinel-3 products
+6.7.4     Dimensions and chunk sizes of Sentinel-3 products
 ***********************************************************
 
 The optical Sentinel-3 products have a tie-point grid for angles and
@@ -3790,11 +2727,11 @@ different chunks for measurements like radiances and for geo-coding and
 quality flags. And they had odd chunk sizes that could not be divided
 evenly.
 
-Table 6‑6-4-a lists dimensions and chunk sizes for S3OLCEFR products. There
+Table 6‑7-4-a lists dimensions and chunk sizes for S3OLCEFR products. There
 is one main grid chunked into 4x5 blocks. The tie-point grid and the
 orphans grid are small enough to fit into memory and are not chunked.
 
-Table 6‑6-4-a: Chunk sizes of Sentinel-3 OLCI Level-1 EFR products
+Table 6‑7-4-a: Chunk sizes of Sentinel-3 OLCI Level-1 EFR products
 
 .. list-table:: Chunk sizes of Sentinel-3 OLCI Level-1 EFR products
    :widths: 20 20 20
@@ -3833,11 +2770,11 @@ Table 6‑6-4-a: Chunk sizes of Sentinel-3 OLCI Level-1 EFR products
 
 \
 
-Table 6‑6-4-b shows the same for S3OLCERR. The reduced resolution product
+Table 6‑7-4-b shows the same for S3OLCERR. The reduced resolution product
 is usually half an orbit long. It has a coarser resolution and has e.g.
 8x3 chunks, depending on the actual length.
 
-Table 6‑6-4-b: Chunk sizes of Sentinel-3 OLCI Level-1 ERR products
+Table 6‑7-4-b: Chunk sizes of Sentinel-3 OLCI Level-1 ERR products
 
 .. list-table:: Chunk sizes of Sentinel-3 OLCI Level-1 ERR products
    :widths: 20 20 20
@@ -3879,12 +2816,12 @@ Table 6‑6-4-b: Chunk sizes of Sentinel-3 OLCI Level-1 ERR products
 The dimensions and chunk sizes for the OLCI Level-2 LFR
 product are identical to the OLCI Level-1 EFR product ones.
 
-Table 6‑6-4-c lists dimensions and chunk sizes for the 8 grids of the SLSTR
+Table 6‑7-4-c lists dimensions and chunk sizes for the 8 grids of the SLSTR
 Level-1 product. Since the sizes are even numbers, the chunk sizes are
 selected as dividers of them, not as powers of 2. Each grid is divided
 into 2x2 chunks.
 
-Table 6‑6-4-c: Chunk sizes of Sentinel-3 SLSTR Level-1 RBT products
+Table 6‑7-4-c: Chunk sizes of Sentinel-3 SLSTR Level-1 RBT products
 
 .. list-table:: Chunk sizes of Sentinel-3 SLSTR Level-1 RBT products
    :widths: 20 20 20
@@ -4007,12 +2944,12 @@ Table 6‑6-4-c: Chunk sizes of Sentinel-3 SLSTR Level-1 RBT products
 
  
 
-Table 6‑6-4-d lists dimensions and chunk sizes of the SLSTR Level-2 LST
+Table 6‑7-4-d lists dimensions and chunk sizes of the SLSTR Level-2 LST
 product. It has just one main grid and a tie-point grid. The number of
 rows is slightly larger than the number of rows of the respective Level-1
 input. The main grid is divided into 2x2 chunks.
 
-Table 6‑6-4-d: Chunk sizes of Sentinel-3 SLSTR Level-2 LST products
+Table 6‑7-4-d: Chunk sizes of Sentinel-3 SLSTR Level-2 LST products
 
 .. list-table:: Chunk sizes of Sentinel-3 SLSTR Level-2 LST products
    :widths: 20 20 20
@@ -4048,11 +2985,11 @@ Table 6‑6-4-d: Chunk sizes of Sentinel-3 SLSTR Level-2 LST products
 
 
 
-Table 6‑6-4-e lists dimensions and chunk sizes of the SYNERGY Level-2
+Table 6‑7-4-e lists dimensions and chunk sizes of the SYNERGY Level-2
 product. As SLSTR has been reprojected to the OLCI grid, there is just
 one main grid divided into 4x5 chunks as for the OLCI Level-1 product.
 
-Table 6‑6-4-e: Chunk sizes of Sentinel-3 SYN Level 2 products
+Table 6‑7-4-e: Chunk sizes of Sentinel-3 SYN Level 2 products
 
 .. list-table:: Chunk sizes of Sentinel-3 SYN Level-2 products
    :widths: 20 20 20

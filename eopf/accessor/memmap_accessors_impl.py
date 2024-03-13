@@ -12,7 +12,7 @@ from eopf.exceptions.errors import AccessorInvalidRequestError
 from eopf.logging import EOLogging
 
 PACKET_CACHE_SIZE_PARAM_NAME: str = "accessors__memmap__packet_cache_size"
-PACKET_CACHE_SIZE_DEFAULT: int = 30000
+PACKET_CACHE_SIZE_DEFAULT: int = 1024
 
 EOConfiguration().register_requested_parameter(PACKET_CACHE_SIZE_PARAM_NAME, PACKET_CACHE_SIZE_DEFAULT, True)
 

@@ -1982,6 +1982,11 @@ The target implementation language is Python. The convention in Python
 
 The Climate and Forecast convention [CF] uses the concepts of dimensions
 and coordinate variables. EOPF follows this approach.
+In the EOPF product, the coordinates are near the variables in agreement 
+with the xarray and NetCDF conventions. 
+This integration supports both Xarray and Unidata flavors of Zarr and the
+in-memory representation harmonizes with Xarray, 
+facilitating seamless data manipulation.
 
 Dimensions are the axes of the n-dimensional arrays of variables. A
 dimension has a symbolic name and a size. The combination of dimensions
@@ -1989,10 +1994,7 @@ of a variable defines the shape of its data array. Typical dimensions
 are row, column or time, but also latitude and longitude with the
 meaning of “number of latitude values”, “number of longitude values”.
 
-Dimension names shall be unique within an EOProduct, i.e. there shall be
-no two variables with the same dimension names but different dimension
-sizes (shape). Dimension names shall use underscore ‘\_’ as word
-segregator as well.
+Dimension names shall use underscore ‘\_’ as word segregator as well.
 
 Each dimension can be associated with a corresponding coordinate
 variable. By convention, the coordinate variable if it is 1D, shall be

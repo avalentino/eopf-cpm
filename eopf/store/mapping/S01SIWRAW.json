@@ -4140,7 +4140,7 @@
                 "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing/s1-level0:facility/@name",
                 "processing:software": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing/s1-level0:resource[2]/@name",
                 "platform": "concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:number)",
-                "instrument": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:instrument/s1-level0:familyName",
+                "instrument": "Text(sar)",
                 "mission": "Text(Sentinel-1)",
                 "eopf:timeline": "Text(NRT)",
                 "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:instrument/s1-level0:extension/s1sar:instrumentMode/s1sar:mode",

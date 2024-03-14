@@ -2150,7 +2150,7 @@
                 "end_datetime": "n1:General_Info/Product_Info/PRODUCT_STOP_TIME",
                 "created": "n1:General_Info/Product_Info/GENERATION_TIME",
                 "platform": "n1:General_Info/Product_Info/Datatake/SPACECRAFT_NAME",
-                "instrument": "Text(Multi Spectral Imager MSI)",
+                "instrument": "Text(msi)",
                 "mission": "Text(Sentinel-2)",
                 "providers": [
                     {
@@ -2181,7 +2181,7 @@
                 "processing:lineage": "Text(IPF L1C processor)",
                 "processing:facility": "Text(ESA)",
                 "processing:software": "Text(Sentinel-2 IPF)",
-                "processing:level": "n1:General_Info/Product_Info/PROCESSING_LEVEL",
+                "processing:level": "Text(L1C)",
                 "eopf:resolutions": {
                     "bands 02, 03, 04, 08": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/RESOLUTION",
                     "bands 05, 06, 07, 8A, 11, 12": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/RESOLUTION",

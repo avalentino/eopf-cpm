@@ -43,7 +43,7 @@ def __retrieve_product(storage: str, **store_params: Any) -> Optional[EOProduct]
     logger = logging.getLogger("eopf.breakpoint")
     _, name = fsspec.core.split_protocol(storage)
     try:
-        return EOProduct(name, storage_driver=store_driver, url=storage).open(mode=OpeningMode.OPEN, **store_params)
+        return EOProduct(name).open(mode=OpeningMode.OPEN, storage_driver=store_driver, url=storage, **store_params)
     except Exception as e:
         logger.debug(f"The breakpoint is not found due to: {e}")
         return None
@@ -73,7 +73,7 @@ def __write_product(
     store_driver = EOZarrStore
     with product.open(mode=mode, url=path, storage_driver=store_driver, **store_params):
         product.write()
-    return EOProduct(product.name, url=path, storage_driver=store_driver).open(mode=OpeningMode.OPEN, **store_params)
+    return EOProduct(product.name).open(mode=OpeningMode.OPEN, url=path, storage_driver=store_driver, **store_params)
 
 
 def eopf_breakpoint_decorator(
@@ -255,34 +255,30 @@ def eopf_class_breakpoint_decorator(
     ...     for inp in inputs.items():
     ...         product = init_product("new_product")
     ...         for var_name, variable in inp[1].measurements:
-    ...             product.measurements.add_variable(var_name, variable)
+    ...             product.measurements[var_name] = variable
     ...         outputs[inp[0]] = product
     ...     return outputs
     """
 
     def class_decorator(klass: type) -> type:
-        class DecoratedClass(dummy_klass or klass):
-            def __init__(self, *cls_args: Any, **cls_kwargs: Any):
-                super(DecoratedClass, self).__init__(*cls_args, **cls_kwargs)
-                # No methods asked to be modified
-                if not methods:
-                    return
-                for method_name in methods:
-                    if (
-                        (method_name == "__call__" or not method_name.startswith("_"))
-                        and hasattr(self, method_name)
-                        and callable(getattr(self, method_name))
-                    ):
-                        original_method = getattr(self, method_name)
-                        setattr(
-                            self,
-                            method_name,
-                            eopf_breakpoint_decorator(allowed_mode=allowed_mode, retrieve=retrieve, write=write)(
-                                original_method,
-                            ),
-                        )
-
-        return DecoratedClass
+        # No methods asked to be modified
+        if not methods:
+            return klass
+        for method_name in methods:
+            if (
+                (method_name == "__call__" or not method_name.startswith("_"))
+                and hasattr(klass, method_name)
+                and callable(getattr(klass, method_name))
+            ):
+                original_method = getattr(klass, method_name)
+                setattr(
+                    klass,
+                    method_name,
+                    eopf_breakpoint_decorator(allowed_mode=allowed_mode, retrieve=retrieve, write=write)(
+                        original_method,
+                    ),
+                )
+        return klass
 
     if dummy_klass:
         return class_decorator(dummy_klass)

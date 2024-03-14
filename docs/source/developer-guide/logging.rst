@@ -147,7 +147,7 @@ If you want to use an additional configuration file, apply the following steps:
        path_to_logging_folder = Path(osp.join(PATH_TO_YOUR_CONFIG_FILES, "logging_conf"))
        EOLogging().register_cfg_dir(path_to_logging_folder)
 
-- Once registered, check your mapped logging configurations by looking in the *config_dict* attribute of the  :py:class:`~eopf.logging.log.EOLogging`:
+- Once registered, check your mapped logging configurations by looking in the ``config_dict`` attribute of the  :py:class:`~eopf.logging.log.EOLogging`:
 
   .. jupyter-execute::
 
@@ -214,6 +214,8 @@ To use the logging configuration you previously created, apply the following ste
 
        logger =  EOLogging().get_logger(name="proto_s2_msi.radiometric")
 
+    |
+
     **Remark:** Python Loggers are indexed by their name, so if you need a logger multiple times just
     request the same name. This helps avoid creating many objects of the same type:
 
@@ -255,10 +257,11 @@ You can finally reset all registered logging configuration using:
 Logging with Dask
 -----------------
 
-If you want to use Dask logging with eopf-cpm, please use the dask.yaml logging configuration file located on path
-``<eopf_cpm_install_folder>/logging/conf/dask.yaml``.
-To use this logging configuration, you have to copy the latter to the folder ``<eopf_cpm_install_folder>/config/daskconfig/``, or
-else where you store your Dask configuration files.
+If you want to use Dask logging with eopf-cpm, you only have to define a distributed logger as explained in
+the dask documentation : `Debug with Dask  <https://docs.dask.org/en/latest/how-to/debug.html>`_
+
+You can also use the ``dask.yaml`` logging configuration file located on path ``<eopf_cpm_install_folder>/logging/conf/dask.yaml``
+which is an example of a Dask configuration.
 
 
 Use example

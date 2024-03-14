@@ -19,12 +19,16 @@ def test_convert(dask_context, read_write_stores):
     read_store = cls_read_store(_FILES[f"{_FORMAT[cls_read_store]}0"])
     write_store = cls_write_store(_FILES[f"{_FORMAT[cls_write_store]}1"])
 
-    product = init_product("a_product", storage_driver=cls_read_store, url=_FILES[f"{_FORMAT[cls_read_store]}0"])
-    with product.open(mode=OpeningMode.CREATE_OVERWRITE):
+    product = init_product("a_product")
+    with product.open(
+        mode=OpeningMode.CREATE_OVERWRITE,
+        storage_driver=cls_read_store,
+        url=_FILES[f"{_FORMAT[cls_read_store]}0"],
+    ):
         product.write()
     convert(read_store, write_store, target_kwargs={"mode": OpeningMode.CREATE_OVERWRITE})
-    new_product = EOProduct("new_one", storage_driver=cls_write_store, url=write_store.url)
-    with new_product.open(mode=OpeningMode.OPEN):
+    new_product = EOProduct("new_one")
+    with new_product.open(mode=OpeningMode.OPEN, storage_driver=cls_write_store, url=write_store.url):
         print(new_product._url)
         print(cls_read_store)
         print(cls_write_store)
@@ -43,15 +47,15 @@ def test_convert(dask_context, read_write_stores):
     ],
 )
 def test_create_already_exists(store, file):
-    product = init_product("a_product", storage_driver=store, url=_FILES[f"{_FORMAT[store]}0"])
-    with product.open(mode=OpeningMode.CREATE_OVERWRITE):
+    product = init_product("a_product")
+    with product.open(mode=OpeningMode.CREATE_OVERWRITE, storage_driver=store, url=_FILES[f"{_FORMAT[store]}0"]):
         product.write()
-    product = init_product("a_product", storage_driver=store, url=_FILES[f"{_FORMAT[store]}0"])
+    product = init_product("a_product")
     with pytest.raises(EOStoreProductAlreadyExistsError):
-        with product.open(mode=OpeningMode.CREATE):
+        with product.open(mode=OpeningMode.CREATE, storage_driver=store, url=_FILES[f"{_FORMAT[store]}0"]):
             product.write()
-    product = init_product("a_product", storage_driver=store, url=_FILES[f"{_FORMAT[store]}0"])
-    with product.open(mode=OpeningMode.CREATE_OVERWRITE):
+    product = init_product("a_product")
+    with product.open(mode=OpeningMode.CREATE_OVERWRITE, storage_driver=store, url=_FILES[f"{_FORMAT[store]}0"]):
         product.write()
 
 
@@ -68,13 +72,13 @@ def test_create_already_exists(store, file):
 #     # write_store = cls_write_store(_FILES[f"{_FORMAT[cls_write_store]}1"])
 #
 #     product = init_product("a_product", storage=read_store)
-#     with open_store(product, mode="w"):
+#     with product.open(mode="w"):
 #         product.write()
 #     convert_file(_FILES[f"{_FORMAT[cls_read_store]}0"], _FILES[f"{_FORMAT[cls_write_store]}0"])
 #     # new_product = EOProduct(
 #     #    "new_one",
 #     #    storage=convert_file(_FILES[f"{_FORMAT[cls_read_store]}0"], _FILES[f"{_FORMAT[cls_write_store]}1"]),
 #     # )
-#     # with open_store(new_product, mode="r"):
+#     # with new_product.open(mode="r"):
 #     #    new_product["measurements"]
 #     #    new_product["coordinates"]

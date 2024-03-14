@@ -2,22 +2,26 @@
 
 {% set obj = product %}
 {% set obj_type = "eoproduct" %}
+{% set flag_for_svg = prettier %}
 
 {% block icon %}
-    {% if class_name == "coords" %}
-        {% include "static/images/icons-svg-coords.svg" %}
-    {% elif class_name == "measurements" %}
-        {% include "static/images/icons-svg-measurement.svg" %}
-    {% elif class_name == "info" %}
-        {% include "static/images/icons-svg-info.svg" %}
-    {% elif class_name == "quality" %}
-        {% include "static/images/icons-svg-quality.svg" %}
-    {% elif class_name == "attrs" %}
-        {% include "static/images/icons-svg-attributes.svg" %}
+    {% if flag_for_svg %}
+        {% if class_name == "coords" %}
+            {% include "static/images/icons-svg-coords.svg" %}
+        {% elif class_name == "measurements" %}
+            {% include "static/images/icons-svg-measurement.svg" %}
+        {% elif class_name == "info" %}
+            {% include "static/images/icons-svg-info.svg" %}
+        {% elif class_name == "quality" %}
+            {% include "static/images/icons-svg-quality.svg" %}
+        {% elif class_name == "attrs" %}
+            {% include "static/images/icons-svg-attributes.svg" %}
+        {% else %}
+            {% include "static/images/icons-svg-root.svg" %}
+        {% endif %}
     {% else %}
-        {% include "static/images/icons-svg-root.svg" %}
+        <span>[P]</span>
     {% endif %}
-
 {% endblock %}
 
 {% block sections %}
@@ -25,7 +29,9 @@
         <li class="eopf-section-item">
             <input type="checkbox" class="eopf-section-summary-in" id="{{ obj|string }}_{{ unique_id }}_attrs" hidden>
             <label for="{{ obj|string }}_{{ unique_id }}_attrs" class="eopf-section-summary eopf-header" >
-                {% include "static/images/icons-svg-attributes.svg" %}
+                {% if flag_for_svg %}
+                    {% include "static/images/icons-svg-attributes.svg" %}
+                {% endif %}
                 Attributes
             </label>
             <div class='eopf-section-details'>
@@ -37,7 +43,7 @@
     {% endif %}
     {% if "coordinates" in product %}
         <li class="eopf-section-item">
-            {% with group=product.coordinates, class_name="coords" %}
+            {% with group=product.coordinates, class_name="coords", flag_for_svg=flag_for_svg %}
                 {% include "group.html" %}
             {% endwith %}
         </li>
@@ -46,7 +52,7 @@
     {% for group_name, group in product.groups %}
         {% if group_name != "coordinates" %}
             <li class="eopf-section-item">
-                {% with group=group, class_name=group_name %}
+                {% with group=group, class_name=group_name, flag_for_svg=flag_for_svg %}
                     {% include "group.html" %}
                 {% endwith %}
             </li>

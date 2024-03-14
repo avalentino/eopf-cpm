@@ -63,14 +63,14 @@ For that, you can use the :py:meth:`~eopf.product.eo_product.EOProduct.subset` m
 .. jupyter-execute::
 
     from eopf.product.conveniences import init_product
+    from eopf.product import *
     import numpy as np
     product = init_product("product")
 
-    image = product.add_group("measurements/image")
     for i in map(lambda x: f"{x:02d}", range(20)):
-        image.add_variable(i, data=np.random.sample(size=(20, 20)), dims=("rows", "columns"), attrs={"coordinates": "lat lon"})
-    product.coordinates.add_variable("lat", data=[range(20), range(20)], dims=("rows", "columns"))
-    product.coordinates.add_variable("lon", data=[range(20), range(20)], dims=("rows", "columns"))
+        product[f"measurements/image/{i}"] = EOVariable(i, data=np.random.sample(size=(20, 20)), dims=("rows", "columns"), attrs={"coordinates": "lat lon"})
+    product.coordinates["lat"] = EOVariable(data=[range(20), range(20)], dims=("rows", "columns"))
+    product.coordinates["lon"] = EOVariable(data=[range(20), range(20)], dims=("rows", "columns"))
 
     product.subset(region=(0, 3, 11, 5))
 

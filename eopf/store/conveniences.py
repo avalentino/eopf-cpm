@@ -1,12 +1,15 @@
 import contextlib
 import os.path
-from typing import Any, Iterator, MutableMapping, Optional, Type, Union
+from typing import TYPE_CHECKING, Any, MutableMapping, Optional, Type, Union
+
+from distributed import get_client
 
 import eopf.product as product
 import eopf.store as store
-from eopf import EOProduct
+from eopf import EOConfiguration, EOProduct
 from eopf.common import path_utils
 from eopf.common.constants import OpeningMode, ProductType
+from eopf.daskconfig import init_from_eo_configuration
 from eopf.exceptions import MissingConfigurationParameterError
 from eopf.exceptions.errors import EOStoreException
 from eopf.logging import EOLogging
@@ -16,6 +19,11 @@ from eopf.store.cog import EOCogStore
 from eopf.store.l0_writers import L0Writers
 from eopf.store.safe import EOSafeStore
 from eopf.store.store_factory import EOStoreFactory
+
+EOConfiguration().register_requested_parameter("store__convert__use_multithreading", True, True)
+
+if TYPE_CHECKING:  # pragma: no cover
+    from eopf.daskconfig.dask_context_manager import DaskContext
 
 
 def format_storage_options_kwargs(in_kwargs: dict[str, Any]) -> dict[str, Any]:
@@ -48,9 +56,17 @@ def create_product(
     attrs: Optional[MutableMapping[str, Any]] = None,
     product_type: str = "",
     strict: bool = False,
+    **kwargs: Any,
 ) -> EOProduct:
     store_class: Type[EOProductStore] = EOStoreFactory.get_product_store_by_file(filename)
-    return store_class.create_product(filename, name=name, attrs=attrs, product_type=product_type, strict=strict)
+    return store_class.create_product(
+        filename,
+        name=name,
+        attrs=attrs,
+        product_type=product_type,
+        strict=strict,
+        **kwargs,
+    )
 
 
 def convert_file(
@@ -73,8 +89,14 @@ def convert_file(
             raise MissingConfigurationParameterError("Mandatory basepath if no output filename provided")
         output_filename = os.path.join(
             base_dir,
-            product.EOProduct("default", url=source_filename, storage_driver=source_store_driver)
-            .open()
+            product.EOProduct(
+                "default",
+            )
+            .open(
+                url=source_filename,
+                storage_driver=source_store_driver,
+                **format_storage_options_kwargs(source_kwargs),
+            )
             .get_default_file_name_no_extension()
             + "."
             + output_extension,
@@ -82,12 +104,20 @@ def convert_file(
     else:
         output_filename = target_filename
     # create target store based on extension
+    # create the open kwargs by removing the storage_options args
+    open_source_kwargs = source_kwargs.copy()
+    open_source_kwargs = format_storage_options_kwargs(open_source_kwargs)
+    open_source_kwargs.pop("storage_options", None)
+    open_target_kwargs = target_kwargs.copy()
+    open_target_kwargs = format_storage_options_kwargs(open_target_kwargs)
+    open_target_kwargs.pop("storage_options", None)
+    # get the target store
     target_store_driver: Type[EOProductStore] = EOStoreFactory.get_product_store_by_filename(output_filename)
     return convert(
-        source_store_driver(source_filename),
-        target_store_driver(output_filename),
-        source_kwargs,
-        target_kwargs,
+        source_store_driver(source_filename, **format_storage_options_kwargs(source_kwargs)),
+        target_store_driver(output_filename, **format_storage_options_kwargs(target_kwargs)),
+        open_source_kwargs,
+        open_target_kwargs,
     )
 
 
@@ -203,8 +233,8 @@ def convert(
         if isinstance(target, EOSafeStore) and target.product_type in l0_prods:
             from eopf.product import EOProduct
 
-            source_eop = EOProduct("source_product", storage_driver=source.__class__, url=source.url)
-            source_eop.open()
+            source_eop = EOProduct("source_product")
+            source_eop.open(storage_driver=source.__class__, url=source.url)
             source_eop.load()
             if isinstance(target, EOSafeStore) and target.product_type in [
                 ProductType.S01SIWRAW.name,
@@ -221,60 +251,36 @@ def convert(
         else:
             _convert([""])
 
-    source_kwargs = format_storage_options_kwargs(source_kwargs.copy())
-    target_kwargs = format_storage_options_kwargs(target_kwargs.copy())
     source_kwargs.setdefault("mode", OpeningMode.OPEN)
     target_kwargs.setdefault("mode", OpeningMode.CREATE)
 
-    with source.open(**source_kwargs), target.open(**target_kwargs):
-        # get the module LOGGER
-        LOGGER = EOLogging().get_logger("eopf.store.conveniences")
-        LOGGER.debug(f"Converting {source} to {target}")
-        if isinstance(target, store.safe.EOSafeStore):
-            # reconversion from zarr may need some additional attrs
-            _pass_reconversion_attrs()
-            _reconvert()
-        elif isinstance(source, EOSafeStore) and isinstance(target, EOCogStore):
-            # S1 L1 needs addionat attrs for conversion to cog format
-            _pass_cog_attrs()
-            _convert([""])
-        else:
-            _convert([""])
+    # Check if a dask client is already available, if not instanciate default
+    dask_context_manager: Union[Any, DaskContext] = contextlib.nullcontext()
+    if EOConfiguration().store__convert__use_multithreading:
+        LOGGER.info("MultiThread Convert enabled")
+        try:
+            client = get_client()
+            if client is None:
+                # default to multithread local cluster
+                dask_context_manager = init_from_eo_configuration()
+        except Exception:
+            # no client ? # default to EOConfigured one
+            dask_context_manager = init_from_eo_configuration()
+
+    with dask_context_manager:
+        with source.open(**source_kwargs), target.open(**target_kwargs):
+            # get the module LOGGER
+            LOGGER = EOLogging().get_logger("eopf.store.conveniences")
+            LOGGER.debug(f"Converting {source} to {target}")
+            LOGGER.debug(f"Using dask context {dask_context_manager}")
+            if isinstance(target, store.safe.EOSafeStore):
+                # reconversion from zarr may need some additional attrs
+                _pass_reconversion_attrs()
+                _reconvert()
+            elif isinstance(source, EOSafeStore) and isinstance(target, EOCogStore):
+                # S1 L1 needs addionat attrs for conversion to cog format
+                _pass_cog_attrs()
+                _convert([""])
+            else:
+                _convert([""])
     return target
-
-
-@contextlib.contextmanager
-def open_store(
-    store_or_product: Union[EOProduct, EOProductStore],
-    mode: OpeningMode = OpeningMode.OPEN,
-    **kwargs: Any,
-) -> Iterator[Union[EOProduct, EOProductStore]]:
-    """Open an EOProductStore in the given mode.
-
-    help you to open EOProductStore from EOProduct or directly to use
-    it as a standard python open function.
-
-    Parameters
-    ----------
-    store_or_product: EOProductStore or EOProduct
-        store to open
-    mode: str, optional
-        mode to open the store (default = 'r')
-    kwargs: any
-        store specific kwargs
-
-    Returns
-    -------
-    store
-        store opened with given arguments
-
-    See Also
-    --------
-    EOProductStore.open
-    """
-
-    try:
-        store_or_product.open(mode=mode, **kwargs)
-        yield store_or_product
-    finally:
-        store_or_product.close()

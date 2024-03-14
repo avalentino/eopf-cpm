@@ -7,8 +7,9 @@ The :py:class:`~eopf.product.eo_variable.EOVariable` represents the `Common Data
 any :py:class:`~eopf.product.eo_product.EOProduct` data element;
 it has a data type, a set of dimensions that define the shape of its array, and a set of attributes.
 
-The :py:class:`~eopf.product.eo_variable.EOVariable` is designed to be compliant with Numpy enhancement proposals 13 and 18
-making it compatible with Numpy universal functions.
+Eopf-cpm variables use `xarray  <https://docs.xarray.dev/en/stable/>` elements. Xarrays can have a specific
+backend including `Dask  <https://docs.xarray.dev/en/stable/user-guide/dask.html>` or
+`Numpy  <https://docs.xarray.dev/en/latest/user-guide/duckarrays.html>`.
 
 :py:class:`~eopf.product.eo_variable.EOVariable` class uses the multi-dimensional DataArray structure from the Xarray library as a
 data container, and it provides the same partitioning/chunking mechanism functions (chunk, map_chunk, chunksizes, chunks, sizes).
@@ -108,7 +109,7 @@ Plotting an EOVariable
 :py:class:`~eopf.product.eo_variable.EOVariable` provide a :py:meth:`~eopf.product.eo_variable.EOVariable.plot` method,
 To plot a variable, you can use :py:mod:`~matplotlib.pyplot`:
 
-.. jupyter-execute::
+.. code-block:: python
 
     import matplotlib.pyplot as plt
 

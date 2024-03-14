@@ -1,33 +1,36 @@
-import json
 import os
-import shutil
 from datetime import timedelta
 
-import dask.distributed
+import dask.config
 import pytest
 import yaml
-
-# import required dask fixtures :
-# dask_solomulti require client.
-# client require loop and cluster_fixture.
-from distributed.utils_test import (  # noqa # pylint: disable=unused-import
-    cleanup,
-    client,
-    cluster_fixture,
-    loop,
-)
 from hypothesis import HealthCheck, settings
 
 from eopf import EOLogging
 from eopf.common.xml_utils import parse_xml
 from eopf.daskconfig import init_from_eo_configuration
 
-from .data_retrieval import EMBEDED_TEST_DATA_PATH, MAPPING_PATH, TEST_DATA_PATH
+from .data_retrieval import (
+    EMBEDED_TEST_DATA_PATH,
+    MAPPING_PATH,
+    S3_CONFIG_REAL,
+    S3_OUTPUT_CONFIG_REAL,
+    S3_OUTPUT_TEST_DATA_PATH,
+    S3_OUTPUT_TEST_DATA_PROTOCOL,
+    S3_TEST_DATA_PATH,
+    S3_TEST_DATA_PROTOCOL,
+    TEST_DATA_PATH,
+)
 from .utils import glob_fixture
 
 # ----------------------------------#
 # --- pytest command line options --#
 # ----------------------------------#
+PARENT_DATA_PATH = os.path.abspath(os.path.join(os.path.abspath(os.path.dirname(__file__)), ".."))
+TRIGGER_TEMPLATE_PATH = os.path.join(PARENT_DATA_PATH, "eopf", "triggering", "example", "trigger.yaml")
+
+os.environ["EOPF_ROOT"] = os.path.join(PARENT_DATA_PATH, "eopf")
+os.environ["EOPF_CONFIG"] = os.path.join(EMBEDED_TEST_DATA_PATH, "config")
 
 
 def pytest_addoption(parser):
@@ -68,8 +71,10 @@ def INPUT_DIR():
 def OUTPUT_DIR(tmp_path):
     """Path to the folder where the output data should be written"""
     if output_folder := os.environ.get("TEST_OUTPUT_FOLDER"):
+        if not os.path.exists(output_folder):
+            os.makedirs(output_folder)
         yield output_folder
-        shutil.rmtree(output_folder)
+        # shutil.rmtree(output_folder)
     else:
         yield tmp_path
 
@@ -808,12 +813,6 @@ def tree(EMBEDED_TEST_DATA_FOLDER: str):
 # ----------------------------------#
 
 
-@pytest.fixture
-def dask_client_all(request):
-    """Run the test once with and without dask distributed."""
-    return request.getfixturevalue("client")
-
-
 # Compatibility between function level fixture (like dask_client_all) and hypothesis.
 # Note that function level fixture are estimated one for all hypothesis.
 # If the function level fixture is parametized, it loop over the fixture, each sub fixture being estimated once
@@ -840,8 +839,7 @@ settings.load_profile("function_fixture_fast")
 
 
 @pytest.fixture
-def TRIGGER_JSON_FILE_FILLED(
-    dask_client_all,
+def TRIGGER_YAML_FILE_FILLED(
     EMBEDED_TEST_DATA_FOLDER,
     FOLDER_WITH_LOGGING_CONFIGS,
     FOLDER_WITH_CONFIGS,
@@ -854,57 +852,92 @@ def TRIGGER_JSON_FILE_FILLED(
         data = yaml.safe_load(f)
     data["I/O"]["input_products"][0]["path"] = S3_OL_1
     data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
-    if dask_client_all:
-        data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}
-    else:
-        data["dask_context"] = {}
+    data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
     data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
     output_name = os.path.join(OUTPUT_DIR, trigger_filename)
-    with open(os.path.join(OUTPUT_DIR, trigger_filename), mode="w") as f:
-        json.dump(data, f)
+    with open(output_name, mode="w") as f:
+        yaml.safe_dump(data, f)
 
     return output_name
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture
+def TRIGGER_YAML_S3_FILE_FILLED(
+    EMBEDED_TEST_DATA_FOLDER,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+):
+    trigger_filename = "trigger.yaml"
+    filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
+    with open(filepath) as f:
+        data = yaml.safe_load(f)
+    data["I/O"]["input_products"][0]["path"] = f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr"
+    data["I/O"]["input_products"][0]["store_params"] = {"storage_options": S3_CONFIG_REAL}
+    data["I/O"]["input_products"][0]["store_type"] = "zarr"
+    data["I/O"]["output_products"][0][
+        "path"
+    ] = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}/olci_zarr_test_cpy_trigg.zarr"
+    data["I/O"]["output_products"][0]["store_params"] = {"storage_options": S3_OUTPUT_CONFIG_REAL}
+    data["I/O"]["output_products"][0]["opening_mode"] = "CREATE_OVERWRITE"
+    data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}
+    data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
+    data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
+    output_name = os.path.join(OUTPUT_DIR, "triggers3.yaml")
+    with open(output_name, mode="w") as f:
+        yaml.safe_dump(data, f)
+
+    return output_name
+
+
+@pytest.fixture
+def TRIGGER_YAML_TEMPLATE():
+    return TRIGGER_TEMPLATE_PATH
+
+
+@pytest.fixture(scope="module")
 def FOLDER_WITH_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
     return os.path.join(EMBEDED_TEST_DATA_FOLDER, "config")
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture(scope="module")
 def FOLDER_WITH_LOGGING_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
     return os.path.join(EMBEDED_TEST_DATA_FOLDER, "logging")
 
 
-@pytest.fixture(autouse=True)
+@pytest.fixture(autouse=True, scope="module")
 def setup_log_and_conf(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
+    print("Start log and conf setup")
     from eopf.config.config import EOConfiguration
 
     conf = EOConfiguration()
     conf.clear_loaded_configurations()
     conf.load_file(os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml"))
-    conf.register_requested_parameter("logging_folder", FOLDER_WITH_LOGGING_CONFIGS)
-    conf.register_requested_parameter("logging_level", "DEBUG")
-    conf.register_requested_parameter("qualitycontrol_folder", os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"))
+    conf.register_requested_parameter("logging__folder", FOLDER_WITH_LOGGING_CONFIGS)
+    conf.register_requested_parameter("logging__level", "DEBUG")
+    conf.register_requested_parameter(
+        "qualitycontrol__folder",
+        os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
+    )
     eo_logging = EOLogging()
     eo_logging.reset()
     eo_logging.enable_default_conf()
     eo_logging.get_logger("eopf")
 
+    print(f"Available conf : {conf.param_list_available}")
+
     yield
 
-    conf.clear_loaded_configurations()
+    conf.reset()
     eo_logging.reset()
+    print("Finished log and conf setup")
 
 
 @pytest.fixture(scope="module")
-def dask_context(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
-    try:
-        if dask.distributed.default_client() is not None:
-            dask.distributed.default_client().close()
-    except Exception:
-        pass
-
-    with init_from_eo_configuration():
-        yield
+def dask_context(setup_log_and_conf, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
+    with init_from_eo_configuration() as ctx:
+        print(f"DASK Context : {ctx}")
+        yield ctx
+    # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
+    dask.config.set(scheduler=None)

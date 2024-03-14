@@ -16,6 +16,7 @@ import numpy as np
 
 from eopf.common import date_utils, path_utils
 from eopf.common.constants import OpeningMode
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions import (
     InvalidProductError,
     ProductNotLoaded,
@@ -24,6 +25,7 @@ from eopf.exceptions import (
     StoreNotOpenError,
 )
 from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
+from eopf.logging import EOLogging
 from eopf.product.eo_group import EOGroup
 from eopf.product.eo_variable import EOVariable
 from eopf.product.utils import is_absolute_eo_path, product_relative_path
@@ -62,8 +64,6 @@ class EOProduct(EOGroup):
     def __init__(
         self,
         name: str,
-        storage_driver: Optional[Type[EOProductStore]] = None,
-        url: Optional[str] = None,
         attrs: Optional[MutableMapping[str, Any]] = None,
         type: str = "",
         strict: bool = False,
@@ -83,13 +83,14 @@ class EOProduct(EOGroup):
         mapping_factory
         kwargs
         """
+        self._logger = EOLogging().get_logger("eopf.product.eoproduct")
         if mapping_factory is None:
             mapping_factory = EOMappingFactory(default_mappings=True)
         self._mapping_factory = mapping_factory
         EOGroup.__init__(self, attrs=attrs)
         self._name: str = name
         self._store: Optional[EOProductStore] = None
-        self._url: Optional[str] = None
+        self._url: Optional[AnyPath] = None
         self._mode: Optional[OpeningMode] = None
         self.__type = ""
         self._strict = strict
@@ -97,20 +98,6 @@ class EOProduct(EOGroup):
         self.set_type(type)
         self._is_loaded = False
         self._status = StorageStatus.CLOSE
-        if "storage" in kwargs:
-            warnings.warn(
-                "The EOProduct uses storage_driver instead of storage starting from version 1.4.0",
-                EOPFDeprecated,
-            )
-        if storage_driver is not None:
-            if url is not None:
-                self._url = url
-                self.__set_store(storage=storage_driver(url=url, mapping_factory=mapping_factory, **kwargs))
-            else:
-                raise StoreMissingAttr("Can't have a store driver without an associated url")
-        elif url is not None:
-            self._url = url
-            self.__set_store(storage=url)
 
     def __del__(self) -> None:
         self.close()
@@ -162,7 +149,7 @@ class EOProduct(EOGroup):
         self,
         *,
         storage_driver: Optional[Type[EOProductStore]] = None,
-        url: Optional[str] = None,
+        url: str | AnyPath | None = None,
         mode: OpeningMode = OpeningMode.OPEN,
         **kwargs: Any,
     ) -> "EOProduct":
@@ -181,19 +168,25 @@ class EOProduct(EOGroup):
         **kwargs: Any
             extra kwargs to open the store
         """
+        if "storage" in kwargs:
+            warnings.warn(
+                "The EOProduct uses storage_driver instead of storage starting from version 1.4.0",
+                EOPFDeprecated,
+            )
+
         if self._status == StorageStatus.OPEN and self.store and mode is not OpeningMode.OPEN:
             # We actually need to load the data references from the previous store
             self.load()
 
         if storage_driver is not None:
             if url is not None:
-                self._url = url
-                self.__set_store(storage=storage_driver(url=url))
+                self._url = AnyPath.cast(url, **kwargs.get("storage_options", {}))
+                self.__set_store(storage=storage_driver(url=self._url, mapping_factory=self._mapping_factory))
             else:
                 raise StoreMissingAttr("Can't have a store driver without an associated url")
         elif url is not None:
-            self._url = url
-            self.__set_store(storage=url)
+            self._url = AnyPath.cast(url, **kwargs.get("storage_options", {}))
+            self.__set_store(storage=self._url)
         if self.store is None:
             raise StoreNotDefinedError("Store must be defined to Open an EOProduct")
         self.store.open(mode=mode, **kwargs)
@@ -214,7 +207,7 @@ class EOProduct(EOGroup):
                 self["coordinates"] = EOGroup()
             else:
                 # TODO : load_file all coordinates
-                self["coordinates"] = self["coordinates"]
+                self["coordinates"]
         self._mode = mode
         self._status = StorageStatus.OPEN
         return self
@@ -341,7 +334,16 @@ class EOProduct(EOGroup):
                     _recursive_load([*level, sublevel])
             else:
                 # call compute of each eovariable
-                self[node_path] = self[node_path].compute()  # type: ignore
+                original_eo_object = self[node_path]
+                if isinstance(original_eo_object, EOVariable):
+                    self._logger.debug(
+                        f"Starting compute on {node_path} : {original_eo_object.shape} {original_eo_object.dtype}",
+                    )
+                    self[node_path] = original_eo_object.compute()
+                    self._logger.debug(
+                        f"Compute on {node_path} done:"
+                        f" {self[node_path].data.nbytes * 1.0 / (1024*1024)} MB storage",  # type: ignore
+                    )
 
         _recursive_load([""])
 
@@ -450,13 +452,29 @@ class EOProduct(EOGroup):
     def _is_root(self) -> "bool":
         return True
 
-    def _repr_html_(self) -> str:
+    def _repr_html_(self, prettier: bool = True) -> str:
+        """Returns the html representation of the current product displaying the tree.
+
+        Parameters
+        ----------
+        prettier: str
+            Flag for using SVG as label for each Product, Group, Variable, Attribute.
+        """
         if self.store is not None and self.store.status == StorageStatus.CLOSE:
             warnings.warn("store closed, it will be ignored in html repr")
 
         from eopf.product.rendering import renderer
 
-        return renderer("product.html", product=self)
+        css_file_path = "eopf/product/templates/static/css/style.css"
+
+        with open(css_file_path, "r") as css_file:
+            css_content = css_file.read()
+
+        css_str = f"<style>{css_content}</style>\n"
+        rendered_template = renderer("product.html", product=self, prettier=prettier)
+        final_str = css_str + rendered_template
+
+        return final_str
 
     def _subset(
         self,
@@ -468,10 +486,11 @@ class EOProduct(EOGroup):
             variables = []
         return cast(EOProduct, super()._subset(region, reference, variables))
 
-    def __set_store(self, storage: Optional[Union[str, EOProductStore]] = None) -> None:
+    def __set_store(self, storage: Optional[Union[AnyPath, EOProductStore]] = None) -> None:
         from eopf.store.zarr import EOZarrStore
 
-        if isinstance(storage, str):
+        # We default to zarr
+        if isinstance(storage, AnyPath):
             self._store = EOZarrStore(storage)
         elif isinstance(storage, EOProductStore):
             self._store = storage

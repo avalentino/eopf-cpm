@@ -277,7 +277,6 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     def write(self) -> None:
         if EOConfiguration().has_value("dask__export_graphs"):
             folder = EOConfiguration().dask__export_graphs
-            print(f"Exporting graph to {folder}")
             self.data.visualize(
                 filename=os.path.join(
                     folder,
@@ -1011,6 +1010,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         return str(self)
 
     def _repr_html_(self) -> str:
+        """Returns the html representation of the current variable displaying the tree."""
         from eopf.product.rendering import renderer
 
         return renderer("variable.html", variable=self)

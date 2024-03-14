@@ -6,6 +6,7 @@ from types import TracebackType
 from typing import TYPE_CHECKING, Any, Iterator, Optional, Type
 
 from eopf.common.constants import OpeningMode
+from eopf.common.file_utils import AnyPath
 from eopf.config.config import EOConfiguration
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.warnings import AlreadyOpen
@@ -36,8 +37,8 @@ class EOAccessor(MutableMapping[str, Any]):
     # attrs used for conveting form zarr to safe
     _reconversion_attrs: Any = None
 
-    def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
-        self.url = url
+    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
+        self.url = AnyPath.cast(url, **kwargs.get("storage_options", {}))
         self._status = AccessorStatus.CLOSE
         self._mode: OpeningMode = OpeningMode.OPEN
         self._config: dict[str, Any] = dict()
@@ -255,6 +256,24 @@ class EOAccessor(MutableMapping[str, Any]):
 
         """
         return conf
+
+    def check_is_opened(self) -> None:
+        """
+        Check if the accessor is opened. Raises an exception if not.
+
+        Parameters
+        ----------
+
+        Raises
+        ------
+        StoreNotOpenError
+            Trying to use an accessor before opening it.
+
+        See Also
+        --------
+        """
+        if self.status is not AccessorStatus.OPEN:
+            raise AccessorNotOpenError("Accessor must be opened before using it")
 
 
 class EOReadOnlyAccessor(EOAccessor):

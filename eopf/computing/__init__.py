@@ -1,15 +1,16 @@
 """eopf.computing module provide to re-engineered processor developers a
 homogeneous API implementing advanced parallelism features whatever the execution context: HPC, Cloud or local.
 """
-from .abstract import EOProcessingStep, EOProcessingUnit
-from .breakpoint import eopf_breakpoint_decorator, eopf_class_breakpoint_decorator
-from .utils import EOExtractRoiUnit, EORechunkingUnit
+from eopf.computing.abstract import ADF, EOProcessingStep, EOProcessingUnit
+from eopf.computing.breakpoint import (
+    eopf_breakpoint_decorator,
+    eopf_class_breakpoint_decorator,
+)
 
 __all__ = [
     "EOProcessingStep",
     "EOProcessingUnit",
+    "ADF",
     "eopf_breakpoint_decorator",
     "eopf_class_breakpoint_decorator",
-    "EOExtractRoiUnit",
-    "EORechunkingUnit",
 ]

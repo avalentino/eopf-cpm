@@ -15,7 +15,7 @@ class ADF:
 
 class EOProcessingBase(ABC):
     """
-    Define base functionalities for all Processing elements such as identifier and representation
+    Define base functionalities for all processing elements such as identifier and representation
     """
 
     @property
@@ -92,10 +92,10 @@ class EOProcessingUnit(EOProcessingBase):
 
     def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
         """
-        Get the list of mandatory inputs name to provide for the run method.
-        In some cases this list might depend on parameters and ADFs.
-        If parameters are not provided default behaviour is to provide the minimal list
-        Note: This method doesn't verify the content of the product only provides the list
+        Get the list of mandatory inputs names to be provided for the run method.
+        In some cases, this list might depend on parameters and ADFs.
+        If parameters are not provided, default behaviour is to provide the minimal list.
+        Note: This method does not verify the content of the products, it only provides the list.
 
         Parameters
         ----------
@@ -103,17 +103,17 @@ class EOProcessingUnit(EOProcessingBase):
 
         Returns
         -------
-        the list of mandatory products to provide
+        the list of mandatory products to be provided
         """
         return []
 
     def get_mandatory_adf_list(self, **kwargs: Any) -> list[str]:
         """
-        Get the list of mandatory adf input name to provide for the run method.
-        In some cases this list might depend on parameters.
-        If parameters are not provided default behaviour is to provide the minimal list
-        Note: This method doesn't verify the content of the products or ADF only provides the list
-        More verifications wil be done dynamicaly in the run methods with all the products etc
+        Get the list of mandatory ADF input names to be provided for the run method.
+        In some cases, this list might depend on parameters.
+        If parameters are not provided, default behaviour is to provide the minimal list.
+        Note: This method does not verify the content of the ADF, it only provides the list.
+        So no check on input ADF can be performed here.
 
         Parameters
         ----------
@@ -121,7 +121,7 @@ class EOProcessingUnit(EOProcessingBase):
 
         Returns
         -------
-        the list of mandatory adfs to provide
+        the list of mandatory ADFs to be provided
         """
         return []
 
@@ -138,12 +138,12 @@ class EOProcessingUnit(EOProcessingBase):
         Parameters
         ----------
         inputs: dict[str,EOProduct]
-            all the product to process in this processing unit
+            all the products to process in this processing unit
         adfs: Optional[dict[str,ADF]]
             all the ADFs needed to process
 
         **kwargs: any
-            any needed kwargs ( parameters etc)
+            any needed kwargs (e.g. parameters)
 
         Returns
         -------
@@ -161,7 +161,7 @@ class EOProcessingUnit(EOProcessingBase):
         Parameters
         ----------
         inputs: dict[str,EOProduct]
-            all the product to process in this processing unit
+            all the products to process in this processing unit
         adfs: Optional[dict[str,ADF]]
             all the ADFs needed to process
 
@@ -190,9 +190,9 @@ class EOProcessingUnit(EOProcessingBase):
         return result_product
 
     def validate_output_products(self, products: dict[str, EOProduct]) -> None:
-        """verify that the given product is valid.
+        """Verify that the given product is valid.
 
-        If the product is invalid, raise an exception
+        If the product is invalid, raise an exception.
 
         See Also
         --------

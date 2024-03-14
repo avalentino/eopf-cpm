@@ -34,13 +34,10 @@ each worker send its results back to the scheduler, and the final result is fina
 
 **Default Dask behaviour:**
 
-By default, Dask provides a simple local cluster with only one worker in case you don't provide specific
-options.
-
+By default, Dask provides a simple local cluster with only one worker in case you don't provide specific options.
 
 How to configure a Dask Cluster ?
-===================================
-
+=================================
 
 You can configure your Dask cluster context in different ways:
 
@@ -67,7 +64,7 @@ closing of your Dask cluster. To do so, this method will search for the followin
 
 - dask_context__cluster_type : the cluster type, can be any of the enum :py:class:`~eopf.daskconfig.dask_cluster_type.ClusterType`. Only LOCAL and GATEWAY should be normaly used
   as others will instance a cluster (PBS/SLURM) on the local machine that might not be compatible.
-- dask_context__addr : only for STR clusters
+- dask_context__addr : only for ADRESS clusters, connect direclty the client to this adress
 - dask_context__cluster_config__* : will recreate a cluster_config dictionary from the parameters starting with this prefix. For example : dask_context_cluster_config_memory_limit
 - dask_context__client_config__*: will recreate a client_config dictionary from the parameters starting with this prefix. For example : dask_context_client_config_timeout
 - dask_context__performance_report_file : Activate the performance report file and publish it to the file pointed by this parameter

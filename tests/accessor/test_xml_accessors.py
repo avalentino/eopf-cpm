@@ -227,7 +227,7 @@ xml manifest tests
     [(lazy_fixture("S03OLCEFR_MAPPING"))],
 )
 def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
-    manifest_filename = os.path.join(EMBEDED_TEST_DATA_FOLDER, "S3_OL_1_xfdumanifest.xml")
+    manifest_filename = os.path.join(EMBEDED_TEST_DATA_FOLDER, "S3_*_1_xfdumanifest.xml")
     manifest_accessor = XMLManifestAccessor(manifest_filename)
     with open(mapping) as mapping_file:
         map_olci = json.load(mapping_file)
@@ -237,7 +237,7 @@ def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
         assert isinstance(eog, EOGroup)
         stac_discovery = eog.attrs["stac_discovery"]
         expected_type = "Feature"
-        expected_instrument = "OLCI"
+        expected_instrument = "olci"
         expected_links = [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}]
         assert stac_discovery["type"] == expected_type
         assert stac_discovery["properties"]["instrument"] == expected_instrument

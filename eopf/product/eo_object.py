@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING, Any, Iterable, Optional, Tuple, Union
 
 from xarray.backends import zarr
 
-from eopf.common import path_utils
 from eopf.common.constants import OpeningMode
 from eopf.config.config import EOConfiguration
 from eopf.exceptions import (
@@ -113,12 +112,14 @@ class EOObject(EOAbstract):
         if self.parent is None:
             warnings.warn("Coordinates can't be retrieved from an EOObject outside an EOProduct")
             return MappingProxyType({})
-        coordinate_product_group = self.product["coordinates"]
-        # Product has no coordinates group ?
-        if coordinate_product_group is None:
-            return MappingProxyType({})
-        coords_list = coordinate_product_group._find_by_dim(self.dims)
-        return MappingProxyType({coord.path: coord for coord in coords_list})
+        if "coordinates" in self.product:
+            coordinate_product_group = self.product["coordinates"]
+            # Product has no coordinates group ?
+            if coordinate_product_group is None:
+                return MappingProxyType({})
+            coords_list = coordinate_product_group._find_by_dim(self.dims)
+            return MappingProxyType({coord.path: coord for coord in coords_list})
+        return MappingProxyType({})
 
     @property
     def dims(self) -> tuple[str, ...]:
@@ -195,7 +196,7 @@ class EOObject(EOAbstract):
             OpeningMode.APPEND,
         ]:
             raise StoreNotOpenError("Store must be open and in correct mode to write")
-        self.store[path_utils.join_path(*self.relative_path, self.name, sep=self.store.sep)] = self
+        self.store[join_eo_path(*self.relative_path, self.name)] = self
 
     def _find_by_dim(self, dims: Iterable[str], shape: Optional[tuple[int, ...]] = None) -> list["EOObject"]:
         for dim_index, dim_name in enumerate(dims):

@@ -1,4 +1,3 @@
-
 <style>
     red { background-color: red }
     yellow { background-color: yellow }
@@ -7,7 +6,7 @@
 <table>
    <thead>
       <tr >
-         <th>Topic vs format</th>
+         <th>Topic vs Format</th>
          <th>ZARR justification</th>
          <th>COG justification</th>
       </tr>
@@ -44,7 +43,7 @@
          <td style="background-color:green">Compatible</td>
       </tr>
        <tr>
-         <td>Interoperability with DASK, Pandas and Xarray</td>
+         <td>Interoperability with Dask, Pandas and Xarray</td>
          <td style="background-color:green">Format accepted</td>
          <td style="background-color:green">Format accepted</td>
       </tr>
@@ -55,7 +54,7 @@
       </tr>
        <tr>
          <td>Native multi-tiling(for image visualization)</td>
-         <td style="background-color:darkorange">AddOn available, upgrade forseen</td>
+         <td style="background-color:darkorange">AddOn available, upgrade foreseen</td>
          <td style="background-color:darkgreen">Native</td>
       </tr>
       <tr>

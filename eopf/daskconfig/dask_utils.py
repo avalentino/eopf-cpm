@@ -1,14 +1,18 @@
 from functools import wraps
 from typing import Any, Callable
 
+import dask
+import distributed
+from distributed import get_client
+
 from eopf.config.config import EOConfiguration
-from eopf.daskconfig.dask_cluster_type import ClusterType
+from eopf.daskconfig import ClusterType
 from eopf.daskconfig.dask_context_manager import DaskContext
 from eopf.logging.log import EOLogging
 
 
 def init_from_eo_configuration() -> DaskContext:
-    logger = EOLogging().get_logger("eopf.dask")
+    logger = EOLogging().get_logger("eopf.daskconfig.dask_utils")
     conf = EOConfiguration()
     # init defaults
     cluster_config = {}
@@ -20,11 +24,11 @@ def init_from_eo_configuration() -> DaskContext:
     if conf.has_value("dask_context__cluster_type"):
         cluster_type_str = conf.__getattr__("dask_context__cluster_type")
 
-        if cluster_type_str == ClusterType.STR.value:
+        if cluster_type_str == ClusterType.ADDRESS.value:
             if not conf.has_value("dask_context__addr"):
-                raise Exception("missing addr conf for STR cluster")
-            logger.debug("Initializing an STR dask cluster")
-            return DaskContext(cluster_type_str, addr=conf.__getattr__("dask_context__addr"))
+                raise Exception("missing addr conf for ADDRESS cluster")
+            logger.debug("Initializing an ADDRESS dask cluster")
+            return DaskContext(cluster_type_str, address=conf.__getattr__("dask_context__addr"))
         else:
             for c in conf.param_list_available:
                 if c.startswith("dask_context__cluster_config__"):
@@ -189,3 +193,17 @@ def local_dask_cluster_decorator(cluster_config: dict[Any, Any]) -> Any:
         return wrap_inner
 
     return wrap_outer
+
+
+def compute(*args: Any, **kwargs: Any) -> None:
+    """
+    Custom compute function that checks if a Dask client is available.
+    If a client is available, it uses client.compute.
+    Otherwise, it falls back to dask.compute.
+    """
+    # Check if a Dask client is already instantiated
+    try:
+        client = get_client()
+    except Exception:
+        client = None
+    dask.compute(*args, **kwargs) if client is None else distributed.wait(client.compute(*args, **kwargs))

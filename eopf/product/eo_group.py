@@ -3,7 +3,6 @@ from collections.abc import MutableMapping
 from typing import (
     TYPE_CHECKING,
     Any,
-    Callable,
     Iterable,
     Iterator,
     List,
@@ -12,18 +11,18 @@ from typing import (
     Union,
     cast,
 )
+from warnings import warn
 
 import dask
 import dask.array as da
 import numpy as np
 
 from eopf.common import path_utils
-from eopf.exceptions import EOGroupExistError, StoreNotDefinedError
+from eopf.exceptions import StoreNotDefinedError
 from eopf.product.utils import (
     bbox_block,
     downsplit_eo_path,
     is_absolute_eo_path,
-    norm_eo_path,
     product_relative_path,
 )
 
@@ -34,11 +33,10 @@ from ..exceptions.errors import (
     MissingArgumentError,
 )
 from .eo_object import EOObject
+from .eo_variable import EOVariable
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_product import EOProduct
-
-    from .eo_variable import EOVariable
 
 
 class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
@@ -92,12 +90,16 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         # fixme should probably register_requested_parameter the product and path
         key, subkeys = downsplit_eo_path(key)
         if subkeys:
-            sub_container = self[key]
-            if not isinstance(sub_container, EOGroup):  # sub_container is a EOVariable
-                raise KeyError(
-                    f"{key} refers to an EOVariable that doesn't support item "
-                    f"assignment with an EOObject ( xarray.DataArray)",
-                )
+            if key in self._groups:
+                sub_container = self[key]
+                if not isinstance(sub_container, EOGroup):  # sub_container is a EOVariable
+                    raise KeyError(
+                        f"{key} refers to an EOVariable that doesn't support item "
+                        f"assignment with an EOObject ( xarray.DataArray)",
+                    )
+
+            else:
+                sub_container = self._add_local_group(key)
             sub_container[subkeys] = value
             return
 
@@ -212,7 +214,14 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
     def __repr__(self) -> str:
         return f"[EOGroup]{hex(id(self))}"
 
-    def _repr_html_(self) -> str:  # pragma: no cover
+    def _repr_html_(self, prettier: bool = True) -> str:  # pragma: no cover
+        """Returns the html representation of the current group displaying the tree.
+
+        Parameters
+        ----------
+        prettier: str
+            Flag for using SVG as label for each Product, Group, Variable, Attribute.
+        """
         from eopf.store.abstract import StorageStatus
 
         if self.store is not None and self.store.status == StorageStatus.CLOSE:
@@ -220,7 +229,16 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
 
         from .rendering import renderer
 
-        return renderer("group.html", group=self)
+        css_file_path = "eopf/product/templates/static/css/style.css"
+
+        with open(css_file_path, "r") as css_file:
+            css_content = css_file.read()
+
+        css_str = f"<style>{css_content}</style>\n"
+        rendered_template = renderer("group.html", group=self, prettier=prettier)
+        final_str = css_str + rendered_template
+
+        return final_str
 
     def to_product(self) -> "EOProduct":
         """Convert this group to a product
@@ -242,8 +260,11 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         return var_found
 
     def __getattr__(self, attr: str) -> "EOObject":
-        if "short_names" not in attr and attr in self:
-            return self[attr]
+        if "short_names" not in attr:
+            try:
+                return self[attr]
+            except KeyError as err:
+                raise AttributeError(attr) from err
         raise AttributeError(attr)
 
     def __contains__(self, key: Any) -> bool:
@@ -297,44 +318,6 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             name = path_utils.join_path(self.name, key, sep=self.store.sep)
         return path_utils.join_path(*self.relative_path, name, sep=self.store.sep)
 
-    def _recursive_add(self, path: str, add_local_method: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
-        """Recursively got through the path , adding group as needed,
-        then add it to the local container using add_local_method
-
-        Parameters
-        ----------
-        path: str
-            path of the new EOObject.
-        add_local_method: Callable[..., Any]
-            methode used to add locally the new EOObject
-        *args: Any
-            Positionals arguments of add_local_method additional to the name
-        **kwargs: Any
-            Named arguments of add_local_method additional to the name
-
-        Returns
-        -------
-        EOObject
-            newly created EOObject.
-
-        Raises
-        ------
-        EOObjectExistError
-            If an object already exist at this path.
-        """
-        path, keys = downsplit_eo_path(path)
-
-        if keys is None:
-            if path in self:
-                raise EOGroupExistError(f"Object {path} already exist in {self.name}")
-            return add_local_method(self, path, *args, **kwargs)
-
-        if path in self._groups:
-            group = self._groups[path]
-        else:
-            group = self._add_local_group(path)
-        return group._recursive_add(keys, add_local_method, *args, **kwargs)
-
     def _recognize_child_group(self, group: "EOGroup", name: str = "") -> None:
         """
         Set this group as a child, basically when getting a group from a store it doesn't belong to anybody
@@ -368,14 +351,15 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         """
 
         if group is None:
-            group = EOGroup(**kwargs)
+            group = EOGroup(name=name, **kwargs)
+        new_group_name = name
         if name == "":
-            name = group.name
-        if name == "":
+            new_group_name = group.name
+        if new_group_name == "":
             raise EOGroupInvalidRequestError("group name can't be empty")
-        self._recognize_child_group(group, name)
+        self._recognize_child_group(group, new_group_name)
         # Add it to the memory group list
-        self._groups[name] = group
+        self._groups[new_group_name] = group
         return group
 
     def _recognize_child_variable(self, variable: "EOVariable", name: str = "") -> None:
@@ -465,17 +449,53 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             If an object already exist at this path.
         """
 
-        def local_adder(subcontainer: EOGroup, name: str) -> "EOGroup":
-            return subcontainer._add_local_group(name, attrs=attrs, dims=dims)
-
-        # register_requested_parameter as dirty to overwrite output when writing
-        self._dirty = True
-
-        if is_absolute_eo_path(name):
-            return self.product.add_group(product_relative_path(self.path, name))
+        warn(
+            "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
+            DeprecationWarning,
+        )
+        self[name] = EOGroup(attrs=attrs, dims=dims)
 
         # We want the method of the subtype.
-        return self._recursive_add(norm_eo_path(name), local_adder)
+        return cast(EOGroup, self[name])
+
+    def add_variable(self, name: str, data: Optional[Any] = None, **kwargs: Any) -> "EOVariable":
+        """Construct and add an EOVariable to this container.
+
+        If store is defined and open, the variable is directly written by the store.
+
+        Parameters
+        ----------
+        name: str
+            name of the future variable
+        data: any, optional
+            data to use for the variable, should be a type accepted by xarray.DataArray
+        **kwargs: any
+            extra arguments accepted by :obj:`eopf.product.EOVariable`
+
+        Returns
+        -------
+        EOVariable
+            newly created EOVariable
+
+        Raises
+        ------
+        EOObjectExistError
+            If an object already exist at this path.
+
+        See Also
+        --------
+        xarray.DataArray
+        """
+
+        warn(
+            "eoproduct.add_variable(name, ...) is deprecated. Use eoproduct[name] = EOVariable(...) instead",
+            DeprecationWarning,
+        )
+
+        self[name] = EOVariable(data=data, **kwargs)
+
+        # We want the method of the subtype.
+        return cast(EOVariable, self[name])
 
     def tree(self, interactive: bool = True, detailed: bool = False) -> None:
         """Display the hierarchy of the product.
@@ -533,47 +553,6 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         for g in group.groups:
             print(f"{indent}├───Group {g[0]}")
             self._create_structure(g, level + 2, detailed)
-
-    def add_variable(self, name: str, data: Optional[Any] = None, **kwargs: Any) -> "EOVariable":
-        """Construct and add an EOVariable to this container.
-
-        If store is defined and open, the variable is directly written by the store.
-
-        Parameters
-        ----------
-        name: str
-            name of the future variable
-        data: any, optional
-            data to use for the variable, should be a type accepted by xarray.DataArray
-        **kwargs: any
-            extra arguments accepted by :obj:`eopf.product.EOVariable`
-
-        Returns
-        -------
-        EOVariable
-            newly created EOVariable
-
-        Raises
-        ------
-        EOObjectExistError
-            If an object already exist at this path.
-
-        See Also
-        --------
-        xarray.DataArray
-        """
-
-        def local_adder(subcontainer: EOGroup, name: str, data: Optional[Any], **kwargs: Any) -> "EOVariable":
-            return subcontainer._add_local_variable(name, data, **kwargs)
-
-        # register_requested_parameter as dirty to overwrite output when writing
-        self._dirty = True
-
-        if is_absolute_eo_path(name):
-            return self.product.add_variable(product_relative_path(self.path, name), data=data, **kwargs)
-
-        # We want the method of the subtype.
-        return self._recursive_add(norm_eo_path(name), local_adder, data, **kwargs)
 
     def determine_pixel_region(
         self,

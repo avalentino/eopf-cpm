@@ -385,7 +385,10 @@ class EOSafeStore2(EOProductStore):
                 if coord is not None:
                     coords_dict[coord_name] = (coord.dims, coord.data)
 
-        data_with_coord = eov._data.assign_coords(coords_dict)
+        try:
+            data_with_coord = eov._data.assign_coords(coords_dict)
+        except Exception as err:
+            breakpoint()
 
         return eov._init_similar(data_with_coord)
 
@@ -441,6 +444,7 @@ class EOSafeStore2(EOProductStore):
                             eo_obj.unscale()
 
                 except Exception as err:
+                    breakpoint()
                     raise EOStoreInvalidRequestError(
                         f"Applying parameter {parameter_name} on {eo_obj_description['short_name']} failed.",
                     ) from err
@@ -513,7 +517,13 @@ class EOSafeStore2(EOProductStore):
             else:
                 file_path = eo_obj_description["source_path"]
 
-            if self._mapping["recognition"]["product_type"] in ["S02MSIL1C", "S02MSIL2A", "S01SSMOCN", "S01SIWOCN"]:
+            if self._mapping["recognition"]["product_type"] in [
+                "S02MSIL1C",
+                "S02MSIL2A",
+                "S01SSMOCN",
+                "S01SIWOCN",
+                "S01SIWSLC",
+            ]:
                 file_path = self.url.find(file_path)[0].path
             else:
                 file_path = self.url.path + "/" + file_path
@@ -661,16 +671,75 @@ class XarrayStore(EOProductStore):
         self._is_open = False
 
     def __getitem__(self, key: str) -> Optional["EOObject"]:
-        pass
+        from pathlib import Path
+
+        from xarray import open_zarr
+
+        if key.endswith("/"):
+            # with open only eov can be retrieved
+            pass
+
+        if self._is_open:
+            if self._standard_product:
+                if key not in self._data_map:
+                    if key not in self._short_names_map:
+                        # TBD err
+                        raise KeyError("This key does not exist in the official product")
+                    else:
+                        key = self._short_names_map[key]
+
+            inner_path = Path(key)
+            group_path = str(inner_path.parent)[1:]
+            var_name = str(inner_path.name)
+
+            try:
+                dir_path = self.url.glob(group_path)[0]
+                dir = dir_path.path + "/"
+            except:
+                breakpoint()
+                raise KeyError("This var does not exist")
+
+            else:
+                ds = open_zarr(dir)
+                return EOVariable(name=var_name, data=ds[var_name], attrs=ds[var_name].attrs)
+
+        else:
+            # TBD define error
+            raise KeyError("the store should be first opened")
 
     def open(
         self,
         mode: str = "r",
         **kwargs: Any,
     ) -> "EOProductStore":
-        self._is_open = False
+        if "standard_product" in kwargs:
+            self._standard_product = kwargs["standard_product"]
+        else:
+            self._standard_product = True
+
         if "cluster_config" in kwargs:
             self.cluster_config = kwargs["cluster_config"]
+
+        if mode == "r":
+            if self._standard_product:
+                # use the mapping for reading
+                mapping_manager = EOMappingManager()
+                self._mapping = mapping_manager.get_map(self.url)
+                self._data_map = dict()
+                self._short_names_map = dict()
+
+                for eo_obj_description in self._mapping["data_mapping"]:
+                    var_path = eo_obj_description["target_path"]
+
+                    if ("coordinates" not in var_path) and ("attrs:" not in var_path):
+                        self._data_map[var_path] = eo_obj_description
+                        self._short_names_map[eo_obj_description["short_name"]] = var_path
+
+            else:
+                # explored the product for reading
+                pass
+
+            self._is_open = True
 
     def load(self, name: str = "", **kwargs) -> EOProduct:
         pass

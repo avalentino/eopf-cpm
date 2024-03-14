@@ -5,18 +5,19 @@ from jinja2 import Environment, FileSystemLoader
 
 from eopf import EOProduct
 from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import EOProductError
 from eopf.product.eo_variable import EOVariable
 
 
 class L0Writers:
     @staticmethod
-    def S3L0Writer(source: EOProduct, url: str) -> None:
-        filename = Path(url)
-        filename.mkdir(parents=True, exist_ok=True)
+    def S3L0Writer(source: EOProduct, url: str | AnyPath) -> None:
+        filename = AnyPath.cast(url)
+        filename.mkdir(exist_ok=True)
 
         ispdat = MemMap(
-            url + "/ISPData.dat",
+            filename / "ISPData.dat",
             primary_header_length_bytes=6,
             ancillary_header_length_bytes=0,
             packet_length_start_position_bytes=4,
@@ -129,20 +130,20 @@ class L0Writers:
         attrs = {"PRODUCT": source.attrs}
         output = templateS3L0.render(attrs)
 
-        with open(url + "/xfdumanifest.xml", "w") as f:
+        with (filename / "xfdumanifest.xml").open("w") as f:
             f.write(output)
 
     @staticmethod
-    def S1L0Writer(source: EOProduct, url: str) -> None:
-        out_dir = Path(url)
-        out_dir.mkdir(parents=True, exist_ok=True)
+    def S1L0Writer(source: EOProduct, url: str | AnyPath) -> None:
+        out_dir = AnyPath.cast(url)
+        out_dir.mkdir(exist_ok=True)
 
         # file name reconstruction based on the name of the output file
         import re
 
         match = re.search(
             r"(S1[ABCD])_(..)_RAW__0S.._(\d{8}T\d{6})_(\d{8}T\d{6})_(\d{6})_(\w{6})",
-            url,
+            out_dir.path,
         )
         if match:
             file_name_pattern = (
@@ -178,11 +179,11 @@ class L0Writers:
             templateS1L0 = env.get_template("S01_L0_manifest.xml")
         output = templateS1L0.render(attrs)
 
-        with open(str(out_dir.joinpath("manifest.safe")), "w") as f:
+        with (out_dir / "manifest.safe").open("w") as f:
             f.write(output)
 
     @staticmethod
-    def s1_handle_pola_writings(file_name_pattern: str, out_dir: Path, polarisation: str, source: EOProduct) -> None:
+    def s1_handle_pola_writings(file_name_pattern: str, out_dir: AnyPath, polarisation: str, source: EOProduct) -> None:
         if L0Writers.exists(source, f"/conditions/{polarisation}/packet_sequence_count_{polarisation}"):
             file_name = file_name_pattern.replace("{polarisation}", polarisation) + ".dat"
 
@@ -195,7 +196,7 @@ class L0Writers:
     @staticmethod
     def s1_l0_handle_isp_data(
         file_name: str,
-        out_dir: Path,
+        out_dir: AnyPath,
         polarisation: str,
         source: EOProduct,
     ) -> None:
@@ -267,7 +268,7 @@ class L0Writers:
             raise EOProductError("missing variable for l0 writer")
 
         ispdat = MemMap(
-            str(out_dir.joinpath(file_name)),
+            out_dir / file_name,
             primary_header_length_bytes=6,
             ancillary_header_length_bytes=0,
             packet_length_start_position_bytes=4,
@@ -399,7 +400,7 @@ class L0Writers:
     @staticmethod
     def s1_l0_handle_isp_annot(
         file_name_pattern: str,
-        out_dir: Path,
+        out_dir: AnyPath,
         polarisation: str,
         source: EOProduct,
     ) -> None:
@@ -447,7 +448,7 @@ class L0Writers:
             raise EOProductError("missing variable for l0 writer")
 
         file_name = file_name_pattern.replace("{polarisation}", polarisation) + "-annot.dat"
-        ispann = FixedMemMap(str(out_dir.joinpath(file_name)), fixed_packet_length_bytes=26)
+        ispann = FixedMemMap(out_dir / file_name, fixed_packet_length_bytes=26)
         ispann.build_buffer(np.asarray(packet_data_length.data).size)
         ispann.write_key(
             0,
@@ -511,7 +512,7 @@ class L0Writers:
         ispann.reset()
 
     @staticmethod
-    def s1_l0_handle_isp_index(file_name_pattern: str, out_dir: Path, polarisation: str, source: EOProduct) -> None:
+    def s1_l0_handle_isp_index(file_name_pattern: str, out_dir: AnyPath, polarisation: str, source: EOProduct) -> None:
         date_time = source[f"/conditions/index/{polarisation}/date_time"]
         if not isinstance(date_time, EOVariable):
             raise EOProductError("missing variable for l0 writer")
@@ -535,7 +536,7 @@ class L0Writers:
             raise EOProductError("missing variable for l0 writer")
 
         file_name = file_name_pattern.replace("{polarisation}", polarisation) + "-index.dat"
-        ispidx = FixedMemMap(str(out_dir.joinpath(file_name)), fixed_packet_length_bytes=36)
+        ispidx = FixedMemMap(out_dir / file_name, fixed_packet_length_bytes=36)
         ispidx.build_buffer(np.asarray(date_time.data).size)
         ispidx.write_key(
             0,

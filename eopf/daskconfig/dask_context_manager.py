@@ -244,14 +244,13 @@ class DaskContext:
         if self._cluster is not None:
             self._cluster.__enter__()
             self._logger.debug(f"Starting dask cluster : {id(self._cluster)}")
-            self._client = Client(self._cluster, **self._client_config)
+            self._client = Client(address=self._cluster, **self._client_config)
         else:
             self._client = Client(**self._client_config)
         self._logger.info(f"DASK Client : {str(self._client)}")
         self._logger.debug(f"Starting dask client : {id(self._client)}")
         self._client.__enter__()
-        self._client.run(lambda dask_worker: dask_worker.transfer_outgoing_log)
-        self._client.run(lambda dask_worker: dask_worker.transfer_incoming_log)
+
         if self._performance_report:
             self._performance_report.__enter__()
         return self
@@ -260,16 +259,18 @@ class DaskContext:
         self._logger.debug(f"Stopping dask client and cluster {self}")
         if self._performance_report:
             self._performance_report.__exit__(*args, **kwargs)
+
         if self._client is not None:
             self._logger.debug(f"Stopping dask client : {id(self._client)}")
-            self._client.close()
+            self._logger.debug(f"processing : {self._client.processing()}")
             self._client.__exit__(*args, **kwargs)
-            self._client = None
+
         if self._cluster is not None:
             self._logger.debug(f"Stopping dask cluster : {id(self._cluster)}")
-            self._cluster.close()
             self._cluster.__exit__(*args, **kwargs)
-            self._cluster = None
+
+        self._client = None
+        self._cluster = None
 
     @property
     def cluster(self) -> Optional[Any]:

@@ -16,6 +16,7 @@ import numpy as np
 
 from eopf.common import date_utils, path_utils
 from eopf.common.constants import OpeningMode
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions import (
     InvalidProductError,
     ProductNotLoaded,
@@ -63,8 +64,6 @@ class EOProduct(EOGroup):
     def __init__(
         self,
         name: str,
-        storage_driver: Optional[Type[EOProductStore]] = None,
-        url: Optional[str] = None,
         attrs: Optional[MutableMapping[str, Any]] = None,
         type: str = "",
         strict: bool = False,
@@ -91,7 +90,7 @@ class EOProduct(EOGroup):
         EOGroup.__init__(self, attrs=attrs)
         self._name: str = name
         self._store: Optional[EOProductStore] = None
-        self._url: Optional[str] = None
+        self._url: Optional[AnyPath] = None
         self._mode: Optional[OpeningMode] = None
         self.__type = ""
         self._strict = strict
@@ -99,20 +98,6 @@ class EOProduct(EOGroup):
         self.set_type(type)
         self._is_loaded = False
         self._status = StorageStatus.CLOSE
-        if "storage" in kwargs:
-            warnings.warn(
-                "The EOProduct uses storage_driver instead of storage starting from version 1.4.0",
-                EOPFDeprecated,
-            )
-        if storage_driver is not None:
-            if url is not None:
-                self._url = url
-                self.__set_store(storage=storage_driver(url=url, mapping_factory=mapping_factory, **kwargs))
-            else:
-                raise StoreMissingAttr("Can't have a store driver without an associated url")
-        elif url is not None:
-            self._url = url
-            self.__set_store(storage=url)
 
     def __del__(self) -> None:
         self.close()
@@ -164,7 +149,7 @@ class EOProduct(EOGroup):
         self,
         *,
         storage_driver: Optional[Type[EOProductStore]] = None,
-        url: Optional[str] = None,
+        url: str | AnyPath | None = None,
         mode: OpeningMode = OpeningMode.OPEN,
         **kwargs: Any,
     ) -> "EOProduct":
@@ -183,19 +168,25 @@ class EOProduct(EOGroup):
         **kwargs: Any
             extra kwargs to open the store
         """
+        if "storage" in kwargs:
+            warnings.warn(
+                "The EOProduct uses storage_driver instead of storage starting from version 1.4.0",
+                EOPFDeprecated,
+            )
+
         if self._status == StorageStatus.OPEN and self.store and mode is not OpeningMode.OPEN:
             # We actually need to load the data references from the previous store
             self.load()
 
         if storage_driver is not None:
             if url is not None:
-                self._url = url
-                self.__set_store(storage=storage_driver(url=url))
+                self._url = AnyPath.cast(url, **kwargs.get("storage_options", {}))
+                self.__set_store(storage=storage_driver(url=self._url, mapping_factory=self._mapping_factory))
             else:
                 raise StoreMissingAttr("Can't have a store driver without an associated url")
         elif url is not None:
-            self._url = url
-            self.__set_store(storage=url)
+            self._url = AnyPath.cast(url, **kwargs.get("storage_options", {}))
+            self.__set_store(storage=self._url)
         if self.store is None:
             raise StoreNotDefinedError("Store must be defined to Open an EOProduct")
         self.store.open(mode=mode, **kwargs)
@@ -495,10 +486,11 @@ class EOProduct(EOGroup):
             variables = []
         return cast(EOProduct, super()._subset(region, reference, variables))
 
-    def __set_store(self, storage: Optional[Union[str, EOProductStore]] = None) -> None:
+    def __set_store(self, storage: Optional[Union[AnyPath, EOProductStore]] = None) -> None:
         from eopf.store.zarr import EOZarrStore
 
-        if isinstance(storage, str):
+        # We default to zarr
+        if isinstance(storage, AnyPath):
             self._store = EOZarrStore(storage)
         elif isinstance(storage, EOProductStore):
             self._store = storage

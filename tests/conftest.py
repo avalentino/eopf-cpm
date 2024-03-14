@@ -929,7 +929,7 @@ def setup_log_and_conf(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED
 
     yield
 
-    conf.clear_loaded_configurations()
+    conf.reset()
     eo_logging.reset()
     print("Finished log and conf setup")
 

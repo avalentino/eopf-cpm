@@ -1,7 +1,6 @@
 import glob
 import os
 import sys
-from time import sleep
 
 from eopf.store.cog import EOCogStore
 from eopf.store.conveniences import convert
@@ -27,14 +26,13 @@ product_types = {
     "S3_L0_SL": "S3[A|B|C|D]_SL_0*",
     "S3_L0_MW": "S3[A|B|C|D]_MW_0*",
     "S3_L0_SR": "S3[A|B|C|D]_SR_0*",
-    "S3OLCERR": "S3[A|B|C|D]_OL_1_ERR_*",
-    "S3_L1_OL": "S3[A|B|C|D]_OL_1_EFR_*",
+    "S3_L1_OL": "S3[A|B|C|D]_OL_1*",
     "S3_L2_OL": "S3[A|B|C|D]_OL_2*",
+    "S3_L2_OL_LFR": "S3[A|B|C|D]_OL_2_LFR_*",
     "S3_L2_SYN": "S3[A|B|C|D]_SY_2*",
     "S3_L0_SL": "S3[A|B|C|D]_SL_0*",
     "S3_L1_SL": "S3[A|B|C|D]_SL_1*",
-    "S3SLSFRP": "S3[A|B|C|D]_SL_2_FRP*",
-    "S3_L2_SL": "S3[A|B|C|D]_SL_2_LST*",
+    "S3_L2_SL": "S3[A|B|C|D]_SL_2*",
     "S3_L1_SR": "S3[A|B|C|D]_SR_1_SRA*",
     "S3_L2_SR": "S3[A|B|C|D]_SR_2_LAN*",
 }
@@ -135,11 +133,10 @@ def main():
             os.makedirs(output_product_path, exist_ok=True)
         writing_store = supported_stores[target_store](output_product_path)
 
-        print(f"{product} conversion to {writing_store} started!", flush=True)
-        sleep(10)
-        print(f"{product} conversion to {writing_store} started!", flush=True)
+        print(f"{product} conversion to {writing_store} : {output_product_path} started!", flush=True)
+        print(f"{product} conversion to {writing_store}: {output_product_path} started!", flush=True)
         convert(reading_store, writing_store)
-        print(f"{product} conversion to {writing_store} finished!", flush=True)
+        print(f"{product} conversion to {writing_store}: {output_product_path} finished!", flush=True)
 
 
 if __name__ == "__main__":

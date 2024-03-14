@@ -665,6 +665,7 @@ class XarrayStore(EOProductStore):
     default_comp = 3
     default_shuffle = Blosc.BITSHUFFLE
     DEFAULT_COMPRESSOR = Blosc(cname=default_alg, clevel=default_comp, shuffle=default_shuffle)
+    DEFAULT_CLUSTER_CONFIG = {"n_workers": 1, "nthreads": 1}
 
     def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
         self.url = AnyPath(url)
@@ -716,17 +717,23 @@ class XarrayStore(EOProductStore):
         **kwargs: Any,
     ) -> "EOProductStore":
         if "standard_product" in kwargs:
-            self._standard_product = kwargs["standard_product"]
+            self._standard_product = kwargs.pop("standard_product")
         else:
             self._standard_product = True
 
         if "cluster_config" in kwargs:
-            self.cluster_config = kwargs["cluster_config"]
+            self._cluster_config = kwargs.pop("cluster_config")
+        else:
+            self._cluster_config = self.DEFAULT_CLUSTER_CONFIG
+
+        if "delayed_writing" in kwargs:
+            self._delayed_writing = kwargs.pop("delayed_writing")
+        else:
+            self._delayed_writing = True
 
         if mode == "r":
             if self._standard_product:
                 # use the mapping for reading
-                breakpoint()
                 mapping_manager = EOMappingManager()
                 self._mapping = mapping_manager.get_map(self.url)
                 self._data_map = dict()
@@ -796,10 +803,9 @@ class XarrayStore(EOProductStore):
             ds = open_zarr(group_fspath.path)
             group_eopath = PurePosixPath(group_fspath.relpath(self.url))
             self._eop.add_group(name=group_eopath, attrs=ds.attrs)
-            for var_name in ds.variables:
-                if var_name not in ds.coords:
-                    var_eopath = group_eopath / var_name
-                    self._eop.add_variable(var_eopath, ds[var_name], **eov_kwargs)
+            for var_name in ds:
+                var_eopath = group_eopath / var_name
+                self._eop.add_variable(var_eopath, ds[var_name], **eov_kwargs)
             ds.close()
 
         self._is_loaded = True
@@ -835,8 +841,11 @@ class XarrayStore(EOProductStore):
                     coords_vars[coord_name] = var._data.coords[coord_name]
 
         ds = Dataset(data_vars=data_vars, coords=coords_vars, attrs=eoobj.attrs)
-        encoding = {var_name: {"compressor": self.DEFAULT_COMPRESSOR} for var_name in ds}
-        delayed_zarr = dask.delayed(ds.to_zarr(store=url, group=eoobj.name, encoding=encoding, consolidated=False))
+        encoding = {var_name: {"compressor": self.DEFAULT_COMPRESSOR} for var_name in ds.variables}
+        if self._delayed_writing:
+            delayed_zarr = dask.delayed(ds.to_zarr(store=url, group=eoobj.name, encoding=encoding, consolidated=False))
+        else:
+            ds.to_zarr(store=url, group=eoobj.name, encoding=encoding, consolidated=False)
         ds.close()
         self._delayed_list.append(delayed_zarr)
 
@@ -854,15 +863,13 @@ class XarrayStore(EOProductStore):
                 group_url = self.url.path
             self._write_eog(group_url, __value)
 
-        with DaskContext(cluster_type=ClusterType.LOCAL, cluster_config=self.cluster_config) as dc:
-            dc.client.compute(self._delayed_list)
+        if self._delayed_writing:
+            with DaskContext(cluster_type=ClusterType.LOCAL, cluster_config=self._cluster_config) as dc:
+                dc.client.compute(self._delayed_list)
+            self._delayed_list = []
 
-        self._delayed_list = []
-
-    def iter(self, path: str = "") -> Iterator[str]:
-        for f in self.url._fs.walk(self.url.path):
-            f_path = f[0]
-            f_files = f[2]
-            if f_path != self.url.path:
-                if ".zgroup" in f_files:
-                    yield f_path
+    def iter(self, _: str = "") -> Iterator[str]:
+        for cur_path, _, files in self.url._fs.walk(self.url.path):
+            if cur_path != self.url.path:
+                if ".zgroup" in files:
+                    yield cur_path

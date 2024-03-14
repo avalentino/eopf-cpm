@@ -744,12 +744,27 @@ class XarrayStore(EOProductStore):
             self._is_open = True
 
     def load(self, name: str = "", **kwargs) -> EOProduct:
+        from json import load
+
         if not self._is_open:
             self.open()
 
+        if self._is_loaded:
+            return self._eop
+
+        attrs_files = self.url.glob(".zattrs")
+        if len(attrs_files) == 1:
+            attr_file = attrs_files[0]
+        else:
+            # TBD raise error
+            pass
+
+        with attr_file.open() as f:
+            attrs = load(f)
+
         self._eop = EOProduct(
             name=name,
-            attrs={},
+            attrs=attrs,
             type=self._mapping["recognition"]["product_type"],
             mapping_factory=None,
             **kwargs,

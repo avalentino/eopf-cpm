@@ -670,6 +670,7 @@ class XarrayStore(EOProductStore):
         self.url = AnyPath(url)
         self._is_open = False
         self._is_loaded = False
+        self._delayed_list = list()
 
     def __getitem__(self, key: str) -> Optional["EOObject"]:
         from pathlib import Path
@@ -703,6 +704,7 @@ class XarrayStore(EOProductStore):
             else:
                 ds = open_zarr(dir)
                 return EOVariable(name=var_name, data=ds[var_name], attrs=ds[var_name].attrs)
+                ds.close()
 
         else:
             # TBD define error
@@ -743,40 +745,62 @@ class XarrayStore(EOProductStore):
 
             self._is_open = True
 
-    def load(self, name: str = "", **kwargs) -> EOProduct:
+    def close(self):
+        self._eop.c
+        self._is_open = False
+        self._is_loaded = False
+        self._delayed_list = list()
+
+    def load(self, name: str = "", **kwargs) -> Optional[EOProduct]:
         from json import load
+        from pathlib import PurePosixPath
+
+        from xarray import open_zarr
+
+        if "eop_kwargs" in kwargs:
+            eop_kwargs = kwargs.pop("eop_kwargs")
+        else:
+            eop_kwargs = dict()
+
+        if "eov_kwargs" in kwargs:
+            eov_kwargs = kwargs.pop("eov_kwargs")
+        else:
+            eov_kwargs = dict()
 
         if not self._is_open:
-            self.open()
+            # TBD raise warning
+            return None
 
         if self._is_loaded:
             return self._eop
 
-        attrs_files = self.url.glob(".zattrs")
-        if len(attrs_files) == 1:
-            attr_file = attrs_files[0]
-        else:
-            # TBD raise error
-            pass
+        ds = open_zarr(self.url.path)
+        attrs = ds.attrs
+        ds.close()
 
-        with attr_file.open() as f:
-            attrs = load(f)
+        if self._mapping is not None:
+            type = self._mapping["recognition"]["product_type"]
+        else:
+            type = "UNKNOWN"
 
         self._eop = EOProduct(
             name=name,
             attrs=attrs,
-            type=self._mapping["recognition"]["product_type"],
+            type=type,
             mapping_factory=None,
-            **kwargs,
+            **eop_kwargs,
         )
-        for var_path in self.iter(""):
-            if var_path not in self._eop:
-                eov = self.__getitem__(var_path)
-            if eov is not None:
-                self._eop.add_variable(
-                    var_path,
-                    eov._data,
-                )
+
+        for group in self.iter():
+            group_fspath = AnyPath(group)
+            ds = open_zarr(group_fspath.path)
+            group_eopath = PurePosixPath(group_fspath.relpath(self.url))
+            self._eop.add_group(name=group_eopath, attrs=ds.attrs)
+            for var_name in ds.variables:
+                if var_name not in ds.coords:
+                    var_eopath = group_eopath / var_name
+                    self._eop.add_variable(var_eopath, ds[var_name], **eov_kwargs)
+            ds.close()
 
         self._is_loaded = True
         return self._eop
@@ -813,6 +837,7 @@ class XarrayStore(EOProductStore):
         ds = Dataset(data_vars=data_vars, coords=coords_vars, attrs=eoobj.attrs)
         encoding = {var_name: {"compressor": self.DEFAULT_COMPRESSOR} for var_name in ds}
         delayed_zarr = dask.delayed(ds.to_zarr(store=url, group=eoobj.name, encoding=encoding, consolidated=False))
+        ds.close()
         self._delayed_list.append(delayed_zarr)
 
         for _, sub_group in eoobj.groups:
@@ -834,6 +859,10 @@ class XarrayStore(EOProductStore):
 
         self._delayed_list = []
 
-    def iter(self, path: str) -> Iterator[str]:
-        for data_var in self._data_map:
-            yield data_var
+    def iter(self, path: str = "") -> Iterator[str]:
+        for f in self.url._fs.walk(self.url.path):
+            f_path = f[0]
+            f_files = f[2]
+            if f_path != self.url.path:
+                if ".zgroup" in f_files:
+                    yield f_path

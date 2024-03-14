@@ -28,9 +28,9 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
     from eopf.store.conveniences import convert
     from eopf.common.constants import OpeningMode
 
-    path_to_safe  = osp.abspath(os.path.join(os.getcwd(), 'docs', \
-    'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3'))
-    path_to_zarr = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr'))
+    path_to_safe  = os.path.join(os.getcwd(), 'docs', \
+    'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
+    path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr')
     target_store_config = dict(mode=OpeningMode.CREATE_OVERWRITE) # Add this parameter to overwrite the output of the conversion
 
     # Apply conversion
@@ -54,11 +54,10 @@ If both source / target interact with S3 bucket, both parameters must be filled 
    - For a local path, use: ``zip::/path/to/your/local/file.zip``
    - For a path on an s3 bucket, here is an example: ``zip::s3://eopf-public/S1SEWRAW_20230103T225516_0038_A003_T950.zarr.zip``
 
-.. jupyter-execute::
+.. code-block:: python
 
     # EDIT WITH YOUR PATHS
-    path_to_safe = "zip::s3://cpm-input/cpm/unit_test_data/" \
-    "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip"
+    path_to_safe = "zip::s3://cpm-input/cpm/unit_test_data/S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip"
     path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zarr')
 
     # DEFINE CONFIGURATION TO ACCESS DATA FROM YOUR S3 BUCCKET
@@ -80,9 +79,8 @@ Aside from connection credentials, you can define custom parameters for stores t
 
 .. jupyter-execute::
 
-    path_to_safe  = osp.abspath(os.path.join(os.getcwd(), 'docs', \
-        'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3'))
-    path_to_zarr = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr'))
+    path_to_safe  = os.path.join(os.getcwd(), 'docs', 'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
+    path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr')
 
     # ADD YOUR CUSTOM CONFIGURATION
     target_store_config = dict(

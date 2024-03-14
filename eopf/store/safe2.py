@@ -324,7 +324,7 @@ class EOMappingManager:
                 product_type=product_type,
             )
         except Exception as e:
-            Warning.warn(e)
+            breakpoint()
             return None
         self._map = unparsed_map
         parsed_map: dict[str, Any] = self._parse_map(unparsed_map)
@@ -669,6 +669,7 @@ class XarrayStore(EOProductStore):
     def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
         self.url = AnyPath(url)
         self._is_open = False
+        self._is_loaded = False
 
     def __getitem__(self, key: str) -> Optional["EOObject"]:
         from pathlib import Path
@@ -723,6 +724,7 @@ class XarrayStore(EOProductStore):
         if mode == "r":
             if self._standard_product:
                 # use the mapping for reading
+                breakpoint()
                 mapping_manager = EOMappingManager()
                 self._mapping = mapping_manager.get_map(self.url)
                 self._data_map = dict()
@@ -742,7 +744,27 @@ class XarrayStore(EOProductStore):
             self._is_open = True
 
     def load(self, name: str = "", **kwargs) -> EOProduct:
-        pass
+        if not self._is_open:
+            self.open()
+
+        self._eop = EOProduct(
+            name=name,
+            attrs={},
+            type=self._mapping["recognition"]["product_type"],
+            mapping_factory=None,
+            **kwargs,
+        )
+        for var_path in self.iter(""):
+            if var_path not in self._eop:
+                eov = self.__getitem__(var_path)
+            if eov is not None:
+                self._eop.add_variable(
+                    var_path,
+                    eov._data,
+                )
+
+        self._is_loaded = True
+        return self._eop
 
     def __len__(self) -> int:
         return super().__len__()
@@ -798,4 +820,5 @@ class XarrayStore(EOProductStore):
         self._delayed_list = []
 
     def iter(self, path: str) -> Iterator[str]:
-        return super().iter(path)
+        for data_var in self._data_map:
+            yield data_var

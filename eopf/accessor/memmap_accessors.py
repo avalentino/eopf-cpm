@@ -10,6 +10,7 @@ from eopf.accessor.abstract import AccessorStatus, EOAccessor
 from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap, MultipleFileMemMap
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.common.types_utils import Chunk
 from eopf.exceptions.errors import (
     AccessorError,
     AccessorInvalidMappingParameters,
@@ -30,6 +31,7 @@ if TYPE_CHECKING:  # pragma: no cover
 class MemMapAccessor(EOAccessor):
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         super().__init__(url, *args, **kwargs)
+        self._chunk_sizes: Optional[Chunk] = None
         if not self.url.exists():
             # resolve regex, assuming the pattern is inside the basename only
             file_regex = self.url.basename
@@ -54,7 +56,12 @@ class MemMapAccessor(EOAccessor):
         )
         self._target_type = None
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         try:
             self._target_type = kwargs["target_type"]
         except KeyError as e:
@@ -67,6 +74,7 @@ class MemMapAccessor(EOAccessor):
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
         super().open(mode=mode)
+        self._chunk_sizes = chunk_sizes
         if mode == OpeningMode.OPEN:
             self._memmap.load_buffer_infos()
         elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
@@ -116,7 +124,7 @@ class MemMapAccessor(EOAccessor):
         ndarray = self._memmap._parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
             raise KeyError(f"{self.url} don't have {key} valid array")
-        return EOVariable(data=ndarray)
+        return EOVariable(data=ndarray).chunk(self._chunk_sizes)
 
     def __iter__(self) -> Iterator[str]:
         """Has no functionality within this store"""
@@ -155,6 +163,8 @@ class MultipleFilesMemMapAccessor(EOAccessor):
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         super().__init__(url, *args, **kwargs)
         self._urls = sorted(self.url.glob(""))
+        self._chunk_sizes: Optional[Chunk] = None
+
         try:
             self._primary_header_length_bytes = kwargs["primary_header_length_bytes"]
             self._ancillary_header_length_bytes = kwargs["ancillary_header_length_bytes"]
@@ -180,7 +190,12 @@ class MultipleFilesMemMapAccessor(EOAccessor):
             )
         self._target_type: Optional[str] = None
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         try:
             self._target_type = kwargs["target_type"]
         except KeyError as e:
@@ -195,6 +210,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
             if mode == OpeningMode.OPEN and not url.isfile():
                 raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), url)
         super().open(mode=mode)
+        self._chunk_sizes = chunk_sizes
         if mode == OpeningMode.OPEN:
             self._memmap.load_buffer_infos()
         elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
@@ -234,7 +250,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         ndarray = self._memmap._parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
             raise KeyError(f"{self.url} don't have {key} valid array")
-        return EOVariable(data=ndarray)
+        return EOVariable(data=ndarray).chunk(self._chunk_sizes)
 
     def __delitem__(self, key: str) -> None:
         pass
@@ -290,6 +306,7 @@ class FixedMemMapAccessor(EOAccessor):
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         super().__init__(url, *args, **kwargs)
         existing_urls = self.url.glob("")
+        self._chunk_sizes: Optional[Chunk] = None
         if len(existing_urls) > 0:
             self.url = existing_urls[0]
 
@@ -300,7 +317,12 @@ class FixedMemMapAccessor(EOAccessor):
         self._memmap: Any = FixedMemMap(self.url, fixed_packet_length_bytes=self._fixed_packet_length_bytes)
         self._target_type = None
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         try:
             self._target_type = kwargs["target_type"]
         except KeyError as e:
@@ -313,6 +335,7 @@ class FixedMemMapAccessor(EOAccessor):
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
         super().open(mode=mode)
+        self._chunk_sizes = chunk_sizes
         if mode == OpeningMode.OPEN:
             self._memmap.load_buffer_infos()
         elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
@@ -350,7 +373,7 @@ class FixedMemMapAccessor(EOAccessor):
         ndarray = self._memmap._parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
             raise KeyError(f"{self.url} don't have {key} valid array")
-        return EOVariable(data=ndarray)
+        return EOVariable(data=ndarray).chunk(self._chunk_sizes)
 
     def __iter__(self) -> Iterator[str]:
         """Has no functionality within this store"""
@@ -652,7 +675,8 @@ class MemMapToAttrAccessor(EOAccessor):
                         self._dict_update(eog_attrs, dat_attr.attr_path, retrieved_value)
                     else:
                         raise AccessorRetrieveError(
-                            f"No file match for {dat_attr.attr_path} with regex {dat_attr.file_regex} under {self.url}",  # noqa
+                            f"No file match for {dat_attr.attr_path} with regex {dat_attr.file_regex} under {self.url}",
+                            # noqa
                         )
             else:
                 # create a memmap for each file and retrieve all requested data from it

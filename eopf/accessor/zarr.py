@@ -245,7 +245,7 @@ class EOZarrAccessor(EOAccessor):
         z_array = zarr.Array(self._zstore, read_only=True, path=key)
         # ~ var_data = da.from_zarr(self.url, component=key, storage_options=self._dask_kwargs["storage_options"])
         var_data = da.from_zarr(z_array)
-        raw_variable = EOVariable(data=var_data, attrs=obj.attrs, **self._kwargs)
+        raw_variable = EOVariable(data=var_data, attrs=obj.attrs)
         return raw_variable
 
     def __setitem__(self, key: str, value: "EOObject") -> None:

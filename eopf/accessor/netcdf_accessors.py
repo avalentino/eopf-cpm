@@ -11,6 +11,7 @@ from eopf.accessor.abstract import AccessorStatus
 from eopf.accessor.zarr import EOZarrAccessor
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.common.types_utils import Chunk
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import (
     AccessorError,
@@ -51,6 +52,7 @@ class EONetCDFAccessor(EOAccessor):
     def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
         super().__init__(url, **kwargs)
         self._sub_accessor: Optional[EOAccessor] = None
+        self._chunk_sizes: Optional[Chunk] = None
         self.LOGGER = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
 
     # docstr-coverage: inherited
@@ -90,18 +92,25 @@ class EONetCDFAccessor(EOAccessor):
         super().close()
 
     # docstr-coverage: inherited
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
+        kwargs_args = {key: kwargs[key] for key in kwargs if key != "chunks"}
         if mode == OpeningMode.OPEN:
             if not self.url.exists():
                 raise FileNotFoundError(f"File {self.url} not Found")
-            sub_accessor = self._open_with_zarr(mode, **kwargs)
+            sub_accessor = self._open_with_zarr(mode, chunk_sizes, **kwargs_args)
             if sub_accessor is not None:
                 self._sub_accessor = sub_accessor
         elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
-            self._sub_accessor = self._open_with_netcdf4py(mode, **kwargs)
+            self._sub_accessor = self._open_with_netcdf4py(mode, chunk_sizes, **kwargs_args)
         else:
             raise AccessorError(f"Unsupported mode : {mode}")
         super().open(mode)
+        self._chunk_sizes = chunk_sizes
         return self
 
     # docstr-coverage: inherited
@@ -136,12 +145,22 @@ class EONetCDFAccessor(EOAccessor):
     def guess_can_read(file_path: str) -> bool:
         return AnyPath(file_path).suffix in [".nc"]
 
-    def _open_with_netcdf4py(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def _open_with_netcdf4py(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         sub_store: EOAccessor = EONetCDFAccessorNCpy(self.url, **kwargs)
-        sub_store.open(mode, **kwargs)
+        sub_store.open(mode, chunk_sizes=chunk_sizes, **kwargs)
         return sub_store
 
-    def _open_with_zarr(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def _open_with_zarr(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         """Use kerchunk library to generate a json like string that can be used to read the netcdf file like a zarr.
         This allows parallel reading even with files on a S3.
         Parameters
@@ -158,7 +177,9 @@ class EONetCDFAccessor(EOAccessor):
             # kerchunk convert the netcdf metadata into a zarr compatible mapping.
             # It's obviously read only.
             try:
-                zarr_compatible_data = kerchunk.hdf.SingleHdf5ToZarr(open_file, self.url.path).translate()
+                zarr_compatible_data = kerchunk.hdf.SingleHdf5ToZarr(
+                    open_file, self.url.path
+                ).translate()
                 # remove prefix _nc4_non_coord_ automatiically appended by hdf5 library
                 # to keep the same key name
                 # see https://docs.unidata.ucar.edu/netcdf-c/current/file_format_specifications.html
@@ -182,7 +203,7 @@ class EONetCDFAccessor(EOAccessor):
 
             zarr_path_obj = AnyPath("reference://", parent=self.url, fo=zarr_compatible_data)
             zarr_store_r = EOZarrAccessor(zarr_path_obj, **self._kwargs)
-            zarr_store_r.open(mode, consolidated=False, **kwargs)
+            zarr_store_r.open(mode, chunk_sizes=chunk_sizes, consolidated=False, **kwargs)
         return zarr_store_r
 
 
@@ -330,9 +351,14 @@ class EONetCDFDAttrAccessor(EOAccessor):
         # loop over the attrs defined in the mapping
         for k in attrs_mapping:
             # identify just the paths that should be reconverd from netcdf files
-            if isinstance(attrs_mapping[k], str) and self.NETCDF_PATH_INDETIFIER in attrs_mapping[k]:
+            if (
+                isinstance(attrs_mapping[k], str)
+                and self.NETCDF_PATH_INDETIFIER in attrs_mapping[k]
+            ):
                 # check if any formatter is applied
-                formatter_name, formatter, mapping_path = EOFormatterFactory().get_formatter(attrs_mapping[k])
+                formatter_name, formatter, mapping_path = EOFormatterFactory().get_formatter(
+                    attrs_mapping[k]
+                )
                 # retrieve the data
                 file, var = mapping_path.split(":")
                 file_path = self.url / file
@@ -467,6 +493,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         self.compression: bool = True
         self.complevel: int = 4
         self.shuffle: bool = True
+        self._chunk_sizes: Optional[Chunk] = None
 
     @formatable_method()
     def __getitem__(self, key: str) -> "EOObject":
@@ -554,7 +581,9 @@ class EONetCDFAccessorNCpy(EOAccessor):
             variable[:] = data
 
         else:
-            raise AccessorInvalidRequestError("Only EOGroup and EOVariable can be register_requested_parameter")
+            raise AccessorInvalidRequestError(
+                "Only EOGroup and EOVariable can be register_requested_parameter"
+            )
 
     # docstr-coverage: inherited
     def close(self) -> None:
@@ -609,6 +638,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         mode: OpeningMode = OpeningMode.OPEN,
         mask_apply: bool = True,
         scale_apply: bool = True,
+        chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         super().open()
@@ -630,9 +660,12 @@ class EONetCDFAccessorNCpy(EOAccessor):
         self._root.set_auto_maskandscale(False)
         self._mask_apply = mask_apply
         self._scale_apply = scale_apply
+        self._chunk_sizes = chunk_sizes
         return self
 
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}, data_type: Any = int) -> None:
+    def write_attrs(
+        self, group_path: str, attrs: MutableMapping[str, Any] = {}, data_type: Any = int
+    ) -> None:
         """
         This method is used to update attributes in the store
 

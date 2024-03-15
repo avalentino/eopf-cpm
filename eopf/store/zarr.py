@@ -128,7 +128,7 @@ class EOZarrStore(EOProductStore):
             raise EOStoreProductAlreadyExistsError(
                 f"Product {self.url} already exists and open mode doesn't allow overwriting",
             )
-
+        kwargs_args = {key: kwargs[key] for key in kwargs if key != "chunks"}
         # ~ self._sub_accessor = EOZarrAccessor(self.url)
         self._sub_accessor.open(
             mode,
@@ -139,7 +139,7 @@ class EOZarrStore(EOProductStore):
             mask_and_scale,
             mask_and_scale,
             chunk_sizes,
-            **kwargs,
+            **kwargs_args,
         )
         super().open()
         return self

@@ -16,6 +16,7 @@ from eopf.accessor.abstract import AccessorStatus
 from eopf.common import xml_utils
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.common.types_utils import Chunk
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import AccessorInvalidRequestError, MissingArgumentError
 from eopf.logging import EOLogging
@@ -50,6 +51,7 @@ class EORasterIOAccessor(EOAccessor):
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         super().__init__(url, *args, **kwargs)
         self._ref: Optional[xarray.Dataset | xarray.DataArray | list[xarray.Dataset] | bool] = None
+        self._chunk_sizes: Optional[Chunk] = None
 
     def __getitem__(self, key: str) -> Any:
         from eopf.product import EOGroup
@@ -59,17 +61,27 @@ class EORasterIOAccessor(EOAccessor):
             raise AccessorNotOpenError("Store must be open before access to it")
         node = self._select_node(key)
         if isinstance(node, xarray.Variable):
-            return EOVariable(data=node)
+            return EOVariable(data=node).chunk(self._chunk_sizes)
 
         if isinstance(node, xarray.core.coordinates.Coordinates):
             return EOGroup(
-                variables={key: EOVariable(data=value.variable.to_base_variable()) for key, value in node.items()},
+                variables={
+                    key: EOVariable(data=value.variable.to_base_variable()).chunk(
+                        self._chunk_sizes
+                    )
+                    for key, value in node.items()
+                },
             )
 
         group = EOGroup()
-        group["value"] = EOVariable(data=node.data)
+        group["value"] = (
+            EOVariable(data=node.data).chunk(self._chunk_sizes).chunk(self._chunk_sizes)
+        )
         group["coordinates"] = EOGroup(
-            variables={key: EOVariable(data=value.variable.to_base_variable()) for key, value in node.coords.items()},
+            variables={
+                key: EOVariable(data=value.variable.to_base_variable()).chunk(self._chunk_sizes)
+                for key, value in node.coords.items()
+            },
         )
         return group
 
@@ -96,7 +108,9 @@ class EORasterIOAccessor(EOAccessor):
 
             da = xarray.DataArray(value._data)
             da.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0])
-            da.rio.to_raster(self.url.path, lock=False, compute=True, QUALITY="100", REVERSIBLE="YES")
+            da.rio.to_raster(
+                self.url.path, lock=False, compute=True, QUALITY="100", REVERSIBLE="YES"
+            )
             da.close()
 
     # do    cstr-coverage: inherited
@@ -144,8 +158,14 @@ class EORasterIOAccessor(EOAccessor):
         return iter([])
 
     # docstr-coverage: inherited
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         super().open(mode=mode)
+        self._chunk_sizes = chunk_sizes
         if "chunks" not in kwargs:
             kwargs["chunks"] = True
         if "scale_apply" in kwargs:
@@ -165,7 +185,9 @@ class EORasterIOAccessor(EOAccessor):
         return self
 
     # docstr-coverage: inherited
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:  # pragma: no cover
+    def write_attrs(
+        self, group_path: str, attrs: MutableMapping[str, Any] = {}
+    ) -> None:  # pragma: no cover
         raise NotImplementedError
 
     # docstr-coverage: inherited
@@ -173,7 +195,9 @@ class EORasterIOAccessor(EOAccessor):
     def guess_can_read(file_path: str) -> bool:
         return pathlib.Path(file_path).suffix in [".tiff", ".tif", ".jp2"]
 
-    def _select_node(self, path: str) -> Union[xarray.DataArray, xarray.Variable, xarray.core.coordinates.Coordinates]:
+    def _select_node(
+        self, path: str
+    ) -> Union[xarray.DataArray, xarray.Variable, xarray.core.coordinates.Coordinates]:
         if self._ref is None:
             raise AccessorNotOpenError("Store must be open before access to it")
 
@@ -185,7 +209,9 @@ class EORasterIOAccessor(EOAccessor):
 
         if path in ["", "/"]:
             return self._ref
-        if (isinstance(self._ref, xarray.Variable) or isinstance(self._ref, xarray.DataArray)) and path in [
+        if (
+            isinstance(self._ref, xarray.Variable) or isinstance(self._ref, xarray.DataArray)
+        ) and path in [
             "value",
             "/value",
         ]:
@@ -226,7 +252,12 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         self._source_order: List[str] = []
         self._stores: List[EORasterIOAccessor] = []
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         if mode != OpeningMode.OPEN:
             raise NotImplementedError()
 
@@ -238,6 +269,7 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         if not self.urls:
             raise FileNotFoundError(self.urls)
 
+        self._chunk_sizes = chunk_sizes
         self._sort_source_urls()
         self._stores = [EORasterIOAccessor(url) for url in self.urls]
         for store in self._stores:
@@ -299,7 +331,7 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         from eopf.product import EOVariable
 
         ndarray = self._get_ndarray_from_stores()
-        return EOVariable(data=ndarray)
+        return EOVariable(data=ndarray).chunk(self._chunk_sizes)
 
     def _sort_source_urls(self) -> None:
         """
@@ -307,7 +339,9 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         """
         sorted_urls = []
         for src_id in self._source_order:
-            sorted_urls += sorted([matching_url for matching_url in self.urls if src_id in matching_url.path])
+            sorted_urls += sorted(
+                [matching_url for matching_url in self.urls if src_id in matching_url.path]
+            )
         self.urls = sorted_urls
 
     def __iter__(self) -> Iterator[str]:
@@ -363,8 +397,14 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         self._folded_dimension_size_xpath: Optional[str] = None
         self._dimension_to_fold = None
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         super().open(**kwargs)
+        self._chunk_sizes = chunk_sizes
         try:
             self._dimension_to_fold = kwargs["dimension_to_fold"]
             self._folded_dimension_size_xpath = kwargs["folded_dimension_size"]
@@ -391,11 +431,17 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
             curr_dir = self.urls[0].dirname()
             xml_file = curr_dir.glob(xml_url)[0] if curr_dir.glob(xml_url) else None
             if xml_file is None:
-                raise AccessorInvalidRequestError(f"Impossible to get {xml_xpath} in {self.urls[0].dirname()}")
-            xpath_list = xml_utils.get_xpath_results(xml_utils.parse_xml(str(xml_file)), xpath, namespaces={})
+                raise AccessorInvalidRequestError(
+                    f"Impossible to get {xml_xpath} in {self.urls[0].dirname()}"
+                )
+            xpath_list = xml_utils.get_xpath_results(
+                xml_utils.parse_xml(str(xml_file)), xpath, namespaces={}
+            )
             elem = xpath_list[0]
         except (StopIteration, IndexError) as e:
-            raise AccessorInvalidRequestError(f"Impossible to get {xml_xpath} in {self.urls[0].dirname()} : {e}")
+            raise AccessorInvalidRequestError(
+                f"Impossible to get {xml_xpath} in {self.urls[0].dirname()} : {e}"
+            )
         return elem.text
 
     def __getitem__(self, key: str) -> "EOObject":
@@ -425,6 +471,6 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
             else:
                 folded_shape = [ndarray.shape[0], -1, folded_dimension_size, ndarray.shape[2]]
             reshaped_ndarray = dask.array.reshape(ndarray, folded_shape)
-            return EOVariable(data=reshaped_ndarray)
+            return EOVariable(data=reshaped_ndarray).chunk(self._chunk_sizes)
         else:
             raise KeyError("Missing configuration parameter: dimension_to_fold")

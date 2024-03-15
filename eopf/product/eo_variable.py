@@ -6,7 +6,6 @@ from typing import (
     Hashable,
     Iterable,
     Iterator,
-    Literal,
     Mapping,
     MutableMapping,
     Optional,
@@ -22,6 +21,7 @@ from dask import array as da
 from numpy.typing import DTypeLike
 from xarray.core.types import ErrorOptionsWithWarn
 
+from eopf.common.types_utils import Chunk
 from eopf.exceptions.errors import (
     EOVariableAssignCoordsError,
     EOVariableInvalidDimensionsError,
@@ -299,13 +299,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     def chunk(
         self,
-        chunks: Union[
-            int,
-            Literal["auto"],
-            tuple[int, ...],
-            tuple[tuple[int, ...], ...],
-            Mapping[Any, Union[None, int, tuple[int, ...]]],
-        ] = {},
+        chunks: Optional[Chunk] = None,
         name_prefix: str = "eopf-",
         token: Optional[str] = None,
         lock: bool = False,

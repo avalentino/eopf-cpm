@@ -6,6 +6,7 @@ from eopf.accessor.abstract import EOAccessor
 from eopf.accessor.zarr import EOZarrAccessor
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.common.types_utils import Chunk
 from eopf.exceptions import StoreNotOpenError
 from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
 from eopf.store.abstract import EOProductStore, StorageStatus
@@ -92,6 +93,7 @@ class EOZarrStore(EOProductStore):
         zarr_kwargs: Optional[dict[str, Any]] = None,
         dask_kwargs: Optional[dict[str, Any]] = None,
         mask_and_scale: bool = True,
+        chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOProductStore":
         """Open the store in the given mode
@@ -113,6 +115,8 @@ class EOZarrStore(EOProductStore):
             kwargs for dask
         mask_and_scale: bool
            toggle scaling and masking of read data.
+        chunk_sizes: Chunk
+            Chunk sizes along each dimension
         **kwargs: Any
             extra kwargs of open on library used.
         """
@@ -126,7 +130,17 @@ class EOZarrStore(EOProductStore):
             )
 
         # ~ self._sub_accessor = EOZarrAccessor(self.url)
-        self._sub_accessor.open(mode, consolidated, delayed_writing, zarr_kwargs, dask_kwargs, mask_and_scale, **kwargs)
+        self._sub_accessor.open(
+            mode,
+            consolidated,
+            delayed_writing,
+            zarr_kwargs,
+            dask_kwargs,
+            mask_and_scale,
+            mask_and_scale,
+            chunk_sizes,
+            **kwargs,
+        )
         super().open()
         return self
 

@@ -173,6 +173,18 @@ class StoreMissingAttr(EOStoreException):
     """Raised when a store does not have defined an attribute"""
 
 
+class StoreInvalidMode(EOStoreException):
+    """Raised when opening a store in an invalid mode"""
+
+
+class StoreLoadFailure(EOStoreException):
+    """Raised when a store fails to load an EOProduct"""
+
+
+class StoreWriteFailure(EOStoreException):
+    """Raised when a store fails to write an EOProduct"""
+
+
 """
 
 Accessors exceptions

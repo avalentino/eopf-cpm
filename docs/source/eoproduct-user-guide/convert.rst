@@ -31,7 +31,8 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
     path_to_safe  = os.path.join(os.getcwd(), 'docs', \
     'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
     path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr')
-    target_store_config = dict(mode=OpeningMode.CREATE_OVERWRITE) # Add this parameter to overwrite the output of the conversion
+    # Add this parameter if you want to overwrite the output of the conversion if it already exists
+    target_store_config = dict(mode=OpeningMode.CREATE_OVERWRITE)
 
     # Apply conversion
     safe_store = EOSafeStore(path_to_safe)
@@ -54,7 +55,16 @@ If both source / target interact with S3 bucket, both parameters must be filled 
    - For a local path, use: ``zip::/path/to/your/local/file.zip``
    - For a path on an s3 bucket, here is an example: ``zip::s3://eopf-public/S1SEWRAW_20230103T225516_0038_A003_T950.zarr.zip``
 
-.. code-block:: python
+.. jupyter-execute::
+   :hide-code:
+
+    # Check that the environment variables are defined
+    s3_key  = os.environ.get('S3_KEY')
+    s3_secret = os.environ.get('S3_SECRET')
+    if s3_key is None or s3_secret is None:
+        raise TypeError(f"Failed because one of the environment variables S3_KEY or S3_SECRET (for access to bucket cpm-input-ro) is not set. Please set these variables")
+
+.. jupyter-execute::
 
     # EDIT WITH YOUR PATHS
     path_to_safe = "zip::s3://cpm-input/cpm/unit_test_data/S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip"
@@ -66,11 +76,14 @@ If both source / target interact with S3 bucket, both parameters must be filled 
         "secret": os.environ.get("S3_SECRET"), # EDIT WITH YOUR S3 SECRET KEY
         "client_kwargs": { "endpoint_url": "https://s3.sbg.perf.cloud.ovh.net/", "region_name": "sbg"} # EDIT WITH YOUR CLIENT_KWARGS
     }
+    # Add this parameter if you want to overwrite the output of the conversion if it already exists
+    target_store_config = dict(mode=OpeningMode.CREATE_OVERWRITE)
 
     # Apply conversion
-    safe_store = EOSafeStore(path_to_safe)
+    safe_store = EOSafeStore(path_to_safe, storage_options=S3_CONFIG)
+    # For the zarr store we don't need to add the storage_options argument because we want to write the target product locally
     zarr_store = EOZarrStore(path_to_zarr)
-    convert(safe_store, zarr_store, source_kwargs={'storage_options':S3_CONFIG})
+    convert(safe_store, zarr_store, target_kwargs=target_store_config)
 
 
 **Use custom store parameters:**

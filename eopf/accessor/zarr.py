@@ -168,6 +168,7 @@ class EOZarrAccessor(EOAccessor):
             if not self.url.exists():
                 raise FileNotFoundError(f"File {self.url} not found")
 
+        # call zarr.open_group which does not support reading with a chunk parameters
         if mode == OpeningMode.OPEN and consolidated:
             self._root = zarr.open_consolidated(
                 store=self._zstore,

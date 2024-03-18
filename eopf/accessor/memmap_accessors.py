@@ -31,7 +31,6 @@ if TYPE_CHECKING:  # pragma: no cover
 class MemMapAccessor(EOAccessor):
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         super().__init__(url, *args, **kwargs)
-        self._chunk_sizes: Optional[Chunk] = None
         if not self.url.exists():
             # resolve regex, assuming the pattern is inside the basename only
             file_regex = self.url.basename
@@ -73,8 +72,7 @@ class MemMapAccessor(EOAccessor):
         if mode == OpeningMode.OPEN and not self.url.isfile():
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
-        super().open(mode=mode)
-        self._chunk_sizes = chunk_sizes
+        super().open(mode=mode, chunk_sizes=chunk_sizes)
         if mode == OpeningMode.OPEN:
             self._memmap.load_buffer_infos()
         elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
@@ -163,7 +161,6 @@ class MultipleFilesMemMapAccessor(EOAccessor):
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         super().__init__(url, *args, **kwargs)
         self._urls = sorted(self.url.glob(""))
-        self._chunk_sizes: Optional[Chunk] = None
 
         try:
             self._primary_header_length_bytes = kwargs["primary_header_length_bytes"]
@@ -209,8 +206,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         for url in self._urls:
             if mode == OpeningMode.OPEN and not url.isfile():
                 raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), url)
-        super().open(mode=mode)
-        self._chunk_sizes = chunk_sizes
+        super().open(mode=mode, chunk_sizes=chunk_sizes)
         if mode == OpeningMode.OPEN:
             self._memmap.load_buffer_infos()
         elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
@@ -306,7 +302,6 @@ class FixedMemMapAccessor(EOAccessor):
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         super().__init__(url, *args, **kwargs)
         existing_urls = self.url.glob("")
-        self._chunk_sizes: Optional[Chunk] = None
         if len(existing_urls) > 0:
             self.url = existing_urls[0]
 
@@ -334,8 +329,7 @@ class FixedMemMapAccessor(EOAccessor):
         if mode == OpeningMode.OPEN and not self.url.isfile():
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
-        super().open(mode=mode)
-        self._chunk_sizes = chunk_sizes
+        super().open(mode=mode, chunk_sizes=chunk_sizes)
         if mode == OpeningMode.OPEN:
             self._memmap.load_buffer_infos()
         elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
@@ -503,7 +497,12 @@ class MemMapToAttrAccessor(EOAccessor):
         super().__init__(url, *args, **kwargs)
         self._log = EOLogging().get_logger()
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         # check mandatory config parameterss
         for p in self.MANDATORY_CONFIG_PARAMS:
             if p not in kwargs.keys():
@@ -517,7 +516,7 @@ class MemMapToAttrAccessor(EOAccessor):
             if not self.url.exists():
                 raise IOError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
             else:
-                super().open(mode=mode)
+                super().open(mode=mode, chunk_sizes=chunk_sizes)
         else:
             raise AccessorInvalidMode("This accessor is read only")
         return self

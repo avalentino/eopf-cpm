@@ -52,7 +52,6 @@ class EONetCDFAccessor(EOAccessor):
     def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
         super().__init__(url, **kwargs)
         self._sub_accessor: Optional[EOAccessor] = None
-        self._chunk_sizes: Optional[Chunk] = None
         self.LOGGER = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
 
     # docstr-coverage: inherited
@@ -109,8 +108,7 @@ class EONetCDFAccessor(EOAccessor):
             self._sub_accessor = self._open_with_netcdf4py(mode, chunk_sizes, **kwargs_args)
         else:
             raise AccessorError(f"Unsupported mode : {mode}")
-        super().open(mode)
-        self._chunk_sizes = chunk_sizes
+        super().open(mode, chunk_sizes=chunk_sizes)
         return self
 
     # docstr-coverage: inherited
@@ -265,12 +263,17 @@ class EONetCDFDimensionAccessor(EOAccessor):
         self._ds = None
 
     # docstr-coverage: inherited
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         if mode != OpeningMode.OPEN:
             return self
             # raise NotImplementedError
 
-        super().open(mode)
+        super().open(mode, chunk_sizes)
 
         # open the netCDF dataset contained in the file
         local_path = self.url.get()
@@ -402,7 +405,12 @@ class EONetCDFDAttrAccessor(EOAccessor):
         super().close()
 
     # docstr-coverage: inherited
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         if mode != OpeningMode.OPEN:
             return self
             # raise NotImplementedError
@@ -413,7 +421,7 @@ class EONetCDFDAttrAccessor(EOAccessor):
         else:
             raise MissingArgumentError("Missing attribute mapping")
 
-        super().open(mode)
+        super().open(mode, chunk_sizes)
         return self
 
     # docstr-coverage: inherited
@@ -493,7 +501,6 @@ class EONetCDFAccessorNCpy(EOAccessor):
         self.compression: bool = True
         self.complevel: int = 4
         self.shuffle: bool = True
-        self._chunk_sizes: Optional[Chunk] = None
 
     @formatable_method()
     def __getitem__(self, key: str) -> "EOObject":
@@ -641,7 +648,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
-        super().open()
+        super().open(chunk_sizes=chunk_sizes)
         if mode != OpeningMode.OPEN and not self.url.islocal():
             raise AccessorInvalidRequestError("Netcdf Store only writes to local storage")
         local_path = self.url.get()
@@ -660,7 +667,6 @@ class EONetCDFAccessorNCpy(EOAccessor):
         self._root.set_auto_maskandscale(False)
         self._mask_apply = mask_apply
         self._scale_apply = scale_apply
-        self._chunk_sizes = chunk_sizes
         return self
 
     def write_attrs(

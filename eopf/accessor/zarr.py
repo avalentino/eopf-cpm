@@ -84,7 +84,6 @@ class EOZarrAccessor(EOAccessor):
         self._zarr_kwargs: dict[str, Any] = dict()
         self._dask_kwargs: dict[str, Any] = dict()
         self._waiting_attrs: dict[str, Any] = dict()
-        self._chunk_sizes: Optional[Chunk] = None
 
         if isinstance(url, Store):
             self._zstore = url
@@ -130,7 +129,7 @@ class EOZarrAccessor(EOAccessor):
         **kwargs: Any
             extra kwargs of open on library used.
         """
-        super().open(mode)
+        super().open(mode, chunk_sizes)
         # dask can take specific kwargs (and probably zarr too).
 
         if zarr_kwargs is None:

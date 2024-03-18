@@ -37,7 +37,6 @@ class EOGribAccessor(EOReadOnlyAccessor):
         super().__init__(url, **kwargs)
         # open is the file reader class.
         self._ds: Optional[xr.Dataset] = None
-        self._chunk_sizes: Optional[Chunk] = None
 
     def open(
         self,
@@ -45,8 +44,7 @@ class EOGribAccessor(EOReadOnlyAccessor):
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
-        super().open(mode, **kwargs)
-        self._chunk_sizes = chunk_sizes
+        super().open(mode, chunk_sizes, **kwargs)
         # open is a class (constructor).
         if "mask_apply" in kwargs:
             kwargs.pop("mask_apply")

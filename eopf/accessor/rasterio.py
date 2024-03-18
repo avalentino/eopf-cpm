@@ -51,7 +51,6 @@ class EORasterIOAccessor(EOAccessor):
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         super().__init__(url, *args, **kwargs)
         self._ref: Optional[xarray.Dataset | xarray.DataArray | list[xarray.Dataset] | bool] = None
-        self._chunk_sizes: Optional[Chunk] = None
 
     def __getitem__(self, key: str) -> Any:
         from eopf.product import EOGroup
@@ -160,8 +159,7 @@ class EORasterIOAccessor(EOAccessor):
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
-        super().open(mode=mode)
-        self._chunk_sizes = chunk_sizes
+        super().open(mode=mode, chunk_sizes=chunk_sizes)
         if "chunks" not in kwargs:
             kwargs["chunks"] = True
         if "scale_apply" in kwargs:
@@ -265,14 +263,13 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         if not self.urls:
             raise FileNotFoundError(self.urls)
 
-        self._chunk_sizes = chunk_sizes
         self._sort_source_urls()
         self._stores = [EORasterIOAccessor(url) for url in self.urls]
         for store in self._stores:
             self.LOGGER.debug(f"Opening : {store.url}")
             # FIXME: rioxarray fails to open the raster in case of complex data if chunks != None
             store.open(mode)
-        super().open()
+        super().open(chunk_sizes=chunk_sizes)
         return self
 
     def close(self) -> None:
@@ -399,8 +396,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
-        super().open(**kwargs)
-        self._chunk_sizes = chunk_sizes
+        super().open(chunk_sizes=chunk_sizes, **kwargs)
         try:
             self._dimension_to_fold = kwargs["dimension_to_fold"]
             self._folded_dimension_size_xpath = kwargs["folded_dimension_size"]

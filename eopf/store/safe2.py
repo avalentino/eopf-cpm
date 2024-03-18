@@ -676,17 +676,22 @@ class EOSafeStore2(EOProductStore):
 class XarrayStore(EOProductStore):
     from numcodecs import Blosc
 
-    default_alg = "zstd"
-    default_comp = 3
-    default_shuffle = Blosc.BITSHUFFLE
-    DEFAULT_COMPRESSOR = Blosc(cname=default_alg, clevel=default_comp, shuffle=default_shuffle)
+    DEFAULT_COMPRESSION_ALGORITHM = "zstd"
+    DEFAULT_COMPRESSION_LEVEL = 3
+    DEFAULT_SHUFFLE = Blosc.BITSHUFFLE
+    DEFAULT_COMPRESSOR = Blosc(
+        cname=DEFAULT_COMPRESSION_ALGORITHM,
+        clevel=DEFAULT_COMPRESSION_LEVEL,
+        shuffle=DEFAULT_SHUFFLE,
+    )
+    DEFAULT_ZARR_EXTENSION = ".zarr"
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         """
         Initializes the XarrayStore
         """
         if isinstance(url, str):
-            self.url: AnyPath = AnyPath(url)
+            self.url: AnyPath = AnyPath(url, **kwargs)
         else:
             self.url = url
         self._status: StorageStatus = StorageStatus.CLOSE
@@ -698,11 +703,19 @@ class XarrayStore(EOProductStore):
         self._delayed_writing: bool = True
         self._compressor: Any = None
         self._mode: OpeningMode = OpeningMode.OPEN
-        self._open_zarr_kwargs: dict[str, Any] = dict()
+        self._read_zarr_kwargs: dict[str, Any] = dict()
+        self._write_zarr_kwargs: dict[str, Any] = dict()
 
     def __getitem__(self, key: str) -> "EOObject":
         if self._status == StorageStatus.CLOSE:
             raise StoreNotOpenError()
+
+        if self._mode != OpeningMode.OPEN:
+            warn(
+                f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
+                XarrayStoreWarning,
+            )
+            return EOVariable("")
 
         if key.endswith("/"):
             # with open only eov can be retrieved
@@ -721,7 +734,7 @@ class XarrayStore(EOProductStore):
                 raise EOGroupReadError(f"EOGroup {group_fspath.path} does not exist")
 
             try:
-                ds = open_zarr(group_fspath.path, **self._open_zarr_kwargs)
+                ds = open_zarr(group_fspath.path, **self._read_zarr_kwargs)
                 eo_obj: EOObject = EOVariable(name=var_name, data=ds[var_name], attrs=ds[var_name].attrs)
                 ds.close()
             except Exception as err:
@@ -758,7 +771,8 @@ class XarrayStore(EOProductStore):
         compressor: ANY
             default DEFAULT_COMPRESSOR
         kwargs:
-            None
+            read_zarr_kwargs: Xarray open_zarr kwargs
+            write_zarr_kwargs: Xarray Dataset to_zarr kwargs
 
         Raises
         -------
@@ -787,11 +801,15 @@ class XarrayStore(EOProductStore):
 
             # get xarray open_zarr kwargs
             if "open_zarr_kwargs" in kwargs:
-                self._open_zarr_kwargs = kwargs.pop("open_zarr_kwargs")
+                self._read_zarr_kwargs = kwargs.pop("open_zarr_kwargs")
 
         elif mode in [OpeningMode.CREATE]:
             self._delayed_writing = delayed_writing
             self._compressor = compressor
+
+            # get xarray to_zarr kwargs
+            if "to_zarr_kwargs" in kwargs:
+                self._write_zarr_kwargs = kwargs.pop("to_zarr_kwargs")
 
         else:
             raise StoreInvalidMode(f"{mode}")
@@ -815,7 +833,8 @@ class XarrayStore(EOProductStore):
         self._mapping = {}
         self._short_names_map = {}
         self._chunking = {}
-        self._open_zarr_kwargs = {}
+        self._read_zarr_kwargs = {}
+        self._write_zarr_kwargs = {}
         if isinstance(self._eop, EOProduct):
             self._eop.close()
 
@@ -832,7 +851,6 @@ class XarrayStore(EOProductStore):
         kwargs:
             eop_kwargs: EOProduct init kwargs
             eov_kwargs: EOVariable init kwargs
-            open_zarr_kwargs: xarray.oper_zarr kwargs
 
         Raises
         -------
@@ -845,6 +863,13 @@ class XarrayStore(EOProductStore):
         """
         if self._status == StorageStatus.CLOSE:
             raise StoreNotOpenError()
+
+        if self._mode != OpeningMode.OPEN:
+            warn(
+                f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
+                XarrayStoreWarning,
+            )
+            return None
 
         if self._is_loaded:
             return self._eop
@@ -866,7 +891,7 @@ class XarrayStore(EOProductStore):
 
         try:
             # read EOProduct attrs
-            ds = open_zarr(self.url.path, **self._open_zarr_kwargs)
+            ds = open_zarr(self.url.path, **self._read_zarr_kwargs)
             eop_attrs = ds.attrs
             ds.close()
 
@@ -888,9 +913,10 @@ class XarrayStore(EOProductStore):
             # iterate over each group and add groups/eovariable
             for group in self._iter_groups():
                 group_fspath = AnyPath(group)
-                ds = open_zarr(group_fspath.path, **self._open_zarr_kwargs)
+                ds = open_zarr(group_fspath.path, **self._read_zarr_kwargs)
                 group_eopath = PurePosixPath(group_fspath.relpath(self.url))
                 self._eop.add_group(name=str(group_eopath), attrs=ds.attrs)
+                # iterate over all variables in dataset, including the coordinates
                 for var_name in ds:
                     var_eopath = group_eopath / var_name
                     self._eop.add_variable(var_eopath, ds[var_name], **eov_kwargs)
@@ -947,10 +973,17 @@ class XarrayStore(EOProductStore):
             # create writing or delayed objects
             encoding = {var_name: {"compressor": self._compressor} for var_name in ds.variables}
             if self._delayed_writing:
-                delayed_zarr = delayed(ds.to_zarr(store=group_fspath.path, group=eo_obj.name, encoding=encoding))
+                delayed_zarr = delayed(
+                    ds.to_zarr(
+                        store=group_fspath.path,
+                        group=eo_obj.name,
+                        encoding=encoding,
+                        **self._write_zarr_kwargs,
+                    ),
+                )
                 self._delayed_list.append(delayed_zarr)
             else:
-                ds.to_zarr(store=group_fspath.path, group=eo_obj.name, encoding=encoding)
+                ds.to_zarr(store=group_fspath.path, group=eo_obj.name, encoding=encoding, **self._write_zarr_kwargs)
             ds.close()
         except Exception as err:
             raise StoreWriteFailure(f"{err}")
@@ -975,10 +1008,25 @@ class XarrayStore(EOProductStore):
         -------
         StoreWriteFailure
         """
-        self._delayed_list = []
+        if self._mode != OpeningMode.CREATE:
+            warn(
+                f"Functionality available only in mode: {OpeningMode.CREATE} not it current mode: {self._mode}",
+                XarrayStoreWarning,
+            )
+            return
 
-        if isinstance(__value, (EOGroup, EOProduct)):
-            if __key is not None:
+        self._delayed_list = []
+        if isinstance(__value, EOProduct):
+            if __key == "":
+                product_name = __value.get_default_file_name_no_extension()
+                product_name_with_extension = product_name + self.DEFAULT_ZARR_EXTENSION
+                group_fspath: AnyPath = self.url / product_name_with_extension
+                group_fspath.mkdir()
+            else:
+                group_fspath = self.url
+            self._write_eog(group_fspath, __value)
+        elif isinstance(__value, EOGroup):
+            if __key != "":
                 group_fspath = self.url / __key
             else:
                 group_fspath = self.url
@@ -1046,6 +1094,13 @@ class XarrayStore(EOProductStore):
         if self._status == StorageStatus.CLOSE:
             raise StoreNotOpenError()
 
+        if self._mode != OpeningMode.OPEN:
+            warn(
+                f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
+                XarrayStoreWarning,
+            )
+            return False
+
         if self._zgroup_exists(path):
             return True
         else:
@@ -1066,6 +1121,13 @@ class XarrayStore(EOProductStore):
         """
         if self._status == StorageStatus.CLOSE:
             raise StoreNotOpenError()
+
+        if self._mode != OpeningMode.OPEN:
+            warn(
+                f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
+                XarrayStoreWarning,
+            )
+            return False
 
         if not self._zgroup_exists(path):
             return True

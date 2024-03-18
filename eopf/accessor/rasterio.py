@@ -160,20 +160,25 @@ class EORasterIOAccessor(EOAccessor):
         **kwargs: Any,
     ) -> "EOAccessor":
         super().open(mode=mode, chunk_sizes=chunk_sizes)
-        if "chunks" not in kwargs:
-            kwargs["chunks"] = True
         if "scale_apply" in kwargs:
             kwargs.pop("scale_apply")
         if "mask_apply" in kwargs:
             kwargs.pop("mask_apply")
+        kwargs_args = {key: value for key, value in kwargs.items() if key != "chunks"}
+        if chunk_sizes is None:
+            self._chunk_sizes = True
         if mode == OpeningMode.OPEN:
             if self.url.islocal():
-                self._ref = rioxarray.open_rasterio(self.url.path, **kwargs)
+                self._ref = rioxarray.open_rasterio(
+                    self.url.path, chunks=self._chunk_sizes, **kwargs_args
+                )
             else:
                 # source: https://github.com/corteva/rioxarray/issues/440
                 # TODO : not really working with dask see 1.4.0 rasterio with virtual fs or do delayed open
                 with self.url.open() as fsh:
-                    self._ref = rioxarray.open_rasterio(fsh, **kwargs)
+                    self._ref = rioxarray.open_rasterio(
+                        fsh, chunks=self._chunk_sizes, **kwargs_args
+                    )
         else:
             self._ref = True
         return self

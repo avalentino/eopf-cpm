@@ -124,7 +124,7 @@ class MemMapAccessor(EOAccessor):
         ndarray = self._memmap._parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
             raise KeyError(f"{self.url} don't have {key} valid array")
-        return EOVariable(data=ndarray).chunk(self._chunk_sizes)
+        return EOVariable(data=ndarray)
 
     def __iter__(self) -> Iterator[str]:
         """Has no functionality within this store"""
@@ -250,7 +250,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         ndarray = self._memmap._parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
             raise KeyError(f"{self.url} don't have {key} valid array")
-        return EOVariable(data=ndarray).chunk(self._chunk_sizes)
+        return EOVariable(data=ndarray)
 
     def __delitem__(self, key: str) -> None:
         pass
@@ -373,7 +373,7 @@ class FixedMemMapAccessor(EOAccessor):
         ndarray = self._memmap._parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
             raise KeyError(f"{self.url} don't have {key} valid array")
-        return EOVariable(data=ndarray).chunk(self._chunk_sizes)
+        return EOVariable(data=ndarray)
 
     def __iter__(self) -> Iterator[str]:
         """Has no functionality within this store"""

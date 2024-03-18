@@ -61,25 +61,21 @@ class EORasterIOAccessor(EOAccessor):
             raise AccessorNotOpenError("Store must be open before access to it")
         node = self._select_node(key)
         if isinstance(node, xarray.Variable):
-            return EOVariable(data=node).chunk(self._chunk_sizes)
+            return EOVariable(data=node)
 
         if isinstance(node, xarray.core.coordinates.Coordinates):
             return EOGroup(
                 variables={
-                    key: EOVariable(data=value.variable.to_base_variable()).chunk(
-                        self._chunk_sizes
-                    )
+                    key: EOVariable(data=value.variable.to_base_variable())
                     for key, value in node.items()
                 },
             )
 
         group = EOGroup()
-        group["value"] = (
-            EOVariable(data=node.data).chunk(self._chunk_sizes).chunk(self._chunk_sizes)
-        )
+        group["value"] = EOVariable(data=node.data)
         group["coordinates"] = EOGroup(
             variables={
-                key: EOVariable(data=value.variable.to_base_variable()).chunk(self._chunk_sizes)
+                key: EOVariable(data=value.variable.to_base_variable())
                 for key, value in node.coords.items()
             },
         )
@@ -331,7 +327,7 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         from eopf.product import EOVariable
 
         ndarray = self._get_ndarray_from_stores()
-        return EOVariable(data=ndarray).chunk(self._chunk_sizes)
+        return EOVariable(data=ndarray)
 
     def _sort_source_urls(self) -> None:
         """
@@ -471,6 +467,6 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
             else:
                 folded_shape = [ndarray.shape[0], -1, folded_dimension_size, ndarray.shape[2]]
             reshaped_ndarray = dask.array.reshape(ndarray, folded_shape)
-            return EOVariable(data=reshaped_ndarray).chunk(self._chunk_sizes)
+            return EOVariable(data=reshaped_ndarray)
         else:
             raise KeyError("Missing configuration parameter: dimension_to_fold")

@@ -97,7 +97,7 @@ class EOGribAccessor(EOReadOnlyAccessor):
             data = not_none(self._ds).coords[sub_path]
         else:
             data = not_none(self._ds)[key]
-        return EOVariable(data=data).chunk(self._chunk_sizes)
+        return EOVariable(data=data)
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
         raise NotImplementedError()

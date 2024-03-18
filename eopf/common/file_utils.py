@@ -198,15 +198,7 @@ class AnyPath:
         if self._path == self._fs.root_marker:
             return self._path
 
-        if self._path.endswith(self.sep):
-            index = len(self._path) - 2
-        else:
-            index = len(self._path) - 1
-
-        while index > 0 and self._path[index] != self.sep:
-            index -= 1
-
-        return self._path[:index]
+        return self._fs._parent(self._path)
 
     def basename(self) -> str:
         """

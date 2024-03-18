@@ -83,6 +83,14 @@ class EOGroupInvalidRequestError(EOProductError):
     """When a bad request has been done in eogroup"""
 
 
+class EOGroupReadError(EOProductError):
+    """Raised when group can not be read from disk"""
+
+
+class EOVariableReadError(EOProductError):
+    """Raised when variable dcan not be read from disk"""
+
+
 class EOVariableSubSetError(EOProductError):
     """Raised by EOVariable when an error occurs in subsetting"""
 

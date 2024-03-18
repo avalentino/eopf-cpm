@@ -32,9 +32,11 @@ from eopf.daskconfig.dask_context_manager import ClusterType, DaskContext
 from eopf.daskconfig.dask_utils import compute
 from eopf.exceptions import StoreNotOpenError
 from eopf.exceptions.errors import (
+    EOGroupReadError,
     EOSafeStoreInvalidPathError,
     EOStoreInvalidRequestError,
     EOStoreProductAlreadyExistsError,
+    EOVariableReadError,
     MappingAccessorNotFoundError,
     MappingConfigurationError,
     StoreInvalidMode,
@@ -678,7 +680,6 @@ class XarrayStore(EOProductStore):
     default_comp = 3
     default_shuffle = Blosc.BITSHUFFLE
     DEFAULT_COMPRESSOR = Blosc(cname=default_alg, clevel=default_comp, shuffle=default_shuffle)
-    DEFAULT_CLUSTER_CONFIG = {"n_workers": 1, "nthreads": 1}
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         """
@@ -695,10 +696,11 @@ class XarrayStore(EOProductStore):
         self._mapping: Dict[str, Any] = {}
         self._short_names_map: Dict[str, str] = {}
         self._delayed_writing: bool = True
+        self._compressor: Any = None
+        self._mode: OpeningMode = OpeningMode.OPEN
+        self._open_zarr_kwargs: dict[str, Any] = dict()
 
     def __getitem__(self, key: str) -> "EOObject":
-        from pathlib import Path
-
         if self._status == StorageStatus.CLOSE:
             raise StoreNotOpenError()
 
@@ -710,21 +712,22 @@ class XarrayStore(EOProductStore):
             if key in self._short_names_map:
                 key = self._short_names_map[key]
 
-            inner_path = Path(key)
-            group_path = str(inner_path.parent)[1:]
-            var_name = str(inner_path.name)
+            var_eopath = PurePosixPath(key)
+            var_name = var_eopath.name
+            group_eopath = var_eopath.parent
+            group_fspath = self.url / str(group_eopath)
+
+            if not group_fspath.exists():
+                raise EOGroupReadError(f"EOGroup {group_fspath.path} does not exist")
 
             try:
-                dir_path = self.url.glob(group_path)[0]
-                dir = dir_path.path + "/"
-            except:
-                breakpoint()
-                raise KeyError("This var does not exist")
-
-            else:
-                ds = open_zarr(dir)
-                return EOVariable(name=var_name, data=ds[var_name], attrs=ds[var_name].attrs)
+                ds = open_zarr(group_fspath.path, **self._open_zarr_kwargs)
+                eo_obj: EOObject = EOVariable(name=var_name, data=ds[var_name], attrs=ds[var_name].attrs)
                 ds.close()
+            except Exception as err:
+                raise EOVariableReadError(f"EOGroup {group_fspath.path} does not exist: {err}")
+
+            return eo_obj
 
         else:
             # TBD define error
@@ -769,6 +772,8 @@ class XarrayStore(EOProductStore):
             warn("Store was already opened", AlreadyOpen)
             return self
 
+        self._mode = mode
+
         if mode in [OpeningMode.OPEN]:
             # in order to use the short names we have to retrieve the mapping
             self._chunking = chunking
@@ -780,12 +785,16 @@ class XarrayStore(EOProductStore):
                     if ("coordinates" not in var_path) and ("attrs:" not in var_path):
                         self._short_names_map[eo_obj_description["short_name"]] = var_path
 
-        if mode in [OpeningMode.CREATE]:
+            # get xarray open_zarr kwargs
+            if "open_zarr_kwargs" in kwargs:
+                self._open_zarr_kwargs = kwargs.pop("open_zarr_kwargs")
+
+        elif mode in [OpeningMode.CREATE]:
             self._delayed_writing = delayed_writing
             self._compressor = compressor
 
-        if mode in [OpeningMode.CREATE_OVERWRITE, OpeningMode.APPEND, OpeningMode.APPEND]:
-            raise StoreInvalidMode()
+        else:
+            raise StoreInvalidMode(f"{mode}")
 
         self._status = StorageStatus.OPEN
 
@@ -798,6 +807,7 @@ class XarrayStore(EOProductStore):
         if self._status == StorageStatus.CLOSE:
             warn("Store already closed", AlreadyClose)
 
+        self._mode = OpeningMode.OPEN
         self._compressor = None
         self._delayed_writing = True
         self._is_loaded = False
@@ -805,6 +815,7 @@ class XarrayStore(EOProductStore):
         self._mapping = {}
         self._short_names_map = {}
         self._chunking = {}
+        self._open_zarr_kwargs = {}
         if isinstance(self._eop, EOProduct):
             self._eop.close()
 
@@ -844,7 +855,7 @@ class XarrayStore(EOProductStore):
             if "mapping_factory" in eop_kwargs:
                 eop_mapping_factory = eop_kwargs["mapping_factory"]
         else:
-            eop_mapping_factory = EOMappingFactory
+            eop_mapping_factory = EOMappingFactory()
             eop_kwargs = dict()
 
         # get EOVariable kwargs
@@ -853,15 +864,9 @@ class XarrayStore(EOProductStore):
         else:
             eov_kwargs = dict()
 
-        # get xarray open_zarr kwargs
-        if "open_zarr_kwargs" in kwargs:
-            open_zarr_kwargs = kwargs.pop("open_zarr_kwargs")
-        else:
-            open_zarr_kwargs = dict()
-
         try:
             # read EOProduct attrs
-            ds = open_zarr(self.url.path, **open_zarr_kwargs)
+            ds = open_zarr(self.url.path, **self._open_zarr_kwargs)
             eop_attrs = ds.attrs
             ds.close()
 
@@ -883,7 +888,7 @@ class XarrayStore(EOProductStore):
             # iterate over each group and add groups/eovariable
             for group in self._iter_groups():
                 group_fspath = AnyPath(group)
-                ds = open_zarr(group_fspath.path)
+                ds = open_zarr(group_fspath.path, **self._open_zarr_kwargs)
                 group_eopath = PurePosixPath(group_fspath.relpath(self.url))
                 self._eop.add_group(name=str(group_eopath), attrs=ds.attrs)
                 for var_name in ds:
@@ -948,7 +953,7 @@ class XarrayStore(EOProductStore):
                 ds.to_zarr(store=group_fspath.path, group=eo_obj.name, encoding=encoding)
             ds.close()
         except Exception as err:
-            raise StoreWriteFailure(f"err")
+            raise StoreWriteFailure(f"{err}")
 
         # recursiverly write sub_groups
         for _, sub_group in eo_obj.groups:
@@ -995,6 +1000,16 @@ class XarrayStore(EOProductStore):
         StorageStatus
         """
         return self._status
+
+    @property
+    def mode(self) -> OpeningMode:
+        """
+        Retrieve the current mode
+        Returns
+        -------
+        StorageStatus
+        """
+        return self._mode
 
     def _zgroup_exists(self, path: str) -> bool:
         """

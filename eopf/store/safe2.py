@@ -686,7 +686,7 @@ class XarrayStore(EOProductStore):
     )
     DEFAULT_ZARR_EXTENSION = ".zarr"
 
-    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
+    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: dict[str, Any]) -> None:
         """
         Initializes the XarrayStore
         """
@@ -707,6 +707,24 @@ class XarrayStore(EOProductStore):
         self._write_zarr_kwargs: dict[str, Any] = dict()
 
     def __getitem__(self, key: str) -> "EOObject":
+        """
+        Retrieves an EOVariable
+
+        Parameters
+        ----------
+        key: str
+            a EOProduct path as str
+
+        Raises
+        -------
+        StoreNotOpenError
+        EOGroupReadError
+        EOVariableReadError
+
+        Returns
+        -------
+        EOObject
+        """
         if self._status == StorageStatus.CLOSE:
             raise StoreNotOpenError()
 
@@ -721,30 +739,33 @@ class XarrayStore(EOProductStore):
             # with open only eov can be retrieved
             pass
 
-        if self._status == StorageStatus.OPEN:
-            if key in self._short_names_map:
-                key = self._short_names_map[key]
+        if key in self._short_names_map:
+            key = self._short_names_map[key]
 
-            var_eopath = PurePosixPath(key)
-            var_name = var_eopath.name
-            group_eopath = var_eopath.parent
-            group_fspath = self.url / str(group_eopath)
+        var_zarray_fspath = self.url / key / ".zarray"
+        var_eopath = PurePosixPath(key)
+        var_name = var_eopath.name
+        group_eopath = var_eopath.parent
+        group_fspath = self.url / str(group_eopath)
 
-            if not group_fspath.exists():
-                raise EOGroupReadError(f"EOGroup {group_fspath.path} does not exist")
+        if not group_fspath.exists():
+            raise EOGroupReadError(f"EOGroup {group_fspath.path} does not exist")
 
-            try:
-                ds = open_zarr(group_fspath.path, **self._read_zarr_kwargs)
-                eo_obj: EOObject = EOVariable(name=var_name, data=ds[var_name], attrs=ds[var_name].attrs)
-                ds.close()
-            except Exception as err:
-                raise EOVariableReadError(f"EOGroup {group_fspath.path} does not exist: {err}")
+        if not var_zarray_fspath.exists():
+            warn(
+                f"Only EOVariables can be retrieved",
+                XarrayStoreWarning,
+            )
+            return EOVariable("")
 
-            return eo_obj
+        try:
+            ds = open_zarr(group_fspath.path, **self._read_zarr_kwargs)
+            eo_obj: EOObject = EOVariable(name=var_name, data=ds[var_name], attrs=ds[var_name].attrs)
+            ds.close()
+        except Exception as err:
+            raise EOVariableReadError(f"EOGroup {group_fspath.path} does not exist: {err}")
 
-        else:
-            # TBD define error
-            raise KeyError("the store should be first opened")
+        return eo_obj
 
     def open(
         self,

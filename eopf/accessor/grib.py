@@ -45,6 +45,7 @@ class EOGribAccessor(EOReadOnlyAccessor):
         **kwargs: Any,
     ) -> "EOAccessor":
         super().open(mode, chunk_sizes, **kwargs)
+
         # open is a class (constructor).
         if "mask_apply" in kwargs:
             kwargs.pop("mask_apply")
@@ -52,7 +53,7 @@ class EOGribAccessor(EOReadOnlyAccessor):
             kwargs.pop("scale_apply")
         local_path = self.url.get()
         kwargs_args = {key: kwargs[key] for key in kwargs if key != "chunks"}
-        self._ds = xr.open_dataset(local_path, engine="cfgrib", **kwargs_args)
+        self._ds = xr.open_dataset(local_path, engine="cfgrib", chunks=self._chunk_sizes, **kwargs_args)
         return self
 
     def close(self) -> None:

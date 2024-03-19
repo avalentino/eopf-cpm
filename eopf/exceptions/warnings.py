@@ -56,3 +56,10 @@ class ScalingWarning(Warning):
 
 class XarrayStoreWarning(Warning):
     """When an warning is issued during the scaling of an EOVariable"""
+
+
+# Mapping warnings
+
+
+class MappingMissingDimensionsWarning(Warning):
+    """When an eo object description has missing dimensions"""

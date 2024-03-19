@@ -16,12 +16,12 @@
             "parameters": {
                 "dimensions": [
                     "rows"
-                ]
-            },
-            "attributes": {
-                "long_name": "rows of images",
-                "short_name": "rows",
-                "dimensions": "rows"
+                ],
+                "attributes": {
+                    "long_name": "rows of images",
+                    "short_name": "rows",
+                    "dimensions": "rows"
+                }
             }
         },
         {
@@ -32,12 +32,12 @@
             "parameters": {
                 "dimensions": [
                     "columns"
-                ]
-            },
-            "attributes": {
-                "long_name": "columns of images",
-                "short_name": "columns",
-                "dimensions": "columns"
+                ],
+                "attributes": {
+                    "long_name": "columns of images",
+                    "short_name": "columns",
+                    "dimensions": "columns"
+                }
             }
         },
         {
@@ -48,12 +48,12 @@
             "parameters": {
                 "dimensions": [
                     "tp_rows"
-                ]
-            },
-            "attributes": {
-                "long_name": "rows of tie point grid",
-                "short_name": "tp_rows",
-                "dimensions": "tp_rows"
+                ],
+                "attributes": {
+                    "long_name": "rows of tie point grid",
+                    "short_name": "tp_rows",
+                    "dimensions": "tp_rows"
+                }
             }
         },
         {
@@ -64,12 +64,12 @@
             "parameters": {
                 "dimensions": [
                     "tp_columns"
-                ]
-            },
-            "attributes": {
-                "long_name": "columns of tie point grid",
-                "short_name": "tp_columns",
-                "dimensions": "tp_columns"
+                ],
+                "attributes": {
+                    "long_name": "columns of tie point grid",
+                    "short_name": "tp_columns",
+                    "dimensions": "tp_columns"
+                }
             }
         },
         {
@@ -81,19 +81,19 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "attributes": {
-                "fill_value": -2147483648,
-                "long_name": "DEM corrected latitude",
-                "short_name": "latitude",
-                "dimensions": "rows columns",
-                "scale_factor": 1e-06,
-                "standard_name": "latitude",
-                "units": "degrees_north",
-                "valid_max": 90000000,
-                "valid_min": -90000000,
-                "dtype": "<i4"
+                ],
+                "attributes": {
+                    "fill_value": -2147483648,
+                    "long_name": "DEM corrected latitude",
+                    "short_name": "latitude",
+                    "dimensions": "rows columns",
+                    "scale_factor": 1e-06,
+                    "standard_name": "latitude",
+                    "units": "degrees_north",
+                    "valid_max": 90000000,
+                    "valid_min": -90000000,
+                    "dtype": "<i4"
+                }
             }
         },
         {
@@ -105,19 +105,19 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "attributes": {
-                "fill_value": -2147483648,
-                "long_name": "DEM corrected longitude",
-                "short_name": "longitude",
-                "dimensions": "rows columns",
-                "scale_factor": 1e-06,
-                "standard_name": "longitude",
-                "units": "degrees_east",
-                "valid_max": 180000000,
-                "valid_min": -180000000,
-                "dtype": "<i4"
+                ],
+                "attributes": {
+                    "fill_value": -2147483648,
+                    "long_name": "DEM corrected longitude",
+                    "short_name": "longitude",
+                    "dimensions": "rows columns",
+                    "scale_factor": 1e-06,
+                    "standard_name": "longitude",
+                    "units": "degrees_east",
+                    "valid_max": 180000000,
+                    "valid_min": -180000000,
+                    "dtype": "<i4"
+                }
             }
         },
         {
@@ -129,17 +129,17 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "attributes": {
-                "fill_value": 9999,
-                "coordinates": "latitude longitude",
-                "long_name": "detector index for each pixel",
-                "short_name": "detector_index",
-                "dimensions": "rows columns",
-                "dtype": "<u2",
-                "valid_max": 3699,
-                "valid_min": 0
+                ],
+                "attributes": {
+                    "fill_value": 9999,
+                    "coordinates": "latitude longitude",
+                    "long_name": "detector index for each pixel",
+                    "short_name": "detector_index",
+                    "dimensions": "rows columns",
+                    "dtype": "<u2",
+                    "valid_max": 3699,
+                    "valid_min": 0
+                }
             }
         },
         {
@@ -150,16 +150,16 @@
             "parameters": {
                 "dimensions": [
                     "rows"
-                ]
-            },
-            "attributes": {
-                "fill_value": 9999,
-                "long_name": "elapsed time since 01 Jan 2000 00:00:00 as time stamp for each row",
-                "standard_name": "time",
-                "units": "microseconds",
-                "short_name": "row_time",
-                "dimensions": "rows",
-                "dtype": "<u4"
+                ],
+                "attributes": {
+                    "fill_value": 9999,
+                    "long_name": "elapsed time since 01 Jan 2000 00:00:00 as time stamp for each row",
+                    "standard_name": "time",
+                    "units": "microseconds",
+                    "short_name": "row_time",
+                    "dimensions": "rows",
+                    "dtype": "<u4"
+                }
             }
         },
         {
@@ -170,13 +170,13 @@
             "parameters": {
                 "dimensions": [
                     "pressure_level"
-                ]
-            },
-            "attributes": {
-                "long_name": "coordinates of the vertical temperature profile",
-                "short_name": "pressure_level",
-                "dimensions": "pressure_level",
-                "dtype": "<u1"
+                ],
+                "attributes": {
+                    "long_name": "coordinates of the vertical temperature profile",
+                    "short_name": "pressure_level",
+                    "dimensions": "pressure_level",
+                    "dtype": "<u1"
+                }
             }
         },
         {
@@ -194,19 +194,19 @@
                         "tie_rows",
                         "tie_columns"
                     ]
+                },
+                "attributes": {
+                    "fill_value": -2147483648,
+                    "long_name": "latitude of tie points",
+                    "short_name": "tp_latitude",
+                    "dimensions": "tp_rows tp_columns",
+                    "scale_factor": 1e-06,
+                    "standard_name": "latitude",
+                    "units": "degrees_north",
+                    "valid_max": 90000000,
+                    "valid_min": -90000000,
+                    "dtype": "<i8"
                 }
-            },
-            "attributes": {
-                "fill_value": -2147483648,
-                "long_name": "latitude of tie points",
-                "short_name": "tp_latitude",
-                "dimensions": "tp_rows tp_columns",
-                "scale_factor": 1e-06,
-                "standard_name": "latitude",
-                "units": "degrees_north",
-                "valid_max": 90000000,
-                "valid_min": -90000000,
-                "dtype": "<i8"
             }
         },
         {
@@ -224,19 +224,19 @@
                         "tie_rows",
                         "tie_columns"
                     ]
+                },
+                "attributes": {
+                    "fill_value": -2147483648,
+                    "long_name": "longitude of tie points",
+                    "short_name": "tp_longitude",
+                    "dimensions": "tp_rows tp_columns",
+                    "scale_factor": 1e-06,
+                    "standard_name": "longitude",
+                    "units": "degrees_east",
+                    "valid_max": 180000000,
+                    "valid_min": -180000000,
+                    "dtype": "<i8"
                 }
-            },
-            "attributes": {
-                "fill_value": -2147483648,
-                "long_name": "longitude of tie points",
-                "short_name": "tp_longitude",
-                "dimensions": "tp_rows tp_columns",
-                "scale_factor": 1e-06,
-                "standard_name": "longitude",
-                "units": "degrees_east",
-                "valid_max": 180000000,
-                "valid_min": -180000000,
-                "dtype": "<i8"
             }
         },
         {
@@ -248,18 +248,18 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "attributes": {
-                "fill_value": 65535,
-                "coordinates": "latitude longitude",
-                "add_offset": 0.0,
-                "long_name": "rectified reflectance for the band 10 on the current land pixel",
-                "short_name": "rc681",
-                "dimensions": "rows columns",
-                "scale_factor": 1.5259255e-05,
-                "units": "mW.m-2.sr-1.nm-1",
-                "dtype": "<u2"
+                ],
+                "attributes": {
+                    "fill_value": 65535,
+                    "coordinates": "latitude longitude",
+                    "add_offset": 0.0,
+                    "long_name": "rectified reflectance for the band 10 on the current land pixel",
+                    "short_name": "rc681",
+                    "dimensions": "rows columns",
+                    "scale_factor": 1.5259255e-05,
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "dtype": "<u2"
+                }
             }
         },
         {
@@ -271,18 +271,18 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "attributes": {
-                "fill_value": 65535,
-                "coordinates": "latitude longitude",
-                "add_offset": 0.0,
-                "long_name": "rectified reflectance for the band 17 on the current land pixel",
-                "short_name": "rc865",
-                "dimensions": "rows columns",
-                "scale_factor": 1.5259255e-05,
-                "units": "mW.m-2.sr-1.nm-1",
-                "dtype": "<u2"
+                ],
+                "attributes": {
+                    "fill_value": 65535,
+                    "coordinates": "latitude longitude",
+                    "add_offset": 0.0,
+                    "long_name": "rectified reflectance for the band 17 on the current land pixel",
+                    "short_name": "rc865",
+                    "dimensions": "rows columns",
+                    "scale_factor": 1.5259255e-05,
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "dtype": "<u2"
+                }
             }
         },
         {
@@ -294,17 +294,17 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "attributes": {
-                "fill_value": 255,
-                "coordinates": "latitude longitude",
-                "add_offset": 0.0,
-                "long_name": "Green Instantaneous Fraction of Absorbed Photosynthetically Available Radiation (GIFAPAR) of the current land pixel",
-                "short_name": "gifapar",
-                "dimensions": "rows columns",
-                "scale_factor": 0.003937008,
-                "dtype": "<u1"
+                ],
+                "attributes": {
+                    "fill_value": 255,
+                    "coordinates": "latitude longitude",
+                    "add_offset": 0.0,
+                    "long_name": "Green Instantaneous Fraction of Absorbed Photosynthetically Available Radiation (GIFAPAR) of the current land pixel",
+                    "short_name": "gifapar",
+                    "dimensions": "rows columns",
+                    "scale_factor": 0.003937008,
+                    "dtype": "<u1"
+                }
             }
         },
         {
@@ -316,17 +316,17 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "attributes": {
-                "fill_value": 255,
-                "coordinates": "latitude longitude",
-                "add_offset": 0.0,
-                "long_name": "OLCI Terrestrial Chlorophyll Index of the current land pixel",
-                "short_name": "otci",
-                "dimensions": "rows columns",
-                "scale_factor": 0.025590552,
-                "dtype": "<u1"
+                ],
+                "attributes": {
+                    "fill_value": 255,
+                    "coordinates": "latitude longitude",
+                    "add_offset": 0.0,
+                    "long_name": "OLCI Terrestrial Chlorophyll Index of the current land pixel",
+                    "short_name": "otci",
+                    "dimensions": "rows columns",
+                    "scale_factor": 0.025590552,
+                    "dtype": "<u1"
+                }
             }
         },
         {
@@ -338,18 +338,18 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "attributes": {
-                "fill_value": 255,
-                "coordinates": "latitude longitude",
-                "add_offset": 0.0,
-                "long_name": "integrated water vapour column above the current pixel",
-                "short_name": "iwv",
-                "dimensions": "rows columns",
-                "scale_factor": 0.29999998,
-                "units": "kg.m-2",
-                "dtype": "<u1"
+                ],
+                "attributes": {
+                    "fill_value": 255,
+                    "coordinates": "latitude longitude",
+                    "add_offset": 0.0,
+                    "long_name": "integrated water vapour column above the current pixel",
+                    "short_name": "iwv",
+                    "dimensions": "rows columns",
+                    "scale_factor": 0.29999998,
+                    "units": "kg.m-2",
+                    "dtype": "<u1"
+                }
             }
         },
         {
@@ -361,42 +361,42 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "attributes": {
-                "coordinates": "latitude longitude",
-                "flag_masks": [
-                    1,
-                    2,
-                    4,
-                    2097152,
-                    8,
-                    8388608,
-                    16777216,
-                    16,
-                    32,
-                    64,
-                    128,
-                    256,
-                    512,
-                    1024,
-                    2048,
-                    4096,
-                    8192,
-                    16384,
-                    32768,
-                    65536,
-                    131072,
-                    262144,
-                    524288,
-                    1048576,
-                    4194304
                 ],
-                "flag_meanings": "INVALID WATER LAND COASTLINE CLOUD CLOUD_AMBIGUOUS CLOUD_MARGIN SNOW_ICE INLAND_WATER TIDAL COSMETIC SUSPECT HISOLZEN SATURATED WV_FAIL GIFAPAR_FAIL OTCI_FAIL LRAYFAIL GIFAPAR_CLASS_BAD GIFAPAR_CLASS_WS GIFAPAR_CLASS_CSI GIFAPAR_CLASS_BRIGHT GIFAPAR_CLASS_INVAL_REC OTCI_BAD_IN OTCI_CLASS_CLSN",
-                "long_name": "classification, quality and science flags for land pixels",
-                "short_name": "lqsf",
-                "dimensions": "rows columns",
-                "dtype": "<u4"
+                "attributes": {
+                    "coordinates": "latitude longitude",
+                    "flag_masks": [
+                        1,
+                        2,
+                        4,
+                        2097152,
+                        8,
+                        8388608,
+                        16777216,
+                        16,
+                        32,
+                        64,
+                        128,
+                        256,
+                        512,
+                        1024,
+                        2048,
+                        4096,
+                        8192,
+                        16384,
+                        32768,
+                        65536,
+                        131072,
+                        262144,
+                        524288,
+                        1048576,
+                        4194304
+                    ],
+                    "flag_meanings": "INVALID WATER LAND COASTLINE CLOUD CLOUD_AMBIGUOUS CLOUD_MARGIN SNOW_ICE INLAND_WATER TIDAL COSMETIC SUSPECT HISOLZEN SATURATED WV_FAIL GIFAPAR_FAIL OTCI_FAIL LRAYFAIL GIFAPAR_CLASS_BAD GIFAPAR_CLASS_WS GIFAPAR_CLASS_CSI GIFAPAR_CLASS_BRIGHT GIFAPAR_CLASS_INVAL_REC OTCI_BAD_IN OTCI_CLASS_CLSN",
+                    "long_name": "classification, quality and science flags for land pixels",
+                    "short_name": "lqsf",
+                    "dimensions": "rows columns",
+                    "dtype": "<u4"
+                }
             }
         },
         {
@@ -408,23 +408,23 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "attributes": {
-                "coordinates": "latitude longitude",
-                "flag_masks": [
-                    1,
-                    2,
-                    16,
-                    32,
-                    64,
-                    128
                 ],
-                "flag_meanings": "soil_flag_1 soil_flag_2 angle_flag_1 angle_flag_2 radiometry_flag TCI_flag",
-                "long_name": "OLCI terrestrial vegetation index quality flags",
-                "short_name": "otci_quality_flags",
-                "dimensions": "rows columns",
-                "dtype": "<u1"
+                "attributes": {
+                    "coordinates": "latitude longitude",
+                    "flag_masks": [
+                        1,
+                        2,
+                        16,
+                        32,
+                        64,
+                        128
+                    ],
+                    "flag_meanings": "soil_flag_1 soil_flag_2 angle_flag_1 angle_flag_2 radiometry_flag TCI_flag",
+                    "long_name": "OLCI terrestrial vegetation index quality flags",
+                    "short_name": "otci_quality_flags",
+                    "dimensions": "rows columns",
+                    "dtype": "<u1"
+                }
             }
         },
         {
@@ -436,17 +436,17 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "attributes": {
-                "fill_value": 255,
-                "coordinates": "latitude longitude",
-                "add_offset": 0.0,
-                "long_name": "uncertainty estimate for the OLCI terrestrial chlorophyll index of the current land pixel",
-                "short_name": "otci_unc",
-                "dimensions": "rows columns",
-                "scale_factor": 0.025590552,
-                "dtype": "<u1"
+                ],
+                "attributes": {
+                    "fill_value": 255,
+                    "coordinates": "latitude longitude",
+                    "add_offset": 0.0,
+                    "long_name": "uncertainty estimate for the OLCI terrestrial chlorophyll index of the current land pixel",
+                    "short_name": "otci_unc",
+                    "dimensions": "rows columns",
+                    "scale_factor": 0.025590552,
+                    "dtype": "<u1"
+                }
             }
         },
         {
@@ -458,17 +458,17 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "attributes": {
-                "fill_value": 255,
-                "coordinates": "latitude longitude",
-                "add_offset": 0.0,
-                "long_name": "uncertainty estimate for the GIFAPAR of the current land pixel",
-                "short_name": "gifapar_unc",
-                "dimensions": "rows columns",
-                "scale_factor": 0.003937008,
-                "dtype": "<u1"
+                ],
+                "attributes": {
+                    "fill_value": 255,
+                    "coordinates": "latitude longitude",
+                    "add_offset": 0.0,
+                    "long_name": "uncertainty estimate for the GIFAPAR of the current land pixel",
+                    "short_name": "gifapar_unc",
+                    "dimensions": "rows columns",
+                    "scale_factor": 0.003937008,
+                    "dtype": "<u1"
+                }
             }
         },
         {
@@ -480,18 +480,18 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "attributes": {
-                "fill_value": 65535,
-                "coordinates": "latitude longitude",
-                "add_offset": 0.0,
-                "long_name": "uncertainty estimate for the rectified reflectance for the band 10 on the current land pixel",
-                "short_name": "rc681_unc",
-                "dimensions": "rows columns",
-                "scale_factor": 1.5259255e-05,
-                "units": "mW.m-2.sr-1.nm-1",
-                "dtype": "<u1"
+                ],
+                "attributes": {
+                    "fill_value": 65535,
+                    "coordinates": "latitude longitude",
+                    "add_offset": 0.0,
+                    "long_name": "uncertainty estimate for the rectified reflectance for the band 10 on the current land pixel",
+                    "short_name": "rc681_unc",
+                    "dimensions": "rows columns",
+                    "scale_factor": 1.5259255e-05,
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "dtype": "<u1"
+                }
             }
         },
         {
@@ -503,18 +503,18 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "attributes": {
-                "fill_value": 65535,
-                "coordinates": "latitude longitude",
-                "add_offset": 0.0,
-                "long_name": "uncertainty estimate for rectified reflectance for the band 17 on the current land pixel",
-                "short_name": "rc865_unc",
-                "dimensions": "rows columns",
-                "scale_factor": 1.5259255e-05,
-                "units": "mW.m-2.sr-1.nm-1",
-                "dtype": "<u2"
+                ],
+                "attributes": {
+                    "fill_value": 65535,
+                    "coordinates": "latitude longitude",
+                    "add_offset": 0.0,
+                    "long_name": "uncertainty estimate for rectified reflectance for the band 17 on the current land pixel",
+                    "short_name": "rc865_unc",
+                    "dimensions": "rows columns",
+                    "scale_factor": 1.5259255e-05,
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "dtype": "<u2"
+                }
             }
         },
         {
@@ -526,18 +526,18 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "attributes": {
-                "fill_value": 255,
-                "coordinates": "latitude longitude",
-                "add_offset": 0.0,
-                "long_name": "uncertainty estimate for the integrated water vapour column above the current pixel",
-                "short_name": "iwv_unc",
-                "dimensions": "rows columns",
-                "scale_factor": 0.29999998,
-                "units": "kg.m-2",
-                "dtype": "<u1"
+                ],
+                "attributes": {
+                    "fill_value": 255,
+                    "coordinates": "latitude longitude",
+                    "add_offset": 0.0,
+                    "long_name": "uncertainty estimate for the integrated water vapour column above the current pixel",
+                    "short_name": "iwv_unc",
+                    "dimensions": "rows columns",
+                    "scale_factor": 0.29999998,
+                    "units": "kg.m-2",
+                    "dtype": "<u1"
+                }
             }
         },
         {
@@ -555,19 +555,19 @@
                         "tie_rows",
                         "tie_columns"
                     ]
+                },
+                "attributes": {
+                    "fill_value": -2147483648,
+                    "coordinates": "tp_latitude tp_longitude",
+                    "long_name": "observation (viewing) azimuth angle",
+                    "short_name": "oaa",
+                    "dimensions": "tp_rows tp_columns",
+                    "scale_factor": 1e-06,
+                    "units": "degrees",
+                    "valid_max": 180000000,
+                    "valid_min": -180000000,
+                    "dtype": "<i4"
                 }
-            },
-            "attributes": {
-                "fill_value": -2147483648,
-                "coordinates": "tp_latitude tp_longitude",
-                "long_name": "observation (viewing) azimuth angle",
-                "short_name": "oaa",
-                "dimensions": "tp_rows tp_columns",
-                "scale_factor": 1e-06,
-                "units": "degrees",
-                "valid_max": 180000000,
-                "valid_min": -180000000,
-                "dtype": "<i4"
             }
         },
         {
@@ -585,19 +585,19 @@
                         "tie_rows",
                         "tie_columns"
                     ]
+                },
+                "attributes": {
+                    "fill_value": 4294967295,
+                    "coordinates": "tp_latitude tp_longitude",
+                    "long_name": "observation (viewing) zenith angle",
+                    "short_name": "oza",
+                    "dimensions": "tp_rows tp_columns",
+                    "scale_factor": 1e-06,
+                    "units": "degrees",
+                    "valid_max": 180000000,
+                    "valid_min": 0,
+                    "dtype": "<i4"
                 }
-            },
-            "attributes": {
-                "fill_value": 4294967295,
-                "coordinates": "tp_latitude tp_longitude",
-                "long_name": "observation (viewing) zenith angle",
-                "short_name": "oza",
-                "dimensions": "tp_rows tp_columns",
-                "scale_factor": 1e-06,
-                "units": "degrees",
-                "valid_max": 180000000,
-                "valid_min": 0,
-                "dtype": "<i4"
             }
         },
         {
@@ -615,19 +615,19 @@
                         "tie_rows",
                         "tie_columns"
                     ]
+                },
+                "attributes": {
+                    "fill_value": -2147483648,
+                    "coordinates": "tp_latitude tp_longitude",
+                    "long_name": "sun azimuth angle",
+                    "short_name": "saa",
+                    "dimensions": "tp_rows tp_columns",
+                    "scale_factor": 1e-06,
+                    "units": "degrees",
+                    "valid_max": 180000000,
+                    "valid_min": -180000000,
+                    "dtype": "<i4"
                 }
-            },
-            "attributes": {
-                "fill_value": -2147483648,
-                "coordinates": "tp_latitude tp_longitude",
-                "long_name": "sun azimuth angle",
-                "short_name": "saa",
-                "dimensions": "tp_rows tp_columns",
-                "scale_factor": 1e-06,
-                "units": "degrees",
-                "valid_max": 180000000,
-                "valid_min": -180000000,
-                "dtype": "<i4"
             }
         },
         {
@@ -645,19 +645,19 @@
                         "tie_rows",
                         "tie_columns"
                     ]
+                },
+                "attributes": {
+                    "fill_value": 4294967295,
+                    "coordinates": "tp_latitude tp_longitude",
+                    "long_name": "sun zenith angle",
+                    "short_name": "sza",
+                    "dimensions": "tp_rows tp_columns",
+                    "scale_factor": 1e-06,
+                    "units": "degrees",
+                    "valid_max": 180000000,
+                    "valid_min": 0,
+                    "dtype": "<i4"
                 }
-            },
-            "attributes": {
-                "fill_value": 4294967295,
-                "coordinates": "tp_latitude tp_longitude",
-                "long_name": "sun zenith angle",
-                "short_name": "sza",
-                "dimensions": "tp_rows tp_columns",
-                "scale_factor": 1e-06,
-                "units": "degrees",
-                "valid_max": 180000000,
-                "valid_min": 0,
-                "dtype": "<i4"
             }
         },
         {
@@ -669,19 +669,19 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "attributes": {
-                "fill_value": -32768,
-                "coordinates": "latitude longitude",
-                "long_name": "DEM corrected altitude of surface elevation above reference ellipsoid",
-                "short_name": "altitude",
-                "dimensions": "rows columns",
-                "standard_name": "altitude",
-                "units": "m",
-                "valid_max": 9000,
-                "valid_min": -1000,
-                "dtype": "<i2"
+                ],
+                "attributes": {
+                    "fill_value": -32768,
+                    "coordinates": "latitude longitude",
+                    "long_name": "DEM corrected altitude of surface elevation above reference ellipsoid",
+                    "short_name": "altitude",
+                    "dimensions": "rows columns",
+                    "standard_name": "altitude",
+                    "units": "m",
+                    "valid_max": 9000,
+                    "valid_min": -1000,
+                    "dtype": "<i2"
+                }
             }
         },
         {
@@ -692,13 +692,13 @@
             "parameters": {
                 "dimensions": [
                     "wind_vector"
-                ]
-            },
-            "attributes": {
-                "long_name": "dimensions of horizontal wind vector",
-                "short_name": "wind_vector",
-                "dimensions": "wind_vector",
-                "dtype": "<u1"
+                ],
+                "attributes": {
+                    "long_name": "dimensions of horizontal wind vector",
+                    "short_name": "wind_vector",
+                    "dimensions": "wind_vector",
+                    "dtype": "<u1"
+                }
             }
         },
         {
@@ -730,19 +730,19 @@
                         2,
                         0
                     ]
+                },
+                "attributes": {
+                    "fill_value": -1.0,
+                    "coordinates": "pressure_level tp_latitude tp_longitude",
+                    "long_name": "air temperature vertical profile",
+                    "standard_name": "air_temperature",
+                    "short_name": "atmospheric_temperature_profile",
+                    "dimensions": "pressure_level tp_rows tp_columns",
+                    "units": "K",
+                    "valid_max": 400.0,
+                    "valid_min": 0.0,
+                    "dtype": "<f4"
                 }
-            },
-            "attributes": {
-                "fill_value": -1.0,
-                "coordinates": "pressure_level tp_latitude tp_longitude",
-                "long_name": "air temperature vertical profile",
-                "standard_name": "air_temperature",
-                "short_name": "atmospheric_temperature_profile",
-                "dimensions": "pressure_level tp_rows tp_columns",
-                "units": "K",
-                "valid_max": 400.0,
-                "valid_min": 0.0,
-                "dtype": "<f4"
             }
         },
         {
@@ -774,18 +774,18 @@
                         2,
                         0
                     ]
+                },
+                "attributes": {
+                    "fill_value": 999,
+                    "coordinates": "wind_vector tp_latitude tp_longitude",
+                    "long_name": "horizontal wind vector at 10m altitude",
+                    "short_name": "horizontal_wind",
+                    "dimensions": "wind_vector tp_rows tp_columns",
+                    "units": "m.s-1",
+                    "valid_max": 100.0,
+                    "valid_min": -100.0,
+                    "dtype": "<f4"
                 }
-            },
-            "attributes": {
-                "fill_value": 999,
-                "coordinates": "wind_vector tp_latitude tp_longitude",
-                "long_name": "horizontal wind vector at 10m altitude",
-                "short_name": "horizontal_wind",
-                "dimensions": "wind_vector tp_rows tp_columns",
-                "units": "m.s-1",
-                "valid_max": 100.0,
-                "valid_min": -100.0,
-                "dtype": "<f4"
             }
         },
         {
@@ -803,19 +803,19 @@
                         "tie_rows",
                         "tie_columns"
                     ]
+                },
+                "attributes": {
+                    "fill_value": -1.0,
+                    "coordinates": "tp_latitude tp_longitude",
+                    "long_name": "relative humidity",
+                    "standard_name": "relative_humidity",
+                    "short_name": "humidity",
+                    "dimensions": "tp_rows tp_columns",
+                    "units": "%",
+                    "valid_max": 100.0,
+                    "valid_min": 0.0,
+                    "dtype": "<f4"
                 }
-            },
-            "attributes": {
-                "fill_value": -1.0,
-                "coordinates": "tp_latitude tp_longitude",
-                "long_name": "relative humidity",
-                "standard_name": "relative_humidity",
-                "short_name": "humidity",
-                "dimensions": "tp_rows tp_columns",
-                "units": "%",
-                "valid_max": 100.0,
-                "valid_min": 0.0,
-                "dtype": "<f4"
             }
         },
         {
@@ -831,18 +831,18 @@
                     "safe": [
                         "tie_pressure_levels"
                     ]
+                },
+                "attributes": {
+                    "fill_value": -1.0,
+                    "long_name": "vector of reference pressure levels",
+                    "standard_name": "air_pressure",
+                    "short_name": "reference_pressure_level",
+                    "dimensions": "pressure_level",
+                    "units": "hPa",
+                    "dtype": "<f4",
+                    "valid_max": 1500.0,
+                    "valid_min": 0.0
                 }
-            },
-            "attributes": {
-                "fill_value": -1.0,
-                "long_name": "vector of reference pressure levels",
-                "standard_name": "air_pressure",
-                "short_name": "reference_pressure_level",
-                "dimensions": "pressure_level",
-                "units": "hPa",
-                "dtype": "<f4",
-                "valid_max": 1500.0,
-                "valid_min": 0.0
             }
         },
         {
@@ -860,19 +860,19 @@
                         "tie_rows",
                         "tie_columns"
                     ]
+                },
+                "attributes": {
+                    "fill_value": -1.0,
+                    "coordinates": "tp_latitude tp_longitude",
+                    "long_name": "mean sea level pressure",
+                    "standard_name": "air_pressure_at_sea_level",
+                    "short_name": "sea_level_pressure",
+                    "dimensions": "tp_rows tp_columns",
+                    "units": "hPa",
+                    "dtype": "<f4",
+                    "valid_max": 1500.0,
+                    "valid_min": 0.0
                 }
-            },
-            "attributes": {
-                "fill_value": -1.0,
-                "coordinates": "tp_latitude tp_longitude",
-                "long_name": "mean sea level pressure",
-                "standard_name": "air_pressure_at_sea_level",
-                "short_name": "sea_level_pressure",
-                "dimensions": "tp_rows tp_columns",
-                "units": "hPa",
-                "dtype": "<f4",
-                "valid_max": 1500.0,
-                "valid_min": 0.0
             }
         },
         {
@@ -890,19 +890,19 @@
                         "tie_rows",
                         "tie_columns"
                     ]
+                },
+                "attributes": {
+                    "fill_value": -1.0,
+                    "coordinates": "tp_latitude tp_longitude",
+                    "long_name": "total column water vapour content",
+                    "standard_name": "atmosphere_water_vapor_content",
+                    "short_name": "total_columnar_water_vapour",
+                    "dimensions": "tp_rows tp_columns",
+                    "units": "kg.m-2",
+                    "dtype": "<f4",
+                    "valid_max": 100.0,
+                    "valid_min": 0.0
                 }
-            },
-            "attributes": {
-                "fill_value": -1.0,
-                "coordinates": "tp_latitude tp_longitude",
-                "long_name": "total column water vapour content",
-                "standard_name": "atmosphere_water_vapor_content",
-                "short_name": "total_columnar_water_vapour",
-                "dimensions": "tp_rows tp_columns",
-                "units": "kg.m-2",
-                "dtype": "<f4",
-                "valid_max": 100.0,
-                "valid_min": 0.0
             }
         },
         {
@@ -920,19 +920,19 @@
                         "tie_rows",
                         "tie_columns"
                     ]
+                },
+                "attributes": {
+                    "fill_value": -1.0,
+                    "coordinates": "tp_latitude tp_longitude",
+                    "long_name": "total columnar ozone content",
+                    "standard_name": "atmosphere_mass_content_of_ozone",
+                    "short_name": "total_ozone",
+                    "dimensions": "tp_rows tp_columns",
+                    "units": "kg.m-2",
+                    "dtype": "<f4",
+                    "valid_max": 100.0,
+                    "valid_min": 0.0
                 }
-            },
-            "attributes": {
-                "fill_value": -1.0,
-                "coordinates": "tp_latitude tp_longitude",
-                "long_name": "total columnar ozone content",
-                "standard_name": "atmosphere_mass_content_of_ozone",
-                "short_name": "total_ozone",
-                "dimensions": "tp_rows tp_columns",
-                "units": "kg.m-2",
-                "dtype": "<f4",
-                "valid_max": 100.0,
-                "valid_min": 0.0
             }
         },
         {
@@ -943,12 +943,12 @@
             "parameters": {
                 "dimensions": [
                     "bands"
-                ]
-            },
-            "attributes": {
-                "long_name": "spectral bands",
-                "short_name": "bands",
-                "dimensions": "bands"
+                ],
+                "attributes": {
+                    "long_name": "spectral bands",
+                    "short_name": "bands",
+                    "dimensions": "bands"
+                }
             }
         },
         {
@@ -959,12 +959,12 @@
             "parameters": {
                 "dimensions": [
                     "detectors"
-                ]
-            },
-            "attributes": {
-                "long_name": "instrument detectors",
-                "short_name": "detectors",
-                "dimensions": "detectors"
+                ],
+                "attributes": {
+                    "long_name": "instrument detectors",
+                    "short_name": "detectors",
+                    "dimensions": "detectors"
+                }
             }
         },
         {
@@ -976,17 +976,17 @@
                 "dimensions": [
                     "bands",
                     "detectors"
-                ]
-            },
-            "attributes": {
-                "fill_value": -1.0,
-                "long_name": "OLCI bandwidth (Full Width at Half Maximum)",
-                "short_name": "fwhm",
-                "dimensions": "bands detectors",
-                "units": "nm",
-                "dtype": "<f4",
-                "valid_max": 650.0,
-                "valid_min": 0.0
+                ],
+                "attributes": {
+                    "fill_value": -1.0,
+                    "long_name": "OLCI bandwidth (Full Width at Half Maximum)",
+                    "short_name": "fwhm",
+                    "dimensions": "bands detectors",
+                    "units": "nm",
+                    "dtype": "<f4",
+                    "valid_max": 650.0,
+                    "valid_min": 0.0
+                }
             }
         },
         {
@@ -998,16 +998,16 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "attributes": {
-                "fill_value": -128,
-                "long_name": "resampling along-track frame offset",
-                "short_name": "frame_offset",
-                "dimensions": "rows columns",
-                "dtype": "<i1",
-                "valid_max": 15,
-                "valid_min": -15
+                ],
+                "attributes": {
+                    "fill_value": -128,
+                    "long_name": "resampling along-track frame offset",
+                    "short_name": "frame_offset",
+                    "dimensions": "rows columns",
+                    "dtype": "<i1",
+                    "valid_max": 15,
+                    "valid_min": -15
+                }
             }
         },
         {
@@ -1019,17 +1019,17 @@
                 "dimensions": [
                     "bands",
                     "detectors"
-                ]
-            },
-            "attributes": {
-                "fill_value": -1.0,
-                "long_name": "OLCI characterised central wavelength",
-                "short_name": "lambda0",
-                "dimensions": "bands detectors",
-                "dtype": "<f4",
-                "units": "nm",
-                "valid_max": 1040.0,
-                "valid_min": 390.0
+                ],
+                "attributes": {
+                    "fill_value": -1.0,
+                    "long_name": "OLCI characterised central wavelength",
+                    "short_name": "lambda0",
+                    "dimensions": "bands detectors",
+                    "dtype": "<f4",
+                    "units": "nm",
+                    "valid_max": 1040.0,
+                    "valid_min": 390.0
+                }
             }
         },
         {
@@ -1041,13 +1041,13 @@
                 "dimensions": [
                     "bands",
                     "bands"
-                ]
-            },
-            "attributes": {
-                "long_name": "relative spectral covariance matrix",
-                "short_name": "relative_spectral_covariance",
-                "dimensions": "bands bands",
-                "dtype": "<f4"
+                ],
+                "attributes": {
+                    "long_name": "relative spectral covariance matrix",
+                    "short_name": "relative_spectral_covariance",
+                    "dimensions": "bands bands",
+                    "dtype": "<f4"
+                }
             }
         },
         {
@@ -1059,17 +1059,17 @@
                 "dimensions": [
                     "bands",
                     "detectors"
-                ]
-            },
-            "attributes": {
-                "fill_value": -1.0,
-                "long_name": "in-band solar irradiance, seasonally corrected",
-                "short_name": "solar_flux",
-                "dimensions": "bands detectors",
-                "dtype": "<f4",
-                "units": "mW.m-2.nm-1",
-                "valid_max": 2500.0,
-                "valid_min": 500.0
+                ],
+                "attributes": {
+                    "fill_value": -1.0,
+                    "long_name": "in-band solar irradiance, seasonally corrected",
+                    "short_name": "solar_flux",
+                    "dimensions": "bands detectors",
+                    "dtype": "<f4",
+                    "units": "mW.m-2.nm-1",
+                    "valid_max": 2500.0,
+                    "valid_min": 500.0
+                }
             }
         },
         {
@@ -1081,6 +1081,18 @@
                 "mapping": "stac_discovery",
                 "namespaces": "namespaces",
                 "path_template": "manifest_template_path"
+            },
+            "parameters": {
+                "attributes": {
+                    "fill_value": -1.0,
+                    "long_name": "in-band solar irradiance, seasonally corrected",
+                    "short_name": "solar_flux",
+                    "dimensions": "bands detectors",
+                    "dtype": "<f4",
+                    "units": "mW.m-2.nm-1",
+                    "valid_max": 2500.0,
+                    "valid_min": 500.0
+                }
             }
         },
         {
@@ -1092,6 +1104,18 @@
                 "mapping": "other_metadata",
                 "namespaces": "namespaces",
                 "path_template": "manifest_template_path"
+            },
+            "parameters": {
+                "attributes": {
+                    "fill_value": -1.0,
+                    "long_name": "in-band solar irradiance, seasonally corrected",
+                    "short_name": "solar_flux",
+                    "dimensions": "bands detectors",
+                    "dtype": "<f4",
+                    "units": "mW.m-2.nm-1",
+                    "valid_max": 2500.0,
+                    "valid_min": 500.0
+                }
             }
         }
     ],

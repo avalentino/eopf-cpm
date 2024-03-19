@@ -61,10 +61,7 @@ class EOPathError(Exception):
     """Raised by any eopath problem"""
 
 
-"""
-
-EOProduct exceptions
-"""
+# EOProduct exceptions
 
 
 class EOProductError(Exception):

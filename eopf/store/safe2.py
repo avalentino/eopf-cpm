@@ -367,12 +367,50 @@ class EOSafeStore2(EOProductStore):
         ("dimensions", transformation_dimensions),  # dimensions should be after dimension dependant tranfo
     ]
 
-    def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
-        self.url = AnyPath(url)
-        self._is_open = False
-        self._is_loaded = False
+    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
+        """
+        Initializes the EOSafeStore
+
+        Parameters
+        ----------
+        url: str|AnyPath
+            file system path to a product
+        args:
+            None
+        kwargs:
+            None
+
+        Raises
+        -------
+
+        Returns
+        -------
+        """
+        if isinstance(url, str):
+            self.url = AnyPath(url, **kwargs)
+        else:
+            self.url = url
+        self._status: StorageStatus = StorageStatus.CLOSE
+        self._is_loaded: bool = False
 
     def _is_coord(self, eov_dims: list[str], coord_dims: list[str]) -> bool:
+        """
+        Determine if the current coordinate, give by coord_dims, is a coordinate for an EOVariable, given by eov_dims
+
+        Parameters
+        ----------
+        eov_dims: list[str]
+            list of EOVariable dimensions
+        coord_dims: list[str]
+            list of coordinate dimensions
+
+        Raises
+        -------
+
+        Returns
+        -------
+        bool
+        """
         for coord_dim in coord_dims:
             if coord_dim not in eov_dims:
                 return False
@@ -380,10 +418,29 @@ class EOSafeStore2(EOProductStore):
         return True
 
     def _eov_assign_coords(self, eov: EOVariable) -> EOVariable:
+        """
+        Assign coordinate to the given EOVariable by seaching in the coords_list
+
+        Parameters
+        ----------
+        eov: EOVariable
+            given EOVariable
+
+        Raises
+        -------
+        EOVariableAssignCoordsError
+
+        Returns
+        -------
+        EOVariable
+        """
+        from eopf.exceptions.errors import EOVariableAssignCoordsError
+        from eopf.exceptions.warnings import MappingMissingDimensionsWarning
+
         coords_dict = dict()
 
         for coord_description in self._coords_list:
-            # this should be changed, as attributes should be under parameters not directly under the eoeo_obj_description
+            # TBD, harmonisation, attributes should be under parameters not directly under the eoeo_obj_description
 
             if "attributes" in coord_description and "dimensions" in coord_description["attributes"]:
                 coord_dims = coord_description["attributes"]["dimensions"].split(" ")
@@ -392,7 +449,8 @@ class EOSafeStore2(EOProductStore):
             elif "dimensions" in coord_description["parameters"]:
                 coord_dims = coord_description["parameters"]["dimensions"]
             else:
-                raise KeyError("can not find dimensions attr")
+                warn(f'{coord_description["source_path"]} is missing dimensions', MappingMissingDimensionsWarning)
+                return eov
 
             if self._is_coord(eov.dims, coord_dims):
                 coord_name = coord_description["short_name"]
@@ -403,41 +461,69 @@ class EOSafeStore2(EOProductStore):
         try:
             data_with_coord = eov._data.assign_coords(coords_dict)
         except Exception as err:
-            breakpoint()
+            raise EOVariableAssignCoordsError(f'Can not assign {coords_dict} to {eov.attrs["long_name"]}: {err}')
 
         return eov._init_similar(data_with_coord)
 
     def _get_eo_obj(self, eo_obj_description: Dict[str, Any]) -> Optional["EOObject"]:
-        if ":" in eo_obj_description["source_path"]:
-            _, var_path = eo_obj_description["source_path"].split(":")
-        else:
-            var_path = ""
-        accessor = eo_obj_description["accessor"]
+        """
+        Retrieve an EOObject based on mapping description of the EObject
 
+        Parameters
+        ----------
+        eo_obj_description: Dict[str, Any])
+            EOObject description from the mapping
+
+        Raises
+        -------
+        EOVariableAssignCoordsError
+        AccessorRetrieveError
+
+        Returns
+        -------
+        Optional["EOObject"]
+        """
+        from eopf.exceptions.errors import AccessorRetrieveError
+
+        PATH_DELIMITER = ":"
+
+        # retrieve file_path and var_path from mapping source_path
+        # the source_path has the format file_path:var_path
+        if "local_path" in eo_obj_description:
+            file_path = eo_obj_description["source_path"]
+            var_path = eo_obj_description["local_path"]
+        elif PATH_DELIMITER in eo_obj_description["source_path"]:
+            file_path, var_path = eo_obj_description["source_path"].split(PATH_DELIMITER)
+        else:
+            file_path = eo_obj_description["source_path"]
+            var_path = ""
+        product_file_path = self.url / file_path
+
+        try:
+            accessor = self._accessor_factory.get_accessor(
+                file_path=product_file_path.path,
+                item_format=eo_obj_description["item_format"],
+            )
+        except Exception as err:
+            raise MappingAccessorNotFoundError(
+                f'Accessor {eo_obj_description["item_format"]} can not be initialised: {err}',
+            )
+
+        # open and retrieve data with the accessor
         try:
             if accessor._status == AccessorStatus.CLOSE:
                 open_kwargs = self._get_accessor_open_kwargs(eo_obj_description)
                 accessor.open(**open_kwargs)
 
-            # TBD this is very specific, should be formalised
-            # see that : can be used as a local path separator
-
-            if "local_path" in eo_obj_description:
-                var_path = eo_obj_description["local_path"]
             eo_obj = accessor[var_path]
+
             accessor.close()
         except (FileNotFoundError, KeyError) as err:
+            # optional eo_obj should not be reported as missing
             if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
                 return None
             else:
-                raise err
-
-        # TBD to be removed after moving the attrs in parameters
-        if "attributes" in eo_obj_description:
-            attrs = eo_obj_description.pop("attributes")
-            if "parameters" not in eo_obj_description:
-                eo_obj_description["parameters"] = dict()
-            eo_obj_description["parameters"]["attributes"] = attrs
+                raise AccessorRetrieveError(f"{err}")
 
         # TBD to be explicitly added in the mapping parameters
         if isinstance(eo_obj, EOVariable) and "chunk_sizes" in self._mapping:
@@ -520,7 +606,7 @@ class EOSafeStore2(EOProductStore):
 
         mapping_manager = EOPFMappingManager()
         self._mapping = mapping_manager.get_map(self.url)
-        accessor_factory = EOAccessorFactory()
+        self._accessor_factory = EOAccessorFactory()
         self._attrs_map = dict()
         self._data_map = dict()
         self._short_names_map = dict()
@@ -543,9 +629,6 @@ class EOSafeStore2(EOProductStore):
             else:
                 file_path = self.url.path + "/" + file_path
 
-            accessor = accessor_factory.get_accessor(file_path=file_path, item_format=eo_obj_description["item_format"])
-
-            eo_obj_description["accessor"] = accessor
             target_path = eo_obj_description["target_path"]
             if target_path.startswith("attrs:"):
                 self._attrs_map[target_path] = eo_obj_description
@@ -689,6 +772,21 @@ class XarrayStore(EOProductStore):
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: dict[str, Any]) -> None:
         """
         Initializes the XarrayStore
+
+        Parameters
+        ----------
+        url: str|AnyPath
+            file system path to a product
+        args:
+            None
+        kwargs:
+            None
+
+        Raises
+        -------
+
+        Returns
+        -------
         """
         if isinstance(url, str):
             self.url: AnyPath = AnyPath(url, **kwargs)

@@ -219,7 +219,7 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
 
     def __init__(self, url: str, *args: Any, **kwargs: Any):
         self.LOGGER: logging.Logger = EOLogging().get_logger("eopf.accessor.rasterio")
-        super().__init__(url,*args, **kwargs)
+        super().__init__(url, *args, **kwargs)
         self.urls: List[AnyPath] = [p for p in self.url.glob("")]
         if not self.urls:
             raise FileNotFoundError(f"No file found in : {self.url} {self.urls}")

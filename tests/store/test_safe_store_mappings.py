@@ -1113,7 +1113,7 @@ def compare_values_in_cog_stores(
     ],
 )
 def test_cog(
-    client,  # dask client
+    dask_context,  # dask client
     store: Type[EOProductStore],
     input_path: str,
     mapping_filename: str,
@@ -1122,9 +1122,10 @@ def test_cog(
 ):
     source_store = store(input_path)
     cog_name = os.path.basename(input_path)
-    cog_name = cog_name.replace("zip", "cogs")
-    cog_name = cog_name.replace("SAFE", "cogs")
-    cog_name = cog_name.replace("SEN3", "cogs")
+    cog_name = cog_name.replace("zip", "cog")
+    cog_name = cog_name.replace("SAFE", "cog")
+    cog_name = cog_name.replace("SEN3", "cog")
+    cog_name = cog_name.replace("zarr", "cog")
     target_path = os.path.join(EMBEDED_TEST_DATA_FOLDER, "tmp", cog_name)
     target_store = EOCogStore(target_path)
 

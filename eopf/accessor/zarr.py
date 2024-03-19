@@ -232,7 +232,7 @@ class EOZarrAccessor(EOAccessor):
         return iter(root.get(path, []))
 
     def __getitem__(self, key: str) -> "EOObject":
-        from ..product import EOGroup, EOVariable
+        from eopf.product import EOGroup, EOVariable
 
         self.check_is_opened()
         root: zarr.hierarchy.Group = not_none(self._root)
@@ -249,7 +249,7 @@ class EOZarrAccessor(EOAccessor):
         return raw_variable
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
-        from ..product import EOGroup, EOVariable
+        from eopf.product import EOGroup, EOVariable
 
         self.check_is_opened()
         root: zarr.hierarchy.Group = not_none(self._root)
@@ -262,7 +262,7 @@ class EOZarrAccessor(EOAccessor):
             dask_array = da.asarray(value.data, dtype=value.dtype)  # .data is generally already a dask array.
             if dask_array.size > 0:
                 self.write_attrs(key, value.attrs)
-                self._logger.debug(f"Creating delayed for set_item : {key}")
+                self._logger.debug(f"Creating delayed for set_item : {key} : {dask_array}")
                 delayed_val = dask_array.to_zarr(self._zstore, component=key, **self._dask_kwargs)
                 if delayed_val is not None:
                     self._delayed_list.append(delayed_val)
